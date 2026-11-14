@@ -168,3 +168,17 @@ mtime_ms = 1794657694013
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/42199044-f463-4e7f-bb97-3089c810f466/1fa95aca-569c-42a3-9fa6-26b54d7515e3"
 storage_version_token = "1794657726782833"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "_aePJBr8USNG9r6vQg2C7"
+uri = "file://generated-artifacts/OG-Landmark-5.1.8-68.aab"
+type = "unspecified"
+title = "OG Landmark 5.1.8 Android AAB"
+description = "Production Android App Bundle, version 5.1.8 (versionCode 68). Not submitted to Google Play."
+logical_id = "e528598e-c4ff-4bf0-8ddb-47571f1456af"
+content_hash = "sha256:28c98b6869a8964d085c8ca0f21ae93e1c2d391190d3a3f127a8860e7c470a6f"
+size = 96748683
+mtime_ms = 1794673238794
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/e528598e-c4ff-4bf0-8ddb-47571f1456af/3b932d52-f36a-453b-bd7e-3e7ddc875dbf"
+storage_version_token = "1794673242039051"
+content_type = "application/octet-stream"

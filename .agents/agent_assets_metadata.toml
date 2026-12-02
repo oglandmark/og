@@ -2,34 +2,6 @@ uploads = []
 generated = []
 
 [[outputs]]
-id = "ppataQAcGa7UYNDyvDcrw"
-uri = "file://generated-artifacts/og-landmark-inquiry-api-update-2026-11-10.zip"
-type = "unspecified"
-title = "OG Landmark Inquiry API Update"
-description = "Laravel source patch with upload steps. It does not deploy or modify production data."
-logical_id = "6dc0c89e-7a7b-4dc5-8cc5-7ead0b6f141f"
-content_hash = "sha256:4fc8297450e5853472343c681cebe44d785b040bab4c623cd8514916487e6717"
-size = 6972
-mtime_ms = 1794306312303
-storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/6dc0c89e-7a7b-4dc5-8cc5-7ead0b6f141f/72447738-dbb5-4056-a69a-44a720665cd8"
-storage_version_token = "1794306328970488"
-content_type = "application/octet-stream"
-
-[[outputs]]
-id = "kri01Ozh5xoTqZsK7LkQS"
-uri = "file://generated-artifacts/og-landmark-api-inquiry-password-reset-update-2026-11-10.zip"
-type = "unspecified"
-title = "OG Landmark API Reset and Inquiry Update"
-description = "Laravel update package with password-reset route and inquiry fix. It is not deployed."
-logical_id = "06981560-8052-42ce-861c-2870db82cb6d"
-content_hash = "sha256:ba6ed566bbba5c62d5915027e44cd255ccea6946977cedf94dd66b3f08ebe604"
-size = 12220
-mtime_ms = 1794307787387
-storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/06981560-8052-42ce-861c-2870db82cb6d/32f90001-789e-442a-af78-9f164c01c73c"
-storage_version_token = "1794307881074264"
-content_type = "application/octet-stream"
-
-[[outputs]]
 id = "9FrSc5EUOXJ951xXT899C"
 uri = "file://generated-artifacts/og-landmark-5.1.2-ios-preview.ipa"
 type = "unspecified"
@@ -181,4 +153,46 @@ size = 96748683
 mtime_ms = 1794673238794
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/e528598e-c4ff-4bf0-8ddb-47571f1456af/3b932d52-f36a-453b-bd7e-3e7ddc875dbf"
 storage_version_token = "1794673242039051"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "bRhQKGEw6E381s0afq-1s"
+uri = "file://generated-artifacts/OG-Landmark-Source-ZIPs/OG-Landmark-Website-Source.zip"
+type = "unspecified"
+title = "OG Landmark Website Source"
+description = "Website source code and public assets, excluding generated build output and live data."
+logical_id = "3cd65336-df61-444e-9c64-5e59fed3ce49"
+content_hash = "sha256:2f96285e2b5b423762a46aaeb93a887751bbda29529308d456f59c77f7577159"
+size = 12628206
+mtime_ms = 1796222800757
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/3cd65336-df61-444e-9c64-5e59fed3ce49/9f70b1ad-5433-48c0-b603-980f9894531a"
+storage_version_token = "1796222884469668"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "DguXgJpgzdw9KOz5_i91H"
+uri = "file://generated-artifacts/OG-Landmark-Source-ZIPs/OG-Landmark-Backend-Source.zip"
+type = "unspecified"
+title = "OG Landmark Backend Source"
+description = "Express API, Laravel source, and shared workspace packages, excluding credentials and runtime data."
+logical_id = "36cd90c5-624e-4a66-9072-925b62a04ad7"
+content_hash = "sha256:ec3fb585f3c4ad143c4b27e1204e198ba2d0b82d5927d40c1486a418650b32f7"
+size = 177094
+mtime_ms = 1796222800925
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/36cd90c5-624e-4a66-9072-925b62a04ad7/56f4c015-8777-4b1d-bfa3-54e2e571fe97"
+storage_version_token = "1796222885762909"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "NEAV9a7yAWoMyd4HHrwT4"
+uri = "file://generated-artifacts/OG-Landmark-Source-ZIPs/OG-Landmark-Database-Source.zip"
+type = "unspecified"
+title = "OG Landmark Database Source"
+description = "Database schemas, migrations, seeders, and factories only; no live database rows or backups."
+logical_id = "bb532083-1fe2-4fb0-92e8-7045c83e1fab"
+content_hash = "sha256:16852ebe81c1f350bfddeb8b3a8d6c6a005ac661c91b0230507612cc2cfc08f4"
+size = 23320
+mtime_ms = 1796222855348
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/bb532083-1fe2-4fb0-92e8-7045c83e1fab/e3531321-67a0-4478-aa66-fc0986efeac1"
+storage_version_token = "1796222887168304"
 content_type = "application/octet-stream"

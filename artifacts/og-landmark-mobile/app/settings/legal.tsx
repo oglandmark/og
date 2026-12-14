@@ -238,7 +238,7 @@ function AboutContent({ colors }: { colors: ReturnType<typeof useColors> }) {
           <Text style={styles.aboutHeroBody}>A clearer way to discover, list, and move forward with property in Pakistan.</Text>
           <View style={styles.aboutMeta}>
             <Text style={styles.aboutMetaText}>OG LANDMARK</Text>
-            <Text style={styles.aboutMetaText}>VERSION 1.0</Text>
+            <Text style={styles.aboutMetaText}>REAL ESTATE IN PAKISTAN</Text>
           </View>
         </View>
       </AnimatedReveal>
@@ -249,6 +249,12 @@ function AboutContent({ colors }: { colors: ReturnType<typeof useColors> }) {
         </Paragraph>
         <Paragraph colors={colors}>
           Our roots are in Okara District and the wider Punjab region, with a platform built to support homes, land, commercial spaces, and development projects.
+        </Paragraph>
+      </SectionCard>
+
+      <SectionCard icon="briefcase" eyebrow="COMPANY INFORMATION" title="Clear business identity" colors={colors}>
+        <Paragraph colors={colors}>
+          OG Landmark and OG Exports Private Limited are separate businesses with the same owner and office. OG Landmark focuses on real-estate discovery, property listings, and related services.
         </Paragraph>
       </SectionCard>
 

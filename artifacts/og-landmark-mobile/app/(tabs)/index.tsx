@@ -95,9 +95,9 @@ const discoverItems: DrawerItem[] = [
   { label: 'OG Landmark Blogs', detail: 'Ideas for better property decisions',   icon: 'edit-3',      info: { eyebrow: 'THE LANDMARK JOURNAL',     title: 'OG Landmark Blogs', body: 'Thoughtful guides for buyers, sellers and investors — from choosing the right area to making confident property decisions.' } },
 ];
 const companyItems: DrawerItem[] = [
-  { label: 'About Us',              detail: 'The people behind OG Landmark', icon: 'info',      info: { eyebrow: 'OUR PERSPECTIVE',    title: 'About OG Landmark',     body: 'OG Landmark brings a clearer, more considered way to explore property. We connect people with places that fit the way they want to live.' } },
+  { label: 'About Us',              detail: 'The people behind OG Landmark', icon: 'info',      info: { eyebrow: 'OUR PERSPECTIVE',    title: 'About OG Landmark',     body: 'OG Landmark and OG Exports Private Limited are separate businesses with the same owner and office. OG Landmark focuses on real-estate discovery and property listings.' } },
   { label: 'Contact Us',            detail: 'We are here to help',          icon: 'phone',     info: { eyebrow: 'LET\u2019S TALK PROPERTY', title: 'Contact OG Landmark', body: 'Our team is ready to help with a listing, a viewing or your next property question. Reach out and we will be happy to guide you.' } },
-  { label: 'Terms & Privacy Policy',detail: 'Your trust matters to us',    icon: 'file-text', info: { eyebrow: 'YOUR TRUST MATTERS',  title: 'Terms & Privacy Policy', body: 'OG Landmark respects your privacy and handles your information responsibly. Full terms and privacy details will be available here as the app goes live.' } },
+  { label: 'Terms & Privacy Policy',detail: 'Read the current terms and privacy information', icon: 'file-text', info: { eyebrow: 'PRIVACY AND TERMS', title: 'Terms & Privacy Policy', body: 'Read the current terms and privacy details in Settings under Terms & Privacy.' } },
 ];
 
 // ─── MenuDrawer ───────────────────────────────────────────────────────────────

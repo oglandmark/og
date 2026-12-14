@@ -26,7 +26,8 @@ Listing information and media are supplied by advertisers and can change. Indepe
 
 ## Assets and account actions still required
 
-- Google identified `HI_RES_ICON-4401.png` and `APP_SCREENSHOT-4312.png` in the suspension notice. Those two flagged files were not included with the notice image supplied here, so compare the exact Play Console assets before replacing them.
+- The supplied Play Console images show a navy OG roof-and-monogram icon that matches the app's current brand artwork. Keep it only if the company can document its rights and Google does not identify a specific conflicting mark.
+- The supplied listing montage contains two similar sign-in screens, one Home screen, one property-detail screen, and a splash screen. Replace the duplicate sign-in and splash images with clear captures of current, useful in-app flows; use original or properly licensed property photos.
 - Use only original OG Landmark artwork or artwork with documented permission. Use genuine screenshots from the current app; remove unrelated logos, copied layouts, and unsupported claims such as “trusted,” “leading,” or “verified.”
 - Update the title, descriptions, icon, and screenshots in Play Console. Changing this repository does not update those listing fields.
 - The notice asks for authorization documentation. Prepare formal company/brand records or a signed declaration that clearly establishes the relationship between OG Landmark and OG Exports Private Limited. The shared owner and office statement alone may not satisfy Google's evidence request.

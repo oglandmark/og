@@ -1420,7 +1420,7 @@ const styles = StyleSheet.create({
   agriEmoji: { fontSize: 22 },
   agriHeaderEyebrow: { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1.4, marginBottom: 4 },
   agriHeaderTitle: { fontFamily: 'Inter_700Bold', fontSize: 16 },
-  agriGrid: { borderWidth: 1, borderRadius: 16, overflow: 'hidden', marginBottom: 6 },
+  agriGrid: { borderRadius: 16, overflow: 'hidden', marginBottom: 6 },
   agriRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 12, gap: 12 },
   agriRowIcon: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   agriRowLabel: { fontFamily: 'Inter_500Medium', fontSize: 11, flex: 1 },

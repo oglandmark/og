@@ -301,7 +301,7 @@ const styles = StyleSheet.create({
     width: 250,
     height: 250,
     borderRadius: 125,
-    backgroundColor: 'rgba(25,195,177,0.1)',
+    backgroundColor: 'rgba(51,153,255,0.14)',
   },
   goldGlow: {
     position: 'absolute',
@@ -310,7 +310,7 @@ const styles = StyleSheet.create({
     width: 220,
     height: 150,
     borderRadius: 110,
-    backgroundColor: 'rgba(242,184,75,0.12)',
+    backgroundColor: 'rgba(102,204,255,0.12)',
   },
   orbit: {
     position: 'absolute',

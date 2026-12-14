@@ -16,7 +16,7 @@ test('first launch routes through three category onboarding slides after the ani
   assert.match(onboarding, /key: 'agriculture'/);
 });
 
-test('onboarding uses the current navy, teal, and gold brand tokens', () => {
+test('onboarding uses the current blue brand tokens', () => {
   assert.match(onboarding, /colors\.splashNavy/);
   assert.match(onboarding, /colors\.splashWhite/);
   assert.match(onboarding, /colors\.teal/);

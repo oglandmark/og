@@ -53,6 +53,20 @@ test('mobile primary actions use branded blue with high-contrast white foregroun
   assert.match(polishedUiSource, /color:\s*colors\.primaryActionForeground/);
 });
 
+test('mobile theme uses the six colors from the supplied palette', () => {
+  assert.deepEqual(
+    [
+      colors.light.text,
+      colors.light.primary,
+      colors.light.action,
+      colors.light.primaryAction,
+      colors.light.actionSoft,
+      colors.light.splashMint,
+    ],
+    ['#001F3F', '#003366', '#0047AB', '#0066CC', '#3399FF', '#66CCFF'],
+  );
+});
+
 test('shared button controls use solid semantic colors without glass effects', () => {
   const glassSource = readFileSync(
     resolve(fileURLToPath(new URL('../components/glassControls.ts', import.meta.url))),
@@ -76,7 +90,7 @@ test('shared button controls use solid semantic colors without glass effects', (
   }
 });
 
-test('property card Call action uses the branded navy treatment', () => {
+test('property card Call action uses the branded blue treatment', () => {
   const propertyCardSource = readFileSync(
     resolve(fileURLToPath(new URL('../components/PropertyCard.tsx', import.meta.url))),
     'utf8',

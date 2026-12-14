@@ -1,5 +1,5 @@
 import { Feather } from '@expo/vector-icons';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
 import brandColors from '@/constants/colors';

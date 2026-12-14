@@ -10,7 +10,7 @@ import {
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
 import { Feather } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
 import brandColors from '@/constants/colors';
@@ -748,7 +748,7 @@ export default function ProjectDetailScreen() {
     {/* ── INLINE GALLERY MODAL ─────────────────────────────────────── */}
     <Modal visible={galleryOpen} transparent animationType="none" onRequestClose={() => setGalleryOpen(false)} statusBarTranslucent>
       <View style={{ flex: 1, backgroundColor: '#000000ee', justifyContent: 'center', alignItems: 'center' }}>
-        <Pressable style={[{ position: 'absolute', top: insets.top + 12, right: insets.right + 12, zIndex: 10, width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' }, glassControlStyle(colors, 'action')]} onPress={() => setGalleryOpen(false)}>
+        <Pressable style={[{ position: 'absolute', top: (Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top) + 12, right: insets.right + 12, zIndex: 10, width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' }, glassControlStyle(colors, 'action')]} onPress={() => setGalleryOpen(false)}>
           <Feather name="x" size={20} color="#ffffff" />
         </Pressable>
         <Image

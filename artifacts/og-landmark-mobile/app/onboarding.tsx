@@ -7,6 +7,7 @@ import {
   NativeScrollEvent,
   NativeSyntheticEvent,
   Alert,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -14,7 +15,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { OGLandmarkLogo } from '@/components/OGLandmarkLogo';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
@@ -69,7 +70,8 @@ export default function OnboardingScreen() {
   const [isCompleting, setIsCompleting] = useState(false);
   const isUrdu = lang === 'ur';
   const heroHeight = Math.min(Math.round(height * 0.53), 470);
-  const pageHeight = Math.max(height - insets.top, 620);
+  const topInset = Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top;
+  const pageHeight = Math.max(height - topInset, 620);
 
   const completeOnboarding = useCallback(async () => {
     if (isCompleting) return;
@@ -112,7 +114,7 @@ export default function OnboardingScreen() {
       : (isUrdu ? 'اگلا' : 'Continue');
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background, paddingTop: insets.top }]}>
+    <View style={[styles.root, { backgroundColor: colors.background, paddingTop: topInset }]}>
       <ScrollView
         ref={scrollRef}
         horizontal

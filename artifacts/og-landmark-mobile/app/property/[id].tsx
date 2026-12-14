@@ -9,7 +9,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { StaticMap } from '@/components/MapViewComponent';
 import { openDirections } from '@/lib/locationService';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { formatAreaDisplay, formatPrice, properties, propertyImages, apiPropertyToProperty } from '@/lib/properties';
 import { isDemoPropertyHidden } from '@/lib/demoPropertyVisibility';
 import { useDemoPropertyVisibility } from '@/context/DemoPropertyVisibilityContext';

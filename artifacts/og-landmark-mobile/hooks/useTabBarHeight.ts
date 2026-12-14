@@ -1,5 +1,5 @@
 import { Platform } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from './useAppSafeAreaInsets';
 
 /**
  * Height of the visible bottom tab bar (from _layout.tsx tabBarStyle).

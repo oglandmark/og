@@ -6,7 +6,7 @@ import {
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useTabBarHeight } from '@/hooks/useTabBarHeight';
 import { useFocusEffect, useRouter } from 'expo-router';
 // BlurView removed — crashes Android GPU

@@ -11,7 +11,7 @@ import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/compon
 import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 // BlurView removed — crashes Android GPU
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
 import brandColors from '@/constants/colors';

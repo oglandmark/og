@@ -4,6 +4,7 @@ import {
   Image,
   ImageSourcePropType,
   Modal,
+  Platform,
   Pressable,
   StyleSheet,
   useWindowDimensions,
@@ -11,7 +12,7 @@ import {
 } from 'react-native';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import { Feather } from '@expo/vector-icons';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
 import { propertyImages, Property } from '@/lib/properties';
@@ -76,7 +77,7 @@ export function PropertyGalleryModal({
           )}
         />
 
-        <View style={[styles.topBar, { top: insets.top + 12 }]}>
+        <View style={[styles.topBar, { top: (Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top) + 12 }]}>
           <Text style={[styles.counter, { color: colors.primaryForeground }]}>
             {currentIndex + 1} / {images.length}
           </Text>

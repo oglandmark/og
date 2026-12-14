@@ -103,7 +103,7 @@ test('map surfaces expose Map and Satellite modes without Street View', () => {
   assert.match(controlComponent, /label: 'Satellite'/);
   assert.match(exploreScreen, /FontAwesome5 name="map-marked-alt"/);
   assert.doesNotMatch(controlComponent, /Street View/);
-  assert.match(controlComponent, /backgroundColor: '#ffffff'/);
+  assert.match(controlComponent, /backgroundColor: colors\.glassCard/);
   assert.match(controlComponent, /icon: 'map-marked-alt'/);
   assert.match(controlComponent, /icon: 'satellite'/);
   assert.match(controlComponent, /backdropFilter: 'blur\(14px\)'/);

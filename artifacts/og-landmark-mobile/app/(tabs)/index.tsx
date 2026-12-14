@@ -9,7 +9,7 @@ import { setAudioModeAsync } from 'expo-audio';
 import { VideoView, useVideoPlayer, type VideoPlayer, type VideoSource } from 'expo-video';
 import { Image as ExpoImage } from 'expo-image';
 import { Feather, FontAwesome } from '@expo/vector-icons';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useTabBarHeight } from '@/hooks/useTabBarHeight';
 // BlurView removed — crashes Android GPU
 import { LinearGradient } from 'expo-linear-gradient';

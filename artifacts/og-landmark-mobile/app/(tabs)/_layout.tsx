@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Platform, StyleSheet, View, type ColorValue } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { Tabs, useRouter } from 'expo-router';
 import { BottomTabBar, type BottomTabBarProps } from 'expo-router/tabs';
 import { Feather } from '@expo/vector-icons';
@@ -37,13 +37,13 @@ function TabIcon({
   size,
 }: {
   name: React.ComponentProps<typeof Feather>['name'];
-  color: ColorValue;
+  color: string;
   size: number;
   focused: boolean;
 }) {
   return (
     <View style={styles.tabIconWrap}>
-      <Feather name={name} size={Math.min(size, 21)} color={color as string} />
+      <Feather name={name} size={Math.min(size, 21)} color={color} />
     </View>
   );
 }
@@ -217,13 +217,13 @@ export default function TabLayout() {
         title: navLabels.home || tr('tabHome'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.home || tr('tabHome')} color={color} focused={focused} />,
         href: isVisible('home', isBuyer) ? undefined : null,
-        tabBarIcon: ({ color, size, focused }) => <TabIcon name="home" color={color} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="home" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
       }} />
       <Tabs.Screen name="explore" options={{
         title: navLabels.explore || tr('tabExplore'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.explore || tr('tabExplore')} color={color} focused={focused} />,
         href: isVisible('explore', isBuyer) ? undefined : null,
-        tabBarIcon: ({ color, size, focused }) => <TabIcon name="search" color={color} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="search" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
       }} />
       <Tabs.Screen name="post-ad" options={{
         title: navLabels.postAd || tr('tabPostAd'),
@@ -242,7 +242,7 @@ export default function TabLayout() {
         title: navLabels.saved || tr('tabSaved'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.saved || tr('tabSaved')} color={color} focused={focused} />,
         href: isVisible('saved', isBuyer) ? undefined : null,
-        tabBarIcon: ({ color, size, focused }) => <TabIcon name="heart" color={color} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="heart" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
       }} />
 
       {/* ── PROFESSIONAL TABS ───────────── */}
@@ -250,31 +250,31 @@ export default function TabLayout() {
         title: navLabels.dashboard || tr('tabDashboard'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.dashboard || tr('tabDashboard')} color={color} focused={focused} />,
         href: isVisible('agentPortal', isProfessional) ? undefined : null,
-        tabBarIcon: ({ color, size, focused }) => <TabIcon name="bar-chart-2" color={color} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="bar-chart-2" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
       }} />
       <Tabs.Screen name="listings" options={{
         title: navLabels.listings || tr('tabListings'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.listings || tr('tabListings')} color={color} focused={focused} />,
         href: isVisible('agentPortal', isAgent) ? undefined : null,
-        tabBarIcon: ({ color, size, focused }) => <TabIcon name="home" color={color} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="home" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
       }} />
       <Tabs.Screen name="projects" options={{
         title: navLabels.projects || tr('tabProjects'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.projects || tr('tabProjects')} color={color} focused={focused} />,
         href: isVisible('developerPortal', isDeveloper) ? undefined : null,
-        tabBarIcon: ({ color, size, focused }) => <TabIcon name="layers" color={color} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="layers" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
       }} />
       <Tabs.Screen name="leads" options={{
         title: navLabels.leads || tr('tabLeads'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.leads || tr('tabLeads')} color={color} focused={focused} />,
         href: isVisible('agentPortal', isProfessional) ? undefined : null,
-        tabBarIcon: ({ color, size, focused }) => <TabIcon name="users" color={color} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="users" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
       }} />
       <Tabs.Screen name="messages" options={{
         title: navLabels.messages || tr('tabMessages'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.messages || tr('tabMessages')} color={color} focused={focused} />,
         href: isVisible('agentPortal', isProfessional) ? undefined : null,
-        tabBarIcon: ({ color, size, focused }) => <TabIcon name="message-circle" color={color} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="message-circle" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
       }} />
 
       {/* ── ALWAYS VISIBLE ──────────────── */}
@@ -284,7 +284,7 @@ export default function TabLayout() {
         title: navLabels.profile || tr('tabProfile'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.profile || tr('tabProfile')} color={color} focused={focused} />,
         href: visibility.profile === false ? null : undefined,
-        tabBarIcon: ({ color, size, focused }) => <TabIcon name="user" color={color} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="user" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
       }} />
       </Tabs>
       </ErrorBoundary>

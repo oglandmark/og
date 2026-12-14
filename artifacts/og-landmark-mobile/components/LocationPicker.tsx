@@ -25,7 +25,7 @@ import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/compon
 import { Feather } from '@expo/vector-icons';
 import type { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import brandColors from '@/constants/colors';
 import { InteractiveMap, StaticMap } from '@/components/MapViewComponent';
 import {
@@ -640,7 +640,7 @@ export function LocationPicker({
             onRequestClose={closeMap}
           >
           <View style={[lp.fullScreen, { backgroundColor: colors.background }]}>
-            <View style={[lp.fullHeader, { backgroundColor: colors.background, borderBottomColor: colors.border, paddingTop: insets.top + 8 }]}>
+            <View style={[lp.fullHeader, { backgroundColor: colors.background, borderBottomColor: colors.border, paddingTop: (Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top) + 8 }]}>
               <Pressable
                 testID="close-fullscreen-location-map"
                 onPress={closeMap}

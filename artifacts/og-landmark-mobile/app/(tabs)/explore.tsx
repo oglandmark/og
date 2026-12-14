@@ -16,6 +16,7 @@ import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useTabBarHeight } from '@/hooks/useTabBarHeight';
 // BlurView removed — crashes Android
 import { PropertyCard } from '@/components/PropertyCard';
+import { DemoPropertyShowcase } from '@/components/DemoPropertyShowcase';
 import { AnimatedReveal } from '@/components/AnimatedReveal';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
 import { glassControlStyle } from '@/components/glassControls';
@@ -1339,6 +1340,16 @@ export default function ExploreScreen() {
             {!isProjectsMode && viewMode === 'list' && recentlyViewed.length > 0 && !hasActiveFilters && !query && (
               <RecentlyViewedRow items={recentlyViewed} colors={colors} router={router} />
             )}
+            {!isProjectsMode
+              && viewMode === 'list'
+              && !hasActiveFilters
+              && !query.trim()
+              && filters.sortBy === 'recommended'
+              && !searchedPlace
+              && !mapAreaSearch
+              && !mapBoundsFilter && (
+                <DemoPropertyShowcase placement="explore" />
+              )}
           </>
         }
         removeClippedSubviews

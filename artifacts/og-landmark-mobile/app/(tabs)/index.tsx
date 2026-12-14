@@ -2054,6 +2054,7 @@ export default function HomeScreen() {
             tone={propertyError ? 'error' : 'neutral'}
           />
         )}
+        <DemoPropertyShowcase placement="featured" />
       </View>
 
       {/* ─── RECOMMENDED FOR YOU ─────────────────────────────────────────── */}
@@ -2095,6 +2096,7 @@ export default function HomeScreen() {
         <ScrollView horizontal showsHorizontalScrollIndicator={false} removeClippedSubviews contentContainerStyle={s.hRow}>
           {latestProps.map((p, i) => <PropertyCard key={`latest-${p.id}-${i}`} property={p} videoVisitPlacement="featured-row" />)}
         </ScrollView>
+        <DemoPropertyShowcase placement="latest" />
       </AnimatedReveal>
 
       {/* ─── PREMIUM PROJECTS ────────────────────────────────────────────── */}
@@ -2158,8 +2160,6 @@ export default function HomeScreen() {
           </ScrollView>
         </AnimatedReveal>
       )}
-
-      <DemoPropertyShowcase />
 
       {/* ─── VERIFIED AGENTS ─────────────────────────────────────────────── */}
       <AnimatedReveal delay={260}>

@@ -15,7 +15,7 @@ const DEMO_EXAMPLES = [
     location: 'Illustrative location · Okara',
     size: '5 Marla',
     price: 'PKR 82 Lac',
-    image: require('@/assets/images/property-1.jpg'),
+    image: require('@/assets/images/demo-house-generated.jpg'),
   },
   {
     id: 'apartments',
@@ -24,7 +24,7 @@ const DEMO_EXAMPLES = [
     location: 'Illustrative location · Lahore',
     size: '2 Beds · 1,050 sq ft',
     price: 'PKR 1.25 Cr',
-    image: require('@/assets/images/property-2.jpg'),
+    image: require('@/assets/images/demo-apartment-generated.jpg'),
   },
   {
     id: 'plots',
@@ -33,7 +33,7 @@ const DEMO_EXAMPLES = [
     location: 'Illustrative location · Okara',
     size: '10 Marla',
     price: 'PKR 34 Lac',
-    image: require('@/assets/images/banner-categories/plots.jpg'),
+    image: require('@/assets/images/demo-plot-generated.jpg'),
   },
   {
     id: 'commercial',
@@ -42,7 +42,7 @@ const DEMO_EXAMPLES = [
     location: 'Illustrative location · Okara',
     size: '4 Marla',
     price: 'PKR 1.10 Cr',
-    image: require('@/assets/images/banner-categories/commercial.jpg'),
+    image: require('@/assets/images/demo-commercial-generated.jpg'),
   },
   {
     id: 'agriculture',
@@ -51,7 +51,7 @@ const DEMO_EXAMPLES = [
     location: 'Illustrative location · Punjab',
     size: '12 Acres',
     price: 'PKR 4.8 Cr',
-    image: require('@/assets/images/banner-categories/agriculture.jpg'),
+    image: require('@/assets/images/demo-agriculture-generated.jpg'),
   },
   {
     id: 'farmhouses',
@@ -60,7 +60,7 @@ const DEMO_EXAMPLES = [
     location: 'Illustrative location · Okara',
     size: '1 Kanal',
     price: 'PKR 3.6 Cr',
-    image: require('@/assets/images/property-3.jpg'),
+    image: require('@/assets/images/demo-farmhouse-generated.jpg'),
   },
   {
     id: 'industrial',
@@ -69,7 +69,7 @@ const DEMO_EXAMPLES = [
     location: 'Illustrative industrial area · Okara',
     size: '8,000 sq ft',
     price: 'PKR 5.9 Cr',
-    image: require('@/assets/images/property-4.jpg'),
+    image: require('@/assets/images/demo-industrial-generated.jpg'),
   },
   {
     id: 'projects',
@@ -78,22 +78,38 @@ const DEMO_EXAMPLES = [
     location: 'Illustrative location · Okara',
     size: 'Project preview',
     price: 'From PKR 45 Lac',
-    image: require('@/assets/images/banner-categories/projects.jpg'),
+    image: require('@/assets/images/demo-project-generated.jpg'),
   },
 ] as const;
 
-export function DemoPropertyShowcase() {
+type DemoShowcasePlacement = 'featured' | 'latest' | 'explore';
+
+const PLACEMENT_IDS: Record<DemoShowcasePlacement, readonly string[]> = {
+  featured: ['houses', 'apartments', 'plots', 'commercial'],
+  latest: ['agriculture', 'farmhouses', 'industrial', 'projects'],
+  explore: DEMO_EXAMPLES.map((example) => example.id),
+};
+
+const PLACEMENT_COPY: Record<DemoShowcasePlacement, { title: string; count: string }> = {
+  featured: { title: 'Featured examples · not listings', count: '4' },
+  latest: { title: 'Latest examples · not listings', count: '4' },
+  explore: { title: 'Sample property categories', count: '8' },
+};
+
+export function DemoPropertyShowcase({ placement = 'explore' }: { placement?: DemoShowcasePlacement }) {
   const colors = useColors();
+  const examples = DEMO_EXAMPLES.filter((example) => PLACEMENT_IDS[placement].includes(example.id));
+  const copy = PLACEMENT_COPY[placement];
 
   return (
-    <View style={styles.section} testID="demo-property-showcase">
+    <View style={styles.section} testID={`demo-property-showcase-${placement}`}>
       <View style={styles.heading}>
         <View style={styles.headingCopy}>
-          <Text style={[styles.eyebrow, { color: colors.primary }]}>DEMO PREVIEW</Text>
-          <Text style={[styles.title, { color: colors.foreground }]}>Sample property categories</Text>
+          <Text style={[styles.eyebrow, { color: colors.primary }]}>DEMO PREVIEW · FICTIONAL</Text>
+          <Text style={[styles.title, { color: colors.foreground }]}>{copy.title}</Text>
         </View>
         <View style={[styles.countBadge, { backgroundColor: colors.selectionBackground }]}>
-          <Text style={[styles.countText, { color: colors.selectionForeground }]}>8</Text>
+          <Text style={[styles.countText, { color: colors.selectionForeground }]}>{copy.count}</Text>
         </View>
       </View>
 
@@ -110,7 +126,7 @@ export function DemoPropertyShowcase() {
         contentContainerStyle={styles.cards}
         accessibilityLabel="Demo property examples by category"
       >
-        {DEMO_EXAMPLES.map((example) => (
+        {examples.map((example) => (
           <View
             key={example.id}
             testID={`demo-property-${example.id}`}

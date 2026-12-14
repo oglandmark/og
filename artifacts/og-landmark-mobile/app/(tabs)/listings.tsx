@@ -215,8 +215,8 @@ export default function ListingsScreen() {
                 {tabLabels[t]}
               </Text>
               {tabCounts[t] != null && tabCounts[t]! > 0 && (
-                <View style={[lc.tabBadge, { backgroundColor: activeTab === t ? '#ffffff33' : colors.border }]}>
-                  <Text style={[lc.tabBadgeText, { color: activeTab === t ? '#ffffff' : colors.mutedForeground }]}>
+                <View style={[lc.tabBadge, { backgroundColor: activeTab === t ? colors.selectionForeground : colors.border }]}>
+                  <Text style={[lc.tabBadgeText, { color: activeTab === t ? colors.primaryForeground : colors.mutedForeground }]}>
                     {tabCounts[t]}
                   </Text>
                 </View>

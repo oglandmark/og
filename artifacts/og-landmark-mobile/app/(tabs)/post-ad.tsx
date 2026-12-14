@@ -497,7 +497,7 @@ function AgentForm({ colors, topInset, user, router }: any) {
                   {AGRI_SIZE_UNITS.map((u) => (
                     <Pressable key={u} onPress={() => setAgriUnit(u)}
                       style={[styles.unitChip, glassControlStyle(colors, agriUnit === u ? 'selected' : 'secondary')]}>
-                      <Text style={[styles.unitChipText, { color: agriUnit === u ? colors.teal : colors.mutedForeground }]}>{u}</Text>
+                      <Text style={[styles.unitChipText, { color: agriUnit === u ? colors.selectionForeground : colors.mutedForeground }]}>{u}</Text>
                     </Pressable>
                   ))}
                 </View>
@@ -533,8 +533,8 @@ function AgentForm({ colors, topInset, user, router }: any) {
                   return (
                     <Pressable key={s.key} onPress={() => setSoilType(s.key)}
                       style={[styles.soilCard, glassControlStyle(colors, sel ? 'selected' : 'secondary')]}>
-                      <Text style={[styles.soilName, { color: sel ? colors.teal : colors.foreground }]}>{s.key}</Text>
-                      <Text style={[styles.soilDesc, { color: sel ? colors.teal : colors.mutedForeground }]}>{s.desc}</Text>
+                      <Text style={[styles.soilName, { color: sel ? colors.selectionForeground : colors.foreground }]}>{s.key}</Text>
+                      <Text style={[styles.soilDesc, { color: sel ? colors.selectionForeground : colors.mutedForeground }]}>{s.desc}</Text>
                       {sel && <View style={styles.soilCheck}><Feather name="check" size={10} color={colors.teal} /></View>}
                     </Pressable>
                   );
@@ -551,7 +551,7 @@ function AgentForm({ colors, topInset, user, router }: any) {
                   return (
                     <Pressable key={c} onPress={() => setMainCrop(c)}
                       style={[styles.cropChip, glassControlStyle(colors, sel ? 'selected' : 'secondary')]}>
-                      <Text style={[styles.cropChipText, { color: sel ? '#ffffff' : colors.mutedForeground }]}>{c}</Text>
+                      <Text style={[styles.cropChipText, { color: sel ? colors.selectionForeground : colors.mutedForeground }]}>{c}</Text>
                     </Pressable>
                   );
                 })}
@@ -567,7 +567,7 @@ function AgentForm({ colors, topInset, user, router }: any) {
                 {okaraDistrict.tehsils.map((t) => (
                   <Pressable key={t} onPress={() => setTehsil(t)}
                     style={[styles.tehsilChip, glassControlStyle(colors, tehsil === t ? 'selected' : 'secondary')]}>
-                    <Text style={[styles.tehsilChipText, { color: tehsil === t ? colors.teal : colors.mutedForeground }]}>{t}</Text>
+                    <Text style={[styles.tehsilChipText, { color: tehsil === t ? colors.selectionForeground : colors.mutedForeground }]}>{t}</Text>
                   </Pressable>
                 ))}
               </View>

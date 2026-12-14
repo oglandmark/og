@@ -172,7 +172,7 @@ export default function FindAgentScreen() {
             {verifiedOnly && <Feather name="check" size={9} color="#ffffff" />}
           </View>
           <Feather name="check-circle" size={14} color={verifiedOnly ? colors.teal : colors.mutedForeground} />
-          <Text style={[st.verifiedToggleText, { color: verifiedOnly ? colors.teal : colors.mutedForeground }]}>
+          <Text style={[st.verifiedToggleText, { color: verifiedOnly ? colors.selectionForeground : colors.mutedForeground }]}>
             Verified agents only
           </Text>
         </Pressable>

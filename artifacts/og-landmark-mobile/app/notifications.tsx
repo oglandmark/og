@@ -149,7 +149,7 @@ export default function NotificationsScreen() {
               onPress={() => handleFilter(entry.key)}
               style={[styles.filter, glassControlStyle(colors, filter === entry.key ? 'selected' : 'secondary')]}
             >
-              <Text style={[styles.filterText, { color: filter === entry.key ? colors.actionForeground : colors.mutedForeground }]}>
+              <Text style={[styles.filterText, { color: filter === entry.key ? colors.selectionForeground : colors.mutedForeground }]}>
                 {entry.label}
               </Text>
             </Pressable>

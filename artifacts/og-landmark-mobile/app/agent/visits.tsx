@@ -354,8 +354,8 @@ export default function AgentVisitsScreen() {
                 style={[sc.tabPill, glassControlStyle(colors, tab === t ? 'selected' : 'secondary')]}>
                 <Text style={[sc.tabText, { color: tab === t ? colors.selectionForeground : colors.mutedForeground }]}>{t}</Text>
                 {tabCounts[t] > 0 && (
-                  <View style={[sc.tabBadge, { backgroundColor: tab === t ? '#ffffff33' : colors.border }]}>
-                    <Text style={[sc.tabBadgeText, { color: tab === t ? '#ffffff' : colors.mutedForeground }]}>{tabCounts[t]}</Text>
+                  <View style={[sc.tabBadge, { backgroundColor: tab === t ? colors.selectionForeground : colors.border }]}>
+                    <Text style={[sc.tabBadgeText, { color: tab === t ? colors.primaryForeground : colors.mutedForeground }]}>{tabCounts[t]}</Text>
                   </View>
                 )}
               </Pressable>

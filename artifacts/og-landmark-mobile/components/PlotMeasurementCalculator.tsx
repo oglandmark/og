@@ -8,6 +8,7 @@ import Svg, { Circle, Line, Polygon, Text as SvgText } from 'react-native-svg';
 import { useAuth } from '@/context/AuthContext';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import {
   CALC_FIELDS, type CalcCorners, type CalcMode, type CalcResult, type CalcUnit,
   computePlotArea,
@@ -337,8 +338,8 @@ export function PlotMeasurementCalculator({
       </View>
 
       <Modal visible={saveModalOpen} transparent animationType="none" onRequestClose={() => setSaveModalOpen(false)}>
-        <View style={styles.modalBackdrop}>
-          <View style={[styles.modalCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={[styles.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
+          <PopupGlassSurface colors={colors} style={styles.modalCard} radius={20}>
             <Text style={[styles.modalTitle, { color: colors.foreground }]}>Save measurement</Text>
             <Text style={[styles.modalSub, { color: colors.mutedForeground }]}>Give this plot a name so you can reopen it later.</Text>
             <NativeTextInput autoFocus value={saveName} onChangeText={setSaveName} placeholder="e.g. House plot - DHA"
@@ -347,7 +348,7 @@ export function PlotMeasurementCalculator({
               <Pressable onPress={() => setSaveModalOpen(false)} style={[styles.secondaryButton, { ...glassControlStyle(colors, 'secondary'), flex: 1 }]}><Text style={[styles.buttonText, { color: colors.mutedForeground }]}>Cancel</Text></Pressable>
               <Pressable onPress={confirmSave} style={[styles.primaryButton, { ...glassControlStyle(colors, 'gold'), flex: 1 }]}><Text style={[styles.buttonText, { color: colors.primaryActionForeground }]}>Save</Text></Pressable>
             </View>
-          </View>
+          </PopupGlassSurface>
         </View>
       </Modal>
     </View>
@@ -409,7 +410,7 @@ const styles = StyleSheet.create({
   historyItem: { flexDirection: 'row', alignItems: 'center', borderTopWidth: 1, paddingVertical: 9, marginTop: 6 },
   historyName: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
   historyMeta: { fontFamily: 'Inter_400Regular', fontSize: 9, marginTop: 3 },
-  modalBackdrop: { flex: 1, justifyContent: 'center', padding: 20, backgroundColor: '#00000088' },
+  modalBackdrop: { flex: 1, justifyContent: 'center', padding: 20 },
   modalCard: { borderRadius: 20, padding: 18, gap: 10 },
   modalTitle: { fontFamily: 'Inter_700Bold', fontSize: 18 },
   modalSub: { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16 },

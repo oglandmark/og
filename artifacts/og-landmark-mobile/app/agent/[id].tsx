@@ -12,6 +12,7 @@ import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import brandColors from '@/constants/colors';
 import { useAuth } from '@/context/AuthContext';
 import { apiAgentToSample, SampleAgent } from '@/lib/agentsData';
@@ -69,9 +70,9 @@ function ContactModal({
   if (!visible) return null;
   return (
     <Modal visible={visible} transparent animationType="none" onRequestClose={handleClose} statusBarTranslucent>
-      <View style={cm.overlay}>
+      <View style={[cm.overlay, { backgroundColor: popupScrimColor(colors) }]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
-        <View style={[cm.sheet, { backgroundColor: colors.card, paddingBottom: insets.bottom + 16 }]}>
+        <PopupGlassSurface colors={colors} style={[cm.sheet, { paddingBottom: insets.bottom + 16 }]} radius={26}>
           <View style={[cm.handle, { backgroundColor: colors.border }]} />
           {sent ? (
             <View style={cm.successWrap}>
@@ -122,14 +123,14 @@ function ContactModal({
               </View>
             </>
           )}
-        </View>
+        </PopupGlassSurface>
       </View>
     </Modal>
   );
 }
 
 const cm = StyleSheet.create({
-  overlay:    { flex: 1, justifyContent: 'flex-end', backgroundColor: '#001F3FAA' },
+  overlay:    { flex: 1, justifyContent: 'flex-end' },
   sheet:      { borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingTop: 10, paddingHorizontal: 18 },
   handle:     { width: 40, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 18 },
   header:     { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 },

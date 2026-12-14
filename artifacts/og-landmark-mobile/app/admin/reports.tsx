@@ -91,7 +91,7 @@ export default function AdminReportsScreen() {
                    glassControlStyle(colors, selected ? 'selected' : 'secondary'),
                 ]}
               >
-                <Text style={{ color: selected ? colors.actionForeground : colors.foreground, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
+                <Text style={{ color: selected ? colors.selectionForeground : colors.foreground, fontSize: 12, fontFamily: 'Inter_600SemiBold' }}>
                   {item}
                 </Text>
               </Pressable>

@@ -19,6 +19,7 @@ import { PropertyCard } from '@/components/PropertyCard';
 import { AnimatedReveal } from '@/components/AnimatedReveal';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
 import { glassControlStyle } from '@/components/glassControls';
+import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import { properties, apiPropertyToProperty } from '@/lib/properties';
 import {
   filterDeletedDemoProjects,
@@ -1556,9 +1557,9 @@ export default function ExploreScreen() {
 
       {/* ── Save Search modal ── */}
       <Modal visible={saveModalOpen} transparent animationType="none" onRequestClose={() => setSaveModalOpen(false)}>
-        <View style={ex.modalBackdrop}>
+        <View style={[ex.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
           <Pressable style={StyleSheet.absoluteFill} onPress={() => setSaveModalOpen(false)} />
-          <View style={[ex.saveModal, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <PopupGlassSurface colors={colors} style={ex.saveModal} radius={20}>
             <Text style={[ex.saveModalTitle, { color: colors.foreground }]}>Save Search</Text>
             <Text style={[ex.saveModalSub, { color: colors.mutedForeground }]}>Name this search to find it later in your profile.</Text>
             <View style={[ex.saveModalInput, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
@@ -1581,7 +1582,7 @@ export default function ExploreScreen() {
                 <Text style={[ex.saveModalConfirmText, { color: colors.primaryActionForeground }]}>Save</Text>
               </Pressable>
             </View>
-          </View>
+          </PopupGlassSurface>
         </View>
       </Modal>
     </View>
@@ -1612,9 +1613,9 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
 
   return (
     <Modal visible={open} animationType="none" transparent onRequestClose={onClose}>
-      <View style={fs.root}>
+      <View style={[fs.root, { backgroundColor: popupScrimColor(colors) }]}>
         <Pressable style={fs.backdrop} onPress={onClose} />
-        <View style={[fs.sheet, { backgroundColor: colors.background, borderColor: colors.border }]}>
+        <PopupGlassSurface colors={colors} style={fs.sheet} radius={28}>
           <View style={fs.handle} />
           {/* Header */}
           <View style={fs.header}>
@@ -1873,7 +1874,7 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
             </Text>
             <Feather name="arrow-right" size={16} color={draftResultCount > 0 ? colors.primaryActionForeground : colors.mutedForeground} />
           </Pressable>
-        </View>
+        </PopupGlassSurface>
       </View>
     </Modal>
   );
@@ -2262,7 +2263,7 @@ const ex = StyleSheet.create({
   paginationEllipsis:{ width: 24, height: 46, alignItems: 'center', justifyContent: 'center' },
   paginationEllipsisText:{ fontFamily: 'Inter_700Bold', fontSize: 15 },
   // Save modal
-  modalBackdrop:   { flex: 1, backgroundColor: '#001F3F66', justifyContent: 'center', alignItems: 'center', paddingHorizontal: 28 },
+  modalBackdrop:   { flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 28 },
   saveModal:       { width: '100%', borderRadius: 20, borderWidth: 1, padding: 24 },
   saveModalTitle:  { fontFamily: 'Inter_700Bold', fontSize: 18, marginBottom: 6 },
   saveModalSub:    { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, marginBottom: 18 },
@@ -2276,7 +2277,7 @@ const ex = StyleSheet.create({
 });
 
 const fs = StyleSheet.create({
-  root:          { flex: 1, justifyContent: 'flex-end', backgroundColor: '#001F3F66' },
+  root:          { flex: 1, justifyContent: 'flex-end' },
   backdrop:      { ...StyleSheet.absoluteFill },
   sheet:         { maxHeight: '92%', borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 20, paddingTop: 10, paddingBottom: 24 },
   handle:        { alignSelf: 'center', width: 42, height: 4, borderRadius: 2, backgroundColor: brandColors.light.gold, opacity: 0.7, marginBottom: 18 },

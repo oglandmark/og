@@ -185,7 +185,7 @@ export default function AnalyticsScreen() {
           {(['7d', '30d', '90d', '6m'] as Period[]).map((p) => (
             <Pressable key={p} onPress={() => setPeriod(p)}
               style={[st.periodBtn, glassControlStyle(colors, period === p ? 'selected' : 'secondary')]}>
-              <Text style={[st.periodBtnText, { color: period === p ? colors.actionForeground : colors.mutedForeground }]}>
+              <Text style={[st.periodBtnText, { color: period === p ? colors.selectionForeground : colors.mutedForeground }]}>
                 {PERIOD_LABELS[p]}
               </Text>
             </Pressable>

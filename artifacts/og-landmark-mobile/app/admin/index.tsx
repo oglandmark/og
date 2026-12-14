@@ -14,6 +14,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useColors } from '@/hooks/useColors';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
 import { glassControlStyle } from '@/components/glassControls';
+import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import brandColors from '@/constants/colors';
 import {
   getAdminStats, AdminStats,
@@ -235,8 +236,8 @@ export default function AdminDashboard() {
         animationType="fade"
         onRequestClose={() => { if (!rejecting) setRejectingProperty(null); }}
       >
-        <View style={s.modalBackdrop}>
-          <View style={[s.rejectSheet, { backgroundColor: colors.background }]}>
+        <View style={[s.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
+          <PopupGlassSurface colors={colors} style={s.rejectSheet} radius={18}>
             <Text style={[s.modalTitle, { color: colors.foreground }]}>Reject Listing</Text>
             <Text style={[s.modalSub, { color: colors.mutedForeground }]} numberOfLines={2}>
               {rejectingProperty?.title}
@@ -268,7 +269,7 @@ export default function AdminDashboard() {
                 <Text style={s.modalRejectText}>{rejecting ? 'Rejecting…' : 'Reject Listing'}</Text>
               </Pressable>
             </View>
-          </View>
+          </PopupGlassSurface>
         </View>
       </Modal>
     </View>
@@ -302,7 +303,7 @@ const s = StyleSheet.create({
   approveBtn:   { width: 32, height: 32, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   viewAll:      { margin: 16, borderRadius: 12, borderWidth: 1, padding: 13, alignItems: 'center' },
   viewAllText:  { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  modalBackdrop: { flex: 1, backgroundColor: 'rgba(5,14,24,0.72)', justifyContent: 'center', padding: 20 },
+  modalBackdrop: { flex: 1, justifyContent: 'center', padding: 20 },
   rejectSheet: { borderRadius: 18, padding: 18 },
   modalTitle: { fontFamily: 'Inter_700Bold', fontSize: 17 },
   modalSub: { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 4 },

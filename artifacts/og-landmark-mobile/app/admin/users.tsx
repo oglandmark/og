@@ -14,6 +14,7 @@ import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
 import { glassControlStyle } from '@/components/glassControls';
+import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import brandColors from '@/constants/colors';
 import { KeyboardAwareScrollViewCompat } from '@/components/KeyboardAwareScrollViewCompat';
 import {
@@ -283,7 +284,7 @@ export default function AdminUsers() {
                  glassControlStyle(colors, selected ? 'selected' : 'secondary'),
               ]}
             >
-              <Text style={[s.filterText, { color: selected ? colors.actionForeground : colors.mutedForeground }]}>
+              <Text style={[s.filterText, { color: selected ? colors.selectionForeground : colors.mutedForeground }]}>
                 {option.label}
               </Text>
             </Pressable>
@@ -333,8 +334,8 @@ export default function AdminUsers() {
         />
       )}
       <Modal visible={editorOpen} transparent animationType="slide" onRequestClose={() => { if (!savingUser) setEditorOpen(false); }}>
-        <View style={s.modalBackdrop}>
-          <View style={[s.editorSheet, { backgroundColor: colors.background }]}>
+        <View style={[s.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
+          <PopupGlassSurface colors={colors} style={s.editorSheet} radius={22}>
             <View style={s.editorHeader}>
               <View>
                 <Text style={[s.headerTitle, { color: colors.foreground }]}>{editingUser ? 'Edit account' : 'Create account'}</Text>
@@ -382,7 +383,7 @@ export default function AdminUsers() {
                 {savingUser ? <ActivityIndicator color={colors.actionForeground} /> : <Text style={{ color: colors.actionForeground, fontWeight: '800' }}>{editingUser ? 'Save account' : 'Create account'}</Text>}
               </Pressable>
             </KeyboardAwareScrollViewCompat>
-          </View>
+          </PopupGlassSurface>
         </View>
       </Modal>
     </View>
@@ -416,7 +417,7 @@ const s = StyleSheet.create({
   errorText:   { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center' },
   retryButton: { borderRadius: 9, paddingHorizontal: 16, paddingVertical: 10 },
   addButton: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 11, minHeight: 36, borderRadius: 10 },
-  modalBackdrop: { flex: 1, backgroundColor: 'rgba(5,14,24,0.72)', justifyContent: 'flex-end' },
+  modalBackdrop: { flex: 1, justifyContent: 'flex-end' },
   editorSheet: { maxHeight: '92%', borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingTop: 20 },
   editorHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 20, paddingBottom: 14 },
   formContent: { paddingHorizontal: 20, paddingBottom: 30, gap: 12 },

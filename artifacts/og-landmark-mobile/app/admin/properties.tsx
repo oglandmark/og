@@ -14,6 +14,7 @@ import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
 import { glassControlStyle } from '@/components/glassControls';
+import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import brandColors from '@/constants/colors';
 import { LocationPicker } from '@/components/LocationPicker';
 import { openGoogleMaps, type LocationData } from '@/lib/locationService';
@@ -524,8 +525,8 @@ export default function AdminProperties() {
       )}
 
       <Modal visible={!!editingProperty} transparent animationType="none" onRequestClose={() => closeLocationEdit()}>
-        <View style={s.modalBackdrop}>
-          <View style={[s.modalSheet, { backgroundColor: colors.background, paddingBottom: Platform.OS === 'ios' ? 28 : 18 }]}>
+        <View style={[s.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
+          <PopupGlassSurface colors={colors} style={[s.modalSheet, { paddingBottom: Platform.OS === 'ios' ? 28 : 18 }]} radius={22}>
             <View style={[s.modalHeader, { borderBottomColor: colors.border }]}>
               <View style={{ flex: 1 }}>
                 <Text style={[s.modalTitle, { color: colors.foreground }]}>Edit Property Location</Text>
@@ -579,7 +580,7 @@ export default function AdminProperties() {
                 <Text style={[s.modalSaveText, { color: colors.primaryActionForeground }]}>{savingLocation ? 'Saving…' : 'Save Location'}</Text>
               </Pressable>
             </View>
-          </View>
+          </PopupGlassSurface>
         </View>
       </Modal>
 
@@ -589,8 +590,8 @@ export default function AdminProperties() {
         animationType="fade"
         onRequestClose={() => { if (!rejecting) setRejectingProperty(null); }}
       >
-        <View style={s.modalBackdrop}>
-          <View style={[s.rejectSheet, { backgroundColor: colors.background }]}>
+        <View style={[s.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
+          <PopupGlassSurface colors={colors} style={s.rejectSheet} radius={20}>
             <Text style={[s.modalTitle, { color: colors.foreground }]}>{reviewDecision === 'request_changes' ? 'Request Listing Changes' : 'Reject Listing'}</Text>
             <Text style={[s.modalSub, { color: colors.mutedForeground }]}>
               {rejectingProperty?.title}
@@ -622,7 +623,7 @@ export default function AdminProperties() {
                 <Text style={[s.modalSaveText, { color: '#fff' }]}>{rejecting ? 'Saving…' : reviewDecision === 'request_changes' ? 'Send correction request' : 'Reject Listing'}</Text>
               </Pressable>
             </View>
-          </View>
+          </PopupGlassSurface>
         </View>
       </Modal>
 
@@ -632,8 +633,8 @@ export default function AdminProperties() {
         animationType="slide"
         onRequestClose={() => setReviewingProperty(null)}
       >
-        <View style={s.modalBackdrop}>
-          <View style={[s.reviewSheet, { backgroundColor: colors.background }]}>
+        <View style={[s.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
+          <PopupGlassSurface colors={colors} style={s.reviewSheet} radius={22}>
             <View style={[s.modalHeader, { borderBottomColor: colors.border }]}>
               <View style={{ flex: 1 }}>
                 <Text style={[s.modalTitle, { color: colors.foreground }]}>Listing Review</Text>
@@ -704,7 +705,7 @@ export default function AdminProperties() {
                 </Text>
               </ScrollView>
             ) : null}
-          </View>
+          </PopupGlassSurface>
         </View>
       </Modal>
     </View>

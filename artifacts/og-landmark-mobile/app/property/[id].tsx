@@ -16,6 +16,7 @@ import { useDemoPropertyVisibility } from '@/context/DemoPropertyVisibilityConte
 import { getProperty, incrementView, submitInquiry, bookAppointment, type ApiProperty } from '@/lib/api';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import brandColors from '@/constants/colors';
 import { useAuth } from '@/context/AuthContext';
 import { useSaved } from '@/context/SavedContext';
@@ -200,9 +201,9 @@ function InquiryModal({
 
   return (
     <Modal visible={visible} transparent animationType="none" onRequestClose={handleClose} statusBarTranslucent>
-      <View style={iq.overlay}>
+      <View style={[iq.overlay, { backgroundColor: popupScrimColor(colors) }]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
-        <View style={[iq.sheet, { backgroundColor: colors.card, paddingBottom: insets.bottom + 16 }]}>
+        <PopupGlassSurface colors={colors} style={[iq.sheet, { paddingBottom: insets.bottom + 16 }]} radius={26}>
           <View style={[iq.handle, { backgroundColor: colors.border }]} />
 
           {sent ? (
@@ -366,7 +367,7 @@ function InquiryModal({
               </View>
             </ScrollView>
           )}
-        </View>
+        </PopupGlassSurface>
       </View>
     </Modal>
   );
@@ -432,9 +433,9 @@ function AppointmentModal({
 
   return (
     <Modal visible={visible} transparent animationType="none" onRequestClose={handleClose} statusBarTranslucent>
-      <View style={iq.overlay}>
+      <View style={[iq.overlay, { backgroundColor: popupScrimColor(colors) }]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
-        <View style={[iq.sheet, { backgroundColor: colors.card, paddingBottom: insets.bottom + 16 }]}>
+        <PopupGlassSurface colors={colors} style={[iq.sheet, { paddingBottom: insets.bottom + 16 }]} radius={26}>
           <View style={[iq.handle, { backgroundColor: colors.border }]} />
 
           {booked ? (
@@ -550,13 +551,13 @@ function AppointmentModal({
               </Pressable>
             </>
           )}
-        </View>
+        </PopupGlassSurface>
       </View>
     </Modal>
   );
 }
 const iq = StyleSheet.create({
-  overlay:         { flex: 1, justifyContent: 'flex-end', backgroundColor: '#001F3FAA' },
+  overlay:         { flex: 1, justifyContent: 'flex-end' },
   sheet:           { borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingTop: 10, paddingHorizontal: 18, maxHeight: '90%' },
   handle:          { width: 40, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 18 },
   header:          { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 16, gap: 10 },
@@ -1291,8 +1292,8 @@ function PropertyDetailMap({
               { ...glassControlStyle(colors, 'selected'), flex: 1, opacity: pressed ? 0.72 : 1 },
             ]}
           >
-            <Feather name="navigation" size={13} color={colors.teal} />
-            <Text style={[styles.detailMapActionText, { color: colors.teal }]}>Get Directions</Text>
+            <Feather name="navigation" size={13} color={colors.selectionForeground} />
+            <Text style={[styles.detailMapActionText, { color: colors.selectionForeground }]}>Get Directions</Text>
           </Pressable>
         </View>
       )}

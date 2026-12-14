@@ -675,7 +675,7 @@ export function LocationPicker({
                 </View>
               </View>
 
-              <View style={[lp.selectedCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+              <View style={[lp.selectedCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
                 <View style={{ flex: 1 }}>
                   <Text style={[lp.selectedCardEyebrow, { color: colors.mutedForeground }]}>Selected Location</Text>
                   <Text style={[lp.selectedCardTitle, { color: colors.foreground }]} numberOfLines={1}>

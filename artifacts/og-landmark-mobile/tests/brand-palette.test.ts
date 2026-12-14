@@ -17,6 +17,30 @@ const homeBannerSource = readFileSync(
   resolve(fileURLToPath(new URL('../components/HomeCategoryBannerCarousel.tsx', import.meta.url))),
   'utf8',
 );
+const postAdSource = readFileSync(
+  resolve(fileURLToPath(new URL('../app/(tabs)/post-ad.tsx', import.meta.url))),
+  'utf8',
+);
+const agentFindSource = readFileSync(
+  resolve(fileURLToPath(new URL('../app/agent/find.tsx', import.meta.url))),
+  'utf8',
+);
+const agentVisitsSource = readFileSync(
+  resolve(fileURLToPath(new URL('../app/agent/visits.tsx', import.meta.url))),
+  'utf8',
+);
+const listingsSource = readFileSync(
+  resolve(fileURLToPath(new URL('../app/(tabs)/listings.tsx', import.meta.url))),
+  'utf8',
+);
+const developerProjectSource = readFileSync(
+  resolve(fileURLToPath(new URL('../app/developer/create-project.tsx', import.meta.url))),
+  'utf8',
+);
+const propertyDetailSource = readFileSync(
+  resolve(fileURLToPath(new URL('../app/property/[id].tsx', import.meta.url))),
+  'utf8',
+);
 const glassCoverageSources = [
   '../app/admin/banners.tsx',
   '../app/admin/index.tsx',
@@ -132,4 +156,22 @@ test('compatibility highlight aliases resolve to the blue brand palette', () => 
   assert.equal(colors.light.gold, '#0066CC');
   assert.equal(colors.light.goldForeground, '#FFFFFF');
   assert.equal(colors.light.splashGold, '#66CCFF');
+});
+
+test('selected mobile choices keep dark labels on light surfaces and clear switch states', () => {
+  assert.match(postAdSource, /agriUnit === u \? colors\.selectionForeground/);
+  assert.match(postAdSource, /sel \? colors\.selectionForeground : colors\.foreground/);
+  assert.match(postAdSource, /sel \? colors\.selectionForeground : colors\.mutedForeground/);
+  assert.match(postAdSource, /tehsil === t \? colors\.selectionForeground/);
+  assert.doesNotMatch(postAdSource, /sel \? '#ffffff'/);
+  assert.match(agentFindSource, /verifiedOnly \? colors\.selectionForeground/);
+  assert.match(agentVisitsSource, /tab === t \? colors\.selectionForeground : colors\.border/);
+  assert.match(agentVisitsSource, /tab === t \? colors\.primaryForeground : colors\.mutedForeground/);
+  assert.match(listingsSource, /activeTab === t \? colors\.selectionForeground : colors\.border/);
+  assert.match(listingsSource, /activeTab === t \? colors\.primaryForeground : colors\.mutedForeground/);
+  assert.match(developerProjectSource, /glassControlStyle\(colors,\s*value \? 'action' : 'secondary'\)/);
+  assert.match(
+    propertyDetailSource,
+    /<Text style=\{\[styles\.detailMapActionText,\s*\{\s*color:\s*colors\.selectionForeground\s*\}\]\}>Get Directions<\/Text>/,
+  );
 });

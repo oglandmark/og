@@ -19,6 +19,7 @@ import { KeyboardAwareScrollViewCompat } from '@/components/KeyboardAwareScrollV
 import { useLanguage } from '@/context/LanguageContext';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 
 const HOUSE = require('../assets/images/auth-house.png');
 const AUTH_SHEET_TOP = 295;
@@ -207,16 +208,18 @@ export function AuthSocialButtons({ disabled }: { disabled: boolean }) {
         statusBarTranslucent
         onRequestClose={closeComingSoon}
       >
-        <View style={[styles.socialModalBackdrop, { backgroundColor: `${colors.splashNavy}B8` }]}>
+        <View style={[styles.socialModalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
           <Pressable
             style={StyleSheet.absoluteFill}
             onPress={closeComingSoon}
             accessibilityRole="button"
             accessibilityLabel={tr('continueBtn')}
           />
-          <View
+          <PopupGlassSurface
             accessibilityViewIsModal
-            style={[styles.socialModalCard, { backgroundColor: colors.background, borderColor: colors.authBorder }]}
+            colors={colors}
+            style={styles.socialModalCard}
+            radius={24}
           >
             <View style={[styles.socialModalIcon, { backgroundColor: `${colors.splashGold}1A`, borderColor: `${colors.splashGold}55` }]}>
               <Feather name="clock" size={23} color={colors.splashGold} />
@@ -232,7 +235,7 @@ export function AuthSocialButtons({ disabled }: { disabled: boolean }) {
             >
               <Text style={[styles.socialModalCloseText, { color: colors.actionForeground }]}>{tr('continueBtn')}</Text>
             </Pressable>
-          </View>
+          </PopupGlassSurface>
         </View>
       </Modal>
     </>

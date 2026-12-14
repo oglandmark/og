@@ -148,7 +148,7 @@ function Toggle({
         {hint ? <Text style={[fd.hint, { color: colors.mutedForeground, marginTop: 2 }]}>{hint}</Text> : null}
       </View>
       <Pressable onPress={onToggle}
-        style={[tgl.track, glassControlStyle(colors, value ? 'selected' : 'secondary')]}>
+        style={[tgl.track, glassControlStyle(colors, value ? 'action' : 'secondary')]}>
         <View style={[tgl.thumb, { backgroundColor: '#ffffff', transform: [{ translateX: value ? 20 : 2 }] }]} />
       </Pressable>
     </View>

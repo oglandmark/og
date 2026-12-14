@@ -55,6 +55,7 @@ import {
 import { PlotMeasurementCalculator } from '@/components/PlotMeasurementCalculator';
 import { StatusNotice } from '@/components/PolishedUI';
 import { glassControlStyle } from '@/components/glassControls';
+import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
 import { PromiseSection } from '@/components/PromiseSection';
 import Animated, {
@@ -210,16 +211,15 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
             <View style={s.drawerFooter}><BrandMark showName={false} size="hero" /><Text style={[s.drawerFooterText, { color: colors.mutedForeground }]}>Real estate with perspective</Text></View>
           </ScrollView>
           {selectedInfo && (
-            <View style={[s.infoOverlay, { backgroundColor: colors.actionGlass }]}>
-              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.25)' }]} />
+            <View style={[s.infoOverlay, { backgroundColor: popupScrimColor(colors) }]}>
               <Pressable style={StyleSheet.absoluteFill} onPress={() => setSelectedInfo(null)} accessibilityLabel="Close information panel" />
-              <View style={[s.infoCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
+              <PopupGlassSurface colors={colors} style={s.infoCard} radius={22}>
                  <View style={s.infoCardTop}><View style={[s.infoCardIcon, { backgroundColor: colors.goldGlass }]}><Feather name="compass" size={20} color={colors.goldForeground} /></View><Pressable onPress={() => setSelectedInfo(null)} accessibilityLabel="Close information panel" style={glassControlStyle(colors, 'secondary')}><Feather name="x" size={20} color={colors.foreground} /></Pressable></View>
                 <Text style={[s.infoEyebrow, { color: colors.primary }]}>{selectedInfo.eyebrow}</Text>
                 <Text style={[s.infoTitle, { color: colors.foreground }]}>{selectedInfo.title}</Text>
                 <Text style={[s.infoBody, { color: colors.mutedForeground }]}>{selectedInfo.body}</Text>
                 <Pressable onPress={() => setSelectedInfo(null)} style={[s.infoButton, glassControlStyle(colors, 'action')]}><Text style={[s.infoButtonText, { color: colors.actionForeground }]}>Got it</Text><Feather name="arrow-right" size={15} color={colors.actionForeground} /></Pressable>
-              </View>
+              </PopupGlassSurface>
             </View>
           )}
         </View>
@@ -1284,10 +1284,10 @@ function LocationSheet({ visible, selected, onSelect, onClose, colors, insets, m
   return (
     <Modal visible transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
       <View style={{ flex: 1, justifyContent: 'flex-end' }}>
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: '#001F3FBB' }]}>
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: popupScrimColor(colors) }]}>
           <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
         </View>
-        <View style={[ls.sheet, { backgroundColor: colors.card, paddingBottom: insets.bottom + 20, borderColor: colors.border }]}>
+        <PopupGlassSurface colors={colors} style={[ls.sheet, { paddingBottom: insets.bottom + 20 }]} radius={22}>
           <View style={[ls.handle, { backgroundColor: colors.border }]} />
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={ls.scrollContent} keyboardShouldPersistTaps="handled">
             <Text style={[ls.heading, { color: colors.foreground }]}>Select Location</Text>
@@ -1324,7 +1324,7 @@ function LocationSheet({ visible, selected, onSelect, onClose, colors, insets, m
               </View>
             )}
           </ScrollView>
-        </View>
+        </PopupGlassSurface>
       </View>
     </Modal>
   );
@@ -1959,7 +1959,7 @@ export default function HomeScreen() {
               <Text
                 numberOfLines={1}
                 adjustsFontSizeToFit
-                style={[s.switchText, { color: transaction === item ? colors.tealForeground : colors.mutedForeground }]}
+                style={[s.switchText, { color: transaction === item ? colors.selectionForeground : colors.mutedForeground }]}
               >
                 {item}
               </Text>
@@ -2345,7 +2345,7 @@ const s = StyleSheet.create({
 
   // Drawer styles (unchanged)
   drawerRoot:         { flex: 1, flexDirection: 'row' },
-  drawerBackdrop:     { backgroundColor: '#001F3F99' },
+  drawerBackdrop:     { backgroundColor: 'rgba(0,31,63,0.76)' },
   drawerPanel:        { height: '100%', overflow: 'hidden', borderRightWidth: 1, shadowColor: '#001F3F', shadowOpacity: 0.3, shadowRadius: 24, shadowOffset: { width: 8, height: 0 }, elevation: 16 },
   drawerScrollContent:{ paddingTop: 0, paddingBottom: 18, flexGrow: 1 },
   drawerHeader:       { paddingHorizontal: 18, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },

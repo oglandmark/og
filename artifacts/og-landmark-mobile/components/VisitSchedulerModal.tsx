@@ -13,6 +13,7 @@ import brandColors from '@/constants/colors';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import { saveSiteVisit, newVisitId as newSiteVisitId } from '@/lib/siteVisitStore';
 import { saveAgentVisit, newVisitId as newAgentVisitId } from '@/lib/agentVisitsStore';
 
@@ -156,10 +157,10 @@ export default function VisitSchedulerModal({
 
   return (
     <Modal visible={visible} transparent animationType="none" onRequestClose={handleClose} statusBarTranslucent>
-      <View style={vs.overlay}>
+      <View style={[vs.overlay, { backgroundColor: popupScrimColor(colors) }]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
 
-        <View style={[vs.sheet, { backgroundColor: colors.card, paddingBottom: insets.bottom + 16 }]}>
+        <PopupGlassSurface colors={colors} style={[vs.sheet, { paddingBottom: insets.bottom + 16 }]} radius={28}>
           <View style={[vs.handle, { backgroundColor: colors.border }]} />
 
           {submitted ? (
@@ -268,8 +269,8 @@ export default function VisitSchedulerModal({
                             selected
                               ? glassControlStyle(colors, 'selected')
                               : glassControlStyle(colors, 'secondary')]}>
-                          <Text style={[vs.dateChipDow, { color: selected ? colors.actionForeground : colors.mutedForeground }]}>{d.dow}</Text>
-                          <Text style={[vs.dateChipDay, { color: selected ? colors.actionForeground : colors.foreground }]}>{d.label}</Text>
+                          <Text style={[vs.dateChipDow, { color: selected ? colors.selectionForeground : colors.mutedForeground }]}>{d.dow}</Text>
+                          <Text style={[vs.dateChipDay, { color: selected ? colors.selectionForeground : colors.foreground }]}>{d.label}</Text>
                         </Pressable>
                       );
                     })}
@@ -288,7 +289,7 @@ export default function VisitSchedulerModal({
                             selected
                               ? glassControlStyle(colors, 'selected')
                               : glassControlStyle(colors, 'secondary')]}>
-                          <Text style={[vs.timeSlotText, { color: selected ? colors.actionForeground : colors.foreground }]}>{t}</Text>
+                          <Text style={[vs.timeSlotText, { color: selected ? colors.selectionForeground : colors.foreground }]}>{t}</Text>
                         </Pressable>
                       );
                     })}
@@ -337,7 +338,7 @@ export default function VisitSchedulerModal({
               </ScrollView>
             </>
           )}
-        </View>
+        </PopupGlassSurface>
       </View>
     </Modal>
   );
@@ -346,7 +347,7 @@ export default function VisitSchedulerModal({
 // ── Styles ────────────────────────────────────────────────────────────────────
 
 const vs = StyleSheet.create({
-  overlay:        { flex: 1, justifyContent: 'flex-end', backgroundColor: '#001F3FAA' },
+  overlay:        { flex: 1, justifyContent: 'flex-end' },
   sheet:          { borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingTop: 10, maxHeight: '92%' },
   handle:         { width: 40, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 8 },
 

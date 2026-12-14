@@ -69,9 +69,10 @@ export default function OnboardingScreen() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isCompleting, setIsCompleting] = useState(false);
   const isUrdu = lang === 'ur';
-  const heroHeight = Math.min(Math.round(height * 0.53), 470);
   const topInset = Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top;
-  const pageHeight = Math.max(height - topInset, 620);
+  const bottomInset = Platform.OS === 'web' ? Math.max(insets.bottom, 34) : insets.bottom;
+  const pageHeight = Math.max(1, height - topInset - bottomInset);
+  const heroHeight = Math.min(Math.max(Math.round(pageHeight * 0.4), 190), 390);
 
   const completeOnboarding = useCallback(async () => {
     if (isCompleting) return;
@@ -114,7 +115,7 @@ export default function OnboardingScreen() {
       : (isUrdu ? 'اگلا' : 'Continue');
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background, paddingTop: topInset }]}>
+    <View style={[styles.root, { backgroundColor: colors.background, paddingTop: topInset, paddingBottom: bottomInset }]}>
       <ScrollView
         ref={scrollRef}
         horizontal
@@ -187,32 +188,43 @@ export default function OnboardingScreen() {
               </View>
             </View>
 
-            <View style={[styles.content, { paddingBottom: Math.max(insets.bottom, 20) + 22 }]}>
-              <Text
-                style={[
-                  styles.title,
-                  { color: colors.action, textAlign: isRTL ? 'right' : 'left' },
-                  isUrdu && styles.urduText,
-                ]}
+            <View style={styles.content}>
+              <ScrollView
+                style={styles.copyScroll}
+                contentContainerStyle={styles.copyContent}
+                showsVerticalScrollIndicator={false}
+                nestedScrollEnabled
               >
-                {slide.title[isUrdu ? 'ur' : 'en']}
-              </Text>
-              <Text
-                style={[
-                  styles.description,
-                  { color: colors.mutedForeground, textAlign: isRTL ? 'right' : 'left' },
-                  isUrdu && styles.urduText,
-                ]}
-              >
-                {slide.description[isUrdu ? 'ur' : 'en']}
-              </Text>
-
-              <View style={[styles.noteRow, { borderTopColor: colors.border }]}>
-                <Feather name={index === 0 ? 'home' : index === 1 ? 'briefcase' : 'sun'} size={15} color={colors.teal} />
-                <Text style={[styles.noteText, { color: colors.accentForeground }, isUrdu && styles.urduText]}>
-                  {slide.note[isUrdu ? 'ur' : 'en']}
+                <Text
+                  style={[
+                    styles.title,
+                    {
+                      color: colors.action,
+                      textAlign: isRTL ? 'right' : 'left',
+                      fontSize: Math.min(30, Math.max(24, Math.round(pageHeight * 0.043))),
+                    },
+                    isUrdu && styles.urduText,
+                  ]}
+                >
+                  {slide.title[isUrdu ? 'ur' : 'en']}
                 </Text>
-              </View>
+                <Text
+                  style={[
+                    styles.description,
+                    { color: colors.mutedForeground, textAlign: isRTL ? 'right' : 'left' },
+                    isUrdu && styles.urduText,
+                  ]}
+                >
+                  {slide.description[isUrdu ? 'ur' : 'en']}
+                </Text>
+
+                <View style={[styles.noteRow, { borderTopColor: colors.border }]}>
+                  <Feather name={index === 0 ? 'home' : index === 1 ? 'briefcase' : 'sun'} size={15} color={colors.teal} />
+                  <Text style={[styles.noteText, { color: colors.accentForeground }, isUrdu && styles.urduText]}>
+                    {slide.note[isUrdu ? 'ur' : 'en']}
+                  </Text>
+                </View>
+              </ScrollView>
 
               <View style={styles.bottomRow}>
                 <View style={[styles.progressDots, { direction: 'ltr' }]}>
@@ -306,33 +318,44 @@ const styles = StyleSheet.create({
   slideCount: { fontSize: 11, fontWeight: '700', letterSpacing: 2 },
   content: {
     flex: 1,
+    minHeight: 0,
     paddingHorizontal: 28,
-    paddingTop: 26,
+    paddingTop: 14,
+    paddingBottom: 10,
+  },
+  copyScroll: {
+    flex: 1,
+    minHeight: 0,
+  },
+  copyContent: {
+    flexGrow: 1,
     justifyContent: 'center',
   },
   title: {
     fontFamily: 'PlayfairDisplay_600SemiBold',
-    fontSize: 30,
-    lineHeight: 38,
+    lineHeight: 36,
     letterSpacing: -0.4,
-    marginBottom: 12,
+    marginBottom: 9,
+    width: '100%',
+    flexShrink: 1,
   },
-  description: { fontSize: 15, lineHeight: 24, maxWidth: 360 },
+  description: { fontSize: 15, lineHeight: 22, maxWidth: 360, width: '100%', flexShrink: 1 },
   noteRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
     borderTopWidth: StyleSheet.hairlineWidth,
-    marginTop: 22,
-    paddingTop: 16,
+    marginTop: 14,
+    paddingTop: 12,
+    width: '100%',
   },
-  noteText: { fontSize: 10, fontWeight: '700', letterSpacing: 0.8 },
+  noteText: { flex: 1, flexShrink: 1, fontSize: 10, fontWeight: '700', letterSpacing: 0.8 },
   bottomRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: 'auto',
-    paddingTop: 22,
+    marginTop: 10,
+    paddingTop: 8,
   },
   progressDots: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   progressDot: { width: 7, height: 7, borderRadius: 4 },

@@ -54,6 +54,7 @@ const colors = {
     tealSoft: '#E4F3FF',
     actionGlass: '#001F3FE6',
     actionGlassStrong: '#001F3FF2',
+    popupScrim: '#001F3FB8',
     actionGlassSoft: '#00336618',
     actionGlassBorder: '#FFFFFF55',
     actionGlassHighlight: '#FFFFFF24',
@@ -81,7 +82,7 @@ const colors = {
     focusRing: '#0066CC',
 
     // Premium selected-state treatment for category/filter/tab/chip controls
-    selectionBackground: '#DCEEFF',
+    selectionBackground: '#C8E7FF',
     selectionTint: '#C8E7FF',
     selectionBorder: '#3399FF',
     selectionForeground: '#003366',

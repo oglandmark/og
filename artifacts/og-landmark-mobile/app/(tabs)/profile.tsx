@@ -15,6 +15,7 @@ import { NotificationBell } from '@/components/NotificationBell';
 import { AnimatedReveal } from '@/components/AnimatedReveal';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import brandColors from '@/constants/colors';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
@@ -63,10 +64,10 @@ function SlideSheet({
     <Modal visible transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
       <View style={sh.root}>
         <View style={[StyleSheet.absoluteFill, sh.backdrop]}>
-          <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.25)' }]} />
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: popupScrimColor(colors) }]} />
           <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
         </View>
-        <View style={[sh.sheet, { backgroundColor: colors.card, paddingBottom: insets.bottom + 16, borderColor: colors.border }]}>
+        <PopupGlassSurface colors={colors} style={[sh.sheet, { paddingBottom: insets.bottom + 16 }]} radius={28}>
           <View style={[sh.handle, { backgroundColor: colors.border }]} />
           <View style={sh.sheetHeader}>
             <View>
@@ -78,7 +79,7 @@ function SlideSheet({
             </Pressable>
           </View>
           {children}
-        </View>
+        </PopupGlassSurface>
       </View>
     </Modal>
   );
@@ -86,7 +87,7 @@ function SlideSheet({
 
 const sh = StyleSheet.create({
   root:        { flex: 1, justifyContent: 'flex-end' },
-  backdrop:    { backgroundColor: '#001F3FAA' },
+  backdrop:    { backgroundColor: 'transparent' },
   sheet:       { borderTopLeftRadius: 28, borderTopRightRadius: 28, maxHeight: '88%' },
   handle:      { width: 40, height: 4, borderRadius: 2, alignSelf: 'center', marginTop: 10, marginBottom: 0 },
   sheetHeader: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 18, paddingBottom: 12 },

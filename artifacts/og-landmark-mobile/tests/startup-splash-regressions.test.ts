@@ -139,6 +139,20 @@ test('startup splash uses the supplied HTML scene and its complete animation tim
   assert.match(colorTokens, /splashGold: '#66CCFF'/);
 });
 
+test('startup splash uses the blue scene palette while preserving the official logo artwork', () => {
+  const preparedHtml = prepareSplashHtml(splashReference);
+
+  assert.ok(preparedHtml.includes(
+    '<radialGradient id="bg" cx=".5" cy=".36" r=".8"><stop offset="0" stop-color="#0066CC"/><stop offset=".5" stop-color="#0047AB"/><stop offset="1" stop-color="#001F3F"/></radialGradient>',
+  ));
+  assert.ok(preparedHtml.includes(
+    '<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="198" y2="0"><stop offset="0" stop-color="#19C3B1"/><stop offset=".5" stop-color="#7FE0D4"/><stop offset="1" stop-color="#C9A55C"/></linearGradient>',
+  ));
+  assert.ok(preparedHtml.includes(
+    '<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBD39B"/><stop offset=".55" stop-color="#C9A55C"/><stop offset="1" stop-color="#A68038"/></linearGradient>',
+  ));
+});
+
 test('startup splash plays once and holds its final frame instead of restarting', () => {
   assert.match(splashReference, /cur=Math\.min\(D,\(now-t0\)\/1000\)/);
   assert.match(splashReference, /if\(cur<D\)requestAnimationFrame\(loop\)/);

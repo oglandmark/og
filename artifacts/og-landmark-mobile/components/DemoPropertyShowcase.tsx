@@ -82,28 +82,71 @@ const DEMO_EXAMPLES = [
   },
 ] as const;
 
-type DemoShowcasePlacement = 'featured' | 'latest' | 'explore';
-
-const PLACEMENT_IDS: Record<DemoShowcasePlacement, readonly string[]> = {
-  featured: ['houses', 'apartments', 'plots', 'commercial'],
-  latest: ['agriculture', 'farmhouses', 'industrial', 'projects'],
-  explore: DEMO_EXAMPLES.map((example) => example.id),
-};
+type DemoShowcasePlacement = 'home' | 'explore';
+type DemoShowcaseLayout = 'horizontal' | 'vertical';
 
 const PLACEMENT_COPY: Record<DemoShowcasePlacement, { title: string; count: string }> = {
-  featured: { title: 'Featured examples · not listings', count: '4' },
-  latest: { title: 'Latest examples · not listings', count: '4' },
-  explore: { title: 'Sample property categories', count: '8' },
+  home: { title: 'Sample property categories', count: '8' },
+  explore: { title: 'Demo property categories', count: '8' },
 };
 
-export function DemoPropertyShowcase({ placement = 'explore' }: { placement?: DemoShowcasePlacement }) {
+export function DemoPropertyShowcase({
+  placement = 'home',
+  layout,
+}: {
+  placement?: DemoShowcasePlacement;
+  layout?: DemoShowcaseLayout;
+}) {
   const colors = useColors();
-  const examples = DEMO_EXAMPLES.filter((example) => PLACEMENT_IDS[placement].includes(example.id));
+  const cardLayout = layout ?? (placement === 'explore' ? 'vertical' : 'horizontal');
   const copy = PLACEMENT_COPY[placement];
+  const cards = DEMO_EXAMPLES.map((example) => (
+    <View
+      key={example.id}
+      testID={`demo-property-${example.id}`}
+      accessibilityLabel={`${example.category}: ${example.title}. Illustrative price ${example.price}. Demo only, not for sale.`}
+      style={[
+        styles.card,
+        cardLayout === 'vertical' && styles.verticalCard,
+        {
+          backgroundColor: colors.glassCard,
+          borderColor: colors.glassBorder,
+          shadowColor: colors.shadow,
+        },
+      ]}
+    >
+      <View style={styles.imageWrap}>
+        <ExpoImage source={example.image} style={styles.image} contentFit="cover" cachePolicy="memory-disk" />
+        <LinearGradient
+          pointerEvents="none"
+          colors={['transparent', colors.actionDeep + 'B8']}
+          style={StyleSheet.absoluteFill}
+        />
+        <PropertyDemoBadge style={styles.demoBadge} />
+        <View style={[styles.categoryBadge, { backgroundColor: colors.actionGlassStrong, borderColor: colors.actionGlassBorder }]}>
+          <Text style={[styles.categoryText, { color: colors.actionForeground }]}>{example.category}</Text>
+        </View>
+      </View>
+
+      <View style={styles.cardBody}>
+        <Text style={[styles.priceLabel, { color: colors.primary }]}>ILLUSTRATIVE PRICE</Text>
+        <Text style={[styles.price, { color: colors.foreground }]}>{example.price}</Text>
+        <Text numberOfLines={2} style={[styles.cardTitle, { color: colors.foreground }]}>{example.title}</Text>
+        <View style={styles.locationRow}>
+          <Feather name="map-pin" size={12} color={colors.mutedForeground} />
+          <Text numberOfLines={1} style={[styles.location, { color: colors.mutedForeground }]}>{example.location}</Text>
+        </View>
+        <View style={[styles.footer, { borderTopColor: colors.glassBorder }]}>
+          <Feather name="eye-off" size={12} color={colors.mutedForeground} />
+          <Text style={[styles.footerText, { color: colors.mutedForeground }]}>Preview only · Not for sale</Text>
+        </View>
+      </View>
+    </View>
+  ));
 
   return (
-    <View style={styles.section} testID={`demo-property-showcase-${placement}`}>
-      <View style={styles.heading}>
+    <View style={[styles.section, cardLayout === 'vertical' && styles.verticalSection]} testID={`demo-property-showcase-${placement}`}>
+      <View style={[styles.heading, cardLayout === 'vertical' && styles.verticalHeading]}>
         <View style={styles.headingCopy}>
           <Text style={[styles.eyebrow, { color: colors.primary }]}>DEMO PREVIEW · FICTIONAL</Text>
           <Text style={[styles.title, { color: colors.foreground }]}>{copy.title}</Text>
@@ -113,62 +156,31 @@ export function DemoPropertyShowcase({ placement = 'explore' }: { placement?: De
         </View>
       </View>
 
-      <View style={[styles.disclaimer, { backgroundColor: colors.surfaceTint, borderColor: colors.glassBorder }]}>
+      <View style={[
+        styles.disclaimer,
+        cardLayout === 'vertical' && styles.verticalDisclaimer,
+        { backgroundColor: colors.surfaceTint, borderColor: colors.glassBorder },
+      ]}>
         <Feather name="info" size={15} color={colors.action} />
         <Text style={[styles.disclaimerText, { color: colors.mutedForeground }]}>
           Fictional examples only. Prices, locations and availability are not real.
         </Text>
       </View>
 
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.cards}
-        accessibilityLabel="Demo property examples by category"
-      >
-        {examples.map((example) => (
-          <View
-            key={example.id}
-            testID={`demo-property-${example.id}`}
-            accessibilityLabel={`${example.category}: ${example.title}. Illustrative price ${example.price}. Demo only, not for sale.`}
-            style={[
-              styles.card,
-              {
-                backgroundColor: colors.glassCard,
-                borderColor: colors.glassBorder,
-                shadowColor: colors.shadow,
-              },
-            ]}
-          >
-            <View style={styles.imageWrap}>
-              <ExpoImage source={example.image} style={styles.image} contentFit="cover" cachePolicy="memory-disk" />
-              <LinearGradient
-                pointerEvents="none"
-                colors={['transparent', colors.actionDeep + 'B8']}
-                style={StyleSheet.absoluteFill}
-              />
-              <PropertyDemoBadge style={styles.demoBadge} />
-              <View style={[styles.categoryBadge, { backgroundColor: colors.actionGlassStrong, borderColor: colors.actionGlassBorder }]}>
-                <Text style={[styles.categoryText, { color: colors.actionForeground }]}>{example.category}</Text>
-              </View>
-            </View>
-
-            <View style={styles.cardBody}>
-              <Text style={[styles.priceLabel, { color: colors.primary }]}>ILLUSTRATIVE PRICE</Text>
-              <Text style={[styles.price, { color: colors.foreground }]}>{example.price}</Text>
-              <Text numberOfLines={2} style={[styles.cardTitle, { color: colors.foreground }]}>{example.title}</Text>
-              <View style={styles.locationRow}>
-                <Feather name="map-pin" size={12} color={colors.mutedForeground} />
-                <Text numberOfLines={1} style={[styles.location, { color: colors.mutedForeground }]}>{example.location}</Text>
-              </View>
-              <View style={[styles.footer, { borderTopColor: colors.glassBorder }]}>
-                <Feather name="eye-off" size={12} color={colors.mutedForeground} />
-                <Text style={[styles.footerText, { color: colors.mutedForeground }]}>Preview only · Not for sale</Text>
-              </View>
-            </View>
-          </View>
-        ))}
-      </ScrollView>
+      {cardLayout === 'vertical' ? (
+        <View style={styles.verticalCards} accessibilityLabel="Demo property examples by category">
+          {cards}
+        </View>
+      ) : (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.cards}
+          accessibilityLabel="Demo property examples by category"
+        >
+          {cards}
+        </ScrollView>
+      )}
     </View>
   );
 }
@@ -177,12 +189,18 @@ const styles = StyleSheet.create({
   section: {
     marginTop: 34,
   },
+  verticalSection: {
+    marginTop: 24,
+  },
   heading: {
     paddingHorizontal: 18,
     paddingBottom: 12,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  verticalHeading: {
+    paddingHorizontal: 0,
   },
   headingCopy: {
     flex: 1,
@@ -220,6 +238,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
+  verticalDisclaimer: {
+    marginHorizontal: 0,
+  },
   disclaimerText: {
     flex: 1,
     fontFamily: 'Inter_400Regular',
@@ -228,6 +249,10 @@ const styles = StyleSheet.create({
   },
   cards: {
     paddingHorizontal: 18,
+    paddingBottom: 4,
+  },
+  verticalCards: {
+    gap: 14,
     paddingBottom: 4,
   },
   card: {
@@ -240,6 +265,10 @@ const styles = StyleSheet.create({
     shadowRadius: 14,
     shadowOffset: { width: 0, height: 6 },
     elevation: 3,
+  },
+  verticalCard: {
+    width: '100%',
+    marginRight: 0,
   },
   imageWrap: {
     height: 156,

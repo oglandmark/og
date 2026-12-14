@@ -2054,29 +2054,28 @@ export default function HomeScreen() {
             tone={propertyError ? 'error' : 'neutral'}
           />
         )}
-        <DemoPropertyShowcase placement="featured" />
       </View>
 
       {/* ─── RECOMMENDED FOR YOU ─────────────────────────────────────────── */}
-      {recommendedProps.length > 0 && (
-        <AnimatedReveal delay={140}>
-          <View style={[s.sectionHeader, { paddingTop: 36 }]}>
-            <View style={{ flex: 1 }}>
-              <View style={s.recommendedEyebrowRow}>
-                <View style={[s.recommendedDot, { backgroundColor: colors.primary }]} />
-                <Text style={[s.sectionEyebrow, { color: colors.primary, marginBottom: 0 }]}>
-                  {transaction === 'Buy' ? (homeSections.recommendedEyebrow || 'FOR BUYERS') : (homeSections.recommendedEyebrow || 'FOR RENTERS')}
-                </Text>
-              </View>
-              <Text style={[s.sectionTitle, { color: colors.foreground }]}>{homeSections.recommendedTitle || 'Recommended for you'}</Text>
+      <AnimatedReveal delay={140}>
+        <View style={[s.sectionHeader, { paddingTop: 36 }]}>
+          <View style={{ flex: 1 }}>
+            <View style={s.recommendedEyebrowRow}>
+              <View style={[s.recommendedDot, { backgroundColor: colors.primary }]} />
+              <Text style={[s.sectionEyebrow, { color: colors.primary, marginBottom: 0 }]}>
+                {transaction === 'Buy' ? (homeSections.recommendedEyebrow || 'FOR BUYERS') : (homeSections.recommendedEyebrow || 'FOR RENTERS')}
+              </Text>
             </View>
-            <Pressable onPress={() => router.push({ pathname: '/explore', params: { type: transaction } })} hitSlop={10}>
-              <View style={[s.viewAllBtn, glassControlStyle(colors, 'secondary')]}>
-                <Text style={[s.viewAllText, { color: colors.action }]}>View all</Text>
-                <Feather name="arrow-right" size={11} color={colors.action} />
-              </View>
-            </Pressable>
+            <Text style={[s.sectionTitle, { color: colors.foreground }]}>{homeSections.recommendedTitle || 'Recommended for you'}</Text>
           </View>
+          <Pressable onPress={() => router.push({ pathname: '/explore', params: { type: transaction } })} hitSlop={10}>
+            <View style={[s.viewAllBtn, glassControlStyle(colors, 'secondary')]}>
+              <Text style={[s.viewAllText, { color: colors.action }]}>View all</Text>
+              <Feather name="arrow-right" size={11} color={colors.action} />
+            </View>
+          </Pressable>
+        </View>
+        {recommendedProps.length > 0 ? (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} removeClippedSubviews contentContainerStyle={s.hRow}>
             {recommendedProps.map((p) => (
               <RecommendedCard
@@ -2087,8 +2086,19 @@ export default function HomeScreen() {
               />
             ))}
           </ScrollView>
-        </AnimatedReveal>
-      )}
+        ) : (
+          <View style={[s.recommendedEmpty, { backgroundColor: colors.surfaceTint }]}>
+            <Feather name={apiLoading ? 'loader' : 'star'} size={17} color={colors.action} />
+            <Text style={[s.recommendedEmptyText, { color: colors.mutedForeground }]}>
+              {apiLoading
+                ? 'Finding live properties for you…'
+                : propertyError
+                  ? 'Recommendations are unavailable right now. Check your connection.'
+                  : 'Personalized picks will appear when matching approved live listings are available.'}
+            </Text>
+          </View>
+        )}
+      </AnimatedReveal>
 
       {/* ─── LATEST PROPERTIES ───────────────────────────────────────────── */}
       <AnimatedReveal delay={170}>
@@ -2096,7 +2106,6 @@ export default function HomeScreen() {
         <ScrollView horizontal showsHorizontalScrollIndicator={false} removeClippedSubviews contentContainerStyle={s.hRow}>
           {latestProps.map((p, i) => <PropertyCard key={`latest-${p.id}-${i}`} property={p} videoVisitPlacement="featured-row" />)}
         </ScrollView>
-        <DemoPropertyShowcase placement="latest" />
       </AnimatedReveal>
 
       {/* ─── PREMIUM PROJECTS ────────────────────────────────────────────── */}
@@ -2160,6 +2169,8 @@ export default function HomeScreen() {
           </ScrollView>
         </AnimatedReveal>
       )}
+
+      <DemoPropertyShowcase placement="home" />
 
       {/* ─── VERIFIED AGENTS ─────────────────────────────────────────────── */}
       <AnimatedReveal delay={260}>
@@ -2311,6 +2322,8 @@ const s = StyleSheet.create({
   // Recommended eyebrow
   recommendedEyebrowRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 5 },
   recommendedDot:   { width: 6, height: 6, borderRadius: 3 },
+  recommendedEmpty: { marginHorizontal: 18, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  recommendedEmptyText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19 },
 
   // Agricultural & Commercial section
   acHeader:         { marginHorizontal: 18, marginTop: 36, marginBottom: 16, borderWidth: 1, borderRadius: 20, overflow: 'hidden', flexDirection: 'row' },

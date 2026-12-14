@@ -1348,7 +1348,7 @@ export default function ExploreScreen() {
               && !searchedPlace
               && !mapAreaSearch
               && !mapBoundsFilter && (
-                <DemoPropertyShowcase placement="explore" />
+                <DemoPropertyShowcase placement="explore" layout="vertical" />
               )}
           </>
         }

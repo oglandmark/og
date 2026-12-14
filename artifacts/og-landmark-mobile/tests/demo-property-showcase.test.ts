@@ -31,25 +31,24 @@ test('demo showcase uses all eight original static generated images and remains 
   assert.doesNotMatch(showcase, /Pressable|Linking|useRouter|toggleSaved/);
 });
 
-test('Home distributes four clearly labeled demos under Featured and four under Latest', () => {
+test('Home keeps all demo examples in one separate sample section', () => {
   const home = readMobileFile('app', '(tabs)', 'index.tsx');
   const showcase = readMobileFile('components', 'DemoPropertyShowcase.tsx');
 
-  assert.match(home, /<DemoPropertyShowcase placement="featured"\s*\/>/);
-  assert.match(home, /<DemoPropertyShowcase placement="latest"\s*\/>/);
-  assert.equal((home.match(/<DemoPropertyShowcase\b/g) ?? []).length, 2);
-  assert.doesNotMatch(home, /<DemoPropertyShowcase\s*\/>/);
-  assert.match(showcase, /featured: \['houses', 'apartments', 'plots', 'commercial'\]/);
-  assert.match(showcase, /latest: \['agriculture', 'farmhouses', 'industrial', 'projects'\]/);
-  assert.match(showcase, /Featured examples · not listings/);
-  assert.match(showcase, /Latest examples · not listings/);
+  assert.match(home, /<DemoPropertyShowcase placement="home"\s*\/>/);
+  assert.equal((home.match(/<DemoPropertyShowcase\b/g) ?? []).length, 1);
+  assert.doesNotMatch(home, /placement="featured"|placement="latest"/);
+  assert.match(showcase, /home: \{ title: 'Sample property categories', count: '8' \}/);
 });
 
-test('Explore shows a separate full preview only on the unfiltered list view, outside live results', () => {
+test('Explore stacks demo cards vertically in a separate unfiltered preview', () => {
   const explore = readMobileFile('app', '(tabs)', 'explore.tsx');
+  const showcase = readMobileFile('components', 'DemoPropertyShowcase.tsx');
 
-  assert.match(explore, /<DemoPropertyShowcase placement="explore"\s*\/>/);
+  assert.match(explore, /<DemoPropertyShowcase placement="explore" layout="vertical"\s*\/>/);
   assert.match(explore, /viewMode === 'list'[\s\S]*?filters\.sortBy === 'recommended'[\s\S]*?!searchedPlace[\s\S]*?!mapAreaSearch[\s\S]*?!mapBoundsFilter/);
+  assert.match(showcase, /cardLayout === 'vertical' \? \(\s*<View style=\{styles\.verticalCards\}/);
+  assert.match(showcase, /verticalCard: \{\s*width: '100%',\s*marginRight: 0/);
   assert.match(explore, /data=\{isProjectsMode \? \[\] : \(viewMode === 'list' \? visibleProperties : \[\]\)\}/);
   assert.match(explore, /`\$\{filteredProperties\.length\} properties`/);
   assert.match(explore, /properties=\{filteredProperties\.map/);

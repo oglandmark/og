@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { test } from 'node:test';
 import { selectRecommendedProperties } from '../lib/recommendedProperties';
+
+const homeScreen = readFileSync(
+  resolve(import.meta.dirname, '..', 'app', '(tabs)', 'index.tsx'),
+  'utf8',
+);
 
 const listings = [
   { id: 1, status: 'For Sale', recommended: true },
@@ -39,4 +46,11 @@ test('Home shows at most eight recommended listings', () => {
     recommended: true,
   }));
   assert.equal(selectRecommendedProperties(many, 'Buy').length, 8);
+});
+
+test('Home keeps the Recommended section visible when there are no live picks yet', () => {
+  assert.match(homeScreen, /homeSections\.recommendedTitle \|\| 'Recommended for you'/);
+  assert.match(homeScreen, /recommendedProps\.length > 0 \?/);
+  assert.match(homeScreen, /Personalized picks will appear when matching approved live listings are available\./);
+  assert.doesNotMatch(homeScreen, /\{recommendedProps\.length > 0 && \(/);
 });

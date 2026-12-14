@@ -3,10 +3,10 @@ type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
 export const modules: ModuleMap = {
   "./components/mockups/latest-property-card/Current.tsx": () => import("../components/mockups/latest-property-card/Current.tsx"),
   "./components/mockups/latest-property-card/FeaturedOverlay.tsx": () => import("../components/mockups/latest-property-card/FeaturedOverlay.tsx"),
-  "./components/mockups/og-landmark-splash/Current.tsx": () => import("../components/mockups/og-landmark-splash/Current.tsx"),
-  "./components/mockups/og-landmark-splash/Updated.tsx": () => import("../components/mockups/og-landmark-splash/Updated.tsx"),
   "./components/mockups/mobile-brand-buttons/BrandGuide.tsx": () => import("../components/mockups/mobile-brand-buttons/BrandGuide.tsx"),
   "./components/mockups/mobile-brand-buttons/Current.tsx": () => import("../components/mockups/mobile-brand-buttons/Current.tsx"),
+  "./components/mockups/og-landmark-splash/Current.tsx": () => import("../components/mockups/og-landmark-splash/Current.tsx"),
+  "./components/mockups/og-landmark-splash/Updated.tsx": () => import("../components/mockups/og-landmark-splash/Updated.tsx"),
   "./components/mockups/signup-otp/Current.tsx": () => import("../components/mockups/signup-otp/Current.tsx"),
   "./components/mockups/signup-otp/Polished.tsx": () => import("../components/mockups/signup-otp/Polished.tsx")
 };

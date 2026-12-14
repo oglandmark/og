@@ -463,7 +463,7 @@ const chip = StyleSheet.create({
 // ── Modal styles ──────────────────────────────────────────────────────────────
 const modal = StyleSheet.create({
   overlay:    { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#00000066', alignItems: 'center', justifyContent: 'center', zIndex: 100 },
-  box:        { width: '90%', borderRadius: 20, borderWidth: 1, padding: 22, gap: 6 },
+  box:        { width: '90%', borderRadius: 20, padding: 22, gap: 6 },
   title:      { fontFamily: 'Inter_700Bold', fontSize: 18, marginBottom: 2 },
   sub:        { fontFamily: 'Inter_400Regular', fontSize: 12, marginBottom: 10 },
   label:      { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginBottom: 6 },
@@ -479,7 +479,7 @@ const modal = StyleSheet.create({
 
 // ── Block section styles ──────────────────────────────────────────────────────
 const blk = StyleSheet.create({
-  wrap:       { borderWidth: 1, borderRadius: 16, overflow: 'hidden' },
+  wrap:       { borderRadius: 16, overflow: 'hidden' },
   header:     { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14 },
   icon:       { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   name:       { fontFamily: 'Inter_700Bold', fontSize: 14, marginBottom: 2 },
@@ -519,7 +519,7 @@ const sc = StyleSheet.create({
   title:       { fontFamily: 'Inter_700Bold', fontSize: 17 },
   addBlockBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 11, paddingHorizontal: 14, paddingVertical: 7, minHeight: 40 },
   addBlockText:{ fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#fff' },
-  emptyWrap:   { borderWidth: 1, borderRadius: 20, padding: 32, alignItems: 'center', gap: 12, borderStyle: 'dashed', marginTop: 20 },
+  emptyWrap:   { borderRadius: 20, padding: 32, alignItems: 'center', gap: 12, marginTop: 20 },
   emptyIcon:   { width: 72, height: 72, borderRadius: 22, alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
   emptyTitle:  { fontFamily: 'Inter_700Bold', fontSize: 18 },
   emptyDesc:   { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center', lineHeight: 20, maxWidth: 280 },

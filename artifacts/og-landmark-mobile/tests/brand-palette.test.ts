@@ -46,9 +46,9 @@ function collectTsxSources(directory: string): string[] {
   });
 }
 
-test('mobile primary actions use official gold with navy foreground', () => {
-  assert.equal(colors.light.primaryAction, '#C9A248');
-  assert.equal(colors.light.primaryActionForeground, '#0B1F3A');
+test('mobile primary actions use branded blue with high-contrast white foreground', () => {
+  assert.equal(colors.light.primaryAction, '#0066CC');
+  assert.equal(colors.light.primaryActionForeground, '#FFFFFF');
   assert.match(polishedUiSource, /glassControlStyle\(colors,\s*'gold'\)/);
   assert.match(polishedUiSource, /color:\s*colors\.primaryActionForeground/);
 });
@@ -102,20 +102,20 @@ test('all mobile UI files with Pressable actions use the shared glass helper', (
   }
 });
 
-test('navy, teal selection, and red destructive roles stay distinct', () => {
-  assert.equal(colors.light.action, '#0B1F3A');
-  assert.equal(colors.light.teal, '#19C3B1');
-  assert.equal(colors.light.selectionBorder, '#19C3B1');
+test('blue brand roles and semantic destructive states stay distinct', () => {
+  assert.equal(colors.light.action, '#0047AB');
+  assert.equal(colors.light.teal, '#0066CC');
+  assert.equal(colors.light.selectionBorder, '#3399FF');
   assert.equal(colors.light.destructive, '#b94b42');
   assert.equal(colors.light.success, '#0F766E');
   assert.equal(colors.light.warning, '#b9822b');
-  assert.equal(colors.light.primaryAction, '#C9A248');
-  assert.equal(colors.light.primaryActionForeground, '#0B1F3A');
+  assert.equal(colors.light.primaryAction, '#0066CC');
+  assert.equal(colors.light.primaryActionForeground, '#FFFFFF');
   assert.match(tabLayoutSource, /tabBarActiveTintColor:\s*colors\.teal/);
 });
 
-test('gold accents use the brand-guide value', () => {
-  assert.equal(colors.light.gold, '#C9A248');
-  assert.equal(colors.light.goldForeground, '#0B1F3A');
-  assert.equal(colors.light.splashGold, '#C9A55C');
+test('compatibility highlight aliases resolve to the blue brand palette', () => {
+  assert.equal(colors.light.gold, '#0066CC');
+  assert.equal(colors.light.goldForeground, '#FFFFFF');
+  assert.equal(colors.light.splashGold, '#66CCFF');
 });

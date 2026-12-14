@@ -78,39 +78,14 @@ const PROPERTY_TYPES: PropType[] = [
   { key: 'Apartment Project', icon: 'layers',    label: 'Apt / Villa Project',category: 'project',     purposes: ['Sale'] },
 ];
 
-const TYPE_GROUPS: { label: string; category: PropCategory; emoji: string }[] = [
-  { label: 'Residential', category: 'residential', emoji: '🏠' },
-  { label: 'Plots',        category: 'plot',        emoji: '📐' },
-  { label: 'Agricultural', category: 'agricultural',emoji: '🌾' },
-  { label: 'Commercial',   category: 'commercial',  emoji: '🛍️' },
-  { label: 'Industrial',   category: 'industrial',  emoji: '🏭' },
-  { label: 'Projects',     category: 'project',     emoji: '🏗️' },
+const TYPE_GROUPS: { label: string; category: PropCategory; icon: keyof typeof Feather.glyphMap }[] = [
+  { label: 'Residential', category: 'residential', icon: 'home' },
+  { label: 'Plots',        category: 'plot',        icon: 'map' },
+  { label: 'Agricultural', category: 'agricultural', icon: 'sun' },
+  { label: 'Commercial',   category: 'commercial',  icon: 'briefcase' },
+  { label: 'Industrial',   category: 'industrial',  icon: 'tool' },
+  { label: 'Projects',     category: 'project',     icon: 'layers' },
 ];
-
-// Restore the colourful 3D-style property illustrations used by the earlier
-// listing flow while keeping each type's icon mapping explicit and accessible.
-const PROPERTY_TYPE_EMOJIS: Record<string, string> = {
-  House: '🏠',
-  Apartment: '🏢',
-  'Upper Portion': '🏠',
-  'Lower Portion': '🏠',
-  Room: '🛏️',
-  Villa: '🏡',
-  'Farm House': '🌳',
-  'Residential Plot': '📐',
-  'Commercial Plot': '🏢',
-  'Agricultural Land': '🌾',
-  'Farm / Orchard': '🌳',
-  Shop: '🛍️',
-  Office: '💼',
-  'Building / Plaza': '🏢',
-  Warehouse: '📦',
-  Showroom: '🏬',
-  Factory: '🏭',
-  'Industrial Land': '🏭',
-  'Housing Society': '🏗️',
-  'Apartment Project': '🏙️',
-};
 
 const PURPOSES = ['Sale', 'Rent', 'Lease'] as const;
 type Purpose = (typeof PURPOSES)[number];
@@ -820,7 +795,7 @@ export default function ListingWizard() {
         <ListingProgress form={form} locationConfirmed={locationConfirmed} colors={colors} />
 
         {Object.keys(errors).length > 0 && (
-          <View style={[s.validationBanner, { backgroundColor: '#e53e3e12', borderColor: '#e53e3e55' }]}>
+        <View style={[s.validationBanner, { backgroundColor: '#e53e3e12' }]}>
             <Feather name="alert-circle" size={16} color="#e53e3e" />
             <Text style={[s.validationText, { color: '#b42318' }]}>
               Please review the highlighted required fields before submitting.
@@ -830,10 +805,10 @@ export default function ListingWizard() {
 
         <TransactionToggle form={form} update={update} colors={colors} />
 
-        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={[s.formSection, { backgroundColor: colors.card }]}>
           <StepType form={form} update={update} colors={colors} />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={[s.formSection, { backgroundColor: colors.card }]}>
           <StepLocation
             form={form}
             update={update}
@@ -842,26 +817,26 @@ export default function ListingWizard() {
             onConfirmationChange={setLocationConfirmed}
           />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={[s.formSection, { backgroundColor: colors.card }]}>
           <StepBasic form={form} update={update} colors={colors} errors={errors} />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={[s.formSection, { backgroundColor: colors.card }]}>
           <StepSpecific form={form} update={update} colors={colors} category={category} />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={[s.formSection, { backgroundColor: colors.card }]}>
           <StepFeatures form={form} update={update} colors={colors} category={category} />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={[s.formSection, { backgroundColor: colors.card }]}>
           <StepMedia form={form} update={update} colors={colors} errors={errors} pickPhotos={pickPhotos} pickVideo={pickVideo} />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={[s.formSection, { backgroundColor: colors.card }]}>
           <StepDocs form={form} update={update} colors={colors} errors={errors} user={user} category={category} />
         </View>
         <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <StepPreview form={form} colors={colors} category={category} />
         </View>
 
-        <View style={[s.submitSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={[s.submitSection, { backgroundColor: colors.card }]}>
           <View style={[s.submitIcon, { backgroundColor: colors.action + '16' }]}>
             <Feather name="check-circle" size={22} color={colors.action} />
           </View>
@@ -899,7 +874,7 @@ function TransactionToggle({ form, update, colors }: { form: Form; update: (p: P
   };
 
   return (
-    <View style={[s.transactionToggle, { backgroundColor: colors.card, borderColor: colors.border }]}>
+    <View style={[s.transactionToggle, { backgroundColor: colors.card }]}>
       <Text style={[s.transactionToggleLabel, { color: colors.mutedForeground }]}>LISTING PURPOSE</Text>
       <View style={[s.transactionToggleTrack, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
         {([
@@ -970,16 +945,15 @@ function ListingProgress({ form, locationConfirmed, colors }: { form: Form; loca
 
 function PropertyTypeIcon({ type, colors, size = 24 }: { type: string; colors: any; size?: number }) {
   const direction = type === 'Upper Portion' ? 'up' : type === 'Lower Portion' ? 'down' : null;
-  const emoji = PROPERTY_TYPE_EMOJIS[type] ?? '🏠';
-  const emojiStyle = size > 24 ? s.previewTypeEmoji : s.typeEmoji;
+  const icon = PROPERTY_TYPES.find((option) => option.key === type)?.icon ?? 'home';
 
   if (!direction) {
-    return <Text style={[emojiStyle, { textShadowColor: colors.shadow + '26' }]}>{emoji}</Text>;
+    return <Feather name={icon} size={size} color={colors.action} />;
   }
 
   return (
     <View style={s.portionIllustration} accessible={false}>
-      <Text style={[emojiStyle, { textShadowColor: colors.shadow + '26' }]}>{emoji}</Text>
+      <Feather name={icon} size={size} color={colors.action} />
       <View
         style={[
           s.portionDirectionBadge,
@@ -1017,7 +991,7 @@ function StepType({ form, update, colors }: { form: Form; update: (p: Partial<Fo
             <Pressable key={g.category} onPress={() => setActiveGroup(g.category)}
                accessibilityRole="button" accessibilityState={{ selected: active }} accessibilityLabel={`${g.label} property types`}
                style={[s.groupTab, glassControlStyle(colors, active ? 'selected' : 'secondary'), { borderWidth: active ? 1.5 : 1 }]}>
-              <Text style={s.groupEmoji}>{g.emoji}</Text>
+              <Feather name={g.icon} size={15} color={active ? colors.action : colors.mutedForeground} />
                <Text style={[s.groupTabText, { color: active ? colors.selectionForeground : colors.foreground, fontWeight: active ? '600' : '400' }]}>{g.label}</Text>
             </Pressable>
           );
@@ -1051,7 +1025,7 @@ function StepType({ form, update, colors }: { form: Form; update: (p: Partial<Fo
       </View>
 
       {/* Info hint */}
-      <View style={[s.hintBox, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
+      <View style={[s.hintBox, { backgroundColor: colors.secondary }]}>
         <Feather name="info" size={12} color={colors.mutedForeground} />
         <Text style={[s.hintText, { color: colors.mutedForeground }]}>
           The fields shown in the next steps will be tailored to your property type.
@@ -1171,7 +1145,7 @@ function StepLocation({ form, update, colors, errors, onConfirmationChange }: an
         </View>
       )}
       {(form.fullAddress || form.district || form.tehsil) && (
-        <View style={[s.locationSummary, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
+        <View style={[s.locationSummary, { backgroundColor: colors.secondary }]}>
           <View style={s.locationSummaryHeader}>
             <Feather name="check-circle" size={14} color={colors.action} />
             <Text style={[s.locationSummaryTitle, { color: colors.foreground }]}>Auto-filled location details</Text>
@@ -1846,7 +1820,7 @@ function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any)
       <Text style={[s.stepTitle, { color: colors.foreground }]}>Photos & media</Text>
       <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Properties with 5+ photos get 3× more enquiries. Add up to 30 photos.</Text>
 
-      <View style={[s.mediaBox, { borderColor: errors.photos ? '#e53e3e' : colors.border, backgroundColor: colors.card }]}>
+      <View style={[s.mediaBox, { backgroundColor: errors.photos ? '#e53e3e12' : colors.card }]}>
         <View style={s.mediaRow}>
           <View style={[s.mediaIconWrap, { backgroundColor: colors.action + '18' }]}>
             <Feather name="camera" size={16} color={colors.action} />
@@ -1884,7 +1858,7 @@ function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any)
       </View>
       {errors.photos ? <Text style={s.errorText}>{errors.photos}</Text> : null}
 
-      <View style={[s.mediaBox, { borderColor: colors.border, backgroundColor: colors.card, marginTop: 12 }]}>
+      <View style={[s.mediaBox, { backgroundColor: colors.card, marginTop: 12 }]}>
         <View style={s.mediaRow}>
           <View style={[s.mediaIconWrap, { backgroundColor: colors.action + '18' }]}>
             <Feather name="video" size={16} color={colors.action} />
@@ -1986,7 +1960,7 @@ function StepDocs({ form, update, colors, errors, user, category }: any) {
         <ToggleRow label="Allow phone calls" value={form.allowCalls} onChange={(v: boolean) => update({ allowCalls: v })} colors={colors} />
       </View>
 
-      <View style={[s.hintBox, { backgroundColor: colors.selectionBackground, borderColor: colors.selectionBorder + '55', marginTop: 14 }]}>
+      <View style={[s.hintBox, { backgroundColor: colors.selectionBackground, marginTop: 14 }]}>
         <Feather name="shield" size={12} color={colors.primary} />
         <Text style={[s.hintText, { color: colors.primary }]}>
           Your listing will be reviewed by the OG Landmark team before it goes live.
@@ -2309,7 +2283,7 @@ const s = StyleSheet.create({
   purposeBadge:         { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start', borderWidth: 1, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 8, marginTop: 1 },
   purposeBadgeText:     { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.4 },
   // Single-page sections
-  progressCard:         { borderWidth: 1, borderRadius: 19, padding: 16, marginBottom: 14 },
+  progressCard:         { borderRadius: 19, padding: 16, marginBottom: 14 },
   progressCardHeader:   { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 },
   progressCardEyebrow:  { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.2, marginBottom: 4 },
   progressCardTitle:    { fontFamily: 'Inter_700Bold', fontSize: 16 },
@@ -2320,10 +2294,10 @@ const s = StyleSheet.create({
   progressStepIcon:     { width: 31, height: 31, borderRadius: 11, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   progressStepLabel:    { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
   progressConnector:    { height: 2, flex: 1, marginTop: 14, marginHorizontal: 5, borderRadius: 2 },
-  formSection:          { borderWidth: 1, borderRadius: 20, padding: 18, marginBottom: 14, overflow: 'hidden' },
-  validationBanner:     { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderRadius: 14, padding: 13, marginBottom: 14 },
+  formSection:          { borderRadius: 20, padding: 18, marginBottom: 14, overflow: 'hidden' },
+  validationBanner:     { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 14, padding: 13, marginBottom: 14 },
   validationText:        { fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 17, flex: 1 },
-  transactionToggle:    { borderWidth: 1, borderRadius: 18, padding: 14, marginBottom: 14 },
+  transactionToggle:    { borderRadius: 18, padding: 14, marginBottom: 14 },
   transactionToggleLabel:{ fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.2, marginBottom: 9 },
   transactionToggleTrack:{ flexDirection: 'row', gap: 6, borderWidth: 1, borderRadius: 14, padding: 4 },
   transactionToggleOption:{ flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderWidth: 1, borderRadius: 11 },
@@ -2337,8 +2311,8 @@ const s = StyleSheet.create({
   groupTabText:         { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   groupEmoji:           { fontSize: 13, lineHeight: 16 },
   typeGrid:             { flexDirection: 'row', flexWrap: 'wrap', gap: 9 },
-  typeCard:             { width: '31%', minHeight: 108, borderRadius: 17, borderWidth: 1, paddingHorizontal: 7, paddingVertical: 9, alignItems: 'center', justifyContent: 'center', gap: 7, position: 'relative' },
-  typeIconTile:         { width: 46, height: 46, borderWidth: 1, borderRadius: 12, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  typeCard:             { width: '31%', minHeight: 108, borderRadius: 17, paddingHorizontal: 7, paddingVertical: 9, alignItems: 'center', justifyContent: 'center', gap: 7, position: 'relative' },
+  typeIconTile:         { width: 46, height: 46, borderRadius: 12, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   typeEmoji:            { fontSize: 24, lineHeight: 30, includeFontPadding: false, textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 2 },
   previewTypeEmoji:     { fontSize: 25, lineHeight: 32, includeFontPadding: false, textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 2 },
   portionIllustration:  { width: 38, height: 38, alignItems: 'center', justifyContent: 'center', position: 'relative' },
@@ -2371,7 +2345,7 @@ const s = StyleSheet.create({
   togglePill:           { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
   togglePillText:       { fontFamily: 'Inter_700Bold', fontSize: 11 },
   // Media
-  mediaBox:             { borderRadius: 16, borderWidth: 1, padding: 14 },
+  mediaBox:             { borderRadius: 16, padding: 14 },
   mediaIconWrap:        { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   mediaRow:             { flexDirection: 'row', alignItems: 'center', gap: 10 },
   mediaTitle:           { fontFamily: 'Inter_600SemiBold', fontSize: 14, flex: 1 },
@@ -2385,19 +2359,19 @@ const s = StyleSheet.create({
   thumbRemove:          { position: 'absolute', top: 4, right: 4, backgroundColor: '#000000aa', borderRadius: 8, padding: 3 },
   thumbAdd:             { width: 88, height: 88, borderRadius: 12, borderWidth: 2, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center', gap: 4 },
   thumbAddText:         { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
-  videoCard:            { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 12, borderWidth: 1, padding: 12 },
+  videoCard:            { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 12, padding: 12 },
   videoName:            { fontFamily: 'Inter_500Medium', fontSize: 13, flex: 1 },
   // Description
   textAreaWrap:         { borderRadius: 14, borderWidth: 1, overflow: 'hidden', marginBottom: 4 },
   textArea:             { fontFamily: 'Inter_400Regular', fontSize: 14, padding: 14, minHeight: 120 },
   charCount:            { fontFamily: 'Inter_400Regular', fontSize: 10, textAlign: 'right', paddingRight: 12, paddingBottom: 8 },
   // Contact
-  contactCard:          { borderRadius: 16, borderWidth: 1, padding: 14, gap: 10 },
+  contactCard:          { borderRadius: 16, padding: 14, gap: 10 },
   contactRow:           { flexDirection: 'row', alignItems: 'center', gap: 8 },
   contactLabel:         { fontFamily: 'Inter_400Regular', fontSize: 12, width: 44 },
   contactValue:         { fontFamily: 'Inter_600SemiBold', fontSize: 13, flex: 1 },
   // Preview
-  previewCard:          { borderRadius: 20, borderWidth: 1, overflow: 'hidden', marginBottom: 16 },
+  previewCard:          { borderRadius: 20, overflow: 'hidden', marginBottom: 16 },
   previewHeroWrap:      { position: 'relative' },
   previewImage:         { width: '100%', height: 200 },
   previewPhotoCount:    { position: 'absolute', right: 12, bottom: 12, flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 6 },
@@ -2424,12 +2398,12 @@ const s = StyleSheet.create({
   previewDetailItem:    { width: '47.5%', borderRadius: 10, padding: 9, gap: 3 },
   previewDetailLabel:   { fontFamily: 'Inter_500Medium', fontSize: 9, textTransform: 'uppercase', letterSpacing: 0.4 },
   previewDetailValue:   { fontFamily: 'Inter_600SemiBold', fontSize: 11, lineHeight: 15 },
-  previewReview:        { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 10, borderWidth: 1, padding: 10, marginTop: 4 },
+  previewReview:        { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 10, padding: 10, marginTop: 4 },
   previewReviewText:    { fontFamily: 'Inter_500Medium', fontSize: 11, flex: 1 },
   statusBadge:          { borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
   statusBadgeText:      { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#ffffff' },
   // Submit
-  submitSection:        { alignItems: 'center', borderWidth: 1, borderRadius: 20, padding: 19, marginTop: 2, marginBottom: 6 },
+  submitSection:        { alignItems: 'center', borderRadius: 20, padding: 19, marginTop: 2, marginBottom: 6 },
   submitIcon:           { width: 46, height: 46, borderRadius: 16, alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
   submitTitle:          { fontFamily: 'Inter_700Bold', fontSize: 18, marginBottom: 6 },
   submitHint:           { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17, textAlign: 'center', marginBottom: 16 },
@@ -2437,9 +2411,9 @@ const s = StyleSheet.create({
   submitBtnText:        { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   submitFootnote:        { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 10 },
   // Hint
-  hintBox:              { flexDirection: 'row', gap: 8, alignItems: 'flex-start', borderWidth: 1, borderRadius: 12, padding: 12, marginTop: 6 },
+  hintBox:              { flexDirection: 'row', gap: 8, alignItems: 'flex-start', borderRadius: 12, padding: 12, marginTop: 6 },
   hintText:             { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 15, flex: 1 },
-  locationSummary:      { borderWidth: 1, borderRadius: 14, padding: 12, gap: 8, marginTop: 2 },
+  locationSummary:      { borderRadius: 14, padding: 12, gap: 8, marginTop: 2 },
   locationSummaryHeader: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   locationSummaryTitle: { fontFamily: 'Inter_700Bold', fontSize: 12 },
   locationSummaryAddress: { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16 },

@@ -201,8 +201,8 @@ export default function SiteVisitsScreen() {
               {canReschedule && (
                 <Pressable onPress={() => { void handleAction(visit, 'reschedule'); }}
                   style={[sv.actionBtn, glassControlStyle(colors, 'warning')]}>
-                  <Feather name="calendar" size={12} color="#0891b2" />
-                  <Text style={[sv.actionBtnText, { color: '#0891b2' }]}>{tr('visitActionReschedule')}</Text>
+                  <Feather name="calendar" size={12} color="#0066CC" />
+                  <Text style={[sv.actionBtnText, { color: '#0066CC' }]}>{tr('visitActionReschedule')}</Text>
                 </Pressable>
               )}
               {canComplete && (
@@ -402,7 +402,7 @@ const sv = StyleSheet.create({
   statItem:    { flex: 1, alignItems: 'center', paddingVertical: 14 },
   statValue:   { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#ffffff', letterSpacing: -0.3 },
   statLabel:   { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#ffffff99', marginTop: 1 },
-  formCard:    { borderWidth: 1.5, borderRadius: 18, padding: 16, gap: 14 },
+  formCard:    { borderRadius: 18, padding: 16, gap: 14 },
   formTitle:   { fontFamily: 'Inter_700Bold', fontSize: 16, marginBottom: 4 },
   fWrap:       { gap: 6 },
   fLabel:      { fontFamily: 'Inter_600SemiBold', fontSize: 11, letterSpacing: 0.3 },
@@ -415,7 +415,7 @@ const sv = StyleSheet.create({
   tab:         { borderRadius: 20, borderWidth: 1.5, paddingHorizontal: 12, paddingVertical: 7 },
   tabText:     { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
   sectionLabel:{ fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5 },
-  card:        { borderWidth: 1, borderRadius: 18, padding: 16 },
+  card:        { borderRadius: 18, padding: 16 },
   cardTop:     { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   avatar:      { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   avatarText:  { fontFamily: 'Inter_700Bold', fontSize: 15, color: '#ffffff' },
@@ -432,7 +432,7 @@ const sv = StyleSheet.create({
   actions:     { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
   actionBtn:   { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4, minHeight: 36 },
   actionBtnText:{ fontFamily: 'Inter_600SemiBold', fontSize: 11 },
-  emptyWrap:   { borderWidth: 1, borderRadius: 18, padding: 32, alignItems: 'center', gap: 10, borderStyle: 'dashed' },
+  emptyWrap:   { borderRadius: 18, padding: 32, alignItems: 'center', gap: 10 },
   emptyTitle:  { fontFamily: 'Inter_700Bold', fontSize: 16 },
   emptyDesc:   { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center' },
 });

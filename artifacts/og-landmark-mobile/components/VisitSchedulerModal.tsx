@@ -346,7 +346,7 @@ export default function VisitSchedulerModal({
 // ── Styles ────────────────────────────────────────────────────────────────────
 
 const vs = StyleSheet.create({
-  overlay:        { flex: 1, justifyContent: 'flex-end', backgroundColor: '#071428aa' },
+  overlay:        { flex: 1, justifyContent: 'flex-end', backgroundColor: '#001F3FAA' },
   sheet:          { borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingTop: 10, maxHeight: '92%' },
   handle:         { width: 40, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 8 },
 
@@ -390,7 +390,7 @@ const vs = StyleSheet.create({
   successIcon:    { width: 80, height: 80, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
   successTitle:   { fontFamily: 'Inter_700Bold', fontSize: 24 },
   successSub:     { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center', lineHeight: 20 },
-  confirmCard:    { width: '100%', borderRadius: 18, borderWidth: 1, padding: 16, gap: 10 },
+  confirmCard:    { width: '100%', borderRadius: 18, padding: 16, gap: 10 },
   confirmHeading: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.2, marginBottom: 4 },
   confirmRow:     { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   confirmVal:     { fontFamily: 'Inter_400Regular', fontSize: 13, flex: 1, lineHeight: 18 },

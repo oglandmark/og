@@ -26,9 +26,9 @@ import {
 // ── Agent CRM config ──────────────────────────────────────────────────────────
 const statusConfig: Record<LeadStatus, { color: string; label: string }> = {
   new:        { color: '#059669', label: 'New' },
-  contacted:  { color: '#0B1F3A', label: 'Contacted' },
+  contacted:  { color: '#001F3F', label: 'Contacted' },
   interested: { color: brandColors.light.gold, label: 'Interested' },
-  viewing:    { color: '#7c3aed', label: 'Viewing' },
+  viewing:    { color: '#0047AB', label: 'Viewing' },
   closed:     { color: '#6b7280', label: 'Closed' },
 };
 const ALL_STATUSES: LeadStatus[] = ['new', 'contacted', 'interested', 'viewing', 'closed'];
@@ -589,10 +589,10 @@ const d = StyleSheet.create({
   tabsRow:      { paddingHorizontal: 20, paddingBottom: 14, gap: 8, flexDirection: 'row' },
   tab:          { borderRadius: 20, borderWidth: 1.5, paddingHorizontal: 12, paddingVertical: 7 },
   tabText:      { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
-  emptyWrap:    { borderRadius: 20, borderWidth: 1, borderStyle: 'dashed', padding: 36, alignItems: 'center', gap: 10, marginTop: 20 },
+  emptyWrap:    { borderRadius: 20, padding: 36, alignItems: 'center', gap: 10, marginTop: 20 },
   emptyTitle:   { fontFamily: 'Inter_700Bold', fontSize: 16 },
   emptyDesc:    { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center' },
-  card:         { borderRadius: 18, borderWidth: 1, padding: 16 },
+  card:         { borderRadius: 18, padding: 16 },
   cardTop:      { flexDirection: 'row', alignItems: 'center', gap: 12 },
   avatar:       { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   avatarText:   { fontFamily: 'Inter_700Bold', fontSize: 16, color: '#ffffff' },
@@ -649,10 +649,10 @@ const styles = StyleSheet.create({
   tabsRow:      { paddingHorizontal: 20, paddingBottom: 14, gap: 8, flexDirection: 'row' },
   tabChip:      { borderRadius: 20, borderWidth: 1.5, paddingHorizontal: 14, paddingVertical: 8 },
   tabChipText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
-  emptyState:   { borderRadius: 20, borderWidth: 1, borderStyle: 'dashed', padding: 36, alignItems: 'center', gap: 10, marginTop: 20 },
+  emptyState:   { borderRadius: 20, padding: 36, alignItems: 'center', gap: 10, marginTop: 20 },
   emptyTitle:   { fontFamily: 'Inter_700Bold', fontSize: 16 },
   emptyDesc:    { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center' },
-  leadCard:     { borderRadius: 18, borderWidth: 1, padding: 16 },
+  leadCard:     { borderRadius: 18, padding: 16 },
   leadTop:      { flexDirection: 'row', alignItems: 'center', gap: 12 },
   leadAvatar:   { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   leadAvatarText:{ fontFamily: 'Inter_700Bold', fontSize: 16, color: '#ffffff' },

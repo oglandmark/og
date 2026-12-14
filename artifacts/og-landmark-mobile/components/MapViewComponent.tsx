@@ -57,7 +57,7 @@ function buildLeafletHtml(
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
   <style>
     * { margin:0; padding:0; }
-    body { background:#e8f0f7; }
+    body { background:#EAF3FA; }
     #map { width:100%; height:100%; position:absolute;top:0;left:0;right:0;bottom:0; }
      .leaflet-container { touch-action:none; }
      .custom-pin { position:relative;width:28px;height:28px;background:${brandColors.light.action};border-radius:50% 50% 50% 0;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.4);transform:rotate(-45deg); }
@@ -323,5 +323,5 @@ export function InteractiveMap({
 
 const s = StyleSheet.create({
   container: { flex: 1, overflow: 'hidden' } as any,
-  placeholder: { flex: 1, backgroundColor: '#e8f0f7' },
+  placeholder: { flex: 1, backgroundColor: '#EAF3FA' },
 });

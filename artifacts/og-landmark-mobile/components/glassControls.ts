@@ -44,6 +44,6 @@ export function glassControlStyle(
   }[tone];
   return {
     ...surface,
-    borderWidth: 1,
+    borderWidth: 0,
   };
 }

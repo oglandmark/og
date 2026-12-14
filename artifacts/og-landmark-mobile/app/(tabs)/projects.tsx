@@ -114,7 +114,7 @@ function ProjectCard({
           { label: tr('unitsTotal'),    value: project.totalUnits,     color: colors.foreground },
           { label: tr('availableLabel'),value: project.availableUnits, color: brandColors.light.action },
           { label: tr('reservedLabel'), value: project.reservedUnits,  color: brandColors.light.gold },
-          { label: tr('soldLabel'),     value: project.soldUnits,      color: '#0B1F3A' },
+          { label: tr('soldLabel'),     value: project.soldUnits,      color: '#003366' },
         ].map((stat) => (
           <View key={stat.label} style={card.stat}>
             <Text style={[card.statValue, { color: stat.color }]}>{stat.value}</Text>
@@ -282,7 +282,7 @@ export default function ProjectsScreen() {
 
 // ── Card styles ───────────────────────────────────────────────────────────────
 const card = StyleSheet.create({
-  wrap:          { borderWidth: 1, borderRadius: 18, padding: 16, overflow: 'hidden', gap: 0 },
+  wrap:          { borderRadius: 18, padding: 16, overflow: 'hidden', gap: 0 },
   header:        { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 12 },
   iconBox:       { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   name:          { fontFamily: 'Inter_700Bold', fontSize: 15, marginBottom: 6 },
@@ -316,7 +316,7 @@ const s = StyleSheet.create({
   createBtnText:{ fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#ffffff' },
   countBar:     {},
   countText:    { fontFamily: 'Inter_400Regular', fontSize: 12 },
-  emptyWrap:    { borderWidth: 1, borderRadius: 20, padding: 36, alignItems: 'center', gap: 12, borderStyle: 'dashed', marginTop: 16 },
+  emptyWrap:    { borderRadius: 20, padding: 36, alignItems: 'center', gap: 12, marginTop: 16 },
   emptyIcon:    { width: 80, height: 80, borderRadius: 24, alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
   emptyTitle:   { fontFamily: 'Inter_700Bold', fontSize: 18, textAlign: 'center' },
   emptyDesc:    { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center', lineHeight: 20, maxWidth: 280 },

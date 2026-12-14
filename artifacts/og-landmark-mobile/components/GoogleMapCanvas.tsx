@@ -252,7 +252,7 @@ export function GoogleMapCanvas({
                 </View>
               ) : (
                 <View style={styles.listingMarker}>
-                  <Feather name="map-pin" size={22} color="#0B1F3A" />
+                  <Feather name="map-pin" size={22} color="#003366" />
                 </View>
               )}
             </Marker>
@@ -267,7 +267,7 @@ export function GoogleMapCanvas({
             onDragEnd={handlePinDragEnd}
           >
             <View style={styles.listingMarker}>
-              <Feather name="map-pin" size={25} color="#0B1F3A" />
+              <Feather name="map-pin" size={25} color="#003366" />
             </View>
           </Marker>
         )}
@@ -311,7 +311,7 @@ export function GoogleMapCanvas({
 
       {centerPin && (
         <View pointerEvents="none" style={styles.centerPin}>
-          <Feather name="map-pin" size={31} color="#0B1F3A" />
+          <Feather name="map-pin" size={31} color="#003366" />
           <View style={styles.centerPinDot} />
         </View>
       )}
@@ -338,7 +338,7 @@ export function GoogleMapCanvas({
 
 const styles = StyleSheet.create({
   container: { flex: 1, overflow: 'hidden' },
-  placeholder: { flex: 1, backgroundColor: '#e8f0f7' },
+  placeholder: { flex: 1, backgroundColor: '#EAF3FA' },
   zoomControls: {
     position: 'absolute',
     overflow: 'hidden',
@@ -346,7 +346,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
     borderWidth: 1,
     borderColor: '#d6e0e8',
-    shadowColor: '#0B1F3A',
+    shadowColor: '#001F3F',
     shadowOpacity: 0.2,
     shadowRadius: 7,
     shadowOffset: { width: 0, height: 2 },
@@ -404,7 +404,7 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     borderColor: '#ffffff',
     backgroundColor: '#4285f4',
-    shadowColor: '#0B1F3A',
+    shadowColor: '#001F3F',
     shadowOpacity: 0.32,
     shadowRadius: 4,
     shadowOffset: { width: 0, height: 2 },
@@ -420,13 +420,13 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#0B1F3A',
+    shadowColor: '#001F3F',
     shadowOpacity: 0.24,
     shadowRadius: 5,
     shadowOffset: { width: 0, height: 2 },
     elevation: 3,
   },
-  priceText: { color: '#0B1F3A', fontSize: 11, fontWeight: '700' },
+  priceText: { color: '#001F3F', fontSize: 11, fontWeight: '700' },
   priceTip: {
     width: 0,
     height: 0,

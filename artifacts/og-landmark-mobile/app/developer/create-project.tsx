@@ -556,8 +556,8 @@ function Step6Media({ data, set, colors }: StepProps) {
       <View style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <View style={[md.sectionIcon, { backgroundColor: '#7c3aed18' }]}>
-              <Feather name="grid" size={14} color="#7c3aed" />
+            <View style={[md.sectionIcon, { backgroundColor: '#0047AB18' }]}>
+              <Feather name="grid" size={14} color="#0047AB" />
             </View>
             <View>
               <Text style={[md.sectionTitle, { color: colors.foreground }]}>Gallery Photos</Text>
@@ -779,9 +779,9 @@ function Step6Review({ data, tr, colors }: StepProps) {
               </View>
             )}
             {(data.photos?.length ?? 0) > 0 && (
-              <View style={[rv.amenityChip, { backgroundColor: '#7c3aed15', borderColor: '#7c3aed30' }]}>
-                <Feather name="grid" size={10} color="#7c3aed" />
-                <Text style={[rv.amenityText, { color: '#7c3aed' }]}>{data.photos.length} gallery photo{data.photos.length > 1 ? 's' : ''}</Text>
+              <View style={[rv.amenityChip, { backgroundColor: '#0047AB15', borderColor: '#0047AB30' }]}>
+                <Feather name="grid" size={10} color="#0047AB" />
+                <Text style={[rv.amenityText, { color: '#0047AB' }]}>{data.photos.length} gallery photo{data.photos.length > 1 ? 's' : ''}</Text>
               </View>
             )}
             {(data.videoLinks?.filter(Boolean).length ?? 0) > 0 && (
@@ -1023,7 +1023,7 @@ const si = StyleSheet.create({
 });
 
 const pp = StyleSheet.create({
-  wrap: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 9 },
+  wrap: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 9 },
   text: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
 });
 
@@ -1032,12 +1032,12 @@ const rv = StyleSheet.create({
   headerSub:    { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5, color: '#ffffffaa' },
   headerTitle:  { fontFamily: 'Inter_700Bold', fontSize: 24, color: '#ffffff', letterSpacing: -0.5, marginTop: 2 },
   headerType:   { fontFamily: 'Inter_400Regular', fontSize: 12, color: '#ffffffbb', marginTop: 4 },
-  section:      { borderWidth: 1, borderRadius: 16, padding: 14, gap: 0 },
+  section:      { borderRadius: 16, padding: 14, gap: 0 },
   sectionTitle: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5, marginBottom: 8 },
   row:          { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', paddingVertical: 9 },
   rowLabel:     { fontFamily: 'Inter_400Regular', fontSize: 11, flex: 1 },
   rowValue:     { fontFamily: 'Inter_600SemiBold', fontSize: 11, flex: 1.4, textAlign: 'right' },
-  notice:       { flexDirection: 'row', gap: 10, borderRadius: 12, borderWidth: 1, padding: 14, alignItems: 'flex-start' },
+  notice:       { flexDirection: 'row', gap: 10, borderRadius: 12, padding: 14, alignItems: 'flex-start' },
   noticeText:   { fontFamily: 'Inter_400Regular', fontSize: 11, flex: 1, lineHeight: 17 },
   amenityChip:  { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderRadius: 8, paddingHorizontal: 9, paddingVertical: 5 },
   amenityText:  { fontFamily: 'Inter_500Medium', fontSize: 10 },
@@ -1060,7 +1060,7 @@ const md = StyleSheet.create({
   pickBtnText:      { fontFamily: 'Inter_600SemiBold', fontSize: 13, color: '#ffffff' },
   addPhotoBtn:      { flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 5, minHeight: 36 },
   addPhotoBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
-  galleryEmpty:     { borderWidth: 1, borderStyle: 'dashed', borderRadius: 14, padding: 24, alignItems: 'center', gap: 8 },
+  galleryEmpty:     { borderRadius: 14, padding: 24, alignItems: 'center', gap: 8 },
   galleryEmptyText: { fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', lineHeight: 18 },
   thumbWrap:        { width: 100, height: 80, borderRadius: 10, overflow: 'hidden', position: 'relative' },
   thumb:            { width: '100%', height: '100%' },
@@ -1070,7 +1070,7 @@ const md = StyleSheet.create({
   thumbAdd:         { width: 100, height: 80, borderRadius: 10, borderWidth: 1.5, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center', gap: 4 },
   thumbAddText:     { fontFamily: 'Inter_500Medium', fontSize: 10 },
   videoClearBtn:    { width: 36, height: 44, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  tipsCard:         { flexDirection: 'row', gap: 10, borderWidth: 1, borderRadius: 12, padding: 14, alignItems: 'flex-start' },
+  tipsCard:         { flexDirection: 'row', gap: 10, borderRadius: 12, padding: 14, alignItems: 'flex-start' },
   tipsText:         { fontFamily: 'Inter_400Regular', fontSize: 12, flex: 1, lineHeight: 18 },
 });
 

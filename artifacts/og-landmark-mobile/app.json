@@ -23,7 +23,7 @@
       "icon": "./assets/images/og-landmark-app-icon.png",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/og-landmark-adaptive-foreground.png",
-        "backgroundColor": "#0B1F3A"
+        "backgroundColor": "#001F3F"
       },
       "permissions": [
         "ACCESS_FINE_LOCATION",
@@ -34,7 +34,7 @@
     },
     "androidStatusBar": {
       "barStyle": "dark-content",
-      "backgroundColor": "#FFFFFF"
+      "backgroundColor": "#F4F8FC"
     },
     "web": {
       "favicon": "./assets/images/og-landmark-app-icon.png",
@@ -56,7 +56,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#040C1A",
+          "backgroundColor": "#001F3F",
           "resizeMode": "contain",
           "android": {
             "drawable": {
@@ -65,7 +65,7 @@
             }
           },
           "dark": {
-            "backgroundColor": "#040C1A"
+            "backgroundColor": "#001F3F"
           }
         }
       ],

@@ -442,7 +442,7 @@ function LocationCard({
     >
       <GlassCard
         intensity={28}
-        style={[lc.card, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}
+        style={[lc.card, { backgroundColor: colors.glassCard }]}
         contentStyle={lc.content}
       >
         <View style={lc.body}>

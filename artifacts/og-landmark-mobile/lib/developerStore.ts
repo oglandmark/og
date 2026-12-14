@@ -192,7 +192,7 @@ export function statusColor(status: ProjectStatus): { bg: string; text: string }
     case 'Live':             return { bg: brandColors.light.selectionBackground, text: brandColors.light.action };
     case 'Approved':         return { bg: brandColors.light.selectionBackground, text: brandColors.light.action };
     case 'Draft':            return { bg: brandColors.light.gold + '18', text: brandColors.light.goldForeground };
-    case 'Pending Review':   return { bg: '#0B1F3A18', text: '#0B1F3A' };
+    case 'Pending Review':   return { bg: '#00336618', text: '#003366' };
     case 'Under Development':return { bg: brandColors.light.selectionBackground, text: brandColors.light.action };
     case 'Coming Soon':      return { bg: '#6b3a1a18', text: '#6b3a1a' };
     case 'Completed':        return { bg: '#0a8c6218', text: '#0a8c62' };

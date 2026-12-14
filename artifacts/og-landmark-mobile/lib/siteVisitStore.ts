@@ -42,8 +42,8 @@ export function visitStatusColor(status: VisitStatus): { bg: string; text: strin
   switch (status) {
     case 'Requested':    return { bg: brandColors.light.gold + '18', text: brandColors.light.goldForeground };
     case 'Confirmed':    return { bg: brandColors.light.selectionBackground, text: brandColors.light.action };
-    case 'Rescheduled':  return { bg: '#0891b218', text: '#0891b2' };
-    case 'Completed':    return { bg: '#10293818', text: '#0B1F3A' };
+    case 'Rescheduled':  return { bg: '#3399FF20', text: '#003366' };
+    case 'Completed':    return { bg: '#00336618', text: '#003366' };
     case 'Cancelled':    return { bg: '#dc262618', text: '#dc2626' };
   }
 }

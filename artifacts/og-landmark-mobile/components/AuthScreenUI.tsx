@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
     elevation: 2,
   },
   socialModalBackdrop: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  socialModalCard: { width: '100%', maxWidth: 360, alignItems: 'center', borderWidth: 1, borderRadius: 24, padding: 24, gap: 12, elevation: 8 },
+  socialModalCard: { width: '100%', maxWidth: 360, alignItems: 'center', borderRadius: 24, padding: 24, gap: 12, elevation: 8 },
   socialModalIcon: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 18 },
   socialModalTitle: { fontFamily: 'Inter_700Bold', fontSize: 19, textAlign: 'center' },
   socialModalMessage: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 21, textAlign: 'center' },

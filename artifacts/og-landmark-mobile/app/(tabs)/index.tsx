@@ -692,9 +692,9 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
 
 const fp = StyleSheet.create({
   // ── Card ──────────────────────────────────────────────────────────────────
-  card:         { width: 300, height: 320, borderRadius: 22, overflow: 'hidden', marginRight: 16, shadowColor: '#0B1F3A', shadowOpacity: 0.18, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 6 },
+  card:         { width: 300, height: 320, borderRadius: 22, overflow: 'hidden', marginRight: 16, shadowColor: '#001F3F', shadowOpacity: 0.18, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 6 },
   image:        { ...StyleSheet.absoluteFill },
-  galleryStatus:{ position: 'absolute', top: 56, right: 14, flexDirection: 'row', alignItems: 'center', gap: 7, backgroundColor: '#071521aa', borderWidth: 1, borderColor: '#ffffff33', borderRadius: 12, paddingHorizontal: 8, paddingVertical: 5 },
+  galleryStatus:{ position: 'absolute', top: 56, right: 14, flexDirection: 'row', alignItems: 'center', gap: 7, backgroundColor: '#001F3FCC', borderWidth: 1, borderColor: '#ffffff33', borderRadius: 12, paddingHorizontal: 8, paddingVertical: 5 },
   galleryDots:  { flexDirection: 'row', alignItems: 'center', gap: 3 },
   galleryDot:   { width: 4, height: 4, borderRadius: 2, backgroundColor: '#ffffff66' },
   galleryDotActive:{ width: 10, backgroundColor: brandColors.light.gold },
@@ -727,7 +727,7 @@ const fp = StyleSheet.create({
     paddingHorizontal: 9,
     paddingVertical: 6,
     overflow: 'hidden',
-    shadowColor: '#071521',
+    shadowColor: '#001F3F',
     shadowOpacity: 0.24,
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 3 },
@@ -772,7 +772,7 @@ const fp = StyleSheet.create({
   fsError:      { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14 },
   fsErrorText:  { color: brandColors.light.gold, fontWeight: '700', fontSize: 15 },
   fsErrorBtn:   { marginTop: 8, paddingHorizontal: 24, paddingVertical: 10, backgroundColor: brandColors.light.splashGold, borderRadius: 10 },
-  fsErrorBtnText:{ color: '#0B1F3A', fontFamily: 'Inter_600SemiBold', fontSize: 13 },
+  fsErrorBtnText:{ color: '#001F3F', fontFamily: 'Inter_600SemiBold', fontSize: 13 },
 });
 
 // ─── Agent Card (premium) ─────────────────────────────────────────────────────
@@ -998,9 +998,9 @@ function AgentCard({ agent, colors, isDuplicate = false, onPress }: { agent: Sam
 }
 
 const ac = StyleSheet.create({
-  card:         { width: 250, borderRadius: 22, borderWidth: 1, overflow: 'hidden', marginRight: 14,
-                  shadowColor: '#0B1F3A', shadowOpacity: 0.16, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
-  photoWrap:    { height: 142, backgroundColor: '#0B1F3A', overflow: 'hidden' },
+  card:         { width: 250, borderRadius: 22, overflow: 'hidden', marginRight: 14,
+                  shadowColor: '#001F3F', shadowOpacity: 0.16, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
+  photoWrap:    { height: 142, backgroundColor: '#001F3F', overflow: 'hidden' },
   photo:        { width: '100%', height: '100%' },
   photoAccent:  { position: 'absolute', left: 0, bottom: 0, width: 4, height: 46, backgroundColor: brandColors.light.gold },
   avatar:       { flex: 1, alignItems: 'center', justifyContent: 'center' },
@@ -1077,8 +1077,6 @@ const pcs = StyleSheet.create({
     padding: 17,
     justifyContent: 'space-between',
     overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: '#ffffff28',
     borderRadius: 22,
   },
   goldGlow: {
@@ -1149,7 +1147,7 @@ function DevProjectCard({ project, colors, onPress }: { project: DeveloperProjec
 }
 
 const dpc = StyleSheet.create({
-  card:             { width: 250, height: 270, borderRadius: 22, borderWidth: 1, overflow: 'hidden', marginRight: 14, position: 'relative' },
+  card:             { width: 250, height: 270, borderRadius: 22, overflow: 'hidden', marginRight: 14, position: 'relative' },
   image:            { ...StyleSheet.absoluteFill },
   imagePlaceholder: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   gradient:         { ...StyleSheet.absoluteFill },
@@ -1208,7 +1206,7 @@ function RecommendedCard({ property, colors, onPress }: { property: Property; co
 }
 
 const rc = StyleSheet.create({
-  card:         { width: 220, borderRadius: 18, overflow: 'hidden', marginRight: 14, borderWidth: 1, shadowColor: '#0B1F3A', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
+  card:         { width: 220, borderRadius: 18, overflow: 'hidden', marginRight: 14, shadowColor: '#001F3F', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
   image:        { width: '100%', height: 140 },
   imageGradient:{ position: 'absolute', top: 0, left: 0, right: 0, height: 140 },
   saveBtn:      { position: 'absolute', top: 10, right: 10, width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
@@ -1254,7 +1252,7 @@ function AgriCommCard({ property, colors, isAgri, onPress }: {
 }
 
 const acp = StyleSheet.create({
-  card:        { width: 200, height: 200, borderRadius: 18, overflow: 'hidden', marginRight: 14, borderWidth: 1 },
+  card:        { width: 200, height: 200, borderRadius: 18, overflow: 'hidden', marginRight: 14 },
   image:       { ...StyleSheet.absoluteFill },
   gradient:    { ...StyleSheet.absoluteFill },
   typeBadge:   { position: 'absolute', top: 12, left: 12, borderRadius: 7, paddingHorizontal: 8, paddingVertical: 4 },
@@ -1286,7 +1284,7 @@ function LocationSheet({ visible, selected, onSelect, onClose, colors, insets, m
   return (
     <Modal visible transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
       <View style={{ flex: 1, justifyContent: 'flex-end' }}>
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: '#071428bb' }]}>
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: '#001F3FBB' }]}>
           <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
         </View>
         <View style={[ls.sheet, { backgroundColor: colors.card, paddingBottom: insets.bottom + 20, borderColor: colors.border }]}>
@@ -1333,7 +1331,7 @@ function LocationSheet({ visible, selected, onSelect, onClose, colors, insets, m
 }
 
 const ls = StyleSheet.create({
-  sheet:    { maxHeight: '92%', borderTopLeftRadius: 22, borderTopRightRadius: 22, borderTopWidth: 1, borderLeftWidth: 1, borderRightWidth: 1, paddingTop: 12, paddingHorizontal: 20, shadowColor: '#0B1F3A', shadowOpacity: 0.16, shadowRadius: 18, shadowOffset: { width: 0, height: -6 }, elevation: 12 },
+  sheet:    { maxHeight: '92%', borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingTop: 12, paddingHorizontal: 20, shadowColor: '#001F3F', shadowOpacity: 0.16, shadowRadius: 18, shadowOffset: { width: 0, height: -6 }, elevation: 12 },
   scrollContent: { paddingBottom: 4 },
   handle:   { width: 36, height: 3, borderRadius: 2, alignSelf: 'center', marginBottom: 18 },
   heading:  { fontFamily: 'Inter_700Bold', fontSize: 20, marginBottom: 4 },
@@ -1341,7 +1339,7 @@ const ls = StyleSheet.create({
   row:      { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 13, borderBottomWidth: 1, borderRadius: 4 },
   rowIcon:  { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   rowLabel: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 14 },
-  mapPanel: { marginTop: 14, borderWidth: 1, borderRadius: 16, padding: 10, gap: 10 },
+  mapPanel: { marginTop: 14, borderRadius: 16, padding: 10, gap: 10 },
   mapHeader: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 2 },
   mapTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   mapSub: { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 3 },
@@ -1521,7 +1519,7 @@ function PlotCalculator({ colors }: { colors: Colors }) {
 }
 
 const cc = StyleSheet.create({
-  wrapper:      { marginHorizontal: 18, marginBottom: 14, borderWidth: 1, borderRadius: 20, overflow: 'hidden' },
+  wrapper:      { marginHorizontal: 18, marginBottom: 14, borderRadius: 20, overflow: 'hidden' },
   header:       { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 14 },
   headerIcon:   { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   headerTitle:  { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
@@ -1544,11 +1542,11 @@ const cc = StyleSheet.create({
   errorText:    { fontFamily: 'Inter_400Regular', fontSize: 11, color: '#dc2626', flex: 1 },
   resetBtn:     { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderWidth: 1, borderRadius: 12, paddingVertical: 11 },
   resetText:    { fontFamily: 'Inter_500Medium', fontSize: 12 },
-  results:      { borderWidth: 1.5, borderRadius: 16, padding: 14, gap: 12 },
+  results:      { borderRadius: 16, padding: 14, gap: 12 },
   resultHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7 },
   resultTitle:  { fontFamily: 'Inter_700Bold', fontSize: 11, letterSpacing: 1.5 },
   resultGrid:   { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  cell:         { width: '47.5%', borderWidth: 1, borderRadius: 13, padding: 13, alignItems: 'center' },
+  cell:         { width: '47.5%', borderRadius: 13, padding: 13, alignItems: 'center' },
   cellVal:      { fontFamily: 'Inter_700Bold', fontSize: 20, marginBottom: 3 },
   cellLabel:    { fontFamily: 'Inter_500Medium', fontSize: 9, letterSpacing: 0.5 },
   resultNote:   { fontFamily: 'Inter_400Regular', fontSize: 9, textAlign: 'center', lineHeight: 13 },
@@ -2328,13 +2326,13 @@ const s = StyleSheet.create({
   // Tools utility section
   toolsSectionRow:  { paddingHorizontal: 18, paddingTop: 36, paddingBottom: 14, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   toolsGrid:        { marginHorizontal: 18, marginBottom: 6, flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  toolTile:         { width: '47.5%', borderRadius: 18, borderWidth: 1, padding: 16, gap: 8 },
+  toolTile:         { width: '47.5%', borderRadius: 18, padding: 16, gap: 8 },
   toolTileIcon:     { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   toolTileLabel:    { fontFamily: 'Inter_700Bold', fontSize: 13, lineHeight: 17 },
   toolTileSub:      { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 13 },
 
   // Smart CTA
-  ctaCard:          { marginHorizontal: 18, marginTop: 36, borderRadius: 24, borderWidth: 1, padding: 24 },
+  ctaCard:          { marginHorizontal: 18, marginTop: 36, borderRadius: 24, padding: 24 },
   ctaIcon:          { width: 52, height: 52, borderRadius: 17, alignItems: 'center', justifyContent: 'center', marginBottom: 18 },
   ctaEyebrow:       { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.8, marginBottom: 6 },
   ctaTitle:         { fontFamily: 'Inter_700Bold', fontSize: 26, lineHeight: 31, marginBottom: 10 },
@@ -2347,19 +2345,19 @@ const s = StyleSheet.create({
 
   // Drawer styles (unchanged)
   drawerRoot:         { flex: 1, flexDirection: 'row' },
-  drawerBackdrop:     { backgroundColor: '#07142899' },
-  drawerPanel:        { height: '100%', overflow: 'hidden', borderRightWidth: 1, shadowColor: '#03251d', shadowOpacity: 0.3, shadowRadius: 24, shadowOffset: { width: 8, height: 0 }, elevation: 16 },
+  drawerBackdrop:     { backgroundColor: '#001F3F99' },
+  drawerPanel:        { height: '100%', overflow: 'hidden', borderRightWidth: 1, shadowColor: '#001F3F', shadowOpacity: 0.3, shadowRadius: 24, shadowOffset: { width: 8, height: 0 }, elevation: 16 },
   drawerScrollContent:{ paddingTop: 0, paddingBottom: 18, flexGrow: 1 },
   drawerHeader:       { paddingHorizontal: 18, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   drawerClose:        { width: 38, height: 38, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
-  drawerAccount:      { marginHorizontal: 18, marginTop: 24, borderRadius: 18, borderWidth: 1, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  drawerAccount:      { marginHorizontal: 18, marginTop: 24, borderRadius: 18, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 10 },
   drawerAccountIcon:  { width: 38, height: 38, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   drawerAccountCopy:  { flex: 1 },
   drawerAccountTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginBottom: 4 },
   drawerAccountDetail:{ opacity: 0.7, fontFamily: 'Inter_400Regular', fontSize: 9 },
   drawerSectionLabel: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5, marginHorizontal: 20, marginTop: 26, marginBottom: 9 },
   drawerList:         { paddingHorizontal: 12, gap: 7 },
-  drawerItem:         { minHeight: 60, borderRadius: 16, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 9, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  drawerItem:         { minHeight: 60, borderRadius: 16, paddingHorizontal: 10, paddingVertical: 9, flexDirection: 'row', alignItems: 'center', gap: 10 },
   drawerItemIcon:     { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   drawerItemCopy:     { flex: 1 },
   drawerItemLabel:    { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginBottom: 3 },
@@ -2372,7 +2370,7 @@ const s = StyleSheet.create({
   drawerFooter:       { flex: 1, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 4 },
   drawerFooterText:   { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 5 },
   infoOverlay:        { ...StyleSheet.absoluteFill, justifyContent: 'center', padding: 18 },
-  infoCard:           { borderWidth: 1, borderRadius: 22, padding: 18, overflow: 'hidden', shadowColor: '#03251d', shadowOpacity: 0.28, shadowRadius: 20, shadowOffset: { width: 0, height: 10 }, elevation: 12 },
+  infoCard:           { borderRadius: 22, padding: 18, overflow: 'hidden', shadowColor: '#001F3F', shadowOpacity: 0.28, shadowRadius: 20, shadowOffset: { width: 0, height: 10 }, elevation: 12 },
   infoCardTop:        { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   infoCardIcon:       { width: 44, height: 44, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
   infoEyebrow:        { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.4, marginTop: 22, marginBottom: 6 },

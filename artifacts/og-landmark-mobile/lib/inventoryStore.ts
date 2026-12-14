@@ -109,7 +109,7 @@ export function unitStatusColor(status: UnitStatus): { bg: string; text: string 
   switch (status) {
     case 'Available': return { bg: brandColors.light.selectionBackground, text: brandColors.light.action };
     case 'Reserved':  return { bg: brandColors.light.gold + '18', text: brandColors.light.goldForeground };
-    case 'Booked':    return { bg: '#0B1F3A18', text: '#0B1F3A' };
+    case 'Booked':    return { bg: '#00336618', text: '#003366' };
     case 'Sold':      return { bg: '#0a8c6218', text: '#0a8c62' };
     case 'Blocked':   return { bg: '#88888818', text: '#888888' };
     default:          return { bg: '#88888818', text: '#888888' };

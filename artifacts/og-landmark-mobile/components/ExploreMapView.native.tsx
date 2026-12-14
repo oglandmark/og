@@ -153,10 +153,10 @@ export function ExploreMapView({
             borderColor: '#d6e0e8',
           }]}
         >
-          <FontAwesome5 name="map-marked-alt" size={16} color="#0B1F3A" />
+          <FontAwesome5 name="map-marked-alt" size={16} color="#003366" />
           <View>
             <Text style={[styles.mapContextKicker, { color: colors?.goldForeground ?? brandColors.light.goldForeground }]}>LIVE LISTINGS</Text>
-            <Text style={[styles.mapContextTitle, { color: '#0B1F3A' }]}>Explore the area</Text>
+            <Text style={[styles.mapContextTitle, { color: '#001F3F' }]}>Explore the area</Text>
           </View>
         </View>
       )}
@@ -169,7 +169,7 @@ export function ExploreMapView({
         }]}
       >
         <View style={[styles.countDot, { backgroundColor: MAP_AREA_COLOR }]} />
-        <Text style={[styles.countText, { color: colors?.foreground ?? '#0B1F3A' }]}>
+        <Text style={[styles.countText, { color: colors?.foreground ?? '#001F3F' }]}>
           {areaPropertyCount} on map
         </Text>
       </View>}
@@ -181,7 +181,7 @@ export function ExploreMapView({
             borderColor: colors?.border ?? '#d6e0e8',
           }]}>
             <Feather name="map-pin" size={18} color={colors?.primary ?? brandColors.light.primary} />
-            <Text style={[styles.mapEmptyTitle, { color: colors?.foreground ?? '#0B1F3A' }]}>
+            <Text style={[styles.mapEmptyTitle, { color: colors?.foreground ?? '#001F3F' }]}>
               No listings in this area
             </Text>
             <Text style={[styles.mapEmptyText, { color: colors?.mutedForeground ?? '#587089' }]}>
@@ -207,7 +207,7 @@ export function ExploreMapView({
           colors={{
             card: colors?.mapGlassPanel ?? 'rgba(255, 255, 255, 0.68)',
             border: colors?.mapGlassPanelBorder ?? 'rgba(255, 255, 255, 0.94)',
-            foreground: colors?.foreground ?? '#0B1F3A',
+            foreground: colors?.foreground ?? '#001F3F',
             mutedForeground: colors?.mutedForeground ?? '#587089',
             actionForeground: colors?.actionForeground ?? '#FFFFFF',
           }}
@@ -224,7 +224,7 @@ const styles = StyleSheet.create({
     position: 'absolute', top: 12, left: 12, flexDirection: 'row',
     alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 15,
     paddingHorizontal: 10, paddingVertical: 8,
-    shadowColor: '#0B1F3A', shadowOpacity: 0.13, shadowRadius: 8,
+    shadowColor: '#001F3F', shadowOpacity: 0.13, shadowRadius: 8,
     shadowOffset: { width: 0, height: 3 }, elevation: 3,
   },
   mapContextKicker: { fontSize: 8, fontWeight: '800', letterSpacing: 1.1, marginBottom: 2 },
@@ -232,7 +232,7 @@ const styles = StyleSheet.create({
   countBadge: {
     position: 'absolute', top: 58, right: 12, flexDirection: 'row',
     alignItems: 'center', gap: 7, borderWidth: 1, borderRadius: 14,
-    paddingHorizontal: 11, paddingVertical: 8, shadowColor: '#0B1F3A',
+    paddingHorizontal: 11, paddingVertical: 8, shadowColor: '#001F3F',
     shadowOpacity: 0.12, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 3,
   },
   countDot: { width: 7, height: 7, borderRadius: 4 },
@@ -240,8 +240,8 @@ const styles = StyleSheet.create({
   rangeOverlay: { position: 'absolute', left: 14, right: 14, bottom: 14 },
   mapEmpty: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 30 },
   mapEmptyCard: {
-    alignItems: 'center', borderWidth: 1, borderRadius: 15, paddingHorizontal: 18,
-     paddingVertical: 14, shadowColor: '#0B1F3A', shadowOpacity: 0.14,
+    alignItems: 'center', borderRadius: 15, paddingHorizontal: 18,
+     paddingVertical: 14, shadowColor: '#001F3F', shadowOpacity: 0.14,
     shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4,
   },
   mapEmptyTitle: { fontSize: 13, fontWeight: '800', marginTop: 7 },

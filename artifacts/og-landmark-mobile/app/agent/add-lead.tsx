@@ -25,13 +25,13 @@ const STATUSES: { key: LeadStatus; label: string; color: string }[] = [
   { key: 'new',        label: 'New',       color: brandColors.light.action },
   { key: 'contacted',  label: 'Contacted', color: brandColors.light.gold },
   { key: 'interested', label: 'Interested',color: brandColors.light.action },
-  { key: 'viewing',    label: 'Viewing',   color: '#7c3aed' },
+  { key: 'viewing',    label: 'Viewing',   color: '#0047AB' },
 ];
 
 const PRIORITIES: { key: LeadPriority; label: string; color: string }[] = [
-  { key: 'high',   label: '🔴 High',   color: '#b94b42' },
-  { key: 'medium', label: '🟡 Medium', color: brandColors.light.gold },
-  { key: 'low',    label: '🟢 Low',    color: brandColors.light.action },
+  { key: 'high',   label: 'High',   color: '#b94b42' },
+  { key: 'medium', label: 'Medium', color: brandColors.light.primaryAction },
+  { key: 'low',    label: 'Low',    color: brandColors.light.action },
 ];
 
 function FieldLabel({ label, required }: { label: string; required?: boolean }) {
@@ -253,7 +253,7 @@ const al = StyleSheet.create({
   eyebrow:     { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5, marginBottom: 2 },
   title:       { fontFamily: 'Inter_700Bold', fontSize: 22 },
   subtitle:    { fontFamily: 'Inter_400Regular', fontSize: 12 },
-  section:     { borderWidth: 1, borderRadius: 18, overflow: 'hidden' },
+  section:     { borderRadius: 18, overflow: 'hidden' },
   sectionTitle:{ fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 4 },
   sectionBody: { padding: 16, paddingTop: 4, gap: 14 },
   fWrap:       { gap: 0 },

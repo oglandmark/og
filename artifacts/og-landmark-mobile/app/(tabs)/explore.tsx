@@ -1125,7 +1125,7 @@ export default function ExploreScreen() {
              accessibilityLabel="Open map view"
            >
              <Text style={[ex.mapActionText, { color: colors.foreground }]}>Map</Text>
-              <FontAwesome5 name="map-marked-alt" size={14} color="#0B1F3A" />
+              <FontAwesome5 name="map-marked-alt" size={14} color="#003366" />
            </Pressable>
         </View>
 
@@ -2192,10 +2192,10 @@ const ex = StyleSheet.create({
   mapScreenHeaderSide: { width: 92 },
   mapStage:        { flex: 1, position: 'relative' },
   mapSearchOverlay: { position: 'absolute', top: 14, left: 60, right: 18, zIndex: 10 },
-  mapSearchBar:    { height: Platform.OS === 'web' ? 30 : 38, minHeight: Platform.OS === 'web' ? 30 : 38, borderRadius: Platform.OS === 'web' ? 10 : 12, borderWidth: 1, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 9, gap: 7, shadowColor: '#0B1F3A', shadowOpacity: 0.16, shadowRadius: 9, shadowOffset: { width: 0, height: 4 }, elevation: 5 },
+  mapSearchBar:    { height: Platform.OS === 'web' ? 30 : 38, minHeight: Platform.OS === 'web' ? 30 : 38, borderRadius: Platform.OS === 'web' ? 10 : 12, borderWidth: 1, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 9, gap: 7, shadowColor: '#001F3F', shadowOpacity: 0.16, shadowRadius: 9, shadowOffset: { width: 0, height: 4 }, elevation: 5 },
   mapSearchIconWrap: { width: Platform.OS === 'web' ? 20 : 28, height: Platform.OS === 'web' ? 20 : 28, borderRadius: Platform.OS === 'web' ? 7 : 9, alignItems: 'center', justifyContent: 'center' },
   mapSearchInput:  { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 13, paddingVertical: 0 },
-  mapSuggestions:  { marginTop: 8, borderRadius: 16, borderWidth: 1, overflow: 'hidden', shadowColor: '#0B1F3A', shadowOpacity: 0.18, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 6 },
+  mapSuggestions:  { marginTop: 8, borderRadius: 16, borderWidth: 1, overflow: 'hidden', shadowColor: '#001F3F', shadowOpacity: 0.18, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 6 },
   mapSuggestionsHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 15, paddingTop: 12, paddingBottom: 8 },
   mapSuggestionsLabel: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.2 },
   mapSuggestionRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 15, paddingVertical: 11 },
@@ -2205,7 +2205,7 @@ const ex = StyleSheet.create({
   mapActions:      { flexDirection: 'row', gap: 10, paddingHorizontal: 18, paddingTop: 8, borderTopWidth: StyleSheet.hairlineWidth },
   mapActionBack:   { flex: 1, height: 38, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   mapActionBackText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  mapActionDone:   { flex: 1, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center', shadowColor: '#0B1F3A', shadowOpacity: 0.14, shadowRadius: 5, shadowOffset: { width: 0, height: 2 }, elevation: 3 },
+  mapActionDone:   { flex: 1, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center', shadowColor: '#001F3F', shadowOpacity: 0.14, shadowRadius: 5, shadowOffset: { width: 0, height: 2 }, elevation: 3 },
   mapActionDoneText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   headerIntro:     { paddingTop: 2, paddingBottom: 15 },
   headerEyebrow:   { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 2, marginBottom: 5 },
@@ -2255,14 +2255,14 @@ const ex = StyleSheet.create({
   // Page navigation
   pagination:      { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingTop: 8, paddingBottom: 22 },
   paginationButton:{ width: 46, height: 46, borderRadius: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  paginationActive:{ shadowColor: '#0B1F3A', shadowOpacity: 0.18, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 3 },
+  paginationActive:{ shadowColor: '#001F3F', shadowOpacity: 0.18, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 3 },
   paginationDisabled:{ opacity: 0.38 },
   paginationPressed:{ transform: [{ scale: 0.96 }], opacity: 0.82 },
   paginationText:  { fontFamily: 'Inter_700Bold', fontSize: 15 },
   paginationEllipsis:{ width: 24, height: 46, alignItems: 'center', justifyContent: 'center' },
   paginationEllipsisText:{ fontFamily: 'Inter_700Bold', fontSize: 15 },
   // Save modal
-  modalBackdrop:   { flex: 1, backgroundColor: '#0B1F3A66', justifyContent: 'center', alignItems: 'center', paddingHorizontal: 28 },
+  modalBackdrop:   { flex: 1, backgroundColor: '#001F3F66', justifyContent: 'center', alignItems: 'center', paddingHorizontal: 28 },
   saveModal:       { width: '100%', borderRadius: 20, borderWidth: 1, padding: 24 },
   saveModalTitle:  { fontFamily: 'Inter_700Bold', fontSize: 18, marginBottom: 6 },
   saveModalSub:    { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, marginBottom: 18 },
@@ -2276,9 +2276,9 @@ const ex = StyleSheet.create({
 });
 
 const fs = StyleSheet.create({
-  root:          { flex: 1, justifyContent: 'flex-end', backgroundColor: '#0B1F3A66' },
+  root:          { flex: 1, justifyContent: 'flex-end', backgroundColor: '#001F3F66' },
   backdrop:      { ...StyleSheet.absoluteFill },
-  sheet:         { maxHeight: '92%', borderTopLeftRadius: 28, borderTopRightRadius: 28, borderWidth: 1, paddingHorizontal: 20, paddingTop: 10, paddingBottom: 24 },
+  sheet:         { maxHeight: '92%', borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 20, paddingTop: 10, paddingBottom: 24 },
   handle:        { alignSelf: 'center', width: 42, height: 4, borderRadius: 2, backgroundColor: brandColors.light.gold, opacity: 0.7, marginBottom: 18 },
   header:        { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 6 },
   eyebrow:       { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.6, marginBottom: 4 },
@@ -2331,17 +2331,17 @@ const map = StyleSheet.create({
   container:       { height: 420, borderRadius: 18, overflow: 'hidden', marginBottom: 20, position: 'relative' },
   pin:             { borderRadius: 12, paddingHorizontal: 8, paddingVertical: 4, shadowOpacity: 0.3, shadowRadius: 4, elevation: 4 },
   pinText:         { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#ffffff' },
-  preview:         { position: 'absolute', bottom: 14, left: 14, right: 14, borderRadius: 14, borderWidth: 1, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  preview:         { position: 'absolute', bottom: 14, left: 14, right: 14, borderRadius: 14, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 10 },
   previewType:     { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.8, marginBottom: 2 },
   previewPrice:    { fontFamily: 'Inter_700Bold', fontSize: 16 },
   previewSub:      { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 2 },
-  webFallback:     { height: 180, borderRadius: 18, borderWidth: 1, alignItems: 'center', justifyContent: 'center', marginBottom: 20 },
+  webFallback:     { height: 180, borderRadius: 18, alignItems: 'center', justifyContent: 'center', marginBottom: 20 },
   webFallbackText: { fontFamily: 'Inter_600SemiBold', fontSize: 13, textAlign: 'center' },
   webFallbackSub:  { fontFamily: 'Inter_400Regular', fontSize: 11, textAlign: 'center', marginTop: 6 },
 });
 
 const pj = StyleSheet.create({
-  card:            { flexDirection: 'row', borderRadius: 16, borderWidth: 1, marginBottom: 14, overflow: 'hidden' },
+  card:            { flexDirection: 'row', borderRadius: 16, marginBottom: 14, overflow: 'hidden' },
   image:           { width: 100, height: 90 },
   imagePlaceholder:{ width: 100, height: 90, alignItems: 'center', justifyContent: 'center' },
   body:            { flex: 1, padding: 12, gap: 3 },
@@ -2356,7 +2356,7 @@ const pj = StyleSheet.create({
 
 const rv = StyleSheet.create({
   heading: { fontFamily: 'Inter_700Bold', fontSize: 15, marginBottom: 12 },
-  card:    { width: 160, borderRadius: 14, borderWidth: 1, padding: 12, gap: 3 },
+  card:    { width: 160, borderRadius: 14, padding: 12, gap: 3 },
   type:    { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, marginBottom: 2 },
   title:   { fontFamily: 'Inter_600SemiBold', fontSize: 12, lineHeight: 16 },
   price:   { fontFamily: 'Inter_700Bold', fontSize: 13, marginTop: 4 },
@@ -2364,7 +2364,7 @@ const rv = StyleSheet.create({
 });
 
 const nr = StyleSheet.create({
-  wrap:       { borderRadius: 20, borderWidth: 1, padding: 28, alignItems: 'center', marginTop: 20 },
+  wrap:       { borderRadius: 20, padding: 28, alignItems: 'center', marginTop: 20 },
   icon:       { width: 56, height: 56, borderRadius: 18, alignItems: 'center', justifyContent: 'center', marginBottom: 14 },
   title:      { fontFamily: 'Inter_700Bold', fontSize: 17, marginBottom: 8 },
   sub:        { fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', lineHeight: 18, marginBottom: 16 },

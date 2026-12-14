@@ -151,7 +151,7 @@ function PropertyCardInner({
     <View
       style={[
         styles.card,
-        { backgroundColor: colors.glassCard, borderColor: colors.glassBorder, shadowColor: colors.shadow },
+        { backgroundColor: colors.glassCard, shadowColor: colors.shadow },
         compact && styles.compactCard,
       ]}
     >
@@ -393,17 +393,17 @@ const ctaStyles = StyleSheet.create({
 });
 
 const styles = StyleSheet.create({
-  card:          { width: 268, borderRadius: 20, overflow: 'hidden', marginRight: 14, borderWidth: 1, shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 2 },
+  card:          { width: 268, borderRadius: 20, overflow: 'hidden', marginRight: 14, shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 2 },
   compactCard:   { width: '100%', marginRight: 0, marginBottom: 14 },
   pressable:     { flex: 1 },
   imageTap:      { flex: 1 },
   imageWrap:     { height: 188, position: 'relative' },
   compactImageWrap: { height: 158 },
   image:         { width: '100%', height: '100%' },
-  galleryArrow:  { position: 'absolute', top: '44%', width: 30, height: 30, borderRadius: 15, backgroundColor: '#07152199', borderWidth: 1, borderColor: '#ffffff55', alignItems: 'center', justifyContent: 'center', zIndex: 4 },
+  galleryArrow:  { position: 'absolute', top: '44%', width: 30, height: 30, borderRadius: 15, backgroundColor: '#001F3FCC', borderWidth: 1, borderColor: '#ffffff55', alignItems: 'center', justifyContent: 'center', zIndex: 4 },
   galleryArrowLeft: { left: 8 },
   galleryArrowRight:{ right: 8 },
-  imageCounter:  { position: 'absolute', bottom: 8, right: 9, zIndex: 4, flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#071521bb', borderRadius: 10, paddingHorizontal: 7, paddingVertical: 4 },
+  imageCounter:  { position: 'absolute', bottom: 8, right: 9, zIndex: 4, flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#001F3FCC', borderRadius: 10, paddingHorizontal: 7, paddingVertical: 4 },
   imageCounterAboveActions: { bottom: 52 },
   imageCounterText:{ fontSize: 9, fontWeight: '700' },
   imageShade:    { ...StyleSheet.absoluteFill },

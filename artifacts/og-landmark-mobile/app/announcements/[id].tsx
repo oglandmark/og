@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
   eyebrow: { fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 1.2 },
   title: { fontFamily: 'PlayfairDisplay_600SemiBold', fontSize: 30, lineHeight: 37, marginTop: 8 },
   date: { fontFamily: 'Inter_400Regular', fontSize: 12, marginTop: 8 },
-  bodyCard: { borderWidth: 1, borderRadius: 16, padding: 18, marginTop: 22 },
+  bodyCard: { borderRadius: 16, padding: 18, marginTop: 22 },
   body: { fontFamily: 'Inter_400Regular', fontSize: 15, lineHeight: 24 },
   errorTitle: { fontFamily: 'Inter_700Bold', fontSize: 17, marginTop: 14 },
   errorText: { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center', marginTop: 8, lineHeight: 20 },

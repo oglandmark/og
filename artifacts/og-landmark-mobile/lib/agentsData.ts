@@ -82,7 +82,7 @@ export function apiAgentToSample(agent: ManagedAgentRecord): SampleAgent {
     years: Number(agent.years || 0),
     listings: Number(agent.listings || 0),
     areas,
-    color: agent.color || '#0B1F3A',
+    color: agent.color || '#003366',
     phone: PUBLIC_CONTACT_PHONE,
     specialties: Array.isArray(agent.specialties)
       ? agent.specialties
@@ -126,7 +126,7 @@ export const SAMPLE_AGENTS: SampleAgent[] = [
     years: 8,
     listings: 32,
     areas: ['Renala Khurd', 'Okara City'],
-    color: '#0B1F3A',
+    color: '#003366',
     phone: PUBLIC_CONTACT_PHONE,
     specialties: ['Commercial', 'Residential', 'Rentals'],
     about:

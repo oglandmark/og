@@ -139,7 +139,7 @@ const s = StyleSheet.create({
   eyebrow: { fontSize: 10, fontWeight: '800', letterSpacing: 1.1 },
   title: { fontSize: 24, fontWeight: '800' },
   subtitle: { fontSize: 13, lineHeight: 20, marginBottom: 4 },
-  card: { borderWidth: 1, borderRadius: 16, padding: 15, gap: 9 },
+  card: { borderRadius: 16, padding: 15, gap: 9 },
   section: { fontSize: 16, fontWeight: '800' },
   label: { fontSize: 10, fontWeight: '800', letterSpacing: 0.5 },
   input: { borderWidth: 1, borderRadius: 11, paddingHorizontal: 11, paddingVertical: 10, marginTop: 5 },

@@ -118,14 +118,14 @@ function VisitCard({
           {visit.status === 'Confirmed' && (
             <Pressable onPress={() => onStatusChange(visit.id, 'Completed')}
               style={[vc.actionBtn, glassControlStyle(colors, 'success')]}>
-              <Feather name="check-circle" size={13} color="#0B1F3A" />
-              <Text style={[vc.actionBtnText, { color: '#0B1F3A' }]}>Complete</Text>
+              <Feather name="check-circle" size={13} color="#003366" />
+              <Text style={[vc.actionBtnText, { color: '#003366' }]}>Complete</Text>
             </Pressable>
           )}
           <Pressable onPress={() => onStatusChange(visit.id, 'Rescheduled')}
             style={[vc.actionBtn, glassControlStyle(colors, 'warning')]}>
-            <Feather name="clock" size={13} color="#7c3aed" />
-            <Text style={[vc.actionBtnText, { color: '#7c3aed' }]}>Reschedule</Text>
+            <Feather name="clock" size={13} color="#0047AB" />
+            <Text style={[vc.actionBtnText, { color: '#0047AB' }]}>Reschedule</Text>
           </Pressable>
           <Pressable onPress={() => onStatusChange(visit.id, 'Cancelled')}
             style={[vc.actionBtn, glassControlStyle(colors, 'destructive')]}>
@@ -144,7 +144,7 @@ function VisitCard({
 }
 
 const vc = StyleSheet.create({
-  card:           { borderRadius: 18, borderWidth: 1, overflow: 'hidden', marginBottom: 0 },
+  card:           { borderRadius: 18, overflow: 'hidden', marginBottom: 0 },
   top:            { flexDirection: 'row', padding: 14 },
   timeBox:        { alignItems: 'center', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 10, minWidth: 58 },
   timeLabel:      { fontFamily: 'Inter_700Bold', fontSize: 15, letterSpacing: -0.5 },
@@ -227,7 +227,7 @@ function AddVisitForm({
 }
 
 const af = StyleSheet.create({
-  wrap:       { borderWidth: 1.5, borderRadius: 18, padding: 16, marginBottom: 20 },
+  wrap:       { borderRadius: 18, padding: 16, marginBottom: 20 },
   title:      { fontFamily: 'Inter_700Bold', fontSize: 16, marginBottom: 14 },
   cancelBtn:  { flex: 1, alignItems: 'center', borderWidth: 1, borderRadius: 12, paddingVertical: 11 },
   cancelText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
@@ -413,7 +413,7 @@ const sc = StyleSheet.create({
   tabText:       { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   tabBadge:      { borderRadius: 7, paddingHorizontal: 6, paddingVertical: 2 },
   tabBadgeText:  { fontFamily: 'Inter_700Bold', fontSize: 9 },
-  empty:         { borderWidth: 1, borderRadius: 18, padding: 36, alignItems: 'center', gap: 10, borderStyle: 'dashed' },
+  empty:         { borderRadius: 18, padding: 36, alignItems: 'center', gap: 10 },
   emptyTitle:    { fontFamily: 'Inter_700Bold', fontSize: 16 },
   emptyDesc:     { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center', lineHeight: 19, maxWidth: 260 },
   emptyBtn:      { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 12, paddingHorizontal: 18, paddingVertical: 11, marginTop: 4 },

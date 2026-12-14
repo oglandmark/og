@@ -36,8 +36,8 @@ const STATUS_BADGE: Record<ListingStatus, { bg: string; text: string }> = {
   Active:  { bg: brandColors.light.teal + '18', text: brandColors.light.teal },
   Pending: { bg: brandColors.light.gold + '18', text: brandColors.light.gold },
   Draft:   { bg: '#88888818', text: '#888888' },
-  Paused:  { bg: '#7c3aed18', text: '#7c3aed' },
-  Sold:    { bg: '#0B1F3A18', text: '#0B1F3A' },
+  Paused:  { bg: '#0047AB18', text: '#0047AB' },
+  Sold:    { bg: '#001F3F18', text: '#001F3F' },
   Rented:  { bg: '#b94b4218', text: '#b94b42' },
 };
 
@@ -304,7 +304,7 @@ function ListingCard({
   };
 
   const whatsapp = () => {
-    const msg = encodeURIComponent(`*${listing.title}*\n📍 ${addr}\n💰 ${formatPrice(listing.price)}\n\nFor more details: oglandmark.com`);
+    const msg = encodeURIComponent(`*${listing.title}*\n${addr}\n${formatPrice(listing.price)}\n\nFor more details: oglandmark.com`);
     Linking.openURL(`https://wa.me/?text=${msg}`).catch(() => Alert.alert('WhatsApp not available'));
   };
 
@@ -449,7 +449,7 @@ function StatItem({ icon, value, label, colors }: { icon: keyof typeof Feather.g
 // ─── styles ────────────────────────────────────────────────────────────────────
 
 const lc = StyleSheet.create({
-  card:         { borderRadius: 18, borderWidth: 1, padding: 14 },
+  card:         { borderRadius: 18, padding: 14 },
   top:          { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 12 },
   statusRow:    { flexDirection: 'row', gap: 6, marginBottom: 6, flexWrap: 'wrap' },
   reviewNote:   { flexDirection: 'row', alignItems: 'flex-start', gap: 7, borderWidth: 1, borderRadius: 9, padding: 8, marginBottom: 7 },
@@ -489,7 +489,7 @@ const styles = StyleSheet.create({
   tabsRow:      { gap: 8, paddingBottom: 4 },
   tabPill:      { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 20, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 8 },
   tabPillText:  { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
-  emptyState:   { borderRadius: 20, borderWidth: 1, borderStyle: 'dashed', padding: 36, alignItems: 'center', gap: 10, marginTop: 20 },
+  emptyState:   { borderRadius: 20, padding: 36, alignItems: 'center', gap: 10, marginTop: 20 },
   emptyTitle:   { fontFamily: 'Inter_700Bold', fontSize: 16 },
   emptyDesc:    { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center' },
   emptyBtn:     { marginTop: 8, paddingHorizontal: 20, paddingVertical: 9, borderRadius: 12 },

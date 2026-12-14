@@ -245,7 +245,7 @@ if (!fs.readFileSync(transparentSplashPath, "utf8").includes('android:fillColor=
 if (!splashOptions?.backgroundColor || !splashOptions?.dark?.backgroundColor) {
   fail("Light and dark native splash screens must define matching brand backgrounds.");
 }
-if (splashOptions?.backgroundColor !== "#040C1A" || splashOptions?.dark?.backgroundColor !== "#040C1A") {
+if (splashOptions?.backgroundColor !== "#001F3F" || splashOptions?.dark?.backgroundColor !== "#001F3F") {
   fail("Native splash backgrounds must match the animated splash canvas.");
 }
 

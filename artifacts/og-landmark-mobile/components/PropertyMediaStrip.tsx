@@ -605,5 +605,5 @@ const fs = StyleSheet.create({
   errorBox:       { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14 },
   errorText:      { color: brandColors.light.gold, fontWeight: '700', fontSize: 15 },
   errorClose:     { marginTop: 8, minHeight: 36, paddingHorizontal: 24, paddingVertical: 6, backgroundColor: brandColors.light.splashGold, borderRadius: 10 },
-  errorCloseText: { color: '#0B1F3A', fontFamily: 'Inter_600SemiBold', fontSize: 13 },
+  errorCloseText: { color: '#001F3F', fontFamily: 'Inter_600SemiBold', fontSize: 13 },
 });

@@ -44,7 +44,7 @@ const PROPERTY_TYPES: { key: PropertyType; icon: keyof typeof Feather.glyphMap; 
   { key: 'Apartment', icon: 'layers', labelEn: 'Apartment' },
   { key: 'Plot', icon: 'map-pin', labelEn: 'Plot' },
   { key: 'Commercial', icon: 'briefcase', labelEn: 'Commercial' },
-  { key: 'Agriculture Land', icon: 'map', labelEn: '🌾 Agri Land' },
+  { key: 'Agriculture Land', icon: 'map', labelEn: 'Agri Land' },
 ];
 
 const CROPS = ['Cotton', 'Sugarcane', 'Wheat', 'Rice', 'Maize', 'Mixed Farming'];
@@ -470,7 +470,7 @@ function AgentForm({ colors, topInset, user, router }: any) {
           <>
             <AnimatedReveal delay={100}>
               <View style={[styles.agriNotice, { backgroundColor: colors.tealSoft, borderColor: colors.teal + '44' }]}>
-                <Text style={styles.agriNoticeIcon}>🌾</Text>
+                <Feather name="sun" size={20} color={colors.action} />
                 <Text style={[styles.agriNoticeText, { color: colors.teal, textAlign: rtl }]}>
                   Specialized form for Okara District agricultural land. These details help farmers and investors find the right land.
                 </Text>
@@ -671,7 +671,7 @@ function AgentForm({ colors, topInset, user, router }: any) {
           <>
             <AnimatedReveal delay={100}>
               <View style={[styles.agriNotice, { backgroundColor: `${INDUSTRIAL_COLOR}14`, borderColor: `${INDUSTRIAL_COLOR}44` }]}>
-                <Text style={styles.agriNoticeIcon}>🏭</Text>
+                <Feather name="tool" size={20} color={colors.action} />
                 <Text style={[styles.agriNoticeText, { color: INDUSTRIAL_COLOR, textAlign: rtl }]}>
                   Industrial listing form — for plots, factories, warehouses and industrial buildings in Okara District.
                 </Text>
@@ -1132,7 +1132,7 @@ const mStyles = StyleSheet.create({
   thumbAdd: { width: 80, height: 80, borderRadius: 12, borderWidth: 1.5, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center', gap: 4 },
   thumbAddText: { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
   // video
-  videoCard: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 14, padding: 12, marginBottom: 4 },
+  videoCard: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 14, padding: 12, marginBottom: 4 },
   videoIconWrap: { width: 44, height: 44, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   videoName: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   videoMeta: { flexDirection: 'row', gap: 6, flexWrap: 'wrap' },
@@ -1375,10 +1375,10 @@ const styles = StyleSheet.create({
   pillText: { fontFamily: 'Inter_500Medium', fontSize: 11 },
   // type grid (kept for compatibility — not rendered but referenced in dead code)
   typeGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  typeCard: { width: '30%', borderRadius: 14, borderWidth: 1.5, padding: 12, alignItems: 'center', gap: 7 },
+  typeCard: { width: '30%', borderRadius: 14, padding: 12, alignItems: 'center', gap: 7 },
   typeCardText: { fontFamily: 'Inter_600SemiBold', fontSize: 10, textAlign: 'center' },
   // agri notice
-  agriNotice: { borderRadius: 14, borderWidth: 1, padding: 14, flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 20 },
+  agriNotice: { borderRadius: 14, padding: 14, flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 20 },
   agriNoticeIcon: { fontSize: 20 },
   agriNoticeText: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, flex: 1 },
   // land size row
@@ -1394,7 +1394,7 @@ const styles = StyleSheet.create({
   sectionDivLine: { flex: 1, height: 1 },
   sectionDivLabel: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.4 },
   // toggle (water access)
-  toggleCard: { borderRadius: 16, borderWidth: 1, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 10 },
+  toggleCard: { borderRadius: 16, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 10 },
   toggleIconWrap: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   toggleLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 13, marginBottom: 3 },
   toggleSub: { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14 },
@@ -1403,7 +1403,7 @@ const styles = StyleSheet.create({
   yesNoText: { fontFamily: 'Inter_700Bold', fontSize: 11 },
   // soil grid
   soilGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  soilCard: { width: '47%', borderRadius: 13, borderWidth: 1.5, padding: 12, position: 'relative' },
+  soilCard: { width: '47%', borderRadius: 13, padding: 12, position: 'relative' },
   soilName: { fontFamily: 'Inter_700Bold', fontSize: 13, marginBottom: 3 },
   soilDesc: { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14 },
   soilCheck: { position: 'absolute', top: 9, right: 9, width: 18, height: 18, borderRadius: 9, backgroundColor: brandColors.light.teal + '22', alignItems: 'center', justifyContent: 'center' },
@@ -1430,7 +1430,7 @@ const styles = StyleSheet.create({
   textAreaShell: { borderWidth: 1, borderRadius: 13, overflow: 'hidden', marginBottom: 16 },
   textArea: { height: 110, paddingHorizontal: 14, paddingVertical: 12, fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 20 },
   // photo upload
-  upload: { borderWidth: 1, borderRadius: 14, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 11, marginTop: 2 },
+  upload: { borderRadius: 14, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 11, marginTop: 2 },
   uploadIcon: { width: 40, height: 40, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   uploadCopy: { flex: 1 },
   uploadTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginBottom: 4 },
@@ -1449,7 +1449,7 @@ const styles = StyleSheet.create({
   // row layout
   rowFields: { flexDirection: 'row', gap: 10 },
   // not-logged-in card
-  loginCard: { borderRadius: 20, borderWidth: 1, overflow: 'hidden', padding: 24, marginTop: 10, alignItems: 'center', gap: 12 },
+  loginCard: { borderRadius: 20, overflow: 'hidden', padding: 24, marginTop: 10, alignItems: 'center', gap: 12 },
   loginIconWrap: { width: 56, height: 56, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
   loginCardTitle: { fontFamily: 'Inter_700Bold', fontSize: 17 },
   loginCardBody: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 20, textAlign: 'center' },
@@ -1459,7 +1459,7 @@ const styles = StyleSheet.create({
   authSecondaryButton: { flex: 1, height: 44, borderRadius: 13, borderWidth: 1.5, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7 },
   authSecondaryText: { fontFamily: 'Inter_700Bold', fontSize: 13 },
   // selection screen
-  postCard:          { flexDirection: 'row', alignItems: 'center', gap: 16, borderRadius: 18, borderWidth: 1, padding: 20, marginBottom: 14 },
+  postCard:          { flexDirection: 'row', alignItems: 'center', gap: 16, borderRadius: 18, padding: 20, marginBottom: 14 },
   postIconWrap:      { width: 56, height: 56, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   postTitle:         { fontFamily: 'Inter_700Bold', fontSize: 16, marginBottom: 4 },
   postDesc:          { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17 },

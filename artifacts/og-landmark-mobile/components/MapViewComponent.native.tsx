@@ -152,7 +152,7 @@ export function InteractiveMap({
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  placeholder: { flex: 1, backgroundColor: '#e8f0f7' },
+  placeholder: { flex: 1, backgroundColor: '#EAF3FA' },
   myLocBtn: {
     position: 'absolute', bottom: 16, right: 12, width: 42, height: 42,
     borderRadius: 21, backgroundColor: '#ffffff', borderWidth: 1.5,

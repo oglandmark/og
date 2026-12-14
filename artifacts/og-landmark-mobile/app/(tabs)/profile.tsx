@@ -86,8 +86,8 @@ function SlideSheet({
 
 const sh = StyleSheet.create({
   root:        { flex: 1, justifyContent: 'flex-end' },
-  backdrop:    { backgroundColor: '#071428aa' },
-  sheet:       { borderTopLeftRadius: 28, borderTopRightRadius: 28, borderTopWidth: 1, borderLeftWidth: 1, borderRightWidth: 1, maxHeight: '88%' },
+  backdrop:    { backgroundColor: '#001F3FAA' },
+  sheet:       { borderTopLeftRadius: 28, borderTopRightRadius: 28, maxHeight: '88%' },
   handle:      { width: 40, height: 4, borderRadius: 2, alignSelf: 'center', marginTop: 10, marginBottom: 0 },
   sheetHeader: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', paddingHorizontal: 20, paddingTop: 18, paddingBottom: 12 },
   sheetTitle:  { fontFamily: 'Inter_700Bold', fontSize: 20, letterSpacing: -0.3 },
@@ -100,7 +100,7 @@ const sh = StyleSheet.create({
 function StatusBadge({ status }: { status: Inquiry['status'] }) {
   const map: Record<Inquiry['status'], { label: string; bg: string; fg: string }> = {
     sent:    { label: 'Inquiry Sent',    bg: brandColors.light.teal + '15', fg: brandColors.light.teal },
-    replied: { label: 'Agent Replied',   bg: '#1a43b315', fg: '#1a43b3' },
+    replied: { label: 'Agent Replied',   bg: '#0047AB18', fg: '#0047AB' },
     closed:  { label: 'Closed',          bg: '#64748b15', fg: '#64748b' },
   };
   const cfg = map[status];
@@ -186,8 +186,8 @@ function InquiriesModal({
                   {/* Agent reply */}
                   {inq.reply && (
                     <>
-                      <Text style={[im.msgLabel, { color: '#1a43b3' }, { marginTop: 10 }]}>AGENT REPLY</Text>
-                      <View style={[im.msgBubble, { backgroundColor: '#1a43b312', borderColor: '#1a43b322' }]}>
+                      <Text style={[im.msgLabel, { color: '#0047AB' }, { marginTop: 10 }]}>AGENT REPLY</Text>
+                      <View style={[im.msgBubble, { backgroundColor: '#0047AB12', borderColor: '#0047AB22' }]}>
                         <Text style={[im.msgText, { color: colors.foreground }]}>{inq.reply}</Text>
                         <Text style={[im.replyAgent, { color: colors.mutedForeground }]}>— {inq.agentName}</Text>
                       </View>
@@ -226,7 +226,7 @@ const im = StyleSheet.create({
   emptyDesc:      { fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', lineHeight: 18, paddingHorizontal: 20 },
   exploreBtn:     { flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 8, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 12 },
   exploreBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  card:           { borderRadius: 16, borderWidth: 1, padding: 14, gap: 8 },
+  card:           { borderRadius: 16, padding: 14, gap: 8 },
   cardTop:        { flexDirection: 'row', alignItems: 'center', gap: 10 },
   propIcon:       { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   cardInfo:       { flex: 1 },
@@ -342,7 +342,7 @@ const vh = StyleSheet.create({
   emptyDesc:      { fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', lineHeight: 18, paddingHorizontal: 20 },
   exploreBtn:     { flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 8, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 12 },
   exploreBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  card:           { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 14, borderWidth: 1, padding: 12 },
+  card:           { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 14, padding: 12 },
   iconWrap:       { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   info:           { flex: 1, gap: 3 },
   propTitle:      { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
@@ -436,11 +436,11 @@ const ss = StyleSheet.create({
   emptyIcon:      { width: 60, height: 60, borderRadius: 20, alignItems: 'center', justifyContent: 'center', marginBottom: 6 },
   emptyTitle:     { fontFamily: 'Inter_700Bold', fontSize: 16 },
   emptyDesc:      { fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', lineHeight: 18, paddingHorizontal: 16 },
-  tipCard:        { flexDirection: 'row', alignItems: 'flex-start', gap: 8, borderWidth: 1, borderRadius: 12, padding: 12, marginTop: 4 },
+  tipCard:        { flexDirection: 'row', alignItems: 'flex-start', gap: 8, borderRadius: 12, padding: 12, marginTop: 4 },
   tipText:        { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16, flex: 1 },
   exploreBtn:     { flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 8, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 12 },
   exploreBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  card:           { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, borderRadius: 14, borderWidth: 1, padding: 13 },
+  card:           { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, borderRadius: 14, padding: 13 },
   cardLeft:       { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 },
   searchIcon:     { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   cardInfo:       { flex: 1 },
@@ -473,8 +473,8 @@ type MyVisitEntry = {
 function visitStatusCfg(status: string): { label: string; bg: string; fg: string; icon: keyof typeof Feather.glyphMap } {
   switch (status) {
     case 'Confirmed':   return { label: 'Confirmed',   bg: brandColors.light.teal + '15', fg: brandColors.light.teal, icon: 'check-circle' };
-    case 'Rescheduled': return { label: 'Rescheduled', bg: '#0891b215', fg: '#0891b2', icon: 'refresh-cw' };
-    case 'Completed':   return { label: 'Completed',   bg: '#10293815', fg: '#102938', icon: 'check' };
+    case 'Rescheduled': return { label: 'Rescheduled', bg: '#3399FF20', fg: '#003366', icon: 'refresh-cw' };
+    case 'Completed':   return { label: 'Completed',   bg: '#00336615', fg: '#003366', icon: 'check' };
     case 'Cancelled':   return { label: 'Cancelled',   bg: '#dc262615', fg: '#dc2626', icon: 'x-circle' };
     default:            return { label: 'Requested',   bg: brandColors.light.gold + '15', fg: brandColors.light.gold, icon: 'clock' };
   }
@@ -602,7 +602,7 @@ const mv = StyleSheet.create({
   emptyDesc:      { fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', lineHeight: 18, paddingHorizontal: 20 },
   exploreBtn:     { flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 8, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 12 },
   exploreBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  card:           { borderRadius: 16, borderWidth: 1, padding: 14, gap: 8 },
+  card:           { borderRadius: 16, padding: 14, gap: 8 },
   cardTop:        { flexDirection: 'row', alignItems: 'center', gap: 10 },
   iconWrap:       { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   titleText:      { fontFamily: 'Inter_600SemiBold', fontSize: 13, marginBottom: 2 },
@@ -613,7 +613,7 @@ const mv = StyleSheet.create({
   datePill:       { flexDirection: 'row', alignItems: 'center', gap: 4 },
   datePillText:   { fontFamily: 'Inter_400Regular', fontSize: 10 },
   expanded:       { borderTopWidth: 1, paddingTop: 10, gap: 7 },
-  confirmedBanner:{ flexDirection: 'row', alignItems: 'center', gap: 7, borderWidth: 1, borderRadius: 10, padding: 10 },
+  confirmedBanner:{ flexDirection: 'row', alignItems: 'center', gap: 7, borderRadius: 10, padding: 10 },
   confirmedText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11, flex: 1 },
   detailRow:      { flexDirection: 'row', alignItems: 'center', gap: 8 },
   detailText:     { fontFamily: 'Inter_400Regular', fontSize: 12 },
@@ -662,7 +662,7 @@ function ActivityTile({
   );
 }
 const at = StyleSheet.create({
-  tile:     { flex: 1, minWidth: 90, borderRadius: 18, borderWidth: 1, padding: 14, alignItems: 'center', gap: 2, overflow: 'hidden' },
+  tile:     { flex: 1, minWidth: 90, borderRadius: 18, padding: 14, alignItems: 'center', gap: 2, overflow: 'hidden' },
   iconWrap: { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
   value:    { fontFamily: 'Inter_700Bold', fontSize: 22, letterSpacing: -0.4 },
   caption:  { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 0.9 },
@@ -701,7 +701,7 @@ function RowLink({
   );
 }
 const rl = StyleSheet.create({
-  row:       { flexDirection: 'row', alignItems: 'center', gap: 13, padding: 14, borderRadius: 16, borderWidth: 1 },
+  row:       { flexDirection: 'row', alignItems: 'center', gap: 13, padding: 14, borderRadius: 16 },
   iconBox:   { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   copy:      { flex: 1 },
   label:     { fontFamily: 'Inter_500Medium', fontSize: 14 },
@@ -787,7 +787,7 @@ function NotificationSettingsPanel({
 }
 
 const notificationPanel = StyleSheet.create({
-  container:    { borderRadius: 14, borderWidth: 1, padding: 14, gap: 12, marginTop: -2 },
+  container:    { borderRadius: 14, padding: 14, gap: 12, marginTop: -2 },
   statusRow:    { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   title:        { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   description:  { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16, marginTop: 3 },
@@ -855,7 +855,7 @@ function ProfileCompletionCard({
   );
 }
 const pc = StyleSheet.create({
-  card:      { borderRadius: 18, borderWidth: 1, padding: 16, gap: 12, marginBottom: 4 },
+  card:      { borderRadius: 18, padding: 16, gap: 12, marginBottom: 4 },
   header:    { flexDirection: 'row', alignItems: 'center', gap: 10 },
   headerIcon:{ width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   title:     { fontFamily: 'Inter_700Bold', fontSize: 14 },
@@ -1455,7 +1455,7 @@ export default function ProfileScreen() {
                 onPress={() => setInquiriesOpen(true)} colors={colors} iconColor={colors.gold} />
               <RowLink icon="calendar" label="Scheduled Visits"
                 sublabel={`${myVisits.length} visit${myVisits.length !== 1 ? 's' : ''} booked`}
-                onPress={() => setVisitsOpen(true)} colors={colors} iconColor="#0891b2" />
+                onPress={() => setVisitsOpen(true)} colors={colors} iconColor="#0066CC" />
               <RowLink icon="tool" label="Tools & Calculators"
                 sublabel="Area calc · Price estimator · ROI"
                 onPress={() => router.push('/tools' as any)} colors={colors} iconColor={colors.action} />
@@ -1516,7 +1516,7 @@ export default function ProfileScreen() {
 const gst = StyleSheet.create({
   brandHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 },
   settingsButton: { width: 46, height: 46, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  welcomeCard: { borderWidth: 1, borderRadius: 28, paddingHorizontal: 23, paddingTop: 26, paddingBottom: 22, alignItems: 'center', overflow: 'hidden', marginBottom: 22 },
+  welcomeCard: { borderRadius: 28, paddingHorizontal: 23, paddingTop: 26, paddingBottom: 22, alignItems: 'center', overflow: 'hidden', marginBottom: 22 },
   welcomeAvatar: { width: 78, height: 78, borderRadius: 25, borderWidth: 1, borderColor: '#ffffff40', backgroundColor: '#ffffff18', alignItems: 'center', justifyContent: 'center', marginBottom: 17 },
   welcomeEyebrow: { fontFamily: 'Inter_500Medium', fontSize: 12, letterSpacing: 2.1, marginBottom: 6 },
   welcomeName: { fontFamily: 'Inter_700Bold', fontSize: 34, lineHeight: 41, letterSpacing: -0.5 },
@@ -1528,7 +1528,7 @@ const gst = StyleSheet.create({
   activityTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 19, letterSpacing: -0.25, marginBottom: 12 },
   settingsTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 19, letterSpacing: -0.25, marginTop: 27, marginBottom: 12 },
   activityList: { gap: 9 },
-  activityRow: { minHeight: 78, borderWidth: 1, borderRadius: 18, paddingHorizontal: 13, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  activityRow: { minHeight: 78, borderRadius: 18, paddingHorizontal: 13, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12 },
   activityIcon: { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   activityCopy: { flex: 1 },
   activityLabel: { fontFamily: 'Inter_400Regular', fontSize: 14 },
@@ -1548,7 +1548,7 @@ const styles = StyleSheet.create({
   profileCard:   { borderRadius: 22, padding: 18, flexDirection: 'row', alignItems: 'flex-start', gap: 14, marginBottom: 10 },
   avatar:        { width: 60, height: 60, borderRadius: 20, backgroundColor: brandColors.light.gold, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   avatarPhoto:   { width: 60, height: 60, borderRadius: 20 },
-  avatarText:    { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#0B1F3A' },
+  avatarText:    { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#001F3F' },
   profileCopy:   { flex: 1 },
   pcGreeting:    { fontFamily: 'Inter_400Regular', fontSize: 11, color: 'rgba(255,255,255,0.6)', marginBottom: 2 },
   pcName:        { fontFamily: 'Inter_700Bold', fontSize: 19, color: '#ffffff', letterSpacing: -0.3, marginBottom: 6 },
@@ -1559,7 +1559,7 @@ const styles = StyleSheet.create({
   editBtn:       { flexDirection: 'column', alignItems: 'center', gap: 3, backgroundColor: 'rgba(255,255,255,0.16)', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 8 },
   editBtnText:   { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
   // Stats strip
-  statsStrip:    { borderRadius: 18, flexDirection: 'row', borderWidth: 1, marginBottom: 4 },
+  statsStrip:    { borderRadius: 18, flexDirection: 'row', marginBottom: 4 },
   stat:          { flex: 1, paddingVertical: 16, alignItems: 'center', gap: 2 },
   statValue:     { fontFamily: 'Inter_700Bold', fontSize: 20, letterSpacing: -0.3 },
   statLabel:     { fontFamily: 'Inter_400Regular', fontSize: 10 },

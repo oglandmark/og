@@ -64,8 +64,6 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     overflow: 'hidden',
     backgroundColor: 'rgba(150,150,150,0.08)',
-    borderWidth: 1,
-    borderColor: 'rgba(150,150,150,0.13)',
     marginBottom: 14,
   },
   cardImage: {

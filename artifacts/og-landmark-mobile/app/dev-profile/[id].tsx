@@ -81,7 +81,7 @@ function ProjectMiniCard({
 }
 
 const pc = StyleSheet.create({
-  card:       { borderWidth: 1, borderRadius: 14, padding: 14, marginBottom: 10 },
+  card:       { borderRadius: 14, padding: 14, marginBottom: 10 },
   top:        { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 },
   name:       { fontFamily: 'Inter_700Bold', fontSize: 14 },
   type:       { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 2 },
@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
   sampleBadge: { marginTop: 10, backgroundColor: brandColors.light.gold + '4D', borderRadius: 5, paddingHorizontal: 10, paddingVertical: 4 },
   sampleText:  { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, color: brandColors.light.gold },
   // Stats
-  statsCard:   { flexDirection: 'row', margin: 18, borderRadius: 16, borderWidth: 1, overflow: 'hidden' },
+  statsCard:   { flexDirection: 'row', margin: 18, borderRadius: 16, overflow: 'hidden' },
   statItem:    { flex: 1, alignItems: 'center', paddingVertical: 16 },
   statVal:     { fontFamily: 'Inter_700Bold', fontSize: 20 },
   statLabel:   { fontFamily: 'Inter_400Regular', fontSize: 10, textAlign: 'center', marginTop: 3, lineHeight: 14 },
@@ -330,7 +330,7 @@ const styles = StyleSheet.create({
   sectionTitle:{ fontFamily: 'Inter_700Bold', fontSize: 17, marginBottom: 12 },
   aboutText:   { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 20 },
   // Areas
-  areaCard:    { marginHorizontal: 18, marginTop: 14, borderWidth: 1, borderRadius: 14, padding: 14 },
+  areaCard:    { marginHorizontal: 18, marginTop: 14, borderRadius: 14, padding: 14 },
   areaHeader:  { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 10 },
   areaTitle:   { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   tagRow:      { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
@@ -341,7 +341,7 @@ const styles = StyleSheet.create({
   contactBtn:  { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderWidth: 1, borderRadius: 12, paddingVertical: 12 },
   contactBtnText:{ fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   // Verification
-  verCard:     { marginHorizontal: 18, marginTop: 14, borderWidth: 1, borderRadius: 14, padding: 16 },
+  verCard:     { marginHorizontal: 18, marginTop: 14, borderRadius: 14, padding: 16 },
   verHeader:   { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
   verTitle:    { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   verItem:     { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },

@@ -55,8 +55,8 @@ test('startup goes directly to the complete animation without a pre-animation lo
   assert.equal(STARTUP_SPLASH_ANIMATION_DURATION_MS, 7000);
   assert.equal(STARTUP_SPLASH_LOAD_TIMEOUT_MS, 3500);
   assert.ok(splashPlugin);
-  assert.equal(splashPlugin[1].backgroundColor, '#040C1A');
-  assert.equal(splashPlugin[1].dark?.backgroundColor, '#040C1A');
+  assert.equal(splashPlugin[1].backgroundColor, '#001F3F');
+  assert.equal(splashPlugin[1].dark?.backgroundColor, '#001F3F');
   assert.equal(splashPlugin[1].image, undefined);
   assert.equal(splashPlugin[1].dark?.image, undefined);
   assert.equal(splashPlugin[1].android?.drawable?.icon, './plugins/splash-transparent.xml');
@@ -74,10 +74,10 @@ test('startup goes directly to the complete animation without a pre-animation lo
   assert.doesNotMatch(startupSplash, /fallbackName/);
   assert.match(startupSplash, /readyState && readyState !== 'loading'/);
   assert.ok(appConfig.expo.assetBundlePatterns?.includes('assets/splash/*'));
-  assert.match(colorTokens, /background: '#FFFFFF'/);
-  assert.match(colorTokens, /teal: '#19C3B1'/);
-  assert.match(colorTokens, /gold: '#C9A248'/);
-  assert.match(colorTokens, /splashBackground: '#040C1A'/);
+  assert.match(colorTokens, /background: '#F4F8FC'/);
+  assert.match(colorTokens, /teal: '#0066CC'/);
+  assert.match(colorTokens, /gold: '#0066CC'/);
+  assert.match(colorTokens, /splashBackground: '#001F3F'/);
 });
 
 test('Expo Router uses the Home tab as the only root route', () => {
@@ -135,8 +135,8 @@ test('startup splash uses the supplied HTML scene and its complete animation tim
   assert.match(startupSplash, /og-landmark-intro\.html/);
   assert.match(startupSplash, /mediaPlaybackRequiresUserAction/);
   assert.match(startupSplash, /srcDoc: html/);
-  assert.match(colorTokens, /splashTeal: '#19C3B1'/);
-  assert.match(colorTokens, /splashGold: '#C9A55C'/);
+  assert.match(colorTokens, /splashTeal: '#3399FF'/);
+  assert.match(colorTokens, /splashGold: '#66CCFF'/);
 });
 
 test('startup splash plays once and holds its final frame instead of restarting', () => {

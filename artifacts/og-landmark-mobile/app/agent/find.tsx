@@ -435,7 +435,7 @@ const st = StyleSheet.create({
 });
 
 const lc = StyleSheet.create({
-  card:         { borderRadius: 18, borderWidth: 1, padding: 18, marginBottom: 14, gap: 14 },
+  card:         { borderRadius: 18, padding: 18, marginBottom: 14, gap: 14 },
   topRow:       { flexDirection: 'row', alignItems: 'flex-start', gap: 14 },
   avatar:       { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   avatarImage:  { width: '100%', height: '100%', borderRadius: 16 },

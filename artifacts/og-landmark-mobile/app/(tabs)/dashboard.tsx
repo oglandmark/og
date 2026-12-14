@@ -29,9 +29,9 @@ import type { MobileContent } from '@/lib/api';
 // ── Lead status display map ───────────────────────────────────────────────────
 const LEAD_STATUS_MAP: Record<string, { label: string; color: string }> = {
   new:        { label: 'New',       color: brandColors.light.teal },
-  contacted:  { label: 'Contacted', color: '#0B1F3A' },
+  contacted:  { label: 'Contacted', color: '#001F3F' },
   interested: { label: 'Interested',color: brandColors.light.gold },
-  viewing:    { label: 'Viewing',   color: '#7c3aed' },
+  viewing:    { label: 'Viewing',   color: '#0047AB' },
   closed:     { label: 'Closed',   color: '#888888' },
 };
 
@@ -94,16 +94,16 @@ function DeveloperDashboard({
   const portal = portalCopy?.developer;
 
   const kpiCards = [
-    { key: 'totalProjects', label: portal?.kpiLabels?.totalProjects || tr('totalProjects'), value: String(stats.totalProjects), icon: 'layers' as const, color: '#0B1F3A' },
+    { key: 'totalProjects', label: portal?.kpiLabels?.totalProjects || tr('totalProjects'), value: String(stats.totalProjects), icon: 'layers' as const, color: '#003366' },
     { key: 'activeProjects', label: portal?.kpiLabels?.activeProjects || tr('activeProjects'), value: String(stats.activeProjects), icon: 'activity' as const, color: colors.teal },
     { key: 'availableUnits', label: portal?.kpiLabels?.availableUnits || tr('availableUnits'), value: String(stats.availableUnits), icon: 'grid' as const, color: colors.gold },
     { key: 'reservedUnits', label: portal?.kpiLabels?.reservedUnits || tr('reservedUnits'), value: String(stats.reservedUnits), icon: 'lock' as const, color: '#6b3a1a' },
-    { key: 'newLeads', label: portal?.kpiLabels?.newLeads || tr('devNewLeads'), value: String(devLeadStats.newCount), icon: 'users' as const, color: '#0B1F3A' },
+    { key: 'newLeads', label: portal?.kpiLabels?.newLeads || tr('devNewLeads'), value: String(devLeadStats.newCount), icon: 'users' as const, color: '#003366' },
     { key: 'siteVisits', label: portal?.kpiLabels?.siteVisits || tr('devSiteVisits'), value: String(visitCount), icon: 'calendar' as const, color: colors.teal },
   ].filter((card) => portal?.statVisibility?.[card.key] !== false);
 
   const financialCards = [
-    { key: 'totalListed', label: portal?.financialLabels?.totalListed || tr('totalListedValue'), value: stats.totalListedValue > 0 ? `PKR ${formatPKR(stats.totalListedValue)}` : '—', icon: 'trending-up' as const, color: '#0B1F3A' },
+    { key: 'totalListed', label: portal?.financialLabels?.totalListed || tr('totalListedValue'), value: stats.totalListedValue > 0 ? `PKR ${formatPKR(stats.totalListedValue)}` : '—', icon: 'trending-up' as const, color: '#003366' },
     { key: 'reserved', label: portal?.financialLabels?.reserved || tr('reservedValue'), value: stats.reservedValue > 0 ? `PKR ${formatPKR(stats.reservedValue)}` : '—', icon: 'lock' as const, color: colors.gold },
     { key: 'sold', label: portal?.financialLabels?.sold || tr('soldValue'), value: stats.soldValue > 0 ? `PKR ${formatPKR(stats.soldValue)}` : '—', icon: 'check-circle' as const, color: colors.teal },
   ];
@@ -418,11 +418,11 @@ export default function DashboardScreen() {
 
   // ── Agent / other dashboard ──────────────────────────────────────
   const agentStats = [
-    { key: 'activeListings', label: agentPortal?.statLabels?.activeListings || tr('activeListings'), value: String(activeListingsCount), icon: 'home' as const, color: '#0B1F3A', route: '/(tabs)/listings' },
+    { key: 'activeListings', label: agentPortal?.statLabels?.activeListings || tr('activeListings'), value: String(activeListingsCount), icon: 'home' as const, color: '#003366', route: '/(tabs)/listings' },
     { key: 'totalViews', label: agentPortal?.statLabels?.totalViews || tr('totalViews'), value: String(totalViews), icon: 'eye' as const, color: colors.teal, route: '/settings/analytics' },
     { key: 'newLeads', label: agentPortal?.statLabels?.newLeads || tr('newLeads'), value: String(newLeadsCount), icon: 'users' as const, color: colors.gold, route: '/(tabs)/leads' },
     { key: 'totalLeads', label: agentPortal?.statLabels?.totalLeads || agentPortal?.totalLeadsLabel || 'Total Leads', value: String(totalLeadsCount), icon: 'user-check' as const, color: colors.teal, route: '/(tabs)/leads' },
-    { key: 'todayVisits', label: agentPortal?.statLabels?.todayVisits || agentPortal?.todayVisitsLabel || "Today's Visits", value: String(todayVisits), icon: 'calendar' as const, color: '#7c3aed', route: '/agent/visits' },
+    { key: 'todayVisits', label: agentPortal?.statLabels?.todayVisits || agentPortal?.todayVisitsLabel || "Today's Visits", value: String(todayVisits), icon: 'calendar' as const, color: '#0047AB', route: '/agent/visits' },
     { key: 'upcomingVisits', label: agentPortal?.statLabels?.upcomingVisits || agentPortal?.upcomingVisitsLabel || 'Upcoming Visits', value: String(upcomingVisits), icon: 'clock' as const, color: '#b94b42', route: '/agent/visits' },
   ].filter((card) => agentPortal?.statVisibility?.[card.key] !== false);
   const agentActions = [
@@ -585,7 +585,7 @@ const ds = StyleSheet.create({
   screen:        { flex: 1 },
   topBar:        { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   iconBtn:       { width: 38, height: 38, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
-  companyCard:   { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 18, padding: 14 },
+  companyCard:   { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 18, padding: 14 },
   companyIcon:   { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   companyName:   { fontFamily: 'Inter_700Bold', fontSize: 15, marginBottom: 5 },
   badgeRow:      { flexDirection: 'row' },
@@ -598,13 +598,13 @@ const ds = StyleSheet.create({
   viewAll:       { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   kpiGrid:       { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: 16, gap: 10 },
   kpiWrap:       { width: '46.5%' },
-  kpiCard:       { borderRadius: 16, borderWidth: 1, padding: 12, overflow: 'hidden', gap: 6 },
+  kpiCard:       { borderRadius: 16, padding: 12, overflow: 'hidden', gap: 6 },
   kpiIcon:       { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   kpiValue:      { fontFamily: 'Inter_700Bold', fontSize: 24, letterSpacing: -0.5 },
   kpiLabel:      { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14 },
   chip:          { borderRadius: 20, paddingHorizontal: 14, paddingVertical: 8 },
   chipText:      { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
-  finCard:       { borderWidth: 1, borderRadius: 16, padding: 16, width: 140, overflow: 'hidden', gap: 8 },
+  finCard:       { borderRadius: 16, padding: 16, width: 140, overflow: 'hidden', gap: 8 },
   finIcon:       { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   finValue:      { fontFamily: 'Inter_700Bold', fontSize: 18, letterSpacing: -0.3 },
   finLabel:      { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14 },
@@ -616,12 +616,12 @@ const ds = StyleSheet.create({
   promoteBannerIconWrap:{ width: 44, height: 44, borderRadius: 14, backgroundColor: '#ffffff18', alignItems: 'center', justifyContent: 'center' },
   promoteBannerTitle:   { fontFamily: 'Inter_700Bold', fontSize: 15, color: '#ffffff', marginBottom: 3 },
   promoteBannerDesc:    { fontFamily: 'Inter_400Regular', fontSize: 11, color: '#ffffffaa' },
-  emptyCard:     { borderWidth: 1, borderRadius: 18, padding: 28, alignItems: 'center', gap: 8, borderStyle: 'dashed' },
+  emptyCard:     { borderRadius: 18, padding: 28, alignItems: 'center', gap: 8 },
   emptyTitle:    { fontFamily: 'Inter_700Bold', fontSize: 15, textAlign: 'center' },
   emptyDesc:     { fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', lineHeight: 18 },
   emptyBtn:      { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 9, marginTop: 8 },
   emptyBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
-  projectCard:   { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 16, padding: 14 },
+  projectCard:   { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 16, padding: 14 },
   projectIconBox:{ width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   projectName:   { fontFamily: 'Inter_600SemiBold', fontSize: 13, marginBottom: 4 },
   projectType:   { fontFamily: 'Inter_400Regular', fontSize: 11 },
@@ -639,7 +639,7 @@ const styles = StyleSheet.create({
   greeting:     { fontFamily: 'Inter_400Regular', fontSize: 12, marginBottom: 4 },
   userName:     { fontFamily: 'Inter_700Bold', fontSize: 24, letterSpacing: -0.3 },
   agencyName:   { fontFamily: 'Inter_600SemiBold', fontSize: 13, marginTop: 4 },
-  verifyBanner: { borderRadius: 16, borderWidth: 1, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  verifyBanner: { borderRadius: 16, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12 },
   verifyIconWrap: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   verifyTitle:  { fontFamily: 'Inter_600SemiBold', fontSize: 13, marginBottom: 3 },
   verifyDesc:   { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16 },
@@ -648,7 +648,7 @@ const styles = StyleSheet.create({
   viewAll:      { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   statsGrid:    { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: 16, gap: 10 },
   statCardWrap: { width: '46.5%' },
-  statCard:     { borderRadius: 16, borderWidth: 1, padding: 14, overflow: 'hidden', gap: 8 },
+  statCard:     { borderRadius: 16, padding: 14, overflow: 'hidden', gap: 8 },
   statIconWrap: { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   statValue:    { fontFamily: 'Inter_700Bold', fontSize: 26, letterSpacing: -0.5 },
   statLabel2:   { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 15 },
@@ -656,7 +656,7 @@ const styles = StyleSheet.create({
   actionCard:   { borderRadius: 16, padding: 16, gap: 10 },
   actionIconWrap: { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   actionLabel:  { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#ffffff', lineHeight: 17 },
-  leadCard:     { borderRadius: 16, borderWidth: 1, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  leadCard:     { borderRadius: 16, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12 },
   leadAvatar:   { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   leadAvatarText:{ fontFamily: 'Inter_700Bold', fontSize: 15, color: '#ffffff' },
   leadName:     { fontFamily: 'Inter_600SemiBold', fontSize: 13, marginBottom: 2 },

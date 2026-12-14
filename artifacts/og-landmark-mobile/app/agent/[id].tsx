@@ -129,7 +129,7 @@ function ContactModal({
 }
 
 const cm = StyleSheet.create({
-  overlay:    { flex: 1, justifyContent: 'flex-end', backgroundColor: '#071428aa' },
+  overlay:    { flex: 1, justifyContent: 'flex-end', backgroundColor: '#001F3FAA' },
   sheet:      { borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingTop: 10, paddingHorizontal: 18 },
   handle:     { width: 40, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 18 },
   header:     { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 },
@@ -240,7 +240,7 @@ export default function AgentProfileScreen() {
         years: Number(user.yearsExperience ?? 0),
         listings: 0,
         areas: user.areasServed ?? [],
-        color: '#0B1F3A',
+        color: '#001F3F',
         phone: user.phone ?? '',
         specialties: user.specializations ?? [],
         about: '',
@@ -359,7 +359,7 @@ export default function AgentProfileScreen() {
           { icon: 'phone',    label: 'Call',     color: colors.teal, onPress: () => Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`) },
           { icon: 'message-circle', label: 'WhatsApp', color: '#25d366', onPress: () => Linking.openURL(publicWhatsAppUrl(`Hello, I found your profile on OG Landmark.`)) },
           { icon: 'calendar', label: 'Schedule', color: colors.gold, onPress: () => setVisitOpen(true) },
-          { icon: 'send',     label: 'Enquire',  color: '#0B1F3A', onPress: () => setContactOpen(true) },
+          { icon: 'send',     label: 'Enquire',  color: '#003366', onPress: () => setContactOpen(true) },
         ].map((a) => (
           <Pressable key={a.label} onPress={a.onPress} style={({ pressed }) => [{ ...styles.actionBtn, ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.8 : 1 }]}>
             <View style={[styles.actionIcon, { backgroundColor: a.color + '18', borderColor: a.color + '44' }]}>
@@ -573,7 +573,7 @@ const styles = StyleSheet.create({
   actionIcon:     { width: 46, height: 46, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   actionLabel:    { fontFamily: 'Inter_400Regular', fontSize: 11 },
   // Stats
-  statsCard:      { flexDirection: 'row', margin: 18, borderRadius: 16, borderWidth: 1, overflow: 'hidden' },
+  statsCard:      { flexDirection: 'row', margin: 18, borderRadius: 16, overflow: 'hidden' },
   statItem:       { flex: 1, alignItems: 'center', paddingVertical: 16 },
   statVal:        { fontFamily: 'Inter_700Bold', fontSize: 22 },
   statLabel:      { fontFamily: 'Inter_400Regular', fontSize: 10, textAlign: 'center', marginTop: 3, lineHeight: 14 },
@@ -587,13 +587,13 @@ const styles = StyleSheet.create({
   tagText:        { fontFamily: 'Inter_400Regular', fontSize: 12 },
   accentForeground:{ color: '#6f531d' },
   // Areas
-  areaCard:       { marginHorizontal: 18, marginTop: 14, borderWidth: 1, borderRadius: 14, padding: 14 },
+  areaCard:       { marginHorizontal: 18, marginTop: 14, borderRadius: 14, padding: 14 },
   areaHeader:     { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 10 },
   areaTitle:      { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   areaChip:       { borderWidth: 1, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6 },
   areaChipText:   { fontFamily: 'Inter_400Regular', fontSize: 12 },
   // Verification
-  verCard:        { marginHorizontal: 18, marginTop: 14, borderWidth: 1, borderRadius: 14, padding: 16 },
+  verCard:        { marginHorizontal: 18, marginTop: 14, borderRadius: 14, padding: 16 },
   verHeader:      { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
   verTitle:       { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   verItem:        { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
@@ -602,11 +602,11 @@ const styles = StyleSheet.create({
   tabBar:         { flexDirection: 'row', borderWidth: 1, borderRadius: 12, padding: 4, marginBottom: 14 },
   tabItem:        { flex: 1, alignItems: 'center', paddingVertical: 8 },
   tabText:        { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
-  emptyListings:  { borderWidth: 1, borderRadius: 14, padding: 28, alignItems: 'center', marginTop: 4 },
+  emptyListings:  { borderRadius: 14, padding: 28, alignItems: 'center', marginTop: 4 },
   emptyTitle:     { fontFamily: 'Inter_600SemiBold', fontSize: 14, marginBottom: 6 },
   emptyDesc:      { fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', lineHeight: 17 },
   // Reviews
-  reviewCard:     { borderWidth: 1, borderRadius: 14, padding: 13, marginBottom: 10 },
+  reviewCard:     { borderRadius: 14, padding: 13, marginBottom: 10 },
   reviewHeader:   { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 8 },
   reviewAvatar:   { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   reviewInitial:  { fontFamily: 'Inter_700Bold', fontSize: 14 },

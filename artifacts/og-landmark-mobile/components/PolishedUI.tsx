@@ -86,7 +86,7 @@ export function StatusNotice({
   const colors = useColors();
   const toneColor = tone === 'error' ? colors.destructive : tone === 'success' ? colors.action : colors.mutedForeground;
   return (
-      <View style={[styles.notice, { backgroundColor: colors.card, borderColor: colors.border, borderRadius: colors.radii.lg }]}>
+      <View style={[styles.notice, { backgroundColor: colors.card, borderRadius: colors.radii.lg }]}>
       <View style={[styles.noticeIcon, { backgroundColor: `${toneColor}18` }]}>
         <Feather name={icon} size={17} color={toneColor} />
       </View>
@@ -118,7 +118,7 @@ export function EmptyState({
 }) {
   const colors = useColors();
   return (
-    <View style={[styles.empty, { backgroundColor: colors.card, borderColor: colors.border, borderRadius: colors.radii.lg }]}>
+    <View style={[styles.empty, { backgroundColor: colors.card, borderRadius: colors.radii.lg }]}>
       <View style={[styles.emptyIcon, { backgroundColor: colors.accent }]}>
         <Feather name={icon} size={24} color={colors.action} />
       </View>
@@ -132,7 +132,6 @@ export function EmptyState({
 const styles = StyleSheet.create({
   button: {
     minHeight: 46,
-    borderWidth: 1,
     borderRadius: 14,
     paddingHorizontal: 20,
     paddingVertical: 10,
@@ -145,7 +144,6 @@ const styles = StyleSheet.create({
   notice: {
     marginHorizontal: 20,
     marginTop: 16,
-    borderWidth: 1,
     borderRadius: 14,
     padding: 15,
     flexDirection: 'row',
@@ -160,7 +158,6 @@ const styles = StyleSheet.create({
   empty: {
     marginHorizontal: 20,
     padding: 26,
-    borderWidth: 1,
     borderRadius: 16,
     alignItems: 'center',
     gap: 10,

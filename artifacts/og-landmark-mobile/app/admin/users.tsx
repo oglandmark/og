@@ -30,7 +30,7 @@ const NAVY = brandColors.light.action;
 const GOLD = brandColors.light.gold;
 
 const ROLE_COLORS: Record<string, string> = {
-  Admin: '#7c3aed', Agent: '#1e40af', Developer: '#0e7490', User: '#15803d',
+  Admin: '#003366', Agent: '#0047AB', Developer: '#0066CC', User: '#3399FF',
 };
 
 const ROLES = ['User', 'Agent', 'Developer', 'Admin'];
@@ -399,7 +399,7 @@ const s = StyleSheet.create({
   filterButton:{ minHeight: 34, paddingHorizontal: 13, borderWidth: 1, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
   filterText:  { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   searchInput: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 14, paddingVertical: 0 },
-  card:        { borderRadius: 14, borderWidth: 1, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  card:        { borderRadius: 14, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 12 },
   avatar:      { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   avatarText:  { fontFamily: 'Inter_700Bold', fontSize: 18 },
   name:        { fontFamily: 'Inter_600SemiBold', fontSize: 14 },

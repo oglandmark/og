@@ -195,7 +195,7 @@ const s = StyleSheet.create({
   shield:   { width: 72, height: 72, borderRadius: 22, backgroundColor: brandColors.light.gold + '18', alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   brand:    { fontFamily: 'Inter_700Bold', fontSize: 22, color: brandColors.light.gold, letterSpacing: 0.5 },
   sub:      { fontFamily: 'Inter_400Regular', fontSize: 12, color: brandColors.light.splashMuted, letterSpacing: 2, marginTop: 3, textTransform: 'uppercase' },
-  card:     { borderRadius: 22, borderWidth: 1, padding: 22 },
+  card:     { borderRadius: 22, padding: 22 },
   title:    { fontFamily: 'Inter_700Bold', fontSize: 20, color: brandColors.light.primaryForeground, marginBottom: 6 },
   hint:     { fontFamily: 'Inter_400Regular', fontSize: 13, color: brandColors.light.splashMuted, marginBottom: 20, lineHeight: 19 },
   label:    { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: brandColors.light.splashMuted, marginBottom: 6, letterSpacing: 0.5 },

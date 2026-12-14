@@ -187,8 +187,8 @@ export function PinnedMapCard({
 }
 
 const pmc = StyleSheet.create({
-  card:       { borderWidth: 1, borderRadius: 16, overflow: 'hidden', marginBottom: 12 },
-  mapWrap:    { height: 200, backgroundColor: '#e8f0f7' },
+  card:       { borderRadius: 16, overflow: 'hidden', marginBottom: 12 },
+  mapWrap:    { height: 200, backgroundColor: '#EAF3FA' },
   noPin:      { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8 },
   noPinText:  { fontFamily: 'Inter_400Regular', fontSize: 12 },
   infoBody:   { flexDirection: 'row', alignItems: 'flex-start', padding: 12, gap: 8, borderTopWidth: 1 },
@@ -1035,7 +1035,7 @@ const lp = StyleSheet.create({
 
   fullScreenTrigger: {
     flexDirection: 'row', alignItems: 'center', gap: 11,
-    borderWidth: 1, borderRadius: 15, padding: 13,
+    borderRadius: 15, padding: 13,
   },
   fullScreenTriggerIcon: {
     width: 38, height: 38, borderRadius: 12,
@@ -1066,7 +1066,7 @@ const lp = StyleSheet.create({
     borderColor: '#ffffff', borderTopLeftRadius: 14, borderTopRightRadius: 14,
     borderBottomRightRadius: 14, borderBottomLeftRadius: 2,
     transform: [{ rotate: '-45deg' }],
-    shadowColor: '#0B1F3A', shadowOpacity: 0.35, shadowRadius: 5,
+    shadowColor: '#001F3F', shadowOpacity: 0.35, shadowRadius: 5,
     shadowOffset: { width: 0, height: 2 },
   },
   brandPinDot: {
@@ -1075,7 +1075,7 @@ const lp = StyleSheet.create({
   },
   selectedCard: {
     position: 'absolute', top: 18, left: 16, right: 16,
-    borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12,
+    borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12,
     flexDirection: 'row', alignItems: 'center', gap: 10,
     shadowColor: '#000', shadowOpacity: 0.14, shadowRadius: 10,
     shadowOffset: { width: 0, height: 4 }, elevation: 4,
@@ -1148,7 +1148,7 @@ const lp = StyleSheet.create({
   confirmedBadge:      { flexDirection: 'row', alignItems: 'center', gap: 7, borderWidth: 1, borderRadius: 11, paddingHorizontal: 13, paddingVertical: 9 },
   confirmedText:       { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
 
-  manualBox:   { borderWidth: 1, borderRadius: 14, padding: 14, gap: 10 },
+  manualBox:   { borderRadius: 14, padding: 14, gap: 10 },
   manualLabel: { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16 },
   fieldLabel:  { fontFamily: 'Inter_500Medium', fontSize: 10, marginBottom: 5 },
   input:       { borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontFamily: 'Inter_400Regular', fontSize: 13 },

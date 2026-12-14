@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
   unreadSummary: { fontFamily: 'Inter_600SemiBold', fontSize: 11, paddingHorizontal: 18, paddingTop: 14 },
   list: { padding: 16, gap: 10 },
   emptyList: { flexGrow: 1 },
-  card: { borderRadius: 16, borderWidth: 1, padding: 14, flexDirection: 'row', gap: 12 },
+  card: { borderRadius: 16, padding: 14, flexDirection: 'row', gap: 12 },
   cardIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   cardBody: { flex: 1 },
   cardHeading: { flexDirection: 'row', alignItems: 'flex-start', gap: 7 },

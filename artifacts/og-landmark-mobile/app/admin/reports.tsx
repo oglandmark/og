@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
   filters: { gap: 8, paddingHorizontal: 16, paddingVertical: 16 },
   filterChip: { borderWidth: 1, borderRadius: 18, paddingHorizontal: 14, paddingVertical: 9 },
   list: { paddingHorizontal: 16, gap: 12 },
-  card: { borderWidth: 1, borderRadius: 14, padding: 16, gap: 8 },
+  card: { borderRadius: 14, padding: 16, gap: 8 },
   cardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 },
   reportTitle: { fontFamily: 'Inter_700Bold', fontSize: 15 },
   status: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
@@ -184,6 +184,6 @@ const styles = StyleSheet.create({
   description: { fontSize: 13, lineHeight: 19 },
   actions: { flexDirection: 'row', gap: 10, marginTop: 8 },
   actionButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, paddingHorizontal: 14, paddingVertical: 11, borderRadius: 10 },
-  errorCard: { margin: 16, padding: 16, borderWidth: 1, borderRadius: 14 },
-  emptyCard: { margin: 16, padding: 28, borderWidth: 1, borderRadius: 14, alignItems: 'center' },
+  errorCard: { margin: 16, padding: 16, borderRadius: 14 },
+  emptyCard: { margin: 16, padding: 28, borderRadius: 14, alignItems: 'center' },
 });

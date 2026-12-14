@@ -71,7 +71,7 @@ function buildMapHtml({
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
     * { box-sizing: border-box; }
-    html, body, #map { width: 100%; height: 100%; margin: 0; background: #e8f0f7; overflow: hidden; }
+    html, body, #map { width: 100%; height: 100%; margin: 0; background: #EAF3FA; overflow: hidden; }
     .leaflet-container { touch-action: none; }
     .leaflet-control-attribution { font-size: 8px; opacity: .72; }
     .pin, .user-pin {
@@ -490,8 +490,8 @@ export function ExpoGoMapFallback(props: Props) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, overflow: 'hidden' },
-  webview: { flex: 1, backgroundColor: '#e8f0f7' },
-  loading: { ...StyleSheet.absoluteFill, backgroundColor: '#e8f0f7' },
+  webview: { flex: 1, backgroundColor: '#EAF3FA' },
+  loading: { ...StyleSheet.absoluteFill, backgroundColor: '#EAF3FA' },
   zoomControls: {
     position: 'absolute',
     top: 12,
@@ -505,7 +505,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    shadowColor: '#0B1F3A',
+    shadowColor: '#001F3F',
     shadowOpacity: 0.18,
     shadowRadius: 6,
     shadowOffset: { width: 0, height: 2 },

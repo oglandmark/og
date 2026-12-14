@@ -157,12 +157,11 @@ export function MapAreaRange({ value, onChange, onChangeEnd, onApply, resultCoun
 
 const styles = StyleSheet.create({
   card: {
-    borderWidth: 1,
     borderRadius: 14,
     paddingHorizontal: 15,
     paddingTop: 13,
     paddingBottom: 9,
-    shadowColor: '#0B1F3A',
+    shadowColor: '#001F3F',
     shadowOpacity: 0.16,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 5 },
@@ -196,7 +195,7 @@ const styles = StyleSheet.create({
     backgroundColor: MAP_AREA_COLOR,
     borderWidth: 3,
     borderColor: '#FFFFFF',
-    shadowColor: '#0B1F3A',
+    shadowColor: '#001F3F',
     shadowOpacity: 0.24,
     shadowRadius: 4,
     shadowOffset: { width: 0, height: 1 },

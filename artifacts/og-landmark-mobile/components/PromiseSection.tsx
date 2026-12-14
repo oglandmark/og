@@ -114,7 +114,7 @@ function PromisePoint({
 
   return (
     <View style={styles.point}>
-      <View style={[styles.pointCard, { borderColor: colors.actionGlassBorder }]}>
+      <View style={styles.pointCard}>
         <Animated.View style={[styles.iconWrap, { borderColor: `${colors.splashGold}66`, backgroundColor: `${colors.splashGold}26` }, pulseStyle]}>
           <Animated.View pointerEvents="none" style={[styles.pingRing, { borderColor: colors.splashGold }, pingStyle]} />
           <Svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke={colors.splashGold} strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
@@ -292,9 +292,7 @@ const styles = StyleSheet.create({
     minHeight: 465,
     borderRadius: 30,
     overflow: 'hidden',
-    backgroundColor: '#0B1F3A',
-    borderWidth: 1,
-    borderColor: 'rgba(25,195,177,0.3)',
+    backgroundColor: '#001F3F',
   },
   tealGlow: {
     position: 'absolute',
@@ -369,7 +367,6 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 8,
     paddingVertical: 6,
-    borderWidth: 1,
     borderRadius: 15,
     backgroundColor: 'rgba(255,255,255,0.08)',
   },

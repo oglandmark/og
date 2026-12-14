@@ -171,7 +171,7 @@ function ProjectInquiryModal({
 }
 
 const iqm = StyleSheet.create({
-  overlay:      { flex: 1, justifyContent: 'flex-end', backgroundColor: '#071428aa' },
+  overlay:      { flex: 1, justifyContent: 'flex-end', backgroundColor: '#001F3FAA' },
   sheet:        { borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingTop: 10, paddingHorizontal: 18, maxHeight: '90%' },
   handle:       { width: 40, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 18 },
   header:       { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 20 },
@@ -824,7 +824,7 @@ const styles = StyleSheet.create({
   sectionEyebrow:  { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1, marginBottom: 10 },
   desc:            { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 20, marginBottom: 16 },
   // Stats grid
-  statsGrid:       { borderWidth: 1, borderRadius: 14, overflow: 'hidden', marginBottom: 14 },
+  statsGrid:       { borderRadius: 14, overflow: 'hidden', marginBottom: 14 },
   statCell:        { width: '50%', padding: 14 },
   statVal:         { fontFamily: 'Inter_700Bold', fontSize: 18, marginBottom: 3 },
   statLabel:       { fontFamily: 'Inter_400Regular', fontSize: 11 },
@@ -834,7 +834,7 @@ const styles = StyleSheet.create({
   statusChipText:  { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.3 },
   accentForeground:{ color: '#6f531d' },
   // Developer card
-  devCard:         { marginHorizontal: 18, marginBottom: 4, borderWidth: 1, borderRadius: 16, padding: 16 },
+  devCard:         { marginHorizontal: 18, marginBottom: 4, borderRadius: 16, padding: 16 },
   devCardRow:      { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14 },
   devAvatar:       { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   devAvatarText:   { fontFamily: 'Inter_700Bold', fontSize: 16, color: '#ffffff' },
@@ -850,7 +850,7 @@ const styles = StyleSheet.create({
   // Units
   filterTab:       { borderRadius: 20, paddingHorizontal: 14, paddingVertical: 7 },
   filterTabText:   { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
-  unitCard:        { borderWidth: 1, borderRadius: 14, padding: 14, marginBottom: 10 },
+  unitCard:        { borderRadius: 14, padding: 14, marginBottom: 10 },
   unitTop:         { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
   unitNumber:      { fontFamily: 'Inter_700Bold', fontSize: 14 },
   unitType:        { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 2 },
@@ -865,7 +865,7 @@ const styles = StyleSheet.create({
   unitEnquireText: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   // Payment plan
   payPlanName:     { fontFamily: 'Inter_400Regular', fontSize: 12, marginTop: -6, marginBottom: 12 },
-  payCard:         { borderWidth: 1, borderRadius: 14, overflow: 'hidden', marginBottom: 14 },
+  payCard:         { borderRadius: 14, overflow: 'hidden', marginBottom: 14 },
   payRow:          { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 12 },
   payRowLabel:     { fontFamily: 'Inter_400Regular', fontSize: 12 },
   payRowValue:     { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
@@ -876,7 +876,7 @@ const styles = StyleSheet.create({
   amenityChip:     { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 10, borderWidth: 1, paddingHorizontal: 11, paddingVertical: 8 },
   amenityText:     { fontFamily: 'Inter_400Regular', fontSize: 12 },
   // Static features
-  featureCard:     { borderWidth: 1, borderRadius: 12, padding: 14, marginBottom: 10 },
+  featureCard:     { borderRadius: 12, padding: 14, marginBottom: 10 },
   featureTitle:    { fontFamily: 'Inter_600SemiBold', fontSize: 13, marginBottom: 10 },
   featureItem:     { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 7 },
   featureText:     { fontFamily: 'Inter_400Regular', fontSize: 12 },

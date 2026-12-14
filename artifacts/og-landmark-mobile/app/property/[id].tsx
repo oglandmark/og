@@ -556,7 +556,7 @@ function AppointmentModal({
   );
 }
 const iq = StyleSheet.create({
-  overlay:         { flex: 1, justifyContent: 'flex-end', backgroundColor: '#071428aa' },
+  overlay:         { flex: 1, justifyContent: 'flex-end', backgroundColor: '#001F3FAA' },
   sheet:           { borderTopLeftRadius: 26, borderTopRightRadius: 26, paddingTop: 10, paddingHorizontal: 18, maxHeight: '90%' },
   handle:          { width: 40, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 18 },
   header:          { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 16, gap: 10 },
@@ -569,7 +569,7 @@ const iq = StyleSheet.create({
   agentName:       { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   agentTitle:      { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 1 },
   verifiedBadge:   { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 5 },
-  verifiedText:    { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#19C3B1' },
+  verifiedText:    { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#0066CC' },
   fieldLabel:      { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1, marginBottom: 8 },
   inputSingle:     { borderWidth: 1, borderRadius: 12, paddingHorizontal: 13, paddingVertical: 11, fontFamily: 'Inter_400Regular', fontSize: 13, marginBottom: 14 },
   input:           { borderWidth: 1, borderRadius: 14, padding: 13, fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 20, minHeight: 80, textAlignVertical: 'top', marginBottom: 14 },
@@ -930,8 +930,8 @@ function PropertyDetailScreen() {
             onPress={openInquiry}
              style={({ pressed }) => [styles.cta, styles.secondaryCta, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.8 : 1 }]}
           >
-            <Feather name="message-circle" size={16} color="#0B1F3A" />
-            <Text style={[styles.secondaryCtaText, { color: '#0B1F3A' }]}>Inquire</Text>
+            <Feather name="message-circle" size={16} color="#003366" />
+            <Text style={[styles.secondaryCtaText, { color: '#003366' }]}>Inquire</Text>
           </Pressable>
         </View>
 
@@ -988,7 +988,7 @@ function PropertyDetailScreen() {
           <>
             <View style={[styles.agriHeader, { borderColor: colors.teal + '44' }]}>
               <View style={[styles.agriHeaderIcon, { backgroundColor: colors.tealSoft }]}>
-                <Text style={styles.agriEmoji}>🌾</Text>
+                <Feather name="sun" size={20} color={colors.action} />
               </View>
               <View>
                 <Text style={[styles.agriHeaderEyebrow, { color: colors.teal }]}>LAND DETAILS</Text>
@@ -1333,7 +1333,7 @@ const styles = StyleSheet.create({
   topActions: { flexDirection: 'row', gap: 8 },
   roundButton: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
   returnButton: { borderRadius: 12, paddingHorizontal: 18, paddingVertical: 11 },
-  shareButton: { shadowColor: '#0B1F3A', shadowOpacity: 0.28, shadowRadius: 9, shadowOffset: { width: 0, height: 3 }, elevation: 4 },
+  shareButton: { shadowColor: '#001F3F', shadowOpacity: 0.28, shadowRadius: 9, shadowOffset: { width: 0, height: 3 }, elevation: 4 },
   favoriteButton: { shadowColor: brandColors.light.gold, shadowOpacity: 0.35, shadowRadius: 9, shadowOffset: { width: 0, height: 3 }, elevation: 4 },
   imageLabel: { position: 'absolute', bottom: 18, left: 20, backgroundColor: brandColors.light.gold, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7 },
   imageStatusBadge: { backgroundColor: brandColors.light.gold, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7 },
@@ -1370,7 +1370,7 @@ const styles = StyleSheet.create({
   listingMeta: { borderTopWidth: 1, borderBottomWidth: 1, paddingVertical: 14, marginTop: 23, flexDirection: 'row', justifyContent: 'space-between', gap: 9 },
   metaLabel: { fontFamily: 'Inter_700Bold', fontSize: 7, letterSpacing: 0.9, marginBottom: 5 },
   metaValue: { fontFamily: 'Inter_600SemiBold', fontSize: 10, maxWidth: 100 },
-  mapCard: { borderWidth: 1, borderRadius: 20, overflow: 'hidden', marginTop: 1, shadowColor: '#1c2024', shadowOpacity: 0.06, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 2 },
+  mapCard: { borderRadius: 20, overflow: 'hidden', marginTop: 1, shadowColor: '#001F3F', shadowOpacity: 0.06, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 2 },
   mapSurface: { height: 188, overflow: 'hidden', position: 'relative' },
   mapRoad: { position: 'absolute', height: 18, borderRadius: 10, transform: [{ rotate: '28deg' }] },
   roadOne: { width: '120%', top: 58, left: -24 },
@@ -1399,7 +1399,7 @@ const styles = StyleSheet.create({
   agentTitle: { fontFamily: 'Inter_400Regular', fontSize: 10 },
   callButton: { width: 38, height: 38, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   // Document verification card
-  docCard:      { borderWidth: 1, borderRadius: 16, padding: 14, marginBottom: 20 },
+  docCard:      { borderRadius: 16, padding: 14, marginBottom: 20 },
   docHeader:    { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10 },
   docTitle:     { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   docItem:      { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 7 },
@@ -1445,7 +1445,7 @@ const styles = StyleSheet.create({
   fixedCallTxt: { fontFamily: 'Inter_700Bold', fontSize: 15 },
   fixedWaBtn:   { width: 46, height: 46, alignItems: 'center', justifyContent: 'center' },
   // ── Property detail Mapbox location card ────────────────────────────────────
-  detailMapCard:         { borderWidth: 1, borderRadius: 20, overflow: 'hidden', marginBottom: 12, elevation: 2, shadowColor: '#1c2024', shadowOpacity: 0.06, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
+  detailMapCard:         { borderRadius: 20, overflow: 'hidden', marginBottom: 12, elevation: 2, shadowColor: '#001F3F', shadowOpacity: 0.06, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
   detailMapSurface:      { height: 200, overflow: 'hidden', position: 'relative' },
   detailMapNoCoords:     { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', gap: 10 },
   detailMapNoCoordsText: { fontFamily: 'Inter_400Regular', fontSize: 13 },

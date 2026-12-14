@@ -178,12 +178,12 @@ function buildExploreHtml(
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
   <style>
     *{margin:0;padding:0;box-sizing:border-box;}
-    html,body{width:100%;height:100%;background:#e8f0f7;}
-    #map{width:100%;height:100%;position:absolute;top:0;left:0;background:#e8f0f7;}
-    .leaflet-container{background:#e8f0f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
+    html,body{width:100%;height:100%;background:#EAF3FA;}
+    #map{width:100%;height:100%;position:absolute;top:0;left:0;background:#EAF3FA;}
+    .leaflet-container{background:#EAF3FA;font-family:Inter,system-ui,sans-serif;}
     .og-pin{
       position:absolute;left:50%;bottom:7px;transform:translateX(-50%);
-      background:#ffffff;color:#0B1F3A;font-size:11px;font-weight:700;
+      background:#F4F8FC;color:#001F3F;font-size:11px;font-weight:700;
       padding:4px 8px;border-radius:10px;white-space:nowrap;
       box-shadow:0 2px 6px rgba(0,0,0,0.4);border:1.5px solid ${palette.gold};cursor:pointer;
     }
@@ -216,13 +216,13 @@ function buildExploreHtml(
       font-size:12px;font-weight:900;box-shadow:0 7px 18px rgba(0,0,0,.45);
     }
     .og-popup .leaflet-popup-content-wrapper{
-       background:#ffffff;color:#0B1F3A;border-radius:14px;border:1px solid #d6e0e8;
+       background:#F4F8FC;color:#001F3F;border-radius:14px;border:1px solid #D5E3EF;
       box-shadow:0 8px 24px rgba(0,0,0,0.5);
     }
      .og-popup .leaflet-popup-tip{background:#ffffff;}
     .og-popup .leaflet-popup-content{margin:12px 14px;line-height:1.35;}
     .og-popup a.leaflet-popup-close-button{color:#8a94a3;}
-     .og-pop-title{font-size:14px;font-weight:800;color:#0B1F3A;margin-bottom:6px;}
+      .og-pop-title{font-size:14px;font-weight:800;color:#001F3F;margin-bottom:6px;}
     .og-pop-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
     .og-pop-tag{
       font-size:10px;font-weight:700;color:${palette.goldForeground};background:${palette.gold}1F;
@@ -237,7 +237,7 @@ function buildExploreHtml(
     .og-pop-btn:hover{background:${palette.splashGold};}
      .leaflet-control-attribution{display:none;}
        .leaflet-bar{background:${mapGlass}!important;border:1px solid ${mapGlassBorder}!important;border-radius:12px!important;overflow:hidden;box-shadow:0 8px 20px rgba(16,42,67,.2)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
-       .leaflet-bar a{width:30px;height:30px;line-height:30px;background:transparent;color:#0B1F3A;border-bottom-color:${mapGlassBorder};}
+       .leaflet-bar a{width:30px;height:30px;line-height:30px;background:transparent;color:#003366;border-bottom-color:${mapGlassBorder};}
        .leaflet-bar a:hover{background:rgba(255,255,255,.32);}
   </style>
 </head>
@@ -493,7 +493,7 @@ export function ExploreMapView({
           colors={{
            card: colors?.mapGlass ?? 'rgba(255, 255, 255, 0.78)',
            border: colors?.mapGlassBorder ?? 'rgba(255, 255, 255, 0.88)',
-          foreground: colors?.foreground ?? '#0B1F3A',
+          foreground: colors?.foreground ?? '#001F3F',
           mutedForeground: colors?.mutedForeground ?? '#587089',
            actionForeground: colors?.actionForeground ?? '#FFFFFF',
          }}
@@ -504,10 +504,10 @@ export function ExploreMapView({
           pointerEvents="none"
           style={[s.mapContextBadge, { backgroundColor: '#ffffff', borderColor: '#d6e0e8' }]}
         >
-          <FontAwesome5 name="map-marked-alt" size={16} color="#0B1F3A" />
+          <FontAwesome5 name="map-marked-alt" size={16} color="#003366" />
           <View>
             <Text style={[s.mapContextKicker, { color: colors?.goldForeground ?? brandColors.light.goldForeground }]}>LIVE LISTINGS</Text>
-            <Text style={[s.mapContextTitle, { color: '#0B1F3A' }]}>Explore the area</Text>
+            <Text style={[s.mapContextTitle, { color: '#001F3F' }]}>Explore the area</Text>
           </View>
         </View>
       )}
@@ -516,15 +516,15 @@ export function ExploreMapView({
         borderColor: colors?.border ?? '#d6e0e8',
       }]} pointerEvents="none">
         <View style={[s.countDot, { backgroundColor: MAP_AREA_COLOR }]} />
-        <Text style={[s.countText, { color: colors?.foreground ?? '#0B1F3A' }]}>
+        <Text style={[s.countText, { color: colors?.foreground ?? '#001F3F' }]}>
           {areaPropertyCount} on map
         </Text>
        </View>}
       {properties.filter((property) => property.lat && property.lng).length === 0 && (
         <View pointerEvents="none" style={s.mapEmpty}>
-          <View style={[s.mapEmptyCard, { backgroundColor: colors?.card ?? '#ffffff', borderColor: colors?.border ?? '#d6e0e8' }]}>
+          <View style={[s.mapEmptyCard, { backgroundColor: colors?.card ?? '#ffffff' }]}>
             <Feather name="map-pin" size={18} color={colors?.primary ?? brandColors.light.primary} />
-        <Text style={[s.mapEmptyTitle, { color: colors?.foreground ?? '#0B1F3A' }]}>No listings in this area</Text>
+        <Text style={[s.mapEmptyTitle, { color: colors?.foreground ?? '#001F3F' }]}>No listings in this area</Text>
             <Text style={[s.mapEmptyText, { color: colors?.mutedForeground ?? '#587089' }]}>Move the map or expand the range to explore more.</Text>
           </View>
         </View>
@@ -539,7 +539,6 @@ const s = StyleSheet.create({
     borderRadius: 18,
     overflow: 'hidden',
     marginBottom: 20,
-    borderWidth: 1,
   } as any,
   fullScreenContainer: {
     flex: 1,
@@ -564,7 +563,7 @@ const s = StyleSheet.create({
     borderRadius: 14,
     paddingHorizontal: 11,
     paddingVertical: 8,
-    shadowColor: '#0B1F3A',
+    shadowColor: '#001F3F',
     shadowOpacity: 0.12,
     shadowRadius: 10,
     shadowOffset: { width: 0, height: 3 },
@@ -583,7 +582,7 @@ const s = StyleSheet.create({
     borderRadius: 15,
     paddingHorizontal: 10,
     paddingVertical: 8,
-    shadowColor: '#0B1F3A',
+    shadowColor: '#001F3F',
     shadowOpacity: 0.13,
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 3 },
@@ -592,7 +591,7 @@ const s = StyleSheet.create({
   mapContextKicker: { fontSize: 8, fontWeight: '800', letterSpacing: 1.1, marginBottom: 2 },
   mapContextTitle: { fontSize: 11, fontWeight: '700' },
   mapEmpty: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 30 },
-  mapEmptyCard: { alignItems: 'center', borderWidth: 1, borderRadius: 15, paddingHorizontal: 18, paddingVertical: 14, shadowColor: '#0B1F3A', shadowOpacity: 0.14, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
+  mapEmptyCard: { alignItems: 'center', borderRadius: 15, paddingHorizontal: 18, paddingVertical: 14, shadowColor: '#001F3F', shadowOpacity: 0.14, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
   mapEmptyTitle: { fontSize: 13, fontWeight: '800', marginTop: 7 },
   mapEmptyText: { fontSize: 10, lineHeight: 15, textAlign: 'center', marginTop: 4 },
 });

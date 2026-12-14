@@ -15,90 +15,88 @@
 const colors = {
   light: {
     // Legacy aliases (kept for backward compatibility)
-    text: '#0B1F3A',
-    tint: '#19C3B1',
+    text: '#001F3F',
+    tint: '#3399FF',
 
     // Core surfaces
-    background: '#FFFFFF',
-    foreground: '#0B1F3A',
+    background: '#F4F8FC',
+    foreground: '#001F3F',
 
     // Cards / elevated surfaces
     card: '#FFFFFF',
-    cardForeground: '#0B1F3A',
-    glassCard: '#FFFFFFF2',
-    glassBorder: '#E1E8EE',
+    cardForeground: '#001F3F',
+    glassCard: '#FFFFFFF5',
+    glassBorder: '#D5E3EF',
     glassOverlay: '#FFFFFF80',
-    mapGlass: 'rgba(255, 255, 255, 0.88)',
-    mapGlassBorder: 'rgba(255, 255, 255, 0.94)',
-    mapGlassPanel: 'rgba(255, 255, 255, 0.78)',
-    mapGlassPanelBorder: 'rgba(255, 255, 255, 0.96)',
+    mapGlass: 'rgba(244, 248, 252, 0.92)',
+    mapGlassBorder: 'rgba(0, 51, 102, 0.18)',
+    mapGlassPanel: 'rgba(244, 248, 252, 0.94)',
+    mapGlassPanelBorder: 'rgba(0, 51, 102, 0.20)',
 
-    // Navy remains the core brand color for structure and general accents.
-    primary: '#0B1F3A',
+    // Brand hierarchy: deep navy structure, clear blue action, sky accents.
+    primary: '#003366',
     primaryForeground: '#FFFFFF',
 
-    // Navy remains the structural color for icons, labels, and navigation.
-    action: '#0B1F3A',
-    actionDeep: '#071428',
-    actionSoft: '#19C3B1',
+    action: '#0047AB',
+    actionDeep: '#001F3F',
+    actionSoft: '#3399FF',
     actionForeground: '#FFFFFF',
-    actionPressed: '#082036',
-    primaryAction: '#C9A248',
-    primaryActionForeground: '#0B1F3A',
-    // Premium glass control tokens
-    gold: '#C9A248',
-    goldForeground: '#0B1F3A',
-    goldGlass: '#C9A248B8',
-    goldGlassBorder: '#DDC27F',
-    teal: '#19C3B1',
-    tealForeground: '#0B1F3A',
-    tealSoft: '#E6F8F5',
-    actionGlass: '#0B1F3AD9',
-    actionGlassStrong: '#071428E8',
-    actionGlassSoft: '#6A8DAF2E',
-    actionGlassBorder: '#ffffff55',
-    actionGlassHighlight: '#ffffff24',
-    actionGlow: '#9AAFC2',
-    // Palette supplied with the updated OG Landmark animated splash.
-    splashBackground: '#040C1A',
-    splashNavy: '#0B1F3A',
-    splashGlow: '#1D5287',
-    splashTeal: '#19C3B1',
-    splashMint: '#7FE0D4',
-    splashGold: '#C9A55C',
+    actionPressed: '#003366',
+    primaryAction: '#0066CC',
+    primaryActionForeground: '#FFFFFF',
+    // Compatibility aliases now resolve to the requested blue identity.
+    gold: '#0066CC',
+    goldForeground: '#FFFFFF',
+    goldGlass: '#0066CCB8',
+    goldGlassBorder: '#3399FF',
+    teal: '#0066CC',
+    tealForeground: '#FFFFFF',
+    tealSoft: '#E4F3FF',
+    actionGlass: '#001F3FE6',
+    actionGlassStrong: '#001F3FF2',
+    actionGlassSoft: '#00336618',
+    actionGlassBorder: '#FFFFFF55',
+    actionGlassHighlight: '#FFFFFF24',
+    actionGlow: '#66CCFF',
+    splashBackground: '#001F3F',
+    splashNavy: '#001F3F',
+    splashGlow: '#0047AB',
+    splashTeal: '#3399FF',
+    splashMint: '#66CCFF',
+    splashGold: '#66CCFF',
     splashWhite: '#FFFFFF',
-    splashMuted: '#9FB3CC',
-    authFieldSurface: '#F7F4ED',
-    authBorder: '#E6DFD0',
-    authMuted: '#5A6B80',
-    authGoldText: '#8A6A1F',
-    authGoldHighlight: '#EBD39B',
-    authGoldShadow: '#B58F45',
+    splashMuted: '#C3D8EA',
+    authFieldSurface: '#F4F8FC',
+    authBorder: '#C8D9E8',
+    authMuted: '#49647D',
+    authGoldText: '#003366',
+    authGoldHighlight: '#66CCFF',
+    authGoldShadow: '#0047AB',
 
     // Editorial surfaces used for quiet hierarchy and premium depth
     surfaceRaised: '#FFFFFF',
-    surfaceTint: '#F3F6F8',
-    surfaceDeep: '#0B1F3A',
-    shadow: '#071428',
-    focusRing: '#19C3B1',
+    surfaceTint: '#EAF3FA',
+    surfaceDeep: '#001F3F',
+    shadow: '#001F3F',
+    focusRing: '#0066CC',
 
     // Premium selected-state treatment for category/filter/tab/chip controls
-    selectionBackground: '#EAF9F7',
-    selectionTint: '#D9F4F0',
-    selectionBorder: '#19C3B1',
-    selectionForeground: '#0B1F3A',
+    selectionBackground: '#DCEEFF',
+    selectionTint: '#C8E7FF',
+    selectionBorder: '#3399FF',
+    selectionForeground: '#003366',
 
     // Secondary / less-emphasis interactive surfaces
-    secondary: '#F3F6F8',
-    secondaryForeground: '#0B1F3A',
+    secondary: '#EAF3FA',
+    secondaryForeground: '#001F3F',
 
     // Muted / subdued elements (dividers, timestamps, placeholders)
-    muted: '#EEF2F5',
-    mutedForeground: '#5B6875',
+    muted: '#E7F0F7',
+    mutedForeground: '#526B82',
 
     // Accent highlights (badges, selected items, focus rings)
-    accent: '#E6F8F5',
-    accentForeground: '#0B1F3A',
+    accent: '#DCEEFF',
+    accentForeground: '#003366',
 
     // Destructive actions (delete, error states)
     destructive: '#b94b42',
@@ -109,8 +107,8 @@ const colors = {
     warningForeground: '#ffffff',
 
     // Borders and input outlines
-    border: '#E1E8EE',
-    input: '#CBD5DF',
+    border: '#D5E3EF',
+    input: '#9CB6CB',
   },
 
   // Shared layout tokens. Keeping these beside the semantic palette prevents

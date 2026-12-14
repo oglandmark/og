@@ -182,7 +182,7 @@ const s = StyleSheet.create({
   header:       { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 16 },
   headerTitle:  { fontFamily: 'Inter_700Bold', fontSize: 17, color: '#ffffff' },
   sectionTitle: { fontFamily: 'Inter_700Bold', fontSize: 14, marginBottom: 4 },
-  section:      { borderRadius: 14, borderWidth: 1, overflow: 'hidden' },
+  section:      { borderRadius: 14, overflow: 'hidden' },
   toggleRow:    { flexDirection: 'row', alignItems: 'center', padding: 14, gap: 12 },
   toggleLabel:  { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   toggleDesc:   { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 2 },

@@ -171,9 +171,9 @@ test('startup splash removes embedded audio and stays silent', () => {
   assert.doesNotMatch(startupSplash, /allow: 'autoplay; fullscreen'/);
 });
 
-test('shared OG and roof mark loops after ten focused seconds, including with iOS Reduce Motion enabled', () => {
+test('shared OG and roof mark loops after five focused seconds, including with iOS Reduce Motion enabled', () => {
   assert.match(sharedLogo, /useFocusEffect/);
-  assert.match(sharedLogo, /withDelay\(\s*10_000/);
+  assert.match(sharedLogo, /withDelay\(\s*5_000/);
   assert.match(sharedLogo, /withRepeat/);
   assert.match(sharedLogo, /cancelAnimation\(timeline\)/);
   assert.doesNotMatch(sharedLogo, /useReducedMotion/);

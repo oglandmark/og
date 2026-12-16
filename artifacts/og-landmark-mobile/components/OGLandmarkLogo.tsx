@@ -57,7 +57,7 @@ export function OGLandmarkLogo({
     // Reduce Motion is enabled. Keep this exception local to the logo.
     if (Platform.OS === 'web' && !animateOnWeb) return;
     timeline.value = withDelay(
-      10_000,
+      5_000,
       withRepeat(
         withSequence(
           ReduceMotion.Never,

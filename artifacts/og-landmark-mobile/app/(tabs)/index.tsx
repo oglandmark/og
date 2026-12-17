@@ -23,7 +23,6 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useDemoPropertyVisibility } from '@/context/DemoPropertyVisibilityContext';
 import { BrandMark } from '@/components/BrandMark';
 import { NotificationBell } from '@/components/NotificationBell';
-import { BrowseDiscoveryModule } from '@/components/BrowseDiscoveryModule';
 import HomeCategoryBannerCarousel, { type HomeCategoryBannerSlide } from '@/components/HomeCategoryBannerCarousel';
 import { shouldUseBundledHomeBanner } from '@/lib/homeBannerImageSource';
 import { toExpoImageSource } from '@/lib/expoImageSource';
@@ -276,6 +275,49 @@ const HOME_BANNER_IMAGES: Record<HomeBannerCategory, HomeCategoryBannerSlide['im
   plots: require('@/assets/images/banner-categories/plots.jpg'),
   projects: require('@/assets/images/banner-categories/projects.jpg'),
 };
+
+const HOME_PROPERTY_SHORTCUTS: {
+  key: string;
+  label: string;
+  propertyType?: string;
+  fallbackImage: HomeCategoryBannerSlide['image'];
+  matches: (property: Property) => boolean;
+}[] = [
+  {
+    key: 'all',
+    label: 'All',
+    fallbackImage: HOME_BANNER_IMAGES.homes,
+    matches: () => true,
+  },
+  {
+    key: 'house',
+    label: 'House',
+    propertyType: 'House',
+    fallbackImage: HOME_BANNER_IMAGES.homes,
+    matches: (property) => /\bhouse\b|\bvilla\b|\bportion\b/i.test(property.type),
+  },
+  {
+    key: 'apartment',
+    label: 'Apartment',
+    propertyType: 'Apartment',
+    fallbackImage: HOME_BANNER_IMAGES.projects,
+    matches: (property) => /\bapartment\b|\bflat\b|\bstudio\b|\bpenthouse\b/i.test(property.type),
+  },
+  {
+    key: 'plots',
+    label: 'Plots & Land',
+    propertyType: 'Plot',
+    fallbackImage: HOME_BANNER_IMAGES.plots,
+    matches: (property) => /\bplot\b/i.test(property.type),
+  },
+  {
+    key: 'agriculture',
+    label: 'Agriculture Land',
+    propertyType: 'Agriculture Land',
+    fallbackImage: HOME_BANNER_IMAGES.agriculture,
+    matches: (property) => /\bagriculture\b|\bagricultural\b|\borchard\b|\bfarm land\b/i.test(property.type),
+  },
+];
 
 const CATEGORY_PROPERTY_TYPE: Record<HomeBannerCategory, string> = {
   homes: 'House',
@@ -1884,6 +1926,13 @@ export default function HomeScreen() {
     () => filterVisibleDemoProperties(propertySource, hiddenDemoPropertyIds),
     [propertySource, hiddenDemoPropertyIds],
   );
+  const homePropertyShortcuts = useMemo(
+    () => HOME_PROPERTY_SHORTCUTS.map((category) => ({
+      ...category,
+      image: allProps.find(category.matches)?.image ?? category.fallbackImage,
+    })),
+    [allProps],
+  );
 
   // Keep the Home viewport light; the complete catalogue remains available in Explore.
   const featuredProps = useMemo(() => allProps.filter((p) => p.featured).slice(0, 8), [allProps]);
@@ -2000,6 +2049,45 @@ export default function HomeScreen() {
         </View>
       </View>
 
+      {/* ─── HOME PROPERTY CATEGORY SHORTCUTS ───────────────────────────── */}
+      <View style={s.categoryShortcutSection} testID="home-property-category-shortcuts">
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={s.categoryShortcutsRow}
+        >
+          {homePropertyShortcuts.map((category) => (
+            <Pressable
+              key={category.key}
+              testID={`home-property-category-${category.key}`}
+              accessibilityRole="button"
+              accessibilityLabel={`Browse ${category.label}`}
+              accessibilityHint={`Show ${category.label.toLowerCase()} properties`}
+              onPress={() => router.push({
+                pathname: '/explore',
+                params: {
+                  type: transaction,
+                  ...(category.propertyType ? { propertyType: category.propertyType } : {}),
+                },
+              })}
+              style={({ pressed }) => [s.categoryShortcut, { opacity: pressed ? 0.76 : 1 }]}
+            >
+              <View style={[s.categoryShortcutImageFrame, { borderColor: colors.border, backgroundColor: colors.card }]}>
+                <ExpoImage
+                  source={toExpoImageSource(category.image)}
+                  contentFit="cover"
+                  cachePolicy="memory-disk"
+                  style={s.categoryShortcutImage}
+                />
+              </View>
+              <Text style={[s.categoryShortcutLabel, { color: colors.foreground }]} numberOfLines={2}>
+                {category.label}
+              </Text>
+            </Pressable>
+          ))}
+        </ScrollView>
+      </View>
+
       {/* ─── HOME CATEGORY BANNERS ──────────────────────────────────────── */}
       <View onLayout={(e) => {
         bannerBottomRef.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height;
@@ -2009,18 +2097,6 @@ export default function HomeScreen() {
           isVisible={isHomeBannerVisible}
         />
       </View>
-
-      {/* ─── FIND YOUR PROPERTY (Browse / Discovery) ────────────────────── */}
-      <AnimatedReveal>
-        {homeContent?.browse?.enabled !== false && <BrowseDiscoveryModule
-          transaction={transaction}
-          selectedLocation={selectedLocation}
-          colors={colors}
-          router={router}
-          content={{ ...(homeContent?.browse || {}), eyebrow: homeSections.browseEyebrow, title: homeSections.browseTitle }}
-          categoryLabels={mobileContent?.screens?.categories}
-        />}
-      </AnimatedReveal>
 
       {/* ─── FEATURED PROPERTIES ────────────────────────────────────────── */}
       <View>
@@ -2304,6 +2380,12 @@ const s = StyleSheet.create({
   searchInput:      { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13 },
   locationChip:     { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 7, maxWidth: 128 },
   locationChipText: { fontFamily: 'Inter_600SemiBold', fontSize: 10, flex: 1 },
+  categoryShortcutSection: { marginTop: 15, marginBottom: 8 },
+  categoryShortcutsRow: { paddingHorizontal: 18, gap: 9 },
+  categoryShortcut: { width: 68, alignItems: 'center' },
+  categoryShortcutImageFrame: { width: 60, height: 60, borderRadius: 30, borderWidth: 2, padding: 2, overflow: 'hidden' },
+  categoryShortcutImage: { width: '100%', height: '100%', borderRadius: 28 },
+  categoryShortcutLabel: { minHeight: 30, marginTop: 6, textAlign: 'center', fontFamily: 'Inter_600SemiBold', fontSize: 10, lineHeight: 13 },
 
   // Section headers
   sectionHeader:    { paddingHorizontal: 18, paddingTop: 36, paddingBottom: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },

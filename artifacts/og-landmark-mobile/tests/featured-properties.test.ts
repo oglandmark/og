@@ -18,6 +18,22 @@ test('Home Buy and Rent labels fit on one line without clipping', () => {
   assert.match(home, /switcher:\s+\{\s*width:\s*196,/);
 });
 
+test('Home replaces Find your property with circular photo category shortcuts', () => {
+  assert.doesNotMatch(home, /BrowseDiscoveryModule|Find your property/);
+  assert.match(home, /testID="home-property-category-shortcuts"/);
+  for (const label of ['All', 'House', 'Apartment', 'Plots & Land', 'Agriculture Land']) {
+    assert.ok(home.includes(`label: '${label}'`), `${label} shortcut should be present`);
+  }
+  assert.match(home, /propertyType: 'Plot'/);
+  assert.match(home, /propertyType: 'Agriculture Land'/);
+  assert.match(home, /categoryShortcutImageFrame: \{ width: 60, height: 60, borderRadius: 30/);
+  assert.match(home, /homePropertyShortcuts\.map/);
+  assert.ok(
+    home.indexOf('home-property-category-shortcuts') < home.indexOf('<HomeCategoryBannerCarousel'),
+    'category shortcuts should appear near the top, before the promo carousel',
+  );
+});
+
 test('Home limits heavy horizontal cards and keeps text typing out of parent state', () => {
   assert.match(home, /featuredProps = useMemo\(\(\) => allProps\.filter\(\(p\) => p\.featured\)\.slice\(0, 8\)/);
   assert.match(home, /const queryRef = useRef\(''\)/);

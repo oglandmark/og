@@ -65,8 +65,11 @@ test('notification center accepts Laravel array responses and paginates safely',
 });
 
 test('home notification bell and notification center remain accessible to guests', () => {
-  assert.match(home, /<NotificationBell compact \/>/);
-  assert.doesNotMatch(home, /\{user \? <NotificationBell compact \/>/);
+  assert.match(home, /<NotificationBell compact inverse \/>/);
+  assert.match(home, /<Feather name="menu" size=\{21\} color=\{colors\.splashWhite\}/);
+  assert.match(bell, /inverse \? colors\.splashWhite : colors\.action/);
+  assert.match(bell, /borderWidth: inverse \? 0 : 1/);
+  assert.doesNotMatch(home, /backgroundColor: colors\.surfaceTint, borderRadius: 13/);
   assert.match(bell, /router\.push\('\/notifications'/);
   assert.match(center, /Sign in to view notifications/);
   assert.match(center, /notification-sign-in/);

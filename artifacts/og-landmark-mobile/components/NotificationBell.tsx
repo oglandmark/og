@@ -8,7 +8,7 @@ import { useColors } from '@/hooks/useColors';
 import { getNotificationUnreadCount } from '@/lib/api';
 import { glassControlStyle } from '@/components/glassControls';
 
-export function NotificationBell({ compact = false }: { compact?: boolean }) {
+export function NotificationBell({ compact = false, inverse = false }: { compact?: boolean; inverse?: boolean }) {
   const colors = useColors();
   const router = useRouter();
   const { isLoggedIn } = useAuth();
@@ -41,10 +41,16 @@ export function NotificationBell({ compact = false }: { compact?: boolean }) {
       onPress={() => router.push('/notifications' as any)}
       style={({ pressed }) => [
         styles.button,
-        { width: compact ? 36 : 42, height: compact ? 36 : 42, ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.75 : 1 },
+        !inverse && glassControlStyle(colors, 'secondary'),
+        {
+          width: compact ? 36 : 42,
+          height: compact ? 36 : 42,
+          borderWidth: inverse ? 0 : 1,
+          opacity: pressed ? 0.75 : 1,
+        },
       ]}
     >
-      <Feather name="bell" size={compact ? 17 : 19} color={colors.action} />
+      <Feather name="bell" size={compact ? 17 : 19} color={inverse ? colors.splashWhite : colors.action} />
       {unread > 0 ? (
         <View style={[styles.count, { backgroundColor: colors.action }]}>
           <Text style={styles.countText}>{unread > 9 ? '9+' : unread}</Text>

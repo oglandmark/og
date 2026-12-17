@@ -1765,11 +1765,11 @@ export default function HomeScreen() {
             <Pressable
               onPress={() => setDrawerOpen(true)}
               accessibilityRole="button" accessibilityLabel="Open navigation menu" testID="open-navigation-menu"
-              style={[s.headerIcon, { backgroundColor: colors.surfaceTint, borderRadius: 13 }]}
+              style={s.headerIcon}
             >
-              <Feather name="menu" size={21} color={colors.action} />
+              <Feather name="menu" size={21} color={colors.splashWhite} />
             </Pressable>
-            <NotificationBell compact />
+            <NotificationBell compact inverse />
           </View>
         </View>
         <HomeBrandMessageCard isFocused={tabFocused} />

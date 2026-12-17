@@ -43,10 +43,9 @@ test('onboarding slide snapping uses the measured preview viewport width', () =>
   assert.match(onboarding, /width: pageWidth/);
 });
 
-test('Home Buy/Rent selected and unselected labels retain readable contrast', () => {
-  assert.match(home, /testID=\{`home-transaction-\$\{item\.toLowerCase\(\)\}`\}/);
-  assert.match(home, /accessibilityState=\{\{ selected: transaction === item \}\}/);
-  assert.match(home, /transaction === item \? colors\.selectionForeground : colors\.mutedForeground/);
+test('Home removes the Buy/Rent switch and keeps its default transaction', () => {
+  assert.doesNotMatch(home, /home-transaction-|switcher:|switchItem:|switchText:/);
+  assert.match(home, /const transaction: 'Buy' \| 'Rent' = 'Buy'/);
   assert.equal(colors.light.selectionBackground, '#C8E7FF');
   assert.ok(contrastRatio(colors.light.selectionForeground, colors.light.selectionBackground) >= 4.5);
   assert.ok(contrastRatio(colors.light.mutedForeground, colors.light.secondary) >= 4.5);

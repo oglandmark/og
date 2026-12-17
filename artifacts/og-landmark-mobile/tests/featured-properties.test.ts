@@ -11,11 +11,9 @@ test('Home shows the complete Featured Properties title and fixes the known trun
   assert.match(home, /title=\{featuredTitle\}/);
 });
 
-test('Home Buy and Rent labels fit on one line without clipping', () => {
-  assert.match(home, /<Text\s+numberOfLines=\{1\}\s+adjustsFontSizeToFit/);
-  assert.match(home, /\{item\}/);
-  assert.match(home, /'Buy', 'Rent'/);
-  assert.match(home, /switcher:\s+\{\s*width:\s*196,/);
+test('Home removes its Buy and Rent switch and defaults browsing to Buy', () => {
+  assert.doesNotMatch(home, /home-transaction-|switcher:|switchItem:|switchText:/);
+  assert.match(home, /const transaction: 'Buy' \| 'Rent' = 'Buy'/);
 });
 
 test('Home replaces Find your property with circular photo category shortcuts', () => {

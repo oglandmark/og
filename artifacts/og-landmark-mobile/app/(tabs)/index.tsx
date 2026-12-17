@@ -71,7 +71,6 @@ import {
   getAgentMarqueeDurationMs,
 } from '@/lib/agentCarouselPlayback';
 
-type Transaction = 'Buy' | 'Rent';
 const HOME_REFRESH_INTERVAL_MS = 60_000;
 
 // ─── Drawer types & data ──────────────────────────────────────────────────────
@@ -1460,7 +1459,7 @@ export default function HomeScreen() {
     return unsub;
   }, [navigation]);
 
-  const [transaction,      setTransaction]      = useState<Transaction>('Buy');
+  const transaction: 'Buy' | 'Rent' = 'Buy';
   const [drawerOpen,       setDrawerOpen]       = useState(false);
   const [apiProps,         setApiProps]         = useState<Property[]>([]);
   const [apiLoading,       setApiLoading]       = useState(true);
@@ -1752,50 +1751,6 @@ export default function HomeScreen() {
         <BrandedRefreshControl refreshing={refreshing} onRefresh={() => { void refreshHome(); }} />
       )}
     >
-      {/* ─── HEADER ─────────────────────────────────────────────────────── */}
-      <View style={[s.header, { paddingTop: topInset + 12, paddingBottom: 8 }]}>
-        <View style={s.topBar}>
-          <Pressable
-            onPress={() => setDrawerOpen(true)}
-            accessibilityRole="button" accessibilityLabel="Open navigation menu" testID="open-navigation-menu"
-            style={s.headerIcon}
-          >
-            <Feather name="menu" size={21} color={colors.action} />
-          </Pressable>
-          <NotificationBell compact />
-        </View>
-
-        {/* Buy / Rent toggle */}
-        <View
-          style={[s.switcher, { backgroundColor: colors.surfaceTint, borderColor: colors.border }]}
-        >
-          {(['Buy', 'Rent'] as Transaction[]).map((item) => (
-            <Pressable
-              key={item}
-              testID={`home-transaction-${item.toLowerCase()}`}
-              accessibilityRole="button"
-              accessibilityState={{ selected: transaction === item }}
-              onPress={() => {
-                setTransaction(item);
-              }}
-              style={({ pressed }) => [
-                s.switchItem,
-                 { ...glassControlStyle(colors, transaction === item ? 'selected' : 'secondary'), opacity: pressed ? 0.72 : 1 },
-              ]}
-            >
-              <Text
-                numberOfLines={1}
-                adjustsFontSizeToFit
-                style={[s.switchText, { color: transaction === item ? colors.selectionForeground : colors.mutedForeground }]}
-              >
-                {item}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
-
-      </View>
-
       <LinearGradient
         colors={[colors.actionDeep, colors.primary]}
         start={{ x: 0, y: 0 }}
@@ -1803,6 +1758,20 @@ export default function HomeScreen() {
         style={s.brandCardBackdrop}
         testID="home-brand-card-backdrop"
       >
+        <StatusBar barStyle={tabFocused ? 'light-content' : 'dark-content'} />
+        {/* ─── HEADER ─────────────────────────────────────────────────────── */}
+        <View style={[s.header, { paddingTop: topInset + 12 }]}>
+          <View style={s.topBar}>
+            <Pressable
+              onPress={() => setDrawerOpen(true)}
+              accessibilityRole="button" accessibilityLabel="Open navigation menu" testID="open-navigation-menu"
+              style={[s.headerIcon, { backgroundColor: colors.surfaceTint, borderRadius: 13 }]}
+            >
+              <Feather name="menu" size={21} color={colors.action} />
+            </Pressable>
+            <NotificationBell compact />
+          </View>
+        </View>
         <HomeBrandMessageCard isFocused={tabFocused} />
       </LinearGradient>
 
@@ -2115,12 +2084,9 @@ const s = StyleSheet.create({
   screen: { flex: 1 },
 
   // Header
-  header:           { paddingHorizontal: 18, paddingBottom: 20 },
-  topBar:           { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 },
+  header:           { paddingHorizontal: 18 },
+  topBar:           { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 },
   headerIcon:       { width: 42, height: 42, alignItems: 'center', justifyContent: 'center' },
-  switcher:         { width: 196, height: 44, flexDirection: 'row', borderRadius: 30, alignSelf: 'flex-start', padding: 3, marginBottom: 15, borderWidth: 1 },
-  switchItem:       { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'center', borderRadius: 26 },
-  switchText:       { fontFamily: 'Inter_700Bold', fontSize: 13, lineHeight: 17, letterSpacing: 0.45, includeFontPadding: false, textAlign: 'center' },
   categoryShortcutSection: { marginTop: 15, marginBottom: 8 },
   brandCardBackdrop: { paddingBottom: 18, borderBottomLeftRadius: 30, borderBottomRightRadius: 30 },
   categoryShortcutsRow: { paddingHorizontal: 18, gap: 9 },

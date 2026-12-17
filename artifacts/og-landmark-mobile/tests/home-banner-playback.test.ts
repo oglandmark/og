@@ -13,6 +13,21 @@ const bannerCarousel = readFileSync(
   new URL('../components/HomeCategoryBannerCarousel.tsx', import.meta.url).pathname,
   'utf8',
 );
+const homeScreen = readFileSync(
+  new URL('../app/(tabs)/index.tsx', import.meta.url).pathname,
+  'utf8',
+);
+
+test('Home uses a static OG logo card with text changing every seven seconds', () => {
+  assert.doesNotMatch(homeScreen, /HomeCategoryBannerCarousel|getBanners\(/);
+  assert.match(homeScreen, /HOME_BRAND_MESSAGE_INTERVAL_MS = 7_000/);
+  assert.match(homeScreen, /setInterval\([\s\S]*?HOME_BRAND_MESSAGE_INTERVAL_MS/);
+  assert.match(homeScreen, /home-brand-message-card/);
+  assert.match(homeScreen, /og-landmark-brand-mark-color\.png/);
+  assert.match(homeScreen, /entering=\{FadeInDown\.duration\(360\)\}/);
+  assert.match(homeScreen, /exiting=\{FadeOutUp\.duration\(220\)\}/);
+  assert.match(homeScreen, /testID="home-property-category-shortcuts"[\s\S]*?<HomeBrandMessageCard isFocused=\{tabFocused\} \/>/);
+});
 
 test('banner video cleanup does not pause an already released native player', () => {
   assert.match(bannerCarousel, /useVideoPlayer/);

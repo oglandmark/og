@@ -23,12 +23,10 @@ import { useLanguage } from '@/context/LanguageContext';
 import { useDemoPropertyVisibility } from '@/context/DemoPropertyVisibilityContext';
 import { BrandMark } from '@/components/BrandMark';
 import { NotificationBell } from '@/components/NotificationBell';
-import HomeCategoryBannerCarousel, { type HomeCategoryBannerSlide } from '@/components/HomeCategoryBannerCarousel';
-import { shouldUseBundledHomeBanner } from '@/lib/homeBannerImageSource';
 import { toExpoImageSource } from '@/lib/expoImageSource';
 import { PropertyDemoBadge } from '@/components/PropertyDemoBadge';
 import { VideoWatermark } from '@/components/VideoWatermark';
-import { getAgents, getBanners, getLocalPreviewProjectSettings, getMobileSettings, getProperties, API_BASE, type BannerSlide as ApiBannerSlide, type MobileContent } from '@/lib/api';
+import { getAgents, getLocalPreviewProjectSettings, getMobileSettings, getProperties, API_BASE, type MobileContent } from '@/lib/api';
 import { apiPropertyToProperty } from '@/lib/properties';
 import {
   filterVisibleDemoProperties,
@@ -60,6 +58,8 @@ import { PromiseSection } from '@/components/PromiseSection';
 import Animated, {
   cancelAnimation,
   Easing,
+  FadeInDown,
+  FadeOutUp,
   ReduceMotion,
   useAnimatedStyle,
   useSharedValue,
@@ -227,187 +227,72 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
   );
 }
 
-// ─── Home category banners ────────────────────────────────────────────────────
-type HomeBannerCategory = HomeCategoryBannerSlide['category'];
-
-const HOME_BANNER_COPY: Record<HomeBannerCategory, Omit<HomeCategoryBannerSlide, 'id' | 'image' | 'route' | 'ctaParams'>> = {
-  homes: {
-    category: 'homes',
-    eyebrow: 'Find your place',
-    title: 'Homes that feel like home',
-    subtitle: 'Explore verified homes across Pakistan.',
-    cta: 'Explore homes',
-  },
-  commercial: {
-    category: 'commercial',
-    eyebrow: 'Make your next move',
-    title: 'Commercial spaces with potential',
-    subtitle: 'Discover shops, offices and commercial properties.',
-    cta: 'Explore commercial',
-  },
-  agriculture: {
-    category: 'agriculture',
-    eyebrow: 'Room to grow',
-    title: 'Agricultural land for tomorrow',
-    subtitle: 'Find fertile land and investment opportunities.',
-    cta: 'Explore land',
-  },
-  plots: {
-    category: 'plots',
-    eyebrow: 'Build what’s next',
-    title: 'The right plot starts here',
-    subtitle: 'Explore plots in the locations you love.',
-    cta: 'Explore plots',
-  },
-  projects: {
-    category: 'projects',
-    eyebrow: 'A better way forward',
-    title: 'Discover exceptional projects',
-    subtitle: 'Explore thoughtfully selected developments.',
-    cta: 'Explore projects',
-  },
-};
-
-const HOME_BANNER_IMAGES: Record<HomeBannerCategory, HomeCategoryBannerSlide['image']> = {
+// ─── Home promotional card and category shortcuts ────────────────────────────
+const HOME_CATEGORY_IMAGES = {
   homes: require('@/assets/images/banner-categories/homes.jpg'),
-  commercial: require('@/assets/images/banner-categories/commercial.jpg'),
   agriculture: require('@/assets/images/banner-categories/agriculture.jpg'),
   plots: require('@/assets/images/banner-categories/plots.jpg'),
   projects: require('@/assets/images/banner-categories/projects.jpg'),
 };
 
+const HOME_BRAND_MESSAGE_INTERVAL_MS = 7_000;
+const HOME_BRAND_MESSAGES = [
+  {
+    title: 'Find your next home',
+    subtitle: 'Browse approved homes, apartments and plots.',
+  },
+  {
+    title: 'Your next move starts here',
+    subtitle: 'Explore live listings across your area.',
+  },
+  {
+    title: 'Discover land with potential',
+    subtitle: 'Find residential and agricultural options.',
+  },
+] as const;
+
 const HOME_PROPERTY_SHORTCUTS: {
   key: string;
   label: string;
   propertyType?: string;
-  fallbackImage: HomeCategoryBannerSlide['image'];
+  fallbackImage: number;
   matches: (property: Property) => boolean;
 }[] = [
   {
     key: 'all',
     label: 'All',
-    fallbackImage: HOME_BANNER_IMAGES.homes,
+    fallbackImage: HOME_CATEGORY_IMAGES.homes,
     matches: () => true,
   },
   {
     key: 'house',
     label: 'House',
     propertyType: 'House',
-    fallbackImage: HOME_BANNER_IMAGES.homes,
+    fallbackImage: HOME_CATEGORY_IMAGES.homes,
     matches: (property) => /\bhouse\b|\bvilla\b|\bportion\b/i.test(property.type),
   },
   {
     key: 'apartment',
     label: 'Apartment',
     propertyType: 'Apartment',
-    fallbackImage: HOME_BANNER_IMAGES.projects,
+    fallbackImage: HOME_CATEGORY_IMAGES.projects,
     matches: (property) => /\bapartment\b|\bflat\b|\bstudio\b|\bpenthouse\b/i.test(property.type),
   },
   {
     key: 'plots',
     label: 'Plots & Land',
     propertyType: 'Plot',
-    fallbackImage: HOME_BANNER_IMAGES.plots,
+    fallbackImage: HOME_CATEGORY_IMAGES.plots,
     matches: (property) => /\bplot\b/i.test(property.type),
   },
   {
     key: 'agriculture',
     label: 'Agriculture Land',
     propertyType: 'Agriculture Land',
-    fallbackImage: HOME_BANNER_IMAGES.agriculture,
+    fallbackImage: HOME_CATEGORY_IMAGES.agriculture,
     matches: (property) => /\bagriculture\b|\bagricultural\b|\borchard\b|\bfarm land\b/i.test(property.type),
   },
 ];
-
-const CATEGORY_PROPERTY_TYPE: Record<HomeBannerCategory, string> = {
-  homes: 'House',
-  commercial: 'Commercial',
-  agriculture: 'Agriculture Land',
-  plots: 'Plot',
-  projects: 'Project',
-};
-
-const CATEGORY_QUERY_LABEL: Record<HomeBannerCategory, string> = {
-  homes: 'Homes',
-  commercial: 'Commercial',
-  agriculture: 'Agriculture Land',
-  plots: 'Plots',
-  projects: 'Projects',
-};
-
-const LOCAL_HOME_BANNER_SLIDES: HomeCategoryBannerSlide[] = (
-  Object.keys(HOME_BANNER_COPY) as HomeBannerCategory[]
-).map((category) => ({
-  id: category,
-  ...HOME_BANNER_COPY[category],
-  image: HOME_BANNER_IMAGES[category],
-  route: '/explore',
-  ctaParams: {
-    category: CATEGORY_QUERY_LABEL[category],
-    propertyType: CATEGORY_PROPERTY_TYPE[category],
-  },
-}));
-
-function normalizeHomeBannerCategory(value?: string | null): HomeBannerCategory | null {
-  const normalized = value?.trim().toLowerCase().replace(/[\s_-]+/g, '');
-  switch (normalized) {
-    case 'home':
-    case 'homes':
-    case 'house':
-    case 'houses':
-      return 'homes';
-    case 'commercial':
-      return 'commercial';
-    case 'agriculture':
-    case 'agriculturalland':
-      return 'agriculture';
-    case 'plot':
-    case 'plots':
-      return 'plots';
-    case 'project':
-    case 'projects':
-      return 'projects';
-    default:
-      return null;
-  }
-}
-
-function mapApiBanner(slide: ApiBannerSlide): HomeCategoryBannerSlide | null {
-  if (!slide.active || (slide.type !== 'image' && slide.type !== 'video')) return null;
-  const videoUrl = slide.videoUrl?.trim();
-  if (slide.type === 'video' && !videoUrl) return null;
-
-  const category =
-    normalizeHomeBannerCategory(slide.category) ??
-    normalizeHomeBannerCategory(slide.ctaParams?.category) ??
-    normalizeHomeBannerCategory(slide.ctaParams?.propertyType);
-  if (!category) return null;
-
-  const defaults = HOME_BANNER_COPY[category];
-  const imageUrl = slide.imageUrl?.trim();
-  const image =
-    imageUrl && !shouldUseBundledHomeBanner(imageUrl, category)
-      ? { uri: imageUrl.startsWith('http') ? imageUrl : `${API_BASE}${imageUrl}` }
-      : HOME_BANNER_IMAGES[category];
-
-  return {
-    id: slide.id,
-    category,
-    image,
-    ...(slide.type === 'video' && videoUrl
-      ? { videoUrl: videoUrl.startsWith('http') ? videoUrl : `${API_BASE}${videoUrl}` }
-      : {}),
-    eyebrow: slide.eyebrow || defaults.eyebrow,
-    title: slide.title || defaults.title,
-    subtitle: slide.subtitle || defaults.subtitle,
-    cta: slide.cta || defaults.cta,
-    route: slide.route || '/explore',
-    ctaParams: {
-      category: CATEGORY_QUERY_LABEL[category],
-      propertyType: CATEGORY_PROPERTY_TYPE[category],
-    },
-  };
-}
 
 // ─── Static placeholder images ────────────────────────────────────────────────
 
@@ -1594,6 +1479,64 @@ const cc = StyleSheet.create({
   resultNote:   { fontFamily: 'Inter_400Regular', fontSize: 9, textAlign: 'center', lineHeight: 13 },
 });
 
+function HomeBrandMessageCard({ isFocused }: { isFocused: boolean }) {
+  const colors = useColors();
+  const [messageIndex, setMessageIndex] = useState(0);
+  const message = HOME_BRAND_MESSAGES[messageIndex]!;
+
+  useEffect(() => {
+    if (!isFocused) return undefined;
+    const interval = setInterval(() => {
+      setMessageIndex((current) => (current + 1) % HOME_BRAND_MESSAGES.length);
+    }, HOME_BRAND_MESSAGE_INTERVAL_MS);
+    return () => clearInterval(interval);
+  }, [isFocused]);
+
+  return (
+    <View
+      testID="home-brand-message-card"
+      accessibilityLabel="OG Landmark property message"
+      style={[
+        s.brandMessageCard,
+        { backgroundColor: colors.surfaceRaised, shadowColor: colors.shadow },
+      ]}
+    >
+      <LinearGradient
+        colors={[colors.surfaceRaised, colors.surfaceTint]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 0.8 }}
+        style={StyleSheet.absoluteFill}
+        pointerEvents="none"
+      />
+      <View style={s.brandMessageCopy}>
+        <View style={s.brandMessageTextWindow}>
+          <Animated.View
+            key={messageIndex}
+            entering={FadeInDown.duration(360)}
+            exiting={FadeOutUp.duration(220)}
+            style={s.brandMessageAnimatedText}
+          >
+            <Text style={[s.brandMessageTitle, { color: colors.foreground }]} numberOfLines={2}>
+              {message.title}
+            </Text>
+            <Text style={[s.brandMessageSubtitle, { color: colors.mutedForeground }]} numberOfLines={2}>
+              {message.subtitle}
+            </Text>
+          </Animated.View>
+        </View>
+      </View>
+      <View style={s.brandMessageLogoWrap}>
+        <ExpoImage
+          source={require('@/assets/images/og-landmark-brand-mark-color.png')}
+          contentFit="contain"
+          accessibilityLabel="OG Landmark logo"
+          style={s.brandMessageLogo}
+        />
+      </View>
+    </View>
+  );
+}
+
 // ─── Home Screen ──────────────────────────────────────────────────────────────
 
 export default function HomeScreen() {
@@ -1646,26 +1589,11 @@ export default function HomeScreen() {
     action: homeContent?.theme?.action || baseColors.action,
   }), [baseColors, homeContent?.theme?.primary, homeContent?.theme?.action]);
 
-  // ── Home banner visibility tracking ───────────────────────────────────────
+  // ── Pause Home-only motion when another tab is active ─────────────────────
   const [tabFocused,     setTabFocused]     = useState(true);
-  const [bannerVisible,  setBannerVisible]  = useState(true);
-  const bannerBottomRef  = useRef(400);        // updated by onLayout; generous default
-  const lastVisibleRef   = useRef(true);
-
-  const isHomeBannerVisible = bannerVisible && tabFocused;
-
-  const handleMainScroll = useCallback((e: { nativeEvent: { contentOffset: { y: number } } }) => {
-    const scrollY   = e.nativeEvent.contentOffset.y;
-    const isVisible = scrollY < bannerBottomRef.current;
-    if (isVisible !== lastVisibleRef.current) {
-      lastVisibleRef.current = isVisible;
-      setBannerVisible(isVisible);
-    }
-  }, []);
 
   const topInset = insets.top + (Platform.OS === 'web' ? 67 : 0);
   const loadHomeSettings = getMobileSettings;
-  const loadHomeBanners = getBanners;
 
   const refreshHomeProjects = useCallback(async () => {
     if (homeProjectsRequestRef.current) return;
@@ -1691,11 +1619,6 @@ export default function HomeScreen() {
           previewSettings?.showProjectComingSoonCard ?? settings.showProjectComingSoonCard !== false,
         );
       }).catch(() => undefined),
-      loadHomeBanners().then((raw) => {
-        setHomeBannerSlides(raw.map(mapApiBanner).filter(
-          (slide): slide is HomeCategoryBannerSlide => slide !== null,
-        ));
-      }).catch(() => undefined),
       getAgents().then((records) => {
         setManagedAgents(records.map(apiAgentToSample));
         setManagedAgentsLoadError(false);
@@ -1710,17 +1633,13 @@ export default function HomeScreen() {
     setRefreshing(false);
   }, [refreshHomeProjects]);
 
-  // ── Tab focus → pause banner auto-advance while Home is inactive ──────────
+  // ── Keep Home-only animations paused while Home is inactive ──────────────
   useFocusEffect(useCallback(() => {
     setTabFocused(true);
     return () => setTabFocused(false);
   }, []));
 
 
-  // ── Fetch banner slides on focus; local categories are only the offline fallback.
-  const [homeBannerSlides, setHomeBannerSlides] = useState<HomeCategoryBannerSlide[]>(
-    LOCAL_HOME_BANNER_SLIDES,
-  );
   const [propertyError, setPropertyError] = useState('');
   useFocusEffect(useCallback(() => {
     let active = true;
@@ -1783,40 +1702,6 @@ export default function HomeScreen() {
       appStateSubscription.remove();
     };
   }, [refreshHomeProjects]));
-
-  useFocusEffect(useCallback(() => {
-    let active = true;
-    let loading = false;
-    const refreshBanners = async () => {
-      if (!active || loading) return;
-      loading = true;
-      try {
-        const raw = await getBanners();
-        if (!active) return;
-        const mapped = raw.map(mapApiBanner).filter(
-          (slide): slide is HomeCategoryBannerSlide => slide !== null,
-        );
-        setHomeBannerSlides(mapped);
-      } catch {
-        // Preserve the last valid Admin banner response; local slides are the
-        // initial/offline fallback only.
-      } finally {
-        loading = false;
-      }
-    };
-    void refreshBanners();
-    const interval = setInterval(() => {
-      if (AppState.currentState === 'active') void refreshBanners();
-    }, HOME_REFRESH_INTERVAL_MS);
-    const appStateSubscription = AppState.addEventListener('change', (nextState) => {
-      if (nextState === 'active') void refreshBanners();
-    });
-    return () => {
-      active = false;
-      clearInterval(interval);
-      appStateSubscription.remove();
-    };
-  }, []));
 
   useFocusEffect(useCallback(() => {
     let active = true;
@@ -1963,10 +1848,7 @@ export default function HomeScreen() {
       style={[s.screen, { backgroundColor: colors.background }]}
       contentContainerStyle={{ paddingBottom: tabBarHeight }}
       showsVerticalScrollIndicator={false}
-      onScroll={(event) => {
-        handleMainScroll(event);
-        tabBarScrollHandler(event);
-      }}
+      onScroll={tabBarScrollHandler}
       scrollEventThrottle={16}
       refreshControl={Platform.OS === 'web' || Platform.OS === 'android' ? undefined : (
         <BrandedRefreshControl refreshing={refreshing} onRefresh={() => { void refreshHome(); }} />
@@ -2088,15 +1970,7 @@ export default function HomeScreen() {
         </ScrollView>
       </View>
 
-      {/* ─── HOME CATEGORY BANNERS ──────────────────────────────────────── */}
-      <View onLayout={(e) => {
-        bannerBottomRef.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height;
-      }}>
-        <HomeCategoryBannerCarousel
-          slides={homeBannerSlides}
-          isVisible={isHomeBannerVisible}
-        />
-      </View>
+      <HomeBrandMessageCard isFocused={tabFocused} />
 
       {/* ─── FEATURED PROPERTIES ────────────────────────────────────────── */}
       <View>
@@ -2386,6 +2260,14 @@ const s = StyleSheet.create({
   categoryShortcutImageFrame: { width: 60, height: 60, borderRadius: 30, borderWidth: 2, padding: 2, overflow: 'hidden' },
   categoryShortcutImage: { width: '100%', height: '100%', borderRadius: 28 },
   categoryShortcutLabel: { minHeight: 30, marginTop: 6, textAlign: 'center', fontFamily: 'Inter_600SemiBold', fontSize: 10, lineHeight: 13 },
+  brandMessageCard: { minHeight: 148, marginHorizontal: 18, marginTop: 15, marginBottom: 14, borderRadius: 22, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', shadowOpacity: 0.09, shadowRadius: 15, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
+  brandMessageCopy: { flex: 1, minWidth: 0, paddingLeft: 18, paddingVertical: 18 },
+  brandMessageTextWindow: { height: 90, justifyContent: 'center', overflow: 'hidden' },
+  brandMessageAnimatedText: { justifyContent: 'center' },
+  brandMessageTitle: { fontFamily: 'Inter_700Bold', fontSize: 18, lineHeight: 22, letterSpacing: -0.25 },
+  brandMessageSubtitle: { marginTop: 7, fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16 },
+  brandMessageLogoWrap: { width: 136, height: 128, alignItems: 'center', justifyContent: 'center', marginRight: 7 },
+  brandMessageLogo: { width: 140, height: 112 },
 
   // Section headers
   sectionHeader:    { paddingHorizontal: 18, paddingTop: 36, paddingBottom: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },

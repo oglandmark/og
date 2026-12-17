@@ -50,15 +50,14 @@ test('mobile refreshes Admin-managed demo visibility while open and after app re
   assert.match(provider, /AppState\.addEventListener\('change'/);
 });
 
-test('Home refreshes Admin-managed settings and banners while visible and after app resume', () => {
+test('Home refreshes Admin-managed settings while visible and after app resume', () => {
   const home = readScreen('app', '(tabs)', 'index.tsx');
-  for (const endpoint of ['getMobileSettings()', 'getBanners()']) {
-    const start = home.indexOf(endpoint);
-    assert.notEqual(start, -1, `Home should load ${endpoint}`);
-    const refreshBlock = home.slice(start, start + 1800);
-    assert.match(refreshBlock, /setInterval\(/, `${endpoint} should refresh while Home is visible`);
-    assert.match(refreshBlock, /AppState\.addEventListener\('change'/, `${endpoint} should refresh after app resume`);
-  }
+  const start = home.indexOf('getMobileSettings()');
+  assert.notEqual(start, -1, 'Home should load Admin-managed mobile settings');
+  const refreshBlock = home.slice(start, start + 1800);
+  assert.match(refreshBlock, /setInterval\(/, 'Admin settings should refresh while Home is visible');
+  assert.match(refreshBlock, /AppState\.addEventListener\('change'/, 'Admin settings should refresh after app resume');
+  assert.doesNotMatch(home, /getBanners\(|HomeCategoryBannerCarousel/);
 });
 
 test('open property details refresh Admin-edited data without recounting each poll', () => {

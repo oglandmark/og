@@ -114,7 +114,7 @@ const s = StyleSheet.create({
   header: { paddingHorizontal: 20, paddingBottom: 18 },
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   backButton: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
-  eyebrow: { color: brandColors.light.gold, fontSize: 10, fontWeight: '800', letterSpacing: 1.2 },
+  eyebrow: { color: brandColors.light.splashWhite, fontSize: 10, fontWeight: '800', letterSpacing: 1.2 },
   title: { color: '#FFFDF7', fontSize: 23, fontWeight: '800', marginTop: 6 },
   subtitle: { color: '#FFFDF7CC', fontSize: 13, lineHeight: 19, marginTop: 5 },
   threadStrip: { maxHeight: 82, borderBottomWidth: StyleSheet.hairlineWidth },

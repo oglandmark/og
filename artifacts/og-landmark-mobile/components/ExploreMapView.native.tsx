@@ -155,7 +155,7 @@ export function ExploreMapView({
         >
           <FontAwesome5 name="map-marked-alt" size={16} color="#001F3F" />
           <View>
-            <Text style={[styles.mapContextKicker, { color: colors?.goldForeground ?? brandColors.light.goldForeground }]}>LIVE LISTINGS</Text>
+            <Text style={[styles.mapContextKicker, { color: colors?.action ?? brandColors.light.action }]}>LIVE LISTINGS</Text>
             <Text style={[styles.mapContextTitle, { color: '#001F3F' }]}>Explore the area</Text>
           </View>
         </View>

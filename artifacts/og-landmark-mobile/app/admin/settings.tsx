@@ -88,11 +88,11 @@ export default function AdminSettings() {
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <View style={[s.header, { backgroundColor: NAVY, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
         <Pressable onPress={() => router.back()} hitSlop={8} style={glassControlStyle(colors, 'action')}>
-          <Feather name="arrow-left" size={20} color="#001F3F" />
+          <Feather name="arrow-left" size={20} color="#FFFDF7" />
         </Pressable>
         <Text style={s.headerTitle}>App Settings</Text>
         {saving
-          ? <ActivityIndicator size="small" color={GOLD} />
+          ? <ActivityIndicator size="small" color={brandColors.light.splashWhite} />
           : <View style={{ width: 24 }} />
         }
       </View>

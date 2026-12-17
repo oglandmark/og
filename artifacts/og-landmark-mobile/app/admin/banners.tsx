@@ -235,7 +235,7 @@ export default function AdminBannersScreen() {
                     hitSlop={8}
                     style={[styles.iconAction, glassControlStyle(colors, 'destructive')]}
                   >
-                    <Feather name="trash-2" size={19} color={colors.destructive} />
+                    <Feather name="trash-2" size={19} color={colors.destructiveForeground} />
                   </Pressable>
                 </View>
               </View>

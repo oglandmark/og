@@ -345,8 +345,8 @@ export default function HomeCategoryBannerCarousel({
             {showBannerCopy ? (
               <View style={styles.topLine} pointerEvents="none">
                 <View style={styles.eyebrowGroup}>
-                  <View style={[styles.goldRule, { backgroundColor: colors.gold }]} />
-                  <Text style={[styles.eyebrow, { color: colors.gold }]} numberOfLines={1}>
+                  <View style={[styles.goldRule, { backgroundColor: colors.splashWhite }]} />
+                  <Text style={[styles.eyebrow, { color: colors.splashWhite }]} numberOfLines={1}>
                     {slide.eyebrow}
                   </Text>
                 </View>

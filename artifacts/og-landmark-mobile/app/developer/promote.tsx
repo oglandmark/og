@@ -154,7 +154,7 @@ const pc = StyleSheet.create({
   statusPill:  { borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3, marginLeft: 'auto' },
   statusText:  { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, color: '#FFFDF7CC' },
   body:        { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 14, gap: 4 },
-  projectType: { fontFamily: 'Inter_500Medium', fontSize: 10, color: brandColors.light.splashGold, letterSpacing: 1, textTransform: 'uppercase' },
+  projectType: { fontFamily: 'Inter_500Medium', fontSize: 10, color: brandColors.light.splashWhite, letterSpacing: 1, textTransform: 'uppercase' },
   projectName: { fontFamily: 'Inter_700Bold', fontSize: 26, color: '#FFFDF7', letterSpacing: -0.5, lineHeight: 30, marginTop: 2 },
   tagline:     { fontFamily: 'Inter_400Regular', fontSize: 12, color: '#FFFDF7AA', fontStyle: 'italic', marginTop: 2 },
   locRow:      { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 8 },
@@ -320,7 +320,7 @@ export default function PromoteScreen() {
                       </Text>
                       <Text style={[pr.projChipType, { color: active ? colors.selectionForeground : colors.mutedForeground }]}>{p.type}</Text>
                     </View>
-                    {active && <Feather name="check-circle" size={14} color={colors.goldForeground} style={{ marginLeft: 6 }} />}
+                    {active && <Feather name="check-circle" size={14} color={colors.selectionForeground} style={{ marginLeft: 6 }} />}
                   </Pressable>
                 );
               })}

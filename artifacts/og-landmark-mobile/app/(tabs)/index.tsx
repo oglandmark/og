@@ -132,7 +132,7 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
             <Pressable onPress={() => onNavigate('/(auth)/login')} style={({ pressed }) => [s.drawerAccount, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.78 : 1 }]} accessibilityRole="button" accessibilityLabel="Sign in to your account">
               <View style={[s.drawerAccountIcon, { backgroundColor: `${colors.splashGold}26` }]}><Feather name="user" size={18} color={colors.goldForeground} /></View>
               <View style={s.drawerAccountCopy}><Text style={[s.drawerAccountTitle, { color: colors.actionForeground }]}>Welcome to OG Landmark</Text><Text style={[s.drawerAccountDetail, { color: colors.actionForeground }]}>Sign in to manage your properties</Text></View>
-              <Feather name="arrow-up-right" size={16} color={colors.splashGold} />
+              <Feather name="arrow-up-right" size={16} color={colors.primaryActionForeground} />
             </Pressable>
             <Text style={[s.drawerSectionLabel, { color: colors.mutedForeground }]}>EXPLORE</Text>
             <View style={s.drawerList}>
@@ -515,7 +515,7 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
                 style={StyleSheet.absoluteFill}
               />
               <View style={fp.videoTourIcon}>
-                <Feather name="play" size={9} color={brandColors.light.splashGold} />
+                <Feather name="play" size={9} color={brandColors.light.splashWhite} />
               </View>
               <Text style={fp.videoTourText}>Video Tour</Text>
             </Pressable>
@@ -547,9 +547,9 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
 
         {hasError ? (
           <View style={fp.fsError}>
-            <Feather name="alert-circle" size={36} color={colors.gold} />
+            <Feather name="alert-circle" size={36} color={colors.splashWhite} />
             <Text style={fp.fsErrorText}>Video load nahi ho saka</Text>
-            <Pressable onPress={closeVideo} style={[fp.fsErrorBtn, glassControlStyle(colors, 'secondary')]}>
+            <Pressable onPress={closeVideo} style={[fp.fsErrorBtn, glassControlStyle(colors, 'action')]}>
               <Text style={fp.fsErrorBtnText}>Close</Text>
             </Pressable>
           </View>
@@ -571,7 +571,7 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
 
             {isBuffering && (
               <View style={fp.fsBuffer} pointerEvents="none">
-                <ActivityIndicator size="large" color={colors.gold} />
+                <ActivityIndicator size="large" color={colors.splashWhite} />
               </View>
             )}
 
@@ -584,13 +584,13 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
             {/* Control bar */}
             <View style={fp.fsBar}>
           <Pressable onPress={toggleMute} style={[fp.fsMuteBtn, glassControlStyle(colors, 'secondary')]}>
-                <Feather name={isMutedV ? 'volume-x' : 'volume-2'} size={18} color={isMutedV ? '#001F3F' : colors.splashGold} />
-                <Text style={[fp.fsMuteLabel, { color: isMutedV ? '#001F3F' : colors.splashGold }]}>
+                <Feather name={isMutedV ? 'volume-x' : 'volume-2'} size={18} color={colors.splashWhite} />
+                <Text style={[fp.fsMuteLabel, { color: colors.splashWhite }]}>
                   {isMutedV ? 'Unmute' : 'Sound On'}
                 </Text>
               </Pressable>
               <View style={fp.fsTitleWrap}>
-                <Feather name="video" size={12} color={colors.gold} />
+                <Feather name="video" size={12} color={colors.splashWhite} />
                 <Text style={fp.fsTitleText} numberOfLines={1}>{property.title}</Text>
               </View>
             </View>
@@ -609,7 +609,7 @@ const fp = StyleSheet.create({
   galleryStatus:{ position: 'absolute', top: 56, right: 14, flexDirection: 'row', alignItems: 'center', gap: 7, backgroundColor: '#001F3FCC', borderWidth: 1, borderColor: '#FFFDF733', borderRadius: 12, paddingHorizontal: 8, paddingVertical: 5 },
   galleryDots:  { flexDirection: 'row', alignItems: 'center', gap: 3 },
   galleryDot:   { width: 4, height: 4, borderRadius: 2, backgroundColor: '#FFFDF766' },
-  galleryDotActive:{ width: 10, backgroundColor: brandColors.light.gold },
+  galleryDotActive:{ width: 10, backgroundColor: brandColors.light.splashWhite },
   galleryCount: { color: '#FFFDF7', fontFamily: 'Inter_700Bold', fontSize: 9 },
   topRow:       { position: 'absolute', top: 14, left: 14, right: 14, flexDirection: 'row', alignItems: 'center', gap: 8 },
   badge:        { borderRadius: 8, paddingHorizontal: 9, paddingVertical: 5 },
@@ -682,9 +682,9 @@ const fp = StyleSheet.create({
   fsTitleWrap:  { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6, justifyContent: 'flex-end' },
   fsTitleText:  { color: '#FFFDF7', fontWeight: '600', fontSize: 12, flex: 1, textAlign: 'right', opacity: 0.85 },
   fsError:      { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14 },
-  fsErrorText:  { color: brandColors.light.gold, fontWeight: '700', fontSize: 15 },
+  fsErrorText:  { color: brandColors.light.splashWhite, fontWeight: '700', fontSize: 15 },
   fsErrorBtn:   { marginTop: 8, paddingHorizontal: 24, paddingVertical: 10, backgroundColor: brandColors.light.splashGold, borderRadius: 10 },
-  fsErrorBtnText:{ color: '#001F3F', fontFamily: 'Inter_600SemiBold', fontSize: 13 },
+  fsErrorBtnText:{ color: '#FFFDF7', fontFamily: 'Inter_600SemiBold', fontSize: 13 },
 });
 
 // ─── Agent Card (premium) ─────────────────────────────────────────────────────
@@ -840,7 +840,7 @@ function AgentCard({ agent, colors, isDuplicate = false, onPress }: { agent: Sam
           <View style={ac.photoAccent} />
           {agent.verified && (
             <View style={ac.verifiedBadge}>
-              <Feather name="shield" size={10} color={brandColors.light.gold} />
+              <Feather name="shield" size={10} color={brandColors.light.splashWhite} />
               <Text style={ac.badgeText}>VERIFIED</Text>
             </View>
           )}
@@ -857,7 +857,7 @@ function AgentCard({ agent, colors, isDuplicate = false, onPress }: { agent: Sam
           <View style={ac.ratingRow}>
             <View style={ac.stars}>
               {Array.from({ length: 5 }).map((_, index) => (
-                <FontAwesome key={index} name="star" size={12} color={brandColors.light.gold} />
+                <FontAwesome key={index} name="star" size={12} color={brandColors.light.action} />
               ))}
             </View>
             <Text style={[ac.ratingValue, { color: colors.foreground }]}>{agent.rating.toFixed(1)}</Text>
@@ -914,11 +914,11 @@ const ac = StyleSheet.create({
                   shadowColor: '#001F3F', shadowOpacity: 0.16, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
   photoWrap:    { height: 142, backgroundColor: '#001F3F', overflow: 'hidden' },
   photo:        { width: '100%', height: '100%' },
-  photoAccent:  { position: 'absolute', left: 0, bottom: 0, width: 4, height: 46, backgroundColor: brandColors.light.gold },
+  photoAccent:  { position: 'absolute', left: 0, bottom: 0, width: 4, height: 46, backgroundColor: brandColors.light.splashWhite },
   avatar:       { flex: 1, alignItems: 'center', justifyContent: 'center' },
   initials:     { fontFamily: 'Inter_700Bold', fontSize: 34, color: '#FFFDF7' },
   verifiedBadge:{ position: 'absolute', top: 12, right: 12, flexDirection: 'row', alignItems: 'center', gap: 4,
-                  borderWidth: 1, borderColor: brandColors.light.gold + '85', backgroundColor: 'rgba(0, 31, 63, 0.761)',
+                  borderWidth: 1, borderColor: brandColors.light.splashWhite + '85', backgroundColor: 'rgba(0, 31, 63, 0.761)',
                   borderRadius: 12, paddingHorizontal: 8, paddingVertical: 5 },
   badgeText:    { fontFamily: 'Inter_700Bold', fontSize: 8, color: '#FFFDF7', letterSpacing: 0.7 },
   photoMeta:    { position: 'absolute', left: 13, bottom: 11, flexDirection: 'row', alignItems: 'center', gap: 6 },
@@ -960,21 +960,21 @@ function ProjectComingSoonCard({ colors }: { colors: Colors }) {
         locations={[0, 0.58, 1]}
         style={StyleSheet.absoluteFill}
       />
-      <View pointerEvents="none" style={[pcs.goldGlow, { backgroundColor: `${colors.splashGold}20` }]} />
-      <View pointerEvents="none" style={[pcs.tealGlow, { backgroundColor: `${colors.splashTeal}18` }]} />
+      <View pointerEvents="none" style={[pcs.goldGlow, { backgroundColor: `${colors.splashWhite}20` }]} />
+      <View pointerEvents="none" style={[pcs.tealGlow, { backgroundColor: `${colors.splashWhite}18` }]} />
       <BrandMark inverse size="default" />
       <View style={pcs.message}>
-        <View style={[pcs.iconWrap, { borderColor: `${colors.splashGold}70`, backgroundColor: `${colors.splashGold}18` }]}>
-          <Feather name="layers" size={22} color={colors.splashGold} />
+        <View style={[pcs.iconWrap, { borderColor: `${colors.splashWhite}70`, backgroundColor: `${colors.splashWhite}18` }]}>
+          <Feather name="layers" size={22} color={colors.splashWhite} />
         </View>
-        <Text style={[pcs.eyebrow, { color: colors.splashGold }]}>OG LANDMARK PROJECTS</Text>
+        <Text style={[pcs.eyebrow, { color: colors.splashWhite }]}>OG LANDMARK PROJECTS</Text>
         <Text style={[pcs.title, { color: colors.splashWhite }]}>Coming soon</Text>
         <Text style={[pcs.description, { color: colors.splashMuted }]}>
           New developments are being prepared. Approved projects will appear here soon.
         </Text>
       </View>
       <View style={[pcs.footer, { borderTopColor: colors.actionGlassBorder }]}>
-        <View style={[pcs.footerDot, { backgroundColor: colors.splashTeal }]} />
+        <View style={[pcs.footerDot, { backgroundColor: colors.splashWhite }]} />
         <Text style={[pcs.footerText, { color: colors.splashWhite }]}>A better way to discover property</Text>
       </View>
     </View>
@@ -1069,7 +1069,7 @@ const dpc = StyleSheet.create({
   name:             { fontFamily: 'Inter_700Bold', fontSize: 15, color: '#FFFDF7', marginBottom: 3 },
   type:             { fontFamily: 'Inter_400Regular', fontSize: 10, color: '#FFFDF7BB', marginBottom: 8 },
   progressBg:       { height: 3, backgroundColor: '#FFFDF733', borderRadius: 2, overflow: 'hidden', marginBottom: 5 },
-  progressFill:     { height: 3, backgroundColor: brandColors.light.gold, borderRadius: 2 },
+  progressFill:     { height: 3, backgroundColor: brandColors.light.splashWhite, borderRadius: 2 },
   units:            { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#FFFDF7AA' },
 });
 

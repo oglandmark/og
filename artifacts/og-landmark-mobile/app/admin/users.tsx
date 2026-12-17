@@ -257,7 +257,7 @@ export default function AdminUsers() {
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <View style={[s.header, { backgroundColor: NAVY, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
         <Pressable onPress={() => router.back()} hitSlop={8} style={[s.headerIcon, glassControlStyle(colors, 'secondary')]}>
-          <Feather name="arrow-left" size={20} color="#001F3F" />
+          <Feather name="arrow-left" size={20} color="#FFFDF7" />
         </Pressable>
         <Text style={s.headerTitle}>{roleFilter === 'agents' ? 'Agents' : 'Users'} ({filtered.length})</Text>
         <Pressable onPress={() => openEditor()} accessibilityRole="button" accessibilityLabel="Add user" style={[s.addButton, glassControlStyle(colors, 'action')]}>

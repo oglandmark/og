@@ -1549,7 +1549,7 @@ const styles = StyleSheet.create({
   profileCard:   { borderRadius: 22, padding: 18, flexDirection: 'row', alignItems: 'flex-start', gap: 14, marginBottom: 10 },
   avatar:        { width: 60, height: 60, borderRadius: 20, backgroundColor: brandColors.light.gold, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   avatarPhoto:   { width: 60, height: 60, borderRadius: 20 },
-  avatarText:    { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#001F3F' },
+  avatarText:    { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#FFFDF7' },
   profileCopy:   { flex: 1 },
   pcGreeting:    { fontFamily: 'Inter_400Regular', fontSize: 11, color: 'rgba(255, 253, 247, 0.6)', marginBottom: 2 },
   pcName:        { fontFamily: 'Inter_700Bold', fontSize: 19, color: '#FFFDF7', letterSpacing: -0.3, marginBottom: 6 },

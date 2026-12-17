@@ -1829,7 +1829,7 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
               <PillRow options={SELLER_TYPES} selected={draft.sellerType || 'Any'}
                 onSelect={(v) => set({ sellerType: v })} colors={colors} />
               <Pressable onPress={() => set({ verifiedOnly: !draft.verifiedOnly })}
-                 style={[fs.toggleRow, glassControlStyle(colors, draft.verifiedOnly ? 'gold' : 'secondary'), { backgroundColor: draft.verifiedOnly ? `${colors.splashGold}26` : colors.glassCard, borderColor: draft.verifiedOnly ? `${colors.splashGold}66` : colors.glassBorder, marginTop: 12 }]}>
+                 style={[fs.toggleRow, glassControlStyle(colors, draft.verifiedOnly ? 'gold' : 'secondary'), { backgroundColor: draft.verifiedOnly ? colors.action : colors.glassCard, borderColor: draft.verifiedOnly ? colors.action : colors.glassBorder, marginTop: 12 }]}>
                 <Feather name="shield" size={16} color={draft.verifiedOnly ? colors.goldForeground : colors.mutedForeground} />
                 <View style={{ flex: 1 }}>
                   <Text style={[fs.toggleLabel, { color: draft.verifiedOnly ? colors.goldForeground : colors.foreground }]}>Verified Listings Only</Text>
@@ -1919,8 +1919,8 @@ function CheckChip({ label, selected, onToggle, colors, accentColor }: { label: 
   const accent = accentColor ?? colors.goldForeground;
   return (
     <Pressable onPress={onToggle} style={[fs.checkChip, glassControlStyle(colors, selected ? accentColor ? 'selected' : 'gold' : 'secondary'), {
-      backgroundColor: selected ? (accentColor ? accentColor + '18' : `${colors.splashGold}26`) : colors.glassCard,
-      borderColor: selected ? (accentColor ?? `${colors.splashGold}66`) : colors.glassBorder,
+      backgroundColor: selected ? (accentColor ? accentColor + '18' : colors.action) : colors.glassCard,
+      borderColor: selected ? (accentColor ?? colors.action) : colors.glassBorder,
     }]}>
       <Feather name={selected ? 'check-circle' : 'circle'} size={12} color={selected ? accent : colors.mutedForeground} />
       <Text style={[fs.checkChipText, { color: selected ? accent : colors.foreground }]}>{label}</Text>

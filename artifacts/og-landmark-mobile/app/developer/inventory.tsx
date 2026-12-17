@@ -376,7 +376,7 @@ export default function InventoryScreen() {
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 10, marginBottom: 20 }}>
               <Chip label="Total Units"  value={stats.totalUnits}  color={colors.foreground}   bg={colors.secondary} />
               <Chip label="Available"    value={stats.available}   color={colors.primary}      bg={colors.selectionBackground} />
-              <Chip label="Reserved"     value={stats.reserved}    color={colors.goldForeground} bg={colors.gold + '18'} />
+              <Chip label="Reserved"     value={stats.reserved}    color={colors.action} bg={colors.gold + '18'} />
               <Chip label="Booked"       value={stats.booked}      color={colors.primary}      bg={colors.primary + '18'} />
               <Chip label="Sold"         value={stats.sold}        color="#001F3F"             bg="#001F3F18" />
               <Chip label="Blocked"      value={stats.blocked}     color={colors.mutedForeground} bg={colors.secondary} />
@@ -392,7 +392,7 @@ export default function InventoryScreen() {
                 <Chip label="Available Value" value={`PKR ${formatPKR(stats.availableValue)}`} color={colors.primary} bg={colors.selectionBackground} />
               )}
               {stats.reservedValue > 0 && (
-                <Chip label="Reserved Value" value={`PKR ${formatPKR(stats.reservedValue)}`} color={colors.goldForeground} bg={colors.gold + '18'} />
+                <Chip label="Reserved Value" value={`PKR ${formatPKR(stats.reservedValue)}`} color={colors.action} bg={colors.gold + '18'} />
               )}
               {stats.soldValue > 0 && (
                 <Chip label="Sold Value" value={`PKR ${formatPKR(stats.soldValue)}`} color="#001F3F" bg="#001F3F12" />

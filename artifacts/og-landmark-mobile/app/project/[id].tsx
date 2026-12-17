@@ -363,7 +363,7 @@ export default function ProjectDetailScreen() {
           </View>
           <Text style={styles.heroName}>{name}</Text>
           <View style={styles.heroDevRow}>
-            <Feather name="check-circle" size={12} color={colors.gold} />
+            <Feather name="check-circle" size={12} color={colors.splashWhite} />
             <Text style={styles.heroDevText}>Verified Developer · {developer}</Text>
           </View>
           <View style={styles.heroLocRow}>
@@ -669,7 +669,7 @@ export default function ProjectDetailScreen() {
               <Text style={[styles.progressStatus, { color: colors.mutedForeground }]}>{devStatus}</Text>
             </View>
             <View style={[styles.progressTrack, { backgroundColor: colors.border }]}>
-              <View style={[styles.progressFill, { backgroundColor: colors.action, width: `${progressPct(devStatus)}%` as any }]} />
+              <View style={[styles.progressFill, { backgroundColor: colors.splashWhite, width: `${progressPct(devStatus)}%` as any }]} />
             </View>
             <View style={styles.milestones}>
               {MILESTONES.map((m, i) => {
@@ -797,13 +797,13 @@ const styles = StyleSheet.create({
   heroTopRight:    { flexDirection: 'row', gap: 10 },
   heroRound:       { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(0, 31, 63, 0.68)', alignItems: 'center', justifyContent: 'center' },
   heroBottom:      { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 18, paddingBottom: 20 },
-  sampleBadge:     { alignSelf: 'flex-start', backgroundColor: brandColors.light.gold, borderRadius: 5, paddingHorizontal: 8, paddingVertical: 3, marginBottom: 8 },
+  sampleBadge:     { alignSelf: 'flex-start', backgroundColor: '#FFFDF7', borderRadius: 5, paddingHorizontal: 8, paddingVertical: 3, marginBottom: 8 },
   sampleText:      { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, color: '#001F3F' },
-  typeBadge:       { alignSelf: 'flex-start', backgroundColor: brandColors.light.gold + '47', borderRadius: 6, paddingHorizontal: 10, paddingVertical: 4, marginBottom: 8 },
-  typeBadgeText:   { fontFamily: 'Inter_700Bold', fontSize: 10, color: brandColors.light.actionDeep, letterSpacing: 0.5 },
+  typeBadge:       { alignSelf: 'flex-start', backgroundColor: '#FFFDF7', borderRadius: 6, paddingHorizontal: 10, paddingVertical: 4, marginBottom: 8 },
+  typeBadgeText:   { fontFamily: 'Inter_700Bold', fontSize: 10, color: '#001F3F', letterSpacing: 0.5 },
   heroName:        { fontFamily: 'Inter_700Bold', fontSize: 26, color: '#FFFDF7', letterSpacing: -0.5, marginBottom: 6 },
   heroDevRow:      { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 5 },
-  heroDevText:     { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: brandColors.light.gold },
+  heroDevText:     { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: brandColors.light.splashWhite },
   heroLocRow:      { flexDirection: 'row', alignItems: 'center', gap: 5 },
   heroLocText:     { fontFamily: 'Inter_400Regular', fontSize: 12, color: 'rgba(255, 253, 247, 0.85)' },
   photoCount:      { position: 'absolute', top: 16, right: 18, flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(0, 31, 63, 0.68)', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6 },

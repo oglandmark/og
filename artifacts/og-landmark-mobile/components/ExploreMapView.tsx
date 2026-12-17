@@ -225,11 +225,11 @@ function buildExploreHtml(
       .og-pop-title{font-size:14px;font-weight:800;color:#001F3F;margin-bottom:6px;}
     .og-pop-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
     .og-pop-tag{
-      font-size:10px;font-weight:700;color:${palette.goldForeground};background:${palette.gold}1F;
+      font-size:10px;font-weight:700;color:#001F3F;background:${palette.gold}1F;
       border:1px solid ${palette.gold}66;border-radius:8px;padding:2px 7px;
     }
      .og-pop-loc{font-size:11px;color:#001F3F;margin-bottom:8px;}
-    .og-pop-price{font-size:13px;font-weight:800;color:${palette.goldForeground};margin-bottom:10px;}
+     .og-pop-price{font-size:13px;font-weight:800;color:#001F3F;margin-bottom:10px;}
     .og-pop-btn{
       width:100%;background:${palette.splashGold};color:${palette.goldForeground};border:none;border-radius:10px;
       padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
@@ -506,7 +506,7 @@ export function ExploreMapView({
         >
           <FontAwesome5 name="map-marked-alt" size={16} color="#001F3F" />
           <View>
-            <Text style={[s.mapContextKicker, { color: colors?.goldForeground ?? brandColors.light.goldForeground }]}>LIVE LISTINGS</Text>
+            <Text style={[s.mapContextKicker, { color: colors?.action ?? brandColors.light.action }]}>LIVE LISTINGS</Text>
             <Text style={[s.mapContextTitle, { color: '#001F3F' }]}>Explore the area</Text>
           </View>
         </View>

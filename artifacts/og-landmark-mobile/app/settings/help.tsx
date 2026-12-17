@@ -80,7 +80,7 @@ export default function HelpScreen() {
       icon: 'mail' as const,
       label: 'Email Support',
       sub: 'support@oglandmark.com · Reply within 24hrs',
-      color: colors.goldForeground,
+      color: colors.action,
       bg: colors.gold + '18',
       onPress: () => Linking.openURL('mailto:support@oglandmark.com?subject=Support%20Request&body=Hi%20OG%20Landmark%2C%0A%0A'),
     },

@@ -423,14 +423,14 @@ export default function AdminProperties() {
               <Text style={s.actText}>Reject</Text>
             </Pressable>
             <Pressable style={[s.actBtn, glassControlStyle(colors, 'warning')]} onPress={() => beginRequestChanges(item)}>
-              <Feather name="edit-3" size={13} color={colors.warning} />
-              <Text style={[s.actText, { color: colors.warning }]}>Request changes</Text>
+              <Feather name="edit-3" size={13} color={colors.warningForeground} />
+              <Text style={[s.actText, { color: colors.warningForeground }]}>Request changes</Text>
             </Pressable>
           </>
         )}
         <Pressable style={[s.actBtn, glassControlStyle(colors, item.featured ? 'gold' : 'secondary')]} onPress={() => doFeature(item)}>
-          <Feather name="star" size={13} color={item.featured ? colors.primaryActionForeground : colors.goldForeground} />
-          <Text style={[s.actText, { color: item.featured ? colors.primaryActionForeground : colors.goldForeground }]}>
+          <Feather name="star" size={13} color={item.featured ? colors.primaryActionForeground : colors.action} />
+          <Text style={[s.actText, { color: item.featured ? colors.primaryActionForeground : colors.action }]}>
             {item.featured ? 'Unfeature' : 'Feature'}
           </Text>
         </Pressable>
@@ -447,7 +447,7 @@ export default function AdminProperties() {
       {/* Header */}
       <View style={[s.header, { backgroundColor: NAVY, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
         <Pressable onPress={() => router.back()} hitSlop={8} style={[s.headerBack, glassControlStyle(colors, 'action')]}>
-          <Feather name="arrow-left" size={20} color="#001F3F" />
+          <Feather name="arrow-left" size={20} color="#FFFDF7" />
         </Pressable>
         <Text style={s.headerTitle}>Properties</Text>
         <View style={{ width: 24 }} />

@@ -165,12 +165,12 @@ export default function DeveloperProfileScreen() {
         </Pressable>
 
         {/* logo / initials */}
-        <View style={[styles.logoWrap, { backgroundColor: colors.primary }]}>
+          <View style={[styles.logoWrap, { backgroundColor: colors.surfaceRaised }]}>
           <Text style={styles.logoInitials}>{initials}</Text>
         </View>
 
         <View style={styles.verifiedRow}>
-          <Feather name="check-circle" size={13} color={colors.action} />
+          <Feather name="check-circle" size={13} color={colors.splashWhite} />
           <Text style={styles.verifiedText}>Verified Developer</Text>
         </View>
         <Text style={styles.devName}>{devInfo.companyName}</Text>
@@ -315,11 +315,11 @@ const styles = StyleSheet.create({
   logoWrap:    { width: 88, height: 88, borderRadius: 24, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: 'rgba(255, 253, 247, 0.3)', marginBottom: 12, marginTop: 8 },
   logoInitials:{ fontFamily: 'Inter_700Bold', fontSize: 32, color: '#001F3F' },
   verifiedRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 6 },
-  verifiedText:{ fontFamily: 'Inter_600SemiBold', fontSize: 11, color: brandColors.light.actionDeep },
+  verifiedText:{ fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#FFFDF7' },
   devName:     { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#FFFDF7', textAlign: 'center', letterSpacing: -0.3 },
   devType:     { fontFamily: 'Inter_400Regular', fontSize: 13, color: 'rgba(255, 253, 247, 0.7)', marginTop: 4 },
-  sampleBadge: { marginTop: 10, backgroundColor: brandColors.light.gold + '4D', borderRadius: 5, paddingHorizontal: 10, paddingVertical: 4 },
-  sampleText:  { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, color: brandColors.light.actionDeep },
+  sampleBadge: { marginTop: 10, backgroundColor: '#FFFDF7', borderRadius: 5, paddingHorizontal: 10, paddingVertical: 4 },
+  sampleText:  { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, color: '#001F3F' },
   // Stats
   statsCard:   { flexDirection: 'row', margin: 18, borderRadius: 16, overflow: 'hidden' },
   statItem:    { flex: 1, alignItems: 'center', paddingVertical: 16 },

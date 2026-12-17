@@ -7,6 +7,7 @@ const projectRoot = process.cwd();
 const alphaThreshold = 16;
 const maskSafeFraction = 66 / 108;
 const centerToleranceFraction = 0.05;
+const mobilePalette = new Set(["F7F2E5", "FFFDF7", "001F3F"]);
 
 function fail(message) {
   console.error(`Brand asset check failed: ${message}`);
@@ -104,6 +105,7 @@ function getRgbaPngAlphaBounds(assetPath, { allowEmpty = false } = {}) {
   let minY = height;
   let maxX = -1;
   let maxY = -1;
+  const visibleColors = new Set();
 
   for (let y = 0; y < height; y += 1) {
     const sourceOffset = y * (rowLength + 1);
@@ -138,7 +140,17 @@ function getRgbaPngAlphaBounds(assetPath, { allowEmpty = false } = {}) {
     }
 
     for (let x = 0; x < width; x += 1) {
-      if (row[x * bytesPerPixel + 3] >= alphaThreshold) {
+      const pixelOffset = x * bytesPerPixel;
+      const alpha = row[pixelOffset + 3];
+      if (alpha > 0) {
+        visibleColors.add(
+          [row[pixelOffset], row[pixelOffset + 1], row[pixelOffset + 2]]
+            .map((channel) => channel.toString(16).padStart(2, "0"))
+            .join("")
+            .toUpperCase()
+        );
+      }
+      if (alpha >= alphaThreshold) {
         minX = Math.min(minX, x);
         minY = Math.min(minY, y);
         maxX = Math.max(maxX, x);
@@ -151,11 +163,26 @@ function getRgbaPngAlphaBounds(assetPath, { allowEmpty = false } = {}) {
   if (maxX < 0 && !allowEmpty) {
     fail("Adaptive foreground has no visible artwork.");
   }
-  return { width, height, minX, minY, maxX, maxY };
+  return { width, height, minX, minY, maxX, maxY, visibleColors };
+}
+
+function checkPalette(assetPath, allowedColors, requiredColors = []) {
+  const { visibleColors } = getRgbaPngAlphaBounds(assetPath);
+  for (const color of visibleColors) {
+    if (!allowedColors.has(color)) {
+      fail(`${path.basename(assetPath)} contains a color outside the mobile palette: #${color}.`);
+    }
+  }
+  for (const color of requiredColors) {
+    if (!visibleColors.has(color)) {
+      fail(`${path.basename(assetPath)} is missing required palette color #${color}.`);
+    }
+  }
 }
 
 function checkAdaptiveForeground(assetPath) {
   const bounds = getRgbaPngAlphaBounds(assetPath);
+  checkPalette(assetPath, new Set(["001F3F"]), ["001F3F"]);
   const { width, height, minX, minY, maxX, maxY } = bounds;
   const safeInsetX = ((1 - maskSafeFraction) * width) / 2;
   const safeInsetY = ((1 - maskSafeFraction) * height) / 2;
@@ -211,7 +238,9 @@ try {
 }
 
 console.log("Resolved Expo config successfully.");
-resolveAsset("iOS app icon", config.ios?.icon ?? config.icon);
+const appIcon = resolveAsset("iOS app icon", config.ios?.icon ?? config.icon);
+checkPalette(appIcon, mobilePalette, ["F7F2E5", "001F3F"]);
+console.log("✓ App icon uses only cream and navy.");
 const adaptiveForeground = resolveAsset(
   "Android adaptive foreground",
   config.android?.adaptiveIcon?.foregroundImage
@@ -247,6 +276,9 @@ if (!splashOptions?.backgroundColor || !splashOptions?.dark?.backgroundColor) {
 }
 if (splashOptions?.backgroundColor !== "#F7F2E5" || splashOptions?.dark?.backgroundColor !== "#F7F2E5") {
   fail("Native splash backgrounds must use the cream app canvas color.");
+}
+if (config.android?.adaptiveIcon?.backgroundColor !== "#F7F2E5") {
+  fail("Android adaptive icon background must use the cream app canvas color.");
 }
 
 const sharedLogoComponent = fs.readFileSync(

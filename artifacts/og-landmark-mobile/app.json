@@ -23,7 +23,7 @@
       "icon": "./assets/images/og-landmark-app-icon.png",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/og-landmark-adaptive-foreground.png",
-        "backgroundColor": "#001F3F"
+        "backgroundColor": "#F7F2E5"
       },
       "permissions": [
         "ACCESS_FINE_LOCATION",

@@ -128,7 +128,7 @@ export default function AdminDashboard() {
           <Text style={s.adminName}>{user?.name ?? 'Administrator'}</Text>
         </View>
         <Pressable onPress={handleLogout} style={[s.logoutBtn, glassControlStyle(colors, 'secondary')]} hitSlop={8} accessibilityRole="button" accessibilityLabel="Log out of admin panel">
-          <Feather name="log-out" size={18} color="#001F3F" />
+          <Feather name="log-out" size={18} color="#FFFDF7" />
         </Pressable>
       </View>
 
@@ -279,7 +279,7 @@ export default function AdminDashboard() {
 const s = StyleSheet.create({
   root:         { flex: 1 },
   header:       { paddingHorizontal: 22, paddingBottom: 24, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', borderBottomLeftRadius: 24, borderBottomRightRadius: 24 },
-  greeting:     { fontFamily: 'Inter_600SemiBold', fontSize: 10, color: brandColors.light.gold, letterSpacing: 1.3, textTransform: 'uppercase' },
+  greeting:     { fontFamily: 'Inter_600SemiBold', fontSize: 10, color: brandColors.light.splashWhite, letterSpacing: 1.3, textTransform: 'uppercase' },
   adminName:    { fontFamily: 'PlayfairDisplay_500Medium', fontSize: 23, color: '#FFFDF7', marginTop: 4 },
   logoutBtn:    { width: 40, height: 40, borderRadius: 13, backgroundColor: '#FFFDF718', alignItems: 'center', justifyContent: 'center' },
   statsGrid:    { flexDirection: 'row', flexWrap: 'wrap', padding: 16, gap: 10 },

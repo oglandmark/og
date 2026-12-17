@@ -204,7 +204,7 @@ export function PropertyMediaStrip({
             <View style={s.videoScrim} />
             {/* Play button */}
             <View style={s.playBtn}>
-              <Feather name="play" size={14} color={colors.splashGold} />
+              <Feather name="play" size={14} color={colors.splashWhite} />
             </View>
             <Text style={s.videoLabel}>Video</Text>
           </Pressable>
@@ -259,9 +259,9 @@ export function PropertyMediaStrip({
 
           {hasError ? (
             <View style={fs.errorBox}>
-              <Feather name="alert-circle" size={36} color={colors.action} />
+              <Feather name="alert-circle" size={36} color={colors.splashWhite} />
               <Text style={fs.errorText}>Video load nahi ho saka</Text>
-              <Pressable onPress={closeVideo} style={[fs.errorClose, glassControlStyle(colors, 'secondary')]}>
+              <Pressable onPress={closeVideo} style={[fs.errorClose, glassControlStyle(colors, 'action')]}>
                 <Text style={fs.errorCloseText}>Close</Text>
               </Pressable>
             </View>
@@ -284,7 +284,7 @@ export function PropertyMediaStrip({
               {/* Buffering spinner */}
               {isBuffering && (
                 <View style={fs.bufferOverlay} pointerEvents="none">
-                  <ActivityIndicator size="large" color={colors.action} />
+                  <ActivityIndicator size="large" color={colors.splashWhite} />
                 </View>
               )}
 
@@ -300,23 +300,23 @@ export function PropertyMediaStrip({
                 {/* Mute / Unmute button */}
                 <TouchableOpacity
                   onPress={toggleMute}
-                  style={[fs.muteBtn, glassControlStyle(colors, 'secondary')]}
+                  style={[fs.muteBtn, glassControlStyle(colors, 'action')]}
                   activeOpacity={0.8}
                   accessibilityLabel={isMuted ? 'Unmute video' : 'Mute video'}
                 >
                   <Feather
                     name={isMuted ? 'volume-x' : 'volume-2'}
                     size={18}
-                    color={isMuted ? '#001F3F' : colors.splashGold}
+                    color={colors.splashWhite}
                   />
-                  <Text style={[fs.muteBtnLabel, { color: isMuted ? '#001F3F' : colors.splashGold }]}>
+                  <Text style={[fs.muteBtnLabel, { color: colors.splashWhite }]}>
                     {isMuted ? 'Unmute' : 'Sound On'}
                   </Text>
                 </TouchableOpacity>
 
                 {/* Property title */}
                 <View style={fs.titleWrap}>
-                  <Feather name="video" size={12} color={colors.action} />
+                  <Feather name="video" size={12} color={colors.splashWhite} />
                   <Text style={fs.titleText} numberOfLines={1}>{property.title}</Text>
                 </View>
               </View>
@@ -371,9 +371,9 @@ export function PropertyVideoModal({
 
         {hasError ? (
           <View style={fs.errorBox}>
-            <Feather name="alert-circle" size={36} color={brandColors.light.gold} />
+            <Feather name="alert-circle" size={36} color={brandColors.light.splashWhite} />
             <Text style={fs.errorText}>Video load nahi ho saka</Text>
-              <Pressable onPress={closeVideo} style={[fs.errorClose, glassControlStyle(colors, 'secondary')]}>
+              <Pressable onPress={closeVideo} style={[fs.errorClose, glassControlStyle(colors, 'action')]}>
               <Text style={fs.errorCloseText}>Close</Text>
             </Pressable>
           </View>
@@ -398,7 +398,7 @@ export function PropertyVideoModal({
 
             {isBuffering && (
               <View style={fs.bufferOverlay} pointerEvents="none">
-                <ActivityIndicator size="large" color={brandColors.light.gold} />
+                <ActivityIndicator size="large" color={brandColors.light.splashWhite} />
               </View>
             )}
 
@@ -415,17 +415,17 @@ export function PropertyVideoModal({
                   setIsMuted(next);
                   if (videoPlayerRef.current) videoPlayerRef.current.muted = next;
                 }}
-                style={[fs.muteBtn, glassControlStyle(colors, 'secondary')]}
+                style={[fs.muteBtn, glassControlStyle(colors, 'action')]}
                 activeOpacity={0.8}
                 accessibilityLabel={isMuted ? 'Unmute video' : 'Mute video'}
               >
-                <Feather name={isMuted ? 'volume-x' : 'volume-2'} size={18} color={isMuted ? '#001F3F' : brandColors.light.gold} />
-                <Text style={[fs.muteBtnLabel, { color: isMuted ? '#001F3F' : brandColors.light.gold }]}>
+                <Feather name={isMuted ? 'volume-x' : 'volume-2'} size={18} color={brandColors.light.splashWhite} />
+                <Text style={[fs.muteBtnLabel, { color: brandColors.light.splashWhite }]}>
                   {isMuted ? 'Unmute' : 'Sound On'}
                 </Text>
               </TouchableOpacity>
               <View style={fs.titleWrap}>
-                <Feather name="video" size={12} color={brandColors.light.gold} />
+                <Feather name="video" size={12} color={brandColors.light.splashWhite} />
                 <Text style={fs.titleText} numberOfLines={1}>{property.title}</Text>
               </View>
             </View>
@@ -442,7 +442,7 @@ const s = StyleSheet.create({
     height: STRIP_H,
     backgroundColor: '#001F3F',
     borderBottomWidth: 1,
-    borderBottomColor: brandColors.light.gold + '26',
+    borderBottomColor: brandColors.light.splashWhite + '26',
     position: 'relative',
   },
   compactStrip: { height: 58 },
@@ -462,7 +462,7 @@ const s = StyleSheet.create({
     borderRadius: 14,
     backgroundColor: 'rgba(0, 31, 63, 0.88)',
     borderWidth: 1,
-    borderColor: brandColors.light.splashGold + 'A6',
+    borderColor: brandColors.light.splashWhite + 'A6',
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 6,
@@ -481,7 +481,7 @@ const s = StyleSheet.create({
     borderColor: 'transparent',
   },
   thumbSelected: {
-    borderColor: brandColors.light.splashGold,
+    borderColor: brandColors.light.splashWhite,
   },
   compactThumb: { width: 42, height: 42, borderRadius: 7 },
   thumbImg: {
@@ -490,7 +490,7 @@ const s = StyleSheet.create({
   },
   thumbOverlay: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: brandColors.light.splashGold + '26',
+    backgroundColor: brandColors.light.splashWhite + '26',
   },
 
   /* Video tile */
@@ -520,7 +520,7 @@ const s = StyleSheet.create({
     borderRadius: 15,
     backgroundColor: 'rgba(0, 31, 63, 0.85)',
     borderWidth: 1.5,
-    borderColor: brandColors.light.gold,
+    borderColor: brandColors.light.splashWhite,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -581,8 +581,8 @@ const fs = StyleSheet.create({
   /* Mute / Unmute pill button */
   muteBtn: {
     flexDirection: 'row', alignItems: 'center', gap: 6,
-    backgroundColor: brandColors.light.splashGold + '1F',
-    borderWidth: 1.5, borderColor: brandColors.light.splashGold + '66',
+    backgroundColor: brandColors.light.splashWhite + '1F',
+    borderWidth: 1.5, borderColor: brandColors.light.splashWhite + '66',
     borderRadius: 20,
     minHeight: 36,
     paddingHorizontal: 14, paddingVertical: 4,
@@ -603,7 +603,7 @@ const fs = StyleSheet.create({
 
   /* Error state */
   errorBox:       { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14 },
-  errorText:      { color: brandColors.light.action, fontWeight: '700', fontSize: 15 },
+  errorText:      { color: brandColors.light.splashWhite, fontWeight: '700', fontSize: 15 },
   errorClose:     { marginTop: 8, minHeight: 36, paddingHorizontal: 24, paddingVertical: 6, backgroundColor: brandColors.light.splashGold, borderRadius: 10 },
-  errorCloseText: { color: '#001F3F', fontFamily: 'Inter_600SemiBold', fontSize: 13 },
+  errorCloseText: { color: '#FFFDF7', fontFamily: 'Inter_600SemiBold', fontSize: 13 },
 });

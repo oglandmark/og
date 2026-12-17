@@ -85,12 +85,12 @@ export default function AdminNotifications() {
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <View style={[styles.header, { backgroundColor: NAVY, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
-        <Pressable onPress={() => router.back()} hitSlop={8} style={glassControlStyle(colors, 'action')}><Feather name="arrow-left" size={20} color="#001F3F" /></Pressable>
+        <Pressable onPress={() => router.back()} hitSlop={8} style={glassControlStyle(colors, 'action')}><Feather name="arrow-left" size={20} color="#FFFDF7" /></Pressable>
         <View style={{ flex: 1, marginLeft: 14 }}>
           <Text style={styles.eyebrow}>ADMIN TOOLS</Text>
           <Text style={styles.headerTitle}>Notifications & Announcements</Text>
         </View>
-        <Feather name="send" size={18} color={GOLD} />
+        <Feather name="send" size={18} color={brandColors.light.splashWhite} />
       </View>
       <ScrollView
         contentContainerStyle={{ padding: 16, paddingBottom: 50 }}

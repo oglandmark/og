@@ -14,6 +14,11 @@ const appConfig = JSON.parse(
   expo: {
     plugins: unknown[];
     assetBundlePatterns?: string[];
+    android?: {
+      adaptiveIcon?: {
+        backgroundColor?: string;
+      };
+    };
   };
 };
 const layout = readFileSync(new URL('../app/_layout.tsx', import.meta.url), 'utf8');
@@ -57,6 +62,7 @@ test('startup goes directly to the complete animation without a pre-animation lo
   assert.ok(splashPlugin);
   assert.equal(splashPlugin[1].backgroundColor, '#F7F2E5');
   assert.equal(splashPlugin[1].dark?.backgroundColor, '#F7F2E5');
+  assert.equal(appConfig.expo.android?.adaptiveIcon?.backgroundColor, '#F7F2E5');
   assert.equal(splashPlugin[1].image, undefined);
   assert.equal(splashPlugin[1].dark?.image, undefined);
   assert.equal(splashPlugin[1].android?.drawable?.icon, './plugins/splash-transparent.xml');
@@ -76,7 +82,7 @@ test('startup goes directly to the complete animation without a pre-animation lo
   assert.ok(appConfig.expo.assetBundlePatterns?.includes('assets/splash/*'));
   assert.match(colorTokens, /background: '#F7F2E5'/);
   assert.match(colorTokens, /teal: '#001F3F'/);
-  assert.match(colorTokens, /gold: '#D6A33A'/);
+  assert.match(colorTokens, /gold: '#001F3F'/);
   assert.match(colorTokens, /splashBackground: '#F7F2E5'/);
 });
 
@@ -135,8 +141,8 @@ test('startup splash uses the supplied HTML scene and its complete animation tim
   assert.match(startupSplash, /og-landmark-intro\.html/);
   assert.match(startupSplash, /mediaPlaybackRequiresUserAction/);
   assert.match(startupSplash, /srcDoc: html/);
-  assert.match(colorTokens, /splashTeal: '#19C3B1'/);
-  assert.match(colorTokens, /splashGold: '#D6A33A'/);
+  assert.match(colorTokens, /splashTeal: '#001F3F'/);
+  assert.match(colorTokens, /splashGold: '#001F3F'/);
 });
 
 test('startup splash uses cream and a monochrome navy logo', () => {
@@ -157,8 +163,24 @@ test('startup splash uses cream and a monochrome navy logo', () => {
   assert.ok(preparedHtml.includes('stroke="#001F3F" stroke-width="12"/></g>'));
   assert.doesNotMatch(preparedLogo, /#C9A55C|#19C3B1|#7FE0D4/);
   assert.ok(preparedHtml.includes(
-    '<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBD39B"/><stop offset=".55" stop-color="#C9A55C"/><stop offset="1" stop-color="#A68038"/></linearGradient>',
+    '<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#001F3F"/><stop offset=".55" stop-color="#001F3F"/><stop offset="1" stop-color="#001F3F"/></linearGradient>',
   ));
+
+  const allowedColors = new Set(['F7F2E5', 'FFFDF7', '001F3F']);
+  for (const match of preparedHtml.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
+    const index = match.index ?? 0;
+    if (preparedHtml[index - 1] === '&') continue;
+    let color = match[0].slice(1);
+    if (color.length === 3 || color.length === 4) {
+      color = [...color].map((channel) => channel + channel).join('');
+    }
+    assert.ok(allowedColors.has(color.slice(0, 6).toUpperCase()), `Unexpected splash color ${match[0]}`);
+  }
+  for (const match of preparedHtml.matchAll(/rgba?\(([^)]*)\)/gi)) {
+    const channels = match[1]!.split(',').slice(0, 3).map((channel) => Number.parseFloat(channel.trim()));
+    const hex = channels.map((channel) => Math.round(channel).toString(16).padStart(2, '0')).join('').toUpperCase();
+    assert.ok(allowedColors.has(hex), `Unexpected splash color ${match[0]}`);
+  }
 });
 
 test('shared app logo is navy on light surfaces and white-inverse on dark surfaces', () => {

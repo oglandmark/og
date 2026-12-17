@@ -54,7 +54,7 @@ function PromisePoint({
     return { strokeDashoffset: 60 * (1 - eased) };
   });
   const pulseStyle = useAnimatedStyle(() => ({
-    shadowColor: colors.splashGold,
+    shadowColor: colors.splashWhite,
     shadowOpacity: pulse.value * 0.38,
     shadowRadius: pulse.value * 16,
     elevation: 2 + pulse.value * 4,
@@ -115,9 +115,9 @@ function PromisePoint({
   return (
     <View style={styles.point}>
       <View style={styles.pointCard}>
-        <Animated.View style={[styles.iconWrap, { borderColor: `${colors.splashGold}66`, backgroundColor: `${colors.splashGold}26` }, pulseStyle]}>
-          <Animated.View pointerEvents="none" style={[styles.pingRing, { borderColor: colors.splashGold }, pingStyle]} />
-          <Svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke={colors.splashGold} strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
+        <Animated.View style={[styles.iconWrap, { borderColor: `${colors.splashWhite}66`, backgroundColor: `${colors.splashWhite}26` }, pulseStyle]}>
+          <Animated.View pointerEvents="none" style={[styles.pingRing, { borderColor: colors.splashWhite }, pingStyle]} />
+          <Svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke={colors.splashWhite} strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round">
             {iconShapes}
           </Svg>
         </Animated.View>
@@ -209,24 +209,24 @@ export function PromiseSection({ onExplore }: { onExplore: () => void }) {
         <View pointerEvents="none" style={styles.goldGlow} />
         <Animated.View pointerEvents="none" style={[styles.orbit, orbitStyle]}>
           <Svg width="100%" height="100%" viewBox="0 0 200 200">
-            <Circle cx="100" cy="100" r="46" fill="none" stroke={colors.splashGold} strokeWidth="9" strokeDasharray="150 140" opacity=".42" />
-            <Circle cx="100" cy="100" r="68" fill="none" stroke={colors.splashTeal} strokeWidth="9" strokeDasharray="220 210" opacity=".34" />
-            <Circle cx="100" cy="100" r="90" fill="none" stroke={colors.splashGold} strokeWidth="9" strokeDasharray="300 270" opacity=".2" />
+            <Circle cx="100" cy="100" r="46" fill="none" stroke={colors.splashWhite} strokeWidth="9" strokeDasharray="150 140" opacity=".42" />
+            <Circle cx="100" cy="100" r="68" fill="none" stroke={colors.splashWhite} strokeWidth="9" strokeDasharray="220 210" opacity=".34" />
+            <Circle cx="100" cy="100" r="90" fill="none" stroke={colors.splashWhite} strokeWidth="9" strokeDasharray="300 270" opacity=".2" />
           </Svg>
         </Animated.View>
         <Svg pointerEvents="none" viewBox="0 0 358 180" preserveAspectRatio="xMidYMax slice" style={styles.skyline}>
-          <G fill="#001F3F">
+          <G fill="#FFFDF7" opacity=".09">
             <Rect x="-12" y="90" width="115" height="100" />
             <Rect x="88" y="60" width="190" height="130" />
             <Rect x="265" y="92" width="112" height="98" />
             <Path d="M132 60c0-42 102-42 102 0Z" />
             <Rect x="180" y="31" width="5" height="20" />
           </G>
-          <G fill="none" stroke="#001F3F" strokeWidth="3" strokeLinecap="round">
+          <G fill="none" stroke="#FFFDF7" strokeWidth="3" strokeLinecap="round" opacity=".22">
             <Path d="M12 150c24-49 55-54 92-20M11 150c31-25 63-17 83 5M346 150c-24-49-55-54-92-20M347 150c-31-25-63-17-83 5" />
           </G>
-          <Circle cx="182" cy="28" r="3.5" fill={colors.splashGold} />
-          <G fill="#001F3F" opacity=".55">
+          <Circle cx="182" cy="28" r="3.5" fill={colors.splashWhite} />
+          <G fill="#FFFDF7" opacity=".14">
             <Rect x="115" y="82" width="6" height="9" rx="1" />
             <Rect x="139" y="82" width="6" height="9" rx="1" />
             <Rect x="213" y="82" width="6" height="9" rx="1" />
@@ -235,12 +235,12 @@ export function PromiseSection({ onExplore }: { onExplore: () => void }) {
         </Svg>
         <View style={styles.content}>
           <View style={styles.heading}>
-            <Text style={[styles.eyebrow, { color: colors.splashMint }]}>
+            <Text style={[styles.eyebrow, { color: colors.splashWhite }]}>
               THE OG LANDMARK PROMISE
             </Text>
             <Text style={[styles.title, { color: colors.primaryForeground }]}>
               Property decisions{'\n'}made with{'\n'}
-              <Text style={[styles.confidence, { color: colors.splashGold }]}>confidence.</Text>
+              <Text style={[styles.confidence, { color: colors.splashWhite }]}>confidence.</Text>
             </Text>
           </View>
 
@@ -301,7 +301,7 @@ const styles = StyleSheet.create({
     width: 250,
     height: 250,
     borderRadius: 125,
-    backgroundColor: 'rgba(0, 31, 63, 0.14)',
+    backgroundColor: 'rgba(255, 253, 247, 0.14)',
   },
   goldGlow: {
     position: 'absolute',
@@ -310,7 +310,7 @@ const styles = StyleSheet.create({
     width: 220,
     height: 150,
     borderRadius: 110,
-    backgroundColor: 'rgba(0, 31, 63, 0.12)',
+    backgroundColor: 'rgba(255, 253, 247, 0.12)',
   },
   orbit: {
     position: 'absolute',

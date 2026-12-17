@@ -19,6 +19,23 @@ function contrastRatio(foreground: string, background: string) {
   return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
 }
 
+function opaqueHexBase(color: string) {
+  let hex = color.slice(1);
+  if (hex.length === 3 || hex.length === 4) {
+    hex = [...hex].map((channel) => channel + channel).join('');
+  }
+  return hex.slice(0, 6).toUpperCase();
+}
+
+function rgbBase(color: string) {
+  const channels = color.split(',').slice(0, 3).map((channel) => Number.parseFloat(channel.trim()));
+  if (channels.length !== 3 || channels.some((channel) => !Number.isFinite(channel))) return null;
+  return channels
+    .map((channel) => Math.round(channel).toString(16).padStart(2, '0'))
+    .join('')
+    .toUpperCase();
+}
+
 const polishedUiSource = readFileSync(
   resolve(fileURLToPath(new URL('../components/PolishedUI.tsx', import.meta.url))),
   'utf8',
@@ -84,16 +101,25 @@ function collectTsxSources(directory: string): string[] {
   });
 }
 
-test('mobile primary actions use the requested gold with accessible navy text', () => {
-  assert.equal(colors.light.primaryAction, '#D6A33A');
-  assert.equal(colors.light.primaryActionForeground, '#001F3F');
+function collectMobileSourceFiles(directory: string): string[] {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) return collectMobileSourceFiles(path);
+    return entry.name.endsWith('.ts') || entry.name.endsWith('.tsx') ? [path] : [];
+  });
+}
+
+test('mobile primary actions use navy with accessible creamy-white text', () => {
+  assert.equal(colors.light.primaryAction, '#001F3F');
+  assert.equal(colors.light.primaryActionForeground, '#FFFDF7');
+  assert.equal(colors.light.goldForeground, '#FFFDF7');
   assert.ok(contrastRatio(colors.light.primaryActionForeground, colors.light.primaryAction) >= 4.5);
   assert.ok(contrastRatio(colors.light.actionForeground, colors.light.action) >= 4.5);
   assert.match(polishedUiSource, /glassControlStyle\(colors,\s*'gold'\)/);
   assert.match(polishedUiSource, /color:\s*colors\.primaryActionForeground/);
 });
 
-test('mobile theme uses navy, white and gold brand roles', () => {
+test('mobile theme uses only cream, creamy white, and navy', () => {
   assert.equal(colors.light.background, '#F7F2E5');
   assert.equal(colors.light.card, '#FFFDF7');
   assert.equal(colors.light.secondary, '#FFFDF7');
@@ -106,8 +132,32 @@ test('mobile theme uses navy, white and gold brand roles', () => {
       colors.light.primaryActionForeground,
       colors.light.gold,
     ],
-    ['#001F3F', '#001F3F', '#001F3F', '#D6A33A', '#001F3F', '#D6A33A'],
+    ['#001F3F', '#001F3F', '#001F3F', '#001F3F', '#FFFDF7', '#001F3F'],
   );
+});
+
+test('mobile UI source contains only the three requested color families', () => {
+  const projectRoot = fileURLToPath(new URL('..', import.meta.url));
+  const sourceFiles = ['app', 'components', 'lib', 'constants']
+    .flatMap((directory) => collectMobileSourceFiles(join(projectRoot, directory)))
+    .filter((path) => !path.endsWith('/lib/splashHtml.ts'));
+  const allowedBases = new Set(['F7F2E5', 'FFFDF7', '001F3F']);
+
+  for (const path of sourceFiles) {
+    const source = readFileSync(path, 'utf8');
+    for (const match of source.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
+      const index = match.index ?? 0;
+      if (source[index - 1] === '&') continue;
+      assert.ok(
+        allowedBases.has(opaqueHexBase(match[0])),
+        `Unexpected color ${match[0]} in ${path}`,
+      );
+    }
+    for (const match of source.matchAll(/rgba?\(([^)]*)\)/gi)) {
+      const base = rgbBase(match[1]!);
+      assert.ok(base && allowedBases.has(base), `Unexpected color ${match[0]} in ${path}`);
+    }
+  }
 });
 
 test('shared button controls use solid semantic colors without glass effects', () => {
@@ -134,7 +184,7 @@ test('shared button controls use solid semantic colors without glass effects', (
   }
 });
 
-test('property card Call action uses an accessible gold treatment', () => {
+test('property card Call action uses an accessible navy treatment', () => {
   const propertyCardSource = readFileSync(
     resolve(fileURLToPath(new URL('../components/PropertyCard.tsx', import.meta.url))),
     'utf8',
@@ -160,22 +210,22 @@ test('all mobile UI files with Pressable actions use the shared glass helper', (
   }
 });
 
-test('navy accent roles and semantic status colors stay distinct', () => {
+test('accent and status roles stay within the three-color palette', () => {
   assert.equal(colors.light.action, '#001F3F');
   assert.equal(colors.light.teal, '#001F3F');
   assert.equal(colors.light.selectionBorder, '#001F3F');
-  assert.equal(colors.light.destructive, '#b94b42');
-  assert.equal(colors.light.success, '#0F766E');
-  assert.equal(colors.light.warning, '#b9822b');
-  assert.equal(colors.light.primaryAction, '#D6A33A');
-  assert.equal(colors.light.primaryActionForeground, '#001F3F');
+  assert.equal(colors.light.destructive, '#001F3F');
+  assert.equal(colors.light.success, '#001F3F');
+  assert.equal(colors.light.warning, '#001F3F');
+  assert.equal(colors.light.primaryAction, '#001F3F');
+  assert.equal(colors.light.primaryActionForeground, '#FFFDF7');
   assert.match(tabLayoutSource, /tabBarActiveTintColor:\s*colors\.teal/);
 });
 
-test('gold aliases resolve to the shared brand accent', () => {
-  assert.equal(colors.light.gold, '#D6A33A');
-  assert.equal(colors.light.goldForeground, '#001F3F');
-  assert.equal(colors.light.splashGold, '#D6A33A');
+test('legacy gold aliases resolve to navy and creamy white', () => {
+  assert.equal(colors.light.gold, '#001F3F');
+  assert.equal(colors.light.goldForeground, '#FFFDF7');
+  assert.equal(colors.light.splashGold, '#001F3F');
 });
 
 test('selected mobile choices keep dark labels on light surfaces and clear switch states', () => {

@@ -256,8 +256,8 @@ function DeveloperCRM() {
                           ) : null}
                           {lead.nextFollowUp ? (
                             <View style={[d.infoChip, { backgroundColor: brandColors.light.gold + '18' }]}>
-                              <Feather name="calendar" size={10} color={brandColors.light.goldForeground} />
-                              <Text style={[d.infoChipText, { color: brandColors.light.goldForeground }]}>{lead.nextFollowUp}</Text>
+                              <Feather name="calendar" size={10} color={brandColors.light.action} />
+                              <Text style={[d.infoChipText, { color: brandColors.light.action }]}>{lead.nextFollowUp}</Text>
                             </View>
                           ) : null}
                         </View>

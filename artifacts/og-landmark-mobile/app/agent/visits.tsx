@@ -124,8 +124,8 @@ function VisitCard({
           )}
           <Pressable onPress={() => onStatusChange(visit.id, 'Rescheduled')}
             style={[vc.actionBtn, glassControlStyle(colors, 'warning')]}>
-            <Feather name="clock" size={13} color="#0047AB" />
-            <Text style={[vc.actionBtnText, { color: '#0047AB' }]}>Reschedule</Text>
+            <Feather name="clock" size={13} color="#8A641F" />
+            <Text style={[vc.actionBtnText, { color: '#8A641F' }]}>Reschedule</Text>
           </Pressable>
           <Pressable onPress={() => onStatusChange(visit.id, 'Cancelled')}
             style={[vc.actionBtn, glassControlStyle(colors, 'destructive')]}>

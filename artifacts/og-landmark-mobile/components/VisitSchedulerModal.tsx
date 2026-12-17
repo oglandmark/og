@@ -204,11 +204,11 @@ export default function VisitSchedulerModal({
                 </View>
                 <View style={[vs.confirmDivider, { backgroundColor: colors.border }]} />
                 <View style={vs.confirmRow}>
-                  <Feather name="user-check" size={13} color={brandColors.light.gold} />
+                  <Feather name="user-check" size={13} color={brandColors.light.action} />
                   <Text style={[vs.confirmVal, { color: colors.foreground }]}>Contact: {contactPerson}</Text>
                 </View>
                 <View style={vs.confirmRow}>
-                  <Feather name="phone" size={13} color={brandColors.light.gold} />
+                  <Feather name="phone" size={13} color={brandColors.light.action} />
                   <Text style={[vs.confirmVal, { color: colors.foreground }]}>{contactPhone}</Text>
                 </View>
               </View>

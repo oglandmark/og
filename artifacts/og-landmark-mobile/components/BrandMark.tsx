@@ -45,7 +45,7 @@ export function BrandMark({
           >
             OG Landmark
           </NativeText>
-          <Text style={[styles.subtitle, { color: inverse ? colors.gold : colors.primary }, size === 'hero' && styles.heroSubtitle]}>REAL ESTATE</Text>
+          <Text style={[styles.subtitle, { color: inverse ? colors.gold : colors.action }, size === 'hero' && styles.heroSubtitle]}>REAL ESTATE</Text>
         </View>
       )}
     </View>
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
   compactContainer: { gap: 6 },
   title: { fontFamily: 'PlayfairDisplay_600SemiBold', fontSize: 15, letterSpacing: 0.2, flexShrink: 0, color: '#1c2024' },
   compactTitle: { fontSize: 15, letterSpacing: 0.1 },
-  subtitle: { fontFamily: 'Inter_500Medium', fontSize: 8, letterSpacing: 2.3, color: brandColors.light.gold, marginTop: 2 },
+  subtitle: { fontFamily: 'Inter_500Medium', fontSize: 8, letterSpacing: 2.3, color: brandColors.light.action, marginTop: 2 },
   heroContainer: { justifyContent: 'center', gap: 13 },
   heroTitle: { fontSize: 20, letterSpacing: 0.5 },
   heroSubtitle: { fontSize: 9, letterSpacing: 3.1, marginTop: 4 },

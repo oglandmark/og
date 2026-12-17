@@ -56,7 +56,7 @@ export default function AdminReportsScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <View style={[styles.header, { backgroundColor: colors.action, paddingTop: topInset + 12 }]}>
+      <View style={[styles.header, { backgroundColor: colors.actionDeep, paddingTop: topInset + 12 }]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Go back"

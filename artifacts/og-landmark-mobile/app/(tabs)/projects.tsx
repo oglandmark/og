@@ -113,7 +113,7 @@ function ProjectCard({
         {[
           { label: tr('unitsTotal'),    value: project.totalUnits,     color: colors.foreground },
           { label: tr('availableLabel'),value: project.availableUnits, color: brandColors.light.action },
-          { label: tr('reservedLabel'), value: project.reservedUnits,  color: brandColors.light.gold },
+          { label: tr('reservedLabel'), value: project.reservedUnits,  color: brandColors.light.action },
           { label: tr('soldLabel'),     value: project.soldUnits,      color: '#003366' },
         ].map((stat) => (
           <View key={stat.label} style={card.stat}>

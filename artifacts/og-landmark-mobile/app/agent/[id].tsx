@@ -292,7 +292,7 @@ export default function AgentProfileScreen() {
       showsVerticalScrollIndicator={false}>
 
       {/* ── HEADER ────────────────────────────────────────────────────── */}
-      <View style={[styles.header, { backgroundColor: colors.action }]}>
+      <View style={[styles.header, { backgroundColor: colors.actionDeep }]}>
         {agent.coverPhoto ? (
           <Image source={{ uri: agent.coverPhoto }} style={styles.coverImage} resizeMode="cover" />
         ) : null}
@@ -334,7 +334,7 @@ export default function AgentProfileScreen() {
 
         {agent.verified && (
           <View style={styles.verifiedBadge}>
-            <Feather name="check-circle" size={12} color={colors.gold} />
+            <Feather name="check-circle" size={12} color={colors.action} />
             <Text style={styles.verifiedText}>Verified Agent</Text>
           </View>
         )}
@@ -359,7 +359,7 @@ export default function AgentProfileScreen() {
         {[
           { icon: 'phone',    label: 'Call',     color: colors.teal, onPress: () => Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`) },
           { icon: 'message-circle', label: 'WhatsApp', color: '#25d366', onPress: () => Linking.openURL(publicWhatsAppUrl(`Hello, I found your profile on OG Landmark.`)) },
-          { icon: 'calendar', label: 'Schedule', color: colors.gold, onPress: () => setVisitOpen(true) },
+          { icon: 'calendar', label: 'Schedule', color: colors.action, onPress: () => setVisitOpen(true) },
           { icon: 'send',     label: 'Enquire',  color: '#003366', onPress: () => setContactOpen(true) },
         ].map((a) => (
           <Pressable key={a.label} onPress={a.onPress} style={({ pressed }) => [{ ...styles.actionBtn, ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.8 : 1 }]}>
@@ -461,7 +461,7 @@ export default function AgentProfileScreen() {
               </View>
               <View style={styles.starRow}>
                 {Array.from({ length: 5 }).map((_, s) => (
-                  <Feather key={s} name="star" size={10} color={s < rev.rating ? colors.gold : colors.border} />
+                  <Feather key={s} name="star" size={10} color={s < rev.rating ? colors.action : colors.border} />
                 ))}
               </View>
             </View>
@@ -565,9 +565,9 @@ const styles = StyleSheet.create({
   agentName:      { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#ffffff', textAlign: 'center', letterSpacing: -0.3 },
   agentAgency:    { fontFamily: 'Inter_400Regular', fontSize: 13, color: 'rgba(255,255,255,0.75)', marginTop: 4 },
   verifiedBadge:  { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 10, backgroundColor: brandColors.light.gold + '33', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 6 },
-  verifiedText:   { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: brandColors.light.gold },
+  verifiedText:   { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: brandColors.light.actionDeep },
   sampleBadge:    { marginTop: 8, backgroundColor: brandColors.light.gold + '4D', borderRadius: 5, paddingHorizontal: 10, paddingVertical: 4 },
-  sampleText:     { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, color: brandColors.light.gold },
+  sampleText:     { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, color: brandColors.light.actionDeep },
   // Actions
   actionsRow:     { flexDirection: 'row', borderBottomWidth: 1, paddingVertical: 14 },
   actionBtn:      { flex: 1, alignItems: 'center', gap: 6 },

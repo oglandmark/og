@@ -79,7 +79,7 @@ function generateCopy(p: DeveloperProject, lang: 'en' | 'ur'): string {
 function PromoCard({ p, colors }: { p: DeveloperProject; colors: ReturnType<typeof import('@/hooks/useColors').useColors> }) {
   const hasPrice = p.startingPrice > 0;
   return (
-    <View style={[pc.card, { backgroundColor: colors.action }]}>
+    <View style={[pc.card, { backgroundColor: colors.actionDeep }]}>
       {/* Top band */}
       <View style={pc.topBand}>
         <View style={pc.brandRow}>
@@ -154,7 +154,7 @@ const pc = StyleSheet.create({
   statusPill:  { borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3, marginLeft: 'auto' },
   statusText:  { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, color: '#ffffffcc' },
   body:        { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 14, gap: 4 },
-  projectType: { fontFamily: 'Inter_500Medium', fontSize: 10, color: brandColors.light.goldForeground, letterSpacing: 1, textTransform: 'uppercase' },
+  projectType: { fontFamily: 'Inter_500Medium', fontSize: 10, color: brandColors.light.splashGold, letterSpacing: 1, textTransform: 'uppercase' },
   projectName: { fontFamily: 'Inter_700Bold', fontSize: 26, color: '#ffffff', letterSpacing: -0.5, lineHeight: 30, marginTop: 2 },
   tagline:     { fontFamily: 'Inter_400Regular', fontSize: 12, color: '#ffffffaa', fontStyle: 'italic', marginTop: 2 },
   locRow:      { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 8 },
@@ -270,7 +270,7 @@ export default function PromoteScreen() {
   const tipData = [
     { icon: 'message-circle' as const, color: '#25d366', text: tr('promoteTip1') },
     { icon: 'facebook'        as const, color: '#1877f2', text: tr('promoteTip2') },
-    { icon: 'users'           as const, color: colors.gold, text: tr('promoteTip3') },
+    { icon: 'users'           as const, color: colors.action, text: tr('promoteTip3') },
   ];
 
   return (

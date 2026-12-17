@@ -133,7 +133,7 @@ export function AuthPrimaryButton({
 }) {
   const colors = useColors();
   const isNavy = variant === 'navy';
-  const buttonForeground = isNavy ? colors.actionForeground : colors.action;
+  const buttonForeground = isNavy ? colors.primaryForeground : colors.primaryActionForeground;
   return (
     <Pressable
       onPress={onPress}
@@ -143,11 +143,11 @@ export function AuthPrimaryButton({
       style={({ pressed }) => [
         styles.primaryButton,
         glassControlStyle(colors, isNavy ? 'action' : 'gold'),
-        { borderWidth: 1, borderColor: isNavy ? colors.action : colors.primaryAction },
+        { borderWidth: 1, borderColor: isNavy ? colors.actionDeep : colors.primaryAction },
         pressed && !loading && { opacity: 0.9 },
       ]}
     >
-      <View style={[styles.primaryButtonFill, { backgroundColor: isNavy ? colors.action : colors.primaryAction }]}>
+      <View style={[styles.primaryButtonFill, { backgroundColor: isNavy ? colors.actionDeep : colors.primaryAction }]}>
         {loading ? (
           <ActivityIndicator color={buttonForeground} />
         ) : (

@@ -155,7 +155,7 @@ export default function DeveloperProfileScreen() {
       showsVerticalScrollIndicator={false}>
 
       {/* ── HEADER ──────────────────────────────────────────────────── */}
-      <View style={[styles.header, { backgroundColor: colors.action }]}>
+      <View style={[styles.header, { backgroundColor: colors.actionDeep }]}>
         <Pressable onPress={() => router.back()} style={[styles.backCircle, glassControlStyle(colors, 'secondary'), { top: topInset + 10 }]}>
           <Feather name="arrow-left" size={20} color="#ffffff" />
         </Pressable>
@@ -170,7 +170,7 @@ export default function DeveloperProfileScreen() {
         </View>
 
         <View style={styles.verifiedRow}>
-          <Feather name="check-circle" size={13} color={colors.gold} />
+          <Feather name="check-circle" size={13} color={colors.action} />
           <Text style={styles.verifiedText}>Verified Developer</Text>
         </View>
         <Text style={styles.devName}>{devInfo.companyName}</Text>
@@ -315,11 +315,11 @@ const styles = StyleSheet.create({
   logoWrap:    { width: 88, height: 88, borderRadius: 24, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: 'rgba(255,255,255,0.3)', marginBottom: 12, marginTop: 8 },
   logoInitials:{ fontFamily: 'Inter_700Bold', fontSize: 32, color: '#1c2024' },
   verifiedRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 6 },
-  verifiedText:{ fontFamily: 'Inter_600SemiBold', fontSize: 11, color: brandColors.light.gold },
+  verifiedText:{ fontFamily: 'Inter_600SemiBold', fontSize: 11, color: brandColors.light.actionDeep },
   devName:     { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#ffffff', textAlign: 'center', letterSpacing: -0.3 },
   devType:     { fontFamily: 'Inter_400Regular', fontSize: 13, color: 'rgba(255,255,255,0.7)', marginTop: 4 },
   sampleBadge: { marginTop: 10, backgroundColor: brandColors.light.gold + '4D', borderRadius: 5, paddingHorizontal: 10, paddingVertical: 4 },
-  sampleText:  { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, color: brandColors.light.gold },
+  sampleText:  { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, color: brandColors.light.actionDeep },
   // Stats
   statsCard:   { flexDirection: 'row', margin: 18, borderRadius: 16, overflow: 'hidden' },
   statItem:    { flex: 1, alignItems: 'center', paddingVertical: 16 },

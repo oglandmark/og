@@ -30,8 +30,8 @@ import type { MobileContent } from '@/lib/api';
 const LEAD_STATUS_MAP: Record<string, { label: string; color: string }> = {
   new:        { label: 'New',       color: brandColors.light.teal },
   contacted:  { label: 'Contacted', color: '#001F3F' },
-  interested: { label: 'Interested',color: brandColors.light.gold },
-  viewing:    { label: 'Viewing',   color: '#0047AB' },
+  interested: { label: 'Interested',color: brandColors.light.action },
+  viewing:    { label: 'Viewing',   color: '#8A641F' },
   closed:     { label: 'Closed',   color: '#888888' },
 };
 
@@ -96,7 +96,7 @@ function DeveloperDashboard({
   const kpiCards = [
     { key: 'totalProjects', label: portal?.kpiLabels?.totalProjects || tr('totalProjects'), value: String(stats.totalProjects), icon: 'layers' as const, color: '#003366' },
     { key: 'activeProjects', label: portal?.kpiLabels?.activeProjects || tr('activeProjects'), value: String(stats.activeProjects), icon: 'activity' as const, color: colors.teal },
-    { key: 'availableUnits', label: portal?.kpiLabels?.availableUnits || tr('availableUnits'), value: String(stats.availableUnits), icon: 'grid' as const, color: colors.gold },
+    { key: 'availableUnits', label: portal?.kpiLabels?.availableUnits || tr('availableUnits'), value: String(stats.availableUnits), icon: 'grid' as const, color: colors.action },
     { key: 'reservedUnits', label: portal?.kpiLabels?.reservedUnits || tr('reservedUnits'), value: String(stats.reservedUnits), icon: 'lock' as const, color: '#6b3a1a' },
     { key: 'newLeads', label: portal?.kpiLabels?.newLeads || tr('devNewLeads'), value: String(devLeadStats.newCount), icon: 'users' as const, color: '#003366' },
     { key: 'siteVisits', label: portal?.kpiLabels?.siteVisits || tr('devSiteVisits'), value: String(visitCount), icon: 'calendar' as const, color: colors.teal },
@@ -104,7 +104,7 @@ function DeveloperDashboard({
 
   const financialCards = [
     { key: 'totalListed', label: portal?.financialLabels?.totalListed || tr('totalListedValue'), value: stats.totalListedValue > 0 ? `PKR ${formatPKR(stats.totalListedValue)}` : '—', icon: 'trending-up' as const, color: '#003366' },
-    { key: 'reserved', label: portal?.financialLabels?.reserved || tr('reservedValue'), value: stats.reservedValue > 0 ? `PKR ${formatPKR(stats.reservedValue)}` : '—', icon: 'lock' as const, color: colors.gold },
+    { key: 'reserved', label: portal?.financialLabels?.reserved || tr('reservedValue'), value: stats.reservedValue > 0 ? `PKR ${formatPKR(stats.reservedValue)}` : '—', icon: 'lock' as const, color: colors.action },
     { key: 'sold', label: portal?.financialLabels?.sold || tr('soldValue'), value: stats.soldValue > 0 ? `PKR ${formatPKR(stats.soldValue)}` : '—', icon: 'check-circle' as const, color: colors.teal },
   ];
 
@@ -158,8 +158,8 @@ function DeveloperDashboard({
                 </View>
               ) : isPending ? (
                 <View style={[ds.badge, { backgroundColor: colors.gold + '18' }]}>
-                  <Feather name="clock" size={9} color={colors.gold} />
-                  <Text style={[ds.badgeText, { color: colors.gold }]}>{tr('pendingBadge')}</Text>
+                  <Feather name="clock" size={9} color={colors.action} />
+                  <Text style={[ds.badgeText, { color: colors.action }]}>{tr('pendingBadge')}</Text>
                 </View>
               ) : (
                 <View style={[ds.badge, { backgroundColor: colors.secondary }]}>
@@ -206,7 +206,7 @@ function DeveloperDashboard({
             {[
             { label: `${portal?.inventoryLabels?.total || tr('unitsTotal')}: ${stats.totalInventory}`, color: colors.foreground, bg: colors.secondary },
             { label: `${portal?.inventoryLabels?.available || tr('availableLabel')}: ${stats.availableUnits}`, color: colors.teal, bg: colors.tealSoft },
-            { label: `${portal?.inventoryLabels?.reserved || tr('reservedLabel')}: ${stats.reservedUnits}`, color: colors.gold, bg: colors.gold + '18' },
+            { label: `${portal?.inventoryLabels?.reserved || tr('reservedLabel')}: ${stats.reservedUnits}`, color: colors.action, bg: colors.gold + '18' },
             { label: `${portal?.inventoryLabels?.sold || tr('soldLabel')}: ${stats.soldUnits}`, color: colors.mutedForeground, bg: colors.secondary },
           ].map((chip) => (
             <View key={chip.label} style={[ds.chip, { backgroundColor: chip.bg }]}>
@@ -243,7 +243,7 @@ function DeveloperDashboard({
         >
           <View style={ds.promoteBannerLeft}>
             <View style={ds.promoteBannerIconWrap}>
-              <Feather name="zap" size={20} color={colors.gold} />
+              <Feather name="zap" size={20} color={colors.action} />
             </View>
             <View>
               <Text style={ds.promoteBannerTitle}>{portal?.promotionLabel || tr('promoteBannerLabel')}</Text>
@@ -420,9 +420,9 @@ export default function DashboardScreen() {
   const agentStats = [
     { key: 'activeListings', label: agentPortal?.statLabels?.activeListings || tr('activeListings'), value: String(activeListingsCount), icon: 'home' as const, color: '#003366', route: '/(tabs)/listings' },
     { key: 'totalViews', label: agentPortal?.statLabels?.totalViews || tr('totalViews'), value: String(totalViews), icon: 'eye' as const, color: colors.teal, route: '/settings/analytics' },
-    { key: 'newLeads', label: agentPortal?.statLabels?.newLeads || tr('newLeads'), value: String(newLeadsCount), icon: 'users' as const, color: colors.gold, route: '/(tabs)/leads' },
+    { key: 'newLeads', label: agentPortal?.statLabels?.newLeads || tr('newLeads'), value: String(newLeadsCount), icon: 'users' as const, color: colors.action, route: '/(tabs)/leads' },
     { key: 'totalLeads', label: agentPortal?.statLabels?.totalLeads || agentPortal?.totalLeadsLabel || 'Total Leads', value: String(totalLeadsCount), icon: 'user-check' as const, color: colors.teal, route: '/(tabs)/leads' },
-    { key: 'todayVisits', label: agentPortal?.statLabels?.todayVisits || agentPortal?.todayVisitsLabel || "Today's Visits", value: String(todayVisits), icon: 'calendar' as const, color: '#0047AB', route: '/agent/visits' },
+    { key: 'todayVisits', label: agentPortal?.statLabels?.todayVisits || agentPortal?.todayVisitsLabel || "Today's Visits", value: String(todayVisits), icon: 'calendar' as const, color: '#8A641F', route: '/agent/visits' },
     { key: 'upcomingVisits', label: agentPortal?.statLabels?.upcomingVisits || agentPortal?.upcomingVisitsLabel || 'Upcoming Visits', value: String(upcomingVisits), icon: 'clock' as const, color: '#b94b42', route: '/agent/visits' },
   ].filter((card) => agentPortal?.statVisibility?.[card.key] !== false);
   const agentActions = [

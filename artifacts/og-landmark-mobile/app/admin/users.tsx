@@ -27,11 +27,11 @@ import {
   ApiUser,
 } from '@/lib/api';
 
-const NAVY = brandColors.light.action;
-const GOLD = brandColors.light.gold;
+const NAVY = brandColors.light.actionDeep;
+const GOLD = brandColors.light.action;
 
 const ROLE_COLORS: Record<string, string> = {
-  Admin: '#003366', Agent: '#0047AB', Developer: '#0066CC', User: '#3399FF',
+  Admin: '#003366', Agent: '#8A641F', Developer: '#8A641F', User: '#6D4E18',
 };
 
 const ROLES = ['User', 'Agent', 'Developer', 'Admin'];

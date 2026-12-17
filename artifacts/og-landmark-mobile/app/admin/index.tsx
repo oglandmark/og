@@ -122,7 +122,7 @@ export default function AdminDashboard() {
   return (
     <View style={[s.root, { backgroundColor: colors.background }]}>
       {/* Header */}
-      <View style={[s.header, { backgroundColor: colors.action, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
+      <View style={[s.header, { backgroundColor: colors.actionDeep, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
         <View>
           <Text style={s.greeting}>Admin Panel</Text>
           <Text style={s.adminName}>{user?.name ?? 'Administrator'}</Text>
@@ -138,7 +138,7 @@ export default function AdminDashboard() {
         contentContainerStyle={{ paddingBottom: 40 }}
       >
         {loading ? (
-            <ActivityIndicator size="large" color={colors.gold} style={{ marginTop: 60 }} />
+            <ActivityIndicator size="large" color={colors.action} style={{ marginTop: 60 }} />
         ) : (
           <>
             {/* Stat cards */}
@@ -176,7 +176,7 @@ export default function AdminDashboard() {
                   style={({ pressed }) => [s.navCard, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.85 : 1 }]}
                   onPress={() => router.push(n.route as any)}
                 >
-                  <Feather name={n.icon} size={22} color={colors.gold} />
+                  <Feather name={n.icon} size={22} color={colors.actionForeground} />
                   <Text style={s.navLabel}>{n.label}</Text>
                 </Pressable>
               ))}

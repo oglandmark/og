@@ -5,6 +5,20 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import colors from '../constants/colors';
 
+function luminance(hex: string) {
+  const channels = hex.replace('#', '').match(/.{2}/g)!.map((value) => parseInt(value, 16) / 255);
+  const [r, g, b] = channels.map((value) => value <= 0.04045
+    ? value / 12.92
+    : ((value + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+}
+
+function contrastRatio(foreground: string, background: string) {
+  const first = luminance(foreground);
+  const second = luminance(background);
+  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+}
+
 const polishedUiSource = readFileSync(
   resolve(fileURLToPath(new URL('../components/PolishedUI.tsx', import.meta.url))),
   'utf8',
@@ -70,24 +84,26 @@ function collectTsxSources(directory: string): string[] {
   });
 }
 
-test('mobile primary actions use branded blue with high-contrast white foreground', () => {
-  assert.equal(colors.light.primaryAction, '#0066CC');
-  assert.equal(colors.light.primaryActionForeground, '#FFFFFF');
+test('mobile primary actions use the requested gold with accessible navy text', () => {
+  assert.equal(colors.light.primaryAction, '#D6A33A');
+  assert.equal(colors.light.primaryActionForeground, '#001F3F');
+  assert.ok(contrastRatio(colors.light.primaryActionForeground, colors.light.primaryAction) >= 4.5);
+  assert.ok(contrastRatio(colors.light.actionForeground, colors.light.action) >= 4.5);
   assert.match(polishedUiSource, /glassControlStyle\(colors,\s*'gold'\)/);
   assert.match(polishedUiSource, /color:\s*colors\.primaryActionForeground/);
 });
 
-test('mobile theme uses the six colors from the supplied palette', () => {
+test('mobile theme uses navy, white and gold brand roles', () => {
   assert.deepEqual(
     [
       colors.light.text,
       colors.light.primary,
       colors.light.action,
       colors.light.primaryAction,
-      colors.light.actionSoft,
-      colors.light.splashMint,
+      colors.light.primaryActionForeground,
+      colors.light.gold,
     ],
-    ['#001F3F', '#003366', '#0047AB', '#0066CC', '#3399FF', '#66CCFF'],
+    ['#001F3F', '#001F3F', '#8A641F', '#D6A33A', '#001F3F', '#D6A33A'],
   );
 });
 
@@ -105,7 +121,8 @@ test('shared button controls use solid semantic colors without glass effects', (
   assert.match(glassSource, /colors\.selectionBackground/);
   assert.doesNotMatch(glassSource, /shadowOpacity|shadowRadius|elevation/);
   assert.doesNotMatch(polishedUiSource, /glassHighlightStyle|actionGlassHighlight/);
-  assert.match(authSource, /backgroundColor:\s*isNavy\s*\?\s*colors\.action\s*:\s*colors\.primaryAction/);
+  assert.match(authSource, /backgroundColor:\s*isNavy\s*\?\s*colors\.actionDeep\s*:\s*colors\.primaryAction/);
+  assert.match(authSource, /isNavy\s*\?\s*colors\.primaryForeground\s*:\s*colors\.primaryActionForeground/);
   assert.match(authSource, /colors\.primaryAction/);
   assert.match(homeBannerSource, /glassControlStyle\(colors,\s*'gold'\)/);
   assert.match(homeBannerSource, /colors\.primaryActionForeground/);
@@ -114,7 +131,7 @@ test('shared button controls use solid semantic colors without glass effects', (
   }
 });
 
-test('property card Call action uses the branded blue treatment', () => {
+test('property card Call action uses an accessible gold treatment', () => {
   const propertyCardSource = readFileSync(
     resolve(fileURLToPath(new URL('../components/PropertyCard.tsx', import.meta.url))),
     'utf8',
@@ -140,22 +157,22 @@ test('all mobile UI files with Pressable actions use the shared glass helper', (
   }
 });
 
-test('blue brand roles and semantic destructive states stay distinct', () => {
-  assert.equal(colors.light.action, '#0047AB');
-  assert.equal(colors.light.teal, '#0066CC');
-  assert.equal(colors.light.selectionBorder, '#3399FF');
+test('gold brand roles and semantic destructive states stay distinct', () => {
+  assert.equal(colors.light.action, '#8A641F');
+  assert.equal(colors.light.teal, '#8A641F');
+  assert.equal(colors.light.selectionBorder, '#8A641F');
   assert.equal(colors.light.destructive, '#b94b42');
   assert.equal(colors.light.success, '#0F766E');
   assert.equal(colors.light.warning, '#b9822b');
-  assert.equal(colors.light.primaryAction, '#0066CC');
-  assert.equal(colors.light.primaryActionForeground, '#FFFFFF');
+  assert.equal(colors.light.primaryAction, '#D6A33A');
+  assert.equal(colors.light.primaryActionForeground, '#001F3F');
   assert.match(tabLayoutSource, /tabBarActiveTintColor:\s*colors\.teal/);
 });
 
-test('compatibility highlight aliases resolve to the blue brand palette', () => {
-  assert.equal(colors.light.gold, '#0066CC');
-  assert.equal(colors.light.goldForeground, '#FFFFFF');
-  assert.equal(colors.light.splashGold, '#66CCFF');
+test('gold aliases resolve to the shared brand accent', () => {
+  assert.equal(colors.light.gold, '#D6A33A');
+  assert.equal(colors.light.goldForeground, '#001F3F');
+  assert.equal(colors.light.splashGold, '#D6A33A');
 });
 
 test('selected mobile choices keep dark labels on light surfaces and clear switch states', () => {

@@ -556,8 +556,8 @@ function Step6Media({ data, set, colors }: StepProps) {
       <View style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <View style={[md.sectionIcon, { backgroundColor: '#0047AB18' }]}>
-              <Feather name="grid" size={14} color="#0047AB" />
+            <View style={[md.sectionIcon, { backgroundColor: '#D6A33A18' }]}>
+              <Feather name="grid" size={14} color="#8A641F" />
             </View>
             <View>
               <Text style={[md.sectionTitle, { color: colors.foreground }]}>Gallery Photos</Text>
@@ -779,9 +779,9 @@ function Step6Review({ data, tr, colors }: StepProps) {
               </View>
             )}
             {(data.photos?.length ?? 0) > 0 && (
-              <View style={[rv.amenityChip, { backgroundColor: '#0047AB15', borderColor: '#0047AB30' }]}>
-                <Feather name="grid" size={10} color="#0047AB" />
-                <Text style={[rv.amenityText, { color: '#0047AB' }]}>{data.photos.length} gallery photo{data.photos.length > 1 ? 's' : ''}</Text>
+              <View style={[rv.amenityChip, { backgroundColor: '#D6A33A15', borderColor: '#D6A33A30' }]}>
+                <Feather name="grid" size={10} color="#8A641F" />
+                <Text style={[rv.amenityText, { color: '#8A641F' }]}>{data.photos.length} gallery photo{data.photos.length > 1 ? 's' : ''}</Text>
               </View>
             )}
             {(data.videoLinks?.filter(Boolean).length ?? 0) > 0 && (

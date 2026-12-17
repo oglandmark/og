@@ -143,7 +143,7 @@ export function InteractiveMap({
           accessibilityRole="button"
           accessibilityLabel="Center map on my location"
         >
-          <Feather name="crosshair" size={18} color={colors.gold} />
+          <Feather name="crosshair" size={18} color={colors.action} />
         </Pressable>
       )}
     </View>

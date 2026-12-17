@@ -101,7 +101,7 @@ const sh = StyleSheet.create({
 function StatusBadge({ status }: { status: Inquiry['status'] }) {
   const map: Record<Inquiry['status'], { label: string; bg: string; fg: string }> = {
     sent:    { label: 'Inquiry Sent',    bg: brandColors.light.teal + '15', fg: brandColors.light.teal },
-    replied: { label: 'Agent Replied',   bg: '#0047AB18', fg: '#0047AB' },
+    replied: { label: 'Agent Replied',   bg: '#D6A33A18', fg: '#8A641F' },
     closed:  { label: 'Closed',          bg: '#64748b15', fg: '#64748b' },
   };
   const cfg = map[status];
@@ -187,8 +187,8 @@ function InquiriesModal({
                   {/* Agent reply */}
                   {inq.reply && (
                     <>
-                      <Text style={[im.msgLabel, { color: '#0047AB' }, { marginTop: 10 }]}>AGENT REPLY</Text>
-                      <View style={[im.msgBubble, { backgroundColor: '#0047AB12', borderColor: '#0047AB22' }]}>
+                      <Text style={[im.msgLabel, { color: '#8A641F' }, { marginTop: 10 }]}>AGENT REPLY</Text>
+                      <View style={[im.msgBubble, { backgroundColor: '#D6A33A12', borderColor: '#D6A33A22' }]}>
                         <Text style={[im.msgText, { color: colors.foreground }]}>{inq.reply}</Text>
                         <Text style={[im.replyAgent, { color: colors.mutedForeground }]}>— {inq.agentName}</Text>
                       </View>
@@ -474,10 +474,10 @@ type MyVisitEntry = {
 function visitStatusCfg(status: string): { label: string; bg: string; fg: string; icon: keyof typeof Feather.glyphMap } {
   switch (status) {
     case 'Confirmed':   return { label: 'Confirmed',   bg: brandColors.light.teal + '15', fg: brandColors.light.teal, icon: 'check-circle' };
-    case 'Rescheduled': return { label: 'Rescheduled', bg: '#3399FF20', fg: '#003366', icon: 'refresh-cw' };
+    case 'Rescheduled': return { label: 'Rescheduled', bg: '#D6A33A20', fg: '#8A641F', icon: 'refresh-cw' };
     case 'Completed':   return { label: 'Completed',   bg: '#00336615', fg: '#003366', icon: 'check' };
     case 'Cancelled':   return { label: 'Cancelled',   bg: '#dc262615', fg: '#dc2626', icon: 'x-circle' };
-    default:            return { label: 'Requested',   bg: brandColors.light.gold + '15', fg: brandColors.light.gold, icon: 'clock' };
+    default:            return { label: 'Requested',   bg: brandColors.light.gold + '15', fg: brandColors.light.action, icon: 'clock' };
   }
 }
 
@@ -1321,7 +1321,7 @@ export default function ProfileScreen() {
 
       {/* ── Profile card ───────────────────────────────────────────────── */}
       <AnimatedReveal delay={50}>
-        <View style={[styles.profileCard, { backgroundColor: colors.action }]}>
+        <View style={[styles.profileCard, { backgroundColor: colors.actionDeep }]}>
           {/* Avatar */}
           <View style={styles.avatar}>
             {photoUri
@@ -1399,7 +1399,7 @@ export default function ProfileScreen() {
                 onPress={() => setVisitsOpen(true)} colors={colors} accentColor={colors.teal} />
               <ActivityTile icon="bookmark" label="Searches"
                 value={String(savedSearches.length)} caption="SAVED"
-                onPress={() => setSearchesOpen(true)} colors={colors} accentColor={colors.gold} />
+                onPress={() => setSearchesOpen(true)} colors={colors} accentColor={colors.action} />
             </View>
           </AnimatedReveal>
 
@@ -1417,7 +1417,7 @@ export default function ProfileScreen() {
                 onPress={() => setHistoryOpen(true)} colors={colors} iconColor={colors.action} />}
               {profileContent?.showSavedSearches !== false && <RowLink icon="search" label="Saved Searches"
                 sublabel={savedSearches.length > 0 ? `${savedSearches.length} searches saved` : 'Quick-access search filters'}
-                onPress={() => setSearchesOpen(true)} colors={colors} iconColor={colors.gold} />}
+                onPress={() => setSearchesOpen(true)} colors={colors} iconColor={colors.action} />}
               <RowLink icon="tool" label="Tools & Calculators"
                 sublabel="Area calc · Price estimator · ROI"
                 onPress={() => router.push('/tools' as any)} colors={colors} iconColor={colors.action} />
@@ -1453,10 +1453,10 @@ export default function ProfileScreen() {
                 onPress={() => router.push('/(tabs)/leads' as any)} colors={colors} iconColor={colors.teal} />
               <RowLink icon="message-circle" label="Inquiries"
                 sublabel={`${inquiries.length} inquiry${inquiries.length !== 1 ? 'ies' : 'y'}`}
-                onPress={() => setInquiriesOpen(true)} colors={colors} iconColor={colors.gold} />
+                onPress={() => setInquiriesOpen(true)} colors={colors} iconColor={colors.action} />
               <RowLink icon="calendar" label="Scheduled Visits"
                 sublabel={`${myVisits.length} visit${myVisits.length !== 1 ? 's' : ''} booked`}
-                onPress={() => setVisitsOpen(true)} colors={colors} iconColor="#0066CC" />
+                onPress={() => setVisitsOpen(true)} colors={colors} iconColor="#8A641F" />
               <RowLink icon="tool" label="Tools & Calculators"
                 sublabel="Area calc · Price estimator · ROI"
                 onPress={() => router.push('/tools' as any)} colors={colors} iconColor={colors.action} />
@@ -1490,7 +1490,7 @@ export default function ProfileScreen() {
                 onPress={() => router.push('/(tabs)/leads' as any)} colors={colors} iconColor={colors.teal} />
               <RowLink icon="bar-chart-2" label="Project Analytics"
                 sublabel="Views, inquiries, performance"
-                onPress={() => router.push('/settings/analytics' as any)} colors={colors} iconColor={colors.gold} />
+                onPress={() => router.push('/settings/analytics' as any)} colors={colors} iconColor={colors.action} />
               <RowLink icon="tool" label="Tools & Calculators"
                 sublabel="Area calc · Price estimator · ROI"
                 onPress={() => router.push('/tools' as any)} colors={colors} iconColor={colors.action} />

@@ -16,7 +16,7 @@ import { glassControlStyle } from '@/components/glassControls';
 import brandColors from '@/constants/colors';
 import { getMobileSettings, updateMobileSettings, sendBroadcastPush, MobileSettings } from '@/lib/api';
 
-const NAVY = brandColors.light.action;
+const NAVY = brandColors.light.actionDeep;
 const GOLD = brandColors.light.gold;
 
 export default function AdminSettings() {

@@ -70,7 +70,7 @@ export function visitStatusColor(status: VisitStatus): { bg: string; text: strin
     case 'Completed':    return { bg: '#00336618', text: '#003366' };
     case 'Cancelled':    return { bg: '#b94b4218', text: '#b94b42' };
     case 'No Show':      return { bg: '#b94b4218', text: '#b94b42' };
-    case 'Rescheduled':  return { bg: '#0047AB18', text: '#0047AB' };
+    case 'Rescheduled':  return { bg: '#D6A33A18', text: '#8A641F' };
     default:             return { bg: '#88888818', text: '#888888' };
   }
 }

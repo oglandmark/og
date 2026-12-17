@@ -62,7 +62,7 @@ export function AgentAdminInbox({ admin = false }: { admin?: boolean }) {
 
   return (
     <KeyboardAvoidingView style={[s.root, { backgroundColor: colors.background }]} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-      <View style={[s.header, { backgroundColor: colors.action, paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
+      <View style={[s.header, { backgroundColor: colors.actionDeep, paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
         <View style={s.headerRow}>
           <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back" style={[s.backButton, glassControlStyle(colors, 'action')]}><Feather name="arrow-left" size={19} color="#fff" /></Pressable>
           <View style={{ flex: 1 }}>

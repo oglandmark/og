@@ -145,14 +145,14 @@ export default function AnalyticsScreen() {
   const topCards = [
     { label: 'Total Leads',         value: String(total),         icon: 'users'       as const, color: colors.action },
     { label: tr('conversionRate'),   value: `${convRate}%`,        icon: 'trending-up' as const, color: colors.action },
-    { label: tr('funnelVisits'),     value: String(siteVisitCount),icon: 'calendar'    as const, color: '#0047AB' },
+    { label: tr('funnelVisits'),     value: String(siteVisitCount),icon: 'calendar'    as const, color: '#8A641F' },
     { label: tr('wonDealsLabel'),    value: String(wonCount),      icon: 'check-circle'as const, color: '#059669' },
   ];
 
   const funnelRows = [
     { label: tr('funnelLeads'),     count: total,          color: colors.action },
-    { label: tr('funnelContacted'), count: contactedCount, color: colors.gold },
-    { label: tr('funnelVisits'),    count: siteVisitCount, color: '#0047AB' },
+    { label: tr('funnelContacted'), count: contactedCount, color: colors.action },
+    { label: tr('funnelVisits'),    count: siteVisitCount, color: '#8A641F' },
     { label: tr('funnelWon'),       count: wonCount,       color: '#059669' },
   ];
 
@@ -262,10 +262,10 @@ export default function AnalyticsScreen() {
                 <View style={{ gap: 0, marginTop: 8 }}>
                   {[
                     { label: 'Total Leads',    value: total,               icon: 'users'       as const, color: colors.foreground },
-                    { label: 'Active Pipeline',value: total - stageCountMap.won - stageCountMap.lost, icon: 'activity' as const, color: colors.gold },
+                    { label: 'Active Pipeline',value: total - stageCountMap.won - stageCountMap.lost, icon: 'activity' as const, color: colors.action },
                     { label: tr('wonDealsLabel'), value: stageCountMap.won,  icon: 'check-circle'as const, color: '#059669' },
                     { label: tr('lostDealsLabel'),value: stageCountMap.lost, icon: 'x-circle'   as const, color: '#dc2626' },
-                    { label: 'Site Visits',    value: siteVisitCount,       icon: 'calendar'    as const, color: '#0047AB' },
+                    { label: 'Site Visits',    value: siteVisitCount,       icon: 'calendar'    as const, color: '#8A641F' },
                     { label: 'Projects',       value: projects.length,      icon: 'layers'      as const, color: colors.action },
                   ].map((row, i, arr) => (
                     <View

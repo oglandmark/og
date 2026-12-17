@@ -34,9 +34,9 @@ const FILTER_TABS: FilterTab[] = ['All', 'Active', 'Pending', 'Draft', 'Paused',
 
 const STATUS_BADGE: Record<ListingStatus, { bg: string; text: string }> = {
   Active:  { bg: brandColors.light.teal + '18', text: brandColors.light.teal },
-  Pending: { bg: brandColors.light.gold + '18', text: brandColors.light.gold },
+  Pending: { bg: brandColors.light.gold + '18', text: brandColors.light.action },
   Draft:   { bg: '#88888818', text: '#888888' },
-  Paused:  { bg: '#0047AB18', text: '#0047AB' },
+  Paused:  { bg: '#D6A33A18', text: '#8A641F' },
   Sold:    { bg: '#001F3F18', text: '#001F3F' },
   Rented:  { bg: '#b94b4218', text: '#b94b42' },
 };
@@ -189,7 +189,7 @@ export default function ListingsScreen() {
 
       {/* Summary strip */}
       <AnimatedReveal delay={60}>
-        <View style={[styles.summaryStrip, { marginHorizontal: 20, backgroundColor: colors.action }]}>
+        <View style={[styles.summaryStrip, { marginHorizontal: 20, backgroundColor: colors.actionDeep }]}>
           {[
             { label: tr('totalLabel'),  value: String(stats.total) },
             { label: tr('activeLabel'), value: String(stats.active) },

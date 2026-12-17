@@ -28,8 +28,9 @@ import {
 } from '@/lib/api';
 import { formatPrice, properties as bundledDemoProperties, Property as DemoProperty } from '@/lib/properties';
 
-const NAVY = brandColors.light.action;
+const NAVY = brandColors.light.actionDeep;
 const GOLD = brandColors.light.gold;
+const GOLD_TEXT = brandColors.light.action;
 
 const STATUS_TABS = ['Pending', 'Changes Requested', 'Active', 'Rejected', 'All', 'Demos'] as const;
 type StatusTab = typeof STATUS_TABS[number];
@@ -365,7 +366,7 @@ export default function AdminProperties() {
             </View>
             {item.featured && (
               <View style={[s.badge, { backgroundColor: GOLD + '20' }]}>
-                <Text style={[s.badgeText, { color: GOLD }]}>Featured</Text>
+                <Text style={[s.badgeText, { color: GOLD_TEXT }]}>Featured</Text>
               </View>
             )}
           </View>
@@ -375,7 +376,7 @@ export default function AdminProperties() {
       {/* Location summary */}
       <View style={[s.locBox, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
           <View style={s.locHeaderRow}>
-            <Feather name="map-pin" size={13} color={GOLD} />
+            <Feather name="map-pin" size={13} color={GOLD_TEXT} />
             <Text style={[s.locLabel, { color: colors.foreground }]}>Location</Text>
           </View>
           {locationText ? (
@@ -466,7 +467,7 @@ export default function AdminProperties() {
       </View>
 
       {loading ? (
-        <ActivityIndicator size="large" color={GOLD} style={{ marginTop: 60 }} />
+        <ActivityIndicator size="large" color={GOLD_TEXT} style={{ marginTop: 60 }} />
       ) : loadError ? (
         <View style={s.empty}>
           <Feather name="wifi-off" size={40} color="#dc2626" />
@@ -560,7 +561,7 @@ export default function AdminProperties() {
                   setEditConfirmed(false);
                 }}
                 colors={colors}
-                accentColor={GOLD}
+              accentColor={GOLD_TEXT}
                 requireConfirm
                 fullScreen
                 onConfirmationChange={setEditConfirmed}
@@ -647,7 +648,7 @@ export default function AdminProperties() {
               </Pressable>
             </View>
             {reviewLoading ? (
-              <ActivityIndicator size="large" color={GOLD} style={{ marginVertical: 60 }} />
+              <ActivityIndicator size="large" color={GOLD_TEXT} style={{ marginVertical: 60 }} />
             ) : reviewError ? (
               <View style={s.empty}>
                 <Feather name="wifi-off" size={34} color="#dc2626" />
@@ -686,8 +687,8 @@ export default function AdminProperties() {
                     style={[s.locBtn, glassControlStyle(colors, 'gold'), { alignSelf: 'flex-start', marginTop: 12 }]}
                     onPress={() => openInMaps(reviewData.property)}
                   >
-                    <Feather name="map" size={13} color={GOLD} />
-                    <Text style={[s.locBtnText, { color: GOLD }]}>Open exact pin in Maps</Text>
+                    <Feather name="map" size={13} color={GOLD_TEXT} />
+                    <Text style={[s.locBtnText, { color: GOLD_TEXT }]}>Open exact pin in Maps</Text>
                   </Pressable>
                 ) : null}
                 <Text style={[s.reviewSectionTitle, { color: colors.foreground }]}>Description</Text>

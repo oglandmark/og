@@ -16,7 +16,7 @@ const colors = {
   light: {
     // Legacy aliases (kept for backward compatibility)
     text: '#001F3F',
-    tint: '#3399FF',
+    tint: '#D6A33A',
 
     // Core surfaces
     background: '#F4F8FC',
@@ -26,78 +26,77 @@ const colors = {
     card: '#FFFFFF',
     cardForeground: '#001F3F',
     glassCard: '#FFFFFFF5',
-    glassBorder: '#D5E3EF',
+    glassBorder: '#E2D6BA',
     glassOverlay: '#FFFFFF80',
     mapGlass: 'rgba(244, 248, 252, 0.92)',
-    mapGlassBorder: 'rgba(0, 51, 102, 0.18)',
+    mapGlassBorder: 'rgba(214, 163, 58, 0.18)',
     mapGlassPanel: 'rgba(244, 248, 252, 0.94)',
-    mapGlassPanelBorder: 'rgba(0, 51, 102, 0.20)',
+    mapGlassPanelBorder: 'rgba(214, 163, 58, 0.20)',
 
-    // Brand hierarchy: deep navy structure, clear blue action, sky accents.
-    primary: '#003366',
+    // Brand hierarchy: deep navy structure, accessible gold actions and highlights.
+    primary: '#001F3F',
     primaryForeground: '#FFFFFF',
 
-    action: '#0047AB',
+    action: '#8A641F',
     actionDeep: '#001F3F',
-    actionSoft: '#3399FF',
+    actionSoft: '#8A641F',
     actionForeground: '#FFFFFF',
-    actionPressed: '#003366',
-    primaryAction: '#0066CC',
-    primaryActionForeground: '#FFFFFF',
-    // Compatibility aliases now resolve to the requested blue identity.
-    gold: '#0066CC',
-    goldForeground: '#FFFFFF',
-    goldGlass: '#0066CCB8',
-    goldGlassBorder: '#3399FF',
-    teal: '#0066CC',
+    actionPressed: '#6D4E18',
+    primaryAction: '#D6A33A',
+    primaryActionForeground: '#001F3F',
+    gold: '#D6A33A',
+    goldForeground: '#001F3F',
+    goldGlass: '#D6A33AB8',
+    goldGlassBorder: '#8A641F',
+    teal: '#8A641F',
     tealForeground: '#FFFFFF',
-    tealSoft: '#E4F3FF',
+    tealSoft: '#F6EDDA',
     actionGlass: '#001F3FE6',
     actionGlassStrong: '#001F3FF2',
     popupScrim: '#001F3FB8',
-    actionGlassSoft: '#00336618',
-    actionGlassBorder: '#FFFFFF55',
+    actionGlassSoft: '#D6A33A18',
+    actionGlassBorder: '#D6A33A66',
     actionGlassHighlight: '#FFFFFF24',
-    actionGlow: '#66CCFF',
+    actionGlow: '#E8C97E',
     splashBackground: '#001F3F',
     splashNavy: '#001F3F',
-    splashGlow: '#0047AB',
-    splashTeal: '#3399FF',
-    splashMint: '#66CCFF',
-    splashGold: '#66CCFF',
+    splashGlow: '#003366',
+    splashTeal: '#19C3B1',
+    splashMint: '#7FE0D4',
+    splashGold: '#D6A33A',
     splashWhite: '#FFFFFF',
-    splashMuted: '#C3D8EA',
+    splashMuted: '#E6DECA',
     authFieldSurface: '#F4F8FC',
-    authBorder: '#C8D9E8',
-    authMuted: '#49647D',
-    authGoldText: '#003366',
-    authGoldHighlight: '#66CCFF',
-    authGoldShadow: '#0047AB',
+    authBorder: '#DCCB9F',
+    authMuted: '#5B5A54',
+    authGoldText: '#001F3F',
+    authGoldHighlight: '#D6A33A',
+    authGoldShadow: '#8A641F',
 
     // Editorial surfaces used for quiet hierarchy and premium depth
     surfaceRaised: '#FFFFFF',
-    surfaceTint: '#EAF3FA',
+    surfaceTint: '#F7F2E5',
     surfaceDeep: '#001F3F',
     shadow: '#001F3F',
-    focusRing: '#0066CC',
+    focusRing: '#8A641F',
 
-    // Premium selected-state treatment for category/filter/tab/chip controls
-    selectionBackground: '#C8E7FF',
-    selectionTint: '#C8E7FF',
-    selectionBorder: '#3399FF',
-    selectionForeground: '#003366',
+    // Gold selected-state treatment with dark text for accessible contrast.
+    selectionBackground: '#F6EDDA',
+    selectionTint: '#F6EDDA',
+    selectionBorder: '#8A641F',
+    selectionForeground: '#001F3F',
 
     // Secondary / less-emphasis interactive surfaces
-    secondary: '#EAF3FA',
+    secondary: '#F7F2E5',
     secondaryForeground: '#001F3F',
 
     // Muted / subdued elements (dividers, timestamps, placeholders)
-    muted: '#E7F0F7',
-    mutedForeground: '#526B82',
+    muted: '#F0EDE6',
+    mutedForeground: '#5B5A54',
 
     // Accent highlights (badges, selected items, focus rings)
-    accent: '#DCEEFF',
-    accentForeground: '#003366',
+    accent: '#F6EDDA',
+    accentForeground: '#001F3F',
 
     // Destructive actions (delete, error states)
     destructive: '#b94b42',
@@ -108,8 +107,8 @@ const colors = {
     warningForeground: '#ffffff',
 
     // Borders and input outlines
-    border: '#D5E3EF',
-    input: '#9CB6CB',
+    border: '#E2D6BA',
+    input: '#A58B51',
   },
 
   // Shared layout tokens. Keeping these beside the semantic palette prevents

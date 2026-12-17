@@ -42,7 +42,7 @@ export function visitStatusColor(status: VisitStatus): { bg: string; text: strin
   switch (status) {
     case 'Requested':    return { bg: brandColors.light.gold + '18', text: brandColors.light.goldForeground };
     case 'Confirmed':    return { bg: brandColors.light.selectionBackground, text: brandColors.light.action };
-    case 'Rescheduled':  return { bg: '#3399FF20', text: '#003366' };
+    case 'Rescheduled':  return { bg: '#D6A33A20', text: '#8A641F' };
     case 'Completed':    return { bg: '#00336618', text: '#003366' };
     case 'Cancelled':    return { bg: '#dc262618', text: '#dc2626' };
   }

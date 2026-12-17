@@ -15,7 +15,7 @@ import {
   type AdminAnnouncement,
 } from '@/lib/api';
 
-const NAVY = brandColors.light.action;
+const NAVY = brandColors.light.actionDeep;
 const GOLD = brandColors.light.gold;
 
 export default function AdminNotifications() {

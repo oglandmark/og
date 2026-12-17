@@ -259,7 +259,7 @@ export function PropertyMediaStrip({
 
           {hasError ? (
             <View style={fs.errorBox}>
-              <Feather name="alert-circle" size={36} color={colors.gold} />
+              <Feather name="alert-circle" size={36} color={colors.action} />
               <Text style={fs.errorText}>Video load nahi ho saka</Text>
               <Pressable onPress={closeVideo} style={[fs.errorClose, glassControlStyle(colors, 'secondary')]}>
                 <Text style={fs.errorCloseText}>Close</Text>
@@ -284,7 +284,7 @@ export function PropertyMediaStrip({
               {/* Buffering spinner */}
               {isBuffering && (
                 <View style={fs.bufferOverlay} pointerEvents="none">
-                  <ActivityIndicator size="large" color={colors.gold} />
+                  <ActivityIndicator size="large" color={colors.action} />
                 </View>
               )}
 
@@ -316,7 +316,7 @@ export function PropertyMediaStrip({
 
                 {/* Property title */}
                 <View style={fs.titleWrap}>
-                  <Feather name="video" size={12} color={colors.gold} />
+                  <Feather name="video" size={12} color={colors.action} />
                   <Text style={fs.titleText} numberOfLines={1}>{property.title}</Text>
                 </View>
               </View>
@@ -603,7 +603,7 @@ const fs = StyleSheet.create({
 
   /* Error state */
   errorBox:       { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14 },
-  errorText:      { color: brandColors.light.gold, fontWeight: '700', fontSize: 15 },
+  errorText:      { color: brandColors.light.action, fontWeight: '700', fontSize: 15 },
   errorClose:     { marginTop: 8, minHeight: 36, paddingHorizontal: 24, paddingVertical: 6, backgroundColor: brandColors.light.splashGold, borderRadius: 10 },
   errorCloseText: { color: '#001F3F', fontFamily: 'Inter_600SemiBold', fontSize: 13 },
 });

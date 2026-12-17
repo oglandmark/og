@@ -29,7 +29,7 @@ test('first launch routes through three category onboarding slides after the ani
   assert.match(onboarding, /key: 'agriculture'/);
 });
 
-test('onboarding uses the current blue brand tokens', () => {
+test('onboarding uses the current navy and gold brand tokens', () => {
   assert.match(onboarding, /colors\.splashNavy/);
   assert.match(onboarding, /colors\.splashWhite/);
   assert.match(onboarding, /colors\.teal/);
@@ -46,7 +46,7 @@ test('onboarding slide snapping uses the measured preview viewport width', () =>
 test('Home removes the Buy/Rent switch and keeps its default transaction', () => {
   assert.doesNotMatch(home, /home-transaction-|switcher:|switchItem:|switchText:/);
   assert.match(home, /const transaction: 'Buy' \| 'Rent' = 'Buy'/);
-  assert.equal(colors.light.selectionBackground, '#C8E7FF');
+  assert.equal(colors.light.selectionBackground, '#F6EDDA');
   assert.ok(contrastRatio(colors.light.selectionForeground, colors.light.selectionBackground) >= 4.5);
   assert.ok(contrastRatio(colors.light.mutedForeground, colors.light.secondary) >= 4.5);
 });

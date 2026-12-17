@@ -24,7 +24,7 @@ const dynamicParticleRadius = "e.setAttribute('r',p.r);";
 const legacySplashBackground =
   '<radialGradient id="bg" cx=".5" cy=".36" r=".8"><stop offset="0" stop-color="#0047AB"/><stop offset=".5" stop-color="#003366"/><stop offset="1" stop-color="#001F3F"/></radialGradient>';
 const blueSplashBackground =
-  '<radialGradient id="bg" cx=".5" cy=".36" r=".8"><stop offset="0" stop-color="#0066CC"/><stop offset=".5" stop-color="#0047AB"/><stop offset="1" stop-color="#001F3F"/></radialGradient>';
+  '<radialGradient id="bg" cx=".5" cy=".36" r=".8"><stop offset="0" stop-color="#003366"/><stop offset=".5" stop-color="#001F3F"/><stop offset="1" stop-color="#001F3F"/></radialGradient>';
 
 export function resolveSplashAssetUri(uri: string, origin: string): string {
   const asset = new URL(uri, origin);

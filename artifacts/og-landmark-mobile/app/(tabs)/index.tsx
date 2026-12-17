@@ -866,14 +866,14 @@ function AgentCard({ agent, colors, isDuplicate = false, onPress }: { agent: Sam
 
           <View style={ac.stats}>
             <View style={[ac.stat, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
-              <Feather name="award" size={13} color={colors.gold} />
+              <Feather name="award" size={13} color={colors.action} />
               <View>
                 <Text style={[ac.statVal, { color: colors.foreground }]}>{agent.years}+ years</Text>
                 <Text style={[ac.statLabel, { color: colors.mutedForeground }]}>Experience</Text>
               </View>
             </View>
             <View style={[ac.stat, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
-              <Feather name="home" size={13} color={colors.gold} />
+              <Feather name="home" size={13} color={colors.action} />
               <View>
                 <Text style={[ac.statVal, { color: colors.foreground }]}>{agent.listings}</Text>
                 <Text style={[ac.statLabel, { color: colors.mutedForeground }]}>Active listings</Text>

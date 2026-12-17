@@ -86,7 +86,7 @@ function buildMapHtml({
     .price-pill {
       position: absolute; left: 50%; bottom: 7px; transform: translateX(-50%);
       display: inline-block; padding: 5px 8px; border-radius: 9px;
-      color: ${palette.goldForeground}; background: #fff; border: 1.5px solid ${palette.gold};
+      color: ${palette.goldForeground}; background: #FFFDF7; border: 1.5px solid ${palette.gold};
       box-shadow: 0 2px 7px rgba(16,42,67,.28); font: 700 11px Arial, sans-serif;
       white-space: nowrap;
     }

@@ -25,7 +25,7 @@ const STATUSES: { key: LeadStatus; label: string; color: string }[] = [
   { key: 'new',        label: 'New',       color: brandColors.light.action },
   { key: 'contacted',  label: 'Contacted', color: brandColors.light.action },
   { key: 'interested', label: 'Interested',color: brandColors.light.action },
-  { key: 'viewing',    label: 'Viewing',   color: '#3399FF' },
+  { key: 'viewing',    label: 'Viewing',   color: '#001F3F' },
 ];
 
 const PRIORITIES: { key: LeadPriority; label: string; color: string }[] = [

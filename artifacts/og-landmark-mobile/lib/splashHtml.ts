@@ -23,8 +23,8 @@ const sizedParticleMarkup = 'pts+=`<circle id="p${i}" r="${PT[i].r}" fill="${PT[
 const dynamicParticleRadius = "e.setAttribute('r',p.r);";
 const legacySplashBackground =
   '<radialGradient id="bg" cx=".5" cy=".36" r=".8"><stop offset="0" stop-color="#0047AB"/><stop offset=".5" stop-color="#003366"/><stop offset="1" stop-color="#001F3F"/></radialGradient>';
-const blueSplashBackground =
-  '<radialGradient id="bg" cx=".5" cy=".36" r=".8"><stop offset="0" stop-color="#003366"/><stop offset=".5" stop-color="#001F3F"/><stop offset="1" stop-color="#001F3F"/></radialGradient>';
+const creamSplashBackground =
+  '<radialGradient id="bg" cx=".5" cy=".36" r=".8"><stop offset="0" stop-color="#FFFDF7"/><stop offset=".5" stop-color="#F7F2E5"/><stop offset="1" stop-color="#F7F2E5"/></radialGradient>';
 
 export function resolveSplashAssetUri(uri: string, origin: string): string {
   const asset = new URL(uri, origin);
@@ -52,13 +52,14 @@ export function prepareSplashHtml(source: string): string {
     !source.includes(buildStart) ||
     !source.includes(defaultParticleMarkup) ||
     !source.includes(dynamicParticleRadius) ||
-    (!source.includes(legacySplashBackground) && !source.includes(blueSplashBackground))
+    (!source.includes(legacySplashBackground) && !source.includes(creamSplashBackground))
   ) {
     throw new Error('Splash reference changed; update the splash adapter.');
   }
 
   return source
-    .replace(legacySplashBackground, blueSplashBackground)
+    .replace(legacySplashBackground, creamSplashBackground)
+    .replaceAll('#9FB3CC', '#001F3F')
     .replace(controlPanelMarkup, '')
     .replace(audioElementMarkup, '')
     .replace(externalFontStylesheet, '')

@@ -31,7 +31,7 @@ const NAVY = brandColors.light.actionDeep;
 const GOLD = brandColors.light.action;
 
 const ROLE_COLORS: Record<string, string> = {
-  Admin: '#003366', Agent: '#3399FF', Developer: '#3399FF', User: '#3399FF',
+  Admin: '#003366', Agent: '#001F3F', Developer: '#001F3F', User: '#001F3F',
 };
 
 const ROLES = ['User', 'Agent', 'Developer', 'Admin'];

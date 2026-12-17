@@ -51,7 +51,7 @@ export const DEV_STAGE_CONFIG: Record<DevLeadStatus, { color: string; label: str
   new:         { color: '#059669', label: 'New' },
   contacted:   { color: '#003366', label: 'Contacted' },
   interested:  { color: brandColors.light.gold, label: 'Interested' },
-  site_visit:  { color: '#3399FF', label: 'Site Visit' },
+  site_visit:  { color: '#001F3F', label: 'Site Visit' },
   negotiation: { color: '#D6A33A', label: 'Negotiation' },
   booking:     { color: '#f59e0b', label: 'Booking' },
   won:         { color: '#16a34a', label: 'Won' },

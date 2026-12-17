@@ -94,6 +94,9 @@ test('mobile primary actions use the requested gold with accessible navy text', 
 });
 
 test('mobile theme uses navy, white and gold brand roles', () => {
+  assert.equal(colors.light.background, '#F7F2E5');
+  assert.equal(colors.light.card, '#FFFDF7');
+  assert.equal(colors.light.secondary, '#FFFDF7');
   assert.deepEqual(
     [
       colors.light.text,
@@ -103,7 +106,7 @@ test('mobile theme uses navy, white and gold brand roles', () => {
       colors.light.primaryActionForeground,
       colors.light.gold,
     ],
-    ['#001F3F', '#001F3F', '#3399FF', '#D6A33A', '#001F3F', '#D6A33A'],
+    ['#001F3F', '#001F3F', '#001F3F', '#D6A33A', '#001F3F', '#D6A33A'],
   );
 });
 
@@ -157,10 +160,10 @@ test('all mobile UI files with Pressable actions use the shared glass helper', (
   }
 });
 
-test('blue accent roles and semantic status colors stay distinct', () => {
-  assert.equal(colors.light.action, '#3399FF');
-  assert.equal(colors.light.teal, '#3399FF');
-  assert.equal(colors.light.selectionBorder, '#3399FF');
+test('navy accent roles and semantic status colors stay distinct', () => {
+  assert.equal(colors.light.action, '#001F3F');
+  assert.equal(colors.light.teal, '#001F3F');
+  assert.equal(colors.light.selectionBorder, '#001F3F');
   assert.equal(colors.light.destructive, '#b94b42');
   assert.equal(colors.light.success, '#0F766E');
   assert.equal(colors.light.warning, '#b9822b');

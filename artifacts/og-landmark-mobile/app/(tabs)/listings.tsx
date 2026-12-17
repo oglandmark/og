@@ -36,7 +36,7 @@ const STATUS_BADGE: Record<ListingStatus, { bg: string; text: string }> = {
   Active:  { bg: brandColors.light.teal + '18', text: brandColors.light.teal },
   Pending: { bg: brandColors.light.gold + '18', text: brandColors.light.action },
   Draft:   { bg: '#88888818', text: '#888888' },
-  Paused:  { bg: '#D6A33A18', text: '#3399FF' },
+  Paused:  { bg: '#D6A33A18', text: '#001F3F' },
   Sold:    { bg: '#001F3F18', text: '#001F3F' },
   Rented:  { bg: '#b94b4218', text: '#b94b42' },
 };

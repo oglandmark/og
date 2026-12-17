@@ -55,8 +55,8 @@ test('startup goes directly to the complete animation without a pre-animation lo
   assert.equal(STARTUP_SPLASH_ANIMATION_DURATION_MS, 7000);
   assert.equal(STARTUP_SPLASH_LOAD_TIMEOUT_MS, 3500);
   assert.ok(splashPlugin);
-  assert.equal(splashPlugin[1].backgroundColor, '#001F3F');
-  assert.equal(splashPlugin[1].dark?.backgroundColor, '#001F3F');
+  assert.equal(splashPlugin[1].backgroundColor, '#F7F2E5');
+  assert.equal(splashPlugin[1].dark?.backgroundColor, '#F7F2E5');
   assert.equal(splashPlugin[1].image, undefined);
   assert.equal(splashPlugin[1].dark?.image, undefined);
   assert.equal(splashPlugin[1].android?.drawable?.icon, './plugins/splash-transparent.xml');
@@ -74,10 +74,10 @@ test('startup goes directly to the complete animation without a pre-animation lo
   assert.doesNotMatch(startupSplash, /fallbackName/);
   assert.match(startupSplash, /readyState && readyState !== 'loading'/);
   assert.ok(appConfig.expo.assetBundlePatterns?.includes('assets/splash/*'));
-  assert.match(colorTokens, /background: '#F4F8FC'/);
-  assert.match(colorTokens, /teal: '#3399FF'/);
+  assert.match(colorTokens, /background: '#F7F2E5'/);
+  assert.match(colorTokens, /teal: '#001F3F'/);
   assert.match(colorTokens, /gold: '#D6A33A'/);
-  assert.match(colorTokens, /splashBackground: '#001F3F'/);
+  assert.match(colorTokens, /splashBackground: '#F7F2E5'/);
 });
 
 test('Expo Router uses the Home tab as the only root route', () => {
@@ -139,12 +139,13 @@ test('startup splash uses the supplied HTML scene and its complete animation tim
   assert.match(colorTokens, /splashGold: '#D6A33A'/);
 });
 
-test('startup splash uses a navy scene palette while preserving the official logo artwork', () => {
+test('startup splash uses a cream scene palette while preserving the official logo artwork', () => {
   const preparedHtml = prepareSplashHtml(splashReference);
 
   assert.ok(preparedHtml.includes(
-    '<radialGradient id="bg" cx=".5" cy=".36" r=".8"><stop offset="0" stop-color="#003366"/><stop offset=".5" stop-color="#001F3F"/><stop offset="1" stop-color="#001F3F"/></radialGradient>',
+    '<radialGradient id="bg" cx=".5" cy=".36" r=".8"><stop offset="0" stop-color="#FFFDF7"/><stop offset=".5" stop-color="#F7F2E5"/><stop offset="1" stop-color="#F7F2E5"/></radialGradient>',
   ));
+  assert.ok(preparedHtml.includes('fill="#001F3F">REAL ESTATE</text>'));
   assert.ok(preparedHtml.includes(
     '<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="198" y2="0"><stop offset="0" stop-color="#19C3B1"/><stop offset=".5" stop-color="#7FE0D4"/><stop offset="1" stop-color="#C9A55C"/></linearGradient>',
   ));

@@ -46,7 +46,7 @@ test('onboarding slide snapping uses the measured preview viewport width', () =>
 test('Home removes the Buy/Rent switch and keeps its default transaction', () => {
   assert.doesNotMatch(home, /home-transaction-|switcher:|switchItem:|switchText:/);
   assert.match(home, /const transaction: 'Buy' \| 'Rent' = 'Buy'/);
-  assert.equal(colors.light.selectionBackground, '#F6EDDA');
+  assert.equal(colors.light.selectionBackground, '#EAF0F7');
   assert.ok(contrastRatio(colors.light.selectionForeground, colors.light.selectionBackground) >= 4.5);
   assert.ok(contrastRatio(colors.light.mutedForeground, colors.light.secondary) >= 4.5);
 });

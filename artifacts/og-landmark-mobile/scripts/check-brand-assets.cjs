@@ -245,8 +245,8 @@ if (!fs.readFileSync(transparentSplashPath, "utf8").includes('android:fillColor=
 if (!splashOptions?.backgroundColor || !splashOptions?.dark?.backgroundColor) {
   fail("Light and dark native splash screens must define matching brand backgrounds.");
 }
-if (splashOptions?.backgroundColor !== "#001F3F" || splashOptions?.dark?.backgroundColor !== "#001F3F") {
-  fail("Native splash backgrounds must match the animated splash canvas.");
+if (splashOptions?.backgroundColor !== "#F7F2E5" || splashOptions?.dark?.backgroundColor !== "#F7F2E5") {
+  fail("Native splash backgrounds must use the cream app canvas color.");
 }
 
 const sharedLogoComponent = fs.readFileSync(

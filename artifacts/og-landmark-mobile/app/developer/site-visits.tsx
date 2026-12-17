@@ -201,8 +201,8 @@ export default function SiteVisitsScreen() {
               {canReschedule && (
                 <Pressable onPress={() => { void handleAction(visit, 'reschedule'); }}
                   style={[sv.actionBtn, glassControlStyle(colors, 'warning')]}>
-                  <Feather name="calendar" size={12} color="#3399FF" />
-                  <Text style={[sv.actionBtnText, { color: '#3399FF' }]}>{tr('visitActionReschedule')}</Text>
+                  <Feather name="calendar" size={12} color="#001F3F" />
+                  <Text style={[sv.actionBtnText, { color: '#001F3F' }]}>{tr('visitActionReschedule')}</Text>
                 </Pressable>
               )}
               {canComplete && (

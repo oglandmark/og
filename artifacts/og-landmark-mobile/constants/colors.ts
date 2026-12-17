@@ -16,41 +16,41 @@ const colors = {
   light: {
     // Legacy aliases (kept for backward compatibility)
     text: '#001F3F',
-    tint: '#D6A33A',
+    tint: '#001F3F',
 
     // Core surfaces
-    background: '#F4F8FC',
+    background: '#F7F2E5',
     foreground: '#001F3F',
 
     // Cards / elevated surfaces
-    card: '#FFFFFF',
+    card: '#FFFDF7',
     cardForeground: '#001F3F',
-    glassCard: '#FFFFFFF5',
+    glassCard: '#FFFDF7F5',
     glassBorder: '#E2D6BA',
     glassOverlay: '#FFFFFF80',
-    mapGlass: 'rgba(244, 248, 252, 0.92)',
+    mapGlass: 'rgba(255, 253, 247, 0.92)',
     mapGlassBorder: 'rgba(214, 163, 58, 0.18)',
-    mapGlassPanel: 'rgba(244, 248, 252, 0.94)',
+    mapGlassPanel: 'rgba(255, 253, 247, 0.94)',
     mapGlassPanelBorder: 'rgba(214, 163, 58, 0.20)',
 
-    // Brand hierarchy: deep navy structure with gold and blue accents.
+    // Brand hierarchy: cream surfaces, navy structure and accents, gold highlights.
     primary: '#001F3F',
     primaryForeground: '#FFFFFF',
 
-    action: '#3399FF',
+    action: '#001F3F',
     actionDeep: '#001F3F',
-    actionSoft: '#3399FF',
-    actionForeground: '#001F3F',
-    actionPressed: '#3399FF',
+    actionSoft: '#003366',
+    actionForeground: '#FFFFFF',
+    actionPressed: '#003366',
     primaryAction: '#D6A33A',
     primaryActionForeground: '#001F3F',
     gold: '#D6A33A',
     goldForeground: '#001F3F',
     goldGlass: '#D6A33AB8',
-    goldGlassBorder: '#3399FF',
-    teal: '#3399FF',
-    tealForeground: '#001F3F',
-    tealSoft: '#F6EDDA',
+    goldGlassBorder: '#001F3F',
+    teal: '#001F3F',
+    tealForeground: '#FFFFFF',
+    tealSoft: '#EAF0F7',
     actionGlass: '#001F3FE6',
     actionGlassStrong: '#001F3FF2',
     popupScrim: '#001F3FB8',
@@ -58,36 +58,36 @@ const colors = {
     actionGlassBorder: '#D6A33A66',
     actionGlassHighlight: '#FFFFFF24',
     actionGlow: '#E8C97E',
-    splashBackground: '#001F3F',
+    splashBackground: '#F7F2E5',
     splashNavy: '#001F3F',
-    splashGlow: '#003366',
+    splashGlow: '#FFFDF7',
     splashTeal: '#19C3B1',
     splashMint: '#7FE0D4',
     splashGold: '#D6A33A',
     splashWhite: '#FFFFFF',
     splashMuted: '#E6DECA',
-    authFieldSurface: '#F4F8FC',
+    authFieldSurface: '#FFFDF7',
     authBorder: '#DCCB9F',
     authMuted: '#5B5A54',
     authGoldText: '#001F3F',
     authGoldHighlight: '#D6A33A',
-    authGoldShadow: '#3399FF',
+    authGoldShadow: '#001F3F',
 
     // Editorial surfaces used for quiet hierarchy and premium depth
-    surfaceRaised: '#FFFFFF',
+    surfaceRaised: '#FFFDF7',
     surfaceTint: '#F7F2E5',
     surfaceDeep: '#001F3F',
     shadow: '#001F3F',
-    focusRing: '#3399FF',
+    focusRing: '#001F3F',
 
-    // Gold selected-state treatment with dark text for accessible contrast.
-    selectionBackground: '#F6EDDA',
-    selectionTint: '#F6EDDA',
-    selectionBorder: '#3399FF',
+    // Navy selected-state treatment with dark text for accessible contrast.
+    selectionBackground: '#EAF0F7',
+    selectionTint: '#EAF0F7',
+    selectionBorder: '#001F3F',
     selectionForeground: '#001F3F',
 
     // Secondary / less-emphasis interactive surfaces
-    secondary: '#F7F2E5',
+    secondary: '#FFFDF7',
     secondaryForeground: '#001F3F',
 
     // Muted / subdued elements (dividers, timestamps, placeholders)

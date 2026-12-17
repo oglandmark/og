@@ -44,7 +44,7 @@ export function AuthScreenFrame({
   return (
     <View style={[styles.root, { backgroundColor: colors.splashBackground }]}>
       <LinearGradient
-        colors={[colors.splashGlow, colors.splashNavy, colors.splashBackground]}
+        colors={[colors.splashGlow, colors.surfaceTint, colors.splashBackground]}
         locations={[0, 0.52, 1]}
         start={{ x: 0.9, y: 0 }}
         end={{ x: 0.1, y: 1 }}
@@ -65,7 +65,7 @@ export function AuthScreenFrame({
         <OGLandmarkLogo size={42} animateOnWeb />
         <Text style={styles.wordmark}>
           <Text style={{ color: colors.splashGold, fontFamily: 'Inter_700Bold' }}>OG</Text>
-          <Text style={{ color: colors.splashWhite, fontFamily: 'Inter_600SemiBold' }}> LANDMARK</Text>
+          <Text style={{ color: colors.foreground, fontFamily: 'Inter_600SemiBold' }}> LANDMARK</Text>
         </Text>
       </View>
       <Image

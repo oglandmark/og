@@ -143,10 +143,10 @@ export default function AnalyticsScreen() {
     { label: 'Active Listings',  value: lstats.active,  icon: 'home'       as const, color: colors.primary, change: 0 },
     { label: 'Total Leads',      value: leads.length,   icon: 'users'      as const, color: colors.primary, change: 0 },
     { label: 'New Leads',        value: newLeads,       icon: 'user-plus'  as const, color: colors.action, change: 0 },
-    { label: 'Deals Closed',     value: wonDeals,       icon: 'check-circle'as const,color: '#3399FF', change: 0 },
+    { label: 'Deals Closed',     value: wonDeals,       icon: 'check-circle'as const,color: '#001F3F', change: 0 },
     { label: 'Total Views',      value: totalViews,     icon: 'eye'        as const, color: colors.primary, change: 0 },
     { label: 'Saves',            value: totalSaves,     icon: 'bookmark'   as const, color: colors.goldForeground, change: 0 },
-    { label: 'Visits Done',      value: visits,         icon: 'calendar'   as const, color: '#3399FF', change: 0 },
+    { label: 'Visits Done',      value: visits,         icon: 'calendar'   as const, color: '#001F3F', change: 0 },
     { label: 'Conversion %',     value: conversionRate, icon: 'trending-up'as const, color: '#059669', change: 0 },
   ];
 
@@ -154,7 +154,7 @@ export default function AnalyticsScreen() {
     { label: 'Listings',  value: lstats.total,                                   color: colors.primary },
     { label: 'Views',     value: totalViews,                                      color: colors.primary },
     { label: 'Leads',     value: leads.length,                                   color: colors.action },
-    { label: 'Interested',value: leads.filter((l) => l.status === 'interested').length, color: '#3399FF' },
+    { label: 'Interested',value: leads.filter((l) => l.status === 'interested').length, color: '#001F3F' },
     { label: 'Closed',    value: closedLeads,                                    color: '#059669' },
   ];
   const funnelMax = Math.max(...funnelRows.map((r) => r.value), 1);
@@ -311,7 +311,7 @@ export default function AnalyticsScreen() {
             { label: 'New',        count: leads.filter((l) => l.status === 'new').length,        color: colors.primary },
             { label: 'Contacted',  count: leads.filter((l) => l.status === 'contacted').length,  color: colors.primary },
             { label: 'Interested', count: leads.filter((l) => l.status === 'interested').length, color: colors.goldForeground },
-            { label: 'Viewing',    count: leads.filter((l) => l.status === 'viewing').length,    color: '#3399FF' },
+            { label: 'Viewing',    count: leads.filter((l) => l.status === 'viewing').length,    color: '#001F3F' },
             { label: 'Closed',     count: closedLeads,                                           color: '#059669' },
           ].map((row, i) => (
             <View key={row.label}>

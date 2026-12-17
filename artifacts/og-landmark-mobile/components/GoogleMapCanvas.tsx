@@ -338,14 +338,14 @@ export function GoogleMapCanvas({
 
 const styles = StyleSheet.create({
   container: { flex: 1, overflow: 'hidden' },
-  placeholder: { flex: 1, backgroundColor: '#EAF3FA' },
+  placeholder: { flex: 1, backgroundColor: '#F7F2E5' },
   zoomControls: {
     position: 'absolute',
     overflow: 'hidden',
     borderRadius: 10,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#FFFDF7',
     borderWidth: 1,
-    borderColor: '#d6e0e8',
+    borderColor: '#E2D6BA',
     shadowColor: '#001F3F',
     shadowOpacity: 0.2,
     shadowRadius: 7,
@@ -355,7 +355,7 @@ const styles = StyleSheet.create({
   zoomControlsTopLeft: { top: 14, left: 12 },
   zoomControlsBottomRight: { bottom: 14, right: 12 },
   zoomButton: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
-  zoomButtonDivider: { borderTopWidth: 1, borderTopColor: '#d6e0e8' },
+  zoomButtonDivider: { borderTopWidth: 1, borderTopColor: '#E2D6BA' },
   myLocationButton: {
     position: 'absolute',
     bottom: 16,
@@ -363,7 +363,7 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 21,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#FFFDF7',
     borderWidth: 1.5,
     borderColor: brandColors.light.gold,
     alignItems: 'center',
@@ -389,7 +389,7 @@ const styles = StyleSheet.create({
     height: 8,
     marginTop: -8,
     borderRadius: 4,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#FFFDF7',
   },
   listingMarker: {
     width: 32,
@@ -417,7 +417,7 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     borderWidth: 1.5,
     borderColor: brandColors.light.gold,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#FFFDF7',
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: '#001F3F',

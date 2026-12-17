@@ -149,8 +149,8 @@ export function ExploreMapView({
         <View
           pointerEvents="none"
           style={[styles.mapContextBadge, {
-            backgroundColor: '#ffffff',
-            borderColor: '#d6e0e8',
+            backgroundColor: colors?.card ?? '#FFFDF7',
+            borderColor: colors?.border ?? '#E2D6BA',
           }]}
         >
           <FontAwesome5 name="map-marked-alt" size={16} color="#003366" />
@@ -205,8 +205,8 @@ export function ExploreMapView({
           }) : undefined}
           resultCount={areaPropertyCount}
           colors={{
-            card: colors?.mapGlassPanel ?? 'rgba(255, 255, 255, 0.68)',
-            border: colors?.mapGlassPanelBorder ?? 'rgba(255, 255, 255, 0.94)',
+            card: colors?.mapGlassPanel ?? 'rgba(255, 253, 247, 0.94)',
+            border: colors?.mapGlassPanelBorder ?? 'rgba(226, 214, 186, 0.94)',
             foreground: colors?.foreground ?? '#001F3F',
             mutedForeground: colors?.mutedForeground ?? '#587089',
             actionForeground: colors?.actionForeground ?? '#FFFFFF',

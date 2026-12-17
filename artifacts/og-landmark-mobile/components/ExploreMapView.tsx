@@ -96,8 +96,8 @@ function buildExploreHtml(
   centerLat?: number,
   centerLng?: number,
   channel = 'og-explore-map',
-  mapGlass = 'rgba(255, 255, 255, 0.78)',
-  mapGlassBorder = 'rgba(255, 255, 255, 0.88)',
+  mapGlass = 'rgba(255, 253, 247, 0.92)',
+  mapGlassBorder = 'rgba(226, 214, 186, 0.88)',
   palette = brandColors.light,
 ) {
   const validProps = properties.filter(
@@ -183,7 +183,7 @@ function buildExploreHtml(
     .leaflet-container{background:#EAF3FA;font-family:Inter,system-ui,sans-serif;}
     .og-pin{
       position:absolute;left:50%;bottom:7px;transform:translateX(-50%);
-      background:#F4F8FC;color:#001F3F;font-size:11px;font-weight:700;
+      background:#FFFDF7;color:#001F3F;font-size:11px;font-weight:700;
       padding:4px 8px;border-radius:10px;white-space:nowrap;
       box-shadow:0 2px 6px rgba(0,0,0,0.4);border:1.5px solid ${palette.gold};cursor:pointer;
     }
@@ -216,10 +216,10 @@ function buildExploreHtml(
       font-size:12px;font-weight:900;box-shadow:0 7px 18px rgba(0,0,0,.45);
     }
     .og-popup .leaflet-popup-content-wrapper{
-       background:#F4F8FC;color:#001F3F;border-radius:14px;border:1px solid #D5E3EF;
+       background:#FFFDF7;color:#001F3F;border-radius:14px;border:1px solid #E2D6BA;
       box-shadow:0 8px 24px rgba(0,0,0,0.5);
     }
-     .og-popup .leaflet-popup-tip{background:#ffffff;}
+     .og-popup .leaflet-popup-tip{background:#FFFDF7;}
     .og-popup .leaflet-popup-content{margin:12px 14px;line-height:1.35;}
     .og-popup a.leaflet-popup-close-button{color:#8a94a3;}
       .og-pop-title{font-size:14px;font-weight:800;color:#001F3F;margin-bottom:6px;}
@@ -404,8 +404,8 @@ export function ExploreMapView({
   const [mapMode, setMapMode] = useState<MapViewMode>('map');
   const channel = useMemo(() => `og-explore-map-${Math.random().toString(36).slice(2)}`, []);
   const iframeRef = React.useRef<any>(null);
-  const mapGlass = colors?.mapGlass ?? 'rgba(255, 255, 255, 0.78)';
-  const mapGlassBorder = colors?.mapGlassBorder ?? 'rgba(255, 255, 255, 0.88)';
+  const mapGlass = colors?.mapGlass ?? 'rgba(255, 253, 247, 0.92)';
+  const mapGlassBorder = colors?.mapGlassBorder ?? 'rgba(226, 214, 186, 0.88)';
   const html = useMemo(
     () => buildExploreHtml(properties, selectedId, userLat, userLng, centerLat, centerLng, channel, mapGlass, mapGlassBorder, colors ?? brandColors.light),
     [properties, selectedId, userLat, userLng, centerLat, centerLng, channel, mapGlass, mapGlassBorder, colors],
@@ -491,8 +491,8 @@ export function ExploreMapView({
           }) : undefined}
           resultCount={areaPropertyCount}
           colors={{
-           card: colors?.mapGlass ?? 'rgba(255, 255, 255, 0.78)',
-           border: colors?.mapGlassBorder ?? 'rgba(255, 255, 255, 0.88)',
+           card: colors?.mapGlass ?? 'rgba(255, 253, 247, 0.92)',
+           border: colors?.mapGlassBorder ?? 'rgba(226, 214, 186, 0.88)',
           foreground: colors?.foreground ?? '#001F3F',
           mutedForeground: colors?.mutedForeground ?? '#587089',
            actionForeground: colors?.actionForeground ?? '#FFFFFF',
@@ -502,7 +502,7 @@ export function ExploreMapView({
        {!fullScreen && (
         <View
           pointerEvents="none"
-          style={[s.mapContextBadge, { backgroundColor: '#ffffff', borderColor: '#d6e0e8' }]}
+           style={[s.mapContextBadge, { backgroundColor: colors?.card ?? '#FFFDF7', borderColor: colors?.border ?? '#E2D6BA' }]}
         >
           <FontAwesome5 name="map-marked-alt" size={16} color="#003366" />
           <View>

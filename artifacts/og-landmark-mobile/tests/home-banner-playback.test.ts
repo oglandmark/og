@@ -26,7 +26,7 @@ test('Home uses a static OG logo card with text changing every seven seconds', (
   assert.match(homeScreen, /og-landmark-brand-mark-color\.png/);
   assert.match(homeScreen, /entering=\{FadeInDown\.duration\(360\)\}/);
   assert.match(homeScreen, /exiting=\{FadeOutUp\.duration\(220\)\}/);
-  assert.match(homeScreen, /testID="home-property-category-shortcuts"[\s\S]*?<HomeBrandMessageCard isFocused=\{tabFocused\} \/>/);
+  assert.match(homeScreen, /testID="home-brand-card-backdrop"[\s\S]*?<HomeBrandMessageCard isFocused=\{tabFocused\} \/>[\s\S]*?testID="home-property-category-shortcuts"/);
 });
 
 test('banner video cleanup does not pause an already released native player', () => {

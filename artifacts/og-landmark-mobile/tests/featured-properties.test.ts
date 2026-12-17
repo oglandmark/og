@@ -29,9 +29,10 @@ test('Home replaces Find your property with circular photo category shortcuts', 
   assert.match(home, /categoryShortcutImageFrame: \{ width: 60, height: 60, borderRadius: 30/);
   assert.match(home, /homePropertyShortcuts\.map/);
   assert.ok(
-    home.indexOf('home-property-category-shortcuts') < home.indexOf('<HomeBrandMessageCard'),
-    'category shortcuts should appear above the branded message card',
+    home.indexOf('<HomeBrandMessageCard') < home.indexOf('home-property-category-shortcuts'),
+    'the branded message card should appear above category shortcuts',
   );
+  assert.match(home, /colors=\{\[colors\.actionDeep, colors\.primary\]\}/);
 });
 
 test('Home removes its top search and keeps the live featured list bounded', () => {

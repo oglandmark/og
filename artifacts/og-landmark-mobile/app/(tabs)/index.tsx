@@ -1758,7 +1758,7 @@ export default function HomeScreen() {
       )}
     >
       {/* ─── HEADER ─────────────────────────────────────────────────────── */}
-      <View style={[s.header, { paddingTop: topInset + 12 }]}>
+      <View style={[s.header, { paddingTop: topInset + 12, paddingBottom: 8 }]}>
         <View style={s.topBar}>
           <Pressable
             onPress={() => setDrawerOpen(true)}
@@ -1802,6 +1802,16 @@ export default function HomeScreen() {
 
       </View>
 
+      <LinearGradient
+        colors={[colors.actionDeep, colors.primary]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={s.brandCardBackdrop}
+        testID="home-brand-card-backdrop"
+      >
+        <HomeBrandMessageCard isFocused={tabFocused} />
+      </LinearGradient>
+
       {/* ─── HOME PROPERTY CATEGORY SHORTCUTS ───────────────────────────── */}
       <View style={s.categoryShortcutSection} testID="home-property-category-shortcuts">
         <ScrollView
@@ -1840,8 +1850,6 @@ export default function HomeScreen() {
           ))}
         </ScrollView>
       </View>
-
-      <HomeBrandMessageCard isFocused={tabFocused} />
 
       {/* ─── FEATURED PROPERTIES ────────────────────────────────────────── */}
       <View>
@@ -2120,6 +2128,7 @@ const s = StyleSheet.create({
   switchItem:       { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'center', borderRadius: 26 },
   switchText:       { fontFamily: 'Inter_700Bold', fontSize: 13, lineHeight: 17, letterSpacing: 0.45, includeFontPadding: false, textAlign: 'center' },
   categoryShortcutSection: { marginTop: 15, marginBottom: 8 },
+  brandCardBackdrop: { paddingBottom: 18, borderBottomLeftRadius: 30, borderBottomRightRadius: 30 },
   categoryShortcutsRow: { paddingHorizontal: 18, gap: 9 },
   categoryShortcut: { width: 68, alignItems: 'center' },
   categoryShortcutImageFrame: { width: 60, height: 60, borderRadius: 30, borderWidth: 2, padding: 2, overflow: 'hidden' },

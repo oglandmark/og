@@ -25,7 +25,6 @@ import { BrandMark } from '@/components/BrandMark';
 import { NotificationBell } from '@/components/NotificationBell';
 import { BrowseDiscoveryModule } from '@/components/BrowseDiscoveryModule';
 import HomeCategoryBannerCarousel, { type HomeCategoryBannerSlide } from '@/components/HomeCategoryBannerCarousel';
-import { DemoPropertyShowcase } from '@/components/DemoPropertyShowcase';
 import { shouldUseBundledHomeBanner } from '@/lib/homeBannerImageSource';
 import { toExpoImageSource } from '@/lib/expoImageSource';
 import { PropertyDemoBadge } from '@/components/PropertyDemoBadge';
@@ -2169,8 +2168,6 @@ export default function HomeScreen() {
           </ScrollView>
         </AnimatedReveal>
       )}
-
-      <DemoPropertyShowcase placement="home" />
 
       {/* ─── VERIFIED AGENTS ─────────────────────────────────────────────── */}
       <AnimatedReveal delay={260}>

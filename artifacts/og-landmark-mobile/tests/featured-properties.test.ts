@@ -34,10 +34,10 @@ test('Home replaces Find your property with circular photo category shortcuts', 
   );
 });
 
-test('Home limits heavy horizontal cards and keeps text typing out of parent state', () => {
+test('Home removes its top search and keeps the live featured list bounded', () => {
   assert.match(home, /featuredProps = useMemo\(\(\) => allProps\.filter\(\(p\) => p\.featured\)\.slice\(0, 8\)/);
-  assert.match(home, /const queryRef = useRef\(''\)/);
-  assert.match(home, /defaultValue=""/);
+  assert.doesNotMatch(home, /searchRow|searchIconWrap|locationChip|queryRef/);
+  assert.doesNotMatch(home, /Search properties|Search rentals/);
   assert.doesNotMatch(home, /const \[query,\s*setQuery\] = useState/);
 });
 

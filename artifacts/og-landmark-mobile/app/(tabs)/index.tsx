@@ -34,7 +34,6 @@ import {
 } from '@/lib/demoPropertyVisibility';
 import { selectRecommendedProperties } from '@/lib/recommendedProperties';
 import { selectLatestProperties } from '@/lib/latestProperties';
-import { ExploreMapView } from '@/components/ExploreMapView';
 import { useFocusEffect, useNavigation, useRouter } from 'expo-router';
 import { formatPrice, properties, propertyImages, Property } from '@/lib/properties';
 import { useAuth } from '@/context/AuthContext';
@@ -295,19 +294,6 @@ const HOME_PROPERTY_SHORTCUTS: {
 ];
 
 // ─── Static placeholder images ────────────────────────────────────────────────
-
-// ─── Location areas ───────────────────────────────────────────────────────────
-
-const LOCATION_AREAS = [
-  { label: 'All of Okara District',  value: 'Okara District',      icon: 'map'       as const },
-  { label: 'Okara City',             value: 'Okara',               icon: 'home'      as const },
-  { label: 'Depalpur',               value: 'Depalpur',            icon: 'map-pin'   as const },
-  { label: 'Renala Khurd',           value: 'Renala Khurd',        icon: 'map-pin'   as const },
-  { label: 'Hujra Shah Muqeem',      value: 'Hujra Shah Muqeem',   icon: 'map-pin'   as const },
-  { label: 'Basirpur',               value: 'Basirpur',            icon: 'map-pin'   as const },
-  { label: 'Haveli Lakha',           value: 'Haveli Lakha',        icon: 'map-pin'   as const },
-  { label: 'Select on Map',          value: '__map__',             icon: 'navigation' as const },
-];
 
 // ─── Helper types ─────────────────────────────────────────────────────────────
 
@@ -1192,86 +1178,6 @@ const acp = StyleSheet.create({
   meta:        { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#ffffffaa' },
 });
 
-// ─── Location Sheet ───────────────────────────────────────────────────────────
-
-function LocationSheet({ visible, selected, onSelect, onClose, colors, insets, mapProperties }: {
-  visible: boolean; selected: string; onSelect: (v: string) => void;
-  onClose: () => void; colors: Colors; insets: ReturnType<typeof useSafeAreaInsets>;
-  mapProperties: Property[];
-}) {
-  const [mapOpen, setMapOpen] = useState(false);
-
-  if (!visible) return null;
-
-  const handlePropertySelect = (id: number) => {
-    const prop = mapProperties.find((p) => p.id === id);
-    if (prop) { onSelect(prop.city); onClose(); }
-  };
-
-  return (
-    <Modal visible transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
-      <View style={{ flex: 1, justifyContent: 'flex-end' }}>
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: popupScrimColor(colors) }]}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
-        </View>
-        <PopupGlassSurface colors={colors} style={[ls.sheet, { paddingBottom: insets.bottom + 20 }]} radius={22}>
-          <View style={[ls.handle, { backgroundColor: colors.border }]} />
-          <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={ls.scrollContent} keyboardShouldPersistTaps="handled">
-            <Text style={[ls.heading, { color: colors.foreground }]}>Select Location</Text>
-            <Text style={[ls.sub, { color: colors.mutedForeground }]}>Browse properties in a specific area</Text>
-            {LOCATION_AREAS.map((area) => {
-              const isMapRow = area.value === '__map__';
-              const isSelected = isMapRow ? mapOpen : selected === area.value;
-              return (
-                <Pressable key={area.value} onPress={() => { if (isMapRow) { setMapOpen((o) => !o); } else { onSelect(area.value); onClose(); } }} style={({ pressed }) => [ls.row, glassControlStyle(colors, isSelected ? 'selected' : 'secondary'), { opacity: pressed ? 0.72 : 1 }]} accessibilityRole="button" accessibilityLabel={isMapRow ? 'Select a location on the map' : area.label} testID={isMapRow ? 'home-select-on-map' : undefined}>
-                  <View style={[ls.rowIcon, { backgroundColor: isSelected ? colors.action + '18' : colors.secondary }]}>
-                    <Feather name={area.icon} size={15} color={isSelected ? colors.selectionForeground : colors.mutedForeground} />
-                  </View>
-                  <Text style={[ls.rowLabel, { color: isSelected ? colors.selectionForeground : colors.foreground }]}>{area.label}</Text>
-                  {isSelected && !isMapRow && <Feather name="check" size={15} color={colors.selectionForeground} />}
-                  {isMapRow && <Feather name={mapOpen ? 'chevron-up' : 'chevron-down'} size={15} color={colors.action} />}
-                </Pressable>
-              );
-            })}
-            {mapOpen && (
-              <View style={[ls.mapPanel, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
-                <View style={ls.mapHeader}>
-                  <View style={{ flex: 1 }}>
-                    <Text style={[ls.mapTitle, { color: colors.foreground }]}>Browse Properties on Map</Text>
-                    <Text style={[ls.mapSub, { color: colors.mutedForeground }]}>Tap a property pin to select that area</Text>
-                  </View>
-                  <Feather name="map" size={18} color={colors.action} />
-                </View>
-                <ExploreMapView
-                  properties={mapProperties}
-                  count={mapProperties.length}
-                  colors={colors}
-                  onSelect={handlePropertySelect}
-                />
-              </View>
-            )}
-          </ScrollView>
-        </PopupGlassSurface>
-      </View>
-    </Modal>
-  );
-}
-
-const ls = StyleSheet.create({
-  sheet:    { maxHeight: '92%', borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingTop: 12, paddingHorizontal: 20, shadowColor: '#001F3F', shadowOpacity: 0.16, shadowRadius: 18, shadowOffset: { width: 0, height: -6 }, elevation: 12 },
-  scrollContent: { paddingBottom: 4 },
-  handle:   { width: 36, height: 3, borderRadius: 2, alignSelf: 'center', marginBottom: 18 },
-  heading:  { fontFamily: 'Inter_700Bold', fontSize: 20, marginBottom: 4 },
-  sub:      { fontFamily: 'Inter_400Regular', fontSize: 12, marginBottom: 18 },
-  row:      { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 13, borderBottomWidth: 1, borderRadius: 4 },
-  rowIcon:  { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
-  rowLabel: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 14 },
-  mapPanel: { marginTop: 14, borderRadius: 16, padding: 10, gap: 10 },
-  mapHeader: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 2 },
-  mapTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  mapSub: { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 3 },
-});
-
 // ─── Plot Area Calculator ─────────────────────────────────────────────────────
 
 function CalcResultCell({ label, value, accent, colors }: { label: string; value: string; accent?: boolean; colors: Colors }) {
@@ -1559,11 +1465,8 @@ export default function HomeScreen() {
     return unsub;
   }, [navigation]);
 
-  const queryRef = useRef('');
   const [transaction,      setTransaction]      = useState<Transaction>('Buy');
   const [drawerOpen,       setDrawerOpen]       = useState(false);
-  const [locationOpen,     setLocationOpen]     = useState(false);
-  const [selectedLocation, setSelectedLocation] = useState('Okara District');
   const [apiProps,         setApiProps]         = useState<Property[]>([]);
   const [apiLoading,       setApiLoading]       = useState(true);
   const [refreshing,       setRefreshing]       = useState(false);
@@ -1880,7 +1783,6 @@ export default function HomeScreen() {
               accessibilityState={{ selected: transaction === item }}
               onPress={() => {
                 setTransaction(item);
-                queryRef.current = '';
               }}
               style={({ pressed }) => [
                 s.switchItem,
@@ -1898,37 +1800,6 @@ export default function HomeScreen() {
           ))}
         </View>
 
-        {/* Smart Search */}
-        <View style={[s.searchRow, { backgroundColor: colors.surfaceRaised, borderColor: colors.border, shadowColor: colors.shadow }]}>
-          <Pressable
-            onPress={() => router.push({ pathname: '/explore', params: { type: transaction, search: queryRef.current } })}
-            accessibilityRole="button"
-            accessibilityLabel={`Search ${transaction === 'Buy' ? 'properties to buy' : 'properties to rent'}`}
-            style={s.searchIconWrap}
-          >
-            <Feather name="search" size={16} color={colors.action} />
-          </Pressable>
-          <TextInput
-            key={transaction}
-            defaultValue=""
-            onChangeText={(value) => { queryRef.current = value; }}
-            placeholder={`Search ${transaction === 'Buy' ? 'properties' : 'rentals in Okara District'}`}
-            placeholderTextColor={colors.mutedForeground}
-            style={[s.searchInput, { color: colors.foreground }]}
-            returnKeyType="search"
-            onSubmitEditing={() => router.push({ pathname: '/explore', params: { type: transaction, search: queryRef.current } })}
-          />
-          <Pressable
-            onPress={() => setLocationOpen(true)}
-            style={[s.locationChip, glassControlStyle(colors, 'secondary')]}
-            accessibilityRole="button"
-            accessibilityLabel={`Change location, currently ${selectedLocation}`}
-          >
-            <Feather name="map-pin" size={11} color={colors.action} />
-            <Text style={[s.locationChipText, { color: colors.action }]} numberOfLines={1}>{selectedLocation}</Text>
-            <Feather name="chevron-down" size={11} color={colors.action} />
-          </Pressable>
-        </View>
       </View>
 
       {/* ─── HOME PROPERTY CATEGORY SHORTCUTS ───────────────────────────── */}
@@ -2232,7 +2103,6 @@ export default function HomeScreen() {
 
       {/* ─── DRAWERS & MODALS ─────────────────────────────────────────────── */}
       <MenuDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} onNavigate={handleDrawerNavigate} onInfo={handleDrawerInfo} />
-      <LocationSheet visible={locationOpen} selected={selectedLocation} onSelect={setSelectedLocation} onClose={() => setLocationOpen(false)} colors={colors} insets={insets} mapProperties={allProps} />
     </ScrollView>
   );
 }
@@ -2249,11 +2119,6 @@ const s = StyleSheet.create({
   switcher:         { width: 196, height: 44, flexDirection: 'row', borderRadius: 30, alignSelf: 'flex-start', padding: 3, marginBottom: 15, borderWidth: 1 },
   switchItem:       { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'center', borderRadius: 26 },
   switchText:       { fontFamily: 'Inter_700Bold', fontSize: 13, lineHeight: 17, letterSpacing: 0.45, includeFontPadding: false, textAlign: 'center' },
-  searchRow:        { flexDirection: 'row', alignItems: 'center', borderRadius: 22, borderWidth: 1, paddingLeft: 10, paddingRight: 10, height: 50, gap: 9, shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 5 }, elevation: 3 },
-  searchIconWrap:   { width: 34, height: 34, alignItems: 'center', justifyContent: 'center' },
-  searchInput:      { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13 },
-  locationChip:     { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderRadius: 20, paddingHorizontal: 10, paddingVertical: 7, maxWidth: 128 },
-  locationChipText: { fontFamily: 'Inter_600SemiBold', fontSize: 10, flex: 1 },
   categoryShortcutSection: { marginTop: 15, marginBottom: 8 },
   categoryShortcutsRow: { paddingHorizontal: 18, gap: 9 },
   categoryShortcut: { width: 68, alignItems: 'center' },

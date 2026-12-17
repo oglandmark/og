@@ -85,7 +85,7 @@ export function PremiumBrowseIcon({
   return (
     <View style={[styles.halo, { width: frameSize + 8, height: frameSize + 8, opacity: active ? 1 : 0.72 }]}>
       <LinearGradient
-        colors={active ? [colors.primary, '#f4d992', colors.primary] : [colors.border, colors.secondary, colors.border]}
+        colors={active ? [colors.primary, '#001F3F', colors.primary] : [colors.border, colors.secondary, colors.border]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={[styles.frame, { width: frameSize, height: frameSize, borderRadius: frameSize / 2 }]}

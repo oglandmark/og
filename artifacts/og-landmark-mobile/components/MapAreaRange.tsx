@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
     borderRadius: 9,
     backgroundColor: MAP_AREA_COLOR,
     borderWidth: 3,
-    borderColor: '#FFFFFF',
+    borderColor: '#FFFDF7',
     shadowColor: '#001F3F',
     shadowOpacity: 0.24,
     shadowRadius: 4,

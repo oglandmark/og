@@ -67,7 +67,7 @@ const TYPES_BY_CATEGORY: Record<Category, string[]> = {
   Industrial:   ['Industrial Plot', 'Factory', 'Warehouse', 'Industrial Building', 'Industrial Land'],
 };
 
-const INDUSTRIAL_COLOR = '#374151';
+const INDUSTRIAL_COLOR = '#001F3F';
 
 const STATUSES = ['For Sale', 'For Rent'] as const;
 const AREA_UNITS = ['Marla', 'Kanal', 'Acre', 'Sq. Ft.'] as const;
@@ -114,7 +114,7 @@ function NotLoggedInPrompt({ colors, topInset, insets, router }: any) {
       </Text>
 
       <View style={[styles.loginCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.12)' }]} />
         <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
         <View style={[styles.loginIconWrap, { backgroundColor: colors.goldGlass, borderColor: colors.goldGlassBorder }]}>
           <Feather name="user" size={22} color={colors.goldForeground} />
@@ -486,8 +486,8 @@ function AgentForm({ colors, topInset, user, router }: any) {
             <AnimatedReveal delay={120}>
               <Text style={[styles.label, { color: colors.foreground, textAlign: rtl }]}>Land Size</Text>
               <View style={styles.sizeRow}>
-                <View style={[styles.sizeInputWrap, { borderColor: errors.area ? '#e53e3e' : colors.glassBorder }]}>
-                  <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+                <View style={[styles.sizeInputWrap, { borderColor: errors.area ? '#001F3F' : colors.glassBorder }]}>
+                  <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.12)' }]} />
                   <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
                   <TextInput value={agriSize} onChangeText={setAgriSize} placeholder="e.g. 25"
                     placeholderTextColor={colors.mutedForeground} keyboardType="decimal-pad"
@@ -512,7 +512,7 @@ function AgentForm({ colors, topInset, user, router }: any) {
                   = {(parseFloat(agriSize) / 8).toFixed(2)} Acres · {(parseFloat(agriSize) * 20).toFixed(0)} Marla
                 </Text>
               )}
-              {errors.area ? <Text style={[styles.errorText, { color: '#e53e3e' }]}>{errors.area}</Text> : null}
+              {errors.area ? <Text style={[styles.errorText, { color: '#001F3F' }]}>{errors.area}</Text> : null}
             </AnimatedReveal>
 
             {/* Water Access */}
@@ -575,7 +575,7 @@ function AgentForm({ colors, topInset, user, router }: any) {
               <Text style={[styles.label, { color: colors.foreground, textAlign: rtl, marginTop: 14 }]}>Village / Mauza</Text>
               <Pressable onPress={() => setShowVillages(!showVillages)}
                 style={[styles.dropdownShell, glassControlStyle(colors, 'secondary')]}>
-                <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+                <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.12)' }]} />
                 <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
                 <Text style={[styles.dropdownText, { color: village ? colors.foreground : colors.mutedForeground }]}>
                   {village || 'Select village or type a mauza name'}
@@ -621,14 +621,14 @@ function AgentForm({ colors, topInset, user, router }: any) {
             <AnimatedReveal delay={220}>
               <SectionDivider label="PRICING" colors={colors} />
               <GlassField label="Expected Price (PKR)" placeholder="e.g. 35000000" value={price} onChangeText={setPrice} keyboardType="numeric" colors={colors} rtl={isRTL} />
-              {errors.price ? <Text style={[styles.errorText, { color: '#e53e3e', marginTop: -10 }]}>{errors.price}</Text> : null}
+              {errors.price ? <Text style={[styles.errorText, { color: '#001F3F', marginTop: -10 }]}>{errors.price}</Text> : null}
             </AnimatedReveal>
 
             {/* Description */}
             <AnimatedReveal delay={240}>
               <Text style={[styles.label, { color: colors.foreground, textAlign: rtl }]}>Description</Text>
-              <View style={[styles.textAreaShell, { borderColor: errors.description ? '#e53e3e' : colors.glassBorder }]}>
-                <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+              <View style={[styles.textAreaShell, { borderColor: errors.description ? '#001F3F' : colors.glassBorder }]}>
+                <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.12)' }]} />
                 <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
                 <TextInput value={description} onChangeText={setDescription}
                   placeholder="Describe the land — soil condition, water availability, crop history, access road, electricity..."
@@ -636,7 +636,7 @@ function AgentForm({ colors, topInset, user, router }: any) {
                   multiline numberOfLines={4} textAlignVertical="top" textAlign={rtl}
                   style={[styles.textArea, { color: colors.foreground }]} />
               </View>
-              {errors.description ? <Text style={[styles.errorText, { color: '#e53e3e' }]}>{errors.description}</Text> : null}
+              {errors.description ? <Text style={[styles.errorText, { color: '#001F3F' }]}>{errors.description}</Text> : null}
             </AnimatedReveal>
 
             {/* Photos + Video */}
@@ -700,8 +700,8 @@ function AgentForm({ colors, topInset, user, router }: any) {
             <AnimatedReveal delay={115}>
               <Text style={[styles.label, { color: colors.foreground }]}>Plot / Land Area</Text>
               <View style={{ flexDirection: 'row', gap: 10, marginBottom: 18 }}>
-                <View style={[styles.inputShell, { flex: 1, borderColor: errors.area ? '#e53e3e' : colors.glassBorder }]}>
-                  <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+                <View style={[styles.inputShell, { flex: 1, borderColor: errors.area ? '#001F3F' : colors.glassBorder }]}>
+                  <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.12)' }]} />
                   <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
                   <TextInput value={area} onChangeText={setArea} placeholder="e.g. 10"
                     placeholderTextColor={colors.mutedForeground} keyboardType="numeric"
@@ -716,7 +716,7 @@ function AgentForm({ colors, topInset, user, router }: any) {
                   ))}
                 </ScrollView>
               </View>
-              {errors.area ? <Text style={[styles.errorText, { color: '#e53e3e', marginTop: -14 }]}>{errors.area}</Text> : null}
+              {errors.area ? <Text style={[styles.errorText, { color: '#001F3F', marginTop: -14 }]}>{errors.area}</Text> : null}
             </AnimatedReveal>
 
             {/* Covered area */}
@@ -852,8 +852,8 @@ function AgentForm({ colors, topInset, user, router }: any) {
             <AnimatedReveal delay={130}>
               <Text style={[styles.label, { color: colors.foreground }]}>Area</Text>
               <View style={{ flexDirection: 'row', gap: 10, marginBottom: 18 }}>
-                <View style={[styles.inputShell, { flex: 1, borderColor: errors.area ? '#e53e3e' : colors.glassBorder }]}>
-                  <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+                <View style={[styles.inputShell, { flex: 1, borderColor: errors.area ? '#001F3F' : colors.glassBorder }]}>
+                  <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.12)' }]} />
                   <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
                   <TextInput value={area} onChangeText={setArea} placeholder="e.g. 10"
                     placeholderTextColor={colors.mutedForeground} keyboardType="numeric"
@@ -868,7 +868,7 @@ function AgentForm({ colors, topInset, user, router }: any) {
                   ))}
                 </ScrollView>
               </View>
-              {errors.area ? <Text style={[styles.errorText, { color: '#e53e3e', marginTop: -14 }]}>{errors.area}</Text> : null}
+              {errors.area ? <Text style={[styles.errorText, { color: '#001F3F', marginTop: -14 }]}>{errors.area}</Text> : null}
             </AnimatedReveal>
 
             {/* City */}
@@ -1038,7 +1038,7 @@ function MediaPicker({
             <View key={i} style={mStyles.thumbWrap}>
               <Image source={{ uri }} style={mStyles.thumb} resizeMode="cover" />
               <Pressable onPress={() => onRemovePhoto(i)} style={[mStyles.thumbRemove, glassControlStyle(colors, 'destructive')]}>
-                <Feather name="x" size={10} color="#ffffff" />
+                <Feather name="x" size={10} color="#FFFDF7" />
               </Pressable>
             </View>
           ))}
@@ -1237,7 +1237,7 @@ function BuyerForm({ colors, topInset, user, router }: any) {
           </Pressable>
         ))}
       </View>
-      {errors.city ? <Text style={[styles.errorText, { color: '#e53e3e' }]}>{errors.city}</Text> : null}
+      {errors.city ? <Text style={[styles.errorText, { color: '#001F3F' }]}>{errors.city}</Text> : null}
 
       {areas.length > 0 && (
         <>
@@ -1279,7 +1279,7 @@ function GlassField({ label, placeholder, value, onChangeText, keyboardType, col
     <View style={styles.field}>
       <Text style={[styles.label, { color: colors.foreground, textAlign: rtl ? 'right' : 'left' }]}>{label}</Text>
       <View style={[styles.inputShell, { borderColor: colors.glassBorder }]}>
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.12)' }]} />
         <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
         <TextInput value={value} onChangeText={onChangeText} placeholder={placeholder}
           placeholderTextColor={colors.mutedForeground} keyboardType={keyboardType}
@@ -1312,7 +1312,7 @@ function ToggleField({ label, subtitle, icon, value, onChange, colors, accentCol
         </Pressable>
         <Pressable onPress={() => onChange(false)}
           style={[styles.yesNo, glassControlStyle(colors, value === false ? 'destructive' : 'secondary')]}>
-          <Text style={[styles.yesNoText, { color: value === false ? '#ffffff' : colors.mutedForeground }]}>No</Text>
+          <Text style={[styles.yesNoText, { color: value === false ? '#FFFDF7' : colors.mutedForeground }]}>No</Text>
         </Pressable>
       </View>
     </View>
@@ -1340,15 +1340,15 @@ function Field({
   return (
     <View style={styles.field}>
       <Text style={[styles.label, { color: colors.foreground }]}>{label}</Text>
-      <View style={[styles.inputShell, multiline && { height: 100 }, { borderColor: error ? '#e53e3e' : colors.glassBorder }]}>
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+      <View style={[styles.inputShell, multiline && { height: 100 }, { borderColor: error ? '#001F3F' : colors.glassBorder }]}>
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.12)' }]} />
         <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
         <TextInput value={value} onChangeText={onChangeText} placeholder={placeholder}
           placeholderTextColor={colors.mutedForeground} keyboardType={keyboardType}
           multiline={multiline}
           style={[styles.input, multiline && { height: 90, paddingTop: 12, textAlignVertical: 'top' }, { color: colors.foreground }]} />
       </View>
-      {error ? <Text style={[styles.errorText, { color: '#e53e3e' }]}>{error}</Text> : null}
+      {error ? <Text style={[styles.errorText, { color: '#001F3F' }]}>{error}</Text> : null}
     </View>
   );
 }
@@ -1365,7 +1365,7 @@ const styles = StyleSheet.create({
   field: { marginBottom: 16 },
   inputShell: {
     height: 52, borderWidth: 1, borderRadius: 13, overflow: 'hidden',
-    shadowColor: '#1c2024', shadowOpacity: 0.05, shadowRadius: 10,
+    shadowColor: '#001F3F', shadowOpacity: 0.05, shadowRadius: 10,
     shadowOffset: { width: 0, height: 4 }, elevation: 2,
   },
   input: { flex: 1, paddingHorizontal: 14, fontFamily: 'Inter_400Regular', fontSize: 13 },
@@ -1442,7 +1442,7 @@ const styles = StyleSheet.create({
     shadowColor: brandColors.light.action, shadowOpacity: 0.2, shadowRadius: 14,
     shadowOffset: { width: 0, height: 6 }, elevation: 6,
   },
-  submitText: { color: '#ffffff', fontFamily: 'Inter_600SemiBold', fontSize: 14 },
+  submitText: { color: '#FFFDF7', fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   hint: { fontFamily: 'Inter_400Regular', fontSize: 11, textAlign: 'center', lineHeight: 17, marginTop: 10 },
   // error
   errorText: { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 4, marginBottom: 6 },

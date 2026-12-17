@@ -179,7 +179,7 @@ export function AuthSocialButtons({ disabled }: { disabled: boolean }) {
           accessibilityLabel="Continue with Google"
           style={[styles.socialButton, glassControlStyle(colors, 'secondary')]}
         >
-          <FontAwesome5 name="google" size={18} color="#4285F4" />
+          <FontAwesome5 name="google" size={18} color="#001F3F" />
         </Pressable>
         <Pressable
           onPress={() => setComingSoonProvider('Apple')}
@@ -188,7 +188,7 @@ export function AuthSocialButtons({ disabled }: { disabled: boolean }) {
           accessibilityLabel="Continue with Apple"
           style={[styles.socialButton, glassControlStyle(colors, 'secondary')]}
         >
-          <FontAwesome5 name="apple" size={20} color="#000000" />
+          <FontAwesome5 name="apple" size={20} color="#001F3F" />
         </Pressable>
         <Pressable
           onPress={() => setComingSoonProvider('Facebook')}
@@ -197,7 +197,7 @@ export function AuthSocialButtons({ disabled }: { disabled: boolean }) {
           accessibilityLabel="Continue with Facebook"
           style={[styles.socialButton, glassControlStyle(colors, 'secondary')]}
         >
-          <FontAwesome5 name="facebook" size={18} color="#1877F2" />
+          <FontAwesome5 name="facebook" size={18} color="#001F3F" />
         </Pressable>
       </View>
 

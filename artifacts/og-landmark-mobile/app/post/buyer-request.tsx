@@ -209,14 +209,14 @@ export default function BuyerRequestScreen() {
           <Label colors={colors}>Property Size Range (optional)</Label>
           <View style={st.sizeRow}>
             <View style={[st.inputWrap, { flex: 1, borderColor: colors.glassBorder, backgroundColor: colors.glassCard }]}>
-              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.12)' }]} />
               <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
               <TextInput value={minSize} onChangeText={setMinSize} placeholder="Min" keyboardType="numeric"
                 placeholderTextColor={colors.mutedForeground} style={[st.input, { color: colors.foreground }]} />
             </View>
             <Text style={[st.toText, { color: colors.mutedForeground }]}>to</Text>
             <View style={[st.inputWrap, { flex: 1, borderColor: colors.glassBorder, backgroundColor: colors.glassCard }]}>
-              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.12)' }]} />
               <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
               <TextInput value={maxSize} onChangeText={setMaxSize} placeholder="Max" keyboardType="numeric"
                 placeholderTextColor={colors.mutedForeground} style={[st.input, { color: colors.foreground }]} />
@@ -294,8 +294,8 @@ export default function BuyerRequestScreen() {
         {/* ── Requirements ── */}
         <AnimatedReveal delay={205}>
           <Label colors={colors}>Requirements *</Label>
-          <View style={[st.textAreaWrap, { borderColor: errors.requirements ? '#e53e3e' : colors.glassBorder, backgroundColor: colors.glassCard }]}>
-            <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+          <View style={[st.textAreaWrap, { borderColor: errors.requirements ? '#001F3F' : colors.glassBorder, backgroundColor: colors.glassCard }]}>
+            <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.12)' }]} />
             <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
             <TextInput
               value={requirements} onChangeText={setRequirements}
@@ -335,8 +335,8 @@ function GlassField({ label, placeholder, value, onChangeText, keyboardType, col
   return (
     <View style={{ marginBottom: 16 }}>
       <Text style={[st.label, { color: colors.foreground }]}>{label}</Text>
-      <View style={[st.inputWrap, { borderColor: error ? '#e53e3e' : colors.glassBorder, backgroundColor: colors.glassCard }]}>
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+      <View style={[st.inputWrap, { borderColor: error ? '#001F3F' : colors.glassBorder, backgroundColor: colors.glassCard }]}>
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.12)' }]} />
         <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
         <TextInput value={value} onChangeText={onChangeText} placeholder={placeholder}
           placeholderTextColor={colors.mutedForeground} keyboardType={keyboardType ?? 'default'}
@@ -373,7 +373,7 @@ const st = StyleSheet.create({
   submit:        { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, borderRadius: 16, paddingVertical: 11, marginTop: 8 },
   submitText:    { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   hint:          { fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', marginTop: 10 },
-  errorText:     { fontFamily: 'Inter_400Regular', fontSize: 12, color: '#e53e3e', marginTop: 2, marginBottom: 8 },
+  errorText:     { fontFamily: 'Inter_400Regular', fontSize: 12, color: '#001F3F', marginTop: 2, marginBottom: 8 },
   // Success
   successIcon:   { width: 80, height: 80, borderRadius: 24, alignItems: 'center', justifyContent: 'center', borderWidth: 1, marginBottom: 20 },
   successTitle:  { fontFamily: 'Inter_700Bold', fontSize: 26, textAlign: 'center', marginBottom: 10 },

@@ -21,6 +21,61 @@ const cachedBuildStart = 'function build(f){E.clear();';
 const defaultParticleMarkup = 'pts+=`<circle id="p${i}" r="2" fill="${PT[i].c}"/>`';
 const sizedParticleMarkup = 'pts+=`<circle id="p${i}" r="${PT[i].r}" fill="${PT[i].c}"/>`';
 const dynamicParticleRadius = "e.setAttribute('r',p.r);";
+const paletteColors = {
+  cream: [247, 242, 229],
+  creamyWhite: [255, 253, 247],
+  navy: [0, 31, 63],
+} as const;
+
+function paletteColor(red: number, green: number, blue: number): readonly number[] {
+  if (red === 247 && green === 242 && blue === 229) return paletteColors.cream;
+  if (red === 255 && green === 253 && blue === 247) return paletteColors.creamyWhite;
+  if (red === 0 && green === 31 && blue === 63) return paletteColors.navy;
+  const linear = [red, green, blue].map((channel) => {
+    const value = channel / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = 0.2126 * linear[0]! + 0.7152 * linear[1]! + 0.0722 * linear[2]!;
+  return luminance >= 0.78 ? paletteColors.creamyWhite : paletteColors.navy;
+}
+
+function normalizeSplashColors(html: string): string {
+  const normalizedHex = html.replace(/#([0-9a-f]{3,8})\b/gi, (match, sourceHex: string) => {
+    const expanded = sourceHex.length <= 4
+      ? [...sourceHex].map((channel) => channel + channel).join('')
+      : sourceHex;
+    if (expanded.length !== 6 && expanded.length !== 8) return match;
+
+    const sourceBase = expanded.slice(0, 6).toUpperCase();
+    const knownPalette = sourceBase === 'F7F2E5' || sourceBase === 'FFFDF7' || sourceBase === '001F3F';
+    const target = knownPalette
+      ? sourceBase
+      : paletteColor(
+        Number.parseInt(sourceBase.slice(0, 2), 16),
+        Number.parseInt(sourceBase.slice(2, 4), 16),
+        Number.parseInt(sourceBase.slice(4, 6), 16),
+      ).map((channel) => channel.toString(16).padStart(2, '0')).join('').toUpperCase();
+    const alpha = expanded.length === 8 ? expanded.slice(6).toUpperCase() : '';
+    return `#${target}${alpha}`;
+  });
+
+  return normalizedHex.replace(/\brgba?\(([^)]*)\)/gi, (match, sourceChannels: string) => {
+    const parts = sourceChannels.split(',').map((part) => part.trim());
+    if (parts.length < 3) return match;
+    const channels = parts.slice(0, 3).map((part) => {
+      const value = Number.parseFloat(part);
+      return part.endsWith('%') ? value * 2.55 : value;
+    });
+    if (channels.some((channel) => !Number.isFinite(channel))) return match;
+    const [red, green, blue] = channels as [number, number, number];
+    const target = paletteColor(red, green, blue);
+    const normalized = `rgb(${target.join(', ')})`;
+    if (parts.length < 4) return normalized;
+    const alpha = parts[3]!.startsWith('.') ? `0${parts[3]}` : parts[3];
+    return `rgba(${target.join(', ')}, ${alpha})`;
+  });
+}
+
 const legacySplashBackground =
   '<radialGradient id="bg" cx=".5" cy=".36" r=".8"><stop offset="0" stop-color="#0047AB"/><stop offset=".5" stop-color="#003366"/><stop offset="1" stop-color="#001F3F"/></radialGradient>';
 const creamSplashBackground =
@@ -64,7 +119,7 @@ export function prepareSplashHtml(source: string): string {
     throw new Error('Splash reference changed; update the splash adapter.');
   }
 
-  return source
+  const prepared = source
     .replace(legacySplashBackground, creamSplashBackground)
     .replace(legacyLogoGradient, navyLogoGradient)
     .replace('stroke="#C9A55C"/></g></g>', 'stroke="#001F3F"/></g></g>')
@@ -81,4 +136,6 @@ export function prepareSplashHtml(source: string): string {
     .replace(buildStart, cachedBuildStart)
     .replace(defaultParticleMarkup, sizedParticleMarkup)
     .replace(dynamicParticleRadius, '');
+
+  return normalizeSplashColors(prepared);
 }

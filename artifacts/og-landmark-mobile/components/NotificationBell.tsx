@@ -63,5 +63,5 @@ export function NotificationBell({ compact = false, inverse = false }: { compact
 const styles = StyleSheet.create({
   button: { borderRadius: 13, borderWidth: 1, alignItems: 'center', justifyContent: 'center', position: 'relative' },
   count: { position: 'absolute', top: -5, right: -5, minWidth: 17, height: 17, borderRadius: 9, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3 },
-  countText: { color: '#ffffff', fontFamily: 'Inter_700Bold', fontSize: 9, lineHeight: 11 },
+  countText: { color: '#FFFDF7', fontFamily: 'Inter_700Bold', fontSize: 9, lineHeight: 11 },
 });

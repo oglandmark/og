@@ -32,7 +32,7 @@ const LEAD_STATUS_MAP: Record<string, { label: string; color: string }> = {
   contacted:  { label: 'Contacted', color: '#001F3F' },
   interested: { label: 'Interested',color: brandColors.light.action },
   viewing:    { label: 'Viewing',   color: '#001F3F' },
-  closed:     { label: 'Closed',   color: '#888888' },
+  closed:     { label: 'Closed',   color: '#001F3F' },
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -94,16 +94,16 @@ function DeveloperDashboard({
   const portal = portalCopy?.developer;
 
   const kpiCards = [
-    { key: 'totalProjects', label: portal?.kpiLabels?.totalProjects || tr('totalProjects'), value: String(stats.totalProjects), icon: 'layers' as const, color: '#003366' },
+    { key: 'totalProjects', label: portal?.kpiLabels?.totalProjects || tr('totalProjects'), value: String(stats.totalProjects), icon: 'layers' as const, color: '#001F3F' },
     { key: 'activeProjects', label: portal?.kpiLabels?.activeProjects || tr('activeProjects'), value: String(stats.activeProjects), icon: 'activity' as const, color: colors.teal },
     { key: 'availableUnits', label: portal?.kpiLabels?.availableUnits || tr('availableUnits'), value: String(stats.availableUnits), icon: 'grid' as const, color: colors.action },
-    { key: 'reservedUnits', label: portal?.kpiLabels?.reservedUnits || tr('reservedUnits'), value: String(stats.reservedUnits), icon: 'lock' as const, color: '#6b3a1a' },
-    { key: 'newLeads', label: portal?.kpiLabels?.newLeads || tr('devNewLeads'), value: String(devLeadStats.newCount), icon: 'users' as const, color: '#003366' },
+    { key: 'reservedUnits', label: portal?.kpiLabels?.reservedUnits || tr('reservedUnits'), value: String(stats.reservedUnits), icon: 'lock' as const, color: '#001F3F' },
+    { key: 'newLeads', label: portal?.kpiLabels?.newLeads || tr('devNewLeads'), value: String(devLeadStats.newCount), icon: 'users' as const, color: '#001F3F' },
     { key: 'siteVisits', label: portal?.kpiLabels?.siteVisits || tr('devSiteVisits'), value: String(visitCount), icon: 'calendar' as const, color: colors.teal },
   ].filter((card) => portal?.statVisibility?.[card.key] !== false);
 
   const financialCards = [
-    { key: 'totalListed', label: portal?.financialLabels?.totalListed || tr('totalListedValue'), value: stats.totalListedValue > 0 ? `PKR ${formatPKR(stats.totalListedValue)}` : '—', icon: 'trending-up' as const, color: '#003366' },
+    { key: 'totalListed', label: portal?.financialLabels?.totalListed || tr('totalListedValue'), value: stats.totalListedValue > 0 ? `PKR ${formatPKR(stats.totalListedValue)}` : '—', icon: 'trending-up' as const, color: '#001F3F' },
     { key: 'reserved', label: portal?.financialLabels?.reserved || tr('reservedValue'), value: stats.reservedValue > 0 ? `PKR ${formatPKR(stats.reservedValue)}` : '—', icon: 'lock' as const, color: colors.action },
     { key: 'sold', label: portal?.financialLabels?.sold || tr('soldValue'), value: stats.soldValue > 0 ? `PKR ${formatPKR(stats.soldValue)}` : '—', icon: 'check-circle' as const, color: colors.teal },
   ];
@@ -185,7 +185,7 @@ function DeveloperDashboard({
           {kpiCards.map((k, i) => (
             <AnimatedReveal key={k.label} delay={120 + i * 35} style={ds.kpiWrap}>
               <View style={[ds.kpiCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
-                <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+                <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.122)' }]} />
                 <View style={[ds.kpiIcon, { backgroundColor: k.color + '18' }]}>
                   <Feather name={k.icon} size={15} color={k.color} />
                 </View>
@@ -224,7 +224,7 @@ function DeveloperDashboard({
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}>
           {financialCards.map((f) => (
             <View key={f.label} style={[ds.finCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
-              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.122)' }]} />
               <View style={[ds.finIcon, { backgroundColor: f.color + '18' }]}>
                 <Feather name={f.icon} size={16} color={f.color} />
               </View>
@@ -250,7 +250,7 @@ function DeveloperDashboard({
               <Text style={ds.promoteBannerDesc}>{portal?.promotionDescription || tr('promoteBannerDesc')}</Text>
             </View>
           </View>
-          <Feather name="arrow-right" size={18} color="#ffffff99" />
+          <Feather name="arrow-right" size={18} color="#FFFDF799" />
         </Pressable>
       </AnimatedReveal>}
 
@@ -267,7 +267,7 @@ function DeveloperDashboard({
                  style={({ pressed }) => [{ ...ds.actionCard, ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.85 : 1 }]}
               >
                 <View style={ds.actionIcon}>
-                  <Feather name={a.icon} size={18} color="#ffffff" />
+                  <Feather name={a.icon} size={18} color="#FFFDF7" />
                 </View>
                 <Text style={[ds.actionLabel, { textAlign: rtl }]}>{a.label}</Text>
               </Pressable>
@@ -418,12 +418,12 @@ export default function DashboardScreen() {
 
   // ── Agent / other dashboard ──────────────────────────────────────
   const agentStats = [
-    { key: 'activeListings', label: agentPortal?.statLabels?.activeListings || tr('activeListings'), value: String(activeListingsCount), icon: 'home' as const, color: '#003366', route: '/(tabs)/listings' },
+    { key: 'activeListings', label: agentPortal?.statLabels?.activeListings || tr('activeListings'), value: String(activeListingsCount), icon: 'home' as const, color: '#001F3F', route: '/(tabs)/listings' },
     { key: 'totalViews', label: agentPortal?.statLabels?.totalViews || tr('totalViews'), value: String(totalViews), icon: 'eye' as const, color: colors.teal, route: '/settings/analytics' },
     { key: 'newLeads', label: agentPortal?.statLabels?.newLeads || tr('newLeads'), value: String(newLeadsCount), icon: 'users' as const, color: colors.action, route: '/(tabs)/leads' },
     { key: 'totalLeads', label: agentPortal?.statLabels?.totalLeads || agentPortal?.totalLeadsLabel || 'Total Leads', value: String(totalLeadsCount), icon: 'user-check' as const, color: colors.teal, route: '/(tabs)/leads' },
     { key: 'todayVisits', label: agentPortal?.statLabels?.todayVisits || agentPortal?.todayVisitsLabel || "Today's Visits", value: String(todayVisits), icon: 'calendar' as const, color: '#001F3F', route: '/agent/visits' },
-    { key: 'upcomingVisits', label: agentPortal?.statLabels?.upcomingVisits || agentPortal?.upcomingVisitsLabel || 'Upcoming Visits', value: String(upcomingVisits), icon: 'clock' as const, color: '#b94b42', route: '/agent/visits' },
+    { key: 'upcomingVisits', label: agentPortal?.statLabels?.upcomingVisits || agentPortal?.upcomingVisitsLabel || 'Upcoming Visits', value: String(upcomingVisits), icon: 'clock' as const, color: '#001F3F', route: '/agent/visits' },
   ].filter((card) => agentPortal?.statVisibility?.[card.key] !== false);
   const agentActions = [
     { key: 'postProperty', label: agentPortal?.actionLabels?.postProperty || 'Post Property', icon: 'plus-circle' as const, route: '/(tabs)/post-ad' },
@@ -496,7 +496,7 @@ export default function DashboardScreen() {
                 onPress={() => router.push(s.route as Parameters<typeof router.push>[0])}
                 style={({ pressed }) => [styles.statCard, { backgroundColor: colors.card, borderColor: colors.border, opacity: pressed ? 0.85 : 1 }]}
               >
-                <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+                <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.122)' }]} />
                 <View style={[styles.statIconWrap, { backgroundColor: s.color + '18' }]}>
                   <Feather name={s.icon} size={18} color={s.color} />
                 </View>
@@ -520,8 +520,8 @@ export default function DashboardScreen() {
                 onPress={() => router.push(a.route as Parameters<typeof router.push>[0])}
                  style={({ pressed }) => [{ ...styles.actionCard, ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.85 : 1 }]}
               >
-                <View style={[styles.actionIconWrap, { backgroundColor: '#ffffff22' }]}>
-                  <Feather name={a.icon} size={20} color="#ffffff" />
+                <View style={[styles.actionIconWrap, { backgroundColor: '#FFFDF722' }]}>
+                  <Feather name={a.icon} size={20} color="#FFFDF7" />
                 </View>
                 <Text style={[styles.actionLabel, { textAlign: rtl }]}>{a.label}</Text>
               </Pressable>
@@ -549,7 +549,7 @@ export default function DashboardScreen() {
             </AnimatedReveal>
           ) : (
             recentLeads.map((lead, i) => {
-              const lsm = LEAD_STATUS_MAP[lead.status] ?? { label: lead.status, color: '#888' };
+              const lsm = LEAD_STATUS_MAP[lead.status] ?? { label: lead.status, color: '#001F3F' };
               return (
                 <AnimatedReveal key={lead.id} delay={300 + i * 50}>
                   <Pressable
@@ -609,18 +609,18 @@ const ds = StyleSheet.create({
   finValue:      { fontFamily: 'Inter_700Bold', fontSize: 18, letterSpacing: -0.3 },
   finLabel:      { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14 },
   actionCard:    { borderRadius: 16, padding: 16, gap: 10 },
-  actionIcon:    { width: 40, height: 40, borderRadius: 12, backgroundColor: '#ffffff22', alignItems: 'center', justifyContent: 'center' },
-  actionLabel:   { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#ffffff', lineHeight: 17 },
+  actionIcon:    { width: 40, height: 40, borderRadius: 12, backgroundColor: '#FFFDF722', alignItems: 'center', justifyContent: 'center' },
+  actionLabel:   { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#FFFDF7', lineHeight: 17 },
   promoteBanner: { flexDirection: 'row', alignItems: 'center', borderRadius: 18, paddingVertical: 16, paddingHorizontal: 18 },
   promoteBannerLeft:    { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 14 },
-  promoteBannerIconWrap:{ width: 44, height: 44, borderRadius: 14, backgroundColor: '#ffffff18', alignItems: 'center', justifyContent: 'center' },
-  promoteBannerTitle:   { fontFamily: 'Inter_700Bold', fontSize: 15, color: '#ffffff', marginBottom: 3 },
-  promoteBannerDesc:    { fontFamily: 'Inter_400Regular', fontSize: 11, color: '#ffffffaa' },
+  promoteBannerIconWrap:{ width: 44, height: 44, borderRadius: 14, backgroundColor: '#FFFDF718', alignItems: 'center', justifyContent: 'center' },
+  promoteBannerTitle:   { fontFamily: 'Inter_700Bold', fontSize: 15, color: '#FFFDF7', marginBottom: 3 },
+  promoteBannerDesc:    { fontFamily: 'Inter_400Regular', fontSize: 11, color: '#FFFDF7AA' },
   emptyCard:     { borderRadius: 18, padding: 28, alignItems: 'center', gap: 8 },
   emptyTitle:    { fontFamily: 'Inter_700Bold', fontSize: 15, textAlign: 'center' },
   emptyDesc:     { fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', lineHeight: 18 },
   emptyBtn:      { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 9, marginTop: 8 },
-  emptyBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
+  emptyBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
   projectCard:   { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 16, padding: 14 },
   projectIconBox:{ width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   projectName:   { fontFamily: 'Inter_600SemiBold', fontSize: 13, marginBottom: 4 },
@@ -655,10 +655,10 @@ const styles = StyleSheet.create({
   actionsGrid:  { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: 16, gap: 10 },
   actionCard:   { borderRadius: 16, padding: 16, gap: 10 },
   actionIconWrap: { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
-  actionLabel:  { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#ffffff', lineHeight: 17 },
+  actionLabel:  { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#FFFDF7', lineHeight: 17 },
   leadCard:     { borderRadius: 16, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 12 },
   leadAvatar:   { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
-  leadAvatarText:{ fontFamily: 'Inter_700Bold', fontSize: 15, color: '#ffffff' },
+  leadAvatarText:{ fontFamily: 'Inter_700Bold', fontSize: 15, color: '#FFFDF7' },
   leadName:     { fontFamily: 'Inter_600SemiBold', fontSize: 13, marginBottom: 2 },
   leadProp:     { fontFamily: 'Inter_400Regular', fontSize: 11, marginBottom: 2 },
   leadTime:     { fontFamily: 'Inter_400Regular', fontSize: 10 },

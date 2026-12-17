@@ -29,7 +29,7 @@ const STATUSES: { key: LeadStatus; label: string; color: string }[] = [
 ];
 
 const PRIORITIES: { key: LeadPriority; label: string; color: string }[] = [
-  { key: 'high',   label: 'High',   color: '#b94b42' },
+  { key: 'high',   label: 'High',   color: '#001F3F' },
   { key: 'medium', label: 'Medium', color: brandColors.light.primaryAction },
   { key: 'low',    label: 'Low',    color: brandColors.light.action },
 ];
@@ -37,8 +37,8 @@ const PRIORITIES: { key: LeadPriority; label: string; color: string }[] = [
 function FieldLabel({ label, required }: { label: string; required?: boolean }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 6 }}>
-      <Text style={{ fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#888', letterSpacing: 0.3 }}>{label}</Text>
-      {required && <Text style={{ color: '#dc2626', fontSize: 11, fontFamily: 'Inter_700Bold' }}>*</Text>}
+      <Text style={{ fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#001F3F', letterSpacing: 0.3 }}>{label}</Text>
+      {required && <Text style={{ color: '#001F3F', fontSize: 11, fontFamily: 'Inter_700Bold' }}>*</Text>}
     </View>
   );
 }
@@ -262,5 +262,5 @@ const al = StyleSheet.create({
   chip:        { borderWidth: 1, borderRadius: 20, paddingHorizontal: 12, paddingVertical: 7 },
   chipText:    { fontFamily: 'Inter_500Medium', fontSize: 11 },
   saveBtn:     { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, borderRadius: 16, paddingVertical: 11 },
-  saveBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
+  saveBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
 });

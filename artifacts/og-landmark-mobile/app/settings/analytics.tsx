@@ -34,9 +34,9 @@ function cutoffDate(period: Period): Date {
 function ChangeChip({ val }: { val: number }) {
   const isPos = val >= 0;
   return (
-    <View style={[chip.wrap, { backgroundColor: isPos ? '#05966918' : '#b94b4218' }]}>
-      <Feather name={isPos ? 'trending-up' : 'trending-down'} size={10} color={isPos ? '#059669' : '#b94b42'} />
-      <Text style={[chip.text, { color: isPos ? '#059669' : '#b94b42' }]}>{isPos ? '+' : ''}{val}%</Text>
+    <View style={[chip.wrap, { backgroundColor: isPos ? '#001F3F18' : '#001F3F18' }]}>
+      <Feather name={isPos ? 'trending-up' : 'trending-down'} size={10} color={isPos ? '#001F3F' : '#001F3F'} />
+      <Text style={[chip.text, { color: isPos ? '#001F3F' : '#001F3F' }]}>{isPos ? '+' : ''}{val}%</Text>
     </View>
   );
 }
@@ -147,7 +147,7 @@ export default function AnalyticsScreen() {
     { label: 'Total Views',      value: totalViews,     icon: 'eye'        as const, color: colors.primary, change: 0 },
     { label: 'Saves',            value: totalSaves,     icon: 'bookmark'   as const, color: colors.goldForeground, change: 0 },
     { label: 'Visits Done',      value: visits,         icon: 'calendar'   as const, color: '#001F3F', change: 0 },
-    { label: 'Conversion %',     value: conversionRate, icon: 'trending-up'as const, color: '#059669', change: 0 },
+    { label: 'Conversion %',     value: conversionRate, icon: 'trending-up'as const, color: '#001F3F', change: 0 },
   ];
 
   const funnelRows = [
@@ -155,7 +155,7 @@ export default function AnalyticsScreen() {
     { label: 'Views',     value: totalViews,                                      color: colors.primary },
     { label: 'Leads',     value: leads.length,                                   color: colors.action },
     { label: 'Interested',value: leads.filter((l) => l.status === 'interested').length, color: '#001F3F' },
-    { label: 'Closed',    value: closedLeads,                                    color: '#059669' },
+    { label: 'Closed',    value: closedLeads,                                    color: '#001F3F' },
   ];
   const funnelMax = Math.max(...funnelRows.map((r) => r.value), 1);
 
@@ -312,7 +312,7 @@ export default function AnalyticsScreen() {
             { label: 'Contacted',  count: leads.filter((l) => l.status === 'contacted').length,  color: colors.primary },
             { label: 'Interested', count: leads.filter((l) => l.status === 'interested').length, color: colors.goldForeground },
             { label: 'Viewing',    count: leads.filter((l) => l.status === 'viewing').length,    color: '#001F3F' },
-            { label: 'Closed',     count: closedLeads,                                           color: '#059669' },
+            { label: 'Closed',     count: closedLeads,                                           color: '#001F3F' },
           ].map((row, i) => (
             <View key={row.label}>
               {i > 0 && <View style={[st.divider, { backgroundColor: colors.border }]} />}
@@ -360,7 +360,7 @@ const st = StyleSheet.create({
   funnelCard:      { borderRadius: 18, padding: 16, marginBottom: 20 },
   funnelRow:       { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8 },
   funnelLabel:     { fontFamily: 'Inter_600SemiBold', fontSize: 11, width: 62 },
-  funnelBarWrap:   { flex: 1, height: 8, borderRadius: 4, backgroundColor: '#00000010', overflow: 'hidden' },
+  funnelBarWrap:   { flex: 1, height: 8, borderRadius: 4, backgroundColor: '#001F3F10', overflow: 'hidden' },
   funnelBar:       { height: '100%', borderRadius: 4, overflow: 'hidden' },
   funnelBarInner:  { height: '100%', borderRadius: 4, width: '50%' },
   funnelValue:     { fontFamily: 'Inter_700Bold', fontSize: 13, width: 28, textAlign: 'right' },

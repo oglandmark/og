@@ -265,7 +265,7 @@ export default function SiteVisitsScreen() {
               { label: tr('upcomingVisitsLabel').replace('UPCOMING','Upcoming'), value: totalUpcoming },
               { label: tr('visitStatusCompleted'), value: visits.filter((v) => v.status === 'Completed').length },
             ].map((s, i) => (
-              <View key={s.label} style={[sv.statItem, i < 2 && { borderRightWidth: 1, borderRightColor: '#ffffff22' }]}>
+              <View key={s.label} style={[sv.statItem, i < 2 && { borderRightWidth: 1, borderRightColor: '#FFFDF722' }]}>
                 <Text style={sv.statValue}>{s.value}</Text>
                 <Text style={sv.statLabel}>{s.label}</Text>
               </View>
@@ -400,8 +400,8 @@ const sv = StyleSheet.create({
   addBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   statsBanner: { borderRadius: 16, flexDirection: 'row', marginBottom: 4 },
   statItem:    { flex: 1, alignItems: 'center', paddingVertical: 14 },
-  statValue:   { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#ffffff', letterSpacing: -0.3 },
-  statLabel:   { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#ffffff99', marginTop: 1 },
+  statValue:   { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#FFFDF7', letterSpacing: -0.3 },
+  statLabel:   { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#FFFDF799', marginTop: 1 },
   formCard:    { borderRadius: 18, padding: 16, gap: 14 },
   formTitle:   { fontFamily: 'Inter_700Bold', fontSize: 16, marginBottom: 4 },
   fWrap:       { gap: 6 },
@@ -410,7 +410,7 @@ const sv = StyleSheet.create({
   chip:        { borderWidth: 1, borderRadius: 20, paddingHorizontal: 12, paddingVertical: 7 },
   chipText:    { fontFamily: 'Inter_500Medium', fontSize: 12 },
   saveBtn:     { borderRadius: 12, paddingVertical: 8, minHeight: 40, alignItems: 'center', justifyContent: 'center' },
-  saveBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
+  saveBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
   tabsRow:     { paddingHorizontal: 20, paddingBottom: 4, gap: 8, flexDirection: 'row' },
   tab:         { borderRadius: 20, borderWidth: 1.5, paddingHorizontal: 12, paddingVertical: 7 },
   tabText:     { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
@@ -418,7 +418,7 @@ const sv = StyleSheet.create({
   card:        { borderRadius: 18, padding: 16 },
   cardTop:     { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   avatar:      { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
-  avatarText:  { fontFamily: 'Inter_700Bold', fontSize: 15, color: '#ffffff' },
+  avatarText:  { fontFamily: 'Inter_700Bold', fontSize: 15, color: '#FFFDF7' },
   visitorName: { fontFamily: 'Inter_600SemiBold', fontSize: 14, marginBottom: 3 },
   projectName: { fontFamily: 'Inter_600SemiBold', fontSize: 11, marginBottom: 7 },
   metaRow:     { flexDirection: 'row', gap: 6, flexWrap: 'wrap' },

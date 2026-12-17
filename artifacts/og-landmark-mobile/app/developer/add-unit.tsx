@@ -370,5 +370,5 @@ const w = StyleSheet.create({
   statusText: { fontFamily: 'Inter_700Bold', fontSize: 10 },
   footer:     { paddingHorizontal: 20, paddingTop: 14, borderTopWidth: 1 },
   saveBtn:    { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 14, paddingVertical: 8, minHeight: 40 },
-  saveBtnText:{ fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#fff' },
+  saveBtnText:{ fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
 });

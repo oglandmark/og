@@ -378,7 +378,7 @@ export default function InventoryScreen() {
               <Chip label="Available"    value={stats.available}   color={colors.primary}      bg={colors.selectionBackground} />
               <Chip label="Reserved"     value={stats.reserved}    color={colors.goldForeground} bg={colors.gold + '18'} />
               <Chip label="Booked"       value={stats.booked}      color={colors.primary}      bg={colors.primary + '18'} />
-              <Chip label="Sold"         value={stats.sold}        color="#0a8c62"             bg="#0a8c6218" />
+              <Chip label="Sold"         value={stats.sold}        color="#001F3F"             bg="#001F3F18" />
               <Chip label="Blocked"      value={stats.blocked}     color={colors.mutedForeground} bg={colors.secondary} />
             </ScrollView>
           </AnimatedReveal>
@@ -395,7 +395,7 @@ export default function InventoryScreen() {
                 <Chip label="Reserved Value" value={`PKR ${formatPKR(stats.reservedValue)}`} color={colors.goldForeground} bg={colors.gold + '18'} />
               )}
               {stats.soldValue > 0 && (
-                <Chip label="Sold Value" value={`PKR ${formatPKR(stats.soldValue)}`} color="#0a8c62" bg="#0a8c6212" />
+                <Chip label="Sold Value" value={`PKR ${formatPKR(stats.soldValue)}`} color="#001F3F" bg="#001F3F12" />
               )}
             </ScrollView>
           </AnimatedReveal>
@@ -462,7 +462,7 @@ const chip = StyleSheet.create({
 
 // ── Modal styles ──────────────────────────────────────────────────────────────
 const modal = StyleSheet.create({
-  overlay:    { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#00000066', alignItems: 'center', justifyContent: 'center', zIndex: 100 },
+  overlay:    { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#001F3F66', alignItems: 'center', justifyContent: 'center', zIndex: 100 },
   box:        { width: '90%', borderRadius: 20, padding: 22, gap: 6 },
   title:      { fontFamily: 'Inter_700Bold', fontSize: 18, marginBottom: 2 },
   sub:        { fontFamily: 'Inter_400Regular', fontSize: 12, marginBottom: 10 },
@@ -474,7 +474,7 @@ const modal = StyleSheet.create({
   cancelBtn:  { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 12, paddingVertical: 8, minHeight: 40, borderWidth: 1 },
   cancelText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   saveBtn:    { flex: 1.5, alignItems: 'center', justifyContent: 'center', borderRadius: 12, paddingVertical: 8, minHeight: 40 },
-  saveText:   { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#fff' },
+  saveText:   { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
 });
 
 // ── Block section styles ──────────────────────────────────────────────────────
@@ -486,16 +486,16 @@ const blk = StyleSheet.create({
   meta:       { fontFamily: 'Inter_400Regular', fontSize: 11 },
   headerRight:{ flexDirection: 'row', alignItems: 'center', gap: 8 },
   addBtn:     { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 9, paddingHorizontal: 10, paddingVertical: 4, minHeight: 36 },
-  addText:    { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#fff' },
+  addText:    { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#FFFDF7' },
   menuBtn:    { width: 30, height: 30, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
   emptyUnits: { alignItems: 'center', gap: 8, padding: 20, borderTopWidth: 1 },
   emptyText:  { fontFamily: 'Inter_400Regular', fontSize: 12 },
-  unitList:   { borderTopWidth: 1, borderTopColor: '#00000010', gap: 0 },
+  unitList:   { borderTopWidth: 1, borderTopColor: '#001F3F10', gap: 0 },
 });
 
 // ── Unit row styles ───────────────────────────────────────────────────────────
 const row = StyleSheet.create({
-  wrap:       { flexDirection: 'row', alignItems: 'flex-start', padding: 12, gap: 8, borderBottomWidth: 1, borderBottomColor: '#00000010' },
+  wrap:       { flexDirection: 'row', alignItems: 'flex-start', padding: 12, gap: 8, borderBottomWidth: 1, borderBottomColor: '#001F3F10' },
   top:        { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 3 },
   unitNo:     { fontFamily: 'Inter_700Bold', fontSize: 14 },
   statusPill: { borderRadius: 7, paddingHorizontal: 8, paddingVertical: 3 },
@@ -518,11 +518,11 @@ const sc = StyleSheet.create({
   eyebrow:     { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5, marginBottom: 2 },
   title:       { fontFamily: 'Inter_700Bold', fontSize: 17 },
   addBlockBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 11, paddingHorizontal: 14, paddingVertical: 7, minHeight: 40 },
-  addBlockText:{ fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#fff' },
+  addBlockText:{ fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
   emptyWrap:   { borderRadius: 20, padding: 32, alignItems: 'center', gap: 12, marginTop: 20 },
   emptyIcon:   { width: 72, height: 72, borderRadius: 22, alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
   emptyTitle:  { fontFamily: 'Inter_700Bold', fontSize: 18 },
   emptyDesc:   { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center', lineHeight: 20, maxWidth: 280 },
   emptyBtn:    { flexDirection: 'row', alignItems: 'center', gap: 7, borderRadius: 13, paddingHorizontal: 20, paddingVertical: 8, minHeight: 40, marginTop: 4 },
-  emptyBtnText:{ fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#fff' },
+  emptyBtnText:{ fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
 });

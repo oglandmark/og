@@ -88,7 +88,7 @@ export default function AdminSettings() {
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <View style={[s.header, { backgroundColor: NAVY, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
         <Pressable onPress={() => router.back()} hitSlop={8} style={glassControlStyle(colors, 'action')}>
-          <Feather name="arrow-left" size={20} color="#8a9ab5" />
+          <Feather name="arrow-left" size={20} color="#001F3F" />
         </Pressable>
         <Text style={s.headerTitle}>App Settings</Text>
         {saving
@@ -180,7 +180,7 @@ export default function AdminSettings() {
 const s = StyleSheet.create({
   root:         { flex: 1 },
   header:       { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 16 },
-  headerTitle:  { fontFamily: 'Inter_700Bold', fontSize: 17, color: '#ffffff' },
+  headerTitle:  { fontFamily: 'Inter_700Bold', fontSize: 17, color: '#FFFDF7' },
   sectionTitle: { fontFamily: 'Inter_700Bold', fontSize: 14, marginBottom: 4 },
   section:      { borderRadius: 14, overflow: 'hidden' },
   toggleRow:    { flexDirection: 'row', alignItems: 'center', padding: 14, gap: 12 },
@@ -190,5 +190,5 @@ const s = StyleSheet.create({
   input:        { borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontFamily: 'Inter_400Regular', fontSize: 14, marginBottom: 12 },
   textArea:     { borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontFamily: 'Inter_400Regular', fontSize: 14, marginBottom: 12, minHeight: 72, textAlignVertical: 'top' },
   sendBtn:      { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 12, paddingVertical: 8, minHeight: 40 },
-  sendText:     { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
+  sendText:     { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
 });

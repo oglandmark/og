@@ -196,5 +196,5 @@ const s = StyleSheet.create({
   sourceChipText:{ fontFamily: 'Inter_500Medium', fontSize: 11 },
   footer:      { paddingHorizontal: 16, paddingTop: 14, borderTopWidth: 1 },
   saveBtn:     { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 14, paddingVertical: 8, minHeight: 40 },
-  saveBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
+  saveBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
 });

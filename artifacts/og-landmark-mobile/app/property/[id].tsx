@@ -353,8 +353,8 @@ function InquiryModal({
                 {agentPhone ? (
                   <Pressable onPress={() => Linking.openURL(publicWhatsAppUrl(`I am interested in ${property.title}`))}
                     style={[iq.altBtn, glassControlStyle(colors, 'secondary')]}>
-                    <Feather name="message-circle" size={15} color="#25d366" />
-                    <Text style={[iq.altBtnText, { color: '#25d366' }]}>WhatsApp</Text>
+                    <Feather name="message-circle" size={15} color="#001F3F" />
+                    <Text style={[iq.altBtnText, { color: '#001F3F' }]}>WhatsApp</Text>
                   </Pressable>
                 ) : null}
                 <Pressable onPress={handleSend} disabled={sending}
@@ -594,7 +594,7 @@ const iq = StyleSheet.create({
   successWrap:     { alignItems: 'center', paddingVertical: 24, gap: 10, paddingHorizontal: 10 },
   successIcon:     { width: 72, height: 72, borderRadius: 24, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
   successTitle:    { fontFamily: 'Inter_700Bold', fontSize: 22 },
-  successDesc:     { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center', lineHeight: 20, color: '#64748b' },
+  successDesc:     { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center', lineHeight: 20, color: '#001F3F' },
   successBtns:     { flexDirection: 'row', gap: 10, marginTop: 8, width: '100%' },
   successBtn:      { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 14, paddingVertical: 11 },
   successBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
@@ -822,7 +822,7 @@ function PropertyDetailScreen() {
               accessibilityLabel={`Share ${property.title}`}
               testID={`detail-share-property-${property.id}`}
             >
-              <Feather name="share-2" size={18} color="#ffffff" />
+              <Feather name="share-2" size={18} color="#FFFDF7" />
             </Pressable>
             <Pressable
               onPress={() => toggleSaved(property.id)}
@@ -832,7 +832,7 @@ function PropertyDetailScreen() {
               accessibilityLabel={`${isSaved(property.id) ? 'Remove from' : 'Add to'} favorites: ${property.title}`}
               testID={`detail-save-property-${property.id}`}
             >
-              <Feather name="heart" size={19} color="#ffffff" />
+              <Feather name="heart" size={19} color="#FFFDF7" />
             </Pressable>
           </View>
         </View>
@@ -844,7 +844,7 @@ function PropertyDetailScreen() {
           </View>
           {images.length > 1 && (
             <View style={styles.imageCountBadge}>
-              <Feather name="image" size={10} color="rgba(255,255,255,0.85)" />
+              <Feather name="image" size={10} color="rgba(255, 253, 247, 0.85)" />
               <Text style={styles.imageCountText}>{activeImage + 1} / {images.length}</Text>
             </View>
           )}
@@ -858,7 +858,7 @@ function PropertyDetailScreen() {
                 key={i}
                 style={[
                   styles.paginationDot,
-                  { width: i === activeImage ? 18 : 6, backgroundColor: i === activeImage ? '#ffffff' : 'rgba(255,255,255,0.42)' },
+                  { width: i === activeImage ? 18 : 6, backgroundColor: i === activeImage ? '#FFFDF7' : 'rgba(255, 253, 247, 0.42)' },
                 ]}
               />
             ))}
@@ -924,15 +924,15 @@ function PropertyDetailScreen() {
             onPress={openBooking}
              style={({ pressed }) => [styles.cta, styles.primaryCta, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.85 : 1 }]}
           >
-            <Feather name="calendar" size={16} color="#ffffff" />
-            <Text style={[styles.ctaText, { color: '#ffffff' }]}>Schedule a Visit</Text>
+            <Feather name="calendar" size={16} color="#FFFDF7" />
+            <Text style={[styles.ctaText, { color: '#FFFDF7' }]}>Schedule a Visit</Text>
           </Pressable>
           <Pressable
             onPress={openInquiry}
              style={({ pressed }) => [styles.cta, styles.secondaryCta, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.8 : 1 }]}
           >
-            <Feather name="message-circle" size={16} color="#003366" />
-            <Text style={[styles.secondaryCtaText, { color: '#003366' }]}>Inquire</Text>
+            <Feather name="message-circle" size={16} color="#001F3F" />
+            <Text style={[styles.secondaryCtaText, { color: '#001F3F' }]}>Inquire</Text>
           </Pressable>
         </View>
 
@@ -1020,7 +1020,7 @@ function PropertyDetailScreen() {
                 label="Nehri (Canal) Water"
                 value={property.agriDetails.nehriWater ? '✅ Available' : '❌ Not available'}
                 colors={colors}
-                accent={property.agriDetails.nehriWater ? colors.teal : '#b94b42'}
+                accent={property.agriDetails.nehriWater ? colors.teal : '#001F3F'}
               />
               {/* Tube Well */}
               <AgriRow
@@ -1028,7 +1028,7 @@ function PropertyDetailScreen() {
                 label="Tube Well"
                 value={property.agriDetails.tubeWell ? '✅ Installed' : '❌ Not installed'}
                 colors={colors}
-                accent={property.agriDetails.tubeWell ? colors.teal : '#b94b42'}
+                accent={property.agriDetails.tubeWell ? colors.teal : '#001F3F'}
               />
               {/* Soil Type */}
               <AgriRow
@@ -1097,7 +1097,7 @@ function PropertyDetailScreen() {
         )}
 
         <View style={[styles.agent, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-          <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.18)' }]} />
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.18)' }]} />
           <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
           <View style={[styles.agentAvatar, { backgroundColor: colors.accent }]}>
             <Text style={[styles.agentInitials, { color: colors.accentForeground }]}>{safeInitials(property.agent)}</Text>
@@ -1149,8 +1149,8 @@ function PropertyDetailScreen() {
         style={({ pressed }) => [styles.fixedCallBtn, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.85 : 1 }]}
         accessibilityRole="button" accessibilityLabel="Schedule a site visit"
       >
-        <Feather name="calendar" size={17} color="#ffffff" />
-        <Text style={[styles.fixedCallTxt, { color: '#ffffff' }]}>Schedule Visit</Text>
+        <Feather name="calendar" size={17} color="#FFFDF7" />
+        <Text style={[styles.fixedCallTxt, { color: '#FFFDF7' }]}>Schedule Visit</Text>
       </Pressable>
 
       {/* WhatsApp */}
@@ -1329,7 +1329,7 @@ const styles = StyleSheet.create({
   imageWrap: { height: 352, position: 'relative' },
   image: { width: '100%', height: '100%' },
   imageTap: { flex: 1 },
-  imageShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(18, 25, 28, 0.28)' },
+  imageShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0, 31, 63, 0.28)' },
   backRow: { position: 'absolute', left: 20, right: 20, flexDirection: 'row', justifyContent: 'space-between' },
   topActions: { flexDirection: 'row', gap: 8 },
   roundButton: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
@@ -1338,7 +1338,7 @@ const styles = StyleSheet.create({
   favoriteButton: { shadowColor: brandColors.light.gold, shadowOpacity: 0.35, shadowRadius: 9, shadowOffset: { width: 0, height: 3 }, elevation: 4 },
   imageLabel: { position: 'absolute', bottom: 18, left: 20, backgroundColor: brandColors.light.gold, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7 },
   imageStatusBadge: { backgroundColor: brandColors.light.gold, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7 },
-  imageLabelText: { color: '#1c2024', fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 0.5 },
+  imageLabelText: { color: '#001F3F', fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 0.5 },
   content: { paddingHorizontal: 20, paddingTop: 23 },
   detailTop: { gap: 13 },
   detailTitleWrap: { flex: 1 },
@@ -1362,11 +1362,11 @@ const styles = StyleSheet.create({
   intelligenceCard: { borderRadius: 18, padding: 16, marginTop: 24 },
   intelligenceTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   intelligenceEyebrow: { color: brandColors.light.gold, fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, marginBottom: 7 },
-  intelligenceTitle: { color: '#ffffff', fontFamily: 'Inter_700Bold', fontSize: 16 },
+  intelligenceTitle: { color: '#FFFDF7', fontFamily: 'Inter_700Bold', fontSize: 16 },
   scoreCircle: { width: 58, height: 58, borderRadius: 29, alignItems: 'center', justifyContent: 'center' },
   scoreNumber: { fontFamily: 'Inter_700Bold', fontSize: 18 },
   scoreOutOf: { fontFamily: 'Inter_500Medium', fontSize: 9, marginTop: -2 },
-  intelligenceCopy: { color: '#ffffffcc', fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 15, marginTop: 13 },
+  intelligenceCopy: { color: '#FFFDF7CC', fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 15, marginTop: 13 },
   landSize: { color: brandColors.light.gold, fontFamily: 'Inter_600SemiBold', fontSize: 10, lineHeight: 16, marginTop: 12 },
   listingMeta: { borderTopWidth: 1, borderBottomWidth: 1, paddingVertical: 14, marginTop: 23, flexDirection: 'row', justifyContent: 'space-between', gap: 9 },
   metaLabel: { fontFamily: 'Inter_700Bold', fontSize: 7, letterSpacing: 0.9, marginBottom: 5 },
@@ -1382,13 +1382,13 @@ const styles = StyleSheet.create({
   blockTwo: { width: 112, height: 62, right: -6, top: 34, transform: [{ rotate: '18deg' }] },
   blockThree: { width: 104, height: 48, left: 80, bottom: 10, transform: [{ rotate: '-8deg' }] },
   pinHalo: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center', position: 'absolute', top: 70, left: '50%', marginLeft: -28 },
-  pin: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: '#ffffff' },
+  pin: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: '#FFFDF7' },
   mapLabel: { position: 'absolute', left: 14, right: 14, bottom: 13, borderRadius: 12, paddingHorizontal: 11, paddingVertical: 9, flexDirection: 'row', alignItems: 'center', gap: 7 },
   mapLabelText: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 11 },
   mapAction: { height: 46, borderTopWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7 },
   mapActionText: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   locationDetails: { borderWidth: 1, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 7, marginTop: 10 },
-  locationLine: { minHeight: 35, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, borderBottomWidth: 1, borderBottomColor: '#ffffff55' },
+  locationLine: { minHeight: 35, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, borderBottomWidth: 1, borderBottomColor: '#FFFDF755' },
   locationLineLabel: { fontFamily: 'Inter_500Medium', fontSize: 10 },
   locationLineValue: { flex: 1, textAlign: 'right', fontFamily: 'Inter_600SemiBold', fontSize: 10 },
   agent: { marginTop: 23, borderWidth: 1, borderRadius: 18, padding: 13, flexDirection: 'row', alignItems: 'center', gap: 11 },
@@ -1414,7 +1414,7 @@ const styles = StyleSheet.create({
   primaryCta: { flex: 1.35 },
   bookVisitCta: { borderWidth: 1 },
   secondaryCtaText: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
-  ctaText: { color: '#fff', fontFamily: 'Inter_600SemiBold', fontSize: 14 },
+  ctaText: { color: '#FFFDF7', fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   // ── Agricultural Land Details ──────────────────────────────────────────────
   agriHeader: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 26, marginBottom: 14, paddingBottom: 14, borderBottomWidth: 1 },
   agriHeaderIcon: { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
@@ -1428,8 +1428,8 @@ const styles = StyleSheet.create({
   agriRowValue: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   // ── Gallery (swipeable hero) ────────────────────────────────────────────────
   imageBottomRow:  { position: 'absolute', bottom: 16, left: 16, right: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  imageCountBadge: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(15,25,35,0.65)', borderRadius: 10, paddingHorizontal: 9, paddingVertical: 5 },
-  imageCountText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: 'rgba(255,255,255,0.9)' },
+  imageCountBadge: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(0, 31, 63, 0.65)', borderRadius: 10, paddingHorizontal: 9, paddingVertical: 5 },
+  imageCountText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: 'rgba(255, 253, 247, 0.9)' },
   paginationRow:   { position: 'absolute', bottom: 60, left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', gap: 5 },
   paginationDot:   { height: 6, borderRadius: 3 },
   // ── Verified badge + listing meta ────────────────────────────────────────────
@@ -1439,7 +1439,7 @@ const styles = StyleSheet.create({
   listedPill:      { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 5 },
   listedPillText:  { fontFamily: 'Inter_400Regular', fontSize: 9 },
   // ── Fixed bottom contact bar ────────────────────────────────────────────────
-  fixedBar:     { position: 'absolute', bottom: 0, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingTop: 12, borderTopWidth: 1, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: -3 }, elevation: 8 },
+  fixedBar:     { position: 'absolute', bottom: 0, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingTop: 12, borderTopWidth: 1, shadowColor: '#001F3F', shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: -3 }, elevation: 8 },
   fixedIconBtn: { width: 46, height: 46, borderRadius: 13, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
   fixedInquiryBtn: { width: 46, height: 46, borderRadius: 13, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
   fixedCallBtn: { flex: 1, height: 46, borderRadius: 13, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7 },

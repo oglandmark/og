@@ -157,11 +157,11 @@ export default function DeveloperProfileScreen() {
       {/* ── HEADER ──────────────────────────────────────────────────── */}
       <View style={[styles.header, { backgroundColor: colors.actionDeep }]}>
         <Pressable onPress={() => router.back()} style={[styles.backCircle, glassControlStyle(colors, 'secondary'), { top: topInset + 10 }]}>
-          <Feather name="arrow-left" size={20} color="#ffffff" />
+          <Feather name="arrow-left" size={20} color="#FFFDF7" />
         </Pressable>
         <Pressable onPress={() => Share.share({ message: `${devInfo.companyName} — Verified Developer on OG Landmark`, title: devInfo.companyName })}
           style={[styles.shareCircle, glassControlStyle(colors, 'secondary'), { top: topInset + 10 }]}>
-          <Feather name="share-2" size={18} color="#ffffff" />
+          <Feather name="share-2" size={18} color="#FFFDF7" />
         </Pressable>
 
         {/* logo / initials */}
@@ -230,9 +230,9 @@ export default function DeveloperProfileScreen() {
           <Text style={[styles.contactBtnText, { color: colors.primaryActionForeground }]}>Call Office</Text>
         </Pressable>
         <Pressable onPress={() => Linking.openURL(`https://wa.me/92${devInfo.phone.replace(/^0/, '')}`)}
-          style={({ pressed }) => [styles.contactBtn, { ...glassControlStyle(colors, 'secondary'), backgroundColor: '#25d36615', borderColor: '#25d36640', opacity: pressed ? 0.8 : 1 }]}>
-          <Feather name="message-circle" size={15} color="#25d366" />
-          <Text style={[styles.contactBtnText, { color: '#25d366' }]}>WhatsApp</Text>
+          style={({ pressed }) => [styles.contactBtn, { ...glassControlStyle(colors, 'secondary'), backgroundColor: '#001F3F15', borderColor: '#001F3F40', opacity: pressed ? 0.8 : 1 }]}>
+          <Feather name="message-circle" size={15} color="#001F3F" />
+          <Text style={[styles.contactBtnText, { color: '#001F3F' }]}>WhatsApp</Text>
         </Pressable>
         {devInfo.website ? (
           <Pressable onPress={() => Linking.openURL(devInfo.website)}
@@ -310,14 +310,14 @@ const styles = StyleSheet.create({
   screen:      { flex: 1 },
   // Header
   header:      { paddingHorizontal: 18, paddingBottom: 28, paddingTop: 50, alignItems: 'center' },
-  backCircle:  { position: 'absolute', left: 18, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.15)', alignItems: 'center', justifyContent: 'center' },
-  shareCircle: { position: 'absolute', right: 18, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.15)', alignItems: 'center', justifyContent: 'center' },
-  logoWrap:    { width: 88, height: 88, borderRadius: 24, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: 'rgba(255,255,255,0.3)', marginBottom: 12, marginTop: 8 },
-  logoInitials:{ fontFamily: 'Inter_700Bold', fontSize: 32, color: '#1c2024' },
+  backCircle:  { position: 'absolute', left: 18, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255, 253, 247, 0.15)', alignItems: 'center', justifyContent: 'center' },
+  shareCircle: { position: 'absolute', right: 18, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255, 253, 247, 0.15)', alignItems: 'center', justifyContent: 'center' },
+  logoWrap:    { width: 88, height: 88, borderRadius: 24, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: 'rgba(255, 253, 247, 0.3)', marginBottom: 12, marginTop: 8 },
+  logoInitials:{ fontFamily: 'Inter_700Bold', fontSize: 32, color: '#001F3F' },
   verifiedRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 6 },
   verifiedText:{ fontFamily: 'Inter_600SemiBold', fontSize: 11, color: brandColors.light.actionDeep },
-  devName:     { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#ffffff', textAlign: 'center', letterSpacing: -0.3 },
-  devType:     { fontFamily: 'Inter_400Regular', fontSize: 13, color: 'rgba(255,255,255,0.7)', marginTop: 4 },
+  devName:     { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#FFFDF7', textAlign: 'center', letterSpacing: -0.3 },
+  devType:     { fontFamily: 'Inter_400Regular', fontSize: 13, color: 'rgba(255, 253, 247, 0.7)', marginTop: 4 },
   sampleBadge: { marginTop: 10, backgroundColor: brandColors.light.gold + '4D', borderRadius: 5, paddingHorizontal: 10, paddingVertical: 4 },
   sampleText:  { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, color: brandColors.light.actionDeep },
   // Stats

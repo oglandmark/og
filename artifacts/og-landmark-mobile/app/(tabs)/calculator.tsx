@@ -226,9 +226,9 @@ export default function CalculatorScreen() {
       </View>
 
       {/* ── Disclaimer ────────────────────────────────────────────────── */}
-      <View style={[lc.banner, { backgroundColor: '#f59e0b0c', borderColor: '#f59e0b33', marginHorizontal: 18, marginBottom: 14 }]}>
-        <Feather name="info" size={11} color="#d97706" />
-        <Text style={[lc.note, { color: '#d97706', flex: 1, lineHeight: 15 }]}>
+      <View style={[lc.banner, { backgroundColor: '#001F3F0C', borderColor: '#001F3F33', marginHorizontal: 18, marginBottom: 14 }]}>
+        <Feather name="info" size={11} color="#001F3F" />
+        <Text style={[lc.note, { color: '#001F3F', flex: 1, lineHeight: 15 }]}>
           Accurate mode calculates plot area from valid side and diagonal measurements. Enter all required diagonals for irregular plots; results depend on the measurements provided.
         </Text>
       </View>

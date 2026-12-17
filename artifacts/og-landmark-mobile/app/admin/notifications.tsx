@@ -85,7 +85,7 @@ export default function AdminNotifications() {
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <View style={[styles.header, { backgroundColor: NAVY, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
-        <Pressable onPress={() => router.back()} hitSlop={8} style={glassControlStyle(colors, 'action')}><Feather name="arrow-left" size={20} color="#8a9ab5" /></Pressable>
+        <Pressable onPress={() => router.back()} hitSlop={8} style={glassControlStyle(colors, 'action')}><Feather name="arrow-left" size={20} color="#001F3F" /></Pressable>
         <View style={{ flex: 1, marginLeft: 14 }}>
           <Text style={styles.eyebrow}>ADMIN TOOLS</Text>
           <Text style={styles.headerTitle}>Notifications & Announcements</Text>
@@ -172,8 +172,8 @@ export default function AdminNotifications() {
 const styles = StyleSheet.create({
   root: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingBottom: 18 },
-  eyebrow: { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#8a9ab5', letterSpacing: 1.2 },
-  headerTitle: { fontFamily: 'Inter_700Bold', fontSize: 17, color: '#fff', marginTop: 2 },
+  eyebrow: { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#001F3F', letterSpacing: 1.2 },
+  headerTitle: { fontFamily: 'Inter_700Bold', fontSize: 17, color: '#FFFDF7', marginTop: 2 },
   sectionTitle: { fontFamily: 'Inter_700Bold', fontSize: 15, marginTop: 8, marginBottom: 10 },
   card: { borderRadius: 16, padding: 14 },
   label: { fontFamily: 'Inter_600SemiBold', fontSize: 11, marginBottom: 6, marginTop: 5 },
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
   secondaryButton: { flex: 1, borderWidth: 1, borderRadius: 11, paddingVertical: 8, minHeight: 40, alignItems: 'center', justifyContent: 'center' },
   secondaryText: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   primaryButton: { flex: 1, borderRadius: 11, paddingVertical: 8, minHeight: 40, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 7 },
-  primaryText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#fff' },
+  primaryText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
   empty: { fontFamily: 'Inter_400Regular', fontSize: 12, paddingVertical: 18 },
   loadError: { borderRadius: 13, padding: 13, marginBottom: 8 },
   retryButton: { alignSelf: 'flex-start', borderRadius: 9, paddingHorizontal: 14, paddingVertical: 9 },

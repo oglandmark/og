@@ -97,7 +97,7 @@ function buildExploreHtml(
   centerLng?: number,
   channel = 'og-explore-map',
   mapGlass = 'rgba(255, 253, 247, 0.92)',
-  mapGlassBorder = 'rgba(226, 214, 186, 0.88)',
+  mapGlassBorder = 'rgba(0, 31, 63, 0.88)',
   palette = brandColors.light,
 ) {
   const validProps = properties.filter(
@@ -178,14 +178,14 @@ function buildExploreHtml(
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
   <style>
     *{margin:0;padding:0;box-sizing:border-box;}
-    html,body{width:100%;height:100%;background:#EAF3FA;}
-    #map{width:100%;height:100%;position:absolute;top:0;left:0;background:#EAF3FA;}
-    .leaflet-container{background:#EAF3FA;font-family:Inter,system-ui,sans-serif;}
+    html,body{width:100%;height:100%;background:#FFFDF7;}
+    #map{width:100%;height:100%;position:absolute;top:0;left:0;background:#FFFDF7;}
+    .leaflet-container{background:#FFFDF7;font-family:Inter,system-ui,sans-serif;}
     .og-pin{
       position:absolute;left:50%;bottom:7px;transform:translateX(-50%);
       background:#FFFDF7;color:#001F3F;font-size:11px;font-weight:700;
       padding:4px 8px;border-radius:10px;white-space:nowrap;
-      box-shadow:0 2px 6px rgba(0,0,0,0.4);border:1.5px solid ${palette.gold};cursor:pointer;
+      box-shadow:0 2px 6px rgba(0, 31, 63, 0.4);border:1.5px solid ${palette.gold};cursor:pointer;
     }
     .og-pin-tip{
       position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);
@@ -195,7 +195,7 @@ function buildExploreHtml(
     .og-pin-tip:after{
       content:'';position:absolute;left:-5.5px;top:-8px;width:0;height:0;
       border-left:5.5px solid transparent;border-right:5.5px solid transparent;
-      border-top:6px solid #ffffff;
+      border-top:6px solid #FFFDF7;
     }
     .og-pin-sel{
       background:${palette.gold};color:${palette.goldForeground};border-color:${palette.goldGlassBorder};
@@ -204,31 +204,31 @@ function buildExploreHtml(
     .og-pin-sel .og-pin-tip{border-top-color:${palette.goldGlassBorder};}
     .og-pin-sel .og-pin-tip:after{border-top-color:${palette.gold};}
     .og-user{
-      width:18px;height:18px;border-radius:9px;background:rgba(66,133,244,0.3);
+      width:18px;height:18px;border-radius:9px;background:rgba(0, 31, 63, 0.3);
       display:flex;align-items:center;justify-content:center;
     }
     .og-user-dot{
-      width:10px;height:10px;border-radius:5px;background:#4285F4;border:2px solid #fff;
+      width:10px;height:10px;border-radius:5px;background:#001F3F;border:2px solid #FFFDF7;
     }
     .og-cluster{
       width:42px;height:42px;border-radius:21px;display:flex;align-items:center;justify-content:center;
       background:${palette.gold};color:${palette.goldForeground};border:3px solid ${palette.goldGlassBorder};
-      font-size:12px;font-weight:900;box-shadow:0 7px 18px rgba(0,0,0,.45);
+      font-size:12px;font-weight:900;box-shadow:0 7px 18px rgba(0, 31, 63, 0.45);
     }
     .og-popup .leaflet-popup-content-wrapper{
-       background:#FFFDF7;color:#001F3F;border-radius:14px;border:1px solid #E2D6BA;
-      box-shadow:0 8px 24px rgba(0,0,0,0.5);
+       background:#FFFDF7;color:#001F3F;border-radius:14px;border:1px solid #001F3F;
+      box-shadow:0 8px 24px rgba(0, 31, 63, 0.5);
     }
      .og-popup .leaflet-popup-tip{background:#FFFDF7;}
     .og-popup .leaflet-popup-content{margin:12px 14px;line-height:1.35;}
-    .og-popup a.leaflet-popup-close-button{color:#8a94a3;}
+    .og-popup a.leaflet-popup-close-button{color:#001F3F;}
       .og-pop-title{font-size:14px;font-weight:800;color:#001F3F;margin-bottom:6px;}
     .og-pop-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;}
     .og-pop-tag{
       font-size:10px;font-weight:700;color:${palette.goldForeground};background:${palette.gold}1F;
       border:1px solid ${palette.gold}66;border-radius:8px;padding:2px 7px;
     }
-     .og-pop-loc{font-size:11px;color:#587089;margin-bottom:8px;}
+     .og-pop-loc{font-size:11px;color:#001F3F;margin-bottom:8px;}
     .og-pop-price{font-size:13px;font-weight:800;color:${palette.goldForeground};margin-bottom:10px;}
     .og-pop-btn{
       width:100%;background:${palette.splashGold};color:${palette.goldForeground};border:none;border-radius:10px;
@@ -236,9 +236,9 @@ function buildExploreHtml(
     }
     .og-pop-btn:hover{background:${palette.splashGold};}
      .leaflet-control-attribution{display:none;}
-       .leaflet-bar{background:${mapGlass}!important;border:1px solid ${mapGlassBorder}!important;border-radius:12px!important;overflow:hidden;box-shadow:0 8px 20px rgba(16,42,67,.2)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
-       .leaflet-bar a{width:30px;height:30px;line-height:30px;background:transparent;color:#003366;border-bottom-color:${mapGlassBorder};}
-       .leaflet-bar a:hover{background:rgba(255,255,255,.32);}
+       .leaflet-bar{background:${mapGlass}!important;border:1px solid ${mapGlassBorder}!important;border-radius:12px!important;overflow:hidden;box-shadow:0 8px 20px rgba(0, 31, 63, 0.2)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
+       .leaflet-bar a{width:30px;height:30px;line-height:30px;background:transparent;color:#001F3F;border-bottom-color:${mapGlassBorder};}
+       .leaflet-bar a:hover{background:rgba(255, 253, 247, 0.32);}
   </style>
 </head>
 <body>
@@ -405,7 +405,7 @@ export function ExploreMapView({
   const channel = useMemo(() => `og-explore-map-${Math.random().toString(36).slice(2)}`, []);
   const iframeRef = React.useRef<any>(null);
   const mapGlass = colors?.mapGlass ?? 'rgba(255, 253, 247, 0.92)';
-  const mapGlassBorder = colors?.mapGlassBorder ?? 'rgba(226, 214, 186, 0.88)';
+  const mapGlassBorder = colors?.mapGlassBorder ?? 'rgba(0, 31, 63, 0.88)';
   const html = useMemo(
     () => buildExploreHtml(properties, selectedId, userLat, userLng, centerLat, centerLng, channel, mapGlass, mapGlassBorder, colors ?? brandColors.light),
     [properties, selectedId, userLat, userLng, centerLat, centerLng, channel, mapGlass, mapGlassBorder, colors],
@@ -454,7 +454,7 @@ export function ExploreMapView({
   }, [blobUrl]);
 
   return (
-    <View style={[s.container, fullScreen && s.fullScreenContainer, { borderColor: colors?.border ?? '#1a3358' }]}>
+    <View style={[s.container, fullScreen && s.fullScreenContainer, { borderColor: colors?.border ?? '#001F3F' }]}>
       {/* @ts-ignore */}
       <iframe
         ref={iframeRef}
@@ -492,19 +492,19 @@ export function ExploreMapView({
           resultCount={areaPropertyCount}
           colors={{
            card: colors?.mapGlass ?? 'rgba(255, 253, 247, 0.92)',
-           border: colors?.mapGlassBorder ?? 'rgba(226, 214, 186, 0.88)',
+           border: colors?.mapGlassBorder ?? 'rgba(0, 31, 63, 0.88)',
           foreground: colors?.foreground ?? '#001F3F',
-          mutedForeground: colors?.mutedForeground ?? '#587089',
-           actionForeground: colors?.actionForeground ?? '#FFFFFF',
+          mutedForeground: colors?.mutedForeground ?? '#001F3F',
+           actionForeground: colors?.actionForeground ?? '#FFFDF7',
          }}
         />
       </View>
        {!fullScreen && (
         <View
           pointerEvents="none"
-           style={[s.mapContextBadge, { backgroundColor: colors?.card ?? '#FFFDF7', borderColor: colors?.border ?? '#E2D6BA' }]}
+           style={[s.mapContextBadge, { backgroundColor: colors?.card ?? '#FFFDF7', borderColor: colors?.border ?? '#001F3F' }]}
         >
-          <FontAwesome5 name="map-marked-alt" size={16} color="#003366" />
+          <FontAwesome5 name="map-marked-alt" size={16} color="#001F3F" />
           <View>
             <Text style={[s.mapContextKicker, { color: colors?.goldForeground ?? brandColors.light.goldForeground }]}>LIVE LISTINGS</Text>
             <Text style={[s.mapContextTitle, { color: '#001F3F' }]}>Explore the area</Text>
@@ -512,8 +512,8 @@ export function ExploreMapView({
         </View>
       )}
        {!fullScreen && <View style={[s.countBadge, {
-        backgroundColor: colors?.card ?? '#ffffff',
-        borderColor: colors?.border ?? '#d6e0e8',
+        backgroundColor: colors?.card ?? '#FFFDF7',
+        borderColor: colors?.border ?? '#001F3F',
       }]} pointerEvents="none">
         <View style={[s.countDot, { backgroundColor: MAP_AREA_COLOR }]} />
         <Text style={[s.countText, { color: colors?.foreground ?? '#001F3F' }]}>
@@ -522,10 +522,10 @@ export function ExploreMapView({
        </View>}
       {properties.filter((property) => property.lat && property.lng).length === 0 && (
         <View pointerEvents="none" style={s.mapEmpty}>
-          <View style={[s.mapEmptyCard, { backgroundColor: colors?.card ?? '#ffffff' }]}>
+          <View style={[s.mapEmptyCard, { backgroundColor: colors?.card ?? '#FFFDF7' }]}>
             <Feather name="map-pin" size={18} color={colors?.primary ?? brandColors.light.primary} />
         <Text style={[s.mapEmptyTitle, { color: colors?.foreground ?? '#001F3F' }]}>No listings in this area</Text>
-            <Text style={[s.mapEmptyText, { color: colors?.mutedForeground ?? '#587089' }]}>Move the map or expand the range to explore more.</Text>
+            <Text style={[s.mapEmptyText, { color: colors?.mutedForeground ?? '#001F3F' }]}>Move the map or expand the range to explore more.</Text>
           </View>
         </View>
       )}

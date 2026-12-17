@@ -26,9 +26,9 @@ export function newMemberId(): string {
 
 export function roleColor(role: TeamRole): { bg: string; text: string } {
   switch (role) {
-    case 'Admin':    return { bg: '#00336618', text: '#003366' };
-    case 'Manager':  return { bg: '#D6A33A18', text: '#001F3F' };
-    case 'Agent':    return { bg: brandColors.light.gold + '18', text: brandColors.light.goldForeground };
+    case 'Admin':    return { bg: '#001F3F18', text: '#001F3F' };
+    case 'Manager':  return { bg: '#001F3F18', text: '#001F3F' };
+    case 'Agent':    return { bg: brandColors.light.gold + '18', text: '#001F3F' };
     case 'Sales Rep':return { bg: brandColors.light.selectionBackground, text: brandColors.light.action };
   }
 }

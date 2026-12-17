@@ -187,7 +187,7 @@ const iqm = StyleSheet.create({
   successWrap:  { alignItems: 'center', paddingVertical: 24, gap: 12, paddingHorizontal: 8 },
   successIcon:  { width: 72, height: 72, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   successTitle: { fontFamily: 'Inter_700Bold', fontSize: 22 },
-  successDesc:  { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center', lineHeight: 20, color: '#64748b' },
+  successDesc:  { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center', lineHeight: 20, color: '#001F3F' },
   successBtn:   { borderRadius: 14, paddingHorizontal: 40, paddingVertical: 9, marginTop: 8 },
   successBtnText:{ fontFamily: 'Inter_600SemiBold', fontSize: 14 },
 });
@@ -339,14 +339,14 @@ export default function ProjectDetailScreen() {
         {/* top controls — zIndex above gallery tap */}
         <View style={[styles.heroTopRow, { top: topInset + 8, zIndex: 10 }]}>
           <Pressable onPress={() => router.back()} style={[styles.heroRound, glassControlStyle(colors, 'action')]} hitSlop={10}>
-            <Feather name="arrow-left" size={20} color="#ffffff" />
+            <Feather name="arrow-left" size={20} color="#FFFDF7" />
           </Pressable>
           <View style={styles.heroTopRight}>
             <Pressable onPress={() => setSaved(!saved)} style={[styles.heroRound, glassControlStyle(colors, saved ? 'gold' : 'action')]} hitSlop={10}>
-              <Feather name="heart" size={19} color={saved ? '#e85c5c' : '#ffffff'} />
+              <Feather name="heart" size={19} color={saved ? '#001F3F' : '#FFFDF7'} />
             </Pressable>
             <Pressable onPress={handleShare} style={[styles.heroRound, glassControlStyle(colors, 'action')]} hitSlop={10}>
-              <Feather name="share-2" size={19} color="#ffffff" />
+              <Feather name="share-2" size={19} color="#FFFDF7" />
             </Pressable>
           </View>
         </View>
@@ -367,7 +367,7 @@ export default function ProjectDetailScreen() {
             <Text style={styles.heroDevText}>Verified Developer · {developer}</Text>
           </View>
           <View style={styles.heroLocRow}>
-            <Feather name="map-pin" size={12} color="rgba(255,255,255,0.8)" />
+            <Feather name="map-pin" size={12} color="rgba(255, 253, 247, 0.8)" />
             <Text style={styles.heroLocText}>{location}</Text>
           </View>
         </View>
@@ -375,7 +375,7 @@ export default function ProjectDetailScreen() {
         {/* photo count */}
         {photos.length > 1 && (
           <View style={styles.photoCount}>
-            <Feather name="camera" size={12} color="#ffffff" />
+            <Feather name="camera" size={12} color="#FFFDF7" />
             <Text style={styles.photoCountText}>{photos.length}</Text>
           </View>
         )}
@@ -748,9 +748,9 @@ export default function ProjectDetailScreen() {
     {/* ── GALLERY MODAL ────────────────────────────────────────────────── */}
     {/* ── INLINE GALLERY MODAL ─────────────────────────────────────── */}
     <Modal visible={galleryOpen} transparent animationType="none" onRequestClose={() => setGalleryOpen(false)} statusBarTranslucent>
-      <View style={{ flex: 1, backgroundColor: '#000000ee', justifyContent: 'center', alignItems: 'center' }}>
+      <View style={{ flex: 1, backgroundColor: '#001F3FEE', justifyContent: 'center', alignItems: 'center' }}>
         <Pressable style={[{ position: 'absolute', top: (Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top) + 12, right: insets.right + 12, zIndex: 10, width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' }, glassControlStyle(colors, 'action')]} onPress={() => setGalleryOpen(false)}>
-          <Feather name="x" size={20} color="#ffffff" />
+          <Feather name="x" size={20} color="#FFFDF7" />
         </Pressable>
         <Image
           source={photos[galleryIndex] ?? photos[0]}
@@ -763,11 +763,11 @@ export default function ProjectDetailScreen() {
         {photos.length > 1 && (
           <View style={{ flexDirection: 'row', gap: 12, marginTop: 16 }}>
             <Pressable onPress={() => setGalleryIndex(Math.max(0, galleryIndex - 1))} style={[{ padding: 10 }, glassControlStyle(colors, 'action')]}>
-              <Feather name="chevron-left" size={24} color="#ffffff" />
+              <Feather name="chevron-left" size={24} color="#FFFDF7" />
             </Pressable>
-            <Text style={{ color: '#ffffff', fontFamily: 'Inter_400Regular', fontSize: 13, paddingTop: 12 }}>{galleryIndex + 1} / {photos.length}</Text>
+            <Text style={{ color: '#FFFDF7', fontFamily: 'Inter_400Regular', fontSize: 13, paddingTop: 12 }}>{galleryIndex + 1} / {photos.length}</Text>
             <Pressable onPress={() => setGalleryIndex(Math.min(photos.length - 1, galleryIndex + 1))} style={[{ padding: 10 }, glassControlStyle(colors, 'action')]}>
-              <Feather name="chevron-right" size={24} color="#ffffff" />
+              <Feather name="chevron-right" size={24} color="#FFFDF7" />
             </Pressable>
           </View>
         )}
@@ -792,22 +792,22 @@ const styles = StyleSheet.create({
   // Hero
   hero:            { height: 370, position: 'relative', overflow: 'hidden' },
   heroImage:       { width: '100%', height: '100%' },
-  heroGradient:    { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(10,20,30,0.55)' },
+  heroGradient:    { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0, 31, 63, 0.55)' },
   heroTopRow:      { position: 'absolute', left: 18, right: 18, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   heroTopRight:    { flexDirection: 'row', gap: 10 },
-  heroRound:       { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(15,25,35,0.68)', alignItems: 'center', justifyContent: 'center' },
+  heroRound:       { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(0, 31, 63, 0.68)', alignItems: 'center', justifyContent: 'center' },
   heroBottom:      { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 18, paddingBottom: 20 },
   sampleBadge:     { alignSelf: 'flex-start', backgroundColor: brandColors.light.gold, borderRadius: 5, paddingHorizontal: 8, paddingVertical: 3, marginBottom: 8 },
-  sampleText:      { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, color: '#1c2024' },
+  sampleText:      { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, color: '#001F3F' },
   typeBadge:       { alignSelf: 'flex-start', backgroundColor: brandColors.light.gold + '47', borderRadius: 6, paddingHorizontal: 10, paddingVertical: 4, marginBottom: 8 },
   typeBadgeText:   { fontFamily: 'Inter_700Bold', fontSize: 10, color: brandColors.light.actionDeep, letterSpacing: 0.5 },
-  heroName:        { fontFamily: 'Inter_700Bold', fontSize: 26, color: '#ffffff', letterSpacing: -0.5, marginBottom: 6 },
+  heroName:        { fontFamily: 'Inter_700Bold', fontSize: 26, color: '#FFFDF7', letterSpacing: -0.5, marginBottom: 6 },
   heroDevRow:      { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 5 },
   heroDevText:     { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: brandColors.light.gold },
   heroLocRow:      { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  heroLocText:     { fontFamily: 'Inter_400Regular', fontSize: 12, color: 'rgba(255,255,255,0.85)' },
-  photoCount:      { position: 'absolute', top: 16, right: 18, flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(10,20,30,0.68)', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6 },
-  photoCountText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#ffffff' },
+  heroLocText:     { fontFamily: 'Inter_400Regular', fontSize: 12, color: 'rgba(255, 253, 247, 0.85)' },
+  photoCount:      { position: 'absolute', top: 16, right: 18, flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(0, 31, 63, 0.68)', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6 },
+  photoCountText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#FFFDF7' },
   // CTA bar
   ctaBar:          { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 18, paddingVertical: 14, borderBottomWidth: 1 },
   priceLabel:      { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1 },
@@ -833,12 +833,12 @@ const styles = StyleSheet.create({
   badgesRow:       { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   statusChip:      { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 8, paddingHorizontal: 9, paddingVertical: 5 },
   statusChipText:  { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.3 },
-  accentForeground:{ color: '#6f531d' },
+  accentForeground:{ color: '#001F3F' },
   // Developer card
   devCard:         { marginHorizontal: 18, marginBottom: 4, borderRadius: 16, padding: 16 },
   devCardRow:      { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14 },
   devAvatar:       { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  devAvatarText:   { fontFamily: 'Inter_700Bold', fontSize: 16, color: '#ffffff' },
+  devAvatarText:   { fontFamily: 'Inter_700Bold', fontSize: 16, color: '#FFFDF7' },
   devNameRow:      { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
   devName:         { fontFamily: 'Inter_700Bold', fontSize: 14 },
   devType:         { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 2 },

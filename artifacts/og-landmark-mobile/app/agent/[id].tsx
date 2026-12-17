@@ -112,8 +112,8 @@ function ContactModal({
               <View style={cm.actions}>
                 <Pressable onPress={() => Linking.openURL(publicWhatsAppUrl(`Hello, I found your profile on OG Landmark.`))
                 } style={[cm.altBtn, glassControlStyle(colors, 'secondary')]}>
-                  <Feather name="message-circle" size={15} color="#25d366" />
-                  <Text style={[cm.altBtnText, { color: '#25d366' }]}>WhatsApp</Text>
+                  <Feather name="message-circle" size={15} color="#001F3F" />
+                  <Text style={[cm.altBtnText, { color: '#001F3F' }]}>WhatsApp</Text>
                 </Pressable>
                 <Pressable onPress={handleSend} disabled={sending}
                   style={[cm.sendBtn, { ...glassControlStyle(colors, 'gold'), opacity: sending ? 0.7 : 1 }]}>
@@ -299,13 +299,13 @@ export default function AgentProfileScreen() {
         <View style={styles.coverOverlay} />
         {/* back */}
         <Pressable onPress={() => router.back()} style={[styles.backCircle, { ...glassControlStyle(colors, 'action'), top: topInset + 10 }]}>
-          <Feather name="arrow-left" size={20} color="#ffffff" />
+          <Feather name="arrow-left" size={20} color="#FFFDF7" />
         </Pressable>
 
         {/* share */}
         <Pressable onPress={() => Share.share({ message: `${agent.displayName} — ${agent.agency}\nVerified Agent on OG Landmark`, title: agent.displayName })}
           style={[styles.shareCircle, { ...glassControlStyle(colors, 'action'), top: topInset + 10 }]}>
-          <Feather name="share-2" size={18} color="#ffffff" />
+          <Feather name="share-2" size={18} color="#FFFDF7" />
         </Pressable>
 
         {/* avatar */}
@@ -324,7 +324,7 @@ export default function AgentProfileScreen() {
           </View>
           {agent.verified && (
             <View style={styles.verifiedDot}>
-              <Feather name="check" size={11} color="#ffffff" />
+              <Feather name="check" size={11} color="#FFFDF7" />
             </View>
           )}
         </View>
@@ -358,9 +358,9 @@ export default function AgentProfileScreen() {
       <View style={[styles.actionsRow, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
         {[
           { icon: 'phone',    label: 'Call',     color: colors.teal, onPress: () => Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`) },
-          { icon: 'message-circle', label: 'WhatsApp', color: '#25d366', onPress: () => Linking.openURL(publicWhatsAppUrl(`Hello, I found your profile on OG Landmark.`)) },
+          { icon: 'message-circle', label: 'WhatsApp', color: '#001F3F', onPress: () => Linking.openURL(publicWhatsAppUrl(`Hello, I found your profile on OG Landmark.`)) },
           { icon: 'calendar', label: 'Schedule', color: colors.action, onPress: () => setVisitOpen(true) },
-          { icon: 'send',     label: 'Enquire',  color: '#003366', onPress: () => setContactOpen(true) },
+          { icon: 'send',     label: 'Enquire',  color: '#001F3F', onPress: () => setContactOpen(true) },
         ].map((a) => (
           <Pressable key={a.label} onPress={a.onPress} style={({ pressed }) => [{ ...styles.actionBtn, ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.8 : 1 }]}>
             <View style={[styles.actionIcon, { backgroundColor: a.color + '18', borderColor: a.color + '44' }]}>
@@ -550,20 +550,20 @@ const styles = StyleSheet.create({
   screen:         { flex: 1 },
   notFoundText:   { fontFamily: 'Inter_400Regular', fontSize: 15, marginBottom: 20 },
   backBtn:        { borderRadius: 12, paddingHorizontal: 24, paddingVertical: 12 },
-  backBtnText:    { fontFamily: 'Inter_600SemiBold', fontSize: 13, color: '#ffffff' },
+  backBtnText:    { fontFamily: 'Inter_600SemiBold', fontSize: 13, color: '#FFFDF7' },
   // Header
   header:         { paddingHorizontal: 18, paddingBottom: 28, paddingTop: 50, alignItems: 'center' },
   coverImage:     { ...StyleSheet.absoluteFill },
-  coverOverlay:   { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(8,24,40,0.54)' },
-  backCircle:     { position: 'absolute', left: 18, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.15)', alignItems: 'center', justifyContent: 'center' },
-  shareCircle:    { position: 'absolute', right: 18, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.15)', alignItems: 'center', justifyContent: 'center' },
+  coverOverlay:   { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0, 31, 63, 0.54)' },
+  backCircle:     { position: 'absolute', left: 18, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255, 253, 247, 0.15)', alignItems: 'center', justifyContent: 'center' },
+  shareCircle:    { position: 'absolute', right: 18, width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255, 253, 247, 0.15)', alignItems: 'center', justifyContent: 'center' },
   avatarWrap:     { position: 'relative', marginBottom: 12, marginTop: 8 },
-  avatar:         { width: 88, height: 88, borderRadius: 28, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: 'rgba(255,255,255,0.3)' },
+  avatar:         { width: 88, height: 88, borderRadius: 28, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: 'rgba(255, 253, 247, 0.3)' },
   avatarImage:    { width: '100%', height: '100%', borderRadius: 25 },
-  avatarInitials: { fontFamily: 'Inter_700Bold', fontSize: 32, color: '#ffffff' },
-  verifiedDot:    { position: 'absolute', bottom: -2, right: -2, width: 24, height: 24, borderRadius: 12, backgroundColor: brandColors.light.teal, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#ffffff' },
-  agentName:      { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#ffffff', textAlign: 'center', letterSpacing: -0.3 },
-  agentAgency:    { fontFamily: 'Inter_400Regular', fontSize: 13, color: 'rgba(255,255,255,0.75)', marginTop: 4 },
+  avatarInitials: { fontFamily: 'Inter_700Bold', fontSize: 32, color: '#FFFDF7' },
+  verifiedDot:    { position: 'absolute', bottom: -2, right: -2, width: 24, height: 24, borderRadius: 12, backgroundColor: brandColors.light.teal, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#FFFDF7' },
+  agentName:      { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#FFFDF7', textAlign: 'center', letterSpacing: -0.3 },
+  agentAgency:    { fontFamily: 'Inter_400Regular', fontSize: 13, color: 'rgba(255, 253, 247, 0.75)', marginTop: 4 },
   verifiedBadge:  { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 10, backgroundColor: brandColors.light.gold + '33', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 6 },
   verifiedText:   { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: brandColors.light.actionDeep },
   sampleBadge:    { marginTop: 8, backgroundColor: brandColors.light.gold + '4D', borderRadius: 5, paddingHorizontal: 10, paddingVertical: 4 },
@@ -586,7 +586,7 @@ const styles = StyleSheet.create({
   tagRow:         { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   tag:            { flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7 },
   tagText:        { fontFamily: 'Inter_400Regular', fontSize: 12 },
-  accentForeground:{ color: '#6f531d' },
+  accentForeground:{ color: '#001F3F' },
   // Areas
   areaCard:       { marginHorizontal: 18, marginTop: 14, borderRadius: 14, padding: 14 },
   areaHeader:     { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 10 },

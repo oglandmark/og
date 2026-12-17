@@ -67,7 +67,7 @@ function ProjectCard({
 
   return (
     <View style={[card.wrap, { backgroundColor: colors.card, borderColor: colors.border }]}>
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.12)' }]} />
 
       {/* ── Header row ───────────────────────────────────── */}
       <View style={card.header}>
@@ -114,7 +114,7 @@ function ProjectCard({
           { label: tr('unitsTotal'),    value: project.totalUnits,     color: colors.foreground },
           { label: tr('availableLabel'),value: project.availableUnits, color: brandColors.light.action },
           { label: tr('reservedLabel'), value: project.reservedUnits,  color: brandColors.light.action },
-          { label: tr('soldLabel'),     value: project.soldUnits,      color: '#003366' },
+          { label: tr('soldLabel'),     value: project.soldUnits,      color: '#001F3F' },
         ].map((stat) => (
           <View key={stat.label} style={card.stat}>
             <Text style={[card.statValue, { color: stat.color }]}>{stat.value}</Text>
@@ -313,7 +313,7 @@ const s = StyleSheet.create({
   eyebrow:      { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5, marginBottom: 5 },
   title:        { fontFamily: 'Inter_700Bold', fontSize: 28 },
   createBtn:    { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10 },
-  createBtnText:{ fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#ffffff' },
+  createBtnText:{ fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#FFFDF7' },
   countBar:     {},
   countText:    { fontFamily: 'Inter_400Regular', fontSize: 12 },
   emptyWrap:    { borderRadius: 20, padding: 36, alignItems: 'center', gap: 12, marginTop: 16 },
@@ -321,6 +321,6 @@ const s = StyleSheet.create({
   emptyTitle:   { fontFamily: 'Inter_700Bold', fontSize: 18, textAlign: 'center' },
   emptyDesc:    { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center', lineHeight: 20, maxWidth: 280 },
   emptyBtn:     { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, paddingHorizontal: 20, paddingVertical: 9, marginTop: 8 },
-  emptyBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
-  fab:          { position: 'absolute', right: 20, width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 8 },
+  emptyBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
+  fab:          { position: 'absolute', right: 20, width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', shadowColor: '#001F3F', shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 8 },
 });

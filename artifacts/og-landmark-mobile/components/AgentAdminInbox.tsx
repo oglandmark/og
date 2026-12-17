@@ -64,12 +64,12 @@ export function AgentAdminInbox({ admin = false }: { admin?: boolean }) {
     <KeyboardAvoidingView style={[s.root, { backgroundColor: colors.background }]} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <View style={[s.header, { backgroundColor: colors.actionDeep, paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
         <View style={s.headerRow}>
-          <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back" style={[s.backButton, glassControlStyle(colors, 'action')]}><Feather name="arrow-left" size={19} color="#fff" /></Pressable>
+          <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back" style={[s.backButton, glassControlStyle(colors, 'action')]}><Feather name="arrow-left" size={19} color="#FFFDF7" /></Pressable>
           <View style={{ flex: 1 }}>
             <Text style={s.eyebrow}>{admin ? 'ADMIN SUPPORT' : 'AGENT PORTAL'}</Text>
             <Text style={s.title}>{admin ? 'Agent messages' : 'Message Admin'}</Text>
           </View>
-          <Pressable onPress={() => void load()} accessibilityRole="button" accessibilityLabel="Refresh messages" style={[s.backButton, glassControlStyle(colors, 'action')]}><Feather name="refresh-cw" size={17} color="#fff" /></Pressable>
+          <Pressable onPress={() => void load()} accessibilityRole="button" accessibilityLabel="Refresh messages" style={[s.backButton, glassControlStyle(colors, 'action')]}><Feather name="refresh-cw" size={17} color="#FFFDF7" /></Pressable>
         </View>
         <Text style={s.subtitle}>{admin ? 'Reply to Agents and keep the conversation in one place.' : 'Contact the OG Landmark Admin team. Replies will appear here.'}</Text>
       </View>
@@ -91,9 +91,9 @@ export function AgentAdminInbox({ admin = false }: { admin?: boolean }) {
           const mine = String(message.senderId) === String(user?.id);
           return (
             <View key={message.id} style={[s.bubble, { alignSelf: mine ? 'flex-end' : 'flex-start', backgroundColor: mine ? colors.action : colors.card, borderColor: colors.border }]}>
-              <Text style={{ color: mine ? '#fff' : colors.mutedForeground, fontSize: 11, fontWeight: '700', marginBottom: 4 }}>{mine ? 'You' : message.senderName}</Text>
-              <Text style={{ color: mine ? '#fff' : colors.foreground, lineHeight: 21 }}>{message.text}</Text>
-              <Text style={{ color: mine ? '#ffffffbb' : colors.mutedForeground, fontSize: 10, textAlign: 'right', marginTop: 6 }}>{new Date(message.createdAt).toLocaleString()}</Text>
+              <Text style={{ color: mine ? '#FFFDF7' : colors.mutedForeground, fontSize: 11, fontWeight: '700', marginBottom: 4 }}>{mine ? 'You' : message.senderName}</Text>
+              <Text style={{ color: mine ? '#FFFDF7' : colors.foreground, lineHeight: 21 }}>{message.text}</Text>
+              <Text style={{ color: mine ? '#FFFDF7BB' : colors.mutedForeground, fontSize: 10, textAlign: 'right', marginTop: 6 }}>{new Date(message.createdAt).toLocaleString()}</Text>
             </View>
           );
         })}
@@ -102,7 +102,7 @@ export function AgentAdminInbox({ admin = false }: { admin?: boolean }) {
       <View style={[s.composer, { borderTopColor: colors.border, backgroundColor: colors.card, paddingBottom: insets.bottom + 10 }]}>
         <TextInput value={text} onChangeText={setText} multiline maxLength={4000} placeholder="Write a message…" placeholderTextColor={colors.mutedForeground} style={[s.input, { color: colors.foreground, backgroundColor: colors.background, borderColor: colors.border }]} />
         <Pressable accessibilityRole="button" accessibilityLabel="Send message" disabled={!text.trim() || sending || (admin && !active)} onPress={() => void send()} style={[s.send, { ...glassControlStyle(colors, 'action'), opacity: !text.trim() || sending || (admin && !active) ? 0.5 : 1 }]}>
-          <Feather name="send" size={17} color="#fff" />
+          <Feather name="send" size={17} color="#FFFDF7" />
         </Pressable>
       </View>
     </KeyboardAvoidingView>
@@ -115,8 +115,8 @@ const s = StyleSheet.create({
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   backButton: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
   eyebrow: { color: brandColors.light.gold, fontSize: 10, fontWeight: '800', letterSpacing: 1.2 },
-  title: { color: '#fff', fontSize: 23, fontWeight: '800', marginTop: 6 },
-  subtitle: { color: '#ffffffcc', fontSize: 13, lineHeight: 19, marginTop: 5 },
+  title: { color: '#FFFDF7', fontSize: 23, fontWeight: '800', marginTop: 6 },
+  subtitle: { color: '#FFFDF7CC', fontSize: 13, lineHeight: 19, marginTop: 5 },
   threadStrip: { maxHeight: 82, borderBottomWidth: StyleSheet.hairlineWidth },
   threadStripContent: { padding: 10, gap: 8 },
   threadChip: { borderWidth: 1, borderRadius: 12, padding: 10, width: 190 },

@@ -201,7 +201,7 @@ export function PromiseSection({ onExplore }: { onExplore: () => void }) {
       <View style={styles.card}>
         <LinearGradient
           pointerEvents="none"
-          colors={[colors.splashNavy, '#102B52', '#1B3A63']}
+          colors={[colors.splashNavy, '#001F3F', '#001F3F']}
           locations={[0, 0.58, 1]}
           style={StyleSheet.absoluteFill}
         />
@@ -215,18 +215,18 @@ export function PromiseSection({ onExplore }: { onExplore: () => void }) {
           </Svg>
         </Animated.View>
         <Svg pointerEvents="none" viewBox="0 0 358 180" preserveAspectRatio="xMidYMax slice" style={styles.skyline}>
-          <G fill="#10264A">
+          <G fill="#001F3F">
             <Rect x="-12" y="90" width="115" height="100" />
             <Rect x="88" y="60" width="190" height="130" />
             <Rect x="265" y="92" width="112" height="98" />
             <Path d="M132 60c0-42 102-42 102 0Z" />
             <Rect x="180" y="31" width="5" height="20" />
           </G>
-          <G fill="none" stroke="#07182F" strokeWidth="3" strokeLinecap="round">
+          <G fill="none" stroke="#001F3F" strokeWidth="3" strokeLinecap="round">
             <Path d="M12 150c24-49 55-54 92-20M11 150c31-25 63-17 83 5M346 150c-24-49-55-54-92-20M347 150c-31-25-63-17-83 5" />
           </G>
           <Circle cx="182" cy="28" r="3.5" fill={colors.splashGold} />
-          <G fill="#D5A94F" opacity=".55">
+          <G fill="#001F3F" opacity=".55">
             <Rect x="115" y="82" width="6" height="9" rx="1" />
             <Rect x="139" y="82" width="6" height="9" rx="1" />
             <Rect x="213" y="82" width="6" height="9" rx="1" />
@@ -301,7 +301,7 @@ const styles = StyleSheet.create({
     width: 250,
     height: 250,
     borderRadius: 125,
-    backgroundColor: 'rgba(51,153,255,0.14)',
+    backgroundColor: 'rgba(0, 31, 63, 0.14)',
   },
   goldGlow: {
     position: 'absolute',
@@ -310,7 +310,7 @@ const styles = StyleSheet.create({
     width: 220,
     height: 150,
     borderRadius: 110,
-    backgroundColor: 'rgba(102,204,255,0.12)',
+    backgroundColor: 'rgba(0, 31, 63, 0.12)',
   },
   orbit: {
     position: 'absolute',
@@ -368,7 +368,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 6,
     borderRadius: 15,
-    backgroundColor: 'rgba(255,255,255,0.08)',
+    backgroundColor: 'rgba(255, 253, 247, 0.08)',
   },
   iconWrap: {
     position: 'relative',
@@ -413,7 +413,7 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     width: 48,
-    backgroundColor: 'rgba(255,255,255,0.42)',
+    backgroundColor: 'rgba(255, 253, 247, 0.42)',
   },
   buttonText: {
     fontFamily: 'Inter_700Bold',

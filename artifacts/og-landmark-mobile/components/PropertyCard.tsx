@@ -400,7 +400,7 @@ const styles = StyleSheet.create({
   imageWrap:     { height: 188, position: 'relative' },
   compactImageWrap: { height: 158 },
   image:         { width: '100%', height: '100%' },
-  galleryArrow:  { position: 'absolute', top: '44%', width: 30, height: 30, borderRadius: 15, backgroundColor: '#001F3FCC', borderWidth: 1, borderColor: '#ffffff55', alignItems: 'center', justifyContent: 'center', zIndex: 4 },
+  galleryArrow:  { position: 'absolute', top: '44%', width: 30, height: 30, borderRadius: 15, backgroundColor: '#001F3FCC', borderWidth: 1, borderColor: '#FFFDF755', alignItems: 'center', justifyContent: 'center', zIndex: 4 },
   galleryArrowLeft: { left: 8 },
   galleryArrowRight:{ right: 8 },
   imageCounter:  { position: 'absolute', bottom: 8, right: 9, zIndex: 4, flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#001F3FCC', borderRadius: 10, paddingHorizontal: 7, paddingVertical: 4 },

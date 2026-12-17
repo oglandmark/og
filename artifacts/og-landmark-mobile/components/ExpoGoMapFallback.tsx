@@ -71,23 +71,23 @@ function buildMapHtml({
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
     * { box-sizing: border-box; }
-    html, body, #map { width: 100%; height: 100%; margin: 0; background: #EAF3FA; overflow: hidden; }
+    html, body, #map { width: 100%; height: 100%; margin: 0; background: #FFFDF7; overflow: hidden; }
     .leaflet-container { touch-action: none; }
     .leaflet-control-attribution { font-size: 8px; opacity: .72; }
     .pin, .user-pin {
       position: relative;
       width: 28px; height: 28px; border-radius: 50% 50% 50% 0;
-      background: ${palette.action}; border: 3px solid #ffffff;
-      box-shadow: 0 2px 7px rgba(16,42,67,.45);
+      background: ${palette.action}; border: 3px solid #FFFDF7;
+      box-shadow: 0 2px 7px rgba(0, 31, 63, 0.45);
       transform: rotate(-45deg);
     }
-    .pin::after { content: ''; position: absolute; width: 8px; height: 8px; left: 7px; top: 7px; border-radius: 50%; background: #ffffff; }
-    .user-pin { width: 18px; height: 18px; background: #4285f4; border-color: #fff; }
+    .pin::after { content: ''; position: absolute; width: 8px; height: 8px; left: 7px; top: 7px; border-radius: 50%; background: #FFFDF7; }
+    .user-pin { width: 18px; height: 18px; background: #001F3F; border-color: #FFFDF7; }
     .price-pill {
       position: absolute; left: 50%; bottom: 7px; transform: translateX(-50%);
       display: inline-block; padding: 5px 8px; border-radius: 9px;
       color: ${palette.goldForeground}; background: #FFFDF7; border: 1.5px solid ${palette.gold};
-      box-shadow: 0 2px 7px rgba(16,42,67,.28); font: 700 11px Arial, sans-serif;
+      box-shadow: 0 2px 7px rgba(0, 31, 63, 0.28); font: 700 11px Arial, sans-serif;
       white-space: nowrap;
     }
     .price-pill-tip {
@@ -98,7 +98,7 @@ function buildMapHtml({
     .price-pill-tip::after {
       content: ''; position: absolute; left: -5.5px; top: -8px; width: 0; height: 0;
       border-left: 5.5px solid transparent; border-right: 5.5px solid transparent;
-      border-top: 6px solid #fff;
+      border-top: 6px solid #FFFDF7;
     }
   </style>
 </head>
@@ -490,8 +490,8 @@ export function ExpoGoMapFallback(props: Props) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, overflow: 'hidden' },
-  webview: { flex: 1, backgroundColor: '#EAF3FA' },
-  loading: { ...StyleSheet.absoluteFill, backgroundColor: '#EAF3FA' },
+  webview: { flex: 1, backgroundColor: '#FFFDF7' },
+  loading: { ...StyleSheet.absoluteFill, backgroundColor: '#FFFDF7' },
   zoomControls: {
     position: 'absolute',
     top: 12,

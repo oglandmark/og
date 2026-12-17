@@ -260,7 +260,7 @@ export default function AccountSettingsScreen() {
               )}
               {/* Camera badge */}
               <View style={[styles.cameraBadge, { backgroundColor: colors.action, borderColor: colors.card }]}>
-                <Feather name={photoLoading ? 'loader' : 'camera'} size={11} color="#ffffff" />
+                <Feather name={photoLoading ? 'loader' : 'camera'} size={11} color="#FFFDF7" />
               </View>
             </Pressable>
 
@@ -374,7 +374,7 @@ const styles = StyleSheet.create({
   avatarWrap: { position: 'relative' },
   avatarPhoto: { width: 64, height: 64, borderRadius: 20 },
   avatarInitials: { width: 64, height: 64, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
-  avatarText: { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#ffffff' },
+  avatarText: { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#FFFDF7' },
   cameraBadge: { position: 'absolute', bottom: -4, right: -4, width: 22, height: 22, borderRadius: 11, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   avatarName: { fontFamily: 'Inter_700Bold', fontSize: 16, marginBottom: 3 },
   avatarSub: { fontFamily: 'Inter_400Regular', fontSize: 11, marginBottom: 6 },
@@ -383,11 +383,11 @@ const styles = StyleSheet.create({
   coverCard: { height: 142, borderRadius: 18, overflow: 'hidden', marginBottom: 28, position: 'relative' },
   coverImage: { ...StyleSheet.absoluteFill },
   coverPlaceholder: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
-  coverShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(8,24,40,0.28)' },
+  coverShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0, 31, 63, 0.28)' },
   coverContent: { flex: 1, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', padding: 14 },
   coverCopy: { flex: 1 },
-  coverTitle: { fontFamily: 'Inter_700Bold', fontSize: 14, color: '#ffffff' },
-  coverSub: { fontFamily: 'Inter_400Regular', fontSize: 11, color: '#ffffffcc', marginTop: 3 },
+  coverTitle: { fontFamily: 'Inter_700Bold', fontSize: 14, color: '#FFFDF7' },
+  coverSub: { fontFamily: 'Inter_400Regular', fontSize: 11, color: '#FFFDF7CC', marginTop: 3 },
   coverAction: { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   sectionLabel: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5, marginBottom: 10 },
   fieldsCard: { borderRadius: 18, marginBottom: 22, overflow: 'hidden' },

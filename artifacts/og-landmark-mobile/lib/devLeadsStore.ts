@@ -48,14 +48,14 @@ export type DevLead = {
 // ── Stage config ──────────────────────────────────────────────────────────────
 
 export const DEV_STAGE_CONFIG: Record<DevLeadStatus, { color: string; label: string }> = {
-  new:         { color: '#059669', label: 'New' },
-  contacted:   { color: '#003366', label: 'Contacted' },
+  new:         { color: '#001F3F', label: 'New' },
+  contacted:   { color: '#001F3F', label: 'Contacted' },
   interested:  { color: brandColors.light.gold, label: 'Interested' },
   site_visit:  { color: '#001F3F', label: 'Site Visit' },
-  negotiation: { color: '#D6A33A', label: 'Negotiation' },
-  booking:     { color: '#f59e0b', label: 'Booking' },
-  won:         { color: '#16a34a', label: 'Won' },
-  lost:        { color: '#dc2626', label: 'Lost' },
+  negotiation: { color: '#001F3F', label: 'Negotiation' },
+  booking:     { color: '#001F3F', label: 'Booking' },
+  won:         { color: '#001F3F', label: 'Won' },
+  lost:        { color: '#001F3F', label: 'Lost' },
 };
 
 export const DEV_STAGES: DevLeadStatus[] = [

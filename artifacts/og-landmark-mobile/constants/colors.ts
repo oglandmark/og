@@ -26,63 +26,63 @@ const colors = {
     card: '#FFFDF7',
     cardForeground: '#001F3F',
     glassCard: '#FFFDF7F5',
-    glassBorder: '#E2D6BA',
-    glassOverlay: '#FFFFFF80',
+    glassBorder: '#001F3F33',
+    glassOverlay: '#FFFDF780',
     mapGlass: 'rgba(255, 253, 247, 0.92)',
-    mapGlassBorder: 'rgba(214, 163, 58, 0.18)',
+    mapGlassBorder: 'rgba(0, 31, 63, 0.18)',
     mapGlassPanel: 'rgba(255, 253, 247, 0.94)',
-    mapGlassPanelBorder: 'rgba(214, 163, 58, 0.20)',
+    mapGlassPanelBorder: 'rgba(0, 31, 63, 0.20)',
 
-    // Brand hierarchy: cream surfaces, navy structure and accents, gold highlights.
+    // Three-color brand system: cream surfaces, creamy-white cards, and navy UI.
     primary: '#001F3F',
-    primaryForeground: '#FFFFFF',
+    primaryForeground: '#FFFDF7',
 
     action: '#001F3F',
     actionDeep: '#001F3F',
-    actionSoft: '#003366',
-    actionForeground: '#FFFFFF',
-    actionPressed: '#003366',
-    primaryAction: '#D6A33A',
-    primaryActionForeground: '#001F3F',
-    gold: '#D6A33A',
-    goldForeground: '#001F3F',
-    goldGlass: '#D6A33AB8',
-    goldGlassBorder: '#001F3F',
+    actionSoft: '#001F3F',
+    actionForeground: '#FFFDF7',
+    actionPressed: '#001F3F',
+    primaryAction: '#001F3F',
+    primaryActionForeground: '#FFFDF7',
+    gold: '#001F3F',
+    goldForeground: '#FFFDF7',
+    goldGlass: '#001F3F',
+    goldGlassBorder: '#001F3F66',
     teal: '#001F3F',
-    tealForeground: '#FFFFFF',
-    tealSoft: '#EAF0F7',
+    tealForeground: '#FFFDF7',
+    tealSoft: '#FFFDF7',
     actionGlass: '#001F3FE6',
     actionGlassStrong: '#001F3FF2',
     popupScrim: '#001F3FB8',
-    actionGlassSoft: '#D6A33A18',
-    actionGlassBorder: '#D6A33A66',
-    actionGlassHighlight: '#FFFFFF24',
-    actionGlow: '#E8C97E',
+    actionGlassSoft: '#001F3F18',
+    actionGlassBorder: '#001F3F66',
+    actionGlassHighlight: '#FFFDF724',
+    actionGlow: '#001F3F',
     splashBackground: '#F7F2E5',
     splashNavy: '#001F3F',
     splashGlow: '#FFFDF7',
-    splashTeal: '#19C3B1',
-    splashMint: '#7FE0D4',
-    splashGold: '#D6A33A',
-    splashWhite: '#FFFFFF',
-    splashMuted: '#E6DECA',
+    splashTeal: '#001F3F',
+    splashMint: '#001F3F',
+    splashGold: '#001F3F',
+    splashWhite: '#FFFDF7',
+    splashMuted: '#F7F2E5',
     authFieldSurface: '#FFFDF7',
-    authBorder: '#DCCB9F',
-    authMuted: '#5B5A54',
+    authBorder: '#001F3F66',
+    authMuted: '#001F3F',
     authGoldText: '#001F3F',
-    authGoldHighlight: '#D6A33A',
+    authGoldHighlight: '#001F3F',
     authGoldShadow: '#001F3F',
 
-    // Editorial surfaces used for quiet hierarchy and premium depth
+    // Cream and creamy-white surfaces retain hierarchy without extra hues.
     surfaceRaised: '#FFFDF7',
     surfaceTint: '#F7F2E5',
     surfaceDeep: '#001F3F',
     shadow: '#001F3F',
     focusRing: '#001F3F',
 
-    // Navy selected-state treatment with dark text for accessible contrast.
-    selectionBackground: '#EAF0F7',
-    selectionTint: '#EAF0F7',
+    // Navy selection uses the creamy-white surface with navy outlines and text.
+    selectionBackground: '#FFFDF7',
+    selectionTint: '#FFFDF7',
     selectionBorder: '#001F3F',
     selectionForeground: '#001F3F',
 
@@ -90,25 +90,25 @@ const colors = {
     secondary: '#FFFDF7',
     secondaryForeground: '#001F3F',
 
-    // Muted / subdued elements (dividers, timestamps, placeholders)
-    muted: '#F0EDE6',
-    mutedForeground: '#5B5A54',
+    // Muted elements use the same three brand colors.
+    muted: '#F7F2E5',
+    mutedForeground: '#001F3F',
 
-    // Accent highlights (badges, selected items, focus rings)
-    accent: '#F6EDDA',
+    // Accent highlights stay within the cream surfaces.
+    accent: '#FFFDF7',
     accentForeground: '#001F3F',
 
-    // Destructive actions (delete, error states)
-    destructive: '#b94b42',
-    destructiveForeground: '#ffffff',
-    success: '#0F766E',
-    successForeground: '#ffffff',
-    warning: '#b9822b',
-    warningForeground: '#ffffff',
+    // Statuses remain distinguishable by labels and icons, not extra hues.
+    destructive: '#001F3F',
+    destructiveForeground: '#FFFDF7',
+    success: '#001F3F',
+    successForeground: '#FFFDF7',
+    warning: '#001F3F',
+    warningForeground: '#FFFDF7',
 
-    // Borders and input outlines
-    border: '#E2D6BA',
-    input: '#A58B51',
+    // Borders and input outlines use navy without adding new hues.
+    border: '#001F3F66',
+    input: '#001F3F',
   },
 
   // Shared layout tokens. Keeping these beside the semantic palette prevents

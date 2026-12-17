@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
   },
   firstHorizontalButton: {
     borderRightWidth: 1,
-    borderRightColor: '#d6e0e8',
+    borderRightColor: '#001F3F',
   },
   optionContent: {
     flexDirection: 'row',

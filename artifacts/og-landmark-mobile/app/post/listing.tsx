@@ -795,9 +795,9 @@ export default function ListingWizard() {
         <ListingProgress form={form} locationConfirmed={locationConfirmed} colors={colors} />
 
         {Object.keys(errors).length > 0 && (
-        <View style={[s.validationBanner, { backgroundColor: '#e53e3e12' }]}>
-            <Feather name="alert-circle" size={16} color="#e53e3e" />
-            <Text style={[s.validationText, { color: '#b42318' }]}>
+        <View style={[s.validationBanner, { backgroundColor: '#001F3F12' }]}>
+            <Feather name="alert-circle" size={16} color="#001F3F" />
+            <Text style={[s.validationText, { color: '#001F3F' }]}>
               Please review the highlighted required fields before submitting.
             </Text>
           </View>
@@ -1820,15 +1820,15 @@ function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any)
       <Text style={[s.stepTitle, { color: colors.foreground }]}>Photos & media</Text>
       <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Properties with 5+ photos get 3× more enquiries. Add up to 30 photos.</Text>
 
-      <View style={[s.mediaBox, { backgroundColor: errors.photos ? '#e53e3e12' : colors.card }]}>
+      <View style={[s.mediaBox, { backgroundColor: errors.photos ? '#001F3F12' : colors.card }]}>
         <View style={s.mediaRow}>
           <View style={[s.mediaIconWrap, { backgroundColor: colors.action + '18' }]}>
             <Feather name="camera" size={16} color={colors.action} />
           </View>
           <Text style={[s.mediaTitle, { color: colors.foreground }]}>Photos {form.photos.length > 0 ? `(${form.photos.length}/30)` : '*'}</Text>
           <Pressable onPress={pickPhotos} style={[s.addBtn, glassControlStyle(colors, 'action')]}>
-            <Feather name="plus" size={12} color="#ffffff" />
-            <Text style={[s.addBtnText, { color: '#ffffff' }]}>Add</Text>
+            <Feather name="plus" size={12} color="#FFFDF7" />
+            <Text style={[s.addBtnText, { color: '#FFFDF7' }]}>Add</Text>
           </Pressable>
         </View>
         {form.photos.length > 0 && (
@@ -1840,10 +1840,10 @@ function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any)
                   <View style={s.coverBadge}><Text style={s.coverText}>COVER</Text></View>
                 )}
                 <Pressable onPress={() => update({ coverPhotoIndex: i })} style={[s.thumbStarBtn, glassControlStyle(colors, i === form.coverPhotoIndex ? 'gold' : 'secondary')]}>
-                  <Feather name="star" size={9} color={i === form.coverPhotoIndex ? '#f4c430' : '#ffffff88'} />
+                  <Feather name="star" size={9} color={i === form.coverPhotoIndex ? '#001F3F' : '#FFFDF788'} />
                 </Pressable>
                 <Pressable onPress={() => update({ photos: form.photos.filter((_: any, idx: number) => idx !== i) })} style={[s.thumbRemove, glassControlStyle(colors, 'destructive')]}>
-                  <Feather name="x" size={10} color="#ffffff" />
+                  <Feather name="x" size={10} color="#FFFDF7" />
                 </Pressable>
               </View>
             ))}
@@ -1866,8 +1866,8 @@ function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any)
           <Text style={[s.mediaTitle, { color: colors.foreground }]}>Video {form.video ? '(1/1)' : '(optional)'}</Text>
           {!form.video && (
             <Pressable onPress={pickVideo} style={[s.addBtn, glassControlStyle(colors, 'action')]}>
-              <Feather name="plus" size={12} color="#ffffff" />
-              <Text style={[s.addBtnText, { color: '#ffffff' }]}>Add</Text>
+              <Feather name="plus" size={12} color="#FFFDF7" />
+              <Text style={[s.addBtnText, { color: '#FFFDF7' }]}>Add</Text>
             </Pressable>
           )}
         </View>
@@ -1876,7 +1876,7 @@ function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any)
             <Feather name="film" size={20} color={colors.action} />
             <Text style={[s.videoName, { color: colors.foreground }]} numberOfLines={1}>{form.video.filename ?? 'video.mp4'}</Text>
             <Pressable onPress={() => update({ video: null })} hitSlop={8} style={[s.thumbRemove, glassControlStyle(colors, 'destructive')]}>
-              <Feather name="trash-2" size={16} color="#e53838" />
+              <Feather name="trash-2" size={16} color="#001F3F" />
             </Pressable>
           </View>
         ) : null}
@@ -1904,7 +1904,7 @@ function StepDocs({ form, update, colors, errors, user, category }: any) {
 
       {/* Description */}
       <Label colors={colors}>Property Description *</Label>
-      <View style={[s.textAreaWrap, { borderColor: errors.description ? '#e53e3e' : colors.border, backgroundColor: colors.card }]}>
+      <View style={[s.textAreaWrap, { borderColor: errors.description ? '#001F3F' : colors.border, backgroundColor: colors.card }]}>
         <TextInput
           value={form.description}
           onChangeText={(v) => update({ description: v })}
@@ -2005,8 +2005,8 @@ function StepPreview({ form, colors, category }: any) {
           <>
             <View style={s.previewHeroWrap}>
               <Image source={{ uri: form.photos[form.coverPhotoIndex] ?? form.photos[0] }} style={s.previewImage} resizeMode="cover" />
-              <View style={[s.previewPhotoCount, { backgroundColor: '#0b2038cc' }]}>
-                <Feather name="image" size={11} color="#ffffff" />
+              <View style={[s.previewPhotoCount, { backgroundColor: '#001F3FCC' }]}>
+                <Feather name="image" size={11} color="#FFFDF7" />
                 <Text style={s.previewPhotoCountText}>{form.photos.length} photo{form.photos.length === 1 ? '' : 's'}</Text>
               </View>
             </View>
@@ -2190,7 +2190,7 @@ function WizField({ label, placeholder, value, onChangeText, keyboardType, color
           {label}{optional ? <Text style={{ color: colors.mutedForeground, fontFamily: 'Inter_400Regular' }}> (optional)</Text> : null}
         </Text>
       ) : null}
-      <View style={[s.inputWrap, { borderColor: error ? '#e53e3e' : colors.border, backgroundColor: colors.card }]}>
+      <View style={[s.inputWrap, { borderColor: error ? '#001F3F' : colors.border, backgroundColor: colors.card }]}>
         <TextInput
           value={value} onChangeText={onChangeText}
           placeholder={placeholder} placeholderTextColor={colors.mutedForeground}
@@ -2224,7 +2224,7 @@ function ToggleRow({ label, value, onChange, colors }: { label: string; value: b
       style={[s.toggleRow, glassControlStyle(colors, isOn ? 'selected' : 'secondary')]}>
       <Text style={[s.toggleLabel, { color: colors.foreground }]}>{label}</Text>
       <View style={[s.togglePill, { backgroundColor: isOn ? colors.action : colors.border }]}>
-        <Text style={[s.togglePillText, { color: '#ffffff' }]}>{isOn ? 'Yes' : 'No'}</Text>
+        <Text style={[s.togglePillText, { color: '#FFFDF7' }]}>{isOn ? 'Yes' : 'No'}</Text>
       </View>
     </Pressable>
   );
@@ -2239,8 +2239,8 @@ function TogRow({ label, value, onChange, colors }: { label: string; value: bool
       onPress={() => onChange(value === null ? true : value === true ? false : null)}
       style={[s.toggleRow, glassControlStyle(colors, isOn ? 'selected' : 'secondary'), { marginBottom: 8 }]}>
       <Text style={[s.toggleLabel, { color: colors.foreground }]}>{label}</Text>
-      <View style={[s.togglePill, { backgroundColor: isOn ? colors.action : isOff ? '#e5383822' : colors.border }]}>
-        <Text style={[s.togglePillText, { color: isOn ? '#ffffff' : isOff ? '#e53838' : colors.mutedForeground }]}>
+      <View style={[s.togglePill, { backgroundColor: isOn ? colors.action : isOff ? '#001F3F22' : colors.border }]}>
+        <Text style={[s.togglePillText, { color: isOn ? '#FFFDF7' : isOff ? '#001F3F' : colors.mutedForeground }]}>
           {value === null ? '—' : isOn ? 'Yes' : 'No'}
         </Text>
       </View>
@@ -2353,10 +2353,10 @@ const s = StyleSheet.create({
   addBtnText:           { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   thumbWrap:            { position: 'relative' },
   thumb:                { width: 88, height: 88, borderRadius: 12 },
-  coverBadge:           { position: 'absolute', top: 4, left: 4, backgroundColor: '#000000aa', borderRadius: 5, paddingHorizontal: 5, paddingVertical: 2 },
-  coverText:            { fontFamily: 'Inter_700Bold', fontSize: 7, color: '#f4c430' },
-  thumbStarBtn:         { position: 'absolute', bottom: 4, left: 4, backgroundColor: '#000000aa', borderRadius: 8, padding: 4 },
-  thumbRemove:          { position: 'absolute', top: 4, right: 4, backgroundColor: '#000000aa', borderRadius: 8, padding: 3 },
+  coverBadge:           { position: 'absolute', top: 4, left: 4, backgroundColor: '#001F3FAA', borderRadius: 5, paddingHorizontal: 5, paddingVertical: 2 },
+  coverText:            { fontFamily: 'Inter_700Bold', fontSize: 7, color: '#001F3F' },
+  thumbStarBtn:         { position: 'absolute', bottom: 4, left: 4, backgroundColor: '#001F3FAA', borderRadius: 8, padding: 4 },
+  thumbRemove:          { position: 'absolute', top: 4, right: 4, backgroundColor: '#001F3FAA', borderRadius: 8, padding: 3 },
   thumbAdd:             { width: 88, height: 88, borderRadius: 12, borderWidth: 2, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center', gap: 4 },
   thumbAddText:         { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
   videoCard:            { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 12, padding: 12 },
@@ -2375,7 +2375,7 @@ const s = StyleSheet.create({
   previewHeroWrap:      { position: 'relative' },
   previewImage:         { width: '100%', height: 200 },
   previewPhotoCount:    { position: 'absolute', right: 12, bottom: 12, flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 6 },
-  previewPhotoCountText:{ fontFamily: 'Inter_600SemiBold', fontSize: 10, color: '#ffffff' },
+  previewPhotoCountText:{ fontFamily: 'Inter_600SemiBold', fontSize: 10, color: '#FFFDF7' },
   previewGallery:       { gap: 8, padding: 10 },
   previewThumbWrap:     { width: 66, height: 52, borderRadius: 9, overflow: 'hidden', borderWidth: 2, borderColor: 'transparent', position: 'relative' },
   previewThumb:         { width: '100%', height: '100%' },
@@ -2401,7 +2401,7 @@ const s = StyleSheet.create({
   previewReview:        { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 10, padding: 10, marginTop: 4 },
   previewReviewText:    { fontFamily: 'Inter_500Medium', fontSize: 11, flex: 1 },
   statusBadge:          { borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
-  statusBadgeText:      { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#ffffff' },
+  statusBadgeText:      { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#FFFDF7' },
   // Submit
   submitSection:        { alignItems: 'center', borderRadius: 20, padding: 19, marginTop: 2, marginBottom: 6 },
   submitIcon:           { width: 46, height: 46, borderRadius: 16, alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
@@ -2435,5 +2435,5 @@ const s = StyleSheet.create({
   successBtnText:       { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   successLink:          { fontFamily: 'Inter_600SemiBold', fontSize: 14, textDecorationLine: 'underline' },
   // Misc
-  errorText:            { fontFamily: 'Inter_400Regular', fontSize: 12, color: '#e53e3e', marginTop: 2, marginBottom: 6 },
+  errorText:            { fontFamily: 'Inter_400Regular', fontSize: 12, color: '#001F3F', marginTop: 2, marginBottom: 6 },
 });

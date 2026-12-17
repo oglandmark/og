@@ -93,7 +93,7 @@ function VisitCard({
           <Feather name="phone" size={14} color={colors.action} />
         </Pressable>
         <Pressable onPress={whatsapp} style={[vc.contactBtn, glassControlStyle(colors, 'secondary')]} hitSlop={8}>
-          <Feather name="message-circle" size={14} color="#25d366" />
+          <Feather name="message-circle" size={14} color="#001F3F" />
         </Pressable>
       </View>
 
@@ -118,8 +118,8 @@ function VisitCard({
           {visit.status === 'Confirmed' && (
             <Pressable onPress={() => onStatusChange(visit.id, 'Completed')}
               style={[vc.actionBtn, glassControlStyle(colors, 'success')]}>
-              <Feather name="check-circle" size={13} color="#003366" />
-              <Text style={[vc.actionBtnText, { color: '#003366' }]}>Complete</Text>
+              <Feather name="check-circle" size={13} color="#001F3F" />
+              <Text style={[vc.actionBtnText, { color: '#001F3F' }]}>Complete</Text>
             </Pressable>
           )}
           <Pressable onPress={() => onStatusChange(visit.id, 'Rescheduled')}
@@ -129,8 +129,8 @@ function VisitCard({
           </Pressable>
           <Pressable onPress={() => onStatusChange(visit.id, 'Cancelled')}
             style={[vc.actionBtn, glassControlStyle(colors, 'destructive')]}>
-            <Feather name="x" size={13} color="#b94b42" />
-            <Text style={[vc.actionBtnText, { color: '#b94b42' }]}>Cancel</Text>
+            <Feather name="x" size={13} color="#001F3F" />
+            <Text style={[vc.actionBtnText, { color: '#001F3F' }]}>Cancel</Text>
           </Pressable>
           <Pressable onPress={() => onDelete(visit.id, visit.clientName)}
             style={[vc.actionBtn, glassControlStyle(colors, 'destructive')]}>
@@ -156,7 +156,7 @@ const vc = StyleSheet.create({
   locText:        { fontFamily: 'Inter_400Regular', fontSize: 10 },
   clientRow:      { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderTopWidth: 1 },
   clientAvatar:   { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-  clientAvatarText:{ fontFamily: 'Inter_700Bold', fontSize: 14, color: '#ffffff' },
+  clientAvatarText:{ fontFamily: 'Inter_700Bold', fontSize: 14, color: '#FFFDF7' },
   clientName:     { fontFamily: 'Inter_600SemiBold', fontSize: 13, marginBottom: 1 },
   clientPhone:    { fontFamily: 'Inter_400Regular', fontSize: 10 },
   contactBtn:     { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
@@ -232,7 +232,7 @@ const af = StyleSheet.create({
   cancelBtn:  { flex: 1, alignItems: 'center', borderWidth: 1, borderRadius: 12, paddingVertical: 11 },
   cancelText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   saveBtn:    { flex: 2, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 12, paddingVertical: 11 },
-  saveText:   { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
+  saveText:   { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
 });
 
 // ── Main screen ───────────────────────────────────────────────────────────────
@@ -326,7 +326,7 @@ export default function AgentVisitsScreen() {
               { label: 'Upcoming', value: upcomingCount },
               { label: 'Total',    value: visits.length },
             ].map((s, i) => (
-              <View key={s.label} style={[sc.bannerItem, i < 2 && { borderRightWidth: 1, borderRightColor: '#ffffff22' }]}>
+              <View key={s.label} style={[sc.bannerItem, i < 2 && { borderRightWidth: 1, borderRightColor: '#FFFDF722' }]}>
                 <Text style={sc.bannerValue}>{s.value}</Text>
                 <Text style={sc.bannerLabel}>{s.label}</Text>
               </View>
@@ -407,8 +407,8 @@ const sc = StyleSheet.create({
   addBtnText:    { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   banner:        { borderRadius: 16, flexDirection: 'row' },
   bannerItem:    { flex: 1, alignItems: 'center', paddingVertical: 14 },
-  bannerValue:   { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#ffffff', letterSpacing: -0.3 },
-  bannerLabel:   { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#ffffff99', marginTop: 1 },
+  bannerValue:   { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#FFFDF7', letterSpacing: -0.3 },
+  bannerLabel:   { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#FFFDF799', marginTop: 1 },
   tabPill:       { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 8 },
   tabText:       { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   tabBadge:      { borderRadius: 7, paddingHorizontal: 6, paddingVertical: 2 },
@@ -417,5 +417,5 @@ const sc = StyleSheet.create({
   emptyTitle:    { fontFamily: 'Inter_700Bold', fontSize: 16 },
   emptyDesc:     { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center', lineHeight: 19, maxWidth: 260 },
   emptyBtn:      { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 12, paddingHorizontal: 18, paddingVertical: 11, marginTop: 4 },
-  emptyBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
+  emptyBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
 });

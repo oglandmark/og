@@ -101,8 +101,8 @@ const sh = StyleSheet.create({
 function StatusBadge({ status }: { status: Inquiry['status'] }) {
   const map: Record<Inquiry['status'], { label: string; bg: string; fg: string }> = {
     sent:    { label: 'Inquiry Sent',    bg: brandColors.light.teal + '15', fg: brandColors.light.teal },
-    replied: { label: 'Agent Replied',   bg: '#D6A33A18', fg: '#001F3F' },
-    closed:  { label: 'Closed',          bg: '#64748b15', fg: '#64748b' },
+    replied: { label: 'Agent Replied',   bg: '#001F3F18', fg: '#001F3F' },
+    closed:  { label: 'Closed',          bg: '#001F3F15', fg: '#001F3F' },
   };
   const cfg = map[status];
   return (
@@ -188,7 +188,7 @@ function InquiriesModal({
                   {inq.reply && (
                     <>
                       <Text style={[im.msgLabel, { color: '#001F3F' }, { marginTop: 10 }]}>AGENT REPLY</Text>
-                      <View style={[im.msgBubble, { backgroundColor: '#D6A33A12', borderColor: '#D6A33A22' }]}>
+                      <View style={[im.msgBubble, { backgroundColor: '#001F3F12', borderColor: '#001F3F22' }]}>
                         <Text style={[im.msgText, { color: colors.foreground }]}>{inq.reply}</Text>
                         <Text style={[im.replyAgent, { color: colors.mutedForeground }]}>— {inq.agentName}</Text>
                       </View>
@@ -474,9 +474,9 @@ type MyVisitEntry = {
 function visitStatusCfg(status: string): { label: string; bg: string; fg: string; icon: keyof typeof Feather.glyphMap } {
   switch (status) {
     case 'Confirmed':   return { label: 'Confirmed',   bg: brandColors.light.teal + '15', fg: brandColors.light.teal, icon: 'check-circle' };
-    case 'Rescheduled': return { label: 'Rescheduled', bg: '#D6A33A20', fg: '#001F3F', icon: 'refresh-cw' };
-    case 'Completed':   return { label: 'Completed',   bg: '#00336615', fg: '#003366', icon: 'check' };
-    case 'Cancelled':   return { label: 'Cancelled',   bg: '#dc262615', fg: '#dc2626', icon: 'x-circle' };
+    case 'Rescheduled': return { label: 'Rescheduled', bg: '#001F3F20', fg: '#001F3F', icon: 'refresh-cw' };
+    case 'Completed':   return { label: 'Completed',   bg: '#001F3F15', fg: '#001F3F', icon: 'check' };
+    case 'Cancelled':   return { label: 'Cancelled',   bg: '#001F3F15', fg: '#001F3F', icon: 'x-circle' };
     default:            return { label: 'Requested',   bg: brandColors.light.gold + '15', fg: brandColors.light.action, icon: 'clock' };
   }
 }
@@ -681,7 +681,7 @@ function RowLink({
   colors: ReturnType<typeof useColors>;
   iconColor?: string; destructive?: boolean; testID?: string;
 }) {
-  const col = destructive ? '#dc2626' : iconColor ?? colors.action;
+  const col = destructive ? '#001F3F' : iconColor ?? colors.action;
   return (
     <Pressable onPress={onPress} testID={testID}
       style={({ pressed }) => [rl.row, { ...glassControlStyle(colors, destructive ? 'destructive' : 'secondary'), opacity: pressed ? 0.83 : 1 }]}>
@@ -924,7 +924,7 @@ function GuestScreen({
       <AnimatedReveal delay={70}>
         <View style={[gst.welcomeCard, { borderColor: colors.glassBorder }]}>
           <LinearGradient
-            colors={[colors.splashNavy, colors.actionDeep, '#10565F']}
+            colors={[colors.splashNavy, colors.actionDeep, '#001F3F']}
             start={{ x: 0, y: 0.15 }}
             end={{ x: 1, y: 0.85 }}
             style={StyleSheet.absoluteFill}
@@ -1333,20 +1333,20 @@ export default function ProfileScreen() {
             <Text style={styles.pcGreeting}>{tr('profileHi')}</Text>
             <Text style={styles.pcName} numberOfLines={1}>{displayName}</Text>
             <View style={styles.pcMeta}>
-              <View style={[styles.rolePill, { backgroundColor: 'rgba(255,255,255,0.18)' }]}>
-                <Feather name={role ? (roleIcons[role] ?? 'user') : 'user'} size={9} color="#ffffff" />
+              <View style={[styles.rolePill, { backgroundColor: 'rgba(255, 253, 247, 0.18)' }]}>
+                <Feather name={role ? (roleIcons[role] ?? 'user') : 'user'} size={9} color="#FFFDF7" />
                 <Text style={styles.rolePillText}>{role ? (roleLabels(tr)[role] ?? 'User') : 'User'}</Text>
               </View>
               {isVerified && (
-                <View style={[styles.rolePill, { backgroundColor: '#05966930' }]}>
-                  <Feather name="check-circle" size={9} color="#34d399" />
-                  <Text style={[styles.rolePillText, { color: '#34d399' }]}>Verified</Text>
+                <View style={[styles.rolePill, { backgroundColor: '#001F3F30' }]}>
+                  <Feather name="check-circle" size={9} color="#001F3F" />
+                  <Text style={[styles.rolePillText, { color: '#001F3F' }]}>Verified</Text>
                 </View>
               )}
               {isPending && (
-                <View style={[styles.rolePill, { backgroundColor: '#f59e0b28' }]}>
-                  <Feather name="clock" size={9} color="#fbbf24" />
-                  <Text style={[styles.rolePillText, { color: '#fbbf24' }]}>Pending</Text>
+                <View style={[styles.rolePill, { backgroundColor: '#001F3F28' }]}>
+                  <Feather name="clock" size={9} color="#001F3F" />
+                  <Text style={[styles.rolePillText, { color: '#001F3F' }]}>Pending</Text>
                 </View>
               )}
             </View>
@@ -1411,7 +1411,7 @@ export default function ProfileScreen() {
                 onPress={() => router.push('/my-properties' as any)} colors={colors} iconColor={colors.action} />
               <RowLink icon="heart" label="Saved Properties"
                 sublabel={savedIds.length > 0 ? `${savedIds.length} propert${savedIds.length !== 1 ? 'ies' : 'y'} shortlisted` : 'Your favourites'}
-                onPress={() => router.push('/(tabs)/saved')} colors={colors} iconColor="#e71616" />
+                onPress={() => router.push('/(tabs)/saved')} colors={colors} iconColor="#001F3F" />
               {profileContent?.showRecentlyViewed !== false && <RowLink icon="eye" label="Recently Viewed"
                 sublabel={visitHistory.length > 0 ? `${visitHistory.length} properties opened` : 'Properties you have opened'}
                 onPress={() => setHistoryOpen(true)} colors={colors} iconColor={colors.action} />}
@@ -1518,13 +1518,13 @@ const gst = StyleSheet.create({
   brandHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 },
   settingsButton: { width: 46, height: 46, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   welcomeCard: { borderRadius: 28, paddingHorizontal: 23, paddingTop: 26, paddingBottom: 22, alignItems: 'center', overflow: 'hidden', marginBottom: 22 },
-  welcomeAvatar: { width: 78, height: 78, borderRadius: 25, borderWidth: 1, borderColor: '#ffffff40', backgroundColor: '#ffffff18', alignItems: 'center', justifyContent: 'center', marginBottom: 17 },
+  welcomeAvatar: { width: 78, height: 78, borderRadius: 25, borderWidth: 1, borderColor: '#FFFDF740', backgroundColor: '#FFFDF718', alignItems: 'center', justifyContent: 'center', marginBottom: 17 },
   welcomeEyebrow: { fontFamily: 'Inter_500Medium', fontSize: 12, letterSpacing: 2.1, marginBottom: 6 },
   welcomeName: { fontFamily: 'Inter_700Bold', fontSize: 34, lineHeight: 41, letterSpacing: -0.5 },
   welcomeCopy: { fontFamily: 'Inter_400Regular', fontSize: 15, lineHeight: 22, textAlign: 'center', marginTop: 11, marginBottom: 21, maxWidth: 330 },
   loginBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, minHeight: 46, width: 270, alignSelf: 'center', paddingHorizontal: 20, justifyContent: 'center' },
   loginBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 16 },
-  registerBtn: { borderWidth: 1, borderRadius: 14, minHeight: 46, width: 270, alignSelf: 'center', paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center', marginTop: 9, backgroundColor: '#ffffff12' },
+  registerBtn: { borderWidth: 1, borderRadius: 14, minHeight: 46, width: 270, alignSelf: 'center', paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center', marginTop: 9, backgroundColor: '#FFFDF712' },
   registerBtnText: { fontFamily: 'Inter_500Medium', fontSize: 15 },
   activityTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 19, letterSpacing: -0.25, marginBottom: 12 },
   settingsTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 19, letterSpacing: -0.25, marginTop: 27, marginBottom: 12 },
@@ -1551,13 +1551,13 @@ const styles = StyleSheet.create({
   avatarPhoto:   { width: 60, height: 60, borderRadius: 20 },
   avatarText:    { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#001F3F' },
   profileCopy:   { flex: 1 },
-  pcGreeting:    { fontFamily: 'Inter_400Regular', fontSize: 11, color: 'rgba(255,255,255,0.6)', marginBottom: 2 },
-  pcName:        { fontFamily: 'Inter_700Bold', fontSize: 19, color: '#ffffff', letterSpacing: -0.3, marginBottom: 6 },
+  pcGreeting:    { fontFamily: 'Inter_400Regular', fontSize: 11, color: 'rgba(255, 253, 247, 0.6)', marginBottom: 2 },
+  pcName:        { fontFamily: 'Inter_700Bold', fontSize: 19, color: '#FFFDF7', letterSpacing: -0.3, marginBottom: 6 },
   pcMeta:        { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
   rolePill:      { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
-  rolePillText:  { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#ffffff', letterSpacing: 0.4 },
-  pcSince:       { fontFamily: 'Inter_400Regular', fontSize: 10, color: 'rgba(255,255,255,0.5)', marginTop: 5 },
-  editBtn:       { flexDirection: 'column', alignItems: 'center', gap: 3, backgroundColor: 'rgba(255,255,255,0.16)', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 8 },
+  rolePillText:  { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#FFFDF7', letterSpacing: 0.4 },
+  pcSince:       { fontFamily: 'Inter_400Regular', fontSize: 10, color: 'rgba(255, 253, 247, 0.5)', marginTop: 5 },
+  editBtn:       { flexDirection: 'column', alignItems: 'center', gap: 3, backgroundColor: 'rgba(255, 253, 247, 0.16)', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 8 },
   editBtnText:   { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
   // Stats strip
   statsStrip:    { borderRadius: 18, flexDirection: 'row', marginBottom: 4 },

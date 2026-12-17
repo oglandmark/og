@@ -82,7 +82,7 @@ export function apiAgentToSample(agent: ManagedAgentRecord): SampleAgent {
     years: Number(agent.years || 0),
     listings: Number(agent.listings || 0),
     areas,
-    color: agent.color || '#003366',
+    color: '#001F3F',
     phone: PUBLIC_CONTACT_PHONE,
     specialties: Array.isArray(agent.specialties)
       ? agent.specialties
@@ -126,7 +126,7 @@ export const SAMPLE_AGENTS: SampleAgent[] = [
     years: 8,
     listings: 32,
     areas: ['Renala Khurd', 'Okara City'],
-    color: '#003366',
+    color: '#001F3F',
     phone: PUBLIC_CONTACT_PHONE,
     specialties: ['Commercial', 'Residential', 'Rentals'],
     about:
@@ -145,7 +145,7 @@ export const SAMPLE_AGENTS: SampleAgent[] = [
     years: 15,
     listings: 61,
     areas: ['Depalpur', 'Hujra Shah Muqeem'],
-    color: '#8b6c2a',
+    color: '#001F3F',
     phone: PUBLIC_CONTACT_PHONE,
     specialties: ['Agricultural Land', 'Plots', 'Commercial', 'Investment'],
     about:
@@ -163,7 +163,7 @@ export const SAMPLE_AGENTS: SampleAgent[] = [
     years: 5,
     listings: 21,
     areas: ['Okara City', 'Renala Khurd'],
-    color: '#4a2d6b',
+    color: '#001F3F',
     phone: PUBLIC_CONTACT_PHONE,
     specialties: ['Residential', 'Rentals', 'Plots'],
     about:
@@ -181,7 +181,7 @@ export const SAMPLE_AGENTS: SampleAgent[] = [
     years: 9,
     listings: 27,
     areas: ['Okara City', 'Depalpur', 'Renala Khurd'],
-    color: '#374151',
+    color: '#001F3F',
     phone: PUBLIC_CONTACT_PHONE,
     specialties: ['Commercial', 'Industrial', 'Investment'],
     about:

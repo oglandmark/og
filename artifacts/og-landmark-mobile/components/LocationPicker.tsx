@@ -188,7 +188,7 @@ export function PinnedMapCard({
 
 const pmc = StyleSheet.create({
   card:       { borderRadius: 16, overflow: 'hidden', marginBottom: 12 },
-  mapWrap:    { height: 200, backgroundColor: '#EAF3FA' },
+  mapWrap:    { height: 200, backgroundColor: '#FFFDF7' },
   noPin:      { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8 },
   noPinText:  { fontFamily: 'Inter_400Regular', fontSize: 12 },
   infoBody:   { flexDirection: 'row', alignItems: 'flex-start', padding: 12, gap: 8, borderTopWidth: 1 },
@@ -618,7 +618,7 @@ export function LocationPicker({
           ]}
         >
           <View style={[lp.fullScreenTriggerIcon, { backgroundColor: accent + '18' }]}>
-            <Feather name={hasPin ? 'check-circle' : 'map-pin'} size={18} color={hasPin ? '#16a34a' : accent} />
+            <Feather name={hasPin ? 'check-circle' : 'map-pin'} size={18} color={hasPin ? '#001F3F' : accent} />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[lp.fullScreenTriggerTitle, { color: colors.foreground }]}>
@@ -718,7 +718,7 @@ export function LocationPicker({
 
               <View pointerEvents="none" style={lp.fullMapHint}>
                 <View style={lp.fullMapHintPill}>
-                  <Feather name="move" size={12} color="#ffffff" />
+                  <Feather name="move" size={12} color="#FFFDF7" />
                   <Text style={lp.fullMapHintText}>Move the map to adjust the pin</Text>
                 </View>
               </View>
@@ -751,7 +751,7 @@ export function LocationPicker({
                   { ...glassControlStyle(colors, 'success'), opacity: pressed ? 0.82 : 1 },
                 ]}
               >
-                <Feather name="check" size={16} color="#ffffff" />
+                <Feather name="check" size={16} color="#FFFDF7" />
                 <Text style={lp.doneButtonText}>Done</Text>
               </Pressable>
             </View>
@@ -893,7 +893,7 @@ export function LocationPicker({
         {Platform.OS !== 'web' && !hasPin && (
           <View pointerEvents="none" style={lp.tapHint}>
             <View style={lp.tapHintPill}>
-              <Feather name="map-pin" size={12} color="#ffffff" />
+              <Feather name="map-pin" size={12} color="#FFFDF7" />
                <Text style={lp.tapHintText}>Drag the pin to set the exact location</Text>
             </View>
           </View>
@@ -911,7 +911,7 @@ export function LocationPicker({
           {addressLoading ? (
             <ActivityIndicator size="small" color={accent} />
           ) : (
-            <Feather name={confirmed ? 'check-circle' : 'map-pin'} size={13} color={confirmed ? '#16a34a' : accent} />
+            <Feather name={confirmed ? 'check-circle' : 'map-pin'} size={13} color={confirmed ? '#001F3F' : accent} />
           )}
           <View style={{ flex: 1 }}>
             <Text style={[lp.badgeCoord, { color: colors.foreground }]}>
@@ -947,7 +947,7 @@ export function LocationPicker({
           ]}
         >
           {gpsLoading
-            ? <ActivityIndicator size="small" color="#ffffff" />
+            ? <ActivityIndicator size="small" color="#FFFDF7" />
             : <Feather name="crosshair" size={14} color={colors.primaryActionForeground} />}
           <Text style={[lp.btnText, { color: colors.primaryActionForeground }]}>{gpsLoading ? 'Locating…' : 'Use My Location'}</Text>
         </Pressable>
@@ -970,14 +970,14 @@ export function LocationPicker({
           onPress={() => setConfirmed(true)}
           style={({ pressed }) => [lp.confirmLocationBtn, { ...glassControlStyle(colors, 'success'), opacity: pressed ? 0.82 : 1 }]}
         >
-          <Feather name="check-circle" size={15} color="#ffffff" />
+          <Feather name="check-circle" size={15} color="#FFFDF7" />
           <Text style={lp.confirmLocationText}>Confirm Location</Text>
         </Pressable>
       )}
       {requireConfirm && hasPin && confirmed && (
-        <View style={[lp.confirmedBadge, { backgroundColor: '#16a34a18', borderColor: '#16a34a33' }]}>
-          <Feather name="check-circle" size={13} color="#16a34a" />
-          <Text style={[lp.confirmedText, { color: '#16a34a' }]}>Location Confirmed</Text>
+        <View style={[lp.confirmedBadge, { backgroundColor: '#001F3F18', borderColor: '#001F3F33' }]}>
+          <Feather name="check-circle" size={13} color="#001F3F" />
+          <Text style={[lp.confirmedText, { color: '#001F3F' }]}>Location Confirmed</Text>
         </View>
       )}
       {errorMessage ? <Text style={lp.validationError}>{errorMessage}</Text> : null}
@@ -1063,7 +1063,7 @@ const lp = StyleSheet.create({
   },
   brandPinBody: {
     width: 28, height: 28, backgroundColor: brandColors.light.action, borderWidth: 3,
-    borderColor: '#ffffff', borderTopLeftRadius: 14, borderTopRightRadius: 14,
+    borderColor: '#FFFDF7', borderTopLeftRadius: 14, borderTopRightRadius: 14,
     borderBottomRightRadius: 14, borderBottomLeftRadius: 2,
     transform: [{ rotate: '-45deg' }],
     shadowColor: '#001F3F', shadowOpacity: 0.35, shadowRadius: 5,
@@ -1071,13 +1071,13 @@ const lp = StyleSheet.create({
   },
   brandPinDot: {
     position: 'absolute', left: 7, top: 7, width: 8, height: 8,
-    borderRadius: 4, backgroundColor: '#ffffff',
+    borderRadius: 4, backgroundColor: '#FFFDF7',
   },
   selectedCard: {
     position: 'absolute', top: 18, left: 16, right: 16,
     borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12,
     flexDirection: 'row', alignItems: 'center', gap: 10,
-    shadowColor: '#000', shadowOpacity: 0.14, shadowRadius: 10,
+    shadowColor: '#001F3F', shadowOpacity: 0.14, shadowRadius: 10,
     shadowOffset: { width: 0, height: 4 }, elevation: 4,
   },
   selectedCardEyebrow: { fontFamily: 'Inter_400Regular', fontSize: 12, marginBottom: 3 },
@@ -1090,10 +1090,10 @@ const lp = StyleSheet.create({
   fullMapHint: { position: 'absolute', left: 0, right: 0, bottom: 16, alignItems: 'center' },
   fullMapHintPill: {
     flexDirection: 'row', alignItems: 'center', gap: 6,
-    backgroundColor: 'rgba(16,42,67,0.78)', borderRadius: 20,
+    backgroundColor: 'rgba(0, 31, 63, 0.78)', borderRadius: 20,
     paddingHorizontal: 13, paddingVertical: 8,
   },
-  fullMapHintText: { fontFamily: 'Inter_500Medium', fontSize: 11, color: '#ffffff' },
+  fullMapHintText: { fontFamily: 'Inter_500Medium', fontSize: 11, color: '#FFFDF7' },
   fullFooter: {
     flexDirection: 'row', alignItems: 'center', gap: 14,
     borderTopWidth: 1, paddingHorizontal: 16, paddingTop: 12,
@@ -1104,7 +1104,7 @@ const lp = StyleSheet.create({
     flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
     gap: 7, borderRadius: 12, minHeight: 40, paddingVertical: 7, paddingHorizontal: 14,
   },
-  doneButtonText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20, color: '#ffffff' },
+  doneButtonText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20, color: '#FFFDF7' },
 
   searchWrap:  { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 13, height: 46, gap: 8 },
   searchInput: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13, height: '100%', paddingHorizontal: 8 },
@@ -1121,14 +1121,14 @@ const lp = StyleSheet.create({
 
   mapWrap:     { height: 230, borderRadius: 14, overflow: 'hidden', position: 'relative' },
   tapHint:     { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 12 },
-  tapHintPill: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(0,0,0,0.55)', borderRadius: 20, paddingHorizontal: 12, paddingVertical: 8 },
-  tapHintText: { fontFamily: 'Inter_500Medium', fontSize: 11, color: '#ffffff' },
+  tapHintPill: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(0, 31, 63, 0.55)', borderRadius: 20, paddingHorizontal: 12, paddingVertical: 8 },
+  tapHintText: { fontFamily: 'Inter_500Medium', fontSize: 11, color: '#FFFDF7' },
   localityLoading: {
     position: 'absolute', top: 10, left: 10, right: 10,
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7,
     alignSelf: 'center', paddingHorizontal: 12, paddingVertical: 8,
-    borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.94)',
-    shadowColor: '#000', shadowOpacity: 0.14, shadowRadius: 8,
+    borderRadius: 14, backgroundColor: 'rgba(255, 253, 247, 0.94)',
+    shadowColor: '#001F3F', shadowOpacity: 0.14, shadowRadius: 8,
     shadowOffset: { width: 0, height: 3 }, elevation: 3,
   },
   localityLoadingText: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
@@ -1136,15 +1136,15 @@ const lp = StyleSheet.create({
   badge:      { flexDirection: 'row', alignItems: 'flex-start', gap: 8, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10 },
   badgeCoord: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
   badgeAddr:  { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 2, lineHeight: 14 },
-  badgeArea:  { fontFamily: 'Inter_400Regular', fontSize: 9, marginTop: 1, color: '#8a9fb8' },
+  badgeArea:  { fontFamily: 'Inter_400Regular', fontSize: 9, marginTop: 1, color: '#001F3F' },
 
   btnRow:    { flexDirection: 'row', gap: 10 },
   btn:       { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 12, minHeight: 40, paddingVertical: 6, paddingHorizontal: 14 },
   btnOutline:{ borderWidth: 1 },
-  btnText:   { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20, color: '#ffffff' },
+  btnText:   { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20, color: '#FFFDF7' },
 
   confirmLocationBtn:  { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 13, minHeight: 40, paddingVertical: 7, paddingHorizontal: 14 },
-  confirmLocationText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20, color: '#ffffff' },
+  confirmLocationText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20, color: '#FFFDF7' },
   confirmedBadge:      { flexDirection: 'row', alignItems: 'center', gap: 7, borderWidth: 1, borderRadius: 11, paddingHorizontal: 13, paddingVertical: 9 },
   confirmedText:       { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
 
@@ -1152,8 +1152,8 @@ const lp = StyleSheet.create({
   manualLabel: { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16 },
   fieldLabel:  { fontFamily: 'Inter_500Medium', fontSize: 10, marginBottom: 5 },
   input:       { borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontFamily: 'Inter_400Regular', fontSize: 13 },
-  manualErr:   { fontFamily: 'Inter_400Regular', fontSize: 11, color: '#dc2626' },
-  validationError: { fontFamily: 'Inter_500Medium', fontSize: 11, color: '#dc2626' },
+  manualErr:   { fontFamily: 'Inter_400Regular', fontSize: 11, color: '#001F3F' },
+  validationError: { fontFamily: 'Inter_500Medium', fontSize: 11, color: '#001F3F' },
   confirmBtn:  { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 11, minHeight: 40, paddingVertical: 6, paddingHorizontal: 14 },
   confirmHint: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17, marginTop: 4, marginBottom: 12 },
   locationError: { flexDirection: 'row', alignItems: 'flex-start', gap: 7, borderWidth: 1, borderRadius: 11, padding: 10, marginTop: 9 },

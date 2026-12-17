@@ -116,11 +116,11 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
     <Modal visible={mounted} transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
       <View style={s.drawerRoot}>
         <View style={[StyleSheet.absoluteFill, s.drawerBackdrop]}>
-          <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.25)' }]} />
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0, 31, 63, 0.251)' }]} />
           <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close menu" />
         </View>
         <View style={[s.drawerPanel, { width: Math.min(width * 0.86, 360), paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 0) + 18, paddingBottom: insets.bottom + 18, backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-          <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.122)' }]} />
           <LinearGradient pointerEvents="none" colors={[colors.glassOverlay, 'transparent']} style={StyleSheet.absoluteFill} />
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.drawerScrollContent} keyboardShouldPersistTaps="handled">
             <View style={s.drawerHeader}>
@@ -440,7 +440,7 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
       <View style={fp.card} {...imageSwipeResponder.panHandlers}>
         <ExpoImage
           source={toExpoImageSource(images[activeImage] ?? property.image)}
-          style={[fp.image, { backgroundColor: '#1a2e42' }]}
+          style={[fp.image, { backgroundColor: '#001F3F' }]}
           contentFit="cover"
           cachePolicy="memory-disk"
         />
@@ -457,7 +457,7 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
             <Text style={fp.galleryCount}>{activeImage + 1}/{images.length}</Text>
           </View>
         )}
-        <LinearGradient colors={['#00000000', '#000000cc']} style={StyleSheet.absoluteFill} />
+        <LinearGradient colors={['#001F3F00', '#001F3FCC']} style={StyleSheet.absoluteFill} />
 
         {/* ── Top row: type badge + verified + save ── */}
         <View style={fp.topRow}>
@@ -466,7 +466,7 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
           </View>
           <PropertyDemoBadge visible={property.isDemo === true} compact />
           <View style={[fp.badge, { backgroundColor: colors.teal + 'cc', flexDirection: 'row', gap: 4, alignItems: 'center' }]}>
-            <Feather name="check-circle" size={9} color="#fff" />
+            <Feather name="check-circle" size={9} color="#FFFDF7" />
             <Text style={fp.badgeText}>VERIFIED</Text>
           </View>
           <View style={{ flex: 1 }} />
@@ -480,11 +480,11 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
           <Text style={fp.price}>{priceStr}</Text>
           <Text style={fp.title} numberOfLines={1}>{property.title}</Text>
           <View style={fp.metaRow}>
-            <Feather name="map-pin" size={11} color="#ffffffaa" />
+            <Feather name="map-pin" size={11} color="#FFFDF7AA" />
             <Text style={fp.meta}>{property.city}</Text>
             {property.bedrooms > 0 && (<>
               <View style={fp.metaDot} />
-              <Feather name="home" size={11} color="#ffffffaa" />
+              <Feather name="home" size={11} color="#FFFDF7AA" />
               <Text style={fp.meta}>{property.bedrooms} bed</Text>
             </>)}
             <View style={fp.metaDot} />
@@ -505,9 +505,9 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
               <LinearGradient
                 pointerEvents="none"
                 colors={[
-                  'rgba(255,255,255,0.28)',
-                  'rgba(255,255,255,0.12)',
-                  'rgba(7,21,33,0.38)',
+                  'rgba(255, 253, 247, 0.278)',
+                  'rgba(255, 253, 247, 0.122)',
+                  'rgba(0, 31, 63, 0.380)',
                 ]}
                 locations={[0, 0.48, 1]}
                 start={{ x: 0, y: 0 }}
@@ -522,7 +522,7 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
 
             <View style={fp.viewBtn}>
               <Text style={fp.viewBtnText}>View</Text>
-              <Feather name="arrow-up-right" size={11} color="#ffffff" />
+              <Feather name="arrow-up-right" size={11} color="#FFFDF7" />
             </View>
           </View>
         </View>
@@ -542,7 +542,7 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
 
         {/* Close */}
             <Pressable style={[fp.fsClose, glassControlStyle(colors, 'secondary')]} onPress={closeVideo} hitSlop={14}>
-          <View style={fp.fsCloseInner}><Feather name="x" size={20} color="#fff" /></View>
+          <View style={fp.fsCloseInner}><Feather name="x" size={20} color="#FFFDF7" /></View>
         </Pressable>
 
         {hasError ? (
@@ -577,15 +577,15 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
 
             {!isPlayingV && !isBuffering && (
               <View style={fp.fsPauseIcon} pointerEvents="none">
-                <Feather name="play" size={38} color="#fff" />
+                <Feather name="play" size={38} color="#FFFDF7" />
               </View>
             )}
 
             {/* Control bar */}
             <View style={fp.fsBar}>
           <Pressable onPress={toggleMute} style={[fp.fsMuteBtn, glassControlStyle(colors, 'secondary')]}>
-                <Feather name={isMutedV ? 'volume-x' : 'volume-2'} size={18} color={isMutedV ? '#888' : colors.splashGold} />
-                <Text style={[fp.fsMuteLabel, { color: isMutedV ? '#888' : colors.splashGold }]}>
+                <Feather name={isMutedV ? 'volume-x' : 'volume-2'} size={18} color={isMutedV ? '#001F3F' : colors.splashGold} />
+                <Text style={[fp.fsMuteLabel, { color: isMutedV ? '#001F3F' : colors.splashGold }]}>
                   {isMutedV ? 'Unmute' : 'Sound On'}
                 </Text>
               </Pressable>
@@ -606,25 +606,25 @@ const fp = StyleSheet.create({
   // ── Card ──────────────────────────────────────────────────────────────────
   card:         { width: 300, height: 320, borderRadius: 22, overflow: 'hidden', marginRight: 16, shadowColor: '#001F3F', shadowOpacity: 0.18, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 6 },
   image:        { ...StyleSheet.absoluteFill },
-  galleryStatus:{ position: 'absolute', top: 56, right: 14, flexDirection: 'row', alignItems: 'center', gap: 7, backgroundColor: '#001F3FCC', borderWidth: 1, borderColor: '#ffffff33', borderRadius: 12, paddingHorizontal: 8, paddingVertical: 5 },
+  galleryStatus:{ position: 'absolute', top: 56, right: 14, flexDirection: 'row', alignItems: 'center', gap: 7, backgroundColor: '#001F3FCC', borderWidth: 1, borderColor: '#FFFDF733', borderRadius: 12, paddingHorizontal: 8, paddingVertical: 5 },
   galleryDots:  { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  galleryDot:   { width: 4, height: 4, borderRadius: 2, backgroundColor: '#ffffff66' },
+  galleryDot:   { width: 4, height: 4, borderRadius: 2, backgroundColor: '#FFFDF766' },
   galleryDotActive:{ width: 10, backgroundColor: brandColors.light.gold },
-  galleryCount: { color: '#fff', fontFamily: 'Inter_700Bold', fontSize: 9 },
+  galleryCount: { color: '#FFFDF7', fontFamily: 'Inter_700Bold', fontSize: 9 },
   topRow:       { position: 'absolute', top: 14, left: 14, right: 14, flexDirection: 'row', alignItems: 'center', gap: 8 },
   badge:        { borderRadius: 8, paddingHorizontal: 9, paddingVertical: 5 },
-  badgeText:    { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#ffffff', letterSpacing: 0.5 },
+  badgeText:    { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#FFFDF7', letterSpacing: 0.5 },
   saveBtn:      { width: 32, height: 32, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   info:         { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 18 },
-  price:        { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#ffffff', marginBottom: 4 },
-  title:        { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffffee', marginBottom: 8 },
+  price:        { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#FFFDF7', marginBottom: 4 },
+  title:        { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7EE', marginBottom: 8 },
   metaRow:      { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 12 },
-  meta:         { fontFamily: 'Inter_400Regular', fontSize: 11, color: '#ffffffaa' },
-  metaDot:      { width: 3, height: 3, borderRadius: 1.5, backgroundColor: '#ffffff55' },
+  meta:         { fontFamily: 'Inter_400Regular', fontSize: 11, color: '#FFFDF7AA' },
+  metaDot:      { width: 3, height: 3, borderRadius: 1.5, backgroundColor: '#FFFDF755' },
   agentRow:     { flexDirection: 'row', alignItems: 'center', gap: 6 },
   agentDot:     { width: 26, height: 26, borderRadius: 13, backgroundColor: brandColors.light.gold, alignItems: 'center', justifyContent: 'center' },
-  agentInitial: { fontFamily: 'Inter_700Bold', fontSize: 11, color: '#ffffff' },
-  agentName:    { fontFamily: 'Inter_500Medium', fontSize: 11, color: '#ffffffcc', flex: 1 },
+  agentInitial: { fontFamily: 'Inter_700Bold', fontSize: 11, color: '#FFFDF7' },
+  agentName:    { fontFamily: 'Inter_500Medium', fontSize: 11, color: '#FFFDF7CC', flex: 1 },
 
   // Video Tour pill: translucent surface and sheen simulate glass without native blur.
   videoTourBtn:  {
@@ -632,9 +632,9 @@ const fp = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: 'rgba(255, 253, 247, 0.122)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.48)',
+    borderColor: 'rgba(255, 253, 247, 0.478)',
     borderRadius: 12,
     paddingHorizontal: 9,
     paddingVertical: 6,
@@ -649,38 +649,38 @@ const fp = StyleSheet.create({
     width: 18,
     height: 18,
     borderRadius: 9,
-    backgroundColor: 'rgba(255,255,255,0.18)',
+    backgroundColor: 'rgba(255, 253, 247, 0.180)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.50)',
+    borderColor: 'rgba(255, 253, 247, 0.502)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   videoTourText: {
     fontFamily: 'Inter_700Bold',
     fontSize: 9,
-    color: '#ffffff',
+    color: '#FFFDF7',
     letterSpacing: 0.4,
-    textShadowColor: 'rgba(7,21,33,0.42)',
+    textShadowColor: 'rgba(0, 31, 63, 0.420)',
     textShadowOffset: { width: 0, height: 1 },
     textShadowRadius: 2,
   },
 
-  viewBtn:      { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#ffffff22', borderWidth: 1, borderColor: '#ffffff44', borderRadius: 9, paddingHorizontal: 10, paddingVertical: 6 },
-  viewBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#ffffff' },
+  viewBtn:      { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#FFFDF722', borderWidth: 1, borderColor: '#FFFDF744', borderRadius: 9, paddingHorizontal: 10, paddingVertical: 6 },
+  viewBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#FFFDF7' },
 
   // ── Fullscreen player ─────────────────────────────────────────────────────
-  fsContainer:  { flex: 1, backgroundColor: '#000' },
+  fsContainer:  { flex: 1, backgroundColor: '#001F3F' },
   fsVideoWrap:  { ...StyleSheet.absoluteFill },
   fsVideo:      { flex: 1 },
   fsClose:      { position: 'absolute', top: 48, right: 16, zIndex: 30 },
-  fsCloseInner: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(0,0,0,0.6)', borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center' },
-  fsBuffer:     { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.35)', zIndex: 10 },
-  fsPauseIcon:  { position: 'absolute', alignSelf: 'center', top: '50%', marginTop: -30, width: 60, height: 60, borderRadius: 30, backgroundColor: 'rgba(0,0,0,0.5)', alignItems: 'center', justifyContent: 'center', zIndex: 10 },
-  fsBar:        { position: 'absolute', bottom: 0, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 32, paddingTop: 14, backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 20, gap: 12 },
+  fsCloseInner: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(0, 31, 63, 0.600)', borderWidth: 1.5, borderColor: 'rgba(255, 253, 247, 0.200)', alignItems: 'center', justifyContent: 'center' },
+  fsBuffer:     { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0, 31, 63, 0.349)', zIndex: 10 },
+  fsPauseIcon:  { position: 'absolute', alignSelf: 'center', top: '50%', marginTop: -30, width: 60, height: 60, borderRadius: 30, backgroundColor: 'rgba(0, 31, 63, 0.502)', alignItems: 'center', justifyContent: 'center', zIndex: 10 },
+  fsBar:        { position: 'absolute', bottom: 0, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 32, paddingTop: 14, backgroundColor: 'rgba(0, 31, 63, 0.600)', zIndex: 20, gap: 12 },
   fsMuteBtn:    { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: brandColors.light.splashGold + '1F', borderWidth: 1.5, borderColor: brandColors.light.splashGold + '66', borderRadius: 20, paddingHorizontal: 14, paddingVertical: 8 },
   fsMuteLabel:  { fontSize: 12, fontWeight: '700', letterSpacing: 0.3 },
   fsTitleWrap:  { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6, justifyContent: 'flex-end' },
-  fsTitleText:  { color: '#fff', fontWeight: '600', fontSize: 12, flex: 1, textAlign: 'right', opacity: 0.85 },
+  fsTitleText:  { color: '#FFFDF7', fontWeight: '600', fontSize: 12, flex: 1, textAlign: 'right', opacity: 0.85 },
   fsError:      { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14 },
   fsErrorText:  { color: brandColors.light.gold, fontWeight: '700', fontSize: 15 },
   fsErrorBtn:   { marginTop: 8, paddingHorizontal: 24, paddingVertical: 10, backgroundColor: brandColors.light.splashGold, borderRadius: 10 },
@@ -834,7 +834,7 @@ function AgentCard({ agent, colors, isDuplicate = false, onPress }: { agent: Sam
             </View>
           )}
           <LinearGradient
-            colors={['transparent', 'rgba(7,24,39,0.78)']}
+            colors={['transparent', 'rgba(0, 31, 63, 0.780)']}
             style={StyleSheet.absoluteFill}
           />
           <View style={ac.photoAccent} />
@@ -916,14 +916,14 @@ const ac = StyleSheet.create({
   photo:        { width: '100%', height: '100%' },
   photoAccent:  { position: 'absolute', left: 0, bottom: 0, width: 4, height: 46, backgroundColor: brandColors.light.gold },
   avatar:       { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  initials:     { fontFamily: 'Inter_700Bold', fontSize: 34, color: '#ffffff' },
+  initials:     { fontFamily: 'Inter_700Bold', fontSize: 34, color: '#FFFDF7' },
   verifiedBadge:{ position: 'absolute', top: 12, right: 12, flexDirection: 'row', alignItems: 'center', gap: 4,
-                  borderWidth: 1, borderColor: brandColors.light.gold + '85', backgroundColor: 'rgba(10,30,47,0.76)',
+                  borderWidth: 1, borderColor: brandColors.light.gold + '85', backgroundColor: 'rgba(0, 31, 63, 0.761)',
                   borderRadius: 12, paddingHorizontal: 8, paddingVertical: 5 },
-  badgeText:    { fontFamily: 'Inter_700Bold', fontSize: 8, color: '#ffffff', letterSpacing: 0.7 },
+  badgeText:    { fontFamily: 'Inter_700Bold', fontSize: 8, color: '#FFFDF7', letterSpacing: 0.7 },
   photoMeta:    { position: 'absolute', left: 13, bottom: 11, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  availabilityDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#4ade80', borderWidth: 1, borderColor: '#ffffff' },
-  availabilityText:{ fontFamily: 'Inter_600SemiBold', fontSize: 9, color: '#ffffff', letterSpacing: 0.15 },
+  availabilityDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#001F3F', borderWidth: 1, borderColor: '#FFFDF7' },
+  availabilityText:{ fontFamily: 'Inter_600SemiBold', fontSize: 9, color: '#FFFDF7', letterSpacing: 0.15 },
   body:         { padding: 15 },
   name:         { fontFamily: 'Inter_700Bold', fontSize: 16, lineHeight: 21, marginBottom: 2 },
   agency:       { fontFamily: 'Inter_400Regular', fontSize: 10.5, marginBottom: 9 },
@@ -1044,7 +1044,7 @@ function DevProjectCard({ project, colors, onPress }: { project: DeveloperProjec
           <Feather name="layers" size={28} color={colors.mutedForeground} />
         </View>
       )}
-      <LinearGradient colors={['#00000000', '#00000088']} style={dpc.gradient} />
+      <LinearGradient colors={['#001F3F00', '#001F3F88']} style={dpc.gradient} />
       <View style={[dpc.statusBadge, { backgroundColor: colors.gold + 'cc' }]}>
         <Text style={dpc.statusText}>{project.status}</Text>
       </View>
@@ -1064,13 +1064,13 @@ const dpc = StyleSheet.create({
   imagePlaceholder: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   gradient:         { ...StyleSheet.absoluteFill },
   statusBadge:      { position: 'absolute', top: 14, left: 14, borderRadius: 8, paddingHorizontal: 9, paddingVertical: 5 },
-  statusText:       { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#ffffff', letterSpacing: 0.4 },
+  statusText:       { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#FFFDF7', letterSpacing: 0.4 },
   info:             { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 16 },
-  name:             { fontFamily: 'Inter_700Bold', fontSize: 15, color: '#ffffff', marginBottom: 3 },
-  type:             { fontFamily: 'Inter_400Regular', fontSize: 10, color: '#ffffffbb', marginBottom: 8 },
-  progressBg:       { height: 3, backgroundColor: '#ffffff33', borderRadius: 2, overflow: 'hidden', marginBottom: 5 },
+  name:             { fontFamily: 'Inter_700Bold', fontSize: 15, color: '#FFFDF7', marginBottom: 3 },
+  type:             { fontFamily: 'Inter_400Regular', fontSize: 10, color: '#FFFDF7BB', marginBottom: 8 },
+  progressBg:       { height: 3, backgroundColor: '#FFFDF733', borderRadius: 2, overflow: 'hidden', marginBottom: 5 },
   progressFill:     { height: 3, backgroundColor: brandColors.light.gold, borderRadius: 2 },
-  units:            { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#ffffffaa' },
+  units:            { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#FFFDF7AA' },
 });
 
 // ─── Recommended For You ───────────────────────────────────────────────────────
@@ -1085,7 +1085,7 @@ function RecommendedCard({ property, colors, onPress }: { property: Property; co
     >
       <View style={[rc.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
         <Image source={property.image} style={rc.image} resizeMode="cover" />
-        <LinearGradient colors={['#00000000', '#000000aa']} style={rc.imageGradient} />
+        <LinearGradient colors={['#001F3F00', '#001F3FAA']} style={rc.imageGradient} />
 
         {/* Save */}
         <Pressable
@@ -1097,7 +1097,7 @@ function RecommendedCard({ property, colors, onPress }: { property: Property; co
 
         {/* AI match chip */}
         <View style={[rc.matchChip, { backgroundColor: colors.gold + 'cc' }]}>
-          <Feather name="zap" size={8} color="#ffffff" />
+          <Feather name="zap" size={8} color="#FFFDF7" />
           <Text style={rc.matchText}>RECOMMENDED</Text>
         </View>
         <PropertyDemoBadge visible={property.isDemo === true} compact style={rc.demoBadge} />
@@ -1124,7 +1124,7 @@ const rc = StyleSheet.create({
   saveBtn:      { position: 'absolute', top: 10, right: 10, width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   matchChip:    { position: 'absolute', top: 10, left: 10, flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 6, paddingHorizontal: 7, paddingVertical: 4 },
   demoBadge:    { position: 'absolute', top: 46, left: 10 },
-  matchText:    { fontFamily: 'Inter_700Bold', fontSize: 7, color: '#ffffff', letterSpacing: 0.5 },
+  matchText:    { fontFamily: 'Inter_700Bold', fontSize: 7, color: '#FFFDF7', letterSpacing: 0.5 },
   body:         { padding: 12 },
   price:        { fontFamily: 'Inter_700Bold', fontSize: 15, marginBottom: 4 },
   title:        { fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 17, marginBottom: 8 },
@@ -1145,7 +1145,7 @@ function AgriCommCard({ property, colors, isAgri, onPress }: {
     >
       <View style={[acp.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
         <Image source={property.image} style={acp.image} resizeMode="cover" />
-        <LinearGradient colors={['#00000000', '#000000cc']} style={acp.gradient} />
+        <LinearGradient colors={['#001F3F00', '#001F3FCC']} style={acp.gradient} />
         <View style={[acp.typeBadge, { backgroundColor: accentColor + 'cc' }]}>
           <Text style={acp.typeBadgeText}>{isAgri ? 'AGRI LAND' : 'COMMERCIAL'}</Text>
         </View>
@@ -1154,7 +1154,7 @@ function AgriCommCard({ property, colors, isAgri, onPress }: {
           <Text style={acp.price}>{formatPrice(property.price, property.status)}</Text>
           <Text style={acp.title} numberOfLines={1}>{property.title}</Text>
           <View style={acp.metaRow}>
-            <Feather name="map-pin" size={9} color="#ffffffaa" />
+            <Feather name="map-pin" size={9} color="#FFFDF7AA" />
             <Text style={acp.meta}>{property.city}</Text>
           </View>
         </View>
@@ -1169,12 +1169,12 @@ const acp = StyleSheet.create({
   gradient:    { ...StyleSheet.absoluteFill },
   typeBadge:   { position: 'absolute', top: 12, left: 12, borderRadius: 7, paddingHorizontal: 8, paddingVertical: 4 },
   demoBadge:   { position: 'absolute', top: 12, right: 12 },
-  typeBadgeText:{ fontFamily: 'Inter_700Bold', fontSize: 8, color: '#ffffff', letterSpacing: 0.6 },
+  typeBadgeText:{ fontFamily: 'Inter_700Bold', fontSize: 8, color: '#FFFDF7', letterSpacing: 0.6 },
   info:        { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 14 },
-  price:       { fontFamily: 'Inter_700Bold', fontSize: 14, color: '#ffffff', marginBottom: 3 },
-  title:       { fontFamily: 'Inter_500Medium', fontSize: 11, color: '#ffffffee', marginBottom: 5 },
+  price:       { fontFamily: 'Inter_700Bold', fontSize: 14, color: '#FFFDF7', marginBottom: 3 },
+  title:       { fontFamily: 'Inter_500Medium', fontSize: 11, color: '#FFFDF7EE', marginBottom: 5 },
   metaRow:     { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  meta:        { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#ffffffaa' },
+  meta:        { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#FFFDF7AA' },
 });
 
 // ─── Plot Area Calculator ─────────────────────────────────────────────────────
@@ -1313,7 +1313,7 @@ function PlotCalculator({ colors }: { colors: Colors }) {
           {/* Error */}
           {!!error && (
             <View style={cc.errorRow}>
-              <Feather name="alert-circle" size={12} color="#dc2626" />
+              <Feather name="alert-circle" size={12} color="#001F3F" />
               <Text style={cc.errorText}>{error}</Text>
             </View>
           )}
@@ -1371,7 +1371,7 @@ const cc = StyleSheet.create({
   fieldHint:    { fontFamily: 'Inter_400Regular',  fontSize: 9 },
   input:        { borderWidth: 1, borderRadius: 11, paddingHorizontal: 13, paddingVertical: 11, fontFamily: 'Inter_600SemiBold', fontSize: 15 },
   errorRow:     { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  errorText:    { fontFamily: 'Inter_400Regular', fontSize: 11, color: '#dc2626', flex: 1 },
+  errorText:    { fontFamily: 'Inter_400Regular', fontSize: 11, color: '#001F3F', flex: 1 },
   resetBtn:     { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderWidth: 1, borderRadius: 12, paddingVertical: 11 },
   resetText:    { fontFamily: 'Inter_500Medium', fontSize: 12 },
   results:      { borderRadius: 16, padding: 14, gap: 12 },

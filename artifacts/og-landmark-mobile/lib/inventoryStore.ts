@@ -108,11 +108,11 @@ export const FACINGS = ['North', 'South', 'East', 'West', 'Main Road', 'Park'];
 export function unitStatusColor(status: UnitStatus): { bg: string; text: string } {
   switch (status) {
     case 'Available': return { bg: brandColors.light.selectionBackground, text: brandColors.light.action };
-    case 'Reserved':  return { bg: brandColors.light.gold + '18', text: brandColors.light.goldForeground };
-    case 'Booked':    return { bg: '#00336618', text: '#003366' };
-    case 'Sold':      return { bg: '#0a8c6218', text: '#0a8c62' };
-    case 'Blocked':   return { bg: '#88888818', text: '#888888' };
-    default:          return { bg: '#88888818', text: '#888888' };
+    case 'Reserved':  return { bg: brandColors.light.gold + '18', text: '#001F3F' };
+    case 'Booked':    return { bg: '#001F3F18', text: '#001F3F' };
+    case 'Sold':      return { bg: '#001F3F18', text: '#001F3F' };
+    case 'Blocked':   return { bg: '#001F3F18', text: '#001F3F' };
+    default:          return { bg: '#001F3F18', text: '#001F3F' };
   }
 }
 

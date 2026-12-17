@@ -161,7 +161,7 @@ export default function TeamScreen() {
               { label: tr('teamActiveLabel'), value: activeCount },
               { label: 'Leads Assigned',      value: totalLeadsAssigned },
             ].map((s, i) => (
-              <View key={s.label} style={[tm.bannerItem, i < 2 && { borderRightWidth: 1, borderRightColor: '#ffffff22' }]}>
+              <View key={s.label} style={[tm.bannerItem, i < 2 && { borderRightWidth: 1, borderRightColor: '#FFFDF722' }]}>
                 <Text style={tm.bannerValue}>{s.value}</Text>
                 <Text style={tm.bannerLabel}>{s.label}</Text>
               </View>
@@ -303,8 +303,8 @@ const tm = StyleSheet.create({
   addBtnText:      { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   banner:          { borderRadius: 16, flexDirection: 'row', marginBottom: 4 },
   bannerItem:      { flex: 1, alignItems: 'center', paddingVertical: 14 },
-  bannerValue:     { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#ffffff', letterSpacing: -0.3 },
-  bannerLabel:     { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#ffffff99', marginTop: 1 },
+  bannerValue:     { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#FFFDF7', letterSpacing: -0.3 },
+  bannerLabel:     { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#FFFDF799', marginTop: 1 },
   formCard:        { borderRadius: 18, padding: 16, gap: 14 },
   formTitle:       { fontFamily: 'Inter_700Bold', fontSize: 16, marginBottom: 4 },
   fWrap:           { gap: 6 },
@@ -314,17 +314,17 @@ const tm = StyleSheet.create({
   roleChip:        { borderWidth: 1, borderRadius: 20, paddingHorizontal: 12, paddingVertical: 7 },
   roleChipText:    { fontFamily: 'Inter_500Medium', fontSize: 11 },
   saveBtn:         { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 12, paddingVertical: 8, minHeight: 40 },
-  saveBtnText:     { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
+  saveBtnText:     { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
   emptyWrap:       { borderRadius: 18, padding: 36, alignItems: 'center', gap: 12 },
   emptyIcon:       { width: 76, height: 76, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   emptyTitle:      { fontFamily: 'Inter_700Bold', fontSize: 17 },
   emptyDesc:       { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center', lineHeight: 20, maxWidth: 260 },
   emptyBtn:        { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 12, paddingHorizontal: 18, paddingVertical: 8, minHeight: 40, marginTop: 4 },
-  emptyBtnText:    { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
+  emptyBtnText:    { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
   memberCard:      { borderRadius: 18, overflow: 'hidden' },
   memberTop:       { flexDirection: 'row', alignItems: 'flex-start', gap: 12, padding: 14 },
   avatar:          { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  avatarText:      { fontFamily: 'Inter_700Bold', fontSize: 16, color: '#ffffff' },
+  avatarText:      { fontFamily: 'Inter_700Bold', fontSize: 16, color: '#FFFDF7' },
   memberName:      { fontFamily: 'Inter_700Bold', fontSize: 14, marginBottom: 2 },
   memberPhone:     { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 2 },
   memberEmail:     { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 1 },

@@ -146,14 +146,14 @@ export default function AnalyticsScreen() {
     { label: 'Total Leads',         value: String(total),         icon: 'users'       as const, color: colors.action },
     { label: tr('conversionRate'),   value: `${convRate}%`,        icon: 'trending-up' as const, color: colors.action },
     { label: tr('funnelVisits'),     value: String(siteVisitCount),icon: 'calendar'    as const, color: '#001F3F' },
-    { label: tr('wonDealsLabel'),    value: String(wonCount),      icon: 'check-circle'as const, color: '#059669' },
+    { label: tr('wonDealsLabel'),    value: String(wonCount),      icon: 'check-circle'as const, color: '#001F3F' },
   ];
 
   const funnelRows = [
     { label: tr('funnelLeads'),     count: total,          color: colors.action },
     { label: tr('funnelContacted'), count: contactedCount, color: colors.action },
     { label: tr('funnelVisits'),    count: siteVisitCount, color: '#001F3F' },
-    { label: tr('funnelWon'),       count: wonCount,       color: '#059669' },
+    { label: tr('funnelWon'),       count: wonCount,       color: '#001F3F' },
   ];
 
   return (
@@ -213,7 +213,7 @@ export default function AnalyticsScreen() {
               <AnimatedReveal delay={100}>
                 <View style={[an.revCard, { backgroundColor: colors.action, marginHorizontal: 20, marginBottom: 20 }]}>
                   <View style={an.revRow}>
-                    <Feather name="trending-up" size={20} color="#ffffff99" />
+                    <Feather name="trending-up" size={20} color="#FFFDF799" />
                     <View style={{ flex: 1, marginLeft: 12 }}>
                       <Text style={an.revLabel}>{tr('totalRevenuePot')}</Text>
                       <Text style={an.revValue}>PKR {formatPKR(totalRevPot)}</Text>
@@ -238,7 +238,7 @@ export default function AnalyticsScreen() {
                 {/* Conversion rate footer */}
                 <View style={[an.convFooter, { borderTopColor: colors.border, marginTop: 16 }]}>
                   <Text style={[an.convFooterLabel, { color: colors.mutedForeground }]}>{tr('conversionRate')}</Text>
-                  <Text style={[an.convFooterValue, { color: '#059669' }]}>{convRate}%</Text>
+                  <Text style={[an.convFooterValue, { color: '#001F3F' }]}>{convRate}%</Text>
                 </View>
               </View>
             </AnimatedReveal>
@@ -263,8 +263,8 @@ export default function AnalyticsScreen() {
                   {[
                     { label: 'Total Leads',    value: total,               icon: 'users'       as const, color: colors.foreground },
                     { label: 'Active Pipeline',value: total - stageCountMap.won - stageCountMap.lost, icon: 'activity' as const, color: colors.action },
-                    { label: tr('wonDealsLabel'), value: stageCountMap.won,  icon: 'check-circle'as const, color: '#059669' },
-                    { label: tr('lostDealsLabel'),value: stageCountMap.lost, icon: 'x-circle'   as const, color: '#dc2626' },
+                    { label: tr('wonDealsLabel'), value: stageCountMap.won,  icon: 'check-circle'as const, color: '#001F3F' },
+                    { label: tr('lostDealsLabel'),value: stageCountMap.lost, icon: 'x-circle'   as const, color: '#001F3F' },
                     { label: 'Site Visits',    value: siteVisitCount,       icon: 'calendar'    as const, color: '#001F3F' },
                     { label: 'Projects',       value: projects.length,      icon: 'layers'      as const, color: colors.action },
                   ].map((row, i, arr) => (
@@ -304,10 +304,10 @@ const an = StyleSheet.create({
   cardLabel:     { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14 },
   revCard:       { borderRadius: 16, padding: 16, marginBottom: 0 },
   revRow:        { flexDirection: 'row', alignItems: 'center' },
-  revLabel:      { fontFamily: 'Inter_400Regular', fontSize: 10, color: '#ffffffaa', marginBottom: 4 },
-  revValue:      { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#ffffff', letterSpacing: -0.5 },
-  revBadge:      { backgroundColor: '#ffffff22', borderRadius: 10, paddingHorizontal: 10, paddingVertical: 5 },
-  revBadgeText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#ffffff' },
+  revLabel:      { fontFamily: 'Inter_400Regular', fontSize: 10, color: '#FFFDF7AA', marginBottom: 4 },
+  revValue:      { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#FFFDF7', letterSpacing: -0.5 },
+  revBadge:      { backgroundColor: '#FFFDF722', borderRadius: 10, paddingHorizontal: 10, paddingVertical: 5 },
+  revBadgeText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#FFFDF7' },
   section:       { borderRadius: 18, padding: 16 },
   sectionTitle:  { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5 },
   convFooter:    { borderTopWidth: 1, paddingTop: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },

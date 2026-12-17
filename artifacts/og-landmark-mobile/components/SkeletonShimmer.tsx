@@ -57,13 +57,13 @@ export function SkeletonLine({
 
 const styles = StyleSheet.create({
   base: {
-    backgroundColor: 'rgba(150,150,150,0.13)',
+    backgroundColor: 'rgba(0, 31, 63, 0.13)',
     overflow: 'hidden',
   },
   card: {
     borderRadius: 18,
     overflow: 'hidden',
-    backgroundColor: 'rgba(150,150,150,0.08)',
+    backgroundColor: 'rgba(0, 31, 63, 0.08)',
     marginBottom: 14,
   },
   cardImage: {

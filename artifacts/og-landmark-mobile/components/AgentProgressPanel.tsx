@@ -103,7 +103,7 @@ export function AgentProgressPanel({ admin = false }: { admin?: boolean }) {
           <Text style={[s.label, { color: colors.mutedForeground }]}>BLOCKERS / SUPPORT NEEDED (OPTIONAL)</Text>
           <TextInput value={blockers} onChangeText={setBlockers} multiline maxLength={1500} placeholder="Anything blocking your work?" placeholderTextColor={colors.mutedForeground} style={[s.textArea, { minHeight: 72, color: colors.foreground, backgroundColor: colors.background, borderColor: colors.border }]} />
           <Pressable disabled={saving} onPress={() => void submit()} style={[s.button, { ...glassControlStyle(colors, 'action'), opacity: saving ? 0.6 : 1 }]}>
-            {saving ? <ActivityIndicator color="#fff" /> : <><Feather name="send" size={15} color="#fff" /><Text style={s.buttonText}>Submit to Admin</Text></>}
+            {saving ? <ActivityIndicator color="#FFFDF7" /> : <><Feather name="send" size={15} color="#FFFDF7" /><Text style={s.buttonText}>Submit to Admin</Text></>}
           </Pressable>
         </View>
       )}
@@ -146,7 +146,7 @@ const s = StyleSheet.create({
   textArea: { borderWidth: 1, borderRadius: 11, padding: 11, minHeight: 95, textAlignVertical: 'top', marginTop: 5 },
   countRow: { flexDirection: 'row', gap: 8 },
   button: { minHeight: 46, borderRadius: 12, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', marginTop: 6 },
-  buttonText: { color: '#fff', fontWeight: '800' },
+  buttonText: { color: '#FFFDF7', fontWeight: '800' },
   feedback: { fontSize: 13, fontWeight: '600' },
   reportHead: { flexDirection: 'row', justifyContent: 'space-between' },
   status: { fontSize: 10, fontWeight: '800', marginTop: 4 },

@@ -55,7 +55,7 @@ export function BrandMark({
 const styles = StyleSheet.create({
   container: { flexDirection: 'row', alignItems: 'center', gap: 9 },
   compactContainer: { gap: 6 },
-  title: { fontFamily: 'PlayfairDisplay_600SemiBold', fontSize: 15, letterSpacing: 0.2, flexShrink: 0, color: '#1c2024' },
+  title: { fontFamily: 'PlayfairDisplay_600SemiBold', fontSize: 15, letterSpacing: 0.2, flexShrink: 0, color: '#001F3F' },
   compactTitle: { fontSize: 15, letterSpacing: 0.1 },
   subtitle: { fontFamily: 'Inter_500Medium', fontSize: 8, letterSpacing: 2.3, color: brandColors.light.action, marginTop: 2 },
   heroContainer: { justifyContent: 'center', gap: 13 },

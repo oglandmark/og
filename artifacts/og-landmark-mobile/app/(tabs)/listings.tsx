@@ -35,10 +35,10 @@ const FILTER_TABS: FilterTab[] = ['All', 'Active', 'Pending', 'Draft', 'Paused',
 const STATUS_BADGE: Record<ListingStatus, { bg: string; text: string }> = {
   Active:  { bg: brandColors.light.teal + '18', text: brandColors.light.teal },
   Pending: { bg: brandColors.light.gold + '18', text: brandColors.light.action },
-  Draft:   { bg: '#88888818', text: '#888888' },
-  Paused:  { bg: '#D6A33A18', text: '#001F3F' },
+  Draft:   { bg: '#001F3F18', text: '#001F3F' },
+  Paused:  { bg: '#001F3F18', text: '#001F3F' },
   Sold:    { bg: '#001F3F18', text: '#001F3F' },
-  Rented:  { bg: '#b94b4218', text: '#b94b42' },
+  Rented:  { bg: '#001F3F18', text: '#001F3F' },
 };
 
 // ─── main screen ──────────────────────────────────────────────────────────────
@@ -196,7 +196,7 @@ export default function ListingsScreen() {
             { label: tr('viewsLabel'),  value: stats.totalViews > 0 ? String(stats.totalViews) : '—' },
             { label: tr('leadsLabel'),  value: stats.totalLeads > 0 ? String(stats.totalLeads) : '—' },
           ].map((s, i) => (
-            <View key={s.label} style={[styles.summaryItem, i < 3 && { borderRightWidth: 1, borderRightColor: '#ffffff22' }]}>
+            <View key={s.label} style={[styles.summaryItem, i < 3 && { borderRightWidth: 1, borderRightColor: '#FFFDF722' }]}>
               <Text style={styles.summaryValue}>{s.value}</Text>
               <Text style={styles.summaryLabel}>{s.label}</Text>
             </View>
@@ -350,9 +350,9 @@ function ListingCard({
             </View>
           </View>
           {listing.reviewReason && (listing.reviewStatus === 'Rejected' || listing.reviewStatus === 'Changes Requested') && (
-            <View style={[lc.reviewNote, { backgroundColor: '#f59e0b14', borderColor: '#f59e0b55' }]}>
-              <Feather name="alert-circle" size={13} color="#a16207" />
-              <Text style={[lc.reviewNoteText, { color: '#854d0e' }]} numberOfLines={3}>{listing.reviewReason}</Text>
+            <View style={[lc.reviewNote, { backgroundColor: '#001F3F14', borderColor: '#001F3F55' }]}>
+              <Feather name="alert-circle" size={13} color="#001F3F" />
+              <Text style={[lc.reviewNoteText, { color: '#001F3F' }]} numberOfLines={3}>{listing.reviewReason}</Text>
             </View>
           )}
           <Text style={[lc.listingTitle, { color: colors.foreground, textAlign: isRTL ? 'right' : 'left' }]} numberOfLines={2}>
@@ -484,8 +484,8 @@ const styles = StyleSheet.create({
   addBtnText:   { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   summaryStrip: { borderRadius: 16, flexDirection: 'row', marginBottom: 20 },
   summaryItem:  { flex: 1, alignItems: 'center', paddingVertical: 14 },
-  summaryValue: { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#ffffff', letterSpacing: -0.3 },
-  summaryLabel: { fontFamily: 'Inter_400Regular', fontSize: 10, color: '#ffffff99', marginTop: 2 },
+  summaryValue: { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#FFFDF7', letterSpacing: -0.3 },
+  summaryLabel: { fontFamily: 'Inter_400Regular', fontSize: 10, color: '#FFFDF799', marginTop: 2 },
   tabsRow:      { gap: 8, paddingBottom: 4 },
   tabPill:      { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 20, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 8 },
   tabPillText:  { fontFamily: 'Inter_600SemiBold', fontSize: 12 },

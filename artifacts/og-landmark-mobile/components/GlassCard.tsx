@@ -23,7 +23,7 @@ export function GlassCard({
       <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
       <LinearGradient
         pointerEvents="none"
-        colors={[colors.glassOverlay, '#ffffff00']}
+        colors={[colors.glassOverlay, '#FFFDF700']}
         style={styles.highlight}
       />
       <View style={contentStyle}>{children}</View>
@@ -34,7 +34,7 @@ export function GlassCard({
 const styles = StyleSheet.create({
   shell: {
     overflow: 'hidden',
-    shadowColor: '#1c2024',
+    shadowColor: '#001F3F',
     shadowOpacity: 0.1,
     shadowRadius: 16,
     shadowOffset: { width: 0, height: 4 },

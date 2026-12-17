@@ -25,11 +25,11 @@ import {
 
 // ── Agent CRM config ──────────────────────────────────────────────────────────
 const statusConfig: Record<LeadStatus, { color: string; label: string }> = {
-  new:        { color: '#059669', label: 'New' },
+  new:        { color: '#001F3F', label: 'New' },
   contacted:  { color: '#001F3F', label: 'Contacted' },
   interested: { color: brandColors.light.action, label: 'Interested' },
   viewing:    { color: '#001F3F', label: 'Viewing' },
-  closed:     { color: '#6b7280', label: 'Closed' },
+  closed:     { color: '#001F3F', label: 'Closed' },
 };
 const ALL_STATUSES: LeadStatus[] = ['new', 'contacted', 'interested', 'viewing', 'closed'];
 
@@ -154,8 +154,8 @@ function DeveloperCRM() {
               { icon: 'check-circle'as const, label: tr('devLeadWon'),     value: stats.wonCount },
               { icon: 'x-circle'   as const,  label: tr('devLeadLost'),    value: stats.lostCount },
             ].map((s, i) => (
-              <View key={s.label} style={[d.stripItem, i < 3 && { borderRightWidth: 1, borderRightColor: '#ffffff22' }]}>
-                <Feather name={s.icon} size={12} color="#ffffffbb" style={{ marginBottom: 3 }} />
+              <View key={s.label} style={[d.stripItem, i < 3 && { borderRightWidth: 1, borderRightColor: '#FFFDF722' }]}>
+                <Feather name={s.icon} size={12} color="#FFFDF7BB" style={{ marginBottom: 3 }} />
                 <Text style={d.stripValue}>{s.value}</Text>
                 <Text style={d.stripLabel}>{s.label}</Text>
               </View>
@@ -300,9 +300,9 @@ function DeveloperCRM() {
                             <Feather name="phone" size={12} color={colors.primaryActionForeground} />
                             <Text style={[d.actionBtnText, { color: colors.primaryActionForeground }]}>Call</Text>
                           </Pressable>
-                          <Pressable onPress={() => openWhatsApp(lead.phone)} style={[d.actionBtn, { ...glassControlStyle(colors, 'secondary'), backgroundColor: '#25d36618' }]}>
-                            <Feather name="message-circle" size={12} color="#25d366" />
-                            <Text style={[d.actionBtnText, { color: '#25d366' }]}>WhatsApp</Text>
+                          <Pressable onPress={() => openWhatsApp(lead.phone)} style={[d.actionBtn, { ...glassControlStyle(colors, 'secondary'), backgroundColor: '#001F3F18' }]}>
+                            <Feather name="message-circle" size={12} color="#001F3F" />
+                            <Text style={[d.actionBtnText, { color: '#001F3F' }]}>WhatsApp</Text>
                           </Pressable>
                           <Pressable
                             onPress={() => { setNoteText(lead.notes); setNoteEditId(lead.id); }}
@@ -342,8 +342,8 @@ function DeveloperCRM() {
                           onPress={() => handleDelete(lead.id, lead.name)}
                           style={[d.deleteBtn, glassControlStyle(colors, 'secondary')]}
                         >
-                          <Feather name="trash-2" size={12} color="#dc2626" />
-                          <Text style={[d.deleteBtnText, { color: '#dc2626' }]}>Delete Lead</Text>
+                          <Feather name="trash-2" size={12} color="#001F3F" />
+                          <Text style={[d.deleteBtnText, { color: '#001F3F' }]}>Delete Lead</Text>
                         </Pressable>
                       </View>
                     )}
@@ -461,8 +461,8 @@ export default function LeadsScreen() {
               { icon: 'bell' as const, label: 'New', value: String(newCount) },
               { icon: 'check-circle' as const, label: 'Closed', value: String(closedCount) },
             ].map((s, i) => (
-              <View key={s.label} style={[styles.summaryItem, i < 2 && { borderRightWidth: 1, borderRightColor: '#ffffff22' }]}>
-                <Feather name={s.icon} size={14} color="#ffffffbb" style={{ marginBottom: 4 }} />
+              <View key={s.label} style={[styles.summaryItem, i < 2 && { borderRightWidth: 1, borderRightColor: '#FFFDF722' }]}>
+                <Feather name={s.icon} size={14} color="#FFFDF7BB" style={{ marginBottom: 4 }} />
                 <Text style={styles.summaryValue}>{s.value}</Text>
                 <Text style={styles.summaryLabel}>{s.label}</Text>
               </View>
@@ -543,7 +543,7 @@ export default function LeadsScreen() {
                       ) : null}
                       <View style={[styles.actions, isRTL && { flexDirection: 'row-reverse' }]}>
                         <Pressable onPress={() => dialNumber(lead.phone)} style={[styles.actionBtn, glassControlStyle(colors, 'gold')]}><Feather name="phone" size={13} color={colors.primaryActionForeground} /><Text style={[styles.actionBtnText, { color: colors.primaryActionForeground }]}>{tr('actionCall')}</Text></Pressable>
-                        <Pressable onPress={() => openWhatsApp(lead.phone)} style={[styles.actionBtn, { ...glassControlStyle(colors, 'secondary'), backgroundColor: '#25d36618' }]}><Feather name="message-circle" size={13} color="#25d366" /><Text style={[styles.actionBtnText, { color: '#25d366' }]}>WhatsApp</Text></Pressable>
+                        <Pressable onPress={() => openWhatsApp(lead.phone)} style={[styles.actionBtn, { ...glassControlStyle(colors, 'secondary'), backgroundColor: '#001F3F18' }]}><Feather name="message-circle" size={13} color="#001F3F" /><Text style={[styles.actionBtnText, { color: '#001F3F' }]}>WhatsApp</Text></Pressable>
                         <Pressable onPress={() => openNote(lead)} style={[styles.actionBtn, glassControlStyle(colors, 'secondary')]}><Feather name="edit-3" size={13} color={colors.mutedForeground} /><Text style={[styles.actionBtnText, { color: colors.mutedForeground }]}>{tr('actionNote')}</Text></Pressable>
                       </View>
                       <Text style={[styles.updateLabel, { color: colors.mutedForeground, textAlign: rtl }]}>{tr('updateStatus')}</Text>
@@ -579,13 +579,13 @@ const d = StyleSheet.create({
   screen:       { flex: 1 },
   header:       { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingBottom: 0 },
   addBtn:       { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 12, paddingHorizontal: 13, paddingVertical: 9 },
-  addBtnText:   { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#ffffff' },
+  addBtnText:   { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#FFFDF7' },
   title:        { fontFamily: 'Inter_700Bold', fontSize: 24, letterSpacing: -0.3, marginBottom: 4 },
   subtitle:     { fontFamily: 'Inter_400Regular', fontSize: 12 },
   strip:        { borderRadius: 16, flexDirection: 'row', marginBottom: 16, marginTop: 4 },
   stripItem:    { flex: 1, alignItems: 'center', paddingVertical: 14 },
-  stripValue:   { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#ffffff', letterSpacing: -0.3 },
-  stripLabel:   { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#ffffff99', marginTop: 1 },
+  stripValue:   { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#FFFDF7', letterSpacing: -0.3 },
+  stripLabel:   { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#FFFDF799', marginTop: 1 },
   tabsRow:      { paddingHorizontal: 20, paddingBottom: 14, gap: 8, flexDirection: 'row' },
   tab:          { borderRadius: 20, borderWidth: 1.5, paddingHorizontal: 12, paddingVertical: 7 },
   tabText:      { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
@@ -595,7 +595,7 @@ const d = StyleSheet.create({
   card:         { borderRadius: 18, padding: 16 },
   cardTop:      { flexDirection: 'row', alignItems: 'center', gap: 12 },
   avatar:       { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  avatarText:   { fontFamily: 'Inter_700Bold', fontSize: 16, color: '#ffffff' },
+  avatarText:   { fontFamily: 'Inter_700Bold', fontSize: 16, color: '#FFFDF7' },
   nameRow:      { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 3 },
   leadName:     { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   stageBadge:   { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 7, paddingHorizontal: 8, paddingVertical: 3 },
@@ -619,7 +619,7 @@ const d = StyleSheet.create({
   noteCancelBtn:{ borderWidth: 1, borderRadius: 8, paddingHorizontal: 14, paddingVertical: 8 },
   noteCancelText:{ fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   noteSaveBtn:  { borderRadius: 8, paddingHorizontal: 16, paddingVertical: 8 },
-  noteSaveText: { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#ffffff' },
+  noteSaveText: { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#FFFDF7' },
   actions:      { flexDirection: 'row', gap: 8 },
   actionBtn:    { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, borderRadius: 10, paddingVertical: 8 },
   actionBtnText:{ fontFamily: 'Inter_600SemiBold', fontSize: 11 },
@@ -629,7 +629,7 @@ const d = StyleSheet.create({
   stageChipText:{ fontFamily: 'Inter_600SemiBold', fontSize: 10 },
   deleteBtn:    { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderRadius: 10, borderWidth: 1, paddingVertical: 8 },
   deleteBtnText:{ fontFamily: 'Inter_600SemiBold', fontSize: 12 },
-  fab:          { position: 'absolute', right: 20, width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 8 },
+  fab:          { position: 'absolute', right: 20, width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', shadowColor: '#001F3F', shadowOpacity: 0.25, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 8 },
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -644,8 +644,8 @@ const styles = StyleSheet.create({
   subtitle:     { fontFamily: 'Inter_400Regular', fontSize: 12 },
   summaryStrip: { borderRadius: 16, flexDirection: 'row', marginBottom: 16, marginTop: 4 },
   summaryItem:  { flex: 1, alignItems: 'center', paddingVertical: 14 },
-  summaryValue: { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#ffffff', letterSpacing: -0.3 },
-  summaryLabel: { fontFamily: 'Inter_400Regular', fontSize: 10, color: '#ffffff99', marginTop: 1 },
+  summaryValue: { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#FFFDF7', letterSpacing: -0.3 },
+  summaryLabel: { fontFamily: 'Inter_400Regular', fontSize: 10, color: '#FFFDF799', marginTop: 1 },
   tabsRow:      { paddingHorizontal: 20, paddingBottom: 14, gap: 8, flexDirection: 'row' },
   tabChip:      { borderRadius: 20, borderWidth: 1.5, paddingHorizontal: 14, paddingVertical: 8 },
   tabChipText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
@@ -655,7 +655,7 @@ const styles = StyleSheet.create({
   leadCard:     { borderRadius: 18, padding: 16 },
   leadTop:      { flexDirection: 'row', alignItems: 'center', gap: 12 },
   leadAvatar:   { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  leadAvatarText:{ fontFamily: 'Inter_700Bold', fontSize: 16, color: '#ffffff' },
+  leadAvatarText:{ fontFamily: 'Inter_700Bold', fontSize: 16, color: '#FFFDF7' },
   nameRow:      { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 3 },
   leadName:     { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   statusBadge:  { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 7, paddingHorizontal: 8, paddingVertical: 3 },
@@ -677,7 +677,7 @@ const styles = StyleSheet.create({
   noteCancelBtn:{ borderWidth: 1, borderRadius: 8, paddingHorizontal: 14, paddingVertical: 8 },
   noteCancelText:{ fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   noteSaveBtn:  { borderRadius: 8, paddingHorizontal: 16, paddingVertical: 8 },
-  noteSaveText: { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#ffffff' },
+  noteSaveText: { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#FFFDF7' },
   actions:      { flexDirection: 'row', gap: 8 },
   actionBtn:    { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, borderRadius: 10, paddingVertical: 8 },
   actionBtnText:{ fontFamily: 'Inter_600SemiBold', fontSize: 11 },

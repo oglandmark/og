@@ -66,12 +66,12 @@ export function isTodayVisit(v: AgentVisit): boolean { return isToday(v.date) &&
 export function visitStatusColor(status: VisitStatus): { bg: string; text: string } {
   switch (status) {
     case 'Confirmed':    return { bg: brandColors.light.selectionBackground, text: brandColors.light.action };
-    case 'Requested':    return { bg: brandColors.light.gold + '18', text: brandColors.light.goldForeground };
-    case 'Completed':    return { bg: '#00336618', text: '#003366' };
-    case 'Cancelled':    return { bg: '#b94b4218', text: '#b94b42' };
-    case 'No Show':      return { bg: '#b94b4218', text: '#b94b42' };
-    case 'Rescheduled':  return { bg: '#D6A33A18', text: '#001F3F' };
-    default:             return { bg: '#88888818', text: '#888888' };
+    case 'Requested':    return { bg: brandColors.light.gold + '18', text: '#001F3F' };
+    case 'Completed':    return { bg: '#001F3F18', text: '#001F3F' };
+    case 'Cancelled':    return { bg: '#001F3F18', text: '#001F3F' };
+    case 'No Show':      return { bg: '#001F3F18', text: '#001F3F' };
+    case 'Rescheduled':  return { bg: '#001F3F18', text: '#001F3F' };
+    default:             return { bg: '#001F3F18', text: '#001F3F' };
   }
 }
 

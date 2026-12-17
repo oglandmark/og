@@ -169,7 +169,7 @@ export default function FindAgentScreen() {
           ]}
         >
           <View style={[st.verifiedDot, { backgroundColor: verifiedOnly ? colors.teal : colors.mutedForeground }]}>
-            {verifiedOnly && <Feather name="check" size={9} color="#ffffff" />}
+            {verifiedOnly && <Feather name="check" size={9} color="#FFFDF7" />}
           </View>
           <Feather name="check-circle" size={14} color={verifiedOnly ? colors.teal : colors.mutedForeground} />
           <Text style={[st.verifiedToggleText, { color: verifiedOnly ? colors.selectionForeground : colors.mutedForeground }]}>
@@ -386,8 +386,8 @@ function AgentListCard({
           style={[lc.callBtn, glassControlStyle(colors, 'secondary')]}
           hitSlop={6}
         >
-          <Feather name="message-circle" size={13} color="#25d366" />
-          <Text style={[lc.callBtnText, { color: '#25d366' }]}>WhatsApp</Text>
+          <Feather name="message-circle" size={13} color="#001F3F" />
+          <Text style={[lc.callBtnText, { color: '#001F3F' }]}>WhatsApp</Text>
         </Pressable>
         <View style={{ flex: 1 }} />
         <View style={lc.profileCta}>
@@ -439,7 +439,7 @@ const lc = StyleSheet.create({
   topRow:       { flexDirection: 'row', alignItems: 'flex-start', gap: 14 },
   avatar:       { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   avatarImage:  { width: '100%', height: '100%', borderRadius: 16 },
-  initials:     { fontFamily: 'Inter_700Bold', fontSize: 18, color: '#ffffff' },
+  initials:     { fontFamily: 'Inter_700Bold', fontSize: 18, color: '#FFFDF7' },
   nameRow:      { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
   name:         { fontFamily: 'Inter_700Bold', fontSize: 16 },
   agency:       { fontFamily: 'Inter_400Regular', fontSize: 12 },

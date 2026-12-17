@@ -128,7 +128,7 @@ export default function AdminDashboard() {
           <Text style={s.adminName}>{user?.name ?? 'Administrator'}</Text>
         </View>
         <Pressable onPress={handleLogout} style={[s.logoutBtn, glassControlStyle(colors, 'secondary')]} hitSlop={8} accessibilityRole="button" accessibilityLabel="Log out of admin panel">
-          <Feather name="log-out" size={18} color="#8a9ab5" />
+          <Feather name="log-out" size={18} color="#001F3F" />
         </Pressable>
       </View>
 
@@ -205,7 +205,7 @@ export default function AdminDashboard() {
                         accessibilityRole="button"
                         accessibilityLabel={`Approve ${p.title}`}
                       >
-                        <Feather name="check" size={14} color="#fff" />
+                        <Feather name="check" size={14} color="#FFFDF7" />
                       </Pressable>
                       <Pressable
                         style={[s.approveBtn, glassControlStyle(colors, 'destructive')]}
@@ -213,7 +213,7 @@ export default function AdminDashboard() {
                         accessibilityRole="button"
                         accessibilityLabel={`Reject ${p.title}`}
                       >
-                        <Feather name="x" size={14} color="#fff" />
+                        <Feather name="x" size={14} color="#FFFDF7" />
                       </Pressable>
                     </View>
                   </View>
@@ -265,7 +265,7 @@ export default function AdminDashboard() {
                 disabled={rejecting}
                  style={[s.modalReject, { ...glassControlStyle(colors, 'destructive'), opacity: rejecting ? 0.6 : 1 }]}
               >
-                {rejecting ? <ActivityIndicator size="small" color="#fff" /> : <Feather name="x" size={15} color="#fff" />}
+                {rejecting ? <ActivityIndicator size="small" color="#FFFDF7" /> : <Feather name="x" size={15} color="#FFFDF7" />}
                 <Text style={s.modalRejectText}>{rejecting ? 'Rejecting…' : 'Reject Listing'}</Text>
               </Pressable>
             </View>
@@ -280,8 +280,8 @@ const s = StyleSheet.create({
   root:         { flex: 1 },
   header:       { paddingHorizontal: 22, paddingBottom: 24, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', borderBottomLeftRadius: 24, borderBottomRightRadius: 24 },
   greeting:     { fontFamily: 'Inter_600SemiBold', fontSize: 10, color: brandColors.light.gold, letterSpacing: 1.3, textTransform: 'uppercase' },
-  adminName:    { fontFamily: 'PlayfairDisplay_500Medium', fontSize: 23, color: '#FFFEFB', marginTop: 4 },
-  logoutBtn:    { width: 40, height: 40, borderRadius: 13, backgroundColor: '#FFFEFB18', alignItems: 'center', justifyContent: 'center' },
+  adminName:    { fontFamily: 'PlayfairDisplay_500Medium', fontSize: 23, color: '#FFFDF7', marginTop: 4 },
+  logoutBtn:    { width: 40, height: 40, borderRadius: 13, backgroundColor: '#FFFDF718', alignItems: 'center', justifyContent: 'center' },
   statsGrid:    { flexDirection: 'row', flexWrap: 'wrap', padding: 16, gap: 10 },
   statCard:     { flexBasis: '47%', flexGrow: 1, minWidth: 142, borderRadius: 16, padding: 15 },
   statIcon:     { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
@@ -295,7 +295,7 @@ const s = StyleSheet.create({
   sectionTitle: { fontFamily: 'PlayfairDisplay_500Medium', fontSize: 19, paddingHorizontal: 18, marginBottom: 11, marginTop: 9 },
   navRow:       { flexDirection: 'row', flexWrap: 'wrap', gap: 10, paddingHorizontal: 16, marginBottom: 16 },
   navCard:      { flexBasis: '47%', flexGrow: 1, minWidth: 145, borderRadius: 16, padding: 17, alignItems: 'center', gap: 9 },
-  navLabel:     { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#FFFEFB' },
+  navLabel:     { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#FFFDF7' },
   pendingCard:  { marginHorizontal: 18, marginBottom: 9, borderRadius: 14, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 10 },
   pendingTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   pendingMeta:  { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 2 },
@@ -311,6 +311,6 @@ const s = StyleSheet.create({
   modalActions: { flexDirection: 'row', gap: 10, marginTop: 14 },
   modalCancel: { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 11, borderWidth: 1, paddingVertical: 8, minHeight: 36 },
   modalCancelText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  modalReject: { flex: 1.5, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 11, paddingVertical: 8, minHeight: 40, backgroundColor: '#dc2626' },
-  modalRejectText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#fff' },
+  modalReject: { flex: 1.5, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 11, paddingVertical: 8, minHeight: 40, backgroundColor: '#001F3F' },
+  modalRejectText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
 });

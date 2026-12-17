@@ -220,7 +220,7 @@ export function PropertyMediaStrip({
             accessibilityRole="button"
             accessibilityLabel="Scroll property images left"
           >
-            <Feather name="chevron-left" size={15} color="#ffffff" />
+            <Feather name="chevron-left" size={15} color="#FFFDF7" />
           </Pressable>
         )}
         {canScrollRight && (
@@ -234,7 +234,7 @@ export function PropertyMediaStrip({
             accessibilityRole="button"
             accessibilityLabel="Scroll property images right"
           >
-            <Feather name="chevron-right" size={15} color="#ffffff" />
+            <Feather name="chevron-right" size={15} color="#FFFDF7" />
           </Pressable>
         )}
       </View>
@@ -253,7 +253,7 @@ export function PropertyMediaStrip({
           {/* Close */}
           <Pressable style={[fs.closeBtn, glassControlStyle(colors, 'action')]} onPress={closeVideo} hitSlop={14}>
             <View style={fs.closeBtnInner}>
-              <Feather name="x" size={20} color="#fff" />
+              <Feather name="x" size={20} color="#FFFDF7" />
             </View>
           </Pressable>
 
@@ -291,7 +291,7 @@ export function PropertyMediaStrip({
               {/* Play/Pause centre indicator (shows briefly on tap) */}
               {!isPlaying && !isBuffering && (
                 <View style={fs.pauseIcon} pointerEvents="none">
-                  <Feather name="play" size={38} color="#fff" />
+                  <Feather name="play" size={38} color="#FFFDF7" />
                 </View>
               )}
 
@@ -307,9 +307,9 @@ export function PropertyMediaStrip({
                   <Feather
                     name={isMuted ? 'volume-x' : 'volume-2'}
                     size={18}
-                    color={isMuted ? '#888' : colors.splashGold}
+                    color={isMuted ? '#001F3F' : colors.splashGold}
                   />
-                  <Text style={[fs.muteBtnLabel, { color: isMuted ? '#888' : colors.splashGold }]}>
+                  <Text style={[fs.muteBtnLabel, { color: isMuted ? '#001F3F' : colors.splashGold }]}>
                     {isMuted ? 'Unmute' : 'Sound On'}
                   </Text>
                 </TouchableOpacity>
@@ -365,7 +365,7 @@ export function PropertyVideoModal({
       <View style={fs.container}>
         <Pressable style={[fs.closeBtn, glassControlStyle(colors, 'action')]} onPress={closeVideo} hitSlop={14}>
           <View style={fs.closeBtnInner}>
-            <Feather name="x" size={20} color="#fff" />
+            <Feather name="x" size={20} color="#FFFDF7" />
           </View>
         </Pressable>
 
@@ -404,7 +404,7 @@ export function PropertyVideoModal({
 
             {!isPlaying && !isBuffering && (
               <View style={fs.pauseIcon} pointerEvents="none">
-                <Feather name="play" size={38} color="#fff" />
+                <Feather name="play" size={38} color="#FFFDF7" />
               </View>
             )}
 
@@ -419,8 +419,8 @@ export function PropertyVideoModal({
                 activeOpacity={0.8}
                 accessibilityLabel={isMuted ? 'Unmute video' : 'Mute video'}
               >
-                <Feather name={isMuted ? 'volume-x' : 'volume-2'} size={18} color={isMuted ? '#888' : brandColors.light.gold} />
-                <Text style={[fs.muteBtnLabel, { color: isMuted ? '#888' : brandColors.light.gold }]}>
+                <Feather name={isMuted ? 'volume-x' : 'volume-2'} size={18} color={isMuted ? '#001F3F' : brandColors.light.gold} />
+                <Text style={[fs.muteBtnLabel, { color: isMuted ? '#001F3F' : brandColors.light.gold }]}>
                   {isMuted ? 'Unmute' : 'Sound On'}
                 </Text>
               </TouchableOpacity>
@@ -440,7 +440,7 @@ export function PropertyVideoModal({
 const s = StyleSheet.create({
   strip: {
     height: STRIP_H,
-    backgroundColor: '#0b1d2e',
+    backgroundColor: '#001F3F',
     borderBottomWidth: 1,
     borderBottomColor: brandColors.light.gold + '26',
     position: 'relative',
@@ -460,7 +460,7 @@ const s = StyleSheet.create({
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: 'rgba(7,21,33,0.88)',
+    backgroundColor: 'rgba(0, 31, 63, 0.88)',
     borderWidth: 1,
     borderColor: brandColors.light.splashGold + 'A6',
     alignItems: 'center',
@@ -500,10 +500,10 @@ const s = StyleSheet.create({
     borderRadius: THUMB_RADIUS,
     overflow: 'hidden',
     borderWidth: 2,
-    borderColor: '#1e3a55',
+    borderColor: '#001F3F',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#0e2236',
+    backgroundColor: '#001F3F',
     gap: 4,
   },
   compactVideoTile: { width: 42, height: 42, borderRadius: 7 },
@@ -512,20 +512,20 @@ const s = StyleSheet.create({
   },
   videoScrim: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(10,20,35,0.62)',
+    backgroundColor: 'rgba(0, 31, 63, 0.62)',
   },
   playBtn: {
     width: 30,
     height: 30,
     borderRadius: 15,
-    backgroundColor: 'rgba(14,34,54,0.85)',
+    backgroundColor: 'rgba(0, 31, 63, 0.85)',
     borderWidth: 1.5,
     borderColor: brandColors.light.gold,
     alignItems: 'center',
     justifyContent: 'center',
   },
   videoLabel: {
-    color: '#ffffff',
+    color: '#FFFDF7',
     fontSize: 10,
     fontWeight: '700',
     letterSpacing: 0.5,
@@ -535,7 +535,7 @@ const s = StyleSheet.create({
 
 // ─── Fullscreen styles ──────────────────────────────────────────────────────────
 const fs = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#000' },
+  container: { flex: 1, backgroundColor: '#001F3F' },
 
   /* Video fills the screen; tap to play/pause */
   videoWrap: { ...StyleSheet.absoluteFill },
@@ -545,8 +545,8 @@ const fs = StyleSheet.create({
   closeBtn: { position: 'absolute', top: 48, right: 16, zIndex: 30 },
   closeBtnInner: {
     width: 40, height: 40, borderRadius: 20,
-    backgroundColor: 'rgba(0,0,0,0.60)',
-    borderWidth: 1.5, borderColor: 'rgba(255,255,255,0.2)',
+    backgroundColor: 'rgba(0, 31, 63, 0.60)',
+    borderWidth: 1.5, borderColor: 'rgba(255, 253, 247, 0.2)',
     alignItems: 'center', justifyContent: 'center',
   },
 
@@ -554,7 +554,7 @@ const fs = StyleSheet.create({
   bufferOverlay: {
     ...StyleSheet.absoluteFill,
     alignItems: 'center', justifyContent: 'center',
-    backgroundColor: 'rgba(0,0,0,0.35)',
+    backgroundColor: 'rgba(0, 31, 63, 0.35)',
     zIndex: 10,
   },
 
@@ -563,7 +563,7 @@ const fs = StyleSheet.create({
     position: 'absolute', alignSelf: 'center',
     top: '50%', marginTop: -30,
     width: 60, height: 60, borderRadius: 30,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: 'rgba(0, 31, 63, 0.5)',
     alignItems: 'center', justifyContent: 'center',
     zIndex: 10,
   },
@@ -573,7 +573,7 @@ const fs = StyleSheet.create({
     position: 'absolute', bottom: 0, left: 0, right: 0,
     flexDirection: 'row', alignItems: 'center',
     paddingHorizontal: 16, paddingBottom: 32, paddingTop: 14,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: 'rgba(0, 31, 63, 0.6)',
     zIndex: 20,
     gap: 12,
   },
@@ -597,7 +597,7 @@ const fs = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   titleText: {
-    color: '#fff', fontWeight: '600', fontSize: 12,
+    color: '#FFFDF7', fontWeight: '600', fontSize: 12,
     flex: 1, textAlign: 'right', opacity: 0.85,
   },
 

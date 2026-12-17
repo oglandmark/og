@@ -1109,7 +1109,7 @@ export default function ExploreScreen() {
            <Pressable onPress={() => openFilterSheet()} style={({ pressed }) => [ex.filterBtn, glassControlStyle(colors, hasActiveFilters ? 'selected' : 'secondary'), { borderWidth: hasActiveFilters ? 1.5 : 1, opacity: pressed ? 0.76 : 1 }]}>
             <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.surfaceRaised + '18' }]} />
              <Feather name="sliders" size={17} color={hasActiveFilters ? colors.selectionForeground : colors.foreground} />
-            {hasActiveFilters && <View style={[ex.filterDot, { backgroundColor: colors.gold }]}><Text style={[ex.filterDotText, { color: '#1c2024' }]}>{activeFilterCount}</Text></View>}
+            {hasActiveFilters && <View style={[ex.filterDot, { backgroundColor: colors.gold }]}><Text style={[ex.filterDotText, { color: '#001F3F' }]}>{activeFilterCount}</Text></View>}
           </Pressable>
 
            {/* Map action */}
@@ -1126,7 +1126,7 @@ export default function ExploreScreen() {
              accessibilityLabel="Open map view"
            >
              <Text style={[ex.mapActionText, { color: colors.foreground }]}>Map</Text>
-              <FontAwesome5 name="map-marked-alt" size={14} color="#003366" />
+              <FontAwesome5 name="map-marked-alt" size={14} color="#001F3F" />
            </Pressable>
         </View>
 
@@ -1563,7 +1563,7 @@ export default function ExploreScreen() {
             <Text style={[ex.saveModalTitle, { color: colors.foreground }]}>Save Search</Text>
             <Text style={[ex.saveModalSub, { color: colors.mutedForeground }]}>Name this search to find it later in your profile.</Text>
             <View style={[ex.saveModalInput, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.122)' }]} />
               <TextInput
                 value={saveName}
                 onChangeText={setSaveName}
@@ -1933,7 +1933,7 @@ function CheckChip({ label, selected, onToggle, colors, accentColor }: { label: 
 function RangeInput({ label, value, placeholder, onChangeText, colors }: { label: string; value: string; placeholder: string; onChangeText: (v: string) => void; colors: any }) {
   return (
     <View style={[fs.rangeInput, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.10)' }]} />
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.102)' }]} />
       <Text style={[fs.rangeLabel, { color: colors.mutedForeground }]}>{label}</Text>
       <TextInput value={value} onChangeText={(v) => onChangeText(v.replace(/[^0-9]/g, ''))}
         placeholder={placeholder} placeholderTextColor={colors.mutedForeground}
@@ -2286,7 +2286,7 @@ const fs = StyleSheet.create({
   title:         { fontFamily: 'Inter_700Bold', fontSize: 22 },
   reset:         { fontFamily: 'Inter_600SemiBold', fontSize: 12, paddingTop: 2 },
   // Section
-  section:       { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#e8e3d9' },
+  section:       { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#001F3F' },
   sectionHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 14 },
   sectionLabel:  { flex: 1, fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   sectionBody:   { paddingBottom: 18 },
@@ -2331,7 +2331,7 @@ const fs = StyleSheet.create({
 const map = StyleSheet.create({
   container:       { height: 420, borderRadius: 18, overflow: 'hidden', marginBottom: 20, position: 'relative' },
   pin:             { borderRadius: 12, paddingHorizontal: 8, paddingVertical: 4, shadowOpacity: 0.3, shadowRadius: 4, elevation: 4 },
-  pinText:         { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#ffffff' },
+  pinText:         { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#FFFDF7' },
   preview:         { position: 'absolute', bottom: 14, left: 14, right: 14, borderRadius: 14, padding: 14, flexDirection: 'row', alignItems: 'center', gap: 10 },
   previewType:     { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.8, marginBottom: 2 },
   previewPrice:    { fontFamily: 'Inter_700Bold', fontSize: 16 },

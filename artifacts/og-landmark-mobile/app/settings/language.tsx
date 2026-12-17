@@ -111,7 +111,7 @@ export default function LanguageSettingsScreen() {
                   {/* Check or radio */}
                   {isActive ? (
                     <View style={[styles.checkCircle, { backgroundColor: colors.action }]}>
-                      <Feather name="check" size={13} color="#ffffff" />
+                      <Feather name="check" size={13} color="#FFFDF7" />
                     </View>
                   ) : (
                     <View style={[styles.radioCircle, { borderColor: colors.border }]} />

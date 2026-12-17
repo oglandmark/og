@@ -59,7 +59,7 @@ function Field({
     <View style={fd.wrap}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
         <Text style={[fd.label, { color: colors.mutedForeground }]}>{label}</Text>
-        {required && <Text style={{ color: '#dc2626', fontSize: 11, fontFamily: 'Inter_700Bold' }}>*</Text>}
+        {required && <Text style={{ color: '#001F3F', fontSize: 11, fontFamily: 'Inter_700Bold' }}>*</Text>}
       </View>
       {hint ? <Text style={[fd.hint, { color: colors.mutedForeground }]}>{hint}</Text> : null}
       <TextInput
@@ -91,7 +91,7 @@ function ChipSelect({
     <View style={fd.wrap}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
         <Text style={[fd.label, { color: colors.mutedForeground }]}>{label}</Text>
-        {required && <Text style={{ color: '#dc2626', fontSize: 11, fontFamily: 'Inter_700Bold' }}>*</Text>}
+        {required && <Text style={{ color: '#001F3F', fontSize: 11, fontFamily: 'Inter_700Bold' }}>*</Text>}
       </View>
       {hint ? <Text style={[fd.hint, { color: colors.mutedForeground }]}>{hint}</Text> : null}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 2 }}>
@@ -149,7 +149,7 @@ function Toggle({
       </View>
       <Pressable onPress={onToggle}
         style={[tgl.track, glassControlStyle(colors, value ? 'action' : 'secondary')]}>
-        <View style={[tgl.thumb, { backgroundColor: '#ffffff', transform: [{ translateX: value ? 20 : 2 }] }]} />
+        <View style={[tgl.thumb, { backgroundColor: '#FFFDF7', transform: [{ translateX: value ? 20 : 2 }] }]} />
       </Pressable>
     </View>
   );
@@ -217,7 +217,7 @@ function StepIndicator({
                          { backgroundColor: colors.secondary, borderColor: colors.border },
               ]}>
                 {done
-                  ? <Feather name="check" size={11} color="#ffffff" />
+                  ? <Feather name="check" size={11} color="#FFFDF7" />
                   : <Text style={[si.num, { color: active ? colors.action : colors.mutedForeground }]}>{i + 1}</Text>
                 }
               </View>
@@ -523,11 +523,11 @@ function Step6Media({ data, set, colors }: StepProps) {
               </Pressable>
               <Pressable onPress={() => { void requestAndPick(true, false); }}
                 style={[md.removeBtn, glassControlStyle(colors, 'secondary')]}>
-                <Feather name="edit-2" size={14} color="#ffffff" />
+                <Feather name="edit-2" size={14} color="#FFFDF7" />
               </Pressable>
             </View>
             <View style={[md.coverBadge, { backgroundColor: brandColors.light.action + 'cc' }]}>
-              <Feather name="check" size={10} color="#ffffff" />
+              <Feather name="check" size={10} color="#FFFDF7" />
               <Text style={md.coverBadgeText}>Cover Photo Set</Text>
             </View>
           </View>
@@ -556,7 +556,7 @@ function Step6Media({ data, set, colors }: StepProps) {
       <View style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <View style={[md.sectionIcon, { backgroundColor: '#D6A33A18' }]}>
+            <View style={[md.sectionIcon, { backgroundColor: '#001F3F18' }]}>
               <Feather name="grid" size={14} color="#001F3F" />
             </View>
             <View>
@@ -595,7 +595,7 @@ function Step6Media({ data, set, colors }: StepProps) {
                   style={[md.thumbRemove, glassControlStyle(colors, 'destructive')]}>
                   <Feather name="x" size={11} color={colors.destructiveForeground} />
                 </Pressable>
-                <View style={[md.thumbBadge, { backgroundColor: '#00000066' }]}>
+                <View style={[md.thumbBadge, { backgroundColor: '#001F3F66' }]}>
                   <Text style={md.thumbBadgeText}>{idx + 1}</Text>
                 </View>
               </View>
@@ -615,8 +615,8 @@ function Step6Media({ data, set, colors }: StepProps) {
       <View style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <View style={[md.sectionIcon, { backgroundColor: '#b94b4218' }]}>
-              <Feather name="youtube" size={14} color="#b94b42" />
+            <View style={[md.sectionIcon, { backgroundColor: '#001F3F18' }]}>
+              <Feather name="youtube" size={14} color="#001F3F" />
             </View>
             <View>
               <Text style={[md.sectionTitle, { color: colors.foreground }]}>Video Links</Text>
@@ -626,8 +626,8 @@ function Step6Media({ data, set, colors }: StepProps) {
           {(data.videoLinks?.length ?? 0) < 3 && Platform.OS === 'ios' && (
             <Pressable onPress={addVideoLink}
               style={[md.addPhotoBtn, glassControlStyle(colors, 'secondary')]}>
-              <Feather name="plus" size={14} color="#b94b42" />
-              <Text style={[md.addPhotoBtnText, { color: '#b94b42' }]}>Add Link</Text>
+              <Feather name="plus" size={14} color="#001F3F" />
+              <Text style={[md.addPhotoBtnText, { color: '#001F3F' }]}>Add Link</Text>
             </Pressable>
           )}
         </View>
@@ -779,15 +779,15 @@ function Step6Review({ data, tr, colors }: StepProps) {
               </View>
             )}
             {(data.photos?.length ?? 0) > 0 && (
-              <View style={[rv.amenityChip, { backgroundColor: '#D6A33A15', borderColor: '#D6A33A30' }]}>
+              <View style={[rv.amenityChip, { backgroundColor: '#001F3F15', borderColor: '#001F3F30' }]}>
                 <Feather name="grid" size={10} color="#001F3F" />
                 <Text style={[rv.amenityText, { color: '#001F3F' }]}>{data.photos.length} gallery photo{data.photos.length > 1 ? 's' : ''}</Text>
               </View>
             )}
             {(data.videoLinks?.filter(Boolean).length ?? 0) > 0 && (
-              <View style={[rv.amenityChip, { backgroundColor: '#b94b4215', borderColor: '#b94b4230' }]}>
-                <Feather name="youtube" size={10} color="#b94b42" />
-                <Text style={[rv.amenityText, { color: '#b94b42' }]}>{data.videoLinks.filter(Boolean).length} video link{data.videoLinks.filter(Boolean).length > 1 ? 's' : ''}</Text>
+              <View style={[rv.amenityChip, { backgroundColor: '#001F3F15', borderColor: '#001F3F30' }]}>
+                <Feather name="youtube" size={10} color="#001F3F" />
+                <Text style={[rv.amenityText, { color: '#001F3F' }]}>{data.videoLinks.filter(Boolean).length} video link{data.videoLinks.filter(Boolean).length > 1 ? 's' : ''}</Text>
               </View>
             )}
           </View>
@@ -998,7 +998,7 @@ const fd = StyleSheet.create({
 
 const tgl = StyleSheet.create({
   track: { width: 46, height: 26, borderRadius: 13, borderWidth: 1, justifyContent: 'center' },
-  thumb: { width: 20, height: 20, borderRadius: 10, shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 2, elevation: 2 },
+  thumb: { width: 20, height: 20, borderRadius: 10, shadowColor: '#001F3F', shadowOpacity: 0.2, shadowRadius: 2, elevation: 2 },
 });
 
 const stp = StyleSheet.create({
@@ -1029,9 +1029,9 @@ const pp = StyleSheet.create({
 
 const rv = StyleSheet.create({
   header:       { borderRadius: 16, padding: 18, gap: 4 },
-  headerSub:    { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5, color: '#ffffffaa' },
-  headerTitle:  { fontFamily: 'Inter_700Bold', fontSize: 24, color: '#ffffff', letterSpacing: -0.5, marginTop: 2 },
-  headerType:   { fontFamily: 'Inter_400Regular', fontSize: 12, color: '#ffffffbb', marginTop: 4 },
+  headerSub:    { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5, color: '#FFFDF7AA' },
+  headerTitle:  { fontFamily: 'Inter_700Bold', fontSize: 24, color: '#FFFDF7', letterSpacing: -0.5, marginTop: 2 },
+  headerType:   { fontFamily: 'Inter_400Regular', fontSize: 12, color: '#FFFDF7BB', marginTop: 4 },
   section:      { borderRadius: 16, padding: 14, gap: 0 },
   sectionTitle: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5, marginBottom: 8 },
   row:          { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', paddingVertical: 9 },
@@ -1052,21 +1052,21 @@ const md = StyleSheet.create({
   coverOverlay:     { position: 'absolute', top: 10, right: 10, flexDirection: 'row', gap: 8 },
   removeBtn:        { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   coverBadge:       { position: 'absolute', bottom: 10, left: 10, flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 5 },
-  coverBadgeText:   { fontFamily: 'Inter_700Bold', fontSize: 10, color: '#ffffff' },
+  coverBadgeText:   { fontFamily: 'Inter_700Bold', fontSize: 10, color: '#FFFDF7' },
   coverPlaceholder: { width: '100%', height: 180, borderRadius: 14, borderWidth: 1.5, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center', gap: 8 },
   placeholderTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   placeholderSub:   { fontFamily: 'Inter_400Regular', fontSize: 11 },
   pickBtn:          { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 7, minHeight: 36 },
-  pickBtnText:      { fontFamily: 'Inter_600SemiBold', fontSize: 13, color: '#ffffff' },
+  pickBtnText:      { fontFamily: 'Inter_600SemiBold', fontSize: 13, color: '#FFFDF7' },
   addPhotoBtn:      { flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 5, minHeight: 36 },
   addPhotoBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
   galleryEmpty:     { borderRadius: 14, padding: 24, alignItems: 'center', gap: 8 },
   galleryEmptyText: { fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', lineHeight: 18 },
   thumbWrap:        { width: 100, height: 80, borderRadius: 10, overflow: 'hidden', position: 'relative' },
   thumb:            { width: '100%', height: '100%' },
-  thumbRemove:      { position: 'absolute', top: 5, right: 5, width: 22, height: 22, borderRadius: 7, backgroundColor: '#dc262699', alignItems: 'center', justifyContent: 'center' },
+  thumbRemove:      { position: 'absolute', top: 5, right: 5, width: 22, height: 22, borderRadius: 7, backgroundColor: '#001F3F99', alignItems: 'center', justifyContent: 'center' },
   thumbBadge:       { position: 'absolute', bottom: 5, left: 5, width: 20, height: 20, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
-  thumbBadgeText:   { fontFamily: 'Inter_700Bold', fontSize: 10, color: '#ffffff' },
+  thumbBadgeText:   { fontFamily: 'Inter_700Bold', fontSize: 10, color: '#FFFDF7' },
   thumbAdd:         { width: 100, height: 80, borderRadius: 10, borderWidth: 1.5, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center', gap: 4 },
   thumbAddText:     { fontFamily: 'Inter_500Medium', fontSize: 10 },
   videoClearBtn:    { width: 36, height: 44, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
@@ -1087,9 +1087,9 @@ const wz = StyleSheet.create({
   backFooterBtn:   { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 8, borderWidth: 1, minHeight: 40 },
   backFooterText:  { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   nextBtn:         { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 12, paddingHorizontal: 24, paddingVertical: 8, minHeight: 40 },
-  nextBtnText:     { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
+  nextBtnText:     { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
   draftFooterBtn:  { flex: 1, alignItems: 'center', justifyContent: 'center', borderRadius: 12, paddingVertical: 8, borderWidth: 1, minHeight: 40 },
   draftFooterText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   submitBtn:       { flex: 2, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 12, paddingVertical: 8, minHeight: 40 },
-  submitBtnText:   { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
+  submitBtnText:   { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
 });

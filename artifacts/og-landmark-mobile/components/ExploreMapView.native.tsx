@@ -150,10 +150,10 @@ export function ExploreMapView({
           pointerEvents="none"
           style={[styles.mapContextBadge, {
             backgroundColor: colors?.card ?? '#FFFDF7',
-            borderColor: colors?.border ?? '#E2D6BA',
+            borderColor: colors?.border ?? '#001F3F',
           }]}
         >
-          <FontAwesome5 name="map-marked-alt" size={16} color="#003366" />
+          <FontAwesome5 name="map-marked-alt" size={16} color="#001F3F" />
           <View>
             <Text style={[styles.mapContextKicker, { color: colors?.goldForeground ?? brandColors.light.goldForeground }]}>LIVE LISTINGS</Text>
             <Text style={[styles.mapContextTitle, { color: '#001F3F' }]}>Explore the area</Text>
@@ -164,8 +164,8 @@ export function ExploreMapView({
       {!fullScreen && <View
         pointerEvents="none"
         style={[styles.countBadge, {
-          backgroundColor: colors?.card ?? '#ffffff',
-          borderColor: colors?.border ?? '#d6e0e8',
+          backgroundColor: colors?.card ?? '#FFFDF7',
+          borderColor: colors?.border ?? '#001F3F',
         }]}
       >
         <View style={[styles.countDot, { backgroundColor: MAP_AREA_COLOR }]} />
@@ -177,14 +177,14 @@ export function ExploreMapView({
       {validProperties.length === 0 && (
         <View pointerEvents="none" style={styles.mapEmpty}>
           <View style={[styles.mapEmptyCard, {
-            backgroundColor: colors?.card ?? '#ffffff',
-            borderColor: colors?.border ?? '#d6e0e8',
+            backgroundColor: colors?.card ?? '#FFFDF7',
+            borderColor: colors?.border ?? '#001F3F',
           }]}>
             <Feather name="map-pin" size={18} color={colors?.primary ?? brandColors.light.primary} />
             <Text style={[styles.mapEmptyTitle, { color: colors?.foreground ?? '#001F3F' }]}>
               No listings in this area
             </Text>
-            <Text style={[styles.mapEmptyText, { color: colors?.mutedForeground ?? '#587089' }]}>
+            <Text style={[styles.mapEmptyText, { color: colors?.mutedForeground ?? '#001F3F' }]}>
               Move the map or expand the range to explore more.
             </Text>
           </View>
@@ -206,10 +206,10 @@ export function ExploreMapView({
           resultCount={areaPropertyCount}
           colors={{
             card: colors?.mapGlassPanel ?? 'rgba(255, 253, 247, 0.94)',
-            border: colors?.mapGlassPanelBorder ?? 'rgba(226, 214, 186, 0.94)',
+            border: colors?.mapGlassPanelBorder ?? 'rgba(0, 31, 63, 0.94)',
             foreground: colors?.foreground ?? '#001F3F',
-            mutedForeground: colors?.mutedForeground ?? '#587089',
-            actionForeground: colors?.actionForeground ?? '#FFFFFF',
+            mutedForeground: colors?.mutedForeground ?? '#001F3F',
+            actionForeground: colors?.actionForeground ?? '#FFFDF7',
           }}
         />
       </View>

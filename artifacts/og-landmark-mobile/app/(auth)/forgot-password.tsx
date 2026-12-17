@@ -280,7 +280,7 @@ export default function ForgotPasswordScreen() {
                       },
                     ]}
                   >
-                    <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+                    <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.122)' }]} />
                     <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
                     <TextInput
                       ref={(r) => { digitRefs.current[i] = r; }}
@@ -333,7 +333,7 @@ export default function ForgotPasswordScreen() {
 
             <Label colors={colors}>New Password</Label>
             <View style={[st.inputShell, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.122)' }]} />
               <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
               <TextInput
                 value={newPass} onChangeText={(v) => { setNewPass(v); setError(''); }}
@@ -365,8 +365,8 @@ export default function ForgotPasswordScreen() {
             )}
 
             <Label colors={colors}>Confirm Password</Label>
-            <View style={[st.inputShell, { backgroundColor: colors.glassCard, borderColor: confirmPass && confirmPass !== newPass ? '#e53e3e' : colors.glassBorder }]}>
-              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+            <View style={[st.inputShell, { backgroundColor: colors.glassCard, borderColor: confirmPass && confirmPass !== newPass ? '#001F3F' : colors.glassBorder }]}>
+              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.122)' }]} />
               <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
               <TextInput
                 value={confirmPass} onChangeText={(v) => { setConfirmPass(v); setError(''); }}
@@ -412,9 +412,9 @@ export default function ForgotPasswordScreen() {
 
 function ErrorBox({ error, colors }: { error: string; colors: any }) {
   return (
-    <View style={[st.errorBox, { backgroundColor: '#e53e3e18', borderColor: '#e53e3e44' }]}>
-      <Feather name="alert-circle" size={14} color="#e53e3e" />
-      <Text style={[st.errorText, { color: '#e53e3e' }]}>{error}</Text>
+    <View style={[st.errorBox, { backgroundColor: '#001F3F18', borderColor: '#001F3F44' }]}>
+      <Feather name="alert-circle" size={14} color="#001F3F" />
+      <Text style={[st.errorText, { color: '#001F3F' }]}>{error}</Text>
     </View>
   );
 }
@@ -426,7 +426,7 @@ function Label({ children, colors }: { children: React.ReactNode; colors: any })
 function GlassInput({ value, onChangeText, placeholder, keyboardType, autoCapitalize, colors }: any) {
   return (
     <View style={[st.inputShell, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.122)' }]} />
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
       <TextInput
         value={value} onChangeText={onChangeText}

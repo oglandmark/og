@@ -307,7 +307,7 @@ export function PlotMeasurementCalculator({
           ))}
         </View>
 
-        {!!error && <View style={styles.errorRow}><Feather name="alert-circle" size={13} color="#dc2626" /><Text style={styles.errorText}>{error}</Text></View>}
+        {!!error && <View style={styles.errorRow}><Feather name="alert-circle" size={13} color="#001F3F" /><Text style={styles.errorText}>{error}</Text></View>}
         <View style={styles.actionRow}>
           <Pressable onPress={reset} style={[styles.secondaryButton, glassControlStyle(colors, 'secondary')]}><Feather name="trash-2" size={14} color={colors.mutedForeground} /><Text style={[styles.buttonText, { color: colors.mutedForeground }]}>Clear All</Text></Pressable>
           <Pressable onPress={calculate} style={[styles.primaryButton, glassControlStyle(colors, 'action')]}><Feather name="check" size={14} color={colors.actionForeground} /><Text style={[styles.buttonText, { color: colors.actionForeground }]}>Calculate Area</Text></Pressable>
@@ -389,7 +389,7 @@ const styles = StyleSheet.create({
   renameInput: { flex: 1, borderBottomWidth: 1, paddingVertical: 0, fontFamily: 'Inter_600SemiBold', fontSize: 10 },
   input: { borderWidth: 1, borderRadius: 11, paddingHorizontal: 12, paddingVertical: 10, fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   errorRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 7 },
-  errorText: { flex: 1, color: '#dc2626', fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14 },
+  errorText: { flex: 1, color: '#001F3F', fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14 },
   actionRow: { flexDirection: 'row', gap: 8 },
   primaryButton: { flex: 1, minHeight: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 11, paddingVertical: 6, paddingHorizontal: 12 },
   secondaryButton: { minHeight: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderWidth: 1, borderRadius: 11, paddingVertical: 6, paddingHorizontal: 12 },

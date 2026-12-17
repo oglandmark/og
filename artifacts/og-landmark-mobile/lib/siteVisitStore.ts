@@ -40,11 +40,11 @@ export type SiteVisit = {
 
 export function visitStatusColor(status: VisitStatus): { bg: string; text: string } {
   switch (status) {
-    case 'Requested':    return { bg: brandColors.light.gold + '18', text: brandColors.light.goldForeground };
+    case 'Requested':    return { bg: brandColors.light.gold + '18', text: '#001F3F' };
     case 'Confirmed':    return { bg: brandColors.light.selectionBackground, text: brandColors.light.action };
-    case 'Rescheduled':  return { bg: '#D6A33A20', text: '#001F3F' };
-    case 'Completed':    return { bg: '#00336618', text: '#003366' };
-    case 'Cancelled':    return { bg: '#dc262618', text: '#dc2626' };
+    case 'Rescheduled':  return { bg: '#001F3F20', text: '#001F3F' };
+    case 'Completed':    return { bg: '#001F3F18', text: '#001F3F' };
+    case 'Cancelled':    return { bg: '#001F3F18', text: '#001F3F' };
   }
 }
 

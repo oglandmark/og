@@ -31,7 +31,7 @@ const NAVY = brandColors.light.actionDeep;
 const GOLD = brandColors.light.action;
 
 const ROLE_COLORS: Record<string, string> = {
-  Admin: '#003366', Agent: '#001F3F', Developer: '#001F3F', User: '#001F3F',
+  Admin: '#001F3F', Agent: '#001F3F', Developer: '#001F3F', User: '#001F3F',
 };
 
 const ROLES = ['User', 'Agent', 'Developer', 'Admin'];
@@ -189,7 +189,7 @@ export default function AdminUsers() {
   }
 
   const renderItem = ({ item }: { item: ApiUser }) => {
-    const roleColor = ROLE_COLORS[item.role] ?? '#6b7280';
+    const roleColor = ROLE_COLORS[item.role] ?? '#001F3F';
     return (
       <View style={[s.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
         <View style={[s.avatar, { backgroundColor: roleColor + '22' }]}>
@@ -257,7 +257,7 @@ export default function AdminUsers() {
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <View style={[s.header, { backgroundColor: NAVY, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
         <Pressable onPress={() => router.back()} hitSlop={8} style={[s.headerIcon, glassControlStyle(colors, 'secondary')]}>
-          <Feather name="arrow-left" size={20} color="#8a9ab5" />
+          <Feather name="arrow-left" size={20} color="#001F3F" />
         </Pressable>
         <Text style={s.headerTitle}>{roleFilter === 'agents' ? 'Agents' : 'Users'} ({filtered.length})</Text>
         <Pressable onPress={() => openEditor()} accessibilityRole="button" accessibilityLabel="Add user" style={[s.addButton, glassControlStyle(colors, 'action')]}>
@@ -393,7 +393,7 @@ export default function AdminUsers() {
 const s = StyleSheet.create({
   root:        { flex: 1 },
   header:      { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 16 },
-  headerTitle: { fontFamily: 'Inter_700Bold', fontSize: 17, color: '#ffffff' },
+  headerTitle: { fontFamily: 'Inter_700Bold', fontSize: 17, color: '#FFFDF7' },
   headerIcon: { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   searchWrap:  { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingVertical: 10, borderBottomWidth: 1 },
   filterRow:   { flexDirection: 'row', gap: 8, paddingHorizontal: 14, paddingVertical: 9, borderBottomWidth: 1 },

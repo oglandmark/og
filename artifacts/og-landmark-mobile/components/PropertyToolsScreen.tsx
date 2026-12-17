@@ -1050,7 +1050,7 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: 'rgba(255,255,255,0.15)',
+    backgroundColor: 'rgba(255, 253, 247, 0.15)',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 14,

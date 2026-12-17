@@ -36,11 +36,11 @@ const STATUS_TABS = ['Pending', 'Changes Requested', 'Active', 'Rejected', 'All'
 type StatusTab = typeof STATUS_TABS[number];
 
 function statusColor(s: string) {
-  if (s === 'Active')   return '#15803d';
-  if (s === 'Pending')  return '#b45309';
-  if (s === 'Rejected') return '#dc2626';
-  if (s === 'Changes Requested') return '#b45309';
-  return '#6b7280';
+  if (s === 'Active')   return '#001F3F';
+  if (s === 'Pending')  return '#001F3F';
+  if (s === 'Rejected') return '#001F3F';
+  if (s === 'Changes Requested') return '#001F3F';
+  return '#001F3F';
 }
 
 // Open in the device maps app. Prefer coordinates; fall back to an address search.
@@ -384,7 +384,7 @@ export default function AdminProperties() {
               {locationText}
             </Text>
           ) : (
-            <Text style={[s.locText, { color: '#dc2626' }]}>Location not set</Text>
+            <Text style={[s.locText, { color: '#001F3F' }]}>Location not set</Text>
           )}
           <Text style={[s.locCoords, { color: colors.mutedForeground }]}>
             {coords
@@ -409,17 +409,17 @@ export default function AdminProperties() {
       {/* Action buttons */}
       <View style={s.actions}>
         <Pressable style={[s.actBtn, glassControlStyle(colors, 'action')]} onPress={() => void openReview(item)}>
-          <Feather name="eye" size={13} color="#fff" />
+          <Feather name="eye" size={13} color="#FFFDF7" />
           <Text style={s.actText}>Review</Text>
         </Pressable>
         {(item.approvalStatus === 'Pending' || !item.approvalStatus) && (
           <>
             <Pressable style={[s.actBtn, glassControlStyle(colors, 'success')]} onPress={() => doApprove(item)}>
-              <Feather name="check" size={13} color="#fff" />
+              <Feather name="check" size={13} color="#FFFDF7" />
               <Text style={s.actText}>Approve</Text>
             </Pressable>
             <Pressable style={[s.actBtn, glassControlStyle(colors, 'destructive')]} onPress={() => beginReject(item)}>
-              <Feather name="x" size={13} color="#fff" />
+              <Feather name="x" size={13} color="#FFFDF7" />
               <Text style={s.actText}>Reject</Text>
             </Pressable>
             <Pressable style={[s.actBtn, glassControlStyle(colors, 'warning')]} onPress={() => beginRequestChanges(item)}>
@@ -447,7 +447,7 @@ export default function AdminProperties() {
       {/* Header */}
       <View style={[s.header, { backgroundColor: NAVY, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
         <Pressable onPress={() => router.back()} hitSlop={8} style={[s.headerBack, glassControlStyle(colors, 'action')]}>
-          <Feather name="arrow-left" size={20} color="#8a9ab5" />
+          <Feather name="arrow-left" size={20} color="#001F3F" />
         </Pressable>
         <Text style={s.headerTitle}>Properties</Text>
         <View style={{ width: 24 }} />
@@ -470,7 +470,7 @@ export default function AdminProperties() {
         <ActivityIndicator size="large" color={GOLD_TEXT} style={{ marginTop: 60 }} />
       ) : loadError ? (
         <View style={s.empty}>
-          <Feather name="wifi-off" size={40} color="#dc2626" />
+          <Feather name="wifi-off" size={40} color="#001F3F" />
           <Text style={[s.emptyText, { color: colors.foreground }]}>{loadError}</Text>
           <Pressable style={[s.actBtn, glassControlStyle(colors, 'gold')]} onPress={() => { setLoading(true); load(); }}>
             <Text style={[s.actText, { color: colors.primaryActionForeground }]}>Retry</Text>
@@ -620,8 +620,8 @@ export default function AdminProperties() {
                 disabled={rejecting}
                 style={[s.modalSave, { ...glassControlStyle(colors, reviewDecision === 'request_changes' ? 'warning' : 'destructive'), opacity: rejecting ? 0.6 : 1 }]}
               >
-                {rejecting ? <ActivityIndicator size="small" color="#fff" /> : <Feather name={reviewDecision === 'request_changes' ? 'edit-3' : 'x'} size={15} color="#fff" />}
-                <Text style={[s.modalSaveText, { color: '#fff' }]}>{rejecting ? 'Saving…' : reviewDecision === 'request_changes' ? 'Send correction request' : 'Reject Listing'}</Text>
+                {rejecting ? <ActivityIndicator size="small" color="#FFFDF7" /> : <Feather name={reviewDecision === 'request_changes' ? 'edit-3' : 'x'} size={15} color="#FFFDF7" />}
+                <Text style={[s.modalSaveText, { color: '#FFFDF7' }]}>{rejecting ? 'Saving…' : reviewDecision === 'request_changes' ? 'Send correction request' : 'Reject Listing'}</Text>
               </Pressable>
             </View>
           </PopupGlassSurface>
@@ -651,7 +651,7 @@ export default function AdminProperties() {
               <ActivityIndicator size="large" color={GOLD_TEXT} style={{ marginVertical: 60 }} />
             ) : reviewError ? (
               <View style={s.empty}>
-                <Feather name="wifi-off" size={34} color="#dc2626" />
+                <Feather name="wifi-off" size={34} color="#001F3F" />
                 <Text style={[s.emptyText, { color: colors.foreground }]}>{reviewError}</Text>
               </View>
             ) : reviewData ? (
@@ -716,7 +716,7 @@ export default function AdminProperties() {
 const s = StyleSheet.create({
   root:        { flex: 1 },
   header:      { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 16 },
-  headerTitle: { fontFamily: 'Inter_700Bold', fontSize: 17, color: '#ffffff' },
+  headerTitle: { fontFamily: 'Inter_700Bold', fontSize: 17, color: '#FFFDF7' },
   headerBack: { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   tabs:        { flexDirection: 'row', borderBottomWidth: 1 },
   tabItem:     { flex: 1, alignItems: 'center', paddingVertical: 13 },
@@ -730,8 +730,8 @@ const s = StyleSheet.create({
   demoActionText: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
   demoHeader:  { gap: 10, marginBottom: 4 },
   demoDescription: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18 },
-  removeAllDemos: { alignSelf: 'flex-start', minHeight: 38, flexDirection: 'row', alignItems: 'center', gap: 7, borderWidth: 1, borderColor: '#dc262640', borderRadius: 10, paddingHorizontal: 12 },
-  removeAllDemosText: { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#dc2626' },
+  removeAllDemos: { alignSelf: 'flex-start', minHeight: 38, flexDirection: 'row', alignItems: 'center', gap: 7, borderWidth: 1, borderColor: '#001F3F40', borderRadius: 10, paddingHorizontal: 12 },
+  removeAllDemosText: { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: '#001F3F' },
   cardTop:     { flexDirection: 'row', gap: 10, marginBottom: 12 },
   thumb:       { width: 72, height: 72, borderRadius: 10 },
   thumbPlaceholder: { alignItems: 'center', justifyContent: 'center' },
@@ -750,10 +750,10 @@ const s = StyleSheet.create({
   locBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
   actions:     { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   actBtn:      { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 5, minHeight: 36 },
-  actText:     { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#fff' },
+  actText:     { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#FFFDF7' },
   empty:       { alignItems: 'center', paddingTop: 80, gap: 12 },
   emptyText:   { fontFamily: 'Inter_400Regular', fontSize: 14 },
-  modalBackdrop: { flex: 1, backgroundColor: 'rgba(5,14,24,0.72)', justifyContent: 'flex-end' },
+  modalBackdrop: { flex: 1, backgroundColor: 'rgba(0, 31, 63, 0.72)', justifyContent: 'flex-end' },
   modalSheet: { maxHeight: '92%', borderTopLeftRadius: 22, borderTopRightRadius: 22, overflow: 'hidden' },
   modalHeader: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 18, paddingVertical: 15, borderBottomWidth: 1 },
   modalTitle: { fontFamily: 'Inter_700Bold', fontSize: 17 },
@@ -769,7 +769,7 @@ const s = StyleSheet.create({
   reviewSheet: { maxHeight: '92%', borderTopLeftRadius: 22, borderTopRightRadius: 22, overflow: 'hidden' },
   reviewBody: { padding: 18, paddingBottom: 28 },
   reviewImages: { gap: 8, paddingBottom: 16 },
-  reviewImage: { width: 138, height: 96, borderRadius: 10, backgroundColor: '#dfe5eb' },
+  reviewImage: { width: 138, height: 96, borderRadius: 10, backgroundColor: '#001F3F' },
   reviewGrid: { gap: 1, marginBottom: 18 },
   reviewRow: { flexDirection: 'row', gap: 12, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: brandColors.light.action + '12' },
   reviewLabel: { width: 76, fontFamily: 'Inter_600SemiBold', fontSize: 11 },

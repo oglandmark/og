@@ -71,7 +71,7 @@ function PlanCard({
 
   return (
     <View style={[pc.wrap, { backgroundColor: colors.card, borderColor: colors.border }]}>
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255,255,255,0.12)' }]} />
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.12)' }]} />
 
       {/* Header */}
       <View style={pc.header}>
@@ -135,8 +135,8 @@ function PlanCard({
           </View>
 
           <Pressable onPress={onDelete} style={[pc.deleteBtn, glassControlStyle(colors, 'destructive')]}>
-            <Feather name="trash-2" size={12} color="#dc2626" />
-            <Text style={[pc.deleteBtnText, { color: '#dc2626' }]}>Delete Plan</Text>
+            <Feather name="trash-2" size={12} color="#001F3F" />
+            <Text style={[pc.deleteBtnText, { color: '#001F3F' }]}>Delete Plan</Text>
           </Pressable>
         </View>
       )}
@@ -409,11 +409,11 @@ const pp = StyleSheet.create({
   calcLabel:   { fontFamily: 'Inter_400Regular', fontSize: 12 },
   calcValue:   { fontFamily: 'Inter_700Bold', fontSize: 13 },
   saveBtn:     { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 12, paddingVertical: 8, minHeight: 40 },
-  saveBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
+  saveBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
   emptyWrap:   { borderRadius: 18, padding: 36, alignItems: 'center', gap: 12 },
   emptyIcon:   { width: 76, height: 76, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   emptyTitle:  { fontFamily: 'Inter_700Bold', fontSize: 17, textAlign: 'center' },
   emptyDesc:   { fontFamily: 'Inter_400Regular', fontSize: 13, textAlign: 'center', lineHeight: 20, maxWidth: 260 },
   emptyBtn:    { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 12, paddingHorizontal: 18, paddingVertical: 8, minHeight: 40, marginTop: 8 },
-  emptyBtnText:{ fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
+  emptyBtnText:{ fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
 });

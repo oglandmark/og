@@ -79,13 +79,13 @@ export function accuracyLabel(level: AccuracyLevel): string {
 export function accuracyColor(level: AccuracyLevel): string {
   switch (level) {
     case 'high':
-      return '#16a34a';
+      return '#001F3F';
     case 'medium':
-      return '#d97706';
+      return '#001F3F';
     case 'low':
-      return '#dc2626';
+      return '#001F3F';
     default:
-      return '#64748b';
+      return '#001F3F';
   }
 }
 

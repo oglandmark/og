@@ -224,9 +224,9 @@ export function GoogleMapCanvas({
           <Circle
             center={center}
             radius={radiusKm * 1000}
-            strokeColor="#4285F4"
+            strokeColor="#001F3F"
             strokeWidth={2}
-            fillColor="rgba(66,133,244,0.14)"
+            fillColor="rgba(0, 31, 63, 0.14)"
           />
         )}
 
@@ -252,7 +252,7 @@ export function GoogleMapCanvas({
                 </View>
               ) : (
                 <View style={styles.listingMarker}>
-                  <Feather name="map-pin" size={22} color="#003366" />
+                  <Feather name="map-pin" size={22} color="#001F3F" />
                 </View>
               )}
             </Marker>
@@ -267,7 +267,7 @@ export function GoogleMapCanvas({
             onDragEnd={handlePinDragEnd}
           >
             <View style={styles.listingMarker}>
-              <Feather name="map-pin" size={25} color="#003366" />
+              <Feather name="map-pin" size={25} color="#001F3F" />
             </View>
           </Marker>
         )}
@@ -311,7 +311,7 @@ export function GoogleMapCanvas({
 
       {centerPin && (
         <View pointerEvents="none" style={styles.centerPin}>
-          <Feather name="map-pin" size={31} color="#003366" />
+          <Feather name="map-pin" size={31} color="#001F3F" />
           <View style={styles.centerPinDot} />
         </View>
       )}
@@ -345,7 +345,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: '#FFFDF7',
     borderWidth: 1,
-    borderColor: '#E2D6BA',
+    borderColor: '#001F3F',
     shadowColor: '#001F3F',
     shadowOpacity: 0.2,
     shadowRadius: 7,
@@ -355,7 +355,7 @@ const styles = StyleSheet.create({
   zoomControlsTopLeft: { top: 14, left: 12 },
   zoomControlsBottomRight: { bottom: 14, right: 12 },
   zoomButton: { width: 38, height: 38, alignItems: 'center', justifyContent: 'center' },
-  zoomButtonDivider: { borderTopWidth: 1, borderTopColor: '#E2D6BA' },
+  zoomButtonDivider: { borderTopWidth: 1, borderTopColor: '#001F3F' },
   myLocationButton: {
     position: 'absolute',
     bottom: 16,
@@ -368,7 +368,7 @@ const styles = StyleSheet.create({
     borderColor: brandColors.light.gold,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000',
+    shadowColor: '#001F3F',
     shadowOpacity: 0.35,
     shadowRadius: 6,
     shadowOffset: { width: 0, height: 2 },
@@ -402,8 +402,8 @@ const styles = StyleSheet.create({
     height: 18,
     borderRadius: 9,
     borderWidth: 3,
-    borderColor: '#ffffff',
-    backgroundColor: '#4285f4',
+    borderColor: '#FFFDF7',
+    backgroundColor: '#001F3F',
     shadowColor: '#001F3F',
     shadowOpacity: 0.32,
     shadowRadius: 4,

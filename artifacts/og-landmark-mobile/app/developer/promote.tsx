@@ -85,7 +85,7 @@ function PromoCard({ p, colors }: { p: DeveloperProject; colors: ReturnType<type
         <View style={pc.brandRow}>
           <View style={pc.brandDot} />
           <Text style={pc.brandText}>OG LANDMARK</Text>
-          <View style={[pc.statusPill, { backgroundColor: '#ffffff22' }]}>
+          <View style={[pc.statusPill, { backgroundColor: '#FFFDF722' }]}>
             <Text style={pc.statusText}>{p.status.toUpperCase()}</Text>
           </View>
         </View>
@@ -99,13 +99,13 @@ function PromoCard({ p, colors }: { p: DeveloperProject; colors: ReturnType<type
 
         {/* Location */}
         <View style={pc.locRow}>
-          <Feather name="map-pin" size={11} color="#ffffffaa" />
+          <Feather name="map-pin" size={11} color="#FFFDF7AA" />
           <Text style={pc.locText}>{p.city}{p.district && p.district !== p.city ? `, ${p.district}` : ''}</Text>
         </View>
       </View>
 
       {/* Footer stats */}
-      <View style={[pc.footer, { borderTopColor: '#ffffff22' }]}>
+      <View style={[pc.footer, { borderTopColor: '#FFFDF722' }]}>
         {hasPrice && (
           <View style={pc.stat}>
             <Text style={pc.statLabel}>Starting from</Text>
@@ -113,13 +113,13 @@ function PromoCard({ p, colors }: { p: DeveloperProject; colors: ReturnType<type
           </View>
         )}
         {p.availableUnits > 0 && (
-          <View style={[pc.stat, hasPrice && { borderLeftWidth: 1, borderLeftColor: '#ffffff22', paddingLeft: 14 }]}>
+          <View style={[pc.stat, hasPrice && { borderLeftWidth: 1, borderLeftColor: '#FFFDF722', paddingLeft: 14 }]}>
             <Text style={pc.statLabel}>Available</Text>
             <Text style={pc.statValue}>{p.availableUnits} units</Text>
           </View>
         )}
         {p.developmentStatus ? (
-          <View style={[pc.stat, { borderLeftWidth: 1, borderLeftColor: '#ffffff22', paddingLeft: 14 }]}>
+          <View style={[pc.stat, { borderLeftWidth: 1, borderLeftColor: '#FFFDF722', paddingLeft: 14 }]}>
             <Text style={pc.statLabel}>Status</Text>
             <Text style={pc.statValue} numberOfLines={1}>{p.developmentStatus}</Text>
           </View>
@@ -150,22 +150,22 @@ const pc = StyleSheet.create({
   topBand:     { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 6 },
   brandRow:    { flexDirection: 'row', alignItems: 'center', gap: 8 },
   brandDot:    { width: 8, height: 8, borderRadius: 4, backgroundColor: brandColors.light.gold },
-  brandText:   { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 2, color: '#ffffffbb' },
+  brandText:   { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 2, color: '#FFFDF7BB' },
   statusPill:  { borderRadius: 6, paddingHorizontal: 8, paddingVertical: 3, marginLeft: 'auto' },
-  statusText:  { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, color: '#ffffffcc' },
+  statusText:  { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, color: '#FFFDF7CC' },
   body:        { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 14, gap: 4 },
   projectType: { fontFamily: 'Inter_500Medium', fontSize: 10, color: brandColors.light.splashGold, letterSpacing: 1, textTransform: 'uppercase' },
-  projectName: { fontFamily: 'Inter_700Bold', fontSize: 26, color: '#ffffff', letterSpacing: -0.5, lineHeight: 30, marginTop: 2 },
-  tagline:     { fontFamily: 'Inter_400Regular', fontSize: 12, color: '#ffffffaa', fontStyle: 'italic', marginTop: 2 },
+  projectName: { fontFamily: 'Inter_700Bold', fontSize: 26, color: '#FFFDF7', letterSpacing: -0.5, lineHeight: 30, marginTop: 2 },
+  tagline:     { fontFamily: 'Inter_400Regular', fontSize: 12, color: '#FFFDF7AA', fontStyle: 'italic', marginTop: 2 },
   locRow:      { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 8 },
-  locText:     { fontFamily: 'Inter_500Medium', fontSize: 11, color: '#ffffffbb' },
+  locText:     { fontFamily: 'Inter_500Medium', fontSize: 11, color: '#FFFDF7BB' },
   footer:      { borderTopWidth: 1, flexDirection: 'row', paddingHorizontal: 16, paddingVertical: 12, gap: 0 },
   stat:        { flex: 1, gap: 2 },
-  statLabel:   { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#ffffffaa' },
-  statValue:   { fontFamily: 'Inter_700Bold', fontSize: 13, color: '#ffffff' },
+  statLabel:   { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#FFFDF7AA' },
+  statValue:   { fontFamily: 'Inter_700Bold', fontSize: 13, color: '#FFFDF7' },
   amenities:   { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingHorizontal: 16, paddingBottom: 14 },
-  amenityChip: { backgroundColor: '#ffffff18', borderRadius: 10, paddingHorizontal: 10, paddingVertical: 5 },
-  amenityText: { fontFamily: 'Inter_500Medium', fontSize: 10, color: '#ffffffcc' },
+  amenityChip: { backgroundColor: '#FFFDF718', borderRadius: 10, paddingHorizontal: 10, paddingVertical: 5 },
+  amenityText: { fontFamily: 'Inter_500Medium', fontSize: 10, color: '#FFFDF7CC' },
 });
 
 // ── Share platform button ─────────────────────────────────────────────────────
@@ -268,8 +268,8 @@ export default function PromoteScreen() {
   };
 
   const tipData = [
-    { icon: 'message-circle' as const, color: '#25d366', text: tr('promoteTip1') },
-    { icon: 'facebook'        as const, color: '#1877f2', text: tr('promoteTip2') },
+    { icon: 'message-circle' as const, color: '#001F3F', text: tr('promoteTip1') },
+    { icon: 'facebook'        as const, color: '#001F3F', text: tr('promoteTip2') },
     { icon: 'users'           as const, color: colors.action, text: tr('promoteTip3') },
   ];
 
@@ -348,12 +348,12 @@ export default function PromoteScreen() {
               <View style={{ paddingHorizontal: 20, flexDirection: 'row', gap: 10 }}>
                 <PlatformBtn
                   icon="message-circle" label={tr('promoteShareWhatsApp')}
-                  bg="#25d36618" fg="#25d366" colors={colors}
+                  bg="#001F3F18" fg="#001F3F" colors={colors}
                   onPress={() => { void shareWhatsApp(); }}
                 />
                 <PlatformBtn
                   icon="facebook" label={tr('promoteShareFacebook')}
-                  bg="#1877f218" fg="#1877f2" colors={colors}
+                  bg="#001F3F18" fg="#001F3F" colors={colors}
                   onPress={() => { void shareFacebook(); }}
                 />
                 <PlatformBtn
@@ -406,7 +406,7 @@ export default function PromoteScreen() {
                     onPress={() => { void copyToClipboard(); }}
                     style={[pr.copyBtn, { ...glassControlStyle(colors, copied ? 'success' : 'action') }]}
                   >
-                    <Feather name={copied ? 'check' : 'copy'} size={13} color="#ffffff" />
+                    <Feather name={copied ? 'check' : 'copy'} size={13} color="#FFFDF7" />
                     <Text style={pr.copyBtnText}>{copied ? tr('promoteCopied') : tr('promoteCopyText')}</Text>
                   </Pressable>
                 </View>
@@ -414,11 +414,11 @@ export default function PromoteScreen() {
                 {/* Quick-send to WhatsApp button */}
                 <Pressable
                   onPress={() => { void shareWhatsApp(); }}
-                   style={[pr.whatsappSend, { ...glassControlStyle(colors, 'secondary'), backgroundColor: '#25d366' }]}
+                   style={[pr.whatsappSend, { ...glassControlStyle(colors, 'secondary'), backgroundColor: '#001F3F' }]}
                 >
-                  <Feather name="message-circle" size={16} color="#ffffff" />
+                  <Feather name="message-circle" size={16} color="#FFFDF7" />
                   <Text style={pr.whatsappSendText}>Send via WhatsApp</Text>
-                  <Feather name="arrow-up-right" size={14} color="#ffffff" style={{ marginLeft: 'auto' }} />
+                  <Feather name="arrow-up-right" size={14} color="#FFFDF7" style={{ marginLeft: 'auto' }} />
                 </Pressable>
               </View>
             </AnimatedReveal>
@@ -478,9 +478,9 @@ const pr = StyleSheet.create({
   copyBox:       { borderRadius: 16, overflow: 'hidden' },
   copyInput:     { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 21, padding: 14, minHeight: 180 },
   copyBtn:       { flexDirection: 'row', alignItems: 'center', gap: 7, margin: 12, marginTop: 0, borderRadius: 12, paddingVertical: 8, minHeight: 40, justifyContent: 'center' },
-  copyBtnText:   { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
+  copyBtnText:   { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
   whatsappSend:  { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 18, marginTop: 10, minHeight: 40 },
-  whatsappSendText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#ffffff' },
+  whatsappSendText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7' },
   tipsCard:      { borderRadius: 16, overflow: 'hidden' },
   tipRow:        { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14 },
   tipIcon:       { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },

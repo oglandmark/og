@@ -230,7 +230,7 @@ export default function MessagesScreen() {
               )}
               <View style={[styles.bubble, m.fromMe ? { backgroundColor: colors.action } : { backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1 }]}>
                 <Text style={[styles.bubbleText, { color: m.fromMe ? colors.actionForeground : colors.foreground }]}>{m.text}</Text>
-                <Text style={[styles.bubbleTime, { color: m.fromMe ? colors.actionForeground + 'aa' : colors.mutedForeground }]}>{m.time}</Text>
+                <Text style={[styles.bubbleTime, { color: m.fromMe ? colors.actionForeground : colors.mutedForeground }]}>{m.time}</Text>
               </View>
             </View>
           )}

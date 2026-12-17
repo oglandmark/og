@@ -101,7 +101,7 @@ const sh = StyleSheet.create({
 function StatusBadge({ status }: { status: Inquiry['status'] }) {
   const map: Record<Inquiry['status'], { label: string; bg: string; fg: string }> = {
     sent:    { label: 'Inquiry Sent',    bg: brandColors.light.teal + '15', fg: brandColors.light.teal },
-    replied: { label: 'Agent Replied',   bg: '#D6A33A18', fg: '#8A641F' },
+    replied: { label: 'Agent Replied',   bg: '#D6A33A18', fg: '#3399FF' },
     closed:  { label: 'Closed',          bg: '#64748b15', fg: '#64748b' },
   };
   const cfg = map[status];
@@ -187,7 +187,7 @@ function InquiriesModal({
                   {/* Agent reply */}
                   {inq.reply && (
                     <>
-                      <Text style={[im.msgLabel, { color: '#8A641F' }, { marginTop: 10 }]}>AGENT REPLY</Text>
+                      <Text style={[im.msgLabel, { color: '#3399FF' }, { marginTop: 10 }]}>AGENT REPLY</Text>
                       <View style={[im.msgBubble, { backgroundColor: '#D6A33A12', borderColor: '#D6A33A22' }]}>
                         <Text style={[im.msgText, { color: colors.foreground }]}>{inq.reply}</Text>
                         <Text style={[im.replyAgent, { color: colors.mutedForeground }]}>— {inq.agentName}</Text>
@@ -474,7 +474,7 @@ type MyVisitEntry = {
 function visitStatusCfg(status: string): { label: string; bg: string; fg: string; icon: keyof typeof Feather.glyphMap } {
   switch (status) {
     case 'Confirmed':   return { label: 'Confirmed',   bg: brandColors.light.teal + '15', fg: brandColors.light.teal, icon: 'check-circle' };
-    case 'Rescheduled': return { label: 'Rescheduled', bg: '#D6A33A20', fg: '#8A641F', icon: 'refresh-cw' };
+    case 'Rescheduled': return { label: 'Rescheduled', bg: '#D6A33A20', fg: '#3399FF', icon: 'refresh-cw' };
     case 'Completed':   return { label: 'Completed',   bg: '#00336615', fg: '#003366', icon: 'check' };
     case 'Cancelled':   return { label: 'Cancelled',   bg: '#dc262615', fg: '#dc2626', icon: 'x-circle' };
     default:            return { label: 'Requested',   bg: brandColors.light.gold + '15', fg: brandColors.light.action, icon: 'clock' };
@@ -1456,7 +1456,7 @@ export default function ProfileScreen() {
                 onPress={() => setInquiriesOpen(true)} colors={colors} iconColor={colors.action} />
               <RowLink icon="calendar" label="Scheduled Visits"
                 sublabel={`${myVisits.length} visit${myVisits.length !== 1 ? 's' : ''} booked`}
-                onPress={() => setVisitsOpen(true)} colors={colors} iconColor="#8A641F" />
+                onPress={() => setVisitsOpen(true)} colors={colors} iconColor="#3399FF" />
               <RowLink icon="tool" label="Tools & Calculators"
                 sublabel="Area calc · Price estimator · ROI"
                 onPress={() => router.push('/tools' as any)} colors={colors} iconColor={colors.action} />

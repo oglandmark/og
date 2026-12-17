@@ -114,9 +114,9 @@ export default function AdminBannersScreen() {
           hitSlop={10}
           style={[styles.headerButton, glassControlStyle(colors, 'secondary')]}
         >
-          <Feather name="arrow-left" size={20} color={colors.actionForeground} />
+          <Feather name="arrow-left" size={20} color={colors.primaryForeground} />
         </Pressable>
-        <Text style={[styles.headerTitle, { color: colors.actionForeground }]}>Mobile Home Banners</Text>
+        <Text style={[styles.headerTitle, { color: colors.primaryForeground }]}>Mobile Home Banners</Text>
         <View style={{ width: 24 }} />
       </View>
 

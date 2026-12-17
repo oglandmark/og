@@ -30,7 +30,7 @@ export function PropertyDemoBadge({
       ]}
     >
       <View style={[styles.dot, { backgroundColor: colors.gold }]} />
-      <Text style={[styles.text, compact && styles.compactText, { color: colors.actionForeground }]}>
+      <Text style={[styles.text, compact && styles.compactText, { color: colors.primaryForeground }]}>
         DEMO
       </Text>
     </View>

@@ -570,7 +570,7 @@ const iq = StyleSheet.create({
   agentName:       { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   agentTitle:      { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 1 },
   verifiedBadge:   { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 5 },
-  verifiedText:    { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#8A641F' },
+  verifiedText:    { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#3399FF' },
   fieldLabel:      { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1, marginBottom: 8 },
   inputSingle:     { borderWidth: 1, borderRadius: 12, paddingHorizontal: 13, paddingVertical: 11, fontFamily: 'Inter_400Regular', fontSize: 13, marginBottom: 14 },
   input:           { borderWidth: 1, borderRadius: 14, padding: 13, fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 20, minHeight: 80, textAlignVertical: 'top', marginBottom: 14 },

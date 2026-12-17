@@ -121,7 +121,7 @@ function PromisePoint({
             {iconShapes}
           </Svg>
         </Animated.View>
-        <Text style={[styles.pointLabel, { color: colors.actionForeground }]}>
+        <Text style={[styles.pointLabel, { color: colors.primaryForeground }]}>
           {point.label}
         </Text>
       </View>
@@ -238,7 +238,7 @@ export function PromiseSection({ onExplore }: { onExplore: () => void }) {
             <Text style={[styles.eyebrow, { color: colors.splashMint }]}>
               THE OG LANDMARK PROMISE
             </Text>
-            <Text style={[styles.title, { color: colors.actionForeground }]}>
+            <Text style={[styles.title, { color: colors.primaryForeground }]}>
               Property decisions{'\n'}made with{'\n'}
               <Text style={[styles.confidence, { color: colors.splashGold }]}>confidence.</Text>
             </Text>

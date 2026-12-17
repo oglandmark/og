@@ -239,8 +239,8 @@ export default function ForgotPasswordScreen() {
               {loading
                 ? <Text style={[st.btnText, { color: colors.mutedForeground }]}>Sending…</Text>
                 : <>
-                    <Text style={[st.btnText, { color: colors.actionForeground }]}>Send Verification Code</Text>
-                    <Feather name="send" size={16} color={colors.actionForeground} />
+                    <Text style={[st.btnText, { color: colors.primaryForeground }]}>Send Verification Code</Text>
+                    <Feather name="send" size={16} color={colors.primaryForeground} />
                   </>}
             </AnimatedPressable>
 
@@ -397,8 +397,8 @@ export default function ForgotPasswordScreen() {
               {loading
                 ? <Text style={[st.btnText, { color: colors.mutedForeground }]}>Updating…</Text>
                 : <>
-                    <Text style={[st.btnText, { color: colors.actionForeground }]}>Reset Password</Text>
-                    <Feather name="unlock" size={16} color={colors.actionForeground} />
+                    <Text style={[st.btnText, { color: colors.primaryForeground }]}>Reset Password</Text>
+                    <Feather name="unlock" size={16} color={colors.primaryForeground} />
                   </>}
             </AnimatedPressable>
           </AnimatedReveal>

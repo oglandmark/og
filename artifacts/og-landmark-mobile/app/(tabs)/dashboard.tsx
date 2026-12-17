@@ -31,7 +31,7 @@ const LEAD_STATUS_MAP: Record<string, { label: string; color: string }> = {
   new:        { label: 'New',       color: brandColors.light.teal },
   contacted:  { label: 'Contacted', color: '#001F3F' },
   interested: { label: 'Interested',color: brandColors.light.action },
-  viewing:    { label: 'Viewing',   color: '#8A641F' },
+  viewing:    { label: 'Viewing',   color: '#3399FF' },
   closed:     { label: 'Closed',   color: '#888888' },
 };
 
@@ -422,7 +422,7 @@ export default function DashboardScreen() {
     { key: 'totalViews', label: agentPortal?.statLabels?.totalViews || tr('totalViews'), value: String(totalViews), icon: 'eye' as const, color: colors.teal, route: '/settings/analytics' },
     { key: 'newLeads', label: agentPortal?.statLabels?.newLeads || tr('newLeads'), value: String(newLeadsCount), icon: 'users' as const, color: colors.action, route: '/(tabs)/leads' },
     { key: 'totalLeads', label: agentPortal?.statLabels?.totalLeads || agentPortal?.totalLeadsLabel || 'Total Leads', value: String(totalLeadsCount), icon: 'user-check' as const, color: colors.teal, route: '/(tabs)/leads' },
-    { key: 'todayVisits', label: agentPortal?.statLabels?.todayVisits || agentPortal?.todayVisitsLabel || "Today's Visits", value: String(todayVisits), icon: 'calendar' as const, color: '#8A641F', route: '/agent/visits' },
+    { key: 'todayVisits', label: agentPortal?.statLabels?.todayVisits || agentPortal?.todayVisitsLabel || "Today's Visits", value: String(todayVisits), icon: 'calendar' as const, color: '#3399FF', route: '/agent/visits' },
     { key: 'upcomingVisits', label: agentPortal?.statLabels?.upcomingVisits || agentPortal?.upcomingVisitsLabel || 'Upcoming Visits', value: String(upcomingVisits), icon: 'clock' as const, color: '#b94b42', route: '/agent/visits' },
   ].filter((card) => agentPortal?.statVisibility?.[card.key] !== false);
   const agentActions = [

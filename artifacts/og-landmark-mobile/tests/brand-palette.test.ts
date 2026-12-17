@@ -103,7 +103,7 @@ test('mobile theme uses navy, white and gold brand roles', () => {
       colors.light.primaryActionForeground,
       colors.light.gold,
     ],
-    ['#001F3F', '#001F3F', '#8A641F', '#D6A33A', '#001F3F', '#D6A33A'],
+    ['#001F3F', '#001F3F', '#3399FF', '#D6A33A', '#001F3F', '#D6A33A'],
   );
 });
 
@@ -157,10 +157,10 @@ test('all mobile UI files with Pressable actions use the shared glass helper', (
   }
 });
 
-test('gold brand roles and semantic destructive states stay distinct', () => {
-  assert.equal(colors.light.action, '#8A641F');
-  assert.equal(colors.light.teal, '#8A641F');
-  assert.equal(colors.light.selectionBorder, '#8A641F');
+test('blue accent roles and semantic status colors stay distinct', () => {
+  assert.equal(colors.light.action, '#3399FF');
+  assert.equal(colors.light.teal, '#3399FF');
+  assert.equal(colors.light.selectionBorder, '#3399FF');
   assert.equal(colors.light.destructive, '#b94b42');
   assert.equal(colors.light.success, '#0F766E');
   assert.equal(colors.light.warning, '#b9822b');

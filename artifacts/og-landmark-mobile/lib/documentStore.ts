@@ -39,7 +39,7 @@ export function docTypeColor(type: DocType): { bg: string; text: string; icon: s
     case 'NOC':            return { bg: brandColors.light.selectionBackground, text: brandColors.light.action, icon: 'shield' };
     case 'Layout Plan':    return { bg: '#00336618', text: '#003366', icon: 'map' };
     case 'Title Deed':     return { bg: brandColors.light.gold + '18', text: brandColors.light.goldForeground, icon: 'award' };
-    case 'Registration':   return { bg: '#D6A33A18', text: '#8A641F', icon: 'file-text' };
+    case 'Registration':   return { bg: '#D6A33A18', text: '#3399FF', icon: 'file-text' };
     case 'NTN Certificate':return { bg: '#D6A33A20', text: '#003366', icon: 'credit-card' };
     case 'ID Card':        return { bg: '#059669' + '18', text: '#059669', icon: 'user' };
     case 'Other':          return { bg: '#6b728018', text: '#6b7280', icon: 'paperclip' };

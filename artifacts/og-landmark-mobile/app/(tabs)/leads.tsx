@@ -28,7 +28,7 @@ const statusConfig: Record<LeadStatus, { color: string; label: string }> = {
   new:        { color: '#059669', label: 'New' },
   contacted:  { color: '#001F3F', label: 'Contacted' },
   interested: { color: brandColors.light.action, label: 'Interested' },
-  viewing:    { color: '#8A641F', label: 'Viewing' },
+  viewing:    { color: '#3399FF', label: 'Viewing' },
   closed:     { color: '#6b7280', label: 'Closed' },
 };
 const ALL_STATUSES: LeadStatus[] = ['new', 'contacted', 'interested', 'viewing', 'closed'];

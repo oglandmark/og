@@ -319,7 +319,7 @@ export default function HomeCategoryBannerCarousel({
                 shouldAdvance={autoplayMode === 'video-end'}
                 onFinished={advanceToNextSlide}
                 loadingBackgroundColor={colors.actionGlassStrong}
-                loadingIndicatorColor={colors.actionForeground}
+                loadingIndicatorColor={colors.primaryForeground}
               />
             ) : (
               <Image
@@ -359,7 +359,7 @@ export default function HomeCategoryBannerCarousel({
                     },
                   ]}
                 >
-                  <Text style={[styles.countText, { color: colors.actionForeground }]}>
+                  <Text style={[styles.countText, { color: colors.primaryForeground }]}>
                     {String(logicalIndex + 1).padStart(2, '0')}
                     <Text style={[styles.countDivider, { color: colors.glassOverlay }]}>
                       {' / '}
@@ -375,7 +375,7 @@ export default function HomeCategoryBannerCarousel({
                   style={[
                     styles.title,
                     {
-                      color: colors.actionForeground,
+                      color: colors.primaryForeground,
                       textShadowColor: colors.shadow,
                     },
                   ]}

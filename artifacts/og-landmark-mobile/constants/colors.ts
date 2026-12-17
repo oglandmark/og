@@ -33,23 +33,23 @@ const colors = {
     mapGlassPanel: 'rgba(244, 248, 252, 0.94)',
     mapGlassPanelBorder: 'rgba(214, 163, 58, 0.20)',
 
-    // Brand hierarchy: deep navy structure, accessible gold actions and highlights.
+    // Brand hierarchy: deep navy structure with gold and blue accents.
     primary: '#001F3F',
     primaryForeground: '#FFFFFF',
 
-    action: '#8A641F',
+    action: '#3399FF',
     actionDeep: '#001F3F',
-    actionSoft: '#8A641F',
-    actionForeground: '#FFFFFF',
-    actionPressed: '#6D4E18',
+    actionSoft: '#3399FF',
+    actionForeground: '#001F3F',
+    actionPressed: '#3399FF',
     primaryAction: '#D6A33A',
     primaryActionForeground: '#001F3F',
     gold: '#D6A33A',
     goldForeground: '#001F3F',
     goldGlass: '#D6A33AB8',
-    goldGlassBorder: '#8A641F',
-    teal: '#8A641F',
-    tealForeground: '#FFFFFF',
+    goldGlassBorder: '#3399FF',
+    teal: '#3399FF',
+    tealForeground: '#001F3F',
     tealSoft: '#F6EDDA',
     actionGlass: '#001F3FE6',
     actionGlassStrong: '#001F3FF2',
@@ -71,19 +71,19 @@ const colors = {
     authMuted: '#5B5A54',
     authGoldText: '#001F3F',
     authGoldHighlight: '#D6A33A',
-    authGoldShadow: '#8A641F',
+    authGoldShadow: '#3399FF',
 
     // Editorial surfaces used for quiet hierarchy and premium depth
     surfaceRaised: '#FFFFFF',
     surfaceTint: '#F7F2E5',
     surfaceDeep: '#001F3F',
     shadow: '#001F3F',
-    focusRing: '#8A641F',
+    focusRing: '#3399FF',
 
     // Gold selected-state treatment with dark text for accessible contrast.
     selectionBackground: '#F6EDDA',
     selectionTint: '#F6EDDA',
-    selectionBorder: '#8A641F',
+    selectionBorder: '#3399FF',
     selectionForeground: '#001F3F',
 
     // Secondary / less-emphasis interactive surfaces

@@ -65,9 +65,9 @@ export default function AdminReportsScreen() {
           hitSlop={10}
           style={[styles.headerBack, glassControlStyle(colors, 'secondary')]}
         >
-          <Feather name="arrow-left" size={20} color={colors.actionForeground} />
+          <Feather name="arrow-left" size={20} color={colors.primaryForeground} />
         </Pressable>
-        <Text style={[styles.headerTitle, { color: colors.actionForeground }]}>Property Reports</Text>
+        <Text style={[styles.headerTitle, { color: colors.primaryForeground }]}>Property Reports</Text>
         <View style={{ width: 24 }} />
       </View>
 
@@ -143,8 +143,8 @@ export default function AdminReportsScreen() {
                       onPress={() => { void resolveReport(report, 'Resolved'); }}
                        style={[styles.actionButton, glassControlStyle(colors, 'success')]}
                     >
-                      <Feather name="check" size={15} color={colors.actionForeground} />
-                      <Text style={{ color: colors.actionForeground, fontFamily: 'Inter_600SemiBold' }}>Resolve</Text>
+                      <Feather name="check" size={15} color={colors.successForeground} />
+                      <Text style={{ color: colors.successForeground, fontFamily: 'Inter_600SemiBold' }}>Resolve</Text>
                     </Pressable>
                     <Pressable
                       accessibilityRole="button"

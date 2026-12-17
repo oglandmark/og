@@ -194,8 +194,9 @@ test('shared OG and roof mark loops after five focused seconds, including with i
   assert.doesNotMatch(sharedLogo, /markPulse|scale: 1 \+ markPulse/);
 });
 
-test('Home brand mark shows the full OG Landmark wordmark', () => {
-  assert.match(homeScreen, /<BrandMark showName compact \/>/);
+test('Home uses the animated OG mark in its message card without the top wordmark', () => {
+  assert.doesNotMatch(homeScreen, /<BrandMark showName compact \/>/);
+  assert.match(homeScreen, /<BrandMark showName=\{false\} size="hero" animateOnWeb focused=\{isFocused\} \/>/);
   assert.match(brandMark, /accessibilityLabel="OG Landmark"/);
   assert.match(brandMark, /OG Landmark\s*<\/NativeText>/);
   assert.match(brandMark, /numberOfLines=\{1\}/);

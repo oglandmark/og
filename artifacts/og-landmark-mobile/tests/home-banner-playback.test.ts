@@ -18,12 +18,13 @@ const homeScreen = readFileSync(
   'utf8',
 );
 
-test('Home uses a static OG logo card with text changing every seven seconds', () => {
+test('Home animates the OG mark inside the message card while text changes every seven seconds', () => {
   assert.doesNotMatch(homeScreen, /HomeCategoryBannerCarousel|getBanners\(/);
   assert.match(homeScreen, /HOME_BRAND_MESSAGE_INTERVAL_MS = 7_000/);
   assert.match(homeScreen, /setInterval\([\s\S]*?HOME_BRAND_MESSAGE_INTERVAL_MS/);
   assert.match(homeScreen, /home-brand-message-card/);
-  assert.match(homeScreen, /og-landmark-brand-mark-color\.png/);
+  assert.doesNotMatch(homeScreen, /og-landmark-brand-mark-color\.png/);
+  assert.match(homeScreen, /<BrandMark showName=\{false\} size="hero" animateOnWeb focused=\{isFocused\} \/>/);
   assert.match(homeScreen, /entering=\{FadeInDown\.duration\(360\)\}/);
   assert.match(homeScreen, /exiting=\{FadeOutUp\.duration\(220\)\}/);
   assert.match(homeScreen, /testID="home-brand-card-backdrop"[\s\S]*?<HomeBrandMessageCard isFocused=\{tabFocused\} \/>[\s\S]*?testID="home-property-category-shortcuts"/);

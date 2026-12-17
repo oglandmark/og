@@ -1432,12 +1432,7 @@ function HomeBrandMessageCard({ isFocused }: { isFocused: boolean }) {
         </View>
       </View>
       <View style={s.brandMessageLogoWrap}>
-        <ExpoImage
-          source={require('@/assets/images/og-landmark-brand-mark-color.png')}
-          contentFit="contain"
-          accessibilityLabel="OG Landmark logo"
-          style={s.brandMessageLogo}
-        />
+        <BrandMark showName={false} size="hero" animateOnWeb focused={isFocused} />
       </View>
     </View>
   );
@@ -1767,7 +1762,6 @@ export default function HomeScreen() {
           >
             <Feather name="menu" size={21} color={colors.action} />
           </Pressable>
-          <BrandMark showName compact />
           <NotificationBell compact />
         </View>
 
@@ -2141,7 +2135,6 @@ const s = StyleSheet.create({
   brandMessageTitle: { fontFamily: 'Inter_700Bold', fontSize: 18, lineHeight: 22, letterSpacing: -0.25 },
   brandMessageSubtitle: { marginTop: 7, fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16 },
   brandMessageLogoWrap: { width: 136, height: 128, alignItems: 'center', justifyContent: 'center', marginRight: 7 },
-  brandMessageLogo: { width: 140, height: 112 },
 
   // Section headers
   sectionHeader:    { paddingHorizontal: 18, paddingTop: 36, paddingBottom: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },

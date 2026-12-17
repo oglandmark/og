@@ -25,6 +25,12 @@ const legacySplashBackground =
   '<radialGradient id="bg" cx=".5" cy=".36" r=".8"><stop offset="0" stop-color="#0047AB"/><stop offset=".5" stop-color="#003366"/><stop offset="1" stop-color="#001F3F"/></radialGradient>';
 const creamSplashBackground =
   '<radialGradient id="bg" cx=".5" cy=".36" r=".8"><stop offset="0" stop-color="#FFFDF7"/><stop offset=".5" stop-color="#F7F2E5"/><stop offset="1" stop-color="#F7F2E5"/></radialGradient>';
+const legacyLogoGradient =
+  '<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="198" y2="0"><stop offset="0" stop-color="#19C3B1"/><stop offset=".5" stop-color="#7FE0D4"/><stop offset="1" stop-color="#C9A55C"/></linearGradient>';
+const navyLogoGradient =
+  '<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="198" y2="0"><stop offset="0" stop-color="#001F3F"/><stop offset=".5" stop-color="#001F3F"/><stop offset="1" stop-color="#001F3F"/></linearGradient>';
+const legacyLogoWordmark = "wmT('wm','#C9A55C','#FFFFFF')";
+const navyLogoWordmark = "wmT('wm','#001F3F','#001F3F')";
 
 export function resolveSplashAssetUri(uri: string, origin: string): string {
   const asset = new URL(uri, origin);
@@ -52,13 +58,18 @@ export function prepareSplashHtml(source: string): string {
     !source.includes(buildStart) ||
     !source.includes(defaultParticleMarkup) ||
     !source.includes(dynamicParticleRadius) ||
-    (!source.includes(legacySplashBackground) && !source.includes(creamSplashBackground))
+    (!source.includes(legacySplashBackground) && !source.includes(creamSplashBackground)) ||
+    (!source.includes(legacyLogoGradient) && !source.includes(navyLogoGradient))
   ) {
     throw new Error('Splash reference changed; update the splash adapter.');
   }
 
   return source
     .replace(legacySplashBackground, creamSplashBackground)
+    .replace(legacyLogoGradient, navyLogoGradient)
+    .replace('stroke="#C9A55C"/></g></g>', 'stroke="#001F3F"/></g></g>')
+    .replace('stroke="#C9A55C" stroke-width="12"/></g>', 'stroke="#001F3F" stroke-width="12"/></g>')
+    .replace(legacyLogoWordmark, navyLogoWordmark)
     .replaceAll('#9FB3CC', '#001F3F')
     .replace(controlPanelMarkup, '')
     .replace(audioElementMarkup, '')

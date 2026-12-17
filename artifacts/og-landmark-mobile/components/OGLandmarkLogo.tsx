@@ -1,4 +1,4 @@
-/** OG Landmark roof-and-OG brand mark in teal and landmark gold. */
+/** Monochrome navy OG Landmark roof-and-OG brand mark. */
 import React, { useCallback, useEffect } from 'react';
 import { Defs, G, LinearGradient, Path, Stop, Svg } from 'react-native-svg';
 import { useFocusEffect } from 'expo-router';
@@ -122,6 +122,7 @@ export function OGLandmarkLogo({
   const markStroke = inverse
     ? colors.splashWhite
     : `url(#${gradientId})`;
+  const logoColor = inverse ? colors.splashWhite : colors.action;
 
   return (
     <Svg
@@ -140,9 +141,9 @@ export function OGLandmarkLogo({
           y2="0"
           gradientUnits="userSpaceOnUse"
         >
-          <Stop offset="0" stopColor={inverse ? colors.splashWhite : colors.splashTeal} />
-          <Stop offset="0.5" stopColor={inverse ? colors.splashWhite : colors.splashMint} />
-          <Stop offset="1" stopColor={inverse ? colors.splashWhite : colors.splashGold} />
+          <Stop offset="0" stopColor={logoColor} />
+          <Stop offset="0.5" stopColor={logoColor} />
+          <Stop offset="1" stopColor={logoColor} />
         </LinearGradient>
       </Defs>
 
@@ -172,7 +173,7 @@ export function OGLandmarkLogo({
         <AnimatedPath
           d={ROOF_PATH}
           fill="none"
-          stroke={colors.splashGold}
+          stroke={logoColor}
           strokeWidth={14}
           strokeOpacity={0.2}
           strokeLinecap="round"
@@ -206,7 +207,7 @@ export function OGLandmarkLogo({
         <AnimatedPath
           d={ROOF_PATH}
           fill="none"
-          stroke={colors.splashGold}
+          stroke={logoColor}
           strokeWidth={12}
           strokeLinecap="round"
           strokeLinejoin="round"

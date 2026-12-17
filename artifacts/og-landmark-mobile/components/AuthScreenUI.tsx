@@ -64,7 +64,7 @@ export function AuthScreenFrame({
       <View style={[styles.brand, { top: brandTop }]}>
         <OGLandmarkLogo size={42} animateOnWeb />
         <Text style={styles.wordmark}>
-          <Text style={{ color: colors.splashGold, fontFamily: 'Inter_700Bold' }}>OG</Text>
+          <Text style={{ color: colors.action, fontFamily: 'Inter_700Bold' }}>OG</Text>
           <Text style={{ color: colors.foreground, fontFamily: 'Inter_600SemiBold' }}> LANDMARK</Text>
         </Text>
       </View>

@@ -45,7 +45,7 @@ export function BrandMark({
           >
             OG Landmark
           </NativeText>
-          <Text style={[styles.subtitle, { color: inverse ? colors.gold : colors.action }, size === 'hero' && styles.heroSubtitle]}>REAL ESTATE</Text>
+          <Text style={[styles.subtitle, { color: inverse ? colors.background : colors.action }, size === 'hero' && styles.heroSubtitle]}>REAL ESTATE</Text>
         </View>
       )}
     </View>

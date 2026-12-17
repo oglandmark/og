@@ -139,19 +139,31 @@ test('startup splash uses the supplied HTML scene and its complete animation tim
   assert.match(colorTokens, /splashGold: '#D6A33A'/);
 });
 
-test('startup splash uses a cream scene palette while preserving the official logo artwork', () => {
+test('startup splash uses cream and a monochrome navy logo', () => {
   const preparedHtml = prepareSplashHtml(splashReference);
+  const preparedLogo = preparedHtml.slice(
+    preparedHtml.indexOf('<g id="logo"'),
+    preparedHtml.indexOf('<rect id="fl"'),
+  );
 
   assert.ok(preparedHtml.includes(
     '<radialGradient id="bg" cx=".5" cy=".36" r=".8"><stop offset="0" stop-color="#FFFDF7"/><stop offset=".5" stop-color="#F7F2E5"/><stop offset="1" stop-color="#F7F2E5"/></radialGradient>',
   ));
   assert.ok(preparedHtml.includes('fill="#001F3F">REAL ESTATE</text>'));
   assert.ok(preparedHtml.includes(
-    '<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="198" y2="0"><stop offset="0" stop-color="#19C3B1"/><stop offset=".5" stop-color="#7FE0D4"/><stop offset="1" stop-color="#C9A55C"/></linearGradient>',
+    '<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="198" y2="0"><stop offset="0" stop-color="#001F3F"/><stop offset=".5" stop-color="#001F3F"/><stop offset="1" stop-color="#001F3F"/></linearGradient>',
   ));
+  assert.ok(preparedHtml.includes("wmT('wm','#001F3F','#001F3F')"));
+  assert.ok(preparedHtml.includes('stroke="#001F3F" stroke-width="12"/></g>'));
+  assert.doesNotMatch(preparedLogo, /#C9A55C|#19C3B1|#7FE0D4/);
   assert.ok(preparedHtml.includes(
     '<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBD39B"/><stop offset=".55" stop-color="#C9A55C"/><stop offset="1" stop-color="#A68038"/></linearGradient>',
   ));
+});
+
+test('shared app logo is navy on light surfaces and white-inverse on dark surfaces', () => {
+  assert.match(sharedLogo, /const logoColor = inverse \? colors\.splashWhite : colors\.action/);
+  assert.doesNotMatch(sharedLogo, /colors\.splashGold|colors\.splashTeal|colors\.splashMint/);
 });
 
 test('startup splash plays once and holds its final frame instead of restarting', () => {

@@ -292,10 +292,22 @@ export default function HomeCategoryBannerCarousel({
           <View
             key={isLoopClone ? `${slide.id}-loop-clone` : slide.id}
             style={[
+              styles.cardShadow,
+              {
+                width: carouselWidth,
+                height: slideHeight,
+                borderRadius: colors.radii?.xl ?? 22,
+                backgroundColor: colors.card,
+                shadowColor: colors.shadow,
+              },
+            ]}
+          >
+          <View
+            style={[
               styles.slide,
               {
-                 width: carouselWidth,
-                 height: slideHeight,
+                width: '100%',
+                height: '100%',
                 borderColor: colors.glassBorder,
                 borderRadius: colors.radii?.xl ?? 22,
               },
@@ -305,7 +317,7 @@ export default function HomeCategoryBannerCarousel({
             importantForAccessibility={
               isLoopClone ? 'no-hide-descendants' : 'auto'
             }
-                testID={`home-category-slide-${logicalIndex + 1}${loopCloneSuffix}`}
+            testID={`home-category-slide-${logicalIndex + 1}${loopCloneSuffix}`}
           >
             <NavyGradientSurface
               pointerEvents="none"
@@ -337,7 +349,7 @@ export default function HomeCategoryBannerCarousel({
               locations={[0, 0.42, 1]}
               start={{ x: 0.5, y: 0 }}
               end={{ x: 0.5, y: 1 }}
-              style={[styles.bottomGradient, { height: Math.round(slideHeight * 0.7) }]}
+              style={[styles.bottomGradient, { height: Math.round(slideHeight * 0.6) }]}
               pointerEvents="none"
             />
             {showBannerCopy ? (
@@ -375,6 +387,7 @@ export default function HomeCategoryBannerCarousel({
                 </Text>
               </View>
             ) : null}
+          </View>
           </View>
           );
         })}
@@ -430,7 +443,7 @@ const styles = StyleSheet.create({
   },
   scroller: {
     width: '100%',
-    overflow: 'hidden',
+    overflow: 'visible',
   },
   scrollerContent: {
     alignItems: 'stretch',
@@ -438,6 +451,12 @@ const styles = StyleSheet.create({
   slide: {
     overflow: 'hidden',
     borderWidth: StyleSheet.hairlineWidth,
+  },
+  cardShadow: {
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.14,
+    shadowRadius: 7,
+    elevation: 2,
   },
   videoLoadingOverlay: {
     ...StyleSheet.absoluteFill,
@@ -485,7 +504,7 @@ const styles = StyleSheet.create({
   },
   title: {
     maxWidth: '100%',
-    fontFamily: 'PlayfairDisplay_700Bold',
+    fontFamily: 'Inter_700Bold',
     fontSize: 25,
     lineHeight: 30,
     letterSpacing: -0.35,

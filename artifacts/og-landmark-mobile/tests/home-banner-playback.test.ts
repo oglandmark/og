@@ -70,11 +70,15 @@ test('banner uses a rounded photo-card treatment with readable left-aligned over
   assert.match(bannerCarousel, /borderRadius:\s*colors\.radii\?\.xl/);
   assert.match(bannerCarousel, /colors=\{\['transparent',\s*colors\.actionGlassSoft,\s*colors\.actionGlass\]\}/);
   assert.match(bannerCarousel, /start=\{\{ x:\s*0\.5,\s*y:\s*0 \}\}[\s\S]*?end=\{\{ x:\s*0\.5,\s*y:\s*1 \}\}/);
-  assert.match(bannerCarousel, /styles\.bottomGradient[\s\S]*?height:\s*Math\.round\(slideHeight \* 0\.7\)/);
+  assert.match(bannerCarousel, /styles\.bottomGradient[\s\S]*?height:\s*Math\.round\(slideHeight \* 0\.6\)/);
   assert.match(bannerCarousel, /bottomGradient:\s*\{[\s\S]*?bottom:\s*0,[\s\S]*?left:\s*0/);
   assert.match(bannerCarousel, /styles\.copy[\s\S]*?styles\.eyebrowGroup[\s\S]*?styles\.title[\s\S]*?styles\.subtitle/);
   assert.match(bannerCarousel, /copy:\s*\{[\s\S]*?left:\s*18,[\s\S]*?right:\s*18,[\s\S]*?bottom:\s*16,[\s\S]*?alignItems:\s*'flex-start'/);
   assert.doesNotMatch(bannerCarousel, /textShadowRadius:\s*(?:[3-9]|\d{2,})/);
+  assert.match(bannerCarousel, /styles\.cardShadow[\s\S]*?shadowColor:\s*colors\.shadow/);
+  assert.match(bannerCarousel, /cardShadow:\s*\{[\s\S]*?shadowOpacity:\s*0\.14,[\s\S]*?shadowRadius:\s*7,[\s\S]*?elevation:\s*2/);
+  assert.match(bannerCarousel, /slide:\s*\{[\s\S]*?overflow:\s*'hidden'/);
+  assert.match(bannerCarousel, /fontFamily:\s*'Inter_700Bold'/);
   assert.match(bannerCarousel, /numberOfLines=\{2\}/);
 });
 

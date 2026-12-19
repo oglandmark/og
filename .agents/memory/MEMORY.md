@@ -27,7 +27,7 @@
 - [Mobile preview verification](mobile-preview-verification.md) — splash-only screenshots do not verify app content; inspect the live feed and report visual-check limits.
 - [Native splash provider order](native-splash-provider-order.md) — native-only startup overlays must render inside every context provider they consume; web previews may hide this class of crash.
 - [Color-only native splash](native-splash-color-only.md) — keep the native pre-JS splash logo-free; Android still needs transparent splash drawables for resource linking.
-- [Expo startup hydration](expo-startup-hydration.md) — show fallback immediately and wait for one full splash cycle plus auth and route readiness.
+- [Expo startup hydration](expo-startup-hydration.md) — keep static splash for six seconds, wait for bounded auth/navigation readiness, then open Home without first-launch onboarding.
 - [Android video compositing](android-video-compositing.md) — stacked Expo video surfaces can blank sibling content; use texture views and mount only the active banner video.
 - [Expo video player cleanup](expo-video-player-cleanup.md) — let `useVideoPlayer` release automatically; don't pause after unmount because the native object may already be gone.
 - [GitHub connector write fallback](github-connector-write-fallback.md) — use Git data API on write blocks; stage large Base64 batches to disk and verify hashes.

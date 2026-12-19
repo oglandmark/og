@@ -11,16 +11,16 @@ Native startup must not depend indefinitely on the API session check. Restore a 
 
 ## Startup screen
 
-Keep the JavaScript animated splash visible for one complete, non-repeating 7-second HTML cycle after its WebView or iframe reports ready, and until auth and navigation are ready. Keep the HTML timeline paused until the native launch screen is hidden, then start the HTML animation and React's 7-second visibility timer together. Show no spinner or interim loading UI. Hold the final frame if readiness is delayed, and bound onboarding-storage reads so they cannot keep the overlay open indefinitely. Keep the native launch screen color-only until the animation is ready.
+Keep the static, silent JavaScript splash visible for six seconds after its layout and logo are ready, and until auth and navigation are ready. Show no spinner or interim loading UI. Keep auth hydration bounded so a slow API cannot leave the splash visible indefinitely.
 
-**Why:** The user requested a 7-second animation that begins within 50 ms, with no loading screen before it. The HTML timeline previously wrapped back to its start while readiness gates were unresolved, the asset-loading fallback exposed a spinner before the animation, and native WebView autoplay could consume the first frames behind the static launch screen.
+**Why:** The user later replaced the animated splash request with a six-second static splash and direct Home entry.
 
-**How to apply:** Preload the HTML as the startup module is evaluated; start the HTML timeline only after hiding the native launch screen, then start the duration timer; clamp the HTML timeline at its end; keep auth and navigation hydration bounded; omit visible loading indicators. Resolve web asset URLs through the active Expo preview origin.
+**How to apply:** Start the six-second visibility timer after the splash assets are ready, but do not remove the overlay until auth and navigation are also ready. Preserve the color-only native launch screen and show no interim loading indicator.
 
 ## First-install onboarding
 
-On a fresh install, show three introduction screens—Homes, Commercial, and Agriculture Land—after the complete animated splash. Mark onboarding complete when the user finishes or skips it. On later launches, keep the splash and go directly to Home.
+Skip onboarding during startup and open Home after the splash, including on a fresh install. Keep the onboarding screen only if it is needed for a future explicit route.
 
-**Why:** The user confirmed this exact first-install-only sequence on October 20, 2026.
+**Why:** On December 19, 2026, the user asked to open Home directly after the six-second splash.
 
-**How to apply:** Keep onboarding completion separate from authentication state so logging out does not show the introduction again.
+**How to apply:** Do not make startup routing depend on whether onboarding was previously completed.

@@ -19,12 +19,13 @@ function contrastRatio(foreground: string, background: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-test('first launch routes through onboarding after the static startup screen is ready', () => {
+test('first launch skips onboarding and opens Home after the six-second static splash', () => {
   assert.match(layout, /splashReady/);
   assert.match(layout, /onSplashReady=\{handleSplashReady\}/);
-  assert.doesNotMatch(layout, /STARTUP_SPLASH_ANIMATION_DURATION_MS|splashDurationTimer/);
-  assert.match(layout, /getOnboardingCompletion\(\)/);
-  assert.match(layout, /router\.replace\('\/onboarding'\)/);
+  assert.match(layout, /STARTUP_SPLASH_DURATION_MS = 6_000/);
+  assert.match(layout, /splashDurationElapsed/);
+  assert.match(layout, /router\.replace\('\/\(tabs\)'\)/);
+  assert.doesNotMatch(layout, /getOnboardingCompletion\(\)|router\.replace\('\/onboarding'\)/);
   assert.match(onboarding, /key: 'homes'/);
   assert.match(onboarding, /key: 'commercial'/);
   assert.match(onboarding, /key: 'agriculture'/);
@@ -63,18 +64,16 @@ test('onboarding sizes to the available safe-area viewport and keeps controls ou
   assert.match(onboarding, /width: '100%',\s*flexShrink: 1/);
 });
 
-test('skip or completion persists onboarding so later launches go to Home', () => {
+test('legacy onboarding controls still complete and route back to Home', () => {
   assert.match(onboarding, /markOnboardingComplete\(\)/);
   assert.match(onboarding, /completeOnboarding/);
   assert.match(storage, /AsyncStorage\.setItem\(ONBOARDING_COMPLETED_KEY, 'true'\)/);
-  assert.match(layout, /completed && inOnboarding/);
-  assert.match(layout, /router\.replace\('\/\(tabs\)'\)/);
   assert.match(onboarding, /router\.replace\('\/\(tabs\)'\)/);
   assert.ok(existsSync(new URL('../app/(tabs)/index.tsx', import.meta.url)));
 });
 
-test('onboarding storage reads cannot keep startup splash open indefinitely', () => {
-  assert.match(storage, /ONBOARDING_STORAGE_READ_TIMEOUT_MS = 5_000/);
-  assert.match(storage, /Promise\.race/);
-  assert.match(storage, /setTimeout\(\(\) => resolve\(true\)/);
+test('startup redirects any direct onboarding route to Home', () => {
+  assert.match(layout, /const inOnboarding = segments\[0\] === 'onboarding'/);
+  assert.match(layout, /if \(inOnboarding\) \{[\s\S]*?router\.replace\('\/\(tabs\)'\)/);
+  assert.doesNotMatch(layout, /getOnboardingCompletion\(\)/);
 });

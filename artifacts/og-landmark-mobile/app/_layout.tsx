@@ -29,10 +29,10 @@ import {
   subscribeToNotificationResponses,
 } from '@/lib/pushNotifications';
 import { markNotificationRead } from '@/lib/api';
-import { getOnboardingCompletion } from '@/lib/onboarding';
 
 SplashScreen.preventAutoHideAsync();
 const queryClient = new QueryClient();
+const STARTUP_SPLASH_DURATION_MS = 6_000;
 
 function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
   const colors = useColors();
@@ -42,9 +42,19 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
   const router = useRouter();
   const [navigationReady, setNavigationReady] = React.useState(false);
   const [splashReady, setSplashReady] = React.useState(false);
+  const [splashDurationElapsed, setSplashDurationElapsed] = React.useState(false);
   const handledNotificationResponses = React.useRef(new Set<string>());
 
   const handleSplashReady = React.useCallback(() => setSplashReady(true), []);
+
+  useEffect(() => {
+    if (!splashReady) return;
+    const splashTimer = setTimeout(
+      () => setSplashDurationElapsed(true),
+      STARTUP_SPLASH_DURATION_MS,
+    );
+    return () => clearTimeout(splashTimer);
+  }, [splashReady]);
 
   useEffect(() => {
     let mounted = true;
@@ -144,58 +154,46 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
 
   useEffect(() => {
     if (isLoading) return;
-    let cancelled = false;
-
-    const resolveStartupRoute = async () => {
-      const completed = await getOnboardingCompletion().catch(() => true);
-      if (cancelled) return;
-
-      const inOnboarding = segments[0] === 'onboarding';
-      const finishNavigation = () => setTimeout(() => setNavigationReady(true), 120);
-
-      if (!completed && !inOnboarding) {
-        router.replace('/onboarding');
-        finishNavigation();
-        return;
-      }
-      if (completed && inOnboarding) {
-        router.replace('/(tabs)');
-        finishNavigation();
-        return;
-      }
-      if (inOnboarding) {
-        setNavigationReady(true);
-        return;
-      }
-
-      const inAuth = segments[0] === '(auth)';
-      const inAdmin = segments[0] === 'admin';
-      const inKnownRoute = [
-        '(tabs)', '(auth)', 'property', 'project', 'settings', 'agent',
-          'post', 'admin', 'tools', 'notifications', 'announcements', 'my-properties',
-      ].includes(segments[0] ?? '');
-
-      if (isLoggedIn && inAuth) {
-        // Keep authenticated users out of login and reset-password screens.
-        router.replace('/(tabs)');
-        finishNavigation();
-      } else if (inAdmin && (!isLoggedIn || user?.role !== 'admin')) {
-        // Admin screens are never reachable by an unauthenticated user or by
-        // a normal buyer/agent account, even if they manually enter the route.
-        router.replace(isLoggedIn ? '/(tabs)' : '/(auth)/login');
-        finishNavigation();
-      } else if (!inKnownRoute) {
-        // Guests and unknown root routes go to Home after onboarding.
-        router.replace('/(tabs)');
-        finishNavigation();
-      } else {
-        setNavigationReady(true);
-      }
+    let navigationTimer: ReturnType<typeof setTimeout> | undefined;
+    const finishNavigation = () => {
+      navigationTimer = setTimeout(() => setNavigationReady(true), 120);
     };
+    const inOnboarding = segments[0] === 'onboarding';
 
-    void resolveStartupRoute();
+    if (inOnboarding) {
+      router.replace('/(tabs)');
+      finishNavigation();
+      return () => {
+        if (navigationTimer) clearTimeout(navigationTimer);
+      };
+    }
+
+    const inAuth = segments[0] === '(auth)';
+    const inAdmin = segments[0] === 'admin';
+    const inKnownRoute = [
+      '(tabs)', '(auth)', 'property', 'project', 'settings', 'agent',
+        'post', 'admin', 'tools', 'notifications', 'announcements', 'my-properties',
+    ].includes(segments[0] ?? '');
+
+    if (isLoggedIn && inAuth) {
+      // Keep authenticated users out of login and reset-password screens.
+      router.replace('/(tabs)');
+      finishNavigation();
+    } else if (inAdmin && (!isLoggedIn || user?.role !== 'admin')) {
+      // Admin screens are never reachable by an unauthenticated user or by
+      // a normal buyer/agent account, even if they manually enter the route.
+      router.replace(isLoggedIn ? '/(tabs)' : '/(auth)/login');
+      finishNavigation();
+    } else if (!inKnownRoute) {
+      // First launch and unknown root routes open Home instead of onboarding.
+      router.replace('/(tabs)');
+      finishNavigation();
+    } else {
+      setNavigationReady(true);
+    }
+
     return () => {
-      cancelled = true;
+      if (navigationTimer) clearTimeout(navigationTimer);
     };
   }, [isLoggedIn, isLoading, segments, router, user?.role]);
 
@@ -215,7 +213,7 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
         <Stack.Screen name="(auth)" options={{ presentation: 'card' }} />
         <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false }} />
       </Stack>
-      {(isLoading || !navigationReady || !splashReady) && (
+      {(isLoading || !navigationReady || !splashReady || !splashDurationElapsed) && (
         <StartupSplash
           colors={colors}
           overlay

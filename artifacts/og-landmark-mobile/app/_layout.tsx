@@ -29,6 +29,7 @@ import {
   subscribeToNotificationResponses,
 } from '@/lib/pushNotifications';
 import { markNotificationRead } from '@/lib/api';
+import { getOnboardingCompletion } from '@/lib/onboarding';
 
 SplashScreen.preventAutoHideAsync();
 const queryClient = new QueryClient();
@@ -43,7 +44,12 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
   const [navigationReady, setNavigationReady] = React.useState(false);
   const [splashReady, setSplashReady] = React.useState(false);
   const [splashDurationElapsed, setSplashDurationElapsed] = React.useState(false);
+  const [hasCompletedOnboarding, setHasCompletedOnboarding] = React.useState<boolean | null>(null);
+  const startupRouteHandled = React.useRef(false);
   const handledNotificationResponses = React.useRef(new Set<string>());
+  const webDirectionProps = Platform.OS === 'web'
+    ? ({ dir: isRTL ? 'rtl' : 'ltr' } as any)
+    : {};
 
   const handleSplashReady = React.useCallback(() => setSplashReady(true), []);
 
@@ -55,6 +61,22 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
     );
     return () => clearTimeout(splashTimer);
   }, [splashReady]);
+
+  useEffect(() => {
+    let mounted = true;
+    getOnboardingCompletion()
+      .then((completed) => {
+        if (mounted) setHasCompletedOnboarding(completed);
+      })
+      .catch((error: unknown) => {
+        console.warn('[onboarding] Could not read completion status.', error);
+        if (mounted) setHasCompletedOnboarding(true);
+      });
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     let mounted = true;
@@ -153,27 +175,43 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
   }, [user?.id]);
 
   useEffect(() => {
-    if (isLoading) return;
+    if (isLoading || hasCompletedOnboarding === null) return;
     let navigationTimer: ReturnType<typeof setTimeout> | undefined;
     const finishNavigation = () => {
       navigationTimer = setTimeout(() => setNavigationReady(true), 120);
     };
     const inOnboarding = segments[0] === 'onboarding';
-
-    if (inOnboarding) {
-      router.replace('/(tabs)');
-      finishNavigation();
-      return () => {
-        if (navigationTimer) clearTimeout(navigationTimer);
-      };
-    }
-
     const inAuth = segments[0] === '(auth)';
     const inAdmin = segments[0] === 'admin';
     const inKnownRoute = [
       '(tabs)', '(auth)', 'property', 'project', 'settings', 'agent',
         'post', 'admin', 'tools', 'notifications', 'announcements', 'my-properties',
     ].includes(segments[0] ?? '');
+
+    if (inOnboarding) {
+      startupRouteHandled.current = true;
+      if (hasCompletedOnboarding) {
+        router.replace('/(tabs)');
+        finishNavigation();
+      } else {
+        setNavigationReady(true);
+      }
+      return () => {
+        if (navigationTimer) clearTimeout(navigationTimer);
+      };
+    }
+
+    if (!startupRouteHandled.current) {
+      startupRouteHandled.current = true;
+      const isHomeEntry = segments[0] === '(tabs)' || !inKnownRoute;
+      if (!hasCompletedOnboarding && !inAuth && !inAdmin && isHomeEntry) {
+        router.replace('/onboarding');
+        finishNavigation();
+        return () => {
+          if (navigationTimer) clearTimeout(navigationTimer);
+        };
+      }
+    }
 
     if (isLoggedIn && inAuth) {
       // Keep authenticated users out of login and reset-password screens.
@@ -185,7 +223,7 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
       router.replace(isLoggedIn ? '/(tabs)' : '/(auth)/login');
       finishNavigation();
     } else if (!inKnownRoute) {
-      // First launch and unknown root routes open Home instead of onboarding.
+      // Once the first-run route is handled, unknown routes open Home.
       router.replace('/(tabs)');
       finishNavigation();
     } else {
@@ -195,10 +233,10 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
     return () => {
       if (navigationTimer) clearTimeout(navigationTimer);
     };
-  }, [isLoggedIn, isLoading, segments, router, user?.role]);
+  }, [hasCompletedOnboarding, isLoggedIn, isLoading, segments, router, user?.role]);
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background, direction: isRTL ? 'rtl' : 'ltr' }}>
+    <View {...webDirectionProps} style={{ flex: 1, backgroundColor: colors.background }}>
       <Stack screenOptions={{
         headerShown: false,
         contentStyle: { backgroundColor: colors.background },
@@ -226,8 +264,11 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
 
 function DirectionalApp({ fontsReady }: { fontsReady: boolean }) {
   const { isRTL } = useLanguage();
+  const webDirectionProps = Platform.OS === 'web'
+    ? ({ dir: isRTL ? 'rtl' : 'ltr' } as any)
+    : {};
   return (
-    <View style={{ flex: 1, direction: isRTL ? 'rtl' : 'ltr' }}>
+    <View {...webDirectionProps} style={{ flex: 1 }}>
       <RootLayoutNav fontsReady={fontsReady} />
     </View>
   );

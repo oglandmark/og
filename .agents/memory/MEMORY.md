@@ -21,6 +21,7 @@
 - [Expo preview native libraries](expo-preview-native-libraries.md) — Replit Expo preview needs the desktop libraries used by React Native DevTools; keep the root pnpm pin unset locally.
 - [Expo dependency alignment](expo-dependency-alignment.md) — package fixes can trigger mid-install Metro resolution errors; verify module resolution and the final bundle after installation finishes.
 - [Expo preview bundle routing](expo-preview-bundle-resolver.md) — use Expo host for Metro and local property media; avoid routing unrelated APIs to the incomplete local backend.
+- [Expo web direction attributes](expo-web-direction.md) — use React Native Web's `dir` prop; Expo Router web rendering rejects `direction` as a style property.
 - [Expo Go tunnel routing](expo-go-tunnel.md) — use a short tunnel subdomain for physical devices while retaining Replit's Expo-domain host overrides.
 - [Expo preview CLI prompt](expo-preview-cli-prompt.md) — Expo-domain mobile previews use the domain root; test after the splash before diagnosing route reloads.
 - [Expo Router root route](expo-root-route-loop.md) — keep one owner for `/`; group names do not add URL segments, so a separate root redirect can target its own URL.

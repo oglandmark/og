@@ -13,14 +13,14 @@ Native startup must not depend indefinitely on the API session check. Restore a 
 
 Keep the static, silent JavaScript splash visible for three seconds after its layout and logo are ready, and until auth and navigation are ready. Show no spinner or interim loading UI. Keep auth hydration bounded so a slow API cannot leave the splash visible indefinitely.
 
-**Why:** The user changed the splash duration to three seconds and wants direct Home entry.
+**Why:** The user chose first-launch onboarding after the three-second splash and direct Home entry on later launches.
 
 **How to apply:** Start the three-second visibility timer after the splash assets are ready, but do not remove the overlay until auth and navigation are also ready. Preserve the color-only native launch screen and show no interim loading indicator.
 
 ## First-install onboarding
 
-Skip onboarding during startup and open Home after the splash, including on a fresh install. Keep the onboarding screen only if it is needed for a future explicit route.
+Show the three-screen onboarding after the three-second splash on first launch, then open Home after the user finishes or skips. On later launches, open Home directly. Keep completion in AsyncStorage.
 
-**Why:** The user asked to open Home directly after the splash.
+**Why:** The user chose first-launch onboarding after the splash instead of optional screens.
 
-**How to apply:** Do not make startup routing depend on whether onboarding was previously completed.
+**How to apply:** Read the completion flag before resolving the initial Home route. Route only a new user through onboarding and preserve direct Home entry after completion; keep existing route guards and readiness checks intact.

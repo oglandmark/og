@@ -19,23 +19,29 @@ function contrastRatio(foreground: string, background: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-test('first launch skips onboarding and opens Home after the three-second static splash', () => {
+test('first launch shows three onboarding screens after the three-second splash', () => {
   assert.match(layout, /splashReady/);
   assert.match(layout, /onSplashReady=\{handleSplashReady\}/);
   assert.match(layout, /STARTUP_SPLASH_DURATION_MS = 3_000/);
   assert.match(layout, /splashDurationElapsed/);
-  assert.match(layout, /router\.replace\('\/\(tabs\)'\)/);
-  assert.doesNotMatch(layout, /getOnboardingCompletion\(\)|router\.replace\('\/onboarding'\)/);
+  assert.match(layout, /getOnboardingCompletion\(\)/);
+  assert.match(layout, /!hasCompletedOnboarding[\s\S]*?router\.replace\('\/onboarding'\)/);
+  assert.match(onboarding, /markOnboardingComplete\(\)/);
+  assert.match(onboarding, /slides\.map/);
   assert.match(onboarding, /key: 'homes'/);
+  assert.match(onboarding, /key: 'community'/);
   assert.match(onboarding, /key: 'commercial'/);
-  assert.match(onboarding, /key: 'agriculture'/);
+  assert.match(onboarding, /assets\/images\/onboarding\/home\.jpg/);
+  assert.match(onboarding, /assets\/images\/onboarding\/community\.jpg/);
+  assert.match(onboarding, /assets\/images\/onboarding\/commercial\.jpg/);
 });
 
 test('onboarding uses the current navy and gold brand tokens', () => {
+  assert.match(onboarding, /BrandMark inverse compact/);
   assert.match(onboarding, /colors\.splashNavy/);
   assert.match(onboarding, /colors\.splashWhite/);
-  assert.match(onboarding, /colors\.teal/);
-  assert.match(onboarding, /colors\.gold/);
+  assert.match(onboarding, /colors\.action/);
+  assert.match(onboarding, /colors\.background/);
   assert.doesNotMatch(onboarding, /#132A43|rgba\(6, 19, 37/);
 });
 
@@ -55,7 +61,7 @@ test('Home removes the Buy/Rent switch and keeps its default transaction', () =>
 
 test('onboarding sizes to the available safe-area viewport and keeps controls outside scrollable copy', () => {
   assert.match(onboarding, /pageHeight = Math\.max\(1, height - topInset - bottomInset\)/);
-  assert.match(onboarding, /heroHeight = Math\.min\(Math\.max\(Math\.round\(pageHeight \* 0\.4\), 190\), 390\)/);
+  assert.match(onboarding, /heroHeight = Math\.min\(Math\.max\(Math\.round\(pageHeight \* 0\.59\), 240\), 510\)/);
   assert.match(onboarding, /<ScrollView[\s\S]*?style=\{styles\.copyScroll\}[\s\S]*?styles\.copyContent/);
   assert.match(onboarding, /styles\.hero,[\s\S]*?styles\.heroHeader[\s\S]*?styles\.skipButton/);
   assert.match(onboarding, /styles\.bottomRow[\s\S]*?styles\.progressDots[\s\S]*?styles\.continueButton/);
@@ -72,8 +78,14 @@ test('legacy onboarding controls still complete and route back to Home', () => {
   assert.ok(existsSync(new URL('../app/(tabs)/index.tsx', import.meta.url)));
 });
 
-test('startup redirects any direct onboarding route to Home', () => {
+test('onboarding is allowed until complete and is redirected to Home afterward', () => {
   assert.match(layout, /const inOnboarding = segments\[0\] === 'onboarding'/);
-  assert.match(layout, /if \(inOnboarding\) \{[\s\S]*?router\.replace\('\/\(tabs\)'\)/);
-  assert.doesNotMatch(layout, /getOnboardingCompletion\(\)/);
+  assert.match(layout, /if \(inOnboarding\) \{[\s\S]*?if \(hasCompletedOnboarding\)[\s\S]*?router\.replace\('\/\(tabs\)'\)/);
+  assert.match(layout, /startupRouteHandled\.current/);
+});
+
+test('web RTL direction is set with supported dir props, not invalid style keys', () => {
+  assert.match(layout, /dir: isRTL \? 'rtl' : 'ltr'/);
+  assert.match(onboarding, /dir: 'ltr'/);
+  assert.doesNotMatch(`${layout}\n${onboarding}`, /\bdirection\s*:/);
 });

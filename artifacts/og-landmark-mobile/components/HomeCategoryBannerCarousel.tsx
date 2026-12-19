@@ -333,11 +333,11 @@ export default function HomeCategoryBannerCarousel({
               ) : null
             )}
             <LinearGradient
-              colors={[colors.actionGlassStrong, colors.actionGlass, 'transparent']}
-              locations={[0, 0.48, 1]}
-              start={{ x: 0, y: 0.5 }}
-              end={{ x: 1, y: 0.5 }}
-              style={StyleSheet.absoluteFill}
+              colors={['transparent', colors.actionGlassSoft, colors.actionGlass]}
+              locations={[0, 0.42, 1]}
+              start={{ x: 0.5, y: 0 }}
+              end={{ x: 0.5, y: 1 }}
+              style={[styles.bottomGradient, { height: Math.round(slideHeight * 0.7) }]}
               pointerEvents="none"
             />
             {showBannerCopy ? (
@@ -356,7 +356,6 @@ export default function HomeCategoryBannerCarousel({
                     styles.title,
                     {
                       color: colors.primaryForeground,
-                      textShadowColor: colors.shadow,
                     },
                   ]}
                   numberOfLines={2}
@@ -368,7 +367,6 @@ export default function HomeCategoryBannerCarousel({
                     styles.subtitle,
                     {
                       color: colors.primaryForeground,
-                      textShadowColor: colors.shadow,
                     },
                   ]}
                   numberOfLines={2}
@@ -453,6 +451,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  bottomGradient: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    left: 0,
+  },
   eyebrowGroup: {
     minWidth: 0,
     flexDirection: 'row',
@@ -474,9 +478,9 @@ const styles = StyleSheet.create({
   },
   copy: {
     position: 'absolute',
-    top: '25%',
     left: 18,
     right: 18,
+    bottom: 16,
     alignItems: 'flex-start',
   },
   title: {
@@ -485,8 +489,6 @@ const styles = StyleSheet.create({
     fontSize: 25,
     lineHeight: 30,
     letterSpacing: -0.35,
-    textShadowOffset: { width: 0, height: 2 },
-    textShadowRadius: 10,
   },
   subtitle: {
     marginTop: 4,
@@ -495,8 +497,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     letterSpacing: 0.1,
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 5,
   },
   pagination: {
     minHeight: 38,

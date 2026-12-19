@@ -68,11 +68,13 @@ test('banner slides omit the number counter and Explore button', () => {
 
 test('banner uses a rounded photo-card treatment with readable left-aligned overlay copy', () => {
   assert.match(bannerCarousel, /borderRadius:\s*colors\.radii\?\.xl/);
-  assert.match(bannerCarousel, /colors=\{\[colors\.actionGlassStrong,\s*colors\.actionGlass,\s*'transparent'\]\}/);
-  assert.match(bannerCarousel, /start=\{\{ x:\s*0,\s*y:\s*0\.5 \}\}[\s\S]*?end=\{\{ x:\s*1,\s*y:\s*0\.5 \}\}/);
+  assert.match(bannerCarousel, /colors=\{\['transparent',\s*colors\.actionGlassSoft,\s*colors\.actionGlass\]\}/);
+  assert.match(bannerCarousel, /start=\{\{ x:\s*0\.5,\s*y:\s*0 \}\}[\s\S]*?end=\{\{ x:\s*0\.5,\s*y:\s*1 \}\}/);
+  assert.match(bannerCarousel, /styles\.bottomGradient[\s\S]*?height:\s*Math\.round\(slideHeight \* 0\.7\)/);
+  assert.match(bannerCarousel, /bottomGradient:\s*\{[\s\S]*?bottom:\s*0,[\s\S]*?left:\s*0/);
   assert.match(bannerCarousel, /styles\.copy[\s\S]*?styles\.eyebrowGroup[\s\S]*?styles\.title[\s\S]*?styles\.subtitle/);
-  assert.match(bannerCarousel, /copy:\s*\{[\s\S]*?top:\s*'25%',[\s\S]*?left:\s*18,[\s\S]*?right:\s*18,[\s\S]*?alignItems:\s*'flex-start'/);
-  assert.match(bannerCarousel, /color:\s*colors\.primaryForeground,[\s\S]*?textShadowColor:\s*colors\.shadow/);
+  assert.match(bannerCarousel, /copy:\s*\{[\s\S]*?left:\s*18,[\s\S]*?right:\s*18,[\s\S]*?bottom:\s*16,[\s\S]*?alignItems:\s*'flex-start'/);
+  assert.doesNotMatch(bannerCarousel, /textShadowRadius:\s*(?:[3-9]|\d{2,})/);
   assert.match(bannerCarousel, /numberOfLines=\{2\}/);
 });
 

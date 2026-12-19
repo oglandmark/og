@@ -66,6 +66,16 @@ test('banner slides omit the number counter and Explore button', () => {
   assert.match(bannerCarousel, /styles\.dots/);
 });
 
+test('banner uses a rounded photo-card treatment with readable left-aligned overlay copy', () => {
+  assert.match(bannerCarousel, /borderRadius:\s*colors\.radii\?\.xl/);
+  assert.match(bannerCarousel, /colors=\{\[colors\.actionGlassStrong,\s*colors\.actionGlass,\s*'transparent'\]\}/);
+  assert.match(bannerCarousel, /start=\{\{ x:\s*0,\s*y:\s*0\.5 \}\}[\s\S]*?end=\{\{ x:\s*1,\s*y:\s*0\.5 \}\}/);
+  assert.match(bannerCarousel, /styles\.copy[\s\S]*?styles\.eyebrowGroup[\s\S]*?styles\.title[\s\S]*?styles\.subtitle/);
+  assert.match(bannerCarousel, /copy:\s*\{[\s\S]*?top:\s*'25%',[\s\S]*?left:\s*18,[\s\S]*?right:\s*18,[\s\S]*?alignItems:\s*'flex-start'/);
+  assert.match(bannerCarousel, /color:\s*colors\.primaryForeground,[\s\S]*?textShadowColor:\s*colors\.shadow/);
+  assert.match(bannerCarousel, /numberOfLines=\{2\}/);
+});
+
 test('banner video cleanup does not pause an already released native player', () => {
   assert.match(bannerCarousel, /useVideoPlayer/);
   assert.match(bannerCarousel, /cancelled = true/);

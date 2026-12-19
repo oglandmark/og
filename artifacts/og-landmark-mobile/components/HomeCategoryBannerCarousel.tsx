@@ -333,29 +333,24 @@ export default function HomeCategoryBannerCarousel({
               ) : null
             )}
             <LinearGradient
-              colors={[colors.actionGlassSoft, 'transparent']}
-              locations={[0, 1]}
+              colors={[colors.actionGlassStrong, colors.actionGlass, 'transparent']}
+              locations={[0, 0.48, 1]}
+              start={{ x: 0, y: 0.5 }}
+              end={{ x: 1, y: 0.5 }}
               style={StyleSheet.absoluteFill}
               pointerEvents="none"
             />
-            <LinearGradient
-              colors={['transparent', colors.actionGlassStrong]}
-              locations={[0, 1]}
-              style={[styles.bottomGradient, { height: Math.round(slideHeight * 0.62) }]}
-              pointerEvents="none"
-            />
             {showBannerCopy ? (
-              <View style={styles.topLine} pointerEvents="none">
+              <View style={styles.copy} pointerEvents="none">
                 <View style={styles.eyebrowGroup}>
                   <View style={[styles.goldRule, { backgroundColor: colors.splashWhite }]} />
-                  <Text style={[styles.eyebrow, { color: colors.splashWhite }]} numberOfLines={1}>
+                  <Text
+                    style={[styles.eyebrow, { color: colors.splashWhite }]}
+                    numberOfLines={1}
+                  >
                     {slide.eyebrow}
                   </Text>
                 </View>
-              </View>
-            ) : null}
-            {showBannerCopy ? (
-              <View style={styles.copy}>
                 <Text
                   style={[
                     styles.title,
@@ -369,7 +364,13 @@ export default function HomeCategoryBannerCarousel({
                   {slide.title}
                 </Text>
                 <Text
-                  style={[styles.subtitle, { color: colors.glassOverlay }]}
+                  style={[
+                    styles.subtitle,
+                    {
+                      color: colors.primaryForeground,
+                      textShadowColor: colors.shadow,
+                    },
+                  ]}
                   numberOfLines={2}
                 >
                   {slide.subtitle}
@@ -452,65 +453,50 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  bottomGradient: {
-    position: 'absolute',
-    right: 0,
-    bottom: 0,
-    left: 0,
-  },
-  topLine: {
-    position: 'absolute',
-    zIndex: 1,
-    top: 12,
-    left: 16,
-    right: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
   eyebrowGroup: {
     minWidth: 0,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 9,
-    flex: 1,
+    gap: 8,
+    marginBottom: 7,
   },
   goldRule: {
-    width: 22,
+    width: 18,
     height: 2,
     flexShrink: 0,
   },
   eyebrow: {
     flexShrink: 1,
     fontFamily: 'Inter_600SemiBold',
-    fontSize: 10,
-    letterSpacing: 1.45,
+    fontSize: 9,
+    letterSpacing: 1.35,
     textTransform: 'uppercase',
   },
   copy: {
     position: 'absolute',
+    top: '25%',
     left: 18,
     right: 18,
-    bottom: 12,
     alignItems: 'flex-start',
   },
   title: {
     maxWidth: '100%',
     fontFamily: 'PlayfairDisplay_700Bold',
-    fontSize: 23,
-    lineHeight: 28,
+    fontSize: 25,
+    lineHeight: 30,
     letterSpacing: -0.35,
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 8,
+    textShadowOffset: { width: 0, height: 2 },
+    textShadowRadius: 10,
   },
   subtitle: {
-    marginTop: 3,
-    marginBottom: 0,
+    marginTop: 4,
     maxWidth: 310,
     fontFamily: 'Inter_400Regular',
-    fontSize: 11,
-    lineHeight: 16,
+    fontSize: 12,
+    lineHeight: 17,
     letterSpacing: 0.1,
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 5,
   },
   pagination: {
     minHeight: 38,

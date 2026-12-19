@@ -8,6 +8,8 @@ import {
   HOME_BANNER_VIDEO_PLAYBACK_RATE,
   shouldShowHomeBannerCopy,
 } from '../lib/homeBannerPlayback';
+import { selectHomeBannerRecords } from '../lib/homeBannerSlides';
+import type { BannerSlide } from '../lib/api';
 
 const bannerCarousel = readFileSync(
   new URL('../components/HomeCategoryBannerCarousel.tsx', import.meta.url).pathname,
@@ -18,12 +20,26 @@ const homeScreen = readFileSync(
   'utf8',
 );
 
-test('Home hero uses the approved local homes banner artwork and visible copy', () => {
-  assert.match(homeScreen, /const HOME_HERO_IMAGE = require\('@\/assets\/images\/banner-categories\/homes\.jpg'\)/);
-  assert.match(homeScreen, /source=\{HOME_HERO_IMAGE\}/);
-  assert.match(homeScreen, /A Brighter Way to Home/);
-  assert.match(homeScreen, /Discover properties that match your goals\./);
-  assert.match(homeScreen, /Browse Homes/);
+test('Home loads Admin-managed banners and includes all supported bundled categories', () => {
+  assert.match(homeScreen, /getBanners\(\)/);
+  assert.match(homeScreen, /selectHomeBannerRecords\(records\)/);
+  assert.match(homeScreen, /<HomeCategoryBannerCarousel slides=\{bannerSlides\}/);
+  for (const category of ['homes', 'commercial', 'agriculture', 'plots', 'projects']) {
+    assert.match(homeScreen, new RegExp(`${category}: require\\('@\\/assets\\/images\\/banner-categories\\/${category}\\.jpg'\\)`));
+  }
+});
+
+test('Home banner selector returns active slides sorted by Admin order and caps at five', () => {
+  const categories = ['projects', 'plots', 'agriculture', 'commercial', 'homes', 'homes'];
+  const records = categories.map((category, index) => ({
+    id: index + 1, type: 'image', category, imageUrl: `/images/mobile-banners/${category}.jpg`,
+    eyebrow: category, title: category, subtitle: '', cta: 'Explore', route: '/explore',
+    ctaParams: {}, active: index !== 1, order: categories.length - index,
+  } as BannerSlide));
+  const selected = selectHomeBannerRecords(records);
+  assert.equal(selected.length, 5);
+  assert.deepEqual(selected.map((slide) => slide.order), [1, 2, 3, 4, 6]);
+  assert.ok(selected.every((slide) => slide.active));
 });
 
 test('banner video cleanup does not pause an already released native player', () => {

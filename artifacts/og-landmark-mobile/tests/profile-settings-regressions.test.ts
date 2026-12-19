@@ -20,7 +20,7 @@ test('profile redesign keeps the existing bottom tab configuration intact', () =
 test('guest profile keeps six activity rows and five Settings options on the page', () => {
   const profile = read('app/(tabs)/profile.tsx');
   for (const text of [
-    'Saved Properties', 'Saved Searches', 'Search Alerts', 'Scheduled Visits',
+    'Favorites', 'Saved Searches', 'Search Alerts', 'Scheduled Visits',
     'My Inquiries', 'Recently Viewed', 'Your Activity', 'Settings',
     'Language', 'Help & Support', 'About OG Landmark', 'Privacy & Security', 'Terms & Privacy',
     'OG Landmark v1.0 · Guest Mode',

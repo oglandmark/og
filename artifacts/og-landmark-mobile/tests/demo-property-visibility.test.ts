@@ -57,7 +57,8 @@ test('Home refreshes Admin-managed settings while visible and after app resume',
   const refreshBlock = home.slice(start, start + 1800);
   assert.match(refreshBlock, /setInterval\(/, 'Admin settings should refresh while Home is visible');
   assert.match(refreshBlock, /AppState\.addEventListener\('change'/, 'Admin settings should refresh after app resume');
-  assert.doesNotMatch(home, /getBanners\(|HomeCategoryBannerCarousel/);
+  assert.match(home, /getBanners\(\)/);
+  assert.match(home, /HomeCategoryBannerCarousel/);
 });
 
 test('open property details refresh Admin-edited data without recounting each poll', () => {

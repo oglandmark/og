@@ -266,37 +266,32 @@ test('mobile UI source uses only approved canvas, card, splash, and brand colors
     'FFFDF7',
     '001F3F',
   ]);
-  const homeDiscoveryPalette = new Set([
-    'F5F4EE',
-    '315F50',
-    'E8EEE8',
-    '26352F',
-    '78817B',
-    'E5E6DF',
-    'FFFDF8',
-  ]);
-
   for (const path of sourceFiles) {
     const source = readFileSync(path, 'utf8');
-    const isHomeScreen = path.endsWith('/app/(tabs)/index.tsx');
     for (const match of source.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
       const index = match.index ?? 0;
       if (source[index - 1] === '&') continue;
       const base = opaqueHexBase(match[0]);
-      const scopedSage = isHomeScreen && homeDiscoveryPalette.has(base)
-        && source.slice(Math.max(0, index - 500), index).includes('HOME_SAGE');
       assert.ok(
-        allowedBases.has(base) || scopedSage,
+        allowedBases.has(base),
         `Unexpected color ${match[0]} in ${path}`,
       );
     }
     for (const match of source.matchAll(/rgba?\(([^)]*)\)/gi)) {
       const base = rgbBase(match[1]!);
-      const scopedHeroOverlay = isHomeScreen && base === '23493E'
-        && source.slice(Math.max(0, (match.index ?? 0) - 700), match.index ?? 0).includes('homeHeroCard');
-      assert.ok(base && (allowedBases.has(base) || scopedHeroOverlay), `Unexpected color ${match[0]} in ${path}`);
+      assert.ok(base && allowedBases.has(base), `Unexpected color ${match[0]} in ${path}`);
     }
   }
+});
+
+test('Home discovery is blue/navy and the new top section has no elevation', () => {
+  const homePath = resolve(fileURLToPath(new URL('../app/(tabs)/index.tsx', import.meta.url)));
+  const source = readFileSync(homePath, 'utf8');
+  assert.doesNotMatch(source, /HOME_SAGE|#315F50|#F5F4EE|#E8EEE8|#26352F|#78817B|#E5E6DF|#FFFDF8|rgba\(35,\s*73,\s*62/);
+  const start = source.indexOf('homeDiscoveryTop:');
+  const end = source.indexOf('// Section headers', start);
+  assert.ok(start >= 0 && end > start);
+  assert.doesNotMatch(source.slice(start, end), /shadowOpacity|shadowRadius|elevation:/);
 });
 
 test('shared button controls use solid semantic colors without glass effects', () => {

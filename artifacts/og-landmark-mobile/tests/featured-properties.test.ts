@@ -25,12 +25,8 @@ test('Home top discovery structure matches the new header, search, hero, and cat
   assert.match(home, /<NotificationBell compact \/>/);
   assert.match(home, /testID="home-search-action"[\s\S]*?router\.push\('\/explore'/);
   assert.match(home, /testID="home-filter-action"[\s\S]*?router\.push\('\/explore'/);
-  assert.match(home, /source=\{HOME_HERO_IMAGE\}/);
-  for (const copy of ['A Brighter Way to Home', 'Discover properties that match your goals.', 'Browse Homes']) {
-    assert.ok(home.includes(copy), `hero should include the exact copy: ${copy}`);
-  }
-  assert.match(home, /testID="home-browse-homes"/);
-  assert.match(home, /onPress=\{\(\) => router\.push\(\{[\s\S]*?propertyType: 'House'[\s\S]*?\}\)\}/);
+  assert.match(home, /<HomeCategoryBannerCarousel slides=\{bannerSlides\} isVisible=\{tabFocused\} \/>/);
+  assert.match(home, /testID="home-hero-banner"/);
   assert.match(home, /testID="home-property-category-shortcuts"/);
   for (const label of ['For You', 'House', 'Condo', 'Land']) {
     assert.ok(home.includes(`label: '${label}'`), `${label} chip should be present`);
@@ -47,6 +43,36 @@ test('Home top discovery structure matches the new header, search, hero, and cat
     home.indexOf('testID="home-property-category-shortcuts"') < home.indexOf('FEATURED PROPERTIES'),
     'the category chips should directly precede Featured Properties',
   );
+});
+
+test('Home discovery uses brand blue, splash-backed category banners, and no top-section elevation', () => {
+  assert.doesNotMatch(home, /HOME_SAGE|#315F50|#F5F4EE|rgba\(35,\s*73,\s*62/);
+  assert.match(home, /backgroundColor: colors\.background[\s\S]*?testID="home-discovery-top"/);
+  assert.match(home, /borderColor: colors\.action/);
+  const start = home.indexOf('homeDiscoveryTop:');
+  const end = home.indexOf('// Section headers', start);
+  const topStyles = home.slice(start, end);
+  assert.doesNotMatch(topStyles, /shadowOpacity|shadowRadius|elevation:/);
+  assert.match(home, /shouldUseBundledHomeBanner\(banner\.imageUrl,\s*category\)/);
+  assert.match(home, /banner\.type === 'video'[\s\S]*?videoUrl/);
+});
+
+test('Profile keeps the complete former Home menu available without leaking admin destinations', () => {
+  const profile = readFileSync(new URL('../app/(tabs)/profile.tsx', import.meta.url), 'utf8');
+  for (const name of ['Home', 'Add Property', 'Search Properties', 'Favorites', 'Saved Searches',
+    'OG Landmark News', 'OG Landmark Blogs', 'About Us', 'Contact Us', 'Terms & Privacy Policy', 'Language']) {
+    assert.ok(profile.includes(name), `Profile must expose ${name}`);
+  }
+  for (const route of ['/admin/', '/admin/properties', '/admin/users', '/admin/settings']) {
+    assert.match(profile, new RegExp(`role === 'admin'[\\s\\S]*?${route.replaceAll('/', '\\/')}`));
+  }
+  assert.match(profile, /guest-menu-\$\{item\.label\.toLowerCase\(\)\.replaceAll\(' ', '-'\)\}/);
+  assert.ok(profile.includes("label: 'Home', route: '/(tabs)'"));
+  assert.ok(profile.includes("label: 'Add Property', route: '/(auth)/login'"));
+  assert.ok(profile.includes("label: 'Search Properties', route: '/explore'"));
+  assert.match(profile, /Sign In/);
+  assert.match(profile, /PROFILE_INFO\['OG Landmark News'\]/);
+  assert.match(profile, /PROFILE_INFO\['OG Landmark Blogs'\]/);
 });
 
 test('Home keeps the live featured list bounded and separate from the new top section', () => {

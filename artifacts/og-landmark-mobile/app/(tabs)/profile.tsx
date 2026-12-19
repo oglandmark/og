@@ -876,6 +876,45 @@ function SectionHeader({ title, colors }: { title: string; colors: ReturnType<ty
   return <Text style={[styles.sectionTitle, { color: colors.foreground }]}>{title}</Text>;
 }
 
+type ProfileInfo = { eyebrow: string; title: string; body: string };
+const PROFILE_INFO: Record<string, ProfileInfo> = {
+  'OG Landmark News': {
+    eyebrow: 'FROM THE LANDMARK DESK',
+    title: 'OG Landmark News',
+    body: 'Keep up with property market updates, new opportunities and the stories shaping real estate across Pakistan.',
+  },
+  'OG Landmark Blogs': {
+    eyebrow: 'THE LANDMARK JOURNAL',
+    title: 'OG Landmark Blogs',
+    body: 'Thoughtful guides for buyers, sellers and investors — from choosing the right area to making confident property decisions.',
+  },
+  'About Us': {
+    eyebrow: 'OUR PERSPECTIVE',
+    title: 'About OG Landmark',
+    body: 'OG Landmark and OG Exports Private Limited are separate businesses with the same owner and office. OG Landmark focuses on real-estate discovery and property listings.',
+  },
+  'Contact Us': {
+    eyebrow: 'LET’S TALK PROPERTY',
+    title: 'Contact OG Landmark',
+    body: 'Our team is ready to help with a listing, a viewing or your next property question. Reach out and we will be happy to guide you.',
+  },
+};
+
+function ProfileInfoSheet({
+  info, onClose, colors, insets,
+}: {
+  info: ProfileInfo | null; onClose: () => void;
+  colors: ReturnType<typeof useColors>; insets: ReturnType<typeof useSafeAreaInsets>;
+}) {
+  return (
+    <SlideSheet visible={Boolean(info)} onClose={onClose} title={info?.title ?? ''} subtitle={info?.eyebrow} colors={colors} insets={insets}>
+      <View style={{ paddingHorizontal: 20, paddingBottom: 22 }}>
+        <Text style={{ color: colors.foreground, fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 22 }}>{info?.body}</Text>
+      </View>
+    </SlideSheet>
+  );
+}
+
 // ── Guest screen ───────────────────────────────────────────────────────────────
 
 function GuestScreen({
@@ -887,8 +926,10 @@ function GuestScreen({
   focused: boolean;
 }) {
   const onScroll = useTabBarScrollHandler();
+  const insets = useSafeAreaInsets();
+  const [info, setInfo] = useState<ProfileInfo | null>(null);
   const LOCKED_ITEMS: { icon: keyof typeof Feather.glyphMap; label: string; sub: string }[] = [
-    { icon: 'heart', label: 'Saved Properties', sub: 'Your shortlisted properties' },
+    { icon: 'heart', label: 'Favorites', sub: 'Your shortlisted properties' },
     { icon: 'search', label: 'Saved Searches', sub: 'Quick-access search filters' },
     { icon: 'bell', label: 'Search Alerts', sub: 'Get notified on new matches' },
     { icon: 'calendar', label: 'Scheduled Visits', sub: 'Track your booked viewings' },
@@ -952,6 +993,30 @@ function GuestScreen({
         </View>
       </AnimatedReveal>
 
+      <AnimatedReveal delay={110}>
+        <Text style={[gst.settingsTitle, { color: colors.foreground, marginTop: 4 }]}>Explore OG Landmark</Text>
+        <View style={gst.activityList}>
+          {[
+            { icon: 'home' as const, label: 'Home', route: '/(tabs)' },
+            { icon: 'plus-circle' as const, label: 'Add Property', route: '/(auth)/login' },
+            { icon: 'search' as const, label: 'Search Properties', route: '/explore' },
+            { icon: 'trending-up' as const, label: 'OG Landmark News', info: PROFILE_INFO['OG Landmark News'] },
+            { icon: 'edit-3' as const, label: 'OG Landmark Blogs', info: PROFILE_INFO['OG Landmark Blogs'] },
+            { icon: 'phone' as const, label: 'Contact Us', info: PROFILE_INFO['Contact Us'] },
+          ].map((item) => (
+            <Pressable key={item.label} accessibilityRole="button" testID={`guest-menu-${item.label.toLowerCase().replaceAll(' ', '-')}`}
+              onPress={() => item.info ? setInfo(item.info) : router.push((item.route ?? '/explore') as any)}
+              style={({ pressed }) => [gst.activityRow, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.83 : 1 }]}>
+              <View style={[gst.activityIcon, { backgroundColor: colors.muted }]}>
+                <Feather name={item.icon} size={21} color={colors.foreground} />
+              </View>
+              <View style={gst.activityCopy}><Text style={[gst.activityLabel, { color: colors.foreground }]}>{item.label}</Text></View>
+              <Feather name="chevron-right" size={17} color={colors.mutedForeground} />
+            </Pressable>
+          ))}
+        </View>
+      </AnimatedReveal>
+
       <AnimatedReveal delay={140}>
         <Text style={[gst.activityTitle, { color: colors.foreground }]}>Your Activity</Text>
         <View style={gst.activityList}>
@@ -1002,6 +1067,7 @@ function GuestScreen({
       </AnimatedReveal>
 
       <Text style={[gst.footer, { color: colors.mutedForeground }]}>OG Landmark v1.0 · Guest Mode</Text>
+      <ProfileInfoSheet info={info} onClose={() => setInfo(null)} colors={colors} insets={insets} />
     </ScrollView>
   );
 }
@@ -1026,6 +1092,7 @@ export default function ProfileScreen() {
   }, []));
   const [deletingAccount, setDeletingAccount] = useState(false);
   const [profileContent, setProfileContent] = useState<any>(null);
+  const [profileInfo, setProfileInfo] = useState<ProfileInfo | null>(null);
   const [notificationPermission, setNotificationPermission] = useState<NotificationPermissionState | null>(null);
   const [notificationSettingsOpen, setNotificationSettingsOpen] = useState(false);
   const [notificationBusy, setNotificationBusy] = useState(false);
@@ -1411,15 +1478,15 @@ export default function ProfileScreen() {
               <RowLink icon="home" label="My Listed Properties"
                 sublabel={listingsCount > 0 ? `${listingsCount} propert${listingsCount !== 1 ? 'ies' : 'y'} listed` : 'View properties you have listed'}
                 onPress={() => router.push('/my-properties' as any)} colors={colors} iconColor={colors.action} />
-              <RowLink icon="heart" label="Saved Properties"
+              <RowLink icon="heart" label="Favorites"
                 sublabel={savedIds.length > 0 ? `${savedIds.length} propert${savedIds.length !== 1 ? 'ies' : 'y'} shortlisted` : 'Your favourites'}
                 onPress={() => router.push('/(tabs)/saved')} colors={colors} iconColor="#001F3F" />
               {profileContent?.showRecentlyViewed !== false && <RowLink icon="eye" label="Recently Viewed"
                 sublabel={visitHistory.length > 0 ? `${visitHistory.length} properties opened` : 'Properties you have opened'}
                 onPress={() => setHistoryOpen(true)} colors={colors} iconColor={colors.action} />}
-              {profileContent?.showSavedSearches !== false && <RowLink icon="search" label="Saved Searches"
+              <RowLink icon="search" label="Saved Searches"
                 sublabel={savedSearches.length > 0 ? `${savedSearches.length} searches saved` : 'Quick-access search filters'}
-                onPress={() => setSearchesOpen(true)} colors={colors} iconColor={colors.action} />}
+                onPress={() => setSearchesOpen(true)} colors={colors} iconColor={colors.action} />
               <RowLink icon="tool" label="Tools & Calculators"
                 sublabel="Area calc · Price estimator · ROI"
                 onPress={() => router.push('/tools' as any)} colors={colors} iconColor={colors.action} />
@@ -1501,6 +1568,46 @@ export default function ProfileScreen() {
         </>
       )}
 
+      <AnimatedReveal delay={240}>
+        <SectionHeader title="Explore OG Landmark" colors={colors} />
+        <View style={styles.menuGroup}>
+          <RowLink icon="home" label="Home" sublabel="Return to property discovery"
+            onPress={() => router.push('/(tabs)' as any)} colors={colors} testID="profile-menu-home" />
+          <RowLink icon="plus-circle" label="Add Property" sublabel="Create a property listing"
+            onPress={() => router.push('/(tabs)/post-ad' as any)} colors={colors} testID="profile-menu-add-property" />
+          <RowLink icon="search" label="Search Properties" sublabel="Browse homes, plots and more"
+            onPress={() => router.push('/explore' as any)} colors={colors} testID="profile-menu-search-properties" />
+          {role !== 'buyer' && role !== 'user' && <>
+            <RowLink icon="heart" label="Favorites" sublabel="Your shortlisted properties"
+              onPress={() => router.push('/(tabs)/saved')} colors={colors} testID="profile-menu-favorites" />
+            <RowLink icon="bookmark" label="Saved Searches" sublabel="Quick-access search filters"
+              onPress={() => setSearchesOpen(true)} colors={colors} testID="profile-menu-saved-searches" />
+          </>}
+          <RowLink icon="trending-up" label="OG Landmark News" sublabel="Property market updates"
+            onPress={() => setProfileInfo(PROFILE_INFO['OG Landmark News'])} colors={colors} testID="profile-menu-news" />
+          <RowLink icon="edit-3" label="OG Landmark Blogs" sublabel="Ideas for better property decisions"
+            onPress={() => setProfileInfo(PROFILE_INFO['OG Landmark Blogs'])} colors={colors} testID="profile-menu-blogs" />
+          <RowLink icon="info" label="About Us" sublabel="The people behind OG Landmark"
+            onPress={() => setProfileInfo(PROFILE_INFO['About Us'])} colors={colors} testID="profile-menu-about" />
+          <RowLink icon="phone" label="Contact Us" sublabel="We are here to help"
+            onPress={() => setProfileInfo(PROFILE_INFO['Contact Us'])} colors={colors} testID="profile-menu-contact" />
+          <RowLink icon="file-text" label="Terms & Privacy Policy" sublabel="Current terms and privacy information"
+            onPress={() => router.push('/settings/legal?section=legal' as any)} colors={colors} testID="profile-menu-terms" />
+          <RowLink icon="globe" label="Language" sublabel="English / اردو"
+            onPress={() => router.push('/settings/language' as any)} colors={colors} testID="profile-menu-language" />
+          {role === 'admin' && <>
+            <RowLink icon="shield" label="Admin Dashboard" sublabel="Stats, approvals & overview"
+              onPress={() => router.push('/admin/' as any)} colors={colors} testID="profile-menu-admin-dashboard" />
+            <RowLink icon="home" label="Property Management" sublabel="Approve, reject & feature listings"
+              onPress={() => router.push('/admin/properties' as any)} colors={colors} testID="profile-menu-property-management" />
+            <RowLink icon="users" label="User Management" sublabel="View & manage user accounts"
+              onPress={() => router.push('/admin/users' as any)} colors={colors} testID="profile-menu-user-management" />
+            <RowLink icon="settings" label="App Settings" sublabel="Feature flags & push notifications"
+              onPress={() => router.push('/admin/settings' as any)} colors={colors} testID="profile-menu-app-settings" />
+          </>}
+        </View>
+      </AnimatedReveal>
+
       {/* ── Modals ─────────────────────────────────────────────────────── */}
       <InquiriesModal visible={inquiriesOpen} onClose={() => setInquiriesOpen(false)}
         inquiries={inquiries} onDelete={handleDeleteInquiry} colors={colors} insets={insets} />
@@ -1510,6 +1617,7 @@ export default function ProfileScreen() {
         history={visitHistory} onRemove={handleRemoveVisit} onClearAll={handleClearHistory} colors={colors} insets={insets} />
       <SavedSearchesModal visible={searchesOpen} onClose={() => setSearchesOpen(false)}
         searches={savedSearches} onDelete={handleDeleteSearch} colors={colors} insets={insets} />
+      <ProfileInfoSheet info={profileInfo} onClose={() => setProfileInfo(null)} colors={colors} insets={insets} />
     </ScrollView>
   );
 }

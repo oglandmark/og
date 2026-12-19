@@ -113,6 +113,6 @@ test('the static splash change leaves other official-logo animations intact', ()
   assert.match(brandMark, /og-landmark-official-wordmark-navy\.png/);
   assert.match(brandMark, /og-landmark-official-wordmark-white\.png/);
   assert.match(brandMark, /flexShrink: 1/);
-  assert.match(homeScreen, /testID="home-hero-banner"[\s\S]*?A Brighter Way to Home/);
+  assert.match(homeScreen, /testID="home-hero-banner"[\s\S]*?HomeCategoryBannerCarousel/);
   assert.doesNotMatch(homeScreen, /HOME_BRAND_MESSAGE_INTERVAL_MS|home-brand-message-card/);
 });

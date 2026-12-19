@@ -26,7 +26,7 @@ import { NotificationBell } from '@/components/NotificationBell';
 import { toExpoImageSource } from '@/lib/expoImageSource';
 import { PropertyDemoBadge } from '@/components/PropertyDemoBadge';
 import { VideoWatermark } from '@/components/VideoWatermark';
-import { getAgents, getLocalPreviewProjectSettings, getMobileSettings, getProperties, API_BASE, type MobileContent } from '@/lib/api';
+import { getAgents, getBanners, getLocalPreviewProjectSettings, getMobileSettings, getProperties, resolveMediaUrl, API_BASE, type BannerSlide, type MobileContent } from '@/lib/api';
 import { apiPropertyToProperty } from '@/lib/properties';
 import {
   filterVisibleDemoProperties,
@@ -72,6 +72,9 @@ import {
 } from '@/lib/agentCarouselPlayback';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { NavyGradientPressable } from '@/components/NavyGradientPressable';
+import HomeCategoryBannerCarousel, { type HomeCategoryBannerSlide } from '@/components/HomeCategoryBannerCarousel';
+import { shouldUseBundledHomeBanner } from '@/lib/homeBannerImageSource';
+import { selectHomeBannerRecords, type HomeBannerCategory } from '@/lib/homeBannerSlides';
 
 const HOME_REFRESH_INTERVAL_MS = 60_000;
 
@@ -228,15 +231,12 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
 }
 
 // ─── Home discovery shortcuts ────────────────────────────────────────────────
-const HOME_HERO_IMAGE = require('@/assets/images/banner-categories/homes.jpg');
-const HOME_SAGE = {
-  canvas: '#F5F4EE',
-  accent: '#315F50',
-  accentSoft: '#E8EEE8',
-  ink: '#26352F',
-  muted: '#78817B',
-  border: '#E5E6DF',
-  white: '#FFFDF8',
+const HOME_CATEGORY_ASSETS = {
+  homes: require('@/assets/images/banner-categories/homes.jpg'),
+  commercial: require('@/assets/images/banner-categories/commercial.jpg'),
+  agriculture: require('@/assets/images/banner-categories/agriculture.jpg'),
+  plots: require('@/assets/images/banner-categories/plots.jpg'),
+  projects: require('@/assets/images/banner-categories/projects.jpg'),
 } as const;
 const HOME_DISCOVERY_CATEGORIES = [
   { key: 'for-you', label: 'For You', icon: 'grid', propertyType: undefined },
@@ -1378,6 +1378,9 @@ export default function HomeScreen() {
   const managedAgentsLoadedRef = useRef(false);
   const homePropertiesRequestedRef = useRef(false);
   const [mobileContent,    setMobileContent]    = useState<MobileContent | null>(null);
+  const [bannerSlides, setBannerSlides] = useState<HomeCategoryBannerSlide[]>([]);
+  const [bannerLoading, setBannerLoading] = useState(true);
+  const [bannerError, setBannerError] = useState(false);
   const homeContent = mobileContent?.homepage;
   const homeSections = homeContent?.sections ?? {};
   const configuredFeaturedTitle = String(homeSections.featuredTitle || '').trim();
@@ -1395,6 +1398,42 @@ export default function HomeScreen() {
 
   const topInset = insets.top + (Platform.OS === 'web' ? 67 : 0);
   const loadHomeSettings = getMobileSettings;
+
+  const refreshHomeBanners = useCallback(async () => {
+    setBannerLoading(true);
+    try {
+      const records: BannerSlide[] = await getBanners();
+      const slides = selectHomeBannerRecords(records)
+        .map((banner): HomeCategoryBannerSlide => {
+          const category = banner.category!.toLowerCase() as HomeBannerCategory;
+          const defaultImage = shouldUseBundledHomeBanner(banner.imageUrl, category);
+          const resolvedImage = defaultImage ? undefined : resolveMediaUrl(banner.imageUrl);
+          return {
+            id: banner.id,
+            category,
+            image: resolvedImage ? { uri: resolvedImage } : HOME_CATEGORY_ASSETS[category],
+            ...(banner.type === 'video' && banner.videoUrl ? { videoUrl: resolveMediaUrl(banner.videoUrl) ?? banner.videoUrl } : {}),
+            eyebrow: banner.eyebrow,
+            title: banner.title,
+            subtitle: banner.subtitle,
+            cta: banner.cta,
+            route: banner.route,
+            ctaParams: banner.ctaParams ?? {},
+          };
+        });
+      setBannerSlides(slides);
+      setBannerError(false);
+    } catch {
+      setBannerError(true);
+      setBannerSlides([]);
+    } finally {
+      setBannerLoading(false);
+    }
+  }, []);
+
+  useFocusEffect(useCallback(() => {
+    void refreshHomeBanners();
+  }, [refreshHomeBanners]));
 
   const refreshHomeProjects = useCallback(async () => {
     if (homeProjectsRequestRef.current) return;
@@ -1647,7 +1686,7 @@ export default function HomeScreen() {
         <BrandedRefreshControl refreshing={refreshing} onRefresh={() => { void refreshHome(); }} />
       )}
     >
-      <View style={[s.homeDiscoveryTop, { backgroundColor: HOME_SAGE.canvas }]} testID="home-discovery-top">
+      <View style={[s.homeDiscoveryTop, { backgroundColor: colors.background }]} testID="home-discovery-top">
         <StatusBar barStyle="dark-content" />
         <View style={[s.homeDiscoveryContent, { paddingTop: topInset + 10 }]}>
           <View style={s.homeGreetingRow}>
@@ -1656,27 +1695,27 @@ export default function HomeScreen() {
               accessibilityRole="button"
               accessibilityLabel="Open Profile"
               testID="home-profile-action"
-              style={({ pressed }) => [s.homeAvatar, { backgroundColor: HOME_SAGE.accentSoft, opacity: pressed ? 0.72 : 1 }]}
+              style={({ pressed }) => [s.homeAvatar, { backgroundColor: colors.card, borderColor: colors.action, borderWidth: 1, opacity: pressed ? 0.72 : 1 }]}
             >
-              <Feather name="user" size={22} color={HOME_SAGE.accent} />
+              <Feather name="user" size={22} color={colors.action} />
             </Pressable>
             <View style={s.homeGreetingCopy}>
-              <Text style={[s.homeGreetingEyebrow, { color: HOME_SAGE.muted }]}>Good morning,</Text>
-              <Text style={[s.homeGreetingTitle, { color: HOME_SAGE.ink }]} numberOfLines={1}>Let’s find your next home</Text>
+              <Text style={[s.homeGreetingEyebrow, { color: colors.action }]}>Good morning,</Text>
+              <Text style={[s.homeGreetingTitle, { color: colors.foreground }]} numberOfLines={1}>Let’s find your next home</Text>
             </View>
             <Pressable
               onPress={() => router.push('/(tabs)/messages' as any)}
               accessibilityRole="button"
               accessibilityLabel="Open Messages"
               testID="home-messages-action"
-              style={({ pressed }) => [s.homeActionButton, { backgroundColor: HOME_SAGE.white, opacity: pressed ? 0.72 : 1 }]}
+              style={({ pressed }) => [s.homeActionButton, { backgroundColor: colors.card, borderColor: colors.action, borderWidth: 1, opacity: pressed ? 0.72 : 1 }]}
             >
-              <Feather name="message-square" size={19} color={HOME_SAGE.ink} />
+              <Feather name="message-square" size={19} color={colors.action} />
             </Pressable>
             <View style={s.homeBellWrap}><NotificationBell compact /></View>
           </View>
 
-          <View style={[s.homeSearchRow, { backgroundColor: HOME_SAGE.white, borderColor: HOME_SAGE.border }]}>
+          <View style={[s.homeSearchRow, { backgroundColor: colors.card, borderColor: colors.action }]}>
             <Pressable
               onPress={() => router.push('/explore' as any)}
               accessibilityRole="button"
@@ -1684,8 +1723,8 @@ export default function HomeScreen() {
               testID="home-search-action"
               style={({ pressed }) => [s.homeSearchAction, { opacity: pressed ? 0.82 : 1 }]}
             >
-              <Feather name="search" size={19} color={HOME_SAGE.ink} />
-              <Text style={[s.homeSearchPlaceholder, { color: HOME_SAGE.muted }]} numberOfLines={1}>Search by city, neighborhood...</Text>
+              <Feather name="search" size={19} color={colors.action} />
+              <Text style={[s.homeSearchPlaceholder, { color: colors.mutedForeground }]} numberOfLines={1}>Search by city, neighborhood...</Text>
             </Pressable>
             <Pressable
               onPress={() => router.push('/explore' as any)}
@@ -1695,40 +1734,28 @@ export default function HomeScreen() {
               hitSlop={8}
               style={s.homeFilterButton}
             >
-              <Feather name="sliders" size={19} color={HOME_SAGE.ink} />
+              <Feather name="sliders" size={19} color={colors.action} />
             </Pressable>
           </View>
 
-          <View style={s.homeHeroCard} testID="home-hero-banner">
-            <ExpoImage
-              source={HOME_HERO_IMAGE}
-              contentFit="cover"
-              cachePolicy="memory-disk"
-              style={StyleSheet.absoluteFill}
-              accessibilityLabel="A welcoming home surrounded by trees"
-            />
-            <LinearGradient
-              colors={['rgba(35, 73, 62, 0.93)', 'rgba(35, 73, 62, 0.68)', 'rgba(35, 73, 62, 0.02)']}
-              locations={[0, 0.54, 1]}
-              start={{ x: 0, y: 0.5 }}
-              end={{ x: 1, y: 0.5 }}
-              style={StyleSheet.absoluteFill}
-              pointerEvents="none"
-            />
-            <View style={s.homeHeroCopy}>
-              <Text style={s.homeHeroTitle}>A Brighter Way to Home</Text>
-              <Text style={s.homeHeroSubtitle}>Discover properties that match your goals.</Text>
-              <Pressable
-                onPress={() => router.push({ pathname: '/explore', params: { type: transaction, propertyType: 'House' } })}
-                accessibilityRole="button"
-                accessibilityLabel="Browse Homes"
-                testID="home-browse-homes"
-                style={({ pressed }) => [s.homeHeroCta, { backgroundColor: HOME_SAGE.white, opacity: pressed ? 0.8 : 1 }]}
-              >
-                <Text style={[s.homeHeroCtaText, { color: HOME_SAGE.accent }]}>Browse Homes</Text>
-                <Feather name="arrow-up-right" size={15} color={HOME_SAGE.accent} />
-              </Pressable>
-            </View>
+          <View testID="home-hero-banner">
+            {bannerSlides.length ? <HomeCategoryBannerCarousel slides={bannerSlides} isVisible={tabFocused} /> : (
+              bannerLoading ? (
+                <View style={[s.homeBannerLoading, { backgroundColor: colors.card, borderColor: colors.border }]} testID="home-banner-loading">
+                  <View style={[s.homeBannerSkeleton, { backgroundColor: colors.muted }]} />
+                  <View style={[s.homeBannerSkeletonShort, { backgroundColor: colors.muted }]} />
+                </View>
+              ) : bannerError ? (
+                <View style={[s.homeBannerLoading, { backgroundColor: colors.card, borderColor: colors.border }]} testID="home-banner-error">
+                  <Feather name="alert-circle" size={20} color={colors.action} />
+                  <Text style={{ color: colors.foreground }}>Categories could not load.</Text>
+                  <NavyGradientPressable onPress={() => { void refreshHomeBanners(); }}
+                    style={[s.homeBannerRetry, { ...glassControlStyle(colors, 'action') }]}>
+                    <Text style={{ color: colors.actionForeground, fontFamily: 'Inter_600SemiBold', fontSize: 12 }}>Try again</Text>
+                  </NavyGradientPressable>
+                </View>
+              ) : null
+            )}
           </View>
 
           <ScrollView
@@ -1738,7 +1765,7 @@ export default function HomeScreen() {
             testID="home-property-category-shortcuts"
           >
             {HOME_DISCOVERY_CATEGORIES.map((category, index) => (
-              <Pressable
+              <NavyGradientPressable
                 key={category.key}
                 testID={`home-property-category-${category.key}`}
                 accessibilityRole="button"
@@ -1753,12 +1780,12 @@ export default function HomeScreen() {
                 })}
                 style={({ pressed }) => [
                   s.homeCategoryChip,
-                  { backgroundColor: index === 0 ? HOME_SAGE.accent : HOME_SAGE.white, borderColor: index === 0 ? HOME_SAGE.accent : HOME_SAGE.border, opacity: pressed ? 0.76 : 1 },
+                  { backgroundColor: index === 0 ? colors.action : colors.card, borderColor: colors.action, opacity: pressed ? 0.76 : 1 },
                 ]}
               >
-                <Feather name={category.icon} size={15} color={index === 0 ? HOME_SAGE.white : HOME_SAGE.ink} />
-                <Text style={[s.homeCategoryLabel, { color: index === 0 ? HOME_SAGE.white : HOME_SAGE.ink }]}>{category.label}</Text>
-              </Pressable>
+                <Feather name={category.icon} size={15} color={index === 0 ? colors.primaryForeground : colors.action} />
+                <Text style={[s.homeCategoryLabel, { color: index === 0 ? colors.primaryForeground : colors.action }]}>{category.label}</Text>
+              </NavyGradientPressable>
             ))}
           </ScrollView>
         </View>
@@ -2042,16 +2069,14 @@ const s = StyleSheet.create({
   homeGreetingTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 15, lineHeight: 20, letterSpacing: -0.2 },
   homeActionButton: { width: 42, height: 42, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   homeBellWrap: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center' },
-  homeSearchRow: { minHeight: 52, marginTop: 17, marginBottom: 16, borderRadius: 17, borderWidth: 1, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 12, shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
+  homeSearchRow: { minHeight: 52, marginTop: 17, marginBottom: 16, borderRadius: 17, borderWidth: 1, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 12 },
   homeSearchAction: { flex: 1, minWidth: 0, minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 12 },
   homeSearchPlaceholder: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13 },
   homeFilterButton: { width: 32, height: 38, alignItems: 'center', justifyContent: 'center' },
-  homeHeroCard: { height: 202, borderRadius: 19, overflow: 'hidden', justifyContent: 'center' },
-  homeHeroCopy: { width: '62%', paddingHorizontal: 17, paddingVertical: 16, gap: 9 },
-  homeHeroTitle: { color: HOME_SAGE.white, fontFamily: 'Inter_700Bold', fontSize: 24, lineHeight: 28, letterSpacing: -0.45 },
-  homeHeroSubtitle: { color: HOME_SAGE.white, fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18 },
-  homeHeroCta: { minHeight: 42, alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 7, borderRadius: 14, paddingHorizontal: 15, marginTop: 1 },
-  homeHeroCtaText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
+  homeBannerLoading: { height: 202, borderRadius: 19, borderWidth: 1, padding: 18, justifyContent: 'flex-end', gap: 8, overflow: 'hidden' },
+  homeBannerSkeleton: { height: 22, width: '72%', borderRadius: 6 },
+  homeBannerSkeletonShort: { height: 12, width: '48%', borderRadius: 5 },
+  homeBannerRetry: { minHeight: 36, borderRadius: 10, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' },
   homeCategoryRow: { gap: 9, paddingTop: 15, paddingBottom: 1 },
   homeCategoryChip: { minHeight: 46, borderWidth: 1, borderRadius: 24, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   homeCategoryLabel: { fontFamily: 'Inter_500Medium', fontSize: 13 },

@@ -44,14 +44,14 @@ export function NotificationBell({ compact = false, inverse = false }: { compact
         styles.button,
         !inverse && !compact && glassControlStyle(colors, 'secondary'),
         {
-          width: compact ? 36 : 42,
-          height: compact ? 36 : 42,
+          width: compact ? 44 : 42,
+          height: compact ? 44 : 42,
           borderWidth: inverse || compact ? 0 : 1,
           opacity: pressed ? 0.75 : 1,
         },
       ]}
     >
-      <Feather name="bell" size={compact ? 17 : 19} color={inverse ? colors.splashWhite : colors.action} />
+      <Feather name="bell" size={compact ? 22 : 19} color={inverse ? colors.splashWhite : colors.action} />
       {unread > 0 ? (
         <NavyGradientSurface style={[styles.count, { backgroundColor: colors.action }]}>
           <Text style={styles.countText}>{unread > 9 ? '9+' : unread}</Text>

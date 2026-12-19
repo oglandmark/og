@@ -1715,7 +1715,7 @@ export default function HomeScreen() {
               testID="home-messages-action"
               style={({ pressed }) => [s.homeHeaderIconButton, { opacity: pressed ? 0.72 : 1 }]}
             >
-              <Feather name="message-square" size={19} color={colors.action} />
+              <Feather name="message-square" size={22} color={colors.action} />
             </Pressable>
             <View style={s.homeBellWrap}><NotificationBell compact /></View>
           </View>
@@ -2094,7 +2094,7 @@ const s = StyleSheet.create({
   homeGreetingCopy: { flex: 1, minWidth: 0, paddingLeft: 2 },
   homeGreetingEyebrow: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18 },
   homeGreetingTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 15, lineHeight: 20, letterSpacing: -0.2 },
-  homeBellWrap: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center' },
+  homeBellWrap: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   homeSearchRow: { minHeight: 52, marginTop: 17, marginBottom: 16, borderRadius: 17, borderWidth: 1, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 12 },
   homeSearchAction: { flex: 1, minWidth: 0, minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 12 },
   homeSearchPlaceholder: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13 },

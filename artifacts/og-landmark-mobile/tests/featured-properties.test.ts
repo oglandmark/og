@@ -26,6 +26,7 @@ test('Home top discovery structure matches the new header, search, hero, and cat
   assert.match(home, /<MenuDrawer open=\{drawerOpen\}/);
   assert.match(home, /testID="home-messages-action"/);
   assert.match(home, /onPress=\{\(\) => router\.push\('\/\(tabs\)\/messages' as any\)\}/);
+  assert.match(home, /<Feather name="message-square" size=\{22\} color=\{colors\.action\} \/>/);
   assert.match(home, /testID="home-messages-action"[\s\S]*?s\.homeHeaderIconButton/);
   const headerIconButtonStyle = home.slice(
     home.indexOf('homeHeaderIconButton:'),

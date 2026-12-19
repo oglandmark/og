@@ -13,6 +13,10 @@ import {
   repeatHomeBannerSlides,
   selectHomeBannerRecords,
 } from '../lib/homeBannerSlides';
+import {
+  createWaveEdgeCssClipPath,
+  createWaveEdgeMaskPath,
+} from '../components/wave-edge-mask-path';
 import type { BannerSlide } from '../lib/api';
 
 const bannerCarousel = readFileSync(
@@ -89,12 +93,22 @@ test('banner uses a rounded photo-card treatment with readable left-aligned over
   assert.match(bannerCarousel, /fontFamily:\s*'Inter_700Bold'/);
   assert.match(bannerCarousel, /<WaveEdgeMask[\s\S]*?styles\.bottomGradient[\s\S]*?styles\.copy[\s\S]*?<\/WaveEdgeMask>/);
   assert.doesNotMatch(bannerCarousel, /fill=\{colors\.background\}/);
-  assert.match(nativeWaveMask, /<MaskedView[\s\S]*?maskElement[\s\S]*?createWaveEdgeMaskPath\(maskHeight\)[\s\S]*?fill="white"/);
+  assert.match(nativeWaveMask, /<CompatibleMaskedView[\s\S]*?maskElement[\s\S]*?createWaveEdgeMaskPath\(maskHeight\)[\s\S]*?fill="white"/);
   assert.match(webWaveMask, /createWaveEdgeCssClipPath\(width,\s*height\)[\s\S]*?clipPath/);
   assert.match(bannerCarousel, /borderBottomWidth:\s*0/);
   assert.match(bannerCarousel, /styles\.bottomWave[\s\S]*?fill="none"[\s\S]*?stroke=\{colors\.splashWhite\}/);
   assert.match(bannerCarousel, /bottomWave:\s*\{[\s\S]*?bottom:\s*0,[\s\S]*?left:\s*0/);
   assert.match(bannerCarousel, /numberOfLines=\{2\}/);
+});
+
+test('wave mask keeps the card above the wave and clips its lower area', () => {
+  const nativePath = createWaveEdgeMaskPath(220);
+  const webPath = createWaveEdgeCssClipPath(180, 220);
+
+  assert.match(nativePath, /^M 0 207\.54/);
+  assert.ok(nativePath.endsWith('L 400 0 L 0 0 Z'));
+  assert.match(webPath, /^path\("M 0 207\.54/);
+  assert.ok(webPath.endsWith('L 180 0 L 0 0 Z")'));
 });
 
 test('Home banner clips neighboring slides and keeps the card shadow inside its page', () => {

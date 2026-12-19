@@ -17,6 +17,8 @@ import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 export default function SignUpScreen() {
   const insets = useSafeAreaInsets();
@@ -145,9 +147,9 @@ export default function SignUpScreen() {
           <Text style={[styles.otpTitle, { color: colors.foreground }]}>Verify your email</Text>
           <Text style={[styles.otpIntro, { color: colors.authMuted }]}>Enter the six-digit code we sent to your email.</Text>
           <View style={[styles.otpEmailCard, { backgroundColor: colors.surfaceTint, borderColor: colors.glassBorder }]}>
-            <View style={[styles.otpMailIcon, { backgroundColor: colors.tealSoft }]}>
+            <NavyGradientSurface style={[styles.otpMailIcon, { backgroundColor: colors.tealSoft }]}>
               <Feather name="mail" size={18} color={colors.teal} />
-            </View>
+            </NavyGradientSurface>
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={[styles.otpEmailLabel, { color: colors.mutedForeground }]}>CODE SENT TO</Text>
               <Text style={[styles.otpEmail, { color: colors.foreground }]} numberOfLines={2}>{verificationEmail}</Text>
@@ -160,7 +162,7 @@ export default function SignUpScreen() {
                 const digit = verificationCode[index] ?? '';
                 const active = isCodeFocused && index === Math.min(verificationCode.length, 5);
                 return (
-                  <View
+                  <NavyGradientSurface
                     key={index}
                     style={[
                       styles.otpDigit,
@@ -171,7 +173,7 @@ export default function SignUpScreen() {
                     ]}
                   >
                     <Text style={[styles.otpDigitText, { color: colors.foreground }]}>{digit}</Text>
-                  </View>
+                  </NavyGradientSurface>
                 );
               })}
             </View>
@@ -200,7 +202,7 @@ export default function SignUpScreen() {
           </View>
           <Text style={[styles.otpExpiry, { color: colors.mutedForeground }]}>The code expires in 10 minutes.</Text>
           {(!!error || !!verificationNotice) && (
-            <View
+            <NavyGradientSurface
               style={[
                 styles.otpMessage,
                 { backgroundColor: error ? `${colors.destructive}0D` : colors.tealSoft },
@@ -211,7 +213,7 @@ export default function SignUpScreen() {
             >
               <Feather name={error ? 'alert-circle' : 'check-circle'} size={15} color={error ? colors.destructive : colors.teal} />
               <Text style={[styles.otpMessageText, { color: error ? colors.destructive : colors.teal }]}>{error || verificationNotice}</Text>
-            </View>
+            </NavyGradientSurface>
           )}
           <AuthPrimaryButton label="Verify email" accessibilityLabel="Verify email" loading={loading} onPress={() => { void handleVerifyEmail(); }} variant="navy" />
           <View style={styles.otpResendRow}>
@@ -233,10 +235,10 @@ export default function SignUpScreen() {
           </View>
 
           {!!error && (
-            <View style={[styles.errorBox, { backgroundColor: `${colors.destructive}0D`, borderColor: `${colors.destructive}30` }]}>
+            <NavyGradientSurface style={[styles.errorBox, { backgroundColor: `${colors.destructive}0D`, borderColor: `${colors.destructive}30` }]}>
               <Feather name="alert-circle" size={15} color={colors.destructive} />
               <Text style={[styles.errorText, { color: colors.destructive, textAlign: rtl }]}>{error}</Text>
-            </View>
+            </NavyGradientSurface>
           )}
 
           <View style={styles.inputStack}>
@@ -262,7 +264,7 @@ export default function SignUpScreen() {
           </View>
 
           <View style={styles.termsRow}>
-            <Pressable
+            <NavyGradientPressable
               onPress={() => { setTermsAccepted((value) => !value); setError(''); }}
               accessibilityRole="checkbox"
               accessibilityState={{ checked: termsAccepted }}
@@ -270,7 +272,7 @@ export default function SignUpScreen() {
               style={[styles.checkbox, glassControlStyle(colors, termsAccepted ? 'gold' : 'secondary')]}
             >
               {termsAccepted && <Feather name="check" size={14} color={colors.action} />}
-            </Pressable>
+            </NavyGradientPressable>
             <Text style={[styles.termsText, { color: colors.authMuted }]}>
               {tr('authTermsPrefix')}{' '}
               <Text onPress={openLegal} style={[styles.termsLink, { color: colors.authGoldText }]}>{tr('authTermsLink')}</Text>

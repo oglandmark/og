@@ -22,6 +22,8 @@ import {
   updateVisitStatus, visitStatusColor, isUpcoming, formatVisitDate, newVisitId,
 } from '@/lib/siteVisitStore';
 import { getDevProjects } from '@/lib/developerStore';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 export default function SiteVisitsScreen() {
   const colors  = useColors();
@@ -154,9 +156,9 @@ export default function SiteVisitsScreen() {
         <View style={[sv.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
           {/* Top row */}
           <View style={sv.cardTop}>
-            <View style={[sv.avatar, { backgroundColor: colors.action }]}>
+            <NavyGradientSurface style={[sv.avatar, { backgroundColor: colors.action }]}>
               <Text style={sv.avatarText}>{visit.visitorName[0]}</Text>
-            </View>
+            </NavyGradientSurface>
             <View style={{ flex: 1 }}>
               <Text style={[sv.visitorName, { color: colors.foreground, textAlign: rtl }]}>{visit.visitorName}</Text>
               <Text style={[sv.projectName, { color: colors.action, textAlign: rtl }]}>{visit.projectName}</Text>
@@ -192,32 +194,32 @@ export default function SiteVisitsScreen() {
           {(canConfirm || canComplete || canReschedule || canReject) && (
             <View style={[sv.actions, { marginTop: 12 }]}>
               {canConfirm && (
-                <Pressable onPress={() => { void handleAction(visit, 'confirm'); }}
+                <NavyGradientPressable onPress={() => { void handleAction(visit, 'confirm'); }}
                   style={[sv.actionBtn, glassControlStyle(colors, 'success')]}>
                   <Feather name="check" size={12} color={colors.action} />
                   <Text style={[sv.actionBtnText, { color: colors.action }]}>{tr('visitActionConfirm')}</Text>
-                </Pressable>
+                </NavyGradientPressable>
               )}
               {canReschedule && (
-                <Pressable onPress={() => { void handleAction(visit, 'reschedule'); }}
+                <NavyGradientPressable onPress={() => { void handleAction(visit, 'reschedule'); }}
                   style={[sv.actionBtn, glassControlStyle(colors, 'warning')]}>
                   <Feather name="calendar" size={12} color="#001F3F" />
                   <Text style={[sv.actionBtnText, { color: '#001F3F' }]}>{tr('visitActionReschedule')}</Text>
-                </Pressable>
+                </NavyGradientPressable>
               )}
               {canComplete && (
-                <Pressable onPress={() => { void handleAction(visit, 'complete'); }}
+                <NavyGradientPressable onPress={() => { void handleAction(visit, 'complete'); }}
                   style={[sv.actionBtn, glassControlStyle(colors, 'success')]}>
                   <Feather name="check-circle" size={12} color={colors.successForeground} />
                   <Text style={[sv.actionBtnText, { color: colors.successForeground }]}>{tr('visitActionComplete')}</Text>
-                </Pressable>
+                </NavyGradientPressable>
               )}
               {canReject && (
-                <Pressable onPress={() => { void handleAction(visit, 'reject'); }}
+                <NavyGradientPressable onPress={() => { void handleAction(visit, 'reject'); }}
                   style={[sv.actionBtn, glassControlStyle(colors, 'destructive')]}>
                   <Feather name="x" size={12} color={colors.destructiveForeground} />
                   <Text style={[sv.actionBtnText, { color: colors.destructiveForeground }]}>{tr('visitActionReject')}</Text>
-                </Pressable>
+                </NavyGradientPressable>
               )}
             </View>
           )}
@@ -244,13 +246,13 @@ export default function SiteVisitsScreen() {
               <Text style={[sv.eyebrow, { color: colors.action }]}>DEVELOPER PORTAL</Text>
               <Text style={[sv.title, { color: colors.foreground }]}>{tr('siteVisitsTitle')}</Text>
             </View>
-            <Pressable onPress={() => setShowForm(!showForm)}
+            <NavyGradientPressable onPress={() => setShowForm(!showForm)}
               style={[sv.addBtn, glassControlStyle(colors, showForm ? 'secondary' : 'gold')]}>
               <Feather name={showForm ? 'x' : 'plus'} size={14} color={showForm ? colors.foreground : colors.primaryActionForeground} />
               <Text style={[sv.addBtnText, { color: showForm ? colors.foreground : colors.primaryActionForeground }]}>
                 {showForm ? 'Cancel' : tr('addSiteVisitBtn')}
               </Text>
-            </Pressable>
+            </NavyGradientPressable>
           </View>
           <Text style={[sv.subtitle, { color: colors.mutedForeground, paddingHorizontal: 20, marginBottom: 16, marginTop: 4 }]}>
             {tr('siteVisitsSubtitle')}
@@ -259,7 +261,7 @@ export default function SiteVisitsScreen() {
 
         {/* ── Stats banner ──────────────────────────────── */}
         <AnimatedReveal delay={40}>
-          <View style={[sv.statsBanner, { backgroundColor: colors.action, marginHorizontal: 20 }]}>
+          <NavyGradientSurface style={[sv.statsBanner, { backgroundColor: colors.action, marginHorizontal: 20 }]}>
             {[
               { label: 'Total',    value: visits.length },
               { label: tr('upcomingVisitsLabel').replace('UPCOMING','Upcoming'), value: totalUpcoming },
@@ -270,7 +272,7 @@ export default function SiteVisitsScreen() {
                 <Text style={sv.statLabel}>{s.label}</Text>
               </View>
             ))}
-          </View>
+          </NavyGradientSurface>
         </AnimatedReveal>
 
         {/* ── Add visit form ────────────────────────────── */}
@@ -323,10 +325,10 @@ export default function SiteVisitsScreen() {
                 />
               </View>
 
-              <Pressable onPress={() => { void handleSaveVisit(); }} disabled={saving}
+              <NavyGradientPressable onPress={() => { void handleSaveVisit(); }} disabled={saving}
                 style={[sv.saveBtn, glassControlStyle(colors, 'gold')]}>
                 <Text style={[sv.saveBtnText, { color: colors.primaryActionForeground }]}>{saving ? 'Saving...' : 'Save Visit'}</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           </AnimatedReveal>
         )}

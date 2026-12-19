@@ -16,6 +16,7 @@ import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
 import { glassControlStyle } from '@/components/glassControls';
 import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import brandColors from '@/constants/colors';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { LocationPicker } from '@/components/LocationPicker';
 import { openGoogleMaps, type LocationData } from '@/lib/locationService';
 import { formatPropertyCoordinates, getPropertyCoordinates } from '@/lib/propertyCoordinates';
@@ -27,6 +28,7 @@ import {
   getAdminPropertyReview, AdminPropertyReview, setAdminDemoPropertiesHidden,
 } from '@/lib/api';
 import { formatPrice, properties as bundledDemoProperties, Property as DemoProperty } from '@/lib/properties';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 const NAVY = brandColors.light.actionDeep;
 const GOLD = brandColors.light.gold;
@@ -249,7 +251,7 @@ export default function AdminProperties() {
             {hidden ? 'Removed from app' : 'Offline fallback'}
           </Text>
         </View>
-        <Pressable
+        <NavyGradientPressable
           accessibilityRole="button"
           accessibilityLabel={`${hidden ? 'Restore' : 'Remove'} ${item.title}`}
           testID={`admin-demo-property-toggle-${item.id}`}
@@ -261,7 +263,7 @@ export default function AdminProperties() {
           <Text style={[s.demoActionText, { color: hidden ? colors.successForeground : colors.destructiveForeground }]}>
             {hidden ? 'Restore' : 'Remove'}
           </Text>
-        </Pressable>
+        </NavyGradientPressable>
       </View>
     );
   };
@@ -392,10 +394,10 @@ export default function AdminProperties() {
               : 'No GPS coordinates — using address'}
           </Text>
           <View style={s.locActions}>
-            <Pressable style={[s.locBtn, glassControlStyle(colors, 'gold')]} onPress={() => openInMaps(item)}>
+            <NavyGradientPressable style={[s.locBtn, glassControlStyle(colors, 'gold')]} onPress={() => openInMaps(item)}>
               <Feather name="map" size={13} color={colors.primaryActionForeground} />
               <Text style={[s.locBtnText, { color: colors.primaryActionForeground }]}>Open in Maps</Text>
-            </Pressable>
+            </NavyGradientPressable>
             <Pressable
               style={[s.locBtn, glassControlStyle(colors, 'secondary')]}
               onPress={() => beginLocationEdit(item)}
@@ -408,36 +410,36 @@ export default function AdminProperties() {
 
       {/* Action buttons */}
       <View style={s.actions}>
-        <Pressable style={[s.actBtn, glassControlStyle(colors, 'action')]} onPress={() => void openReview(item)}>
+        <NavyGradientPressable style={[s.actBtn, glassControlStyle(colors, 'action')]} onPress={() => void openReview(item)}>
           <Feather name="eye" size={13} color="#FFFDF7" />
           <Text style={s.actText}>Review</Text>
-        </Pressable>
+        </NavyGradientPressable>
         {(item.approvalStatus === 'Pending' || !item.approvalStatus) && (
           <>
-            <Pressable style={[s.actBtn, glassControlStyle(colors, 'success')]} onPress={() => doApprove(item)}>
+            <NavyGradientPressable style={[s.actBtn, glassControlStyle(colors, 'success')]} onPress={() => doApprove(item)}>
               <Feather name="check" size={13} color="#FFFDF7" />
               <Text style={s.actText}>Approve</Text>
-            </Pressable>
-            <Pressable style={[s.actBtn, glassControlStyle(colors, 'destructive')]} onPress={() => beginReject(item)}>
+            </NavyGradientPressable>
+            <NavyGradientPressable style={[s.actBtn, glassControlStyle(colors, 'destructive')]} onPress={() => beginReject(item)}>
               <Feather name="x" size={13} color="#FFFDF7" />
               <Text style={s.actText}>Reject</Text>
-            </Pressable>
-            <Pressable style={[s.actBtn, glassControlStyle(colors, 'warning')]} onPress={() => beginRequestChanges(item)}>
+            </NavyGradientPressable>
+            <NavyGradientPressable style={[s.actBtn, glassControlStyle(colors, 'warning')]} onPress={() => beginRequestChanges(item)}>
               <Feather name="edit-3" size={13} color={colors.warningForeground} />
               <Text style={[s.actText, { color: colors.warningForeground }]}>Request changes</Text>
-            </Pressable>
+            </NavyGradientPressable>
           </>
         )}
-        <Pressable style={[s.actBtn, glassControlStyle(colors, item.featured ? 'gold' : 'secondary')]} onPress={() => doFeature(item)}>
+        <NavyGradientPressable style={[s.actBtn, glassControlStyle(colors, item.featured ? 'gold' : 'secondary')]} onPress={() => doFeature(item)}>
           <Feather name="star" size={13} color={item.featured ? colors.primaryActionForeground : colors.action} />
           <Text style={[s.actText, { color: item.featured ? colors.primaryActionForeground : colors.action }]}>
             {item.featured ? 'Unfeature' : 'Feature'}
           </Text>
-        </Pressable>
-        <Pressable style={[s.actBtn, glassControlStyle(colors, 'destructive')]} onPress={() => doDelete(item.id)}>
+        </NavyGradientPressable>
+        <NavyGradientPressable style={[s.actBtn, glassControlStyle(colors, 'destructive')]} onPress={() => doDelete(item.id)}>
           <Feather name="trash-2" size={13} color={colors.destructiveForeground} />
           <Text style={[s.actText, { color: colors.destructiveForeground }]}>Delete</Text>
-        </Pressable>
+        </NavyGradientPressable>
       </View>
     </View>
   );};  
@@ -446,9 +448,9 @@ export default function AdminProperties() {
     <View style={[s.root, { backgroundColor: colors.background }]}>
       {/* Header */}
       <View style={[s.header, { backgroundColor: NAVY, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
-        <Pressable onPress={() => router.back()} hitSlop={8} style={[s.headerBack, glassControlStyle(colors, 'action')]}>
+        <NavyGradientPressable onPress={() => router.back()} hitSlop={8} style={[s.headerBack, glassControlStyle(colors, 'action')]}>
           <Feather name="arrow-left" size={20} color="#FFFDF7" />
-        </Pressable>
+        </NavyGradientPressable>
         <Text style={s.headerTitle}>Properties</Text>
         <View style={{ width: 24 }} />
       </View>
@@ -472,9 +474,9 @@ export default function AdminProperties() {
         <View style={s.empty}>
           <Feather name="wifi-off" size={40} color="#001F3F" />
           <Text style={[s.emptyText, { color: colors.foreground }]}>{loadError}</Text>
-          <Pressable style={[s.actBtn, glassControlStyle(colors, 'gold')]} onPress={() => { setLoading(true); load(); }}>
+          <NavyGradientPressable style={[s.actBtn, glassControlStyle(colors, 'gold')]} onPress={() => { setLoading(true); load(); }}>
             <Text style={[s.actText, { color: colors.primaryActionForeground }]}>Retry</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       ) : tab === 'Demos' ? (
         <FlatList
@@ -489,7 +491,7 @@ export default function AdminProperties() {
                 These bundled examples appear only as an offline fallback. Remove them here to hide them across the app.
               </Text>
               {demoProperties.some(item => !hiddenDemoPropertyIds.includes(item.id)) ? (
-                <Pressable
+                <NavyGradientPressable
                   accessibilityRole="button"
                   testID="admin-remove-all-demo-properties"
                   disabled={demoActionBusy}
@@ -498,7 +500,7 @@ export default function AdminProperties() {
                 >
                   <Feather name="trash-2" size={14} color={colors.destructiveForeground} />
                   <Text style={[s.removeAllDemosText, { color: colors.destructiveForeground }]}>Remove all visible demos</Text>
-                </Pressable>
+                </NavyGradientPressable>
               ) : null}
             </View>
           }
@@ -572,14 +574,14 @@ export default function AdminProperties() {
               <Pressable onPress={() => closeLocationEdit()} style={[s.modalCancel, glassControlStyle(colors, 'secondary')]}>
                 <Text style={[s.modalCancelText, { color: colors.foreground }]}>Cancel</Text>
               </Pressable>
-              <Pressable
+              <NavyGradientPressable
                 onPress={saveLocationEdit}
                 disabled={savingLocation || !editConfirmed}
                 style={[s.modalSave, { ...glassControlStyle(colors, 'gold'), opacity: savingLocation || !editConfirmed ? 0.55 : 1 }]}
               >
                 {savingLocation ? <ActivityIndicator size="small" color={colors.primaryActionForeground} /> : <Feather name="check" size={15} color={colors.primaryActionForeground} />}
                 <Text style={[s.modalSaveText, { color: colors.primaryActionForeground }]}>{savingLocation ? 'Saving…' : 'Save Location'}</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           </PopupGlassSurface>
         </View>
@@ -615,14 +617,14 @@ export default function AdminProperties() {
               >
                 <Text style={[s.modalCancelText, { color: colors.foreground }]}>Cancel</Text>
               </Pressable>
-              <Pressable
+              <NavyGradientPressable
                 onPress={submitReject}
                 disabled={rejecting}
                 style={[s.modalSave, { ...glassControlStyle(colors, reviewDecision === 'request_changes' ? 'warning' : 'destructive'), opacity: rejecting ? 0.6 : 1 }]}
               >
                 {rejecting ? <ActivityIndicator size="small" color="#FFFDF7" /> : <Feather name={reviewDecision === 'request_changes' ? 'edit-3' : 'x'} size={15} color="#FFFDF7" />}
                 <Text style={[s.modalSaveText, { color: '#FFFDF7' }]}>{rejecting ? 'Saving…' : reviewDecision === 'request_changes' ? 'Send correction request' : 'Reject Listing'}</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           </PopupGlassSurface>
         </View>
@@ -658,7 +660,9 @@ export default function AdminProperties() {
               <ScrollView contentContainerStyle={s.reviewBody} showsVerticalScrollIndicator={false}>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.reviewImages}>
                   {(reviewData.property.images ?? []).map((uri, index) => (
-                    <Image key={`${uri}-${index}`} source={{ uri }} style={s.reviewImage} resizeMode="cover" />
+                    <NavyGradientSurface key={`${uri}-${index}`} style={s.reviewImage}>
+                      <Image source={{ uri }} style={[StyleSheet.absoluteFill, { borderRadius: 10 }]} resizeMode="cover" />
+                    </NavyGradientSurface>
                   ))}
                 </ScrollView>
                 <View style={s.reviewGrid}>
@@ -683,13 +687,13 @@ export default function AdminProperties() {
                   ))}
                 </View>
                 {getPropertyCoordinates(reviewData.property) ? (
-                  <Pressable
+                  <NavyGradientPressable
                     style={[s.locBtn, glassControlStyle(colors, 'gold'), { alignSelf: 'flex-start', marginTop: 12 }]}
                     onPress={() => openInMaps(reviewData.property)}
                   >
                     <Feather name="map" size={13} color={GOLD_TEXT} />
                     <Text style={[s.locBtnText, { color: GOLD_TEXT }]}>Open exact pin in Maps</Text>
-                  </Pressable>
+                  </NavyGradientPressable>
                 ) : null}
                 <Text style={[s.reviewSectionTitle, { color: colors.foreground }]}>Description</Text>
                 <Text style={[s.reviewDescription, { color: colors.mutedForeground }]}>

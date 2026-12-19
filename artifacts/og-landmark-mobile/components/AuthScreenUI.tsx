@@ -18,8 +18,10 @@ import { LocalizedText as Text } from '@/components/LocalizedText';
 import { KeyboardAwareScrollViewCompat } from '@/components/KeyboardAwareScrollViewCompat';
 import { useLanguage } from '@/context/LanguageContext';
 import { useColors } from '@/hooks/useColors';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { glassControlStyle } from '@/components/glassControls';
 import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 const HOUSE = require('../assets/images/auth-house.png');
 const AUTH_SHEET_TOP = 295;
@@ -131,7 +133,7 @@ export function AuthPrimaryButton({
   const isNavy = variant === 'navy';
   const buttonForeground = isNavy ? colors.primaryForeground : colors.primaryActionForeground;
   return (
-    <Pressable
+    <NavyGradientPressable
       onPress={onPress}
       disabled={loading}
       accessibilityRole="button"
@@ -139,11 +141,11 @@ export function AuthPrimaryButton({
       style={({ pressed }) => [
         styles.primaryButton,
         glassControlStyle(colors, isNavy ? 'action' : 'gold'),
-        { borderWidth: 1, borderColor: isNavy ? colors.actionDeep : colors.primaryAction },
+        { backgroundColor: 'transparent', borderWidth: 1, borderColor: isNavy ? colors.actionDeep : colors.primaryAction },
         pressed && !loading && { opacity: 0.9 },
       ]}
     >
-      <View style={[styles.primaryButtonFill, { backgroundColor: isNavy ? colors.actionDeep : colors.primaryAction }]}>
+      <NavyGradientSurface style={[styles.primaryButtonFill, { backgroundColor: isNavy ? colors.actionDeep : colors.primaryAction }]}>
         {loading ? (
           <ActivityIndicator color={buttonForeground} />
         ) : (
@@ -152,8 +154,8 @@ export function AuthPrimaryButton({
             <Feather name="arrow-right" size={20} color={buttonForeground} />
           </>
         )}
-      </View>
-    </Pressable>
+      </NavyGradientSurface>
+    </NavyGradientPressable>
   );
 }
 
@@ -224,13 +226,13 @@ export function AuthSocialButtons({ disabled }: { disabled: boolean }) {
             <Text style={[styles.socialModalMessage, { color: colors.authMuted }]}>
               {tr('authSocialComingSoon').replace('{provider}', comingSoonProvider ?? '')}
             </Text>
-            <Pressable
+            <NavyGradientPressable
               onPress={closeComingSoon}
               accessibilityRole="button"
               style={[styles.socialModalClose, glassControlStyle(colors, 'action')]}
             >
               <Text style={[styles.socialModalCloseText, { color: colors.actionForeground }]}>{tr('continueBtn')}</Text>
-            </Pressable>
+            </NavyGradientPressable>
           </PopupGlassSurface>
         </View>
       </Modal>

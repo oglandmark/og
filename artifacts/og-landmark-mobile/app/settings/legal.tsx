@@ -6,6 +6,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { AnimatedReveal } from '@/components/AnimatedReveal';
 import { useColors } from '@/hooks/useColors';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { glassControlStyle } from '@/components/glassControls';
 import { BrandMark } from '@/components/BrandMark';
 
@@ -26,7 +27,7 @@ function BulletList({
     <View style={styles.bulletList}>
       {items.map((item) => (
         <View key={item} style={styles.bulletRow}>
-          <View style={[styles.bullet, { backgroundColor: colors.primary }]} />
+          <NavyGradientSurface style={[styles.bullet, { backgroundColor: colors.primary }]} />
           <Text style={[styles.body, { color: colors.mutedForeground }]}>{item}</Text>
         </View>
       ))}
@@ -105,12 +106,12 @@ function LegalDocument({
         })}
       </View>
 
-      <View style={[styles.updated, { backgroundColor: colors.selectionTint, borderColor: colors.selectionBorder }]}>
+      <NavyGradientSurface style={[styles.updated, { backgroundColor: colors.selectionTint, borderColor: colors.selectionBorder }]}>
         <Feather name="calendar" size={13} color={colors.selectionForeground} />
         <Text style={[styles.updatedText, { color: colors.selectionForeground }]}>
           Effective {isTerms ? TERMS_EFFECTIVE_DATE : PRIVACY_EFFECTIVE_DATE}
         </Text>
-      </View>
+      </NavyGradientSurface>
 
       {isTerms ? (
         <>
@@ -230,7 +231,7 @@ function AboutContent({ colors }: { colors: ReturnType<typeof useColors> }) {
   return (
     <>
       <AnimatedReveal>
-        <View style={[styles.aboutHero, { backgroundColor: colors.action }]}>
+        <NavyGradientSurface style={[styles.aboutHero, { backgroundColor: colors.action }]}>
           <View style={[styles.aboutMark, { backgroundColor: colors.accent }]}>
             <Feather name="home" size={23} color={colors.accentForeground} />
           </View>
@@ -240,7 +241,7 @@ function AboutContent({ colors }: { colors: ReturnType<typeof useColors> }) {
             <Text style={styles.aboutMetaText}>OG LANDMARK</Text>
             <Text style={styles.aboutMetaText}>REAL ESTATE IN PAKISTAN</Text>
           </View>
-        </View>
+        </NavyGradientSurface>
       </AnimatedReveal>
 
       <SectionCard icon="compass" eyebrow="OUR PERSPECTIVE" title="A more considered property platform" colors={colors}>
@@ -285,12 +286,12 @@ function AboutContent({ colors }: { colors: ReturnType<typeof useColors> }) {
         </View>
       </SectionCard>
 
-      <View style={[styles.disclaimer, { backgroundColor: colors.selectionTint, borderColor: colors.border }]}>
+      <NavyGradientSurface style={[styles.disclaimer, { backgroundColor: colors.selectionTint, borderColor: colors.border }]}>
         <Feather name="info" size={15} color={colors.selectionForeground} />
         <Text style={[styles.disclaimerText, { color: colors.selectionForeground }]}>
           OG Landmark is a platform for property discovery and communication. Always complete your own legal and financial due diligence before committing to a transaction.
         </Text>
-      </View>
+      </NavyGradientSurface>
     </>
   );
 }
@@ -299,7 +300,7 @@ function SecurityContent({ colors, router }: { colors: ReturnType<typeof useColo
   return (
     <>
       <AnimatedReveal>
-        <View style={[styles.securityHero, { backgroundColor: colors.action }]}>
+        <NavyGradientSurface style={[styles.securityHero, { backgroundColor: colors.action }]}>
           <View style={[styles.securityIcon, { backgroundColor: colors.accent }]}>
             <Feather name="shield" size={24} color={colors.accentForeground} />
           </View>
@@ -307,7 +308,7 @@ function SecurityContent({ colors, router }: { colors: ReturnType<typeof useColo
             <Text style={styles.securityTitle}>Your account, protected</Text>
             <Text style={styles.securityBody}>Practical controls and clear guidance for your OG Landmark account.</Text>
           </View>
-        </View>
+        </NavyGradientSurface>
       </AnimatedReveal>
 
       <SectionCard icon="lock" eyebrow="OUR APPROACH" title="Security built into the experience" colors={colors}>

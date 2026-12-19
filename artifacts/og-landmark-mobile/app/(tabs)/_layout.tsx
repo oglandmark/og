@@ -12,6 +12,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { TabBarVisibilityContext } from '@/context/TabBarScrollContext';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { getMobileSettings } from '@/lib/api';
 import { useMobileContent } from '@/hooks/useMobileContent';
 import { LocalizedText as Text } from '@/components/LocalizedText';
@@ -53,7 +54,7 @@ function PostAdIcon() {
   const colors = useColors();
 
   return (
-       <View style={[styles.postIcon, {
+       <NavyGradientSurface style={[styles.postIcon, {
          backgroundColor: colors.actionDeep,
          borderColor: colors.surfaceRaised,
          shadowColor: colors.shadow,
@@ -61,9 +62,9 @@ function PostAdIcon() {
          shadowOpacity: 0.22,
          shadowRadius: 12,
          elevation: 8,
-       }]}>
+        }]}>
        <Feather name="plus" size={23} color={colors.splashWhite} />
-    </View>
+     </NavyGradientSurface>
   );
 }
 

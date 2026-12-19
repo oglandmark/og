@@ -10,6 +10,8 @@ import { useAuth } from '@/context/AuthContext';
 import { deleteMyAccount } from '@/lib/api';
 import { clearLocalAccountData } from '@/lib/accountCleanup';
 import { getNotificationPermissionState, registerPushTokenForUser, type NotificationPermissionState } from '@/lib/pushNotifications';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 type SettingItem = { icon: keyof typeof Feather.glyphMap; title: string; detail: string; route?: string; action?: 'signout' | 'delete' | 'coming' | 'notifications' };
 
@@ -115,7 +117,7 @@ export default function SettingsHomeScreen() {
       }}
        style={({ pressed }) => [styles.row, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.82 : 1 }, index === 0 && styles.firstRow]}
     >
-      <View style={[styles.icon, { backgroundColor: colors.action + '14' }]}><Feather name={item.icon} size={17} color={colors.action} /></View>
+      <NavyGradientSurface style={[styles.icon, { backgroundColor: colors.action + '14' }]}><Feather name={item.icon} size={17} color={colors.action} /></NavyGradientSurface>
       <View style={styles.copy}>
         <Text style={[styles.rowTitle, { color: colors.foreground }]}>{item.title}</Text>
         <Text style={[styles.detail, { color: colors.mutedForeground }]}>{item.detail}</Text>
@@ -135,15 +137,15 @@ export default function SettingsHomeScreen() {
             <Text style={[styles.eyebrow, { color: colors.action }]}>OG LANDMARK</Text>
             <Text style={[styles.title, { color: colors.foreground }]}>Settings</Text>
           </View>
-          <View style={[styles.mark, { backgroundColor: colors.selectionBackground }]}>
+          <NavyGradientSurface style={[styles.mark, { backgroundColor: colors.selectionBackground }]}>
             <Feather name="sliders" size={17} color={colors.action} />
-          </View>
+          </NavyGradientSurface>
         </View>
 
         {isLoggedIn ? (
           <>
             <View style={[styles.identity, { backgroundColor: colors.card, borderColor: colors.border }]}>
-              <View style={[styles.identityMark, { backgroundColor: colors.selectionBackground }]}><Feather name="user" size={18} color={colors.action} /></View>
+              <NavyGradientSurface style={[styles.identityMark, { backgroundColor: colors.selectionBackground }]}><Feather name="user" size={18} color={colors.action} /></NavyGradientSurface>
               <View style={{ flex: 1 }}>
                 <Text style={[styles.identityName, { color: colors.foreground }]}>{user?.name || 'Your account'}</Text>
                 <Text style={[styles.identityEmail, { color: colors.mutedForeground }]}>{user?.email || user?.phone || 'Manage your OG Landmark account'}</Text>
@@ -153,31 +155,31 @@ export default function SettingsHomeScreen() {
             <Text style={[styles.sectionTitle, { color: colors.foreground }]}>ACCOUNT</Text>
             <View style={styles.group}>{privateItems.map(renderItem)}</View>
             {notificationExpanded ? (
-              <View style={[styles.notificationPanel, { backgroundColor: colors.selectionBackground, borderColor: colors.border }]}>
+              <NavyGradientSurface style={[styles.notificationPanel, { backgroundColor: colors.selectionBackground, borderColor: colors.border }]}>
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.rowTitle, { color: colors.foreground }]}>Notification access</Text>
                   <Text style={[styles.detail, { color: colors.mutedForeground }]}>{permissionLabel}. Get property approvals and OG Landmark announcements.</Text>
                 </View>
                 {notice ? <Text style={[styles.notice, { color: colors.action }]}>{notice}</Text> : null}
                 {permission?.status !== 'granted' ? (
-                  <Pressable testID="settings-enable-notifications" disabled={busy} onPress={() => void enableNotifications()} style={[styles.notificationButton, { ...glassControlStyle(colors, 'gold'), opacity: busy ? 0.55 : 1 }]}>
+                  <NavyGradientPressable testID="settings-enable-notifications" disabled={busy} onPress={() => void enableNotifications()} style={[styles.notificationButton, { ...glassControlStyle(colors, 'gold'), opacity: busy ? 0.55 : 1 }]}>
                     <Feather name={permission?.status === 'denied' && !permission.canAskAgain ? 'settings' : 'bell'} size={14} color={colors.primaryActionForeground} />
                     <Text style={[styles.notificationButtonText, { color: colors.primaryActionForeground }]}>{busy ? 'Updating…' : permission?.status === 'denied' && !permission.canAskAgain ? 'Open Device Settings' : 'Enable Notifications'}</Text>
-                  </Pressable>
+                  </NavyGradientPressable>
                 ) : null}
                 <Pressable testID="settings-manage-notifications" onPress={() => router.push('/settings/notifications' as any)} style={[styles.preferenceButton, glassControlStyle(colors, 'secondary')]}>
                   <Feather name="sliders" size={14} color={colors.action} />
                   <Text style={[styles.preferenceText, { color: colors.action }]}>Manage alert preferences</Text>
                   <Feather name="arrow-right" size={14} color={colors.action} />
                 </Pressable>
-              </View>
+              </NavyGradientSurface>
             ) : null}
           </>
         ) : (
           <View style={[styles.guestNote, { backgroundColor: colors.card, borderColor: colors.border }]}>
             <Feather name="lock" size={17} color={colors.action} />
             <Text style={[styles.guestCopy, { color: colors.foreground }]}>Sign in to manage account details and notification preferences.</Text>
-            <Pressable onPress={() => router.push('/(auth)/login' as any)} style={glassControlStyle(colors, 'gold')}><Text style={[styles.signInLink, { color: colors.primaryActionForeground }]}>Sign in</Text></Pressable>
+            <NavyGradientPressable onPress={() => router.push('/(auth)/login' as any)} style={glassControlStyle(colors, 'gold')}><Text style={[styles.signInLink, { color: colors.primaryActionForeground }]}>Sign in</Text></NavyGradientPressable>
           </View>
         )}
 
@@ -189,7 +191,7 @@ export default function SettingsHomeScreen() {
             <View style={styles.group}>
               {renderItem({ icon: 'log-out', title: 'Sign Out', detail: 'Log out of your account', action: 'signout' }, 0)}
               <Pressable testID="settings-delete-account" onPress={confirmDelete} style={[styles.row, glassControlStyle(colors, 'secondary')]}>
-                <View style={[styles.icon, { backgroundColor: colors.destructive + '14' }]}><Feather name="trash-2" size={17} color={colors.destructive} /></View>
+                <NavyGradientSurface style={[styles.icon, { backgroundColor: colors.destructive + '14' }]}><Feather name="trash-2" size={17} color={colors.destructive} /></NavyGradientSurface>
                 <View style={styles.copy}><Text style={[styles.rowTitle, { color: colors.destructive }]}>{deleting ? 'Deleting Account…' : 'Delete Account'}</Text><Text style={[styles.detail, { color: colors.mutedForeground }]}>Permanently remove your account and saved data</Text></View>
                 <Feather name="chevron-right" size={16} color={colors.mutedForeground} />
               </Pressable>

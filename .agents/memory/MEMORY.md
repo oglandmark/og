@@ -68,7 +68,7 @@
 - [Admin-managed mobile directories](mobile-agent-directory.md) — Admin Agents and public projects refresh into mobile feeds; Home shows branded Coming Soon instead of bundled project samples.
 - [Mobile performance budget](mobile-performance.md) — avoid short polling, JS-driven idle animations, and unbounded Home carousels; keep focus/resume refresh intact.
 - [Promise section visual reference](promise-section-design.md) — the Expo Promise card must follow the supplied portrait artwork with its abstract background, not a landscape photo card.
-- [Mobile button colors](mobile-button-brand-colors.md) — use the new blue palette for mobile actions; reserve the official logo colors for its artwork.
+- [Mobile navy gradient surfaces](mobile-button-brand-colors.md) — use the splash gradient for navy-filled mobile surfaces; keep navy solid for text, icons, borders, and official logos.
 - [Android tab refresh rendering](android-tab-refresh.md) — on the user's Android Expo Go preview, native pull-to-refresh blanked buyer tab content even with plain props.
 - [Static silent startup splash](splash-audio-autoplay.md) — keep the startup screen static and silent while preserving unrelated app audio.
 - [iPad orientation config](ipad-orientation-config.md) — enabling Expo tablet support adds the four iPad orientations without changing the app's root portrait setting for phones and Android.

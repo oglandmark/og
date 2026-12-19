@@ -33,6 +33,8 @@ import {
   ROICalculationResult,
   validateNumber,
 } from '@/lib/propertyTools';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 type Colors = ReturnType<typeof useColors>;
 type IconName = keyof typeof Feather.glyphMap;
@@ -187,9 +189,9 @@ function Card({
   return (
     <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
       <View style={styles.cardHeader}>
-        <View style={[styles.cardIcon, { backgroundColor: `${colors.action}16` }]}>
+        <NavyGradientSurface style={[styles.cardIcon, { backgroundColor: `${colors.action}16` }]}>
           <Feather name={icon} size={17} color={colors.action} />
-        </View>
+        </NavyGradientSurface>
         <View style={styles.cardHeaderCopy}>
           <Text style={[styles.cardTitle, { color: colors.foreground }]}>{title}</Text>
           {description ? (
@@ -216,7 +218,7 @@ function ActionButton({
   secondary?: boolean;
 }) {
   return (
-    <Pressable
+    <NavyGradientPressable
       onPress={onPress}
       style={({ pressed }) => [
         styles.actionButton,
@@ -230,7 +232,7 @@ function ActionButton({
       <Text style={[styles.actionButtonText, { color: secondary ? colors.foreground : colors.primaryActionForeground }]}>
         {label}
       </Text>
-    </Pressable>
+    </NavyGradientPressable>
   );
 }
 
@@ -337,7 +339,7 @@ function AreaConverter({ colors }: { colors: Colors }) {
 
       <ErrorMessage message={error} colors={colors} />
       {converted !== null ? (
-        <View style={[styles.heroResult, { backgroundColor: `${colors.action}0D`, borderColor: `${colors.action}33` }]}>
+        <NavyGradientSurface style={[styles.heroResult, { backgroundColor: `${colors.action}0D`, borderColor: `${colors.action}33` }]}>
           <Text style={[styles.heroResultLabel, { color: colors.action }]}>CONVERTED AREA</Text>
           <Text style={[styles.heroResultValue, { color: colors.foreground }]}>
             {formatNumber(converted, 2)} {toLabel}
@@ -345,7 +347,7 @@ function AreaConverter({ colors }: { colors: Colors }) {
           <Text style={[styles.resultHint, { color: colors.mutedForeground }]}>
             {formatNumber(parsed, 2)} {fromLabel} = {formatNumber(converted, 2)} {toLabel}
           </Text>
-        </View>
+        </NavyGradientSurface>
       ) : null}
 
       <View style={styles.actionRow}>
@@ -432,14 +434,14 @@ function PriceEstimator({ colors }: { colors: Colors }) {
         <ActionButton label="Reset" icon="rotate-ccw" colors={colors} secondary onPress={reset} />
       </View>
       {result ? (
-        <View style={[styles.resultPanel, { backgroundColor: `${colors.primary}12`, borderColor: `${colors.primary}55` }]}>
+        <NavyGradientSurface style={[styles.resultPanel, { backgroundColor: `${colors.primary}12`, borderColor: `${colors.primary}55` }]}>
           <Text style={[styles.heroResultLabel, { color: colors.primary }]}>ESTIMATED PROPERTY PRICE</Text>
           <Text style={[styles.heroResultValue, { color: colors.foreground }]}>{formatPKR(result.totalPrice)}</Text>
           <Text style={[styles.resultHint, { color: colors.mutedForeground }]}>
             {formatNumber(result.area, 2)} {areaUnit} × {formatPKR(result.pricePerUnit)} · {propertyType}, {city}
           </Text>
           <Text style={[styles.note, { color: colors.mutedForeground }]}>Manual estimate based on your entered price per unit.</Text>
-        </View>
+        </NavyGradientSurface>
       ) : null}
     </Card>
   );
@@ -545,7 +547,7 @@ function ROICalculator({ colors }: { colors: Colors }) {
 
 function ROIResult({ result, colors }: { result: ROICalculationResult; colors: Colors }) {
   return (
-    <View style={[styles.resultPanel, { backgroundColor: `${colors.action}0D`, borderColor: `${colors.action}33` }]}>
+    <NavyGradientSurface style={[styles.resultPanel, { backgroundColor: `${colors.action}0D`, borderColor: `${colors.action}33` }]}>
       <Text style={[styles.heroResultLabel, { color: colors.action }]}>INVESTMENT OUTCOME</Text>
       <ResultGrid
         colors={colors}
@@ -558,7 +560,7 @@ function ROIResult({ result, colors }: { result: ROICalculationResult; colors: C
           { label: 'Break-even', value: result.breakEvenYears ? `${formatNumber(result.breakEvenYears, 2)} years` : 'N/A' },
         ]}
       />
-      <View style={[styles.metricBanner, { backgroundColor: colors.action }]}>
+      <NavyGradientSurface style={[styles.metricBanner, { backgroundColor: colors.action }]}>
         <View>
           <Text style={[styles.metricLabel, { color: colors.actionForeground }]}>ROI</Text>
           <Text style={[styles.metricValue, { color: colors.actionForeground }]}>{formatPercent(result.roiPercent)}</Text>
@@ -567,11 +569,11 @@ function ROIResult({ result, colors }: { result: ROICalculationResult; colors: C
           <Text style={[styles.metricLabel, { color: `${colors.actionForeground}B8` }]}>ANNUAL ROI</Text>
           <Text style={[styles.metricValue, { color: colors.actionForeground }]}>{formatPercent(result.annualRoiPercent)}</Text>
         </View>
-      </View>
+      </NavyGradientSurface>
       <Text style={[styles.resultHint, { color: colors.mutedForeground }]}>
         Monthly rent: {formatPKR(result.monthlyRentalIncome)} · Monthly net: {formatPKR(result.monthlyNetIncome)}
       </Text>
-    </View>
+    </NavyGradientSurface>
   );
 }
 
@@ -740,9 +742,9 @@ function AgriGuide({ colors }: { colors: Colors }) {
       <View style={styles.termList}>
         {AGRI_TERMS.map((term) => (
           <View key={term.title} style={[styles.termItem, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
-            <View style={[styles.termIcon, { backgroundColor: `${colors.action}16` }]}>
+            <NavyGradientSurface style={[styles.termIcon, { backgroundColor: `${colors.action}16` }]}>
               <Feather name={term.icon} size={15} color={colors.action} />
-            </View>
+            </NavyGradientSurface>
             <View style={styles.termCopy}>
               <Text style={[styles.termTitle, { color: colors.foreground }]}>{term.title}</Text>
               <Text style={[styles.termDescription, { color: colors.mutedForeground }]}>{term.description}</Text>
@@ -825,10 +827,10 @@ function AgriculturalAreaConverter({ colors }: { colors: Colors }) {
       <AreaUnitOptions selected={toUnit} onSelect={setToUnit} colors={colors} units={AGRI_AREA_UNITS} />
       <ErrorMessage message={error} colors={colors} />
       {converted !== null ? (
-        <View style={[styles.heroResult, { backgroundColor: `${colors.action}0D`, borderColor: `${colors.action}33` }]}>
+        <NavyGradientSurface style={[styles.heroResult, { backgroundColor: `${colors.action}0D`, borderColor: `${colors.action}33` }]}>
           <Text style={[styles.heroResultLabel, { color: colors.action }]}>CONVERTED AREA</Text>
           <Text style={[styles.heroResultValue, { color: colors.foreground }]}>{formatNumber(converted, 2)} {toUnit}</Text>
-        </View>
+        </NavyGradientSurface>
       ) : null}
     </View>
   );
@@ -1010,25 +1012,25 @@ export default function PropertyToolsScreen() {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode={Platform.OS === 'ios' ? 'interactive' : 'on-drag'}
       >
-        <View style={[styles.header, { backgroundColor: colors.action, paddingTop: topPadding + 14 }]}>
-          <Pressable
+        <NavyGradientSurface style={[styles.header, { backgroundColor: colors.action, paddingTop: topPadding + 14 }]}>
+          <NavyGradientPressable
             onPress={() => router.back()}
             accessibilityLabel="Go back"
              style={({ pressed }) => [styles.backButton, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.72 : 1 }]}
           >
             <Feather name="arrow-left" size={20} color={colors.actionForeground} />
-          </Pressable>
+          </NavyGradientPressable>
           <Text style={[styles.headerEyebrow, { color: colors.primary }]}>{toolsCopy.eyebrow || 'OG LANDMARK'}</Text>
           <Text style={[styles.headerTitle, { color: colors.actionForeground }]}>{header.title}</Text>
           <Text style={[styles.headerDescription, { color: `${colors.actionForeground}B8` }]}>{header.description}</Text>
-        </View>
+        </NavyGradientSurface>
 
-        <View style={[styles.disclaimer, { backgroundColor: `${colors.primary}12`, borderColor: `${colors.primary}44` }]}>
+        <NavyGradientSurface style={[styles.disclaimer, { backgroundColor: `${colors.primary}12`, borderColor: `${colors.primary}44` }]}>
           <Feather name="info" size={13} color={colors.primary} />
           <Text style={[styles.disclaimerText, { color: colors.foreground }]}>
             Estimates are indicative only. Use verified property and agricultural data before making a decision.
           </Text>
-        </View>
+        </NavyGradientSurface>
 
         <View style={styles.content}>
           {!selectedTool || selectedTool === 'area' ? <AreaConverter colors={colors} /> : null}

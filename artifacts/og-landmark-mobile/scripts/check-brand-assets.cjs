@@ -327,6 +327,31 @@ const sharedLogoComponent = fs.readFileSync(
   path.resolve(projectRoot, "components/OGLandmarkLogo.tsx"),
   "utf8"
 );
+const gradientSurface = fs.readFileSync(
+  path.resolve(projectRoot, "components/NavyGradientSurface.tsx"),
+  "utf8"
+);
+const gradientPressable = fs.readFileSync(
+  path.resolve(projectRoot, "components/NavyGradientPressable.tsx"),
+  "utf8"
+);
+const gradientRegressionCoverage = fs.readFileSync(
+  path.resolve(projectRoot, "tests/brand-palette.test.ts"),
+  "utf8"
+);
+if (
+  !gradientSurface.includes("colors.splashGradientTop") ||
+  !gradientSurface.includes("colors.splashGradientMid") ||
+  !gradientSurface.includes("colors.splashGradientBottom") ||
+  !gradientSurface.includes("locations={[0, 0.44, 1]}") ||
+  !gradientSurface.includes("expanded.length === 8") ||
+  !gradientSurface.includes("alphaHex") ||
+  !gradientPressable.includes("NavyGradientSurface") ||
+  !gradientRegressionCoverage.includes("every JSX navy fill in app/components") ||
+  !gradientRegressionCoverage.includes("hasNavyBackground")
+) {
+  fail("Navy-filled mobile surfaces need semantic splash-gradient rendering, alpha retention, and source-scan regression coverage.");
+}
 if (
   !sharedLogoComponent.includes("og-landmark-official-mark-navy.png") ||
   !sharedLogoComponent.includes("og-landmark-official-mark-white.png") ||

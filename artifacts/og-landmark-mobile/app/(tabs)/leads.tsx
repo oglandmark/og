@@ -22,6 +22,8 @@ import {
   DEV_STAGE_CONFIG, DEV_STAGES, DEV_LEAD_SOURCES,
   calcDevLeadStats, getDevLeads, updateDevLeadStatus, updateDevLeadNotes, deleteDevLead,
 } from '@/lib/devLeadsStore';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ── Agent CRM config ──────────────────────────────────────────────────────────
 const statusConfig: Record<LeadStatus, { color: string; label: string }> = {
@@ -131,13 +133,13 @@ function DeveloperCRM() {
         <AnimatedReveal>
           <View style={[d.header, { paddingTop: topPad + 12, paddingHorizontal: 20 }]}>
             <BrandMark />
-            <Pressable
+            <NavyGradientPressable
               onPress={() => router.push('/developer/add-dev-lead' as Parameters<typeof router.push>[0])}
               style={[d.addBtn, glassControlStyle(colors, 'gold')]}
             >
               <Feather name="plus" size={14} color={colors.primaryActionForeground} />
               <Text style={[d.addBtnText, { color: colors.primaryActionForeground }]}>{tr('addDevLeadBtn')}</Text>
-            </Pressable>
+            </NavyGradientPressable>
           </View>
           <View style={{ paddingHorizontal: 20, marginTop: 16, marginBottom: 12 }}>
             <Text style={[d.title, { color: colors.foreground, textAlign: rtl }]}>{tr('devLeadsTitle')}</Text>
@@ -147,7 +149,7 @@ function DeveloperCRM() {
 
         {/* ── Summary strip ─────────────────────────────── */}
         <AnimatedReveal delay={50}>
-          <View style={[d.strip, { backgroundColor: colors.action, marginHorizontal: 20 }]}>
+          <NavyGradientSurface style={[d.strip, { backgroundColor: colors.action, marginHorizontal: 20 }]}>
             {[
               { icon: 'users'       as const, label: 'Total',             value: stats.total },
               { icon: 'bell'        as const, label: tr('devLeadStageNew'), value: stats.newCount },
@@ -160,7 +162,7 @@ function DeveloperCRM() {
                 <Text style={d.stripLabel}>{s.label}</Text>
               </View>
             ))}
-          </View>
+          </NavyGradientSurface>
         </AnimatedReveal>
 
         {/* ── Stage filter tabs ─────────────────────────── */}
@@ -206,9 +208,9 @@ function DeveloperCRM() {
                   >
                     {/* Collapsed top row */}
                     <View style={d.cardTop}>
-                      <View style={[d.avatar, { backgroundColor: colors.action }]}>
+                      <NavyGradientSurface style={[d.avatar, { backgroundColor: colors.action }]}>
                         <Text style={d.avatarText}>{lead.name[0]}</Text>
-                      </View>
+                      </NavyGradientSurface>
                       <View style={{ flex: 1 }}>
                         <View style={d.nameRow}>
                           <Text style={[d.leadName, { color: colors.foreground }]} numberOfLines={1}>{lead.name}</Text>
@@ -227,9 +229,9 @@ function DeveloperCRM() {
                             </View>
                           ) : null}
                           {lead.source ? (
-                            <View style={[d.metaChip, { backgroundColor: colors.action + '12' }]}>
+                            <NavyGradientSurface style={[d.metaChip, { backgroundColor: colors.action + '12' }]}>
                               <Text style={[d.metaChipText, { color: colors.action }]}>{lead.source}</Text>
-                            </View>
+                            </NavyGradientSurface>
                           ) : null}
                         </View>
                       </View>
@@ -255,10 +257,10 @@ function DeveloperCRM() {
                             </View>
                           ) : null}
                           {lead.nextFollowUp ? (
-                            <View style={[d.infoChip, { backgroundColor: brandColors.light.gold + '18' }]}>
+                            <NavyGradientSurface style={[d.infoChip, { backgroundColor: brandColors.light.gold + '18' }]}>
                               <Feather name="calendar" size={10} color={brandColors.light.action} />
                               <Text style={[d.infoChipText, { color: brandColors.light.action }]}>{lead.nextFollowUp}</Text>
-                            </View>
+                            </NavyGradientSurface>
                           ) : null}
                         </View>
 
@@ -278,9 +280,9 @@ function DeveloperCRM() {
                               <Pressable onPress={() => setNoteEditId(null)} style={[d.noteCancelBtn, glassControlStyle(colors, 'secondary')]}>
                                 <Text style={[d.noteCancelText, { color: colors.mutedForeground }]}>Cancel</Text>
                               </Pressable>
-                              <Pressable onPress={() => { void saveNote(lead.id); }} style={[d.noteSaveBtn, glassControlStyle(colors, 'gold')]}>
+                              <NavyGradientPressable onPress={() => { void saveNote(lead.id); }} style={[d.noteSaveBtn, glassControlStyle(colors, 'gold')]}>
                                 <Text style={[d.noteSaveText, { color: colors.primaryActionForeground }]}>Save</Text>
-                              </Pressable>
+                              </NavyGradientPressable>
                             </View>
                           </View>
                         ) : lead.notes ? (
@@ -296,14 +298,14 @@ function DeveloperCRM() {
 
                         {/* Action buttons */}
                         <View style={d.actions}>
-                          <Pressable onPress={() => dialNumber(lead.phone)} style={[d.actionBtn, glassControlStyle(colors, 'gold')]}>
+                          <NavyGradientPressable onPress={() => dialNumber(lead.phone)} style={[d.actionBtn, glassControlStyle(colors, 'gold')]}>
                             <Feather name="phone" size={12} color={colors.primaryActionForeground} />
                             <Text style={[d.actionBtnText, { color: colors.primaryActionForeground }]}>Call</Text>
-                          </Pressable>
-                          <Pressable onPress={() => openWhatsApp(lead.phone)} style={[d.actionBtn, { ...glassControlStyle(colors, 'secondary'), backgroundColor: '#001F3F18' }]}>
+                          </NavyGradientPressable>
+                          <NavyGradientPressable onPress={() => openWhatsApp(lead.phone)} style={[d.actionBtn, { ...glassControlStyle(colors, 'secondary'), backgroundColor: '#001F3F18' }]}>
                             <Feather name="message-circle" size={12} color="#001F3F" />
                             <Text style={[d.actionBtnText, { color: '#001F3F' }]}>WhatsApp</Text>
-                          </Pressable>
+                          </NavyGradientPressable>
                           <Pressable
                             onPress={() => { setNoteText(lead.notes); setNoteEditId(lead.id); }}
                             style={[d.actionBtn, glassControlStyle(colors, 'secondary')]}
@@ -356,12 +358,12 @@ function DeveloperCRM() {
       </ScrollView>
 
       {/* ── FAB ───────────────────────────────────────── */}
-      <Pressable
+      <NavyGradientPressable
         onPress={() => router.push('/developer/add-dev-lead' as Parameters<typeof router.push>[0])}
         style={[d.fab, { ...glassControlStyle(colors, 'gold'), bottom: botPad + 90 }]}
       >
         <Feather name="plus" size={24} color={colors.primaryActionForeground} />
-      </Pressable>
+      </NavyGradientPressable>
     </View>
   );
 }
@@ -455,7 +457,7 @@ export default function LeadsScreen() {
         </AnimatedReveal>
 
         <AnimatedReveal delay={50}>
-          <View style={[styles.summaryStrip, { marginHorizontal: 20, backgroundColor: colors.action }]}>
+          <NavyGradientSurface style={[styles.summaryStrip, { marginHorizontal: 20, backgroundColor: colors.action }]}>
             {[
               { icon: 'users' as const, label: 'Total Leads', value: String(totalCount) },
               { icon: 'bell' as const, label: 'New', value: String(newCount) },
@@ -467,7 +469,7 @@ export default function LeadsScreen() {
                 <Text style={styles.summaryLabel}>{s.label}</Text>
               </View>
             ))}
-          </View>
+          </NavyGradientSurface>
         </AnimatedReveal>
 
         <AnimatedReveal delay={60}>
@@ -499,9 +501,9 @@ export default function LeadsScreen() {
                 <Pressable onPress={() => setExpanded(isExpanded ? null : lead.id)}
                   style={[styles.leadCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
                   <View style={styles.leadTop}>
-                    <View style={[styles.leadAvatar, { backgroundColor: colors.action }]}>
+                    <NavyGradientSurface style={[styles.leadAvatar, { backgroundColor: colors.action }]}>
                       <Text style={styles.leadAvatarText}>{lead.name[0]}</Text>
-                    </View>
+                    </NavyGradientSurface>
                     <View style={{ flex: 1 }}>
                       <View style={[styles.nameRow, isRTL && { flexDirection: 'row-reverse' }]}>
                         <Text style={[styles.leadName, { color: colors.foreground }]}>{lead.name}</Text>
@@ -531,7 +533,7 @@ export default function LeadsScreen() {
                           <TextInput style={[styles.noteInput, { color: colors.foreground }]} value={noteText} onChangeText={setNoteText} multiline autoFocus placeholder="Add a note..." placeholderTextColor={colors.mutedForeground} />
                           <View style={styles.noteActions}>
                             <Pressable onPress={() => setNoteEditId(null)} style={[styles.noteCancelBtn, glassControlStyle(colors, 'secondary')]}><Text style={[styles.noteCancelText, { color: colors.mutedForeground }]}>Cancel</Text></Pressable>
-                            <Pressable onPress={() => { void saveNote(lead.id); }} style={[styles.noteSaveBtn, glassControlStyle(colors, 'gold')]}><Text style={[styles.noteSaveText, { color: colors.primaryActionForeground }]}>Save Note</Text></Pressable>
+                            <NavyGradientPressable onPress={() => { void saveNote(lead.id); }} style={[styles.noteSaveBtn, glassControlStyle(colors, 'gold')]}><Text style={[styles.noteSaveText, { color: colors.primaryActionForeground }]}>Save Note</Text></NavyGradientPressable>
                           </View>
                         </View>
                       ) : lead.notes ? (
@@ -542,8 +544,8 @@ export default function LeadsScreen() {
                         </Pressable>
                       ) : null}
                       <View style={[styles.actions, isRTL && { flexDirection: 'row-reverse' }]}>
-                        <Pressable onPress={() => dialNumber(lead.phone)} style={[styles.actionBtn, glassControlStyle(colors, 'gold')]}><Feather name="phone" size={13} color={colors.primaryActionForeground} /><Text style={[styles.actionBtnText, { color: colors.primaryActionForeground }]}>{tr('actionCall')}</Text></Pressable>
-                        <Pressable onPress={() => openWhatsApp(lead.phone)} style={[styles.actionBtn, { ...glassControlStyle(colors, 'secondary'), backgroundColor: '#001F3F18' }]}><Feather name="message-circle" size={13} color="#001F3F" /><Text style={[styles.actionBtnText, { color: '#001F3F' }]}>WhatsApp</Text></Pressable>
+                        <NavyGradientPressable onPress={() => dialNumber(lead.phone)} style={[styles.actionBtn, glassControlStyle(colors, 'gold')]}><Feather name="phone" size={13} color={colors.primaryActionForeground} /><Text style={[styles.actionBtnText, { color: colors.primaryActionForeground }]}>{tr('actionCall')}</Text></NavyGradientPressable>
+                        <NavyGradientPressable onPress={() => openWhatsApp(lead.phone)} style={[styles.actionBtn, { ...glassControlStyle(colors, 'secondary'), backgroundColor: '#001F3F18' }]}><Feather name="message-circle" size={13} color="#001F3F" /><Text style={[styles.actionBtnText, { color: '#001F3F' }]}>WhatsApp</Text></NavyGradientPressable>
                         <Pressable onPress={() => openNote(lead)} style={[styles.actionBtn, glassControlStyle(colors, 'secondary')]}><Feather name="edit-3" size={13} color={colors.mutedForeground} /><Text style={[styles.actionBtnText, { color: colors.mutedForeground }]}>{tr('actionNote')}</Text></Pressable>
                       </View>
                       <Text style={[styles.updateLabel, { color: colors.mutedForeground, textAlign: rtl }]}>{tr('updateStatus')}</Text>

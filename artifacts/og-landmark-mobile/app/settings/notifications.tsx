@@ -8,6 +8,7 @@ import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
 import { getNotificationPreferences, updateNotificationPreferences, type NotificationPreferences } from '@/lib/api';
 import { cities } from '@/lib/cities';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 
 const options: Array<{ key: keyof NotificationPreferences; title: string; description: string }> = [
   { key: 'properties', title: 'Property alerts', description: 'New listings and saved-search matches' },
@@ -59,9 +60,9 @@ export default function NotificationPreferencesScreen() {
           <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
             {options.map((option, index) => (
               <View key={option.key} style={[styles.row, index < options.length - 1 && { borderBottomColor: colors.border, borderBottomWidth: 1 }]}>
-                <View style={[styles.rowIcon, { backgroundColor: colors.action + '15' }]}>
+                <NavyGradientSurface style={[styles.rowIcon, { backgroundColor: colors.action + '15' }]}>
                   <Feather name={option.key === 'properties' ? 'home' : option.key === 'projects' ? 'layers' : option.key === 'account' ? 'shield' : option.key === 'system' ? 'settings' : 'bell'} size={16} color={colors.action} />
-                </View>
+                </NavyGradientSurface>
                 <View style={styles.copy}>
                   <Text style={[styles.rowTitle, { color: colors.foreground }]}>{option.title}</Text>
                   <Text style={[styles.rowDescription, { color: colors.mutedForeground }]}>{option.description}</Text>

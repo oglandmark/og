@@ -28,6 +28,8 @@ import {
   HOME_BANNER_VIDEO_PLAYBACK_RATE,
   shouldShowHomeBannerCopy,
 } from '@/lib/homeBannerPlayback';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 export type HomeCategoryBannerSlide = {
   id: string | number;
@@ -350,7 +352,7 @@ export default function HomeCategoryBannerCarousel({
                     {slide.eyebrow}
                   </Text>
                 </View>
-                <View
+                <NavyGradientSurface
                   style={[
                     styles.countPill,
                     {
@@ -366,7 +368,7 @@ export default function HomeCategoryBannerCarousel({
                     </Text>
                     {String(slides.length).padStart(2, '0')}
                   </Text>
-                </View>
+                </NavyGradientSurface>
               </View>
             ) : null}
             {showBannerCopy ? (
@@ -389,7 +391,7 @@ export default function HomeCategoryBannerCarousel({
                 >
                   {slide.subtitle}
                 </Text>
-                <Pressable
+                <NavyGradientPressable
                   accessibilityRole="button"
                   accessibilityLabel={`${slide.cta}: ${slide.title}`}
                   testID={`home-category-cta-${slide.category}${loopCloneSuffix}`}
@@ -423,7 +425,7 @@ export default function HomeCategoryBannerCarousel({
                     color={colors.primaryActionForeground}
                     accessible={false}
                   />
-                </Pressable>
+                </NavyGradientPressable>
               </View>
             ) : null}
           </View>
@@ -450,7 +452,7 @@ export default function HomeCategoryBannerCarousel({
                   hitSlop={8}
                   style={styles.dotHitArea}
                 >
-                  <View
+                  <NavyGradientSurface
                     style={[
                       styles.dot,
                       {

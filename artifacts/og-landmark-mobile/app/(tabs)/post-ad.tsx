@@ -32,6 +32,8 @@ import { getListingVideoExportOptions } from '@/lib/listingVideoOptions';
 import { LocationPicker } from '@/components/LocationPicker';
 import type { LocationData } from '@/lib/locationService';
 import { POST_AD_LISTING_ROUTE, shouldOpenPostAdListing } from '@/lib/postAdEntry';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ─── Types & Constants ─────────────────────────────────────────────────────────
 
@@ -116,9 +118,9 @@ function NotLoggedInPrompt({ colors, topInset, insets, router }: any) {
       <View style={[styles.loginCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
         <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.12)' }]} />
         <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
-        <View style={[styles.loginIconWrap, { backgroundColor: colors.goldGlass, borderColor: colors.goldGlassBorder }]}>
+        <NavyGradientSurface style={[styles.loginIconWrap, { backgroundColor: colors.goldGlass, borderColor: colors.goldGlassBorder }]}>
           <Feather name="user" size={22} color={colors.goldForeground} />
-        </View>
+        </NavyGradientSurface>
         <Text style={[styles.loginCardTitle, { color: colors.foreground }]}>Seller account required</Text>
         <Text style={[styles.loginCardBody, { color: colors.mutedForeground }]}>
           Log in or create a free account to list your property and reach thousands of verified buyers.
@@ -469,12 +471,12 @@ function AgentForm({ colors, topInset, user, router }: any) {
         {isAgri ? (
           <>
             <AnimatedReveal delay={100}>
-              <View style={[styles.agriNotice, { backgroundColor: colors.tealSoft, borderColor: colors.teal + '44' }]}>
+              <NavyGradientSurface style={[styles.agriNotice, { backgroundColor: colors.tealSoft, borderColor: colors.teal + '44' }]}>
                 <Feather name="sun" size={20} color={colors.action} />
                 <Text style={[styles.agriNoticeText, { color: colors.teal, textAlign: rtl }]}>
                   Specialized form for Okara District agricultural land. These details help farmers and investors find the right land.
                 </Text>
-              </View>
+              </NavyGradientSurface>
             </AnimatedReveal>
 
             {/* Ad title (optional) */}
@@ -535,7 +537,7 @@ function AgentForm({ colors, topInset, user, router }: any) {
                       style={[styles.soilCard, glassControlStyle(colors, sel ? 'selected' : 'secondary')]}>
                       <Text style={[styles.soilName, { color: sel ? colors.selectionForeground : colors.foreground }]}>{s.key}</Text>
                       <Text style={[styles.soilDesc, { color: sel ? colors.selectionForeground : colors.mutedForeground }]}>{s.desc}</Text>
-                      {sel && <View style={styles.soilCheck}><Feather name="check" size={10} color={colors.teal} /></View>}
+                      {sel && <NavyGradientSurface style={styles.soilCheck}><Feather name="check" size={10} color={colors.teal} /></NavyGradientSurface>}
                     </Pressable>
                   );
                 })}
@@ -1037,9 +1039,9 @@ function MediaPicker({
           {photos.map((uri, i) => (
             <View key={i} style={mStyles.thumbWrap}>
               <Image source={{ uri }} style={mStyles.thumb} resizeMode="cover" />
-              <Pressable onPress={() => onRemovePhoto(i)} style={[mStyles.thumbRemove, glassControlStyle(colors, 'destructive')]}>
+              <NavyGradientPressable onPress={() => onRemovePhoto(i)} style={[mStyles.thumbRemove, glassControlStyle(colors, 'destructive')]}>
                 <Feather name="x" size={10} color="#FFFDF7" />
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           ))}
           {photos.length < 10 && (
@@ -1099,9 +1101,9 @@ function MediaPicker({
               </View>
             </View>
           </View>
-          <Pressable onPress={onRemoveVideo} style={[mStyles.videoRemove, glassControlStyle(colors, 'destructive')]}>
+          <NavyGradientPressable onPress={onRemoveVideo} style={[mStyles.videoRemove, glassControlStyle(colors, 'destructive')]}>
             <Feather name="trash-2" size={14} color={colors.destructiveForeground} />
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       ) : (
         <Pressable onPress={onPickVideo} style={[mStyles.videoPickBtn, glassControlStyle(colors, 'secondary')]}>
@@ -1310,10 +1312,10 @@ function ToggleField({ label, subtitle, icon, value, onChange, colors, accentCol
           style={[styles.yesNo, glassControlStyle(colors, value === true ? 'selected' : 'secondary')]}>
           <Text style={[styles.yesNoText, { color: value === true ? colors.selectionForeground : colors.mutedForeground }]}>Yes</Text>
         </Pressable>
-        <Pressable onPress={() => onChange(false)}
+        <NavyGradientPressable onPress={() => onChange(false)}
           style={[styles.yesNo, glassControlStyle(colors, value === false ? 'destructive' : 'secondary')]}>
           <Text style={[styles.yesNoText, { color: value === false ? '#FFFDF7' : colors.mutedForeground }]}>No</Text>
-        </Pressable>
+        </NavyGradientPressable>
       </View>
     </View>
   );

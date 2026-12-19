@@ -27,6 +27,8 @@ import {
   OKARA_CITIES, PLOT_SIZES, POSSESSION_STATUSES, PROJECT_TYPES,
   getDevProjects, migrateProject, newProjectId, saveDevProject,
 } from '@/lib/developerStore';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 const TOTAL_STEPS = 7;
 
@@ -147,10 +149,10 @@ function Toggle({
         <Text style={[fd.label, { color: colors.mutedForeground }]}>{label}</Text>
         {hint ? <Text style={[fd.hint, { color: colors.mutedForeground, marginTop: 2 }]}>{hint}</Text> : null}
       </View>
-      <Pressable onPress={onToggle}
+      <NavyGradientPressable onPress={onToggle}
         style={[tgl.track, glassControlStyle(colors, value ? 'action' : 'secondary')]}>
         <View style={[tgl.thumb, { backgroundColor: '#FFFDF7', transform: [{ translateX: value ? 20 : 2 }] }]} />
-      </Pressable>
+      </NavyGradientPressable>
     </View>
   );
 }
@@ -202,7 +204,7 @@ function StepIndicator({
     <View>
       {/* Progress bar */}
       <View style={[si.progressBg, { backgroundColor: colors.border }]}>
-        <View style={[si.progressFill, { backgroundColor: colors.action, width: `${((current + 1) / total) * 100}%` as `${number}%` }]} />
+        <NavyGradientSurface style={[si.progressFill, { backgroundColor: colors.action, width: `${((current + 1) / total) * 100}%` as `${number}%` }]} />
       </View>
       {/* Circles */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={si.wrap}>
@@ -211,7 +213,7 @@ function StepIndicator({
           const active = i === current;
           return (
             <View key={i} style={si.stepCol}>
-              <View style={[si.circle,
+              <NavyGradientSurface style={[si.circle,
                 done   ? { backgroundColor: colors.action, borderColor: colors.action } :
                 active ? { backgroundColor: colors.background, borderColor: colors.action, borderWidth: 2 } :
                          { backgroundColor: colors.secondary, borderColor: colors.border },
@@ -220,7 +222,7 @@ function StepIndicator({
                   ? <Feather name="check" size={11} color="#FFFDF7" />
                   : <Text style={[si.num, { color: active ? colors.action : colors.mutedForeground }]}>{i + 1}</Text>
                 }
-              </View>
+              </NavyGradientSurface>
               <Text style={[si.label, { color: active ? colors.action : done ? colors.action + 'aa' : colors.mutedForeground }]} numberOfLines={1}>
                 {labels[i]}
               </Text>
@@ -346,13 +348,13 @@ function Step3({ data, set, tr, colors }: StepProps) {
 
       {/* Price preview badge */}
       {data.startingPrice > 0 && (
-        <View style={[pp.wrap, { backgroundColor: colors.action + '12', borderColor: colors.action + '30' }]}>
+        <NavyGradientSurface style={[pp.wrap, { backgroundColor: colors.action + '12', borderColor: colors.action + '30' }]}>
           <Feather name="tag" size={13} color={colors.action} />
           <Text style={[pp.text, { color: colors.action }]}>
             PKR {(data.startingPrice / 100_000).toFixed(1)}L
             {data.maxPrice > data.startingPrice ? ` – ${(data.maxPrice / 100_000).toFixed(1)}L` : ''}
           </Text>
-        </View>
+        </NavyGradientSurface>
       )}
 
       <SectionDiv label="Payment Plan" colors={colors} />
@@ -368,12 +370,12 @@ function Step3({ data, set, tr, colors }: StepProps) {
             min={6} max={120} step={6}
             hint="Total duration of payment plan in months" onChange={(n) => set({ installmentMonths: n })} colors={colors} />
           {/* Summary badge */}
-          <View style={[pp.wrap, { backgroundColor: brandColors.light.selectionBackground, borderColor: brandColors.light.selectionBorder + '55' }]}>
+          <NavyGradientSurface style={[pp.wrap, { backgroundColor: brandColors.light.selectionBackground, borderColor: brandColors.light.selectionBorder + '55' }]}>
             <Feather name="credit-card" size={13} color={brandColors.light.action} />
             <Text style={[pp.text, { color: brandColors.light.action }]}>
               {data.downPaymentPct}% down · {data.installmentMonths} months plan
             </Text>
-          </View>
+          </NavyGradientSurface>
         </>
       )}
     </>
@@ -504,9 +506,9 @@ function Step6Media({ data, set, colors }: StepProps) {
       {/* ── Cover Photo ──────────────────────────────────────── */}
       <View style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-          <View style={[md.sectionIcon, { backgroundColor: colors.action + '18' }]}>
+          <NavyGradientSurface style={[md.sectionIcon, { backgroundColor: colors.action + '18' }]}>
             <Feather name="image" size={14} color={colors.action} />
-          </View>
+          </NavyGradientSurface>
           <View>
             <Text style={[md.sectionTitle, { color: colors.foreground }]}>Cover Photo</Text>
             <Text style={[md.sectionSub, { color: colors.mutedForeground }]}>Main hero image shown on listing card</Text>
@@ -517,19 +519,19 @@ function Step6Media({ data, set, colors }: StepProps) {
           <View style={md.coverWrap}>
             <Image source={{ uri: data.coverImageUri }} style={md.coverImage} resizeMode="cover" />
             <View style={md.coverOverlay}>
-              <Pressable onPress={() => set({ coverImageUri: undefined })}
+              <NavyGradientPressable onPress={() => set({ coverImageUri: undefined })}
                 style={[md.removeBtn, glassControlStyle(colors, 'destructive')]}>
                 <Feather name="trash-2" size={14} color={colors.destructiveForeground} />
-              </Pressable>
+              </NavyGradientPressable>
               <Pressable onPress={() => { void requestAndPick(true, false); }}
                 style={[md.removeBtn, glassControlStyle(colors, 'secondary')]}>
                 <Feather name="edit-2" size={14} color="#FFFDF7" />
               </Pressable>
             </View>
-            <View style={[md.coverBadge, { backgroundColor: brandColors.light.action + 'cc' }]}>
+            <NavyGradientSurface style={[md.coverBadge, { backgroundColor: brandColors.light.action + 'cc' }]}>
               <Feather name="check" size={10} color="#FFFDF7" />
               <Text style={md.coverBadgeText}>Cover Photo Set</Text>
-            </View>
+            </NavyGradientSurface>
           </View>
         ) : (
           <View style={[md.coverPlaceholder, { borderColor: colors.border, backgroundColor: colors.secondary }]}>
@@ -537,11 +539,11 @@ function Step6Media({ data, set, colors }: StepProps) {
             <Text style={[md.placeholderTitle, { color: colors.foreground }]}>Add Cover Photo</Text>
             <Text style={[md.placeholderSub, { color: colors.mutedForeground }]}>16:9 ratio recommended</Text>
             <View style={{ flexDirection: 'row', gap: 10, marginTop: 8 }}>
-              <Pressable onPress={() => { void requestAndPick(true, false); }} disabled={pickingCover}
+              <NavyGradientPressable onPress={() => { void requestAndPick(true, false); }} disabled={pickingCover}
                 style={[md.pickBtn, glassControlStyle(colors, 'gold')]}>
                 <Feather name="image" size={14} color={colors.primaryActionForeground} />
                 <Text style={[md.pickBtnText, { color: colors.primaryActionForeground }]}>Gallery</Text>
-              </Pressable>
+              </NavyGradientPressable>
               <Pressable onPress={() => { void requestAndPick(true, true); }} disabled={pickingCover}
                 style={[md.pickBtn, glassControlStyle(colors, 'secondary')]}>
                 <Feather name="camera" size={14} color={colors.foreground} />
@@ -556,9 +558,9 @@ function Step6Media({ data, set, colors }: StepProps) {
       <View style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <View style={[md.sectionIcon, { backgroundColor: '#001F3F18' }]}>
+            <NavyGradientSurface style={[md.sectionIcon, { backgroundColor: '#001F3F18' }]}>
               <Feather name="grid" size={14} color="#001F3F" />
-            </View>
+            </NavyGradientSurface>
             <View>
               <Text style={[md.sectionTitle, { color: colors.foreground }]}>Gallery Photos</Text>
               <Text style={[md.sectionSub, { color: colors.mutedForeground }]}>{data.photos?.length ?? 0}/10 photos added</Text>
@@ -579,11 +581,11 @@ function Step6Media({ data, set, colors }: StepProps) {
             <Text style={[md.galleryEmptyText, { color: colors.mutedForeground }]}>
               Add project photos — entrance, plots, facilities, amenities
             </Text>
-            <Pressable onPress={() => { void requestAndPick(false, false); }} disabled={pickingGallery}
+            <NavyGradientPressable onPress={() => { void requestAndPick(false, false); }} disabled={pickingGallery}
               style={[md.pickBtn, { ...glassControlStyle(colors, 'gold'), marginTop: 4 }]}>
               <Feather name="image" size={14} color={colors.primaryActionForeground} />
               <Text style={[md.pickBtnText, { color: colors.primaryActionForeground }]}>Choose from Gallery</Text>
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         ) : (
           <ScrollView horizontal showsHorizontalScrollIndicator={false}
@@ -591,13 +593,13 @@ function Step6Media({ data, set, colors }: StepProps) {
             {(data.photos ?? []).map((uri, idx) => (
               <View key={uri + idx} style={md.thumbWrap}>
                 <Image source={{ uri }} style={md.thumb} resizeMode="cover" />
-                <Pressable onPress={() => removePhoto(idx)}
+                <NavyGradientPressable onPress={() => removePhoto(idx)}
                   style={[md.thumbRemove, glassControlStyle(colors, 'destructive')]}>
                   <Feather name="x" size={11} color={colors.destructiveForeground} />
-                </Pressable>
-                <View style={[md.thumbBadge, { backgroundColor: '#001F3F66' }]}>
+                </NavyGradientPressable>
+                <NavyGradientSurface style={[md.thumbBadge, { backgroundColor: '#001F3F66' }]}>
                   <Text style={md.thumbBadgeText}>{idx + 1}</Text>
-                </View>
+                </NavyGradientSurface>
               </View>
             ))}
             {(data.photos?.length ?? 0) < 10 && (
@@ -615,9 +617,9 @@ function Step6Media({ data, set, colors }: StepProps) {
       <View style={{ gap: 10 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <View style={[md.sectionIcon, { backgroundColor: '#001F3F18' }]}>
+            <NavyGradientSurface style={[md.sectionIcon, { backgroundColor: '#001F3F18' }]}>
               <Feather name="youtube" size={14} color="#001F3F" />
-            </View>
+            </NavyGradientSurface>
             <View>
               <Text style={[md.sectionTitle, { color: colors.foreground }]}>Video Links</Text>
               <Text style={[md.sectionSub, { color: colors.mutedForeground }]}>YouTube / walkthrough videos (max 3)</Text>
@@ -653,10 +655,10 @@ function Step6Media({ data, set, colors }: StepProps) {
                   style={[fd.input, { flex: 1, backgroundColor: colors.secondary, borderColor: value ? colors.action + '55' : colors.border, color: colors.foreground }]}
                 />
                 {value ? (
-                  <Pressable onPress={() => removeVideo(slot)} hitSlop={8}
+                  <NavyGradientPressable onPress={() => removeVideo(slot)} hitSlop={8}
                     style={[md.videoClearBtn, glassControlStyle(colors, 'destructive')]}>
                     <Feather name="x" size={14} color={colors.destructiveForeground} />
-                  </Pressable>
+                  </NavyGradientPressable>
                 ) : null}
                 {value ? (
                   <Pressable onPress={() => Linking.openURL(value).catch(() => {})} hitSlop={8}
@@ -701,11 +703,11 @@ function Step6Review({ data, tr, colors }: StepProps) {
 
   return (
     <View style={{ gap: 14 }}>
-      <View style={[rv.header, { backgroundColor: colors.action }]}>
+      <NavyGradientSurface style={[rv.header, { backgroundColor: colors.action }]}>
         <Text style={rv.headerSub}>REVIEW YOUR PROJECT</Text>
         <Text style={rv.headerTitle}>{data.name || 'Unnamed Project'}</Text>
         <Text style={rv.headerType}>{data.type} · {data.city || 'Location not set'}</Text>
-      </View>
+      </NavyGradientSurface>
 
       <Section title={tr('reviewBasicInfo')} rows={[
         { label: 'Type',            value: data.type },
@@ -748,10 +750,10 @@ function Step6Review({ data, tr, colors }: StepProps) {
           <Text style={[rv.sectionTitle, { color: colors.mutedForeground }]}>{tr('reviewAmenities')}</Text>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingTop: 8 }}>
             {data.amenities.map((a) => (
-              <View key={a} style={[rv.amenityChip, { backgroundColor: colors.action + '15', borderColor: colors.action + '30' }]}>
+              <NavyGradientSurface key={a} style={[rv.amenityChip, { backgroundColor: colors.action + '15', borderColor: colors.action + '30' }]}>
                 <Feather name="check" size={10} color={colors.action} />
                 <Text style={[rv.amenityText, { color: colors.action }]}>{a}</Text>
-              </View>
+              </NavyGradientSurface>
             ))}
           </View>
         </View>
@@ -773,22 +775,22 @@ function Step6Review({ data, tr, colors }: StepProps) {
           )}
           <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap', marginTop: 4 }}>
             {data.coverImageUri && (
-              <View style={[rv.amenityChip, { backgroundColor: brandColors.light.selectionBackground, borderColor: brandColors.light.selectionBorder + '55' }]}>
+              <NavyGradientSurface style={[rv.amenityChip, { backgroundColor: brandColors.light.selectionBackground, borderColor: brandColors.light.selectionBorder + '55' }]}>
                 <Feather name="image" size={10} color={brandColors.light.action} />
                 <Text style={[rv.amenityText, { color: brandColors.light.action }]}>Cover photo set</Text>
-              </View>
+              </NavyGradientSurface>
             )}
             {(data.photos?.length ?? 0) > 0 && (
-              <View style={[rv.amenityChip, { backgroundColor: '#001F3F15', borderColor: '#001F3F30' }]}>
+              <NavyGradientSurface style={[rv.amenityChip, { backgroundColor: '#001F3F15', borderColor: '#001F3F30' }]}>
                 <Feather name="grid" size={10} color="#001F3F" />
                 <Text style={[rv.amenityText, { color: '#001F3F' }]}>{data.photos.length} gallery photo{data.photos.length > 1 ? 's' : ''}</Text>
-              </View>
+              </NavyGradientSurface>
             )}
             {(data.videoLinks?.filter(Boolean).length ?? 0) > 0 && (
-              <View style={[rv.amenityChip, { backgroundColor: '#001F3F15', borderColor: '#001F3F30' }]}>
+              <NavyGradientSurface style={[rv.amenityChip, { backgroundColor: '#001F3F15', borderColor: '#001F3F30' }]}>
                 <Feather name="youtube" size={10} color="#001F3F" />
                 <Text style={[rv.amenityText, { color: '#001F3F' }]}>{data.videoLinks.filter(Boolean).length} video link{data.videoLinks.filter(Boolean).length > 1 ? 's' : ''}</Text>
-              </View>
+              </NavyGradientSurface>
             )}
           </View>
         </View>
@@ -962,22 +964,22 @@ export default function CreateProjectScreen() {
           </Pressable>
         )}
         {!isLastStep ? (
-          <Pressable onPress={handleNext}
+          <NavyGradientPressable onPress={handleNext}
             style={[wz.nextBtn, { ...glassControlStyle(colors, 'gold'), flex: step > 0 ? 1 : undefined, minWidth: 140 }]}>
             <Text style={[wz.nextBtnText, { color: colors.primaryActionForeground }]}>{tr('btnNextStep')}</Text>
             <Feather name="arrow-right" size={15} color={colors.primaryActionForeground} />
-          </Pressable>
+          </NavyGradientPressable>
         ) : (
           <View style={{ flex: 1, flexDirection: 'row', gap: 10 }}>
             <Pressable onPress={() => { void handleSave(false); }} disabled={saving}
               style={[wz.draftFooterBtn, glassControlStyle(colors, 'secondary')]}>
               <Text style={[wz.draftFooterText, { color: colors.foreground }]}>{tr('btnSaveDraft')}</Text>
             </Pressable>
-            <Pressable onPress={() => { void handleSave(true); }} disabled={saving}
+            <NavyGradientPressable onPress={() => { void handleSave(true); }} disabled={saving}
               style={[wz.submitBtn, glassControlStyle(colors, 'gold')]}>
               <Feather name="send" size={14} color={colors.primaryActionForeground} />
               <Text style={[wz.submitBtnText, { color: colors.primaryActionForeground }]}>{saving ? 'Saving…' : tr('btnSubmitProject')}</Text>
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         )}
       </View>

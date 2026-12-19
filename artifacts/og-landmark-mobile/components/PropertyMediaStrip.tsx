@@ -22,6 +22,8 @@ import { useColors } from '@/hooks/useColors';
 import brandColors from '@/constants/colors';
 import { VideoWatermark } from '@/components/VideoWatermark';
 import { glassControlStyle } from '@/components/glassControls';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ─── Constants ─────────────────────────────────────────────────────────────────
 const THUMB_SIZE  = 52;   // square thumbnail size
@@ -156,7 +158,7 @@ export function PropertyMediaStrip({
   return (
     <>
       {/* ── Thumbnail Strip ─────────────────────────────────────────── */}
-      <View style={[s.strip, compact && s.compactStrip, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
+      <NavyGradientSurface style={[s.strip, compact && s.compactStrip, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
         <ScrollView
           ref={stripRef}
           horizontal
@@ -186,7 +188,7 @@ export function PropertyMediaStrip({
           })}
 
           {/* Video tile */}
-          <Pressable
+          <NavyGradientPressable
             onPress={hasVideo ? openVideo : undefined}
             style={[s.videoTile, compact && s.compactVideoTile, !hasVideo && s.videoTileDim]}
             accessibilityLabel="Play property video tour"
@@ -207,10 +209,10 @@ export function PropertyMediaStrip({
               <Feather name="play" size={14} color={colors.splashWhite} />
             </View>
             <Text style={s.videoLabel}>Video</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </ScrollView>
         {canScrollLeft && (
-          <Pressable
+          <NavyGradientPressable
             onPress={(event) => {
               event.stopPropagation();
               moveStrip(-1);
@@ -221,10 +223,10 @@ export function PropertyMediaStrip({
             accessibilityLabel="Scroll property images left"
           >
             <Feather name="chevron-left" size={15} color="#FFFDF7" />
-          </Pressable>
+          </NavyGradientPressable>
         )}
         {canScrollRight && (
-          <Pressable
+          <NavyGradientPressable
             onPress={(event) => {
               event.stopPropagation();
               moveStrip(1);
@@ -235,9 +237,9 @@ export function PropertyMediaStrip({
             accessibilityLabel="Scroll property images right"
           >
             <Feather name="chevron-right" size={15} color="#FFFDF7" />
-          </Pressable>
+          </NavyGradientPressable>
         )}
-      </View>
+      </NavyGradientSurface>
 
       {/* ── Fullscreen Video Player ──────────────────────────────────── */}
       <Modal
@@ -248,22 +250,22 @@ export function PropertyMediaStrip({
         onRequestClose={closeVideo}
       >
         <StatusBar hidden />
-        <View style={fs.container}>
+        <NavyGradientSurface style={fs.container}>
 
           {/* Close */}
-          <Pressable style={[fs.closeBtn, glassControlStyle(colors, 'action')]} onPress={closeVideo} hitSlop={14}>
+          <NavyGradientPressable style={[fs.closeBtn, glassControlStyle(colors, 'action')]} onPress={closeVideo} hitSlop={14}>
             <View style={fs.closeBtnInner}>
               <Feather name="x" size={20} color="#FFFDF7" />
             </View>
-          </Pressable>
+          </NavyGradientPressable>
 
           {hasError ? (
             <View style={fs.errorBox}>
               <Feather name="alert-circle" size={36} color={colors.splashWhite} />
               <Text style={fs.errorText}>Video load nahi ho saka</Text>
-              <Pressable onPress={closeVideo} style={[fs.errorClose, glassControlStyle(colors, 'action')]}>
+              <NavyGradientPressable onPress={closeVideo} style={[fs.errorClose, glassControlStyle(colors, 'action')]}>
                 <Text style={fs.errorCloseText}>Close</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           ) : (
             <>
@@ -298,7 +300,7 @@ export function PropertyMediaStrip({
               {/* ── Custom Controls Bar ── */}
               <View style={fs.controlBar}>
                 {/* Mute / Unmute button */}
-                <TouchableOpacity
+                <NavyGradientPressable
                   onPress={toggleMute}
                   style={[fs.muteBtn, glassControlStyle(colors, 'action')]}
                   activeOpacity={0.8}
@@ -312,7 +314,7 @@ export function PropertyMediaStrip({
                   <Text style={[fs.muteBtnLabel, { color: colors.splashWhite }]}>
                     {isMuted ? 'Unmute' : 'Sound On'}
                   </Text>
-                </TouchableOpacity>
+                </NavyGradientPressable>
 
                 {/* Property title */}
                 <View style={fs.titleWrap}>
@@ -322,7 +324,7 @@ export function PropertyMediaStrip({
               </View>
             </>
           )}
-        </View>
+        </NavyGradientSurface>
       </Modal>
     </>
   );
@@ -362,20 +364,20 @@ export function PropertyVideoModal({
       onRequestClose={closeVideo}
     >
       <StatusBar hidden />
-      <View style={fs.container}>
-        <Pressable style={[fs.closeBtn, glassControlStyle(colors, 'action')]} onPress={closeVideo} hitSlop={14}>
+      <NavyGradientSurface style={fs.container}>
+        <NavyGradientPressable style={[fs.closeBtn, glassControlStyle(colors, 'action')]} onPress={closeVideo} hitSlop={14}>
           <View style={fs.closeBtnInner}>
             <Feather name="x" size={20} color="#FFFDF7" />
           </View>
-        </Pressable>
+        </NavyGradientPressable>
 
         {hasError ? (
           <View style={fs.errorBox}>
             <Feather name="alert-circle" size={36} color={brandColors.light.splashWhite} />
             <Text style={fs.errorText}>Video load nahi ho saka</Text>
-              <Pressable onPress={closeVideo} style={[fs.errorClose, glassControlStyle(colors, 'action')]}>
+              <NavyGradientPressable onPress={closeVideo} style={[fs.errorClose, glassControlStyle(colors, 'action')]}>
               <Text style={fs.errorCloseText}>Close</Text>
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         ) : (
           <>
@@ -409,7 +411,7 @@ export function PropertyVideoModal({
             )}
 
             <View style={fs.controlBar}>
-              <TouchableOpacity
+              <NavyGradientPressable
                 onPress={() => {
                   const next = !isMuted;
                   setIsMuted(next);
@@ -423,7 +425,7 @@ export function PropertyVideoModal({
                 <Text style={[fs.muteBtnLabel, { color: brandColors.light.splashWhite }]}>
                   {isMuted ? 'Unmute' : 'Sound On'}
                 </Text>
-              </TouchableOpacity>
+              </NavyGradientPressable>
               <View style={fs.titleWrap}>
                 <Feather name="video" size={12} color={brandColors.light.splashWhite} />
                 <Text style={fs.titleText} numberOfLines={1}>{property.title}</Text>
@@ -431,7 +433,7 @@ export function PropertyVideoModal({
             </View>
           </>
         )}
-      </View>
+      </NavyGradientSurface>
     </Modal>
   );
 }

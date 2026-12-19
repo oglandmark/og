@@ -3,6 +3,7 @@ import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 export type MapViewMode = 'map' | 'satellite';
 
@@ -49,7 +50,7 @@ export function MapViewModeControl({
       {OPTIONS.map((option) => {
         const selected = mode === option.value;
         return (
-          <Pressable
+          <NavyGradientPressable
             key={option.value}
             accessibilityRole="button"
             accessibilityLabel={`${option.label} map view`}
@@ -81,7 +82,7 @@ export function MapViewModeControl({
                 {option.label}
               </Text>
             </View>
-          </Pressable>
+          </NavyGradientPressable>
         );
       })}
     </View>

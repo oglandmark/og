@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
 import colors from '../constants/colors';
 
 function luminance(hex: string) {
@@ -38,6 +39,14 @@ function rgbBase(color: string) {
 
 const polishedUiSource = readFileSync(
   resolve(fileURLToPath(new URL('../components/PolishedUI.tsx', import.meta.url))),
+  'utf8',
+);
+const gradientSurfaceSource = readFileSync(
+  resolve(fileURLToPath(new URL('../components/NavyGradientSurface.tsx', import.meta.url))),
+  'utf8',
+);
+const gradientPressableSource = readFileSync(
+  resolve(fileURLToPath(new URL('../components/NavyGradientPressable.tsx', import.meta.url))),
   'utf8',
 );
 const tabLayoutSource = readFileSync(
@@ -109,6 +118,45 @@ function collectMobileSourceFiles(directory: string): string[] {
   });
 }
 
+function hasNavyBackground(source: string, styleExpression: string): boolean {
+  const navyColor = /(?:colors|brandColors\.light)\.(?:action\w*|primary\w*|gold\w*|selection\w*|teal|destructive|success|warning)|#001f3f|rgba\(\s*0\s*,\s*31\s*,\s*63/i;
+  const hasFill = (value: string) => [...value.matchAll(/backgroundColor\s*:\s*([^,}\]]+)/gi)]
+    .some((match) => navyColor.test(match[1] ?? ''));
+  if (hasFill(styleExpression)) return true;
+
+  const styleReferences = [...styleExpression.matchAll(/\b([A-Za-z_$][\w$]*)\.([A-Za-z_$][\w$]*)\b/g)]
+    .filter((match) => !['colors', 'brandColors', 'StyleSheet'].includes(match[1] ?? ''));
+  for (const reference of styleReferences) {
+    const property = new RegExp(`\\b${reference[2]}\\s*:\\s*\\{`, 'g');
+    let match: RegExpExecArray | null;
+    while ((match = property.exec(source))) {
+      const open = source.indexOf('{', match.index);
+      let depth = 0;
+      let quote = '';
+      let escaped = false;
+      for (let index = open; index < source.length; index += 1) {
+        const char = source[index]!;
+        if (quote) {
+          if (escaped) escaped = false;
+          else if (char === '\\') escaped = true;
+          else if (char === quote) quote = '';
+          continue;
+        }
+        if (char === '"' || char === "'" || char === '`') {
+          quote = char;
+          continue;
+        }
+        if (char === '{') depth += 1;
+        else if (char === '}' && --depth === 0) {
+          if (hasFill(source.slice(open, index + 1))) return true;
+          break;
+        }
+      }
+    }
+  }
+  return false;
+}
+
 test('mobile primary actions use navy with accessible creamy-white text', () => {
   assert.equal(colors.light.primaryAction, '#001F3F');
   assert.equal(colors.light.primaryActionForeground, '#FFFDF7');
@@ -138,6 +186,70 @@ test('mobile pages and splash use distinct background colors', () => {
     ],
     ['#001F3F', '#001F3F', '#001F3F', '#001F3F', '#FFFDF7', '#001F3F'],
   );
+});
+
+test('navy-filled UI surfaces share the splash gradient and retain translucent alpha', () => {
+  assert.match(gradientSurfaceSource, /colors\.splashGradientTop,\s*colors\.splashGradientMid,\s*colors\.splashGradientBottom/);
+  assert.match(gradientSurfaceSource, /locations=\{\[0,\s*0\.44,\s*1\]\}/);
+  assert.match(gradientSurfaceSource, /expanded\.length === 8[\s\S]*?\/ 255/);
+  assert.match(gradientSurfaceSource, /return Number\.isFinite\(a\) \? a! : 1/);
+  assert.match(gradientSurfaceSource, /if \(alpha === null\) return <View[\s\S]*?style=\{style\}/);
+  assert.match(gradientPressableSource, /typeof style === 'function'[\s\S]*?style=\{\[rest/);
+  assert.match(gradientPressableSource, /activeOpacity/);
+  assert.match(polishedUiSource, /<NavyGradientSurface[\s\S]*?backgroundColor:\s*palette\.backgroundColor/);
+  for (const path of [
+    '../components/AuthScreenUI.tsx',
+    '../components/AgentAdminInbox.tsx',
+    '../components/NotificationBell.tsx',
+    '../app/(tabs)/messages.tsx',
+    '../app/post/listing.tsx',
+  ]) {
+    const source = readFileSync(resolve(fileURLToPath(new URL(path, import.meta.url))), 'utf8');
+    assert.match(source, /NavyGradientSurface/, `${path} should render eligible navy fills with the shared gradient`);
+  }
+});
+
+test('every JSX navy fill in app/components is gradient-backed', () => {
+  const projectRoot = fileURLToPath(new URL('..', import.meta.url));
+  const sourceFiles = [
+    ...collectTsxSources(join(projectRoot, 'app')),
+    ...collectTsxSources(join(projectRoot, 'components')),
+  ];
+  let foundSurface = false;
+
+  for (const path of sourceFiles) {
+    const source = readFileSync(path, 'utf8');
+    const parsed = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    const inspect = (node: ts.Node) => {
+      if (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) {
+        const opening = ts.isJsxElement(node) ? node.openingElement : node;
+        const tag = opening.tagName.getText(parsed);
+        const style = opening.attributes.properties.find((attribute) =>
+          ts.isJsxAttribute(attribute) && attribute.name.getText(parsed) === 'style'
+        );
+        if (style && ts.isJsxAttribute(style) && style.initializer && ts.isJsxExpression(style.initializer)) {
+          const expression = style.initializer.expression?.getText(parsed) ?? '';
+          if (['Pressable', 'TouchableOpacity'].includes(tag)) {
+            assert.doesNotMatch(
+              expression,
+              /glassControlStyle\s*\([^)]*['"](?:action|gold|success|warning|destructive)['"]/,
+              `${path}:${parsed.getLineAndCharacterOfPosition(opening.getStart(parsed)).line + 1} raw <${tag}> uses a navy glass-control fill`,
+            );
+          }
+          if (hasNavyBackground(source, expression)) {
+            foundSurface = true;
+            assert.ok(
+              ['NavyGradientSurface', 'NavyGradientPressable', 'AnimatedPressable'].includes(tag),
+              `${path}:${parsed.getLineAndCharacterOfPosition(opening.getStart(parsed)).line + 1} <${tag}> still owns a navy-filled surface`,
+            );
+          }
+        }
+      }
+      ts.forEachChild(node, inspect);
+    };
+    inspect(parsed);
+  }
+  assert.ok(foundSurface, 'expected to find navy-filled JSX surfaces in app/components');
 });
 
 test('mobile UI source uses only approved canvas, card, splash, and brand colors', () => {
@@ -212,8 +324,9 @@ test('all mobile UI files with Pressable actions use the shared glass helper', (
     ...collectTsxSources(join(projectRoot, 'components')),
   ];
   const primitivePath = join(projectRoot, 'components', 'AnimatedPressable.tsx');
+  const gradientPressablePath = join(projectRoot, 'components', 'NavyGradientPressable.tsx');
   const interactiveSources = sourceFiles
-    .filter((path) => path !== primitivePath)
+    .filter((path) => path !== primitivePath && path !== gradientPressablePath)
     .map((path) => ({ path, source: readFileSync(path, 'utf8') }))
     .filter(({ source }) => /<(?:Pressable|TouchableOpacity)\b/.test(source));
   assert.ok(interactiveSources.length > 0, 'expected to find mobile Pressable controls');

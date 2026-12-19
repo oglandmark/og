@@ -20,6 +20,7 @@ import {
 import { getMobileSettings } from '@/lib/api';
 import { PlotMeasurementCalculator } from '@/components/PlotMeasurementCalculator';
 import { useTabBarScrollHandler } from '@/context/TabBarScrollContext';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 
 // ── Unit conversion data ──────────────────────────────────────────────────────
 const CONV_UNITS = [
@@ -178,9 +179,9 @@ function QuickTool({
     <Pressable
       onPress={() => router.push({ pathname: '/tools', params: { tool: toolKey } } as any)}
       style={({ pressed }) => [lc.quickTile, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.84 : 1 }]}>
-      <View style={[lc.quickIcon, { backgroundColor: colors.action + '14' }]}>
+      <NavyGradientSurface style={[lc.quickIcon, { backgroundColor: colors.action + '14' }]}>
         <Feather name={icon} size={17} color={colors.action} />
-      </View>
+      </NavyGradientSurface>
       <View style={{ flex: 1 }}>
         <Text style={[lc.quickLabel, { color: colors.foreground }]}>{label}</Text>
         <Text style={[lc.quickSub, { color: colors.mutedForeground }]}>{sub}</Text>
@@ -226,12 +227,12 @@ export default function CalculatorScreen() {
       </View>
 
       {/* ── Disclaimer ────────────────────────────────────────────────── */}
-      <View style={[lc.banner, { backgroundColor: '#001F3F0C', borderColor: '#001F3F33', marginHorizontal: 18, marginBottom: 14 }]}>
+      <NavyGradientSurface style={[lc.banner, { backgroundColor: '#001F3F0C', borderColor: '#001F3F33', marginHorizontal: 18, marginBottom: 14 }]}>
         <Feather name="info" size={11} color="#001F3F" />
         <Text style={[lc.note, { color: '#001F3F', flex: 1, lineHeight: 15 }]}>
           Accurate mode calculates plot area from valid side and diagonal measurements. Enter all required diagonals for irregular plots; results depend on the measurements provided.
         </Text>
-      </View>
+      </NavyGradientSurface>
 
       {/* ── Embedded calculators ──────────────────────────────────────── */}
       <View style={lc.sections}>

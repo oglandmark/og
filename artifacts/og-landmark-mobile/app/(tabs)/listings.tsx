@@ -19,6 +19,8 @@ import {
   ListingStatus, UserListing,
   calcListingStats, deleteUserListing, getMyListings, resubmitUserListing, updateListingStatus,
 } from '@/lib/listingsStore';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 
@@ -138,10 +140,10 @@ export default function ListingsScreen() {
         <Feather name="lock" size={40} color={colors.mutedForeground} />
         <Text style={[styles.emptyTitle, { color: colors.foreground, marginTop: 16 }]}>{tr('listingsEyebrow')}</Text>
         <Text style={[styles.emptyDesc, { color: colors.mutedForeground }]}>{tr('listingsSubtitle')}</Text>
-        <Pressable onPress={() => router.push('/(auth)/login')}
+        <NavyGradientPressable onPress={() => router.push('/(auth)/login')}
           style={[styles.emptyBtn, { ...glassControlStyle(colors, 'action'), marginTop: 16 }]}>
           <Text style={[styles.emptyBtnText, { color: colors.actionForeground }]}>{tr('signInBtn')}</Text>
-        </Pressable>
+        </NavyGradientPressable>
       </View>
     );
   }
@@ -177,19 +179,19 @@ export default function ListingsScreen() {
             <Text style={[styles.eyebrow, { color: colors.mutedForeground }]}>{tr('listingsEyebrow')}</Text>
             <Text style={[styles.title, { color: colors.foreground }]}>{tr('listingsTitle')}</Text>
           </View>
-          <Pressable
+          <NavyGradientPressable
             onPress={() => router.push('/(tabs)/post-ad')}
             style={[styles.addBtn, glassControlStyle(colors, 'action')]}
           >
             <Feather name="plus" size={16} color={colors.actionForeground} />
             <Text style={[styles.addBtnText, { color: colors.actionForeground }]}>{tr('addBtn')}</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       </AnimatedReveal>
 
       {/* Summary strip */}
       <AnimatedReveal delay={60}>
-        <View style={[styles.summaryStrip, { marginHorizontal: 20, backgroundColor: colors.actionDeep }]}>
+        <NavyGradientSurface style={[styles.summaryStrip, { marginHorizontal: 20, backgroundColor: colors.actionDeep }]}>
           {[
             { label: tr('totalLabel'),  value: String(stats.total) },
             { label: tr('activeLabel'), value: String(stats.active) },
@@ -201,7 +203,7 @@ export default function ListingsScreen() {
               <Text style={styles.summaryLabel}>{s.label}</Text>
             </View>
           ))}
-        </View>
+        </NavyGradientSurface>
       </AnimatedReveal>
 
       {/* Filter Tabs */}
@@ -215,11 +217,11 @@ export default function ListingsScreen() {
                 {tabLabels[t]}
               </Text>
               {tabCounts[t] != null && tabCounts[t]! > 0 && (
-                <View style={[lc.tabBadge, { backgroundColor: activeTab === t ? colors.selectionForeground : colors.border }]}>
+                <NavyGradientSurface style={[lc.tabBadge, { backgroundColor: activeTab === t ? colors.selectionForeground : colors.border }]}>
                   <Text style={[lc.tabBadgeText, { color: activeTab === t ? colors.primaryForeground : colors.mutedForeground }]}>
                     {tabCounts[t]}
                   </Text>
-                </View>
+                </NavyGradientSurface>
               )}
             </Pressable>
           ))}
@@ -237,9 +239,9 @@ export default function ListingsScreen() {
             <Feather name="alert-circle" size={36} color={colors.mutedForeground} />
             <Text style={[styles.emptyTitle, { color: colors.foreground }]}>Could not load listings</Text>
             <Text style={[styles.emptyDesc, { color: colors.mutedForeground }]}>{loadError}</Text>
-            <Pressable onPress={() => reload()} style={[styles.emptyBtn, glassControlStyle(colors, 'action')]}>
+            <NavyGradientPressable onPress={() => reload()} style={[styles.emptyBtn, glassControlStyle(colors, 'action')]}>
               <Text style={[styles.emptyBtnText, { color: colors.actionForeground }]}>Try again</Text>
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         ) : filtered.length === 0 ? (
           <AnimatedReveal delay={100}>
@@ -249,10 +251,10 @@ export default function ListingsScreen() {
               <Text style={[styles.emptyDesc, { color: colors.mutedForeground }]}>
                 {activeTab === 'All' ? tr('listingsEmptyAllDesc') : tr('listingsEmptyDesc')}
               </Text>
-              <Pressable onPress={() => router.push('/(tabs)/post-ad')}
+              <NavyGradientPressable onPress={() => router.push('/(tabs)/post-ad')}
                 style={[styles.emptyBtn, glassControlStyle(colors, 'action')]}>
                 <Text style={[styles.emptyBtnText, { color: colors.actionForeground }]}>{tr('addPropertyBtn')}</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           </AnimatedReveal>
         ) : (
@@ -350,10 +352,10 @@ function ListingCard({
             </View>
           </View>
           {listing.reviewReason && (listing.reviewStatus === 'Rejected' || listing.reviewStatus === 'Changes Requested') && (
-            <View style={[lc.reviewNote, { backgroundColor: '#001F3F14', borderColor: '#001F3F55' }]}>
+            <NavyGradientSurface style={[lc.reviewNote, { backgroundColor: '#001F3F14', borderColor: '#001F3F55' }]}>
               <Feather name="alert-circle" size={13} color="#001F3F" />
               <Text style={[lc.reviewNoteText, { color: '#001F3F' }]} numberOfLines={3}>{listing.reviewReason}</Text>
-            </View>
+            </NavyGradientSurface>
           )}
           <Text style={[lc.listingTitle, { color: colors.foreground, textAlign: isRTL ? 'right' : 'left' }]} numberOfLines={2}>
             {listing.title}
@@ -386,7 +388,7 @@ function ListingCard({
       {/* Actions */}
       <View style={[lc.actions, isRTL && { flexDirection: 'row-reverse' }]}>
         {/* Promote */}
-        <Pressable
+        <NavyGradientPressable
           style={[lc.actionPill, { ...glassControlStyle(colors, 'gold'), flex: 1 }]}
           onPress={() => Alert.alert('Promote', 'Share your listing to reach more buyers.', [
             { text: 'Share via WhatsApp', onPress: whatsapp },
@@ -396,7 +398,7 @@ function ListingCard({
         >
           <Feather name="trending-up" size={13} color={colors.action} />
           <Text style={[lc.actionText, { color: colors.action }]}>Promote</Text>
-        </Pressable>
+        </NavyGradientPressable>
 
         {/* Pause/Activate toggle */}
         {(listing.listingStatus === 'Active' || listing.listingStatus === 'Paused') && (
@@ -425,12 +427,12 @@ function ListingCard({
         </Pressable>
 
         {/* Delete */}
-        <Pressable
+        <NavyGradientPressable
           style={[lc.actionPill, glassControlStyle(colors, 'destructive')]}
           onPress={() => onDelete(listing.id, listing.title)}
         >
           <Feather name="trash-2" size={13} color={colors.destructiveForeground} />
-        </Pressable>
+        </NavyGradientPressable>
       </View>
     </View>
   );

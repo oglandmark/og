@@ -47,6 +47,8 @@ import {
   fetchPlaceDetails,
   type AutocompleteSuggestion,
 } from '@/lib/geocodingService';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ── Property type for TypeScript ─────────────────────────────────────────────
 type Property = (typeof properties)[number];
@@ -1075,10 +1077,10 @@ export default function ExploreScreen() {
         </View>
 
         {geoLoading && (
-          <View style={[ex.geoStatus, { backgroundColor: colors.actionGlassSoft, borderColor: colors.actionGlow + '55' }]}>
+          <NavyGradientSurface style={[ex.geoStatus, { backgroundColor: colors.actionGlassSoft, borderColor: colors.actionGlow + '55' }]}>
             <ActivityIndicator size="small" color={colors.action} />
             <Text style={[ex.geoStatusText, { color: colors.action }]}>Updating live listings…</Text>
-          </View>
+          </NavyGradientSurface>
         )}
 
         {/* Search row */}
@@ -1109,7 +1111,7 @@ export default function ExploreScreen() {
            <Pressable onPress={() => openFilterSheet()} style={({ pressed }) => [ex.filterBtn, glassControlStyle(colors, hasActiveFilters ? 'selected' : 'secondary'), { borderWidth: hasActiveFilters ? 1.5 : 1, opacity: pressed ? 0.76 : 1 }]}>
             <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.surfaceRaised + '18' }]} />
              <Feather name="sliders" size={17} color={hasActiveFilters ? colors.selectionForeground : colors.foreground} />
-            {hasActiveFilters && <View style={[ex.filterDot, { backgroundColor: colors.gold }]}><Text style={[ex.filterDotText, { color: '#001F3F' }]}>{activeFilterCount}</Text></View>}
+            {hasActiveFilters && <NavyGradientSurface style={[ex.filterDot, { backgroundColor: colors.gold }]}><Text style={[ex.filterDotText, { color: '#001F3F' }]}>{activeFilterCount}</Text></NavyGradientSurface>}
           </Pressable>
 
            {/* Map action */}
@@ -1177,9 +1179,9 @@ export default function ExploreScreen() {
                   <Pressable key={s} style={[ex.recentItem, glassControlStyle(colors, 'secondary')]} onPress={() => { setQuery(s); setSearchFocused(false); }}>
                     <Feather name="clock" size={13} color={colors.mutedForeground} />
                     <Text style={[ex.recentItemText, { color: colors.foreground }]}>{s}</Text>
-                    <Pressable onPress={() => removeRecentSearch(s).then(() => getRecentSearches().then(setRecentSearches))} hitSlop={8} style={glassControlStyle(colors, 'destructive')}>
+                    <NavyGradientPressable onPress={() => removeRecentSearch(s).then(() => getRecentSearches().then(setRecentSearches))} hitSlop={8} style={glassControlStyle(colors, 'destructive')}>
                       <Feather name="x" size={13} color={colors.mutedForeground} />
-                    </Pressable>
+                    </NavyGradientPressable>
                   </Pressable>
                 ))}
               </>
@@ -1237,7 +1239,7 @@ export default function ExploreScreen() {
               >
                 <Feather name={qf.icon as any} size={12} color={isActive ? colors.selectionForeground : colors.mutedForeground} />
                 <Text style={[ex.quickChipText, { color: isActive ? colors.selectionForeground : colors.foreground, fontFamily: isActive ? 'Inter_600SemiBold' : 'Inter_400Regular' }]}>{qf.label}</Text>
-                {isActive && <View style={[ex.quickChipDot, { backgroundColor: colors.selectionForeground }]} />}
+                {isActive && <NavyGradientSurface style={[ex.quickChipDot, { backgroundColor: colors.selectionForeground }]} />}
               </Pressable>
             );
           })}
@@ -1247,10 +1249,10 @@ export default function ExploreScreen() {
         {activeChips.length > 0 && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} removeClippedSubviews contentContainerStyle={ex.chipRow}>
             {activeChips.map((chip) => (
-              <Pressable key={chip.key} onPress={() => removeChip(chip.key)} style={[ex.chip, glassControlStyle(colors, 'gold')]}>
+              <NavyGradientPressable key={chip.key} onPress={() => removeChip(chip.key)} style={[ex.chip, glassControlStyle(colors, 'gold')]}>
                 <Text style={[ex.chipText, { color: colors.goldForeground }]}>{chip.label}</Text>
                 <Feather name="x" size={11} color={colors.goldForeground} />
-              </Pressable>
+              </NavyGradientPressable>
             ))}
             <Pressable onPress={resetAllFilters} style={[ex.clearAll, glassControlStyle(colors, 'secondary')]}>
               <Text style={[ex.clearAllText, { color: colors.mutedForeground }]}>Clear All</Text>
@@ -1382,14 +1384,14 @@ export default function ExploreScreen() {
                 <Text style={{ color: colors.mutedForeground, fontSize: 13, textAlign: 'center' }}>
                   Check your connection and try again.
                 </Text>
-                <Pressable
+                <NavyGradientPressable
                   testID="explore-properties-retry"
                   accessibilityRole="button"
                   onPress={() => { void refreshExplore(); }}
                   style={[{ paddingHorizontal: 18, paddingVertical: 10, borderRadius: 10 }, glassControlStyle(colors, 'gold')]}
                 >
                   <Text style={{ color: colors.primaryActionForeground, fontSize: 13, fontWeight: '600' }}>Retry</Text>
-                </Pressable>
+                </NavyGradientPressable>
               </View>
             ) : (
               <NoResultsView colors={colors} onAdjust={() => openFilterSheet()} onClear={resetAllFilters} />
@@ -1448,9 +1450,9 @@ export default function ExploreScreen() {
                 backdropFilter: 'blur(14px)',
                 WebkitBackdropFilter: 'blur(14px)',
               } as any]}>
-                <View style={[ex.mapSearchIconWrap, { backgroundColor: colors.selectionBackground }]}>
+                <NavyGradientSurface style={[ex.mapSearchIconWrap, { backgroundColor: colors.selectionBackground }]}>
                   <Feather name="search" size={16} color={colors.action} />
-                </View>
+                </NavyGradientSurface>
                 <TextInput
                   value={query}
                   onChangeText={setQuery}
@@ -1493,9 +1495,9 @@ export default function ExploreScreen() {
                   </View>
                   {placeSuggestionsLoading ? (
                     <View style={ex.mapSuggestionRow}>
-                      <View style={[ex.mapSuggestionIcon, { backgroundColor: colors.selectionBackground }]}>
+                      <NavyGradientSurface style={[ex.mapSuggestionIcon, { backgroundColor: colors.selectionBackground }]}>
                         <ActivityIndicator size="small" color={colors.action} />
-                      </View>
+                      </NavyGradientSurface>
                       <Text style={[ex.mapSuggestionText, { color: colors.mutedForeground }]}>Finding locations…</Text>
                     </View>
                   ) : placeSuggestions.map((suggestion) => (
@@ -1507,9 +1509,9 @@ export default function ExploreScreen() {
                         handlePlaceSuggestion(suggestion);
                       }}
                     >
-                      <View style={[ex.mapSuggestionIcon, { backgroundColor: colors.selectionBackground }]}>
+                      <NavyGradientSurface style={[ex.mapSuggestionIcon, { backgroundColor: colors.selectionBackground }]}>
                         <Feather name="map-pin" size={14} color={colors.action} />
-                      </View>
+                      </NavyGradientSurface>
                       <View style={{ flex: 1 }}>
                         <Text style={[ex.mapSuggestionText, { color: colors.foreground }]}>{suggestion.mainText}</Text>
                         {!!suggestion.secondaryText && (
@@ -1530,9 +1532,9 @@ export default function ExploreScreen() {
             <Pressable onPress={closeMapScreen} style={[ex.mapActionBack, glassControlStyle(colors, 'secondary')]} accessibilityRole="button">
               <Text style={[ex.mapActionBackText, { color: colors.mutedForeground }]}>Back</Text>
             </Pressable>
-            <Pressable onPress={closeMapScreen} style={[ex.mapActionDone, glassControlStyle(colors, 'gold')]} accessibilityRole="button">
+            <NavyGradientPressable onPress={closeMapScreen} style={[ex.mapActionDone, glassControlStyle(colors, 'gold')]} accessibilityRole="button">
               <Text style={[ex.mapActionDoneText, { color: colors.primaryActionForeground }]}>Done</Text>
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         </View>
       </Modal>
@@ -1577,10 +1579,10 @@ export default function ExploreScreen() {
               <Pressable onPress={() => setSaveModalOpen(false)} style={[ex.saveModalCancel, glassControlStyle(colors, 'secondary')]}>
                 <Text style={[ex.saveModalCancelText, { color: colors.mutedForeground }]}>Cancel</Text>
               </Pressable>
-              <Pressable onPress={handleSaveSearch} style={[ex.saveModalConfirm, glassControlStyle(colors, 'gold')]}>
+              <NavyGradientPressable onPress={handleSaveSearch} style={[ex.saveModalConfirm, glassControlStyle(colors, 'gold')]}>
                 <Feather name="bookmark" size={14} color={colors.primaryActionForeground} />
                 <Text style={[ex.saveModalConfirmText, { color: colors.primaryActionForeground }]}>Save</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           </PopupGlassSurface>
         </View>
@@ -1616,7 +1618,7 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
       <View style={[fs.root, { backgroundColor: popupScrimColor(colors) }]}>
         <Pressable style={fs.backdrop} onPress={onClose} />
         <PopupGlassSurface colors={colors} style={fs.sheet} radius={28}>
-          <View style={fs.handle} />
+          <NavyGradientSurface style={fs.handle} />
           {/* Header */}
           <View style={fs.header}>
             <View>
@@ -1828,7 +1830,7 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
               <Text style={[fs.subLabel, { color: colors.mutedForeground }]}>Seller Type</Text>
               <PillRow options={SELLER_TYPES} selected={draft.sellerType || 'Any'}
                 onSelect={(v) => set({ sellerType: v })} colors={colors} />
-              <Pressable onPress={() => set({ verifiedOnly: !draft.verifiedOnly })}
+              <NavyGradientPressable onPress={() => set({ verifiedOnly: !draft.verifiedOnly })}
                  style={[fs.toggleRow, glassControlStyle(colors, draft.verifiedOnly ? 'gold' : 'secondary'), { backgroundColor: draft.verifiedOnly ? colors.action : colors.glassCard, borderColor: draft.verifiedOnly ? colors.action : colors.glassBorder, marginTop: 12 }]}>
                 <Feather name="shield" size={16} color={draft.verifiedOnly ? colors.goldForeground : colors.mutedForeground} />
                 <View style={{ flex: 1 }}>
@@ -1836,7 +1838,7 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
                   <Text style={[fs.toggleSub, { color: colors.mutedForeground }]}>Show only OG-verified properties</Text>
                 </View>
                 <Feather name={draft.verifiedOnly ? 'check-circle' : 'circle'} size={18} color={draft.verifiedOnly ? colors.goldForeground : colors.mutedForeground} />
-              </Pressable>
+              </NavyGradientPressable>
             </Section>
 
             {/* ── Listing Age ── */}
@@ -1865,7 +1867,7 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
           </ScrollView>
 
           {/* Sticky apply button */}
-          <Pressable
+          <NavyGradientPressable
             onPress={onApply}
             style={[fs.applyBtn, glassControlStyle(colors, draftResultCount > 0 ? 'gold' : 'secondary'), draftResultCount <= 0 && { opacity: 0.7 }]}
           >
@@ -1873,7 +1875,7 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
               {draftResultCount > 0 ? `Show ${draftResultCount} Properties` : '0 Properties Found'}
             </Text>
             <Feather name="arrow-right" size={16} color={draftResultCount > 0 ? colors.primaryActionForeground : colors.mutedForeground} />
-          </Pressable>
+          </NavyGradientPressable>
         </PopupGlassSurface>
       </View>
     </Modal>
@@ -1918,13 +1920,13 @@ function PillRow({ options, selected, onSelect, colors }: { options: string[]; s
 function CheckChip({ label, selected, onToggle, colors, accentColor }: { label: string; selected: boolean; onToggle: () => void; colors: any; accentColor?: string }) {
   const accent = accentColor ?? colors.goldForeground;
   return (
-    <Pressable onPress={onToggle} style={[fs.checkChip, glassControlStyle(colors, selected ? accentColor ? 'selected' : 'gold' : 'secondary'), {
+    <NavyGradientPressable onPress={onToggle} style={[fs.checkChip, glassControlStyle(colors, selected ? accentColor ? 'selected' : 'gold' : 'secondary'), {
       backgroundColor: selected ? (accentColor ? accentColor + '18' : colors.action) : colors.glassCard,
       borderColor: selected ? (accentColor ?? colors.action) : colors.glassBorder,
     }]}>
       <Feather name={selected ? 'check-circle' : 'circle'} size={12} color={selected ? accent : colors.mutedForeground} />
       <Text style={[fs.checkChipText, { color: selected ? accent : colors.foreground }]}>{label}</Text>
-    </Pressable>
+    </NavyGradientPressable>
   );
 }
 
@@ -1966,9 +1968,9 @@ function ProjectsList({ staticProjects, devProjects, loading, loadError, onRetry
   if (all.length === 0 && loadError) return (
     <View style={{ alignItems: 'center', paddingHorizontal: 20, paddingVertical: 32 }}>
       <Text style={{ color: colors.mutedForeground, fontSize: 14, textAlign: 'center' }}>Projects could not be loaded right now.</Text>
-      <Pressable onPress={onRetry} style={[{ padding: 8 }, glassControlStyle(colors, 'gold')]}>
+      <NavyGradientPressable onPress={onRetry} style={[{ padding: 8 }, glassControlStyle(colors, 'gold')]}>
         <Text style={{ color: colors.action, fontSize: 14 }}>Try again</Text>
-      </Pressable>
+      </NavyGradientPressable>
     </View>
   );
   if (all.length === 0) return (
@@ -2005,9 +2007,9 @@ function ProjectsList({ staticProjects, devProjects, loading, loadError, onRetry
       {loadError && devProjects.length === 0 && (
         <View style={{ alignItems: 'center', paddingVertical: 18 }}>
           <Text style={{ color: colors.mutedForeground, fontSize: 13, textAlign: 'center' }}>Approved projects could not be loaded.</Text>
-          <Pressable onPress={onRetry} style={[{ padding: 8 }, glassControlStyle(colors, 'gold')]}>
+          <NavyGradientPressable onPress={onRetry} style={[{ padding: 8 }, glassControlStyle(colors, 'gold')]}>
             <Text style={{ color: colors.action, fontSize: 13 }}>Try again</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       )}
       {devProjects.map((dp) => (
@@ -2092,9 +2094,9 @@ function NoResultsView({ colors, message, onAdjust, onClear }: { colors: any; me
         ))}
       </View>
       <View style={nr.btnRow}>
-        <Pressable onPress={onAdjust} style={[nr.btn, glassControlStyle(colors, 'gold')]}>
+        <NavyGradientPressable onPress={onAdjust} style={[nr.btn, glassControlStyle(colors, 'gold')]}>
           <Text style={[nr.btnText, { color: colors.primaryActionForeground }]}>Adjust Filters</Text>
-        </Pressable>
+        </NavyGradientPressable>
         <Pressable onPress={onClear} style={[nr.btn, glassControlStyle(colors, 'secondary')]}>
           <Text style={[nr.btnText, { color: colors.foreground }]}>Clear All</Text>
         </Pressable>

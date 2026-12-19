@@ -18,6 +18,8 @@ import {
 } from '@/lib/profilePhotoStore';
 import { updateUser, uploadProfilePhoto, uploadCoverPhoto } from '@/lib/api';
 import { useMobileContent } from '@/hooks/useMobileContent';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 type Field = { key: string; label: string; icon: keyof typeof Feather.glyphMap; placeholder: string; keyboard?: 'default' | 'email-address' | 'phone-pad' };
 
@@ -254,14 +256,14 @@ export default function AccountSettingsScreen() {
               {photoUri ? (
                 <Image source={{ uri: photoUri }} style={styles.avatarPhoto} />
               ) : (
-                <View style={[styles.avatarInitials, { backgroundColor: colors.action }]}>
+                <NavyGradientSurface style={[styles.avatarInitials, { backgroundColor: colors.action }]}>
                   <Text style={styles.avatarText}>{initials}</Text>
-                </View>
+                </NavyGradientSurface>
               )}
               {/* Camera badge */}
-              <View style={[styles.cameraBadge, { backgroundColor: colors.action, borderColor: colors.card }]}>
+              <NavyGradientSurface style={[styles.cameraBadge, { backgroundColor: colors.action, borderColor: colors.card }]}>
                 <Feather name={photoLoading ? 'loader' : 'camera'} size={11} color="#FFFDF7" />
-              </View>
+              </NavyGradientSurface>
             </Pressable>
 
             <View style={{ flex: 1 }}>
@@ -291,9 +293,9 @@ export default function AccountSettingsScreen() {
               {coverUri ? (
                 <Image source={{ uri: coverUri }} style={styles.coverImage} resizeMode="cover" />
               ) : (
-                <View style={[styles.coverPlaceholder, { backgroundColor: colors.action + '18' }]}>
+                <NavyGradientSurface style={[styles.coverPlaceholder, { backgroundColor: colors.action + '18' }]}>
                   <Feather name="image" size={26} color={colors.action} />
-                </View>
+                </NavyGradientSurface>
               )}
               <View style={styles.coverShade} />
               <View style={styles.coverContent}>
@@ -303,9 +305,9 @@ export default function AccountSettingsScreen() {
                     {coverLoading ? 'Uploading…' : coverUri ? 'Shown on your public agent profile' : 'Add a banner for your public profile'}
                   </Text>
                 </View>
-                <View style={[styles.coverAction, { backgroundColor: colors.action }]}>
+                <NavyGradientSurface style={[styles.coverAction, { backgroundColor: colors.action }]}>
                   <Feather name={coverLoading ? 'loader' : coverUri ? 'edit-2' : 'camera'} size={14} color={colors.actionForeground} />
-                </View>
+                </NavyGradientSurface>
               </View>
             </Pressable>
           </AnimatedReveal>
@@ -319,9 +321,9 @@ export default function AccountSettingsScreen() {
               <View key={f.key}>
                 {i > 0 && <View style={[styles.divider, { backgroundColor: colors.border }]} />}
                 <View style={styles.fieldRow}>
-                  <View style={[styles.fieldIcon, { backgroundColor: colors.action + '18' }]}>
+                  <NavyGradientSurface style={[styles.fieldIcon, { backgroundColor: colors.action + '18' }]}>
                     <Feather name={f.icon} size={15} color={colors.action} />
-                  </View>
+                  </NavyGradientSurface>
                   <View style={{ flex: 1 }}>
                     <Text style={[styles.fieldLabel, { color: colors.mutedForeground }]}>{f.label}</Text>
                     <TextInput
@@ -342,7 +344,7 @@ export default function AccountSettingsScreen() {
 
         {/* Save */}
         <AnimatedReveal delay={180}>
-          <Pressable
+          <NavyGradientPressable
             onPress={() => void handleSave()}
             disabled={saving}
              style={({ pressed }) => [styles.saveBtn, { ...glassControlStyle(colors, 'gold'), opacity: pressed || saving ? 0.8 : 1 }]}
@@ -354,7 +356,7 @@ export default function AccountSettingsScreen() {
                   <Text style={[styles.saveBtnText, { color: colors.primaryActionForeground }]}>{content?.screens?.account?.saveLabel || 'Save Changes'}</Text>
                 </>
             }
-          </Pressable>
+          </NavyGradientPressable>
           <Pressable onPress={() => router.back()} style={[styles.cancelBtn, glassControlStyle(colors, 'secondary')]}>
             <Text style={[styles.cancelText, { color: colors.mutedForeground }]}>Cancel</Text>
           </Pressable>

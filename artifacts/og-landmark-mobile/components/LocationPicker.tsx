@@ -45,6 +45,8 @@ import {
   type AccuracyLevel,
 } from '@/lib/locationService';
 import { createGpsLocationData, lowAccuracyMessage } from '@/lib/locationFlow';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 
@@ -609,7 +611,7 @@ export function LocationPicker({
   if (fullScreen) {
     return (
       <>
-        <Pressable
+        <NavyGradientPressable
           testID="open-fullscreen-location-map"
           onPress={openMap}
           style={({ pressed }) => [
@@ -629,7 +631,7 @@ export function LocationPicker({
             </Text>
           </View>
           <Feather name="chevron-right" size={18} color={colors.mutedForeground} />
-        </Pressable>
+        </NavyGradientPressable>
 
         {mapVisible && (
           <Modal
@@ -670,9 +672,9 @@ export function LocationPicker({
                 satellite={false}
               />
               <View pointerEvents="none" style={lp.brandCenterPin}>
-                <View style={lp.brandPinBody}>
+                <NavyGradientSurface style={lp.brandPinBody}>
                   <View style={lp.brandPinDot} />
-                </View>
+                </NavyGradientSurface>
               </View>
 
               <View style={[lp.selectedCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
@@ -728,7 +730,7 @@ export function LocationPicker({
               <Pressable onPress={closeMap} hitSlop={10} style={[lp.skipButton, glassControlStyle(colors, 'secondary')]}>
                 <Text style={[lp.skipButtonText, { color: colors.mutedForeground }]}>Skip</Text>
               </Pressable>
-              <Pressable
+              <NavyGradientPressable
                 testID="done-fullscreen-location-map"
                 onPress={() => {
                   const locationToSave: LocationData = draftLocation ?? {
@@ -753,7 +755,7 @@ export function LocationPicker({
               >
                 <Feather name="check" size={16} color="#FFFDF7" />
                 <Text style={lp.doneButtonText}>Done</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           </View>
           </Modal>
@@ -777,7 +779,7 @@ export function LocationPicker({
           </Text>
         </View>
         {hasPin && (
-          <Pressable
+          <NavyGradientPressable
             onPress={() => {
               onClear();
               setLatInput(''); setLngInput('');
@@ -792,7 +794,7 @@ export function LocationPicker({
             style={[lp.clearBtn, glassControlStyle(colors, 'destructive')]}
           >
             <Feather name="x" size={13} color={colors.destructiveForeground} />
-          </Pressable>
+          </NavyGradientPressable>
         )}
       </View>
 
@@ -938,7 +940,7 @@ export function LocationPicker({
 
       {/* Action buttons row */}
       <View style={lp.btnRow}>
-        <Pressable
+        <NavyGradientPressable
           onPress={getGPS}
           disabled={gpsLoading}
           style={({ pressed }) => [
@@ -950,7 +952,7 @@ export function LocationPicker({
             ? <ActivityIndicator size="small" color="#FFFDF7" />
             : <Feather name="crosshair" size={14} color={colors.primaryActionForeground} />}
           <Text style={[lp.btnText, { color: colors.primaryActionForeground }]}>{gpsLoading ? 'Locating…' : 'Use My Location'}</Text>
-        </Pressable>
+        </NavyGradientPressable>
 
         <Pressable
           onPress={() => setShowManual(!showManual)}
@@ -966,26 +968,26 @@ export function LocationPicker({
 
       {/* Confirm Location button (for Add Property flow) */}
       {requireConfirm && hasPin && !confirmed && (
-        <Pressable
+        <NavyGradientPressable
           onPress={() => setConfirmed(true)}
           style={({ pressed }) => [lp.confirmLocationBtn, { ...glassControlStyle(colors, 'success'), opacity: pressed ? 0.82 : 1 }]}
         >
           <Feather name="check-circle" size={15} color="#FFFDF7" />
           <Text style={lp.confirmLocationText}>Confirm Location</Text>
-        </Pressable>
+        </NavyGradientPressable>
       )}
       {requireConfirm && hasPin && confirmed && (
-        <View style={[lp.confirmedBadge, { backgroundColor: '#001F3F18', borderColor: '#001F3F33' }]}>
+        <NavyGradientSurface style={[lp.confirmedBadge, { backgroundColor: '#001F3F18', borderColor: '#001F3F33' }]}>
           <Feather name="check-circle" size={13} color="#001F3F" />
           <Text style={[lp.confirmedText, { color: '#001F3F' }]}>Location Confirmed</Text>
-        </View>
+        </NavyGradientSurface>
       )}
       {errorMessage ? <Text style={lp.validationError}>{errorMessage}</Text> : null}
       {locationError ? (
-        <View style={[lp.locationError, { backgroundColor: colors.destructive + '12', borderColor: colors.destructive + '30' }]}>
+        <NavyGradientSurface style={[lp.locationError, { backgroundColor: colors.destructive + '12', borderColor: colors.destructive + '30' }]}>
           <Feather name="alert-circle" size={14} color={colors.destructive} />
           <Text style={[lp.locationErrorText, { color: colors.destructive }]}>{locationError}</Text>
-        </View>
+        </NavyGradientSurface>
       ) : null}
 
       {/* Manual coordinate entry */}
@@ -1015,10 +1017,10 @@ export function LocationPicker({
             </View>
           </View>
           {manualErr ? <Text style={lp.manualErr}>{manualErr}</Text> : null}
-          <Pressable onPress={confirmManual} style={[lp.confirmBtn, glassControlStyle(colors, 'success')]}>
+          <NavyGradientPressable onPress={confirmManual} style={[lp.confirmBtn, glassControlStyle(colors, 'success')]}>
             <Feather name="check" size={14} color={colors.successForeground} />
             <Text style={[lp.btnText, { color: colors.successForeground }]}>Set Location</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       )}
     </View>

@@ -14,6 +14,7 @@ import { Feather } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { useAuth } from '@/context/AuthContext';
 import {
   addUserListing,
@@ -30,6 +31,7 @@ import { AnimatedPressable } from '@/components/AnimatedPressable';
 import { KeyboardAwareScrollViewCompat } from '@/components/KeyboardAwareScrollViewCompat';
 import { okaraDistrict } from '@/lib/cities';
 import { glassControlStyle } from '@/components/glassControls';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ── Constants ──────────────────────────────────────────────────────────────────
 
@@ -737,9 +739,9 @@ export default function ListingWizard() {
   if (submitted) {
     return (
       <View style={[s.screen, { backgroundColor: colors.background, justifyContent: 'center', alignItems: 'center', padding: 32 }]}>
-        <View style={[s.successIcon, { backgroundColor: colors.selectionBackground, borderColor: colors.selectionBorder + '55' }]}>
+        <NavyGradientSurface style={[s.successIcon, { backgroundColor: colors.selectionBackground, borderColor: colors.selectionBorder + '55' }]}>
           <Feather name="check-circle" size={42} color={colors.primary} />
-        </View>
+        </NavyGradientSurface>
         <Text style={[s.successTitle, { color: colors.foreground }]}>
           {editingListing ? 'Listing Updated!' : 'Property Submitted!'}
         </Text>
@@ -775,7 +777,7 @@ export default function ListingWizard() {
           <Text style={[s.headerTitle, { color: colors.foreground }]}>{editingListing ? 'Update your listing' : 'Post an Ad'}</Text>
           <Text style={[s.headerSub, { color: colors.mutedForeground }]}>{editingListing ? 'Address the review feedback before resubmitting' : 'Create a listing buyers can trust'}</Text>
           <View style={[s.progressTrack, { backgroundColor: colors.border }]}>
-            <View style={[s.progressFill, { width: `${progressPercent}%`, backgroundColor: colors.action }]} />
+            <NavyGradientSurface style={[s.progressFill, { width: `${progressPercent}%`, backgroundColor: colors.action }]} />
           </View>
         </View>
         <View style={[s.purposeBadge, { backgroundColor: colors.accent, borderColor: colors.border }]}>
@@ -795,12 +797,12 @@ export default function ListingWizard() {
         <ListingProgress form={form} locationConfirmed={locationConfirmed} colors={colors} />
 
         {Object.keys(errors).length > 0 && (
-        <View style={[s.validationBanner, { backgroundColor: '#001F3F12' }]}>
+        <NavyGradientSurface style={[s.validationBanner, { backgroundColor: '#001F3F12' }]}>
             <Feather name="alert-circle" size={16} color="#001F3F" />
             <Text style={[s.validationText, { color: '#001F3F' }]}>
               Please review the highlighted required fields before submitting.
             </Text>
-          </View>
+          </NavyGradientSurface>
         )}
 
         <TransactionToggle form={form} update={update} colors={colors} />
@@ -837,9 +839,9 @@ export default function ListingWizard() {
         </View>
 
         <View style={[s.submitSection, { backgroundColor: colors.card }]}>
-          <View style={[s.submitIcon, { backgroundColor: colors.action + '16' }]}>
+          <NavyGradientSurface style={[s.submitIcon, { backgroundColor: colors.action + '16' }]}>
             <Feather name="check-circle" size={22} color={colors.action} />
-          </View>
+          </NavyGradientSurface>
           <Text style={[s.submitTitle, { color: colors.foreground }]}>Ready to submit?</Text>
           <Text style={[s.submitHint, { color: colors.mutedForeground }]}>
             Review your details above. Your property will go to the OG Landmark team for approval before it becomes public.
@@ -922,17 +924,17 @@ function ListingProgress({ form, locationConfirmed, colors }: { form: Form; loca
           <Text style={[s.progressCardEyebrow, { color: colors.mutedForeground }]}>LISTING PROGRESS</Text>
           <Text style={[s.progressCardTitle, { color: colors.foreground }]}>Build a stronger listing</Text>
         </View>
-        <View style={[s.progressCount, { backgroundColor: colors.action + '16' }]}>
+        <NavyGradientSurface style={[s.progressCount, { backgroundColor: colors.action + '16' }]}>
           <Text style={[s.progressCountText, { color: colors.action }]}>{completed}/4 ready</Text>
-        </View>
+        </NavyGradientSurface>
       </View>
       <View style={s.progressSteps}>
         {stages.map((stage, index) => (
           <React.Fragment key={stage.label}>
             <View style={s.progressStep}>
-              <View style={[s.progressStepIcon, { backgroundColor: stage.done ? colors.action : colors.secondary, borderColor: stage.done ? colors.action : colors.border }]}>
+              <NavyGradientSurface style={[s.progressStepIcon, { backgroundColor: stage.done ? colors.action : colors.secondary, borderColor: stage.done ? colors.action : colors.border }]}>
                 <Feather name={stage.done ? 'check' : stage.icon} size={12} color={stage.done ? colors.actionForeground : colors.mutedForeground} />
-              </View>
+              </NavyGradientSurface>
               <Text style={[s.progressStepLabel, { color: stage.done ? colors.foreground : colors.mutedForeground }]}>{stage.label}</Text>
             </View>
             {index < stages.length - 1 && <View style={[s.progressConnector, { backgroundColor: stages[index + 1].done ? colors.action : colors.border }]} />}
@@ -954,7 +956,7 @@ function PropertyTypeIcon({ type, colors, size = 24 }: { type: string; colors: a
   return (
     <View style={s.portionIllustration} accessible={false}>
       <Feather name={icon} size={size} color={colors.action} />
-      <View
+      <NavyGradientSurface
         style={[
           s.portionDirectionBadge,
           direction === 'up' ? s.portionDirectionBadgeUp : s.portionDirectionBadgeDown,
@@ -962,7 +964,7 @@ function PropertyTypeIcon({ type, colors, size = 24 }: { type: string; colors: a
         ]}
       >
         <Feather name={direction === 'up' ? 'arrow-up' : 'arrow-down'} size={8} color={colors.action} />
-      </View>
+      </NavyGradientSurface>
     </View>
   );
 }
@@ -1006,7 +1008,7 @@ function StepType({ form, update, colors }: { form: Form; update: (p: Partial<Fo
             <Pressable key={t.key} onPress={() => handleTypeSelect(t.key)}
                accessibilityRole="button" accessibilityState={{ selected: sel }} accessibilityLabel={t.label}
                style={[s.typeCard, glassControlStyle(colors, sel ? 'selected' : 'secondary'), { borderWidth: sel ? 1.5 : 1 }]}>
-              <View
+              <NavyGradientSurface
                 style={[
                   s.typeIconTile,
                   {
@@ -1016,9 +1018,9 @@ function StepType({ form, update, colors }: { form: Form; update: (p: Partial<Fo
                 ]}
               >
                 <PropertyTypeIcon type={t.key} colors={colors} />
-              </View>
+              </NavyGradientSurface>
                <Text style={[s.typeLabel, { color: sel ? colors.selectionForeground : colors.foreground, fontWeight: sel ? '600' : '400' }]}>{t.label}</Text>
-              {sel && <View style={[s.typeSelectedMark, { backgroundColor: colors.action }]}><Feather name="check" size={9} color={colors.actionForeground} /></View>}
+              {sel && <NavyGradientSurface style={[s.typeSelectedMark, { backgroundColor: colors.action }]}><Feather name="check" size={9} color={colors.actionForeground} /></NavyGradientSurface>}
             </Pressable>
           );
         })}
@@ -1820,16 +1822,16 @@ function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any)
       <Text style={[s.stepTitle, { color: colors.foreground }]}>Photos & media</Text>
       <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Properties with 5+ photos get 3× more enquiries. Add up to 30 photos.</Text>
 
-      <View style={[s.mediaBox, { backgroundColor: errors.photos ? '#001F3F12' : colors.card }]}>
+      <NavyGradientSurface style={[s.mediaBox, { backgroundColor: errors.photos ? '#001F3F12' : colors.card }]}>
         <View style={s.mediaRow}>
-          <View style={[s.mediaIconWrap, { backgroundColor: colors.action + '18' }]}>
+          <NavyGradientSurface style={[s.mediaIconWrap, { backgroundColor: colors.action + '18' }]}>
             <Feather name="camera" size={16} color={colors.action} />
-          </View>
+          </NavyGradientSurface>
           <Text style={[s.mediaTitle, { color: colors.foreground }]}>Photos {form.photos.length > 0 ? `(${form.photos.length}/30)` : '*'}</Text>
-          <Pressable onPress={pickPhotos} style={[s.addBtn, glassControlStyle(colors, 'action')]}>
+          <NavyGradientPressable onPress={pickPhotos} style={[s.addBtn, glassControlStyle(colors, 'action')]}>
             <Feather name="plus" size={12} color="#FFFDF7" />
             <Text style={[s.addBtnText, { color: '#FFFDF7' }]}>Add</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </View>
         {form.photos.length > 0 && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 12 }} contentContainerStyle={{ gap: 8 }}>
@@ -1837,14 +1839,14 @@ function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any)
               <View key={i} style={s.thumbWrap}>
                 <Image source={{ uri }} style={s.thumb} resizeMode="cover" />
                 {i === form.coverPhotoIndex && (
-                  <View style={s.coverBadge}><Text style={s.coverText}>COVER</Text></View>
+                  <NavyGradientSurface style={s.coverBadge}><Text style={s.coverText}>COVER</Text></NavyGradientSurface>
                 )}
-                <Pressable onPress={() => update({ coverPhotoIndex: i })} style={[s.thumbStarBtn, glassControlStyle(colors, i === form.coverPhotoIndex ? 'gold' : 'secondary')]}>
+                <NavyGradientPressable onPress={() => update({ coverPhotoIndex: i })} style={[s.thumbStarBtn, glassControlStyle(colors, i === form.coverPhotoIndex ? 'gold' : 'secondary')]}>
                   <Feather name="star" size={9} color={i === form.coverPhotoIndex ? '#001F3F' : '#FFFDF788'} />
-                </Pressable>
-                <Pressable onPress={() => update({ photos: form.photos.filter((_: any, idx: number) => idx !== i) })} style={[s.thumbRemove, glassControlStyle(colors, 'destructive')]}>
+                </NavyGradientPressable>
+                <NavyGradientPressable onPress={() => update({ photos: form.photos.filter((_: any, idx: number) => idx !== i) })} style={[s.thumbRemove, glassControlStyle(colors, 'destructive')]}>
                   <Feather name="x" size={10} color="#FFFDF7" />
-                </Pressable>
+                </NavyGradientPressable>
               </View>
             ))}
             {form.photos.length < 30 && (
@@ -1855,29 +1857,29 @@ function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any)
             )}
           </ScrollView>
         )}
-      </View>
+      </NavyGradientSurface>
       {errors.photos ? <Text style={s.errorText}>{errors.photos}</Text> : null}
 
       <View style={[s.mediaBox, { backgroundColor: colors.card, marginTop: 12 }]}>
         <View style={s.mediaRow}>
-          <View style={[s.mediaIconWrap, { backgroundColor: colors.action + '18' }]}>
+          <NavyGradientSurface style={[s.mediaIconWrap, { backgroundColor: colors.action + '18' }]}>
             <Feather name="video" size={16} color={colors.action} />
-          </View>
+          </NavyGradientSurface>
           <Text style={[s.mediaTitle, { color: colors.foreground }]}>Video {form.video ? '(1/1)' : '(optional)'}</Text>
           {!form.video && (
-            <Pressable onPress={pickVideo} style={[s.addBtn, glassControlStyle(colors, 'action')]}>
+            <NavyGradientPressable onPress={pickVideo} style={[s.addBtn, glassControlStyle(colors, 'action')]}>
               <Feather name="plus" size={12} color="#FFFDF7" />
               <Text style={[s.addBtnText, { color: '#FFFDF7' }]}>Add</Text>
-            </Pressable>
+            </NavyGradientPressable>
           )}
         </View>
         {form.video ? (
           <View style={[s.videoCard, { backgroundColor: colors.secondary, borderColor: colors.border, marginTop: 10 }]}>
             <Feather name="film" size={20} color={colors.action} />
             <Text style={[s.videoName, { color: colors.foreground }]} numberOfLines={1}>{form.video.filename ?? 'video.mp4'}</Text>
-            <Pressable onPress={() => update({ video: null })} hitSlop={8} style={[s.thumbRemove, glassControlStyle(colors, 'destructive')]}>
+            <NavyGradientPressable onPress={() => update({ video: null })} hitSlop={8} style={[s.thumbRemove, glassControlStyle(colors, 'destructive')]}>
               <Feather name="trash-2" size={16} color="#001F3F" />
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         ) : null}
       </View>
@@ -1960,12 +1962,12 @@ function StepDocs({ form, update, colors, errors, user, category }: any) {
         <ToggleRow label="Allow phone calls" value={form.allowCalls} onChange={(v: boolean) => update({ allowCalls: v })} colors={colors} />
       </View>
 
-      <View style={[s.hintBox, { backgroundColor: colors.selectionBackground, marginTop: 14 }]}>
+      <NavyGradientSurface style={[s.hintBox, { backgroundColor: colors.selectionBackground, marginTop: 14 }]}>
         <Feather name="shield" size={12} color={colors.primary} />
         <Text style={[s.hintText, { color: colors.primary }]}>
           Your listing will be reviewed by the OG Landmark team before it goes live.
         </Text>
-      </View>
+      </NavyGradientSurface>
     </AnimatedReveal>
   );
 }
@@ -2005,10 +2007,10 @@ function StepPreview({ form, colors, category }: any) {
           <>
             <View style={s.previewHeroWrap}>
               <Image source={{ uri: form.photos[form.coverPhotoIndex] ?? form.photos[0] }} style={s.previewImage} resizeMode="cover" />
-              <View style={[s.previewPhotoCount, { backgroundColor: '#001F3FCC' }]}>
+              <NavyGradientSurface style={[s.previewPhotoCount, { backgroundColor: '#001F3FCC' }]}>
                 <Feather name="image" size={11} color="#FFFDF7" />
                 <Text style={s.previewPhotoCountText}>{form.photos.length} photo{form.photos.length === 1 ? '' : 's'}</Text>
-              </View>
+              </NavyGradientSurface>
             </View>
             {form.photos.length > 1 && (
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.previewGallery} style={{ backgroundColor: colors.secondary }}>
@@ -2016,9 +2018,9 @@ function StepPreview({ form, colors, category }: any) {
                   <View key={`${uri}-${i}`} style={[s.previewThumbWrap, i === form.coverPhotoIndex && { borderColor: colors.action, borderWidth: 2 }]}>
                     <Image source={{ uri }} style={s.previewThumb} resizeMode="cover" />
                     {i === form.coverPhotoIndex && (
-                      <View style={[s.previewCoverMark, { backgroundColor: colors.action }]}>
+                      <NavyGradientSurface style={[s.previewCoverMark, { backgroundColor: colors.action }]}>
                         <Feather name="star" size={8} color={colors.actionForeground} />
-                      </View>
+                      </NavyGradientSurface>
                     )}
                   </View>
                 ))}
@@ -2035,9 +2037,9 @@ function StepPreview({ form, colors, category }: any) {
         )}
         <View style={s.previewBody}>
           <View style={s.previewRow}>
-            <View style={[s.statusBadge, { backgroundColor: form.purpose === 'Rent' ? colors.primary : colors.action }]}>
+            <NavyGradientSurface style={[s.statusBadge, { backgroundColor: form.purpose === 'Rent' ? colors.primary : colors.action }]}>
               <Text style={s.statusBadgeText}>FOR {form.purpose.toUpperCase()}</Text>
-            </View>
+            </NavyGradientSurface>
             <View style={[s.statusBadge, { backgroundColor: colors.secondary, borderColor: colors.border, borderWidth: 1 }]}>
               <Text style={[s.statusBadgeText, { color: colors.foreground }]}>{form.propertyType.toUpperCase()}</Text>
             </View>
@@ -2091,10 +2093,10 @@ function StepPreview({ form, colors, category }: any) {
               </View>
             </View>
           )}
-          <View style={[s.previewReview, { backgroundColor: colors.selectionBackground, borderColor: colors.selectionBorder + '55' }]}>
+          <NavyGradientSurface style={[s.previewReview, { backgroundColor: colors.selectionBackground, borderColor: colors.selectionBorder + '55' }]}>
             <Feather name="clock" size={12} color={colors.primary} />
             <Text style={[s.previewReviewText, { color: colors.primary }]}>Pending review · Not yet public · {form.photos.length} photo(s) · {form.documents.length} doc(s)</Text>
-          </View>
+          </NavyGradientSurface>
         </View>
       </View>
     </AnimatedReveal>
@@ -2223,9 +2225,9 @@ function ToggleRow({ label, value, onChange, colors }: { label: string; value: b
     <Pressable onPress={() => onChange(!value)}
       style={[s.toggleRow, glassControlStyle(colors, isOn ? 'selected' : 'secondary')]}>
       <Text style={[s.toggleLabel, { color: colors.foreground }]}>{label}</Text>
-      <View style={[s.togglePill, { backgroundColor: isOn ? colors.action : colors.border }]}>
+      <NavyGradientSurface style={[s.togglePill, { backgroundColor: isOn ? colors.action : colors.border }]}>
         <Text style={[s.togglePillText, { color: '#FFFDF7' }]}>{isOn ? 'Yes' : 'No'}</Text>
-      </View>
+      </NavyGradientSurface>
     </Pressable>
   );
 }
@@ -2239,11 +2241,11 @@ function TogRow({ label, value, onChange, colors }: { label: string; value: bool
       onPress={() => onChange(value === null ? true : value === true ? false : null)}
       style={[s.toggleRow, glassControlStyle(colors, isOn ? 'selected' : 'secondary'), { marginBottom: 8 }]}>
       <Text style={[s.toggleLabel, { color: colors.foreground }]}>{label}</Text>
-      <View style={[s.togglePill, { backgroundColor: isOn ? colors.action : isOff ? '#001F3F22' : colors.border }]}>
+      <NavyGradientSurface style={[s.togglePill, { backgroundColor: isOn ? colors.action : isOff ? '#001F3F22' : colors.border }]}>
         <Text style={[s.togglePillText, { color: isOn ? '#FFFDF7' : isOff ? '#001F3F' : colors.mutedForeground }]}>
           {value === null ? '—' : isOn ? 'Yes' : 'No'}
         </Text>
-      </View>
+      </NavyGradientSurface>
     </Pressable>
   );
 }

@@ -13,6 +13,7 @@ import {
   submitAgentProgressReport,
   type AgentProgressReport,
 } from '@/lib/api';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 function localDate() {
   const date = new Date();
@@ -102,9 +103,9 @@ export function AgentProgressPanel({ admin = false }: { admin?: boolean }) {
           </View>
           <Text style={[s.label, { color: colors.mutedForeground }]}>BLOCKERS / SUPPORT NEEDED (OPTIONAL)</Text>
           <TextInput value={blockers} onChangeText={setBlockers} multiline maxLength={1500} placeholder="Anything blocking your work?" placeholderTextColor={colors.mutedForeground} style={[s.textArea, { minHeight: 72, color: colors.foreground, backgroundColor: colors.background, borderColor: colors.border }]} />
-          <Pressable disabled={saving} onPress={() => void submit()} style={[s.button, { ...glassControlStyle(colors, 'action'), opacity: saving ? 0.6 : 1 }]}>
+          <NavyGradientPressable disabled={saving} onPress={() => void submit()} style={[s.button, { ...glassControlStyle(colors, 'action'), opacity: saving ? 0.6 : 1 }]}>
             {saving ? <ActivityIndicator color="#FFFDF7" /> : <><Feather name="send" size={15} color="#FFFDF7" /><Text style={s.buttonText}>Submit to Admin</Text></>}
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       )}
       {!admin && reports.some((report) => report.date === today) && <View style={[s.card, { backgroundColor: colors.card, borderColor: colors.border }]}><Text style={[s.section, { color: colors.foreground }]}>Today’s report submitted</Text><Text style={{ color: colors.mutedForeground }}>Your activity is in the Admin review queue.</Text></View>}
@@ -123,7 +124,7 @@ export function AgentProgressPanel({ admin = false }: { admin?: boolean }) {
             <TextInput value={reviewNotes[report.id] ?? ''} onChangeText={(value) => setReviewNotes((current) => ({ ...current, [report.id]: value }))} placeholder="Optional note; required for follow-up" placeholderTextColor={colors.mutedForeground} style={[s.input, { color: colors.foreground, backgroundColor: colors.background, borderColor: colors.border }]} />
             <View style={s.reviewRow}>
             <Pressable onPress={() => void review(report, 'needs_follow_up')} style={[s.reviewButton, glassControlStyle(colors, 'secondary')]}><Text style={{ color: colors.foreground, fontWeight: '700' }}>Needs follow-up</Text></Pressable>
-            <Pressable onPress={() => void review(report, 'reviewed')} style={[s.reviewButton, glassControlStyle(colors, 'success')]}><Text style={{ color: colors.successForeground, fontWeight: '700' }}>Mark reviewed</Text></Pressable>
+            <NavyGradientPressable onPress={() => void review(report, 'reviewed')} style={[s.reviewButton, glassControlStyle(colors, 'success')]}><Text style={{ color: colors.successForeground, fontWeight: '700' }}>Mark reviewed</Text></NavyGradientPressable>
             </View>
           </> : null}
         </View>

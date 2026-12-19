@@ -70,6 +70,8 @@ import {
   AGENT_MARQUEE_SPEED_PX_PER_SECOND,
   getAgentMarqueeDurationMs,
 } from '@/lib/agentCarouselPlayback';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 const HOME_REFRESH_INTERVAL_MS = 60_000;
 
@@ -125,23 +127,23 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.drawerScrollContent} keyboardShouldPersistTaps="handled">
             <View style={s.drawerHeader}>
               <BrandMark />
-              <Pressable onPress={onClose} style={({ pressed }) => [s.drawerClose, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.72 : 1 }]} accessibilityRole="button" accessibilityLabel="Close navigation menu">
+              <NavyGradientPressable onPress={onClose} style={({ pressed }) => [s.drawerClose, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.72 : 1 }]} accessibilityRole="button" accessibilityLabel="Close navigation menu">
                 <Feather name="x" size={18} color={colors.actionForeground} />
-              </Pressable>
+              </NavyGradientPressable>
             </View>
-            <Pressable onPress={() => onNavigate('/(auth)/login')} style={({ pressed }) => [s.drawerAccount, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.78 : 1 }]} accessibilityRole="button" accessibilityLabel="Sign in to your account">
+            <NavyGradientPressable onPress={() => onNavigate('/(auth)/login')} style={({ pressed }) => [s.drawerAccount, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.78 : 1 }]} accessibilityRole="button" accessibilityLabel="Sign in to your account">
               <View style={[s.drawerAccountIcon, { backgroundColor: `${colors.splashGold}26` }]}><Feather name="user" size={18} color={colors.goldForeground} /></View>
               <View style={s.drawerAccountCopy}><Text style={[s.drawerAccountTitle, { color: colors.actionForeground }]}>Welcome to OG Landmark</Text><Text style={[s.drawerAccountDetail, { color: colors.actionForeground }]}>Sign in to manage your properties</Text></View>
               <Feather name="arrow-up-right" size={16} color={colors.primaryActionForeground} />
-            </Pressable>
+            </NavyGradientPressable>
             <Text style={[s.drawerSectionLabel, { color: colors.mutedForeground }]}>EXPLORE</Text>
             <View style={s.drawerList}>
               {drawerItems.map((item, i) => (
-                  <Pressable key={item.label} onPress={() => item.info ? onInfo(item.info) : onNavigate(item.route)} style={({ pressed }) => [s.drawerItem, i === 0 ? glassControlStyle(colors, 'gold') : glassControlStyle(colors, 'secondary'), { opacity: pressed ? 0.72 : 1 }]} accessibilityRole="button" accessibilityLabel={item.label}>
+                  <NavyGradientPressable key={item.label} onPress={() => item.info ? onInfo(item.info) : onNavigate(item.route)} style={({ pressed }) => [s.drawerItem, i === 0 ? glassControlStyle(colors, 'gold') : glassControlStyle(colors, 'secondary'), { opacity: pressed ? 0.72 : 1 }]} accessibilityRole="button" accessibilityLabel={item.label}>
                   <View style={[s.drawerItemIcon, { backgroundColor: i === 0 ? `${colors.splashGold}26` : colors.glassOverlay }]}><Feather name={item.icon} size={18} color={i === 0 ? colors.goldForeground : colors.action} /></View>
                   <View style={s.drawerItemCopy}><Text style={[s.drawerItemLabel, { color: colors.foreground }]}>{item.label}</Text><Text style={[s.drawerItemDetail, { color: colors.mutedForeground }]}>{item.detail}</Text></View>
                   <Feather name="chevron-right" size={16} color={colors.mutedForeground} />
-                </Pressable>
+                </NavyGradientPressable>
               ))}
             </View>
             <View style={[s.drawerDivider, { backgroundColor: colors.border }]} />
@@ -200,9 +202,9 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
             <Text style={[s.drawerSectionLabel, { color: colors.mutedForeground }]}>LANGUAGE / زبان</Text>
             <View style={s.drawerLangRow}>
               {(['en', 'ur'] as const).map((l) => (
-                <Pressable key={l} onPress={() => { void setLang(l); }} style={[s.drawerLangBtn, glassControlStyle(colors, lang === l ? 'action' : 'secondary')]}>
+                <NavyGradientPressable key={l} onPress={() => { void setLang(l); }} style={[s.drawerLangBtn, glassControlStyle(colors, lang === l ? 'action' : 'secondary')]}>
                 <Text style={[s.drawerLangBtnText, { color: lang === l ? colors.actionForeground : colors.mutedForeground }]}>{l === 'en' ? 'English' : 'اردو'}</Text>
-                </Pressable>
+                </NavyGradientPressable>
               ))}
             </View>
             <View style={s.drawerFooter}><BrandMark showName={false} size="hero" /><Text style={[s.drawerFooterText, { color: colors.mutedForeground }]}>Real estate with perspective</Text></View>
@@ -211,11 +213,11 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
             <View style={[s.infoOverlay, { backgroundColor: popupScrimColor(colors) }]}>
               <Pressable style={StyleSheet.absoluteFill} onPress={() => setSelectedInfo(null)} accessibilityLabel="Close information panel" />
               <PopupGlassSurface colors={colors} style={s.infoCard} radius={22}>
-                 <View style={s.infoCardTop}><View style={[s.infoCardIcon, { backgroundColor: colors.goldGlass }]}><Feather name="compass" size={20} color={colors.goldForeground} /></View><Pressable onPress={() => setSelectedInfo(null)} accessibilityLabel="Close information panel" style={glassControlStyle(colors, 'secondary')}><Feather name="x" size={20} color={colors.foreground} /></Pressable></View>
+                 <View style={s.infoCardTop}><NavyGradientSurface style={[s.infoCardIcon, { backgroundColor: colors.goldGlass }]}><Feather name="compass" size={20} color={colors.goldForeground} /></NavyGradientSurface><Pressable onPress={() => setSelectedInfo(null)} accessibilityLabel="Close information panel" style={glassControlStyle(colors, 'secondary')}><Feather name="x" size={20} color={colors.foreground} /></Pressable></View>
                 <Text style={[s.infoEyebrow, { color: colors.primary }]}>{selectedInfo.eyebrow}</Text>
                 <Text style={[s.infoTitle, { color: colors.foreground }]}>{selectedInfo.title}</Text>
                 <Text style={[s.infoBody, { color: colors.mutedForeground }]}>{selectedInfo.body}</Text>
-                <Pressable onPress={() => setSelectedInfo(null)} style={[s.infoButton, glassControlStyle(colors, 'action')]}><Text style={[s.infoButtonText, { color: colors.actionForeground }]}>Got it</Text><Feather name="arrow-right" size={15} color={colors.actionForeground} /></Pressable>
+                <NavyGradientPressable onPress={() => setSelectedInfo(null)} style={[s.infoButton, glassControlStyle(colors, 'action')]}><Text style={[s.infoButtonText, { color: colors.actionForeground }]}>Got it</Text><Feather name="arrow-right" size={15} color={colors.actionForeground} /></NavyGradientPressable>
               </PopupGlassSurface>
             </View>
           )}
@@ -438,14 +440,18 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
       onPress={onPress}
     >
       <View style={fp.card} {...imageSwipeResponder.panHandlers}>
+        <NavyGradientSurface
+          pointerEvents="none"
+          style={[fp.image, { backgroundColor: '#001F3F' }]}
+        />
         <ExpoImage
           source={toExpoImageSource(images[activeImage] ?? property.image)}
-          style={[fp.image, { backgroundColor: '#001F3F' }]}
+          style={[fp.image, { backgroundColor: 'transparent' }]}
           contentFit="cover"
           cachePolicy="memory-disk"
         />
         {images.length > 1 && (
-          <View pointerEvents="none" style={fp.galleryStatus}>
+          <NavyGradientSurface pointerEvents="none" style={fp.galleryStatus}>
             <View style={fp.galleryDots}>
               {images.slice(0, 5).map((_, index) => (
                 <View
@@ -455,20 +461,20 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
               ))}
             </View>
             <Text style={fp.galleryCount}>{activeImage + 1}/{images.length}</Text>
-          </View>
+          </NavyGradientSurface>
         )}
         <LinearGradient colors={['#001F3F00', '#001F3FCC']} style={StyleSheet.absoluteFill} />
 
         {/* ── Top row: type badge + verified + save ── */}
         <View style={fp.topRow}>
-          <View style={[fp.badge, { backgroundColor: colors.gold + 'cc' }]}>
+          <NavyGradientSurface style={[fp.badge, { backgroundColor: colors.gold + 'cc' }]}>
             <Text style={fp.badgeText}>{property.type.toUpperCase()}</Text>
-          </View>
+          </NavyGradientSurface>
           <PropertyDemoBadge visible={property.isDemo === true} compact />
-          <View style={[fp.badge, { backgroundColor: colors.teal + 'cc', flexDirection: 'row', gap: 4, alignItems: 'center' }]}>
+          <NavyGradientSurface style={[fp.badge, { backgroundColor: colors.teal + 'cc', flexDirection: 'row', gap: 4, alignItems: 'center' }]}>
             <Feather name="check-circle" size={9} color="#FFFDF7" />
             <Text style={fp.badgeText}>VERIFIED</Text>
-          </View>
+          </NavyGradientSurface>
           <View style={{ flex: 1 }} />
           <Pressable onPress={handleSave} style={[fp.saveBtn, glassControlStyle(colors, saved ? 'selected' : 'secondary')]}>
             <Feather name="heart" size={14} color={saved ? colors.selectionForeground : colors.foreground} />
@@ -493,11 +499,11 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
 
           {/* Agent row + Video Tour button */}
           <View style={fp.agentRow}>
-            <View style={fp.agentDot}><Text style={fp.agentInitial}>{property.agent.charAt(0)}</Text></View>
+            <NavyGradientSurface style={fp.agentDot}><Text style={fp.agentInitial}>{property.agent.charAt(0)}</Text></NavyGradientSurface>
             <Text style={fp.agentName}>{property.agent}</Text>
 
             {/* Video Tour pill */}
-            <Pressable
+            <NavyGradientPressable
               onPress={openVideoTour}
               style={[fp.videoTourBtn, glassControlStyle(colors, 'action'), !hasVideo && { opacity: 0.4 }]}
               hitSlop={6}
@@ -518,7 +524,7 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
                 <Feather name="play" size={9} color={brandColors.light.splashWhite} />
               </View>
               <Text style={fp.videoTourText}>Video Tour</Text>
-            </Pressable>
+            </NavyGradientPressable>
 
             <View style={fp.viewBtn}>
               <Text style={fp.viewBtnText}>View</Text>
@@ -538,7 +544,7 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
       onRequestClose={closeVideo}
     >
       <StatusBar hidden />
-      <View style={fp.fsContainer}>
+      <NavyGradientSurface style={fp.fsContainer}>
 
         {/* Close */}
             <Pressable style={[fp.fsClose, glassControlStyle(colors, 'secondary')]} onPress={closeVideo} hitSlop={14}>
@@ -549,9 +555,9 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
           <View style={fp.fsError}>
             <Feather name="alert-circle" size={36} color={colors.splashWhite} />
             <Text style={fp.fsErrorText}>Video load nahi ho saka</Text>
-            <Pressable onPress={closeVideo} style={[fp.fsErrorBtn, glassControlStyle(colors, 'action')]}>
+            <NavyGradientPressable onPress={closeVideo} style={[fp.fsErrorBtn, glassControlStyle(colors, 'action')]}>
               <Text style={fp.fsErrorBtnText}>Close</Text>
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         ) : (
           <>
@@ -596,7 +602,7 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
             </View>
           </>
         )}
-      </View>
+      </NavyGradientSurface>
     </Modal>
     </>
   );
@@ -825,7 +831,7 @@ function AgentCard({ agent, colors, isDuplicate = false, onPress }: { agent: Sam
       importantForAccessibility={isDuplicate ? 'no-hide-descendants' : 'auto'}
     >
       <View style={[ac.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-        <View style={ac.photoWrap}>
+        <NavyGradientSurface style={ac.photoWrap}>
           {agent.profileImage ? (
             <Image source={agent.profileImage} style={ac.photo} resizeMode="cover" />
           ) : (
@@ -845,10 +851,10 @@ function AgentCard({ agent, colors, isDuplicate = false, onPress }: { agent: Sam
             </View>
           )}
           <View style={ac.photoMeta}>
-            <View style={ac.availabilityDot} />
+            <NavyGradientSurface style={ac.availabilityDot} />
             <Text style={ac.availabilityText}>Available for consultation</Text>
           </View>
-        </View>
+        </NavyGradientSurface>
 
         <View style={ac.body}>
           <Text style={[ac.name, { color: colors.foreground }]} numberOfLines={1}>{agent.displayName}</Text>
@@ -882,9 +888,9 @@ function AgentCard({ agent, colors, isDuplicate = false, onPress }: { agent: Sam
           </View>
 
           <View style={ac.areasRow}>
-            <View style={[ac.locationIcon, { backgroundColor: colors.action + '13' }]}>
+            <NavyGradientSurface style={[ac.locationIcon, { backgroundColor: colors.action + '13' }]}>
               <Feather name="map-pin" size={10} color={colors.action} />
-            </View>
+            </NavyGradientSurface>
             <Text style={[ac.areasText, { color: colors.mutedForeground }]} numberOfLines={1}>
               {agent.areas.join(' · ')}
             </Text>
@@ -898,10 +904,10 @@ function AgentCard({ agent, colors, isDuplicate = false, onPress }: { agent: Sam
                 </Text>
               </View>
             ) : null}
-            <Pressable onPress={onPress} style={[ac.cta, glassControlStyle(colors, 'gold')]}>
+            <NavyGradientPressable onPress={onPress} style={[ac.cta, glassControlStyle(colors, 'gold')]}>
               <Text style={[ac.ctaText, { color: colors.primaryActionForeground }]}>View profile</Text>
               <Feather name="arrow-up-right" size={13} color={colors.primaryActionForeground} />
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         </View>
       </View>
@@ -1045,9 +1051,9 @@ function DevProjectCard({ project, colors, onPress }: { project: DeveloperProjec
         </View>
       )}
       <LinearGradient colors={['#001F3F00', '#001F3F88']} style={dpc.gradient} />
-      <View style={[dpc.statusBadge, { backgroundColor: colors.gold + 'cc' }]}>
+      <NavyGradientSurface style={[dpc.statusBadge, { backgroundColor: colors.gold + 'cc' }]}>
         <Text style={dpc.statusText}>{project.status}</Text>
-      </View>
+      </NavyGradientSurface>
       <View style={dpc.info}>
         <Text style={dpc.name} numberOfLines={1}>{project.name}</Text>
         <Text style={dpc.type} numberOfLines={1}>{project.type} · {project.city}</Text>
@@ -1096,10 +1102,10 @@ function RecommendedCard({ property, colors, onPress }: { property: Property; co
         </Pressable>
 
         {/* AI match chip */}
-        <View style={[rc.matchChip, { backgroundColor: colors.gold + 'cc' }]}>
+        <NavyGradientSurface style={[rc.matchChip, { backgroundColor: colors.gold + 'cc' }]}>
           <Feather name="zap" size={8} color="#FFFDF7" />
           <Text style={rc.matchText}>RECOMMENDED</Text>
-        </View>
+        </NavyGradientSurface>
         <PropertyDemoBadge visible={property.isDemo === true} compact style={rc.demoBadge} />
 
         <View style={rc.body}>
@@ -1227,9 +1233,9 @@ function PlotCalculator({ colors }: { colors: Colors }) {
     <View style={[cc.wrapper, { backgroundColor: colors.card, borderColor: colors.border }]}>
       {/* Header toggle */}
       <Pressable onPress={toggleOpen} style={({ pressed }) => [cc.header, glassControlStyle(colors, 'secondary'), { opacity: pressed ? 0.8 : 1 }]}>
-        <View style={[cc.headerIcon, { backgroundColor: colors.action + '18' }]}>
+        <NavyGradientSurface style={[cc.headerIcon, { backgroundColor: colors.action + '18' }]}>
           <Feather name="grid" size={16} color={colors.action} />
-        </View>
+        </NavyGradientSurface>
         <View style={{ flex: 1 }}>
           <Text style={[cc.headerTitle, { color: colors.foreground }]}>Plot Area Calculator</Text>
           <Text style={[cc.headerSub,   { color: colors.mutedForeground }]}>3 · 4 · 5 · 6 · 7 corners — surface measurements only</Text>
@@ -1852,7 +1858,7 @@ export default function HomeScreen() {
         <View style={[s.sectionHeader, { paddingTop: 36 }]}>
           <View style={{ flex: 1 }}>
             <View style={s.recommendedEyebrowRow}>
-              <View style={[s.recommendedDot, { backgroundColor: colors.primary }]} />
+              <NavyGradientSurface style={[s.recommendedDot, { backgroundColor: colors.primary }]} />
               <Text style={[s.sectionEyebrow, { color: colors.primary, marginBottom: 0 }]}>
                 {transaction === 'Buy' ? (homeSections.recommendedEyebrow || 'FOR BUYERS') : (homeSections.recommendedEyebrow || 'FOR RENTERS')}
               </Text>
@@ -1928,9 +1934,9 @@ export default function HomeScreen() {
           <View style={[s.acHeader, { backgroundColor: colors.card, borderColor: colors.border }]}>
             {/* Agricultural */}
             <Pressable onPress={() => router.push({ pathname: '/explore', params: { propertyType: 'Agriculture Land' } })} style={[s.acTab, glassControlStyle(colors, 'secondary'), { borderRightColor: colors.border }]}>
-                <View style={[s.acTabIcon, { backgroundColor: colors.tealSoft }]}>
+                <NavyGradientSurface style={[s.acTabIcon, { backgroundColor: colors.tealSoft }]}>
                   <Feather name="sun" size={16} color={colors.teal} />
-              </View>
+              </NavyGradientSurface>
               <View>
                   <Text style={[s.acTabEyebrow, { color: colors.teal }]}>AGRICULTURE</Text>
                 <Text style={[s.acTabTitle, { color: colors.foreground }]}>Farm & Land</Text>
@@ -1939,9 +1945,9 @@ export default function HomeScreen() {
             </Pressable>
             {/* Commercial */}
             <Pressable onPress={() => router.push({ pathname: '/explore', params: { propertyType: 'Commercial' } })} style={[s.acTab, glassControlStyle(colors, 'secondary')]}>
-              <View style={[s.acTabIcon, { backgroundColor: colors.action + '18' }]}>
+              <NavyGradientSurface style={[s.acTabIcon, { backgroundColor: colors.action + '18' }]}>
                 <Feather name="briefcase" size={16} color={colors.action} />
-              </View>
+              </NavyGradientSurface>
               <View>
                 <Text style={[s.acTabEyebrow, { color: colors.action }]}>COMMERCIAL</Text>
                 <Text style={[s.acTabTitle, { color: colors.foreground }]}>Shops & Offices</Text>
@@ -2036,9 +2042,9 @@ export default function HomeScreen() {
                   : router.push({ pathname: '/tools', params: { tool: tool.toolKey } } as any)
               }
               style={({ pressed }) => [s.toolTile, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.85 : 1 }]}>
-              <View style={[s.toolTileIcon, { backgroundColor: colors.action + '14' }]}>
+              <NavyGradientSurface style={[s.toolTileIcon, { backgroundColor: colors.action + '14' }]}>
                 <Feather name={tool.icon} size={18} color={colors.action} />
-              </View>
+              </NavyGradientSurface>
               <Text style={[s.toolTileLabel, { color: colors.foreground }]}>{tool.label}</Text>
               <Text style={[s.toolTileSub, { color: colors.mutedForeground }]}>{tool.sub}</Text>
             </Pressable>
@@ -2052,17 +2058,17 @@ export default function HomeScreen() {
       {/* ─── SMART POST-AN-AD CTA ─────────────────────────────────────────── */}
       <AnimatedReveal delay={310}>
         <View style={[s.ctaCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <View style={[s.ctaIcon, { backgroundColor: colors.action + '15' }]}>
+          <NavyGradientSurface style={[s.ctaIcon, { backgroundColor: colors.action + '15' }]}>
             <Feather name={role === 'developer' ? 'layers' : role === 'agent' ? 'briefcase' : 'home'} size={22} color={colors.action} />
-          </View>
+          </NavyGradientSurface>
           <Text style={[s.ctaEyebrow, { color: colors.primary }]}>{ctaContent.eyebrow}</Text>
           <Text style={[s.ctaTitle, { color: colors.foreground }]}>{ctaContent.title}</Text>
           <Text style={[s.ctaDesc, { color: colors.mutedForeground }]}>{ctaContent.desc}</Text>
           <View style={s.ctaBtns}>
-            <Pressable onPress={() => router.push(ctaContent.btn1Route as any)} style={({ pressed }) => [s.ctaBtn1, { ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.82 : 1 }]}>
+            <NavyGradientPressable onPress={() => router.push(ctaContent.btn1Route as any)} style={({ pressed }) => [s.ctaBtn1, { ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.82 : 1 }]}>
               <Text style={[s.ctaBtn1Text, { color: colors.primaryActionForeground }]}>{ctaContent.btn1}</Text>
               <Feather name="arrow-up-right" size={15} color={colors.primaryActionForeground} />
-            </Pressable>
+            </NavyGradientPressable>
             {ctaContent.btn2Route !== '/(auth)/login' && (
               <Pressable onPress={() => router.push(ctaContent.btn2Route as any)} style={({ pressed }) => [s.ctaBtn2, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.82 : 1 }]}>
                 <Text style={[s.ctaBtn2Text, { color: colors.foreground }]}>{ctaContent.btn2}</Text>

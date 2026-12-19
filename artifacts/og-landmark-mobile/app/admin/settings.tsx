@@ -15,6 +15,7 @@ import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
 import brandColors from '@/constants/colors';
 import { getMobileSettings, updateMobileSettings, sendBroadcastPush, MobileSettings } from '@/lib/api';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 const NAVY = brandColors.light.actionDeep;
 const GOLD = brandColors.light.gold;
@@ -87,9 +88,9 @@ export default function AdminSettings() {
   return (
     <View style={[s.root, { backgroundColor: colors.background }]}>
       <View style={[s.header, { backgroundColor: NAVY, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
-        <Pressable onPress={() => router.back()} hitSlop={8} style={glassControlStyle(colors, 'action')}>
+        <NavyGradientPressable onPress={() => router.back()} hitSlop={8} style={glassControlStyle(colors, 'action')}>
           <Feather name="arrow-left" size={20} color="#FFFDF7" />
-        </Pressable>
+        </NavyGradientPressable>
         <Text style={s.headerTitle}>App Settings</Text>
         {saving
           ? <ActivityIndicator size="small" color={brandColors.light.splashWhite} />
@@ -159,7 +160,7 @@ export default function AdminSettings() {
               multiline
               numberOfLines={3}
             />
-            <Pressable
+            <NavyGradientPressable
               style={({ pressed }) => [s.sendBtn, { ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.85 : 1 }]}
               onPress={handleSendPush}
               disabled={pushing}
@@ -168,7 +169,7 @@ export default function AdminSettings() {
                 ? <ActivityIndicator color={colors.primaryActionForeground} />
                 : <><Feather name="bell" size={15} color={colors.primaryActionForeground} /><Text style={[s.sendText, { color: colors.primaryActionForeground }]}>Send to All Users</Text></>
               }
-            </Pressable>
+            </NavyGradientPressable>
           </View>
 
         </ScrollView>

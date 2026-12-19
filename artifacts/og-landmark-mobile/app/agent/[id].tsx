@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
 import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import brandColors from '@/constants/colors';
 import { useAuth } from '@/context/AuthContext';
 import { apiAgentToSample, SampleAgent } from '@/lib/agentsData';
@@ -25,6 +26,7 @@ import { filterVisibleDemoProperties, isAdminApprovedProperty } from '@/lib/demo
 import { useDemoPropertyVisibility } from '@/context/DemoPropertyVisibilityContext';
 import VisitSchedulerModal from '@/components/VisitSchedulerModal';
 import { PUBLIC_CONTACT_PHONE_E164, publicWhatsAppUrl } from '@/lib/publicContact';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ── Contact Modal ─────────────────────────────────────────────────────────────
 
@@ -76,16 +78,16 @@ function ContactModal({
           <View style={[cm.handle, { backgroundColor: colors.border }]} />
           {sent ? (
             <View style={cm.successWrap}>
-              <View style={[cm.successIcon, { backgroundColor: colors.tealSoft }]}>
+              <NavyGradientSurface style={[cm.successIcon, { backgroundColor: colors.tealSoft }]}>
                 <Feather name="check-circle" size={36} color={colors.teal} />
-              </View>
+              </NavyGradientSurface>
               <Text style={[cm.successTitle, { color: colors.foreground }]}>Inquiry Sent!</Text>
               <Text style={[cm.successDesc, { color: colors.mutedForeground }]}>
                 {agent.displayName} will respond to your inquiry shortly. Check Profile → My Inquiries for status updates.
               </Text>
-              <Pressable onPress={handleClose} style={[cm.doneBtn, glassControlStyle(colors, 'success')]}>
+              <NavyGradientPressable onPress={handleClose} style={[cm.doneBtn, glassControlStyle(colors, 'success')]}>
                 <Text style={[cm.doneBtnText, { color: colors.successForeground }]}>Done</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           ) : (
             <>
@@ -115,11 +117,11 @@ function ContactModal({
                   <Feather name="message-circle" size={15} color="#001F3F" />
                   <Text style={[cm.altBtnText, { color: '#001F3F' }]}>WhatsApp</Text>
                 </Pressable>
-                <Pressable onPress={handleSend} disabled={sending}
+                <NavyGradientPressable onPress={handleSend} disabled={sending}
                   style={[cm.sendBtn, { ...glassControlStyle(colors, 'gold'), opacity: sending ? 0.7 : 1 }]}>
                   <Text style={[cm.sendBtnText, { color: colors.primaryActionForeground }]}>{sending ? 'Sending…' : 'Send Inquiry'}</Text>
                   <Feather name="send" size={14} color={colors.primaryActionForeground} />
-                </Pressable>
+                </NavyGradientPressable>
               </View>
             </>
           )}
@@ -271,9 +273,9 @@ export default function AgentProfileScreen() {
       <View style={[styles.screen, { backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' }]}>
         <Feather name="user-x" size={36} color={colors.mutedForeground} style={{ marginBottom: 14 }} />
         <Text style={[styles.notFoundText, { color: colors.mutedForeground }]}>Agent profile not found.</Text>
-        <Pressable onPress={() => router.back()} style={[styles.backBtn, glassControlStyle(colors, 'action')]}>
+        <NavyGradientPressable onPress={() => router.back()} style={[styles.backBtn, glassControlStyle(colors, 'action')]}>
           <Text style={[styles.backBtnText, { color: colors.actionForeground }]}>Go Back</Text>
-        </Pressable>
+        </NavyGradientPressable>
       </View>
     );
   }
@@ -292,21 +294,21 @@ export default function AgentProfileScreen() {
       showsVerticalScrollIndicator={false}>
 
       {/* ── HEADER ────────────────────────────────────────────────────── */}
-      <View style={[styles.header, { backgroundColor: colors.actionDeep }]}>
+      <NavyGradientSurface style={[styles.header, { backgroundColor: colors.actionDeep }]}>
         {agent.coverPhoto ? (
           <Image source={{ uri: agent.coverPhoto }} style={styles.coverImage} resizeMode="cover" />
         ) : null}
         <View style={styles.coverOverlay} />
         {/* back */}
-        <Pressable onPress={() => router.back()} style={[styles.backCircle, { ...glassControlStyle(colors, 'action'), top: topInset + 10 }]}>
+        <NavyGradientPressable onPress={() => router.back()} style={[styles.backCircle, { ...glassControlStyle(colors, 'action'), top: topInset + 10 }]}>
           <Feather name="arrow-left" size={20} color="#FFFDF7" />
-        </Pressable>
+        </NavyGradientPressable>
 
         {/* share */}
-        <Pressable onPress={() => Share.share({ message: `${agent.displayName} — ${agent.agency}\nVerified Agent on OG Landmark`, title: agent.displayName })}
+        <NavyGradientPressable onPress={() => Share.share({ message: `${agent.displayName} — ${agent.agency}\nVerified Agent on OG Landmark`, title: agent.displayName })}
           style={[styles.shareCircle, { ...glassControlStyle(colors, 'action'), top: topInset + 10 }]}>
           <Feather name="share-2" size={18} color="#FFFDF7" />
-        </Pressable>
+        </NavyGradientPressable>
 
         {/* avatar */}
         <View style={styles.avatarWrap}>
@@ -323,9 +325,9 @@ export default function AgentProfileScreen() {
             )}
           </View>
           {agent.verified && (
-            <View style={styles.verifiedDot}>
+            <NavyGradientSurface style={styles.verifiedDot}>
               <Feather name="check" size={11} color="#FFFDF7" />
-            </View>
+            </NavyGradientSurface>
           )}
         </View>
 
@@ -343,7 +345,7 @@ export default function AgentProfileScreen() {
             <Text style={styles.sampleText}>SAMPLE DATA</Text>
           </View>
         )}
-      </View>
+      </NavyGradientSurface>
 
       {(agent.city || agent.profilePhone || agent.email) ? (
         <View style={[styles.section, { paddingTop: 14 }]}>
@@ -428,7 +430,7 @@ export default function AgentProfileScreen() {
 
       {/* ── VERIFICATION INFO ─────────────────────────────────────────── */}
       {agent.verified && (
-        <View style={[styles.verCard, { backgroundColor: colors.tealSoft, borderColor: colors.teal + '20' }]}>
+        <NavyGradientSurface style={[styles.verCard, { backgroundColor: colors.tealSoft, borderColor: colors.teal + '20' }]}>
           <View style={styles.verHeader}>
             <Feather name="shield" size={16} color={colors.teal} />
             <Text style={[styles.verTitle, { color: colors.teal }]}>Why is this agent verified?</Text>
@@ -439,7 +441,7 @@ export default function AgentProfileScreen() {
               <Text style={[styles.verItemText, { color: colors.foreground }]}>{c}</Text>
             </View>
           ))}
-        </View>
+        </NavyGradientSurface>
       )}
 
       {/* ── CLIENT REVIEWS ────────────────────────────────────────────── */}
@@ -452,9 +454,9 @@ export default function AgentProfileScreen() {
         ].map((rev, i) => (
           <View key={i} style={[styles.reviewCard, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
             <View style={styles.reviewHeader}>
-              <View style={[styles.reviewAvatar, { backgroundColor: colors.action + '18' }]}>
+              <NavyGradientSurface style={[styles.reviewAvatar, { backgroundColor: colors.action + '18' }]}>
                 <Text style={[styles.reviewInitial, { color: colors.action }]}>{rev.name[0]}</Text>
-              </View>
+              </NavyGradientSurface>
               <View style={{ flex: 1 }}>
                 <Text style={[styles.reviewName, { color: colors.foreground }]}>{rev.name}</Text>
                 <Text style={[styles.reviewDate, { color: colors.mutedForeground }]}>{rev.date}</Text>
@@ -515,11 +517,11 @@ export default function AgentProfileScreen() {
           <Feather name="phone" size={16} color={colors.action} />
           <Text style={[styles.callBtnText, { color: colors.action }]}>Call Agent</Text>
         </Pressable>
-        <Pressable onPress={() => setContactOpen(true)}
+        <NavyGradientPressable onPress={() => setContactOpen(true)}
           style={({ pressed }) => [{ ...styles.enquireBtn, ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.85 : 1 }]}>
           <Text style={[styles.enquireBtnText, { color: colors.primaryActionForeground }]}>Send Inquiry</Text>
           <Feather name="arrow-up-right" size={16} color={colors.primaryActionForeground} />
-        </Pressable>
+        </NavyGradientPressable>
       </View>
 
     </ScrollView>

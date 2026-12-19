@@ -23,6 +23,8 @@ import {
   getPaymentPlans, savePaymentPlan, deletePaymentPlan,
 } from '@/lib/paymentPlanStore';
 import { getDevProjects } from '@/lib/developerStore';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ── Number field helper ───────────────────────────────────────────────────────
 function numField(val: number): string {
@@ -75,9 +77,9 @@ function PlanCard({
 
       {/* Header */}
       <View style={pc.header}>
-        <View style={[pc.icon, { backgroundColor: colors.action + '18' }]}>
+        <NavyGradientSurface style={[pc.icon, { backgroundColor: colors.action + '18' }]}>
           <Feather name="credit-card" size={18} color={colors.action} />
-        </View>
+        </NavyGradientSurface>
         <View style={{ flex: 1 }}>
           <Text style={[pc.planName, { color: colors.foreground }]} numberOfLines={1}>{plan.planName || 'Unnamed Plan'}</Text>
           <Text style={[pc.unitType, { color: colors.mutedForeground }]}>{plan.unitType}</Text>
@@ -95,14 +97,14 @@ function PlanCard({
 
       {/* Quick summary chips */}
       <View style={pc.chipRow}>
-        <View style={[pc.chip, { backgroundColor: colors.action + '12' }]}>
+        <NavyGradientSurface style={[pc.chip, { backgroundColor: colors.action + '12' }]}>
           <Text style={[pc.chipLabel, { color: colors.mutedForeground }]}>Booking</Text>
           <Text style={[pc.chipValue, { color: colors.action }]}>PKR {fmtPKR(plan.bookingAmount)}</Text>
-        </View>
-        <View style={[pc.chip, { backgroundColor: colors.selectionBackground }]}>
+        </NavyGradientSurface>
+        <NavyGradientSurface style={[pc.chip, { backgroundColor: colors.selectionBackground }]}>
           <Text style={[pc.chipLabel, { color: colors.mutedForeground }]}>Monthly</Text>
           <Text style={[pc.chipValue, { color: colors.action }]}>PKR {fmtPKR(plan.monthlyInstallment)}</Text>
-        </View>
+        </NavyGradientSurface>
         <View style={[pc.chip, { backgroundColor: colors.secondary }]}>
           <Text style={[pc.chipLabel, { color: colors.mutedForeground }]}>× {plan.installmentCount}</Text>
           <Text style={[pc.chipValue, { color: colors.foreground }]}>months</Text>
@@ -134,10 +136,10 @@ function PlanCard({
             <Text style={[pc.breakValue, { color: colors.action, fontFamily: 'Inter_700Bold' }]}>PKR {fmtPKR(plan.totalPrice)}</Text>
           </View>
 
-          <Pressable onPress={onDelete} style={[pc.deleteBtn, glassControlStyle(colors, 'destructive')]}>
+          <NavyGradientPressable onPress={onDelete} style={[pc.deleteBtn, glassControlStyle(colors, 'destructive')]}>
             <Feather name="trash-2" size={12} color="#001F3F" />
             <Text style={[pc.deleteBtnText, { color: '#001F3F' }]}>Delete Plan</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       )}
     </View>
@@ -241,13 +243,13 @@ export default function PaymentPlansScreen() {
               <Text style={[pp.eyebrow, { color: colors.action }]}>DEVELOPER PORTAL</Text>
               <Text style={[pp.title, { color: colors.foreground }]}>{tr('paymentPlansTitle')}</Text>
             </View>
-            <Pressable onPress={() => { setShowForm(!showForm); setForm(blankPlan(user?.id ?? '')); }}
+            <NavyGradientPressable onPress={() => { setShowForm(!showForm); setForm(blankPlan(user?.id ?? '')); }}
               style={[pp.addBtn, glassControlStyle(colors, showForm ? 'secondary' : 'gold')]}>
               <Feather name={showForm ? 'x' : 'plus'} size={14} color={showForm ? colors.foreground : colors.primaryActionForeground} />
               <Text style={[pp.addBtnText, { color: showForm ? colors.foreground : colors.primaryActionForeground }]}>
                 {showForm ? 'Cancel' : tr('addPaymentPlanBtn')}
               </Text>
-            </Pressable>
+            </NavyGradientPressable>
           </View>
           <Text style={[pp.subtitle, { color: colors.mutedForeground, paddingHorizontal: 20, marginTop: 4, marginBottom: 16 }]}>
             {tr('paymentPlansSubtitle')} · {plans.length} {plans.length === 1 ? 'plan' : 'plans'}
@@ -308,7 +310,7 @@ export default function PaymentPlansScreen() {
               ))}
 
               {/* Live auto-calculation */}
-              <View style={[pp.calcBox, { backgroundColor: colors.action + '10', borderColor: colors.action + '33' }]}>
+              <NavyGradientSurface style={[pp.calcBox, { backgroundColor: colors.action + '10', borderColor: colors.action + '33' }]}>
                 <Text style={[pp.calcTitle, { color: colors.action }]}>{tr('autoCalcLabel')}</Text>
                 {[
                   { label: tr('planCalcFixed'),    value: liveCalc.totalFixed },
@@ -321,13 +323,13 @@ export default function PaymentPlansScreen() {
                     <Text style={[pp.calcValue, { color: colors.foreground }]}>PKR {fmtPKR(row.value)}</Text>
                   </View>
                 ))}
-              </View>
+              </NavyGradientSurface>
 
-              <Pressable onPress={() => { void handleSave(); }} disabled={saving}
+              <NavyGradientPressable onPress={() => { void handleSave(); }} disabled={saving}
                 style={[pp.saveBtn, glassControlStyle(colors, 'gold')]}>
                 <Feather name="check" size={16} color={colors.primaryActionForeground} />
                 <Text style={[pp.saveBtnText, { color: colors.primaryActionForeground }]}>{saving ? 'Saving...' : tr('savePlanBtn')}</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           </AnimatedReveal>
         )}
@@ -341,10 +343,10 @@ export default function PaymentPlansScreen() {
               </View>
               <Text style={[pp.emptyTitle, { color: colors.foreground }]}>{tr('noPlansYet')}</Text>
               <Text style={[pp.emptyDesc, { color: colors.mutedForeground }]}>{tr('noPlansDesc')}</Text>
-              <Pressable onPress={() => setShowForm(true)} style={[pp.emptyBtn, glassControlStyle(colors, 'gold')]}>
+              <NavyGradientPressable onPress={() => setShowForm(true)} style={[pp.emptyBtn, glassControlStyle(colors, 'gold')]}>
                 <Feather name="plus" size={14} color={colors.primaryActionForeground} />
                 <Text style={[pp.emptyBtnText, { color: colors.primaryActionForeground }]}>{tr('addPaymentPlanBtn')}</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           </AnimatedReveal>
         ) : (

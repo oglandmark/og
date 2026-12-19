@@ -9,6 +9,8 @@ import { glassControlStyle } from '@/components/glassControls';
 import { useLanguage } from '@/context/LanguageContext';
 import { AnimatedReveal } from '@/components/AnimatedReveal';
 import type { Lang } from '@/lib/i18n';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 const LANGUAGES: { code: Lang; name: string; native: string; script: string; dir: 'ltr' | 'rtl' }[] = [
   { code: 'en', name: 'English', native: 'English', script: 'A', dir: 'ltr' },
@@ -58,13 +60,13 @@ export default function LanguageSettingsScreen() {
 
       {/* Active language pill */}
       <AnimatedReveal delay={50}>
-        <View style={[styles.activeBanner, { backgroundColor: colors.action + '14', borderColor: colors.action + '44' }]}>
+        <NavyGradientSurface style={[styles.activeBanner, { backgroundColor: colors.action + '14', borderColor: colors.action + '44' }]}>
           <Feather name="globe" size={15} color={colors.action} />
           <Text style={[styles.activeBannerText, { color: colors.action }]}>
             {selected === 'en' ? 'English is the active language' : 'اردو فعال زبان ہے'}
           </Text>
           {saving && <Feather name="loader" size={13} color={colors.action} />}
-        </View>
+        </NavyGradientSurface>
       </AnimatedReveal>
 
       {/* Language options */}
@@ -85,7 +87,7 @@ export default function LanguageSettingsScreen() {
                   ]}
                 >
                   {/* Script icon */}
-                  <View style={[styles.scriptBadge, {
+                  <NavyGradientSurface style={[styles.scriptBadge, {
                     backgroundColor: isActive ? colors.selectionBackground : colors.secondary,
                   }]}>
                     <Text style={[styles.scriptChar, {
@@ -95,7 +97,7 @@ export default function LanguageSettingsScreen() {
                     }]}>
                       {lang.script}
                     </Text>
-                  </View>
+                  </NavyGradientSurface>
 
                   {/* Text */}
                   <View style={{ flex: 1 }}>
@@ -110,9 +112,9 @@ export default function LanguageSettingsScreen() {
 
                   {/* Check or radio */}
                   {isActive ? (
-                    <View style={[styles.checkCircle, { backgroundColor: colors.action }]}>
+                    <NavyGradientSurface style={[styles.checkCircle, { backgroundColor: colors.action }]}>
                       <Feather name="check" size={13} color="#FFFDF7" />
-                    </View>
+                    </NavyGradientSurface>
                   ) : (
                     <View style={[styles.radioCircle, { borderColor: colors.border }]} />
                   )}
@@ -137,7 +139,7 @@ export default function LanguageSettingsScreen() {
 
       {/* Done button */}
       <AnimatedReveal delay={200}>
-        <Pressable
+        <NavyGradientPressable
           onPress={() => router.back()}
           style={({ pressed }) => [styles.doneBtn, { ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.85 : 1 }]}
         >
@@ -145,7 +147,7 @@ export default function LanguageSettingsScreen() {
           <Text style={[styles.doneBtnText, { color: colors.primaryActionForeground }]}>
             {selected === 'ur' ? 'مکمل' : 'Done'}
           </Text>
-        </Pressable>
+        </NavyGradientPressable>
       </AnimatedReveal>
     </ScrollView>
   );

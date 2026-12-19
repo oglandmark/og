@@ -24,6 +24,8 @@ import {
   DeveloperProject, ProjectStatus, getDevProjects, deleteDevProject,
   formatPKR, statusColor,
 } from '@/lib/developerStore';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ── Status label helper ───────────────────────────────────────────────────────
 function statusLabel(status: ProjectStatus, tr: ReturnType<typeof useLanguage>['tr']): string {
@@ -71,9 +73,9 @@ function ProjectCard({
 
       {/* ── Header row ───────────────────────────────────── */}
       <View style={card.header}>
-        <View style={[card.iconBox, { backgroundColor: colors.action + '18' }]}>
+        <NavyGradientSurface style={[card.iconBox, { backgroundColor: colors.action + '18' }]}>
           <Feather name="layers" size={20} color={colors.action} />
-        </View>
+        </NavyGradientSurface>
         <View style={{ flex: 1 }}>
           <Text style={[card.name, { color: colors.foreground, textAlign: rtl }]} numberOfLines={1}>
             {project.name}
@@ -211,14 +213,14 @@ export default function ProjectsScreen() {
               <Text style={[s.eyebrow, { color: colors.action }]}>{tr('devCompanyPortal').toUpperCase()}</Text>
               <Text style={[s.title, { color: colors.foreground, textAlign: rtl }]}>{tr('myProjectsTitle')}</Text>
             </View>
-            <Pressable
+            <NavyGradientPressable
               onPress={goCreate}
                style={[s.createBtn, glassControlStyle(colors, 'gold')]}
               hitSlop={8}
             >
               <Feather name="plus" size={16} color={colors.primaryActionForeground} />
               <Text style={[s.createBtnText, { color: colors.primaryActionForeground }]}>{tr('createProject')}</Text>
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         </AnimatedReveal>
 
@@ -243,13 +245,13 @@ export default function ProjectsScreen() {
                 </View>
                 <Text style={[s.emptyTitle, { color: colors.foreground }]}>{tr('noProjectsYet')}</Text>
                 <Text style={[s.emptyDesc, { color: colors.mutedForeground }]}>{tr('noProjectsDesc')}</Text>
-                <Pressable
+                <NavyGradientPressable
                   onPress={goCreate}
                    style={({ pressed }) => [{ ...s.emptyBtn, ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.85 : 1 }]}
                 >
                   <Feather name="plus" size={16} color={colors.primaryActionForeground} />
                   <Text style={[s.emptyBtnText, { color: colors.primaryActionForeground }]}>{tr('createFirstProject')}</Text>
-                </Pressable>
+                </NavyGradientPressable>
               </View>
             </AnimatedReveal>
           ) : (
@@ -270,12 +272,12 @@ export default function ProjectsScreen() {
       </ScrollView>
 
       {/* ── FAB ───────────────────────────────────────────── */}
-      <Pressable
+      <NavyGradientPressable
         onPress={goCreate}
         style={({ pressed }) => [{ ...s.fab, ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.9 : 1, bottom: botPad + 90 }]}
       >
         <Feather name="plus" size={24} color={colors.primaryActionForeground} />
-      </Pressable>
+      </NavyGradientPressable>
     </View>
   );
 }

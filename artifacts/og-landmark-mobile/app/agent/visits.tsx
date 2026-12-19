@@ -21,6 +21,8 @@ import {
   deleteAgentVisit, formatVisitDate, getAgentVisits,
   isTodayVisit, isUpcomingVisit, updateVisitStatus, visitStatusColor,
 } from '@/lib/agentVisitsStore';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 type TabKey = 'Today' | 'Upcoming' | 'Completed' | 'Cancelled';
 const TABS: TabKey[] = ['Today', 'Upcoming', 'Completed', 'Cancelled'];
@@ -60,10 +62,10 @@ function VisitCard({
     <View style={[vc.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
       {/* Top row */}
       <View style={vc.top}>
-        <View style={[vc.timeBox, { backgroundColor: colors.action + '15' }]}>
+        <NavyGradientSurface style={[vc.timeBox, { backgroundColor: colors.action + '15' }]}>
           <Text style={[vc.timeLabel, { color: colors.action }]}>{visit.time}</Text>
           <Text style={[vc.dateLabel, { color: colors.action + 'aa' }]}>{dateLabel}</Text>
-        </View>
+        </NavyGradientSurface>
         <View style={{ flex: 1, marginLeft: 12 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' }}>
             <View style={[vc.statusBadge, { backgroundColor: sc.bg }]}>
@@ -82,9 +84,9 @@ function VisitCard({
 
       {/* Client row */}
       <View style={[vc.clientRow, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
-        <View style={[vc.clientAvatar, { backgroundColor: colors.action }]}>
+        <NavyGradientSurface style={[vc.clientAvatar, { backgroundColor: colors.action }]}>
           <Text style={vc.clientAvatarText}>{visit.clientName[0]}</Text>
-        </View>
+        </NavyGradientSurface>
         <View style={{ flex: 1 }}>
           <Text style={[vc.clientName, { color: colors.foreground }]}>{visit.clientName}</Text>
           <Text style={[vc.clientPhone, { color: colors.mutedForeground }]}>{visit.clientPhone}</Text>
@@ -116,27 +118,27 @@ function VisitCard({
             </Pressable>
           )}
           {visit.status === 'Confirmed' && (
-            <Pressable onPress={() => onStatusChange(visit.id, 'Completed')}
+            <NavyGradientPressable onPress={() => onStatusChange(visit.id, 'Completed')}
               style={[vc.actionBtn, glassControlStyle(colors, 'success')]}>
               <Feather name="check-circle" size={13} color="#001F3F" />
               <Text style={[vc.actionBtnText, { color: '#001F3F' }]}>Complete</Text>
-            </Pressable>
+            </NavyGradientPressable>
           )}
-          <Pressable onPress={() => onStatusChange(visit.id, 'Rescheduled')}
+          <NavyGradientPressable onPress={() => onStatusChange(visit.id, 'Rescheduled')}
             style={[vc.actionBtn, glassControlStyle(colors, 'warning')]}>
             <Feather name="clock" size={13} color="#001F3F" />
             <Text style={[vc.actionBtnText, { color: '#001F3F' }]}>Reschedule</Text>
-          </Pressable>
-          <Pressable onPress={() => onStatusChange(visit.id, 'Cancelled')}
+          </NavyGradientPressable>
+          <NavyGradientPressable onPress={() => onStatusChange(visit.id, 'Cancelled')}
             style={[vc.actionBtn, glassControlStyle(colors, 'destructive')]}>
             <Feather name="x" size={13} color="#001F3F" />
             <Text style={[vc.actionBtnText, { color: '#001F3F' }]}>Cancel</Text>
-          </Pressable>
-          <Pressable onPress={() => onDelete(visit.id, visit.clientName)}
+          </NavyGradientPressable>
+          <NavyGradientPressable onPress={() => onDelete(visit.id, visit.clientName)}
             style={[vc.actionBtn, glassControlStyle(colors, 'destructive')]}>
             <Feather name="trash-2" size={13} color={colors.destructiveForeground} />
             <Text style={[vc.actionBtnText, { color: colors.destructiveForeground }]}>Delete</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       )}
     </View>
@@ -217,10 +219,10 @@ function AddVisitForm({
         <Pressable onPress={onCancel} style={[af.cancelBtn, glassControlStyle(colors, 'secondary')]}>
           <Text style={[af.cancelText, { color: colors.foreground }]}>Cancel</Text>
         </Pressable>
-        <Pressable onPress={() => { void save(); }} disabled={saving} style={[af.saveBtn, glassControlStyle(colors, 'gold')]}>
+        <NavyGradientPressable onPress={() => { void save(); }} disabled={saving} style={[af.saveBtn, glassControlStyle(colors, 'gold')]}>
           <Feather name="calendar" size={14} color={colors.primaryActionForeground} />
           <Text style={[af.saveText, { color: colors.primaryActionForeground }]}>{saving ? 'Saving…' : 'Schedule Visit'}</Text>
-        </Pressable>
+        </NavyGradientPressable>
       </View>
     </View>
   );
@@ -308,19 +310,19 @@ export default function AgentVisitsScreen() {
               <Text style={[sc.eyebrow, { color: colors.action }]}>AGENT PORTAL</Text>
               <Text style={[sc.title, { color: colors.foreground }]}>Visit Management</Text>
             </View>
-            <Pressable onPress={() => setShowForm(!showForm)}
+            <NavyGradientPressable onPress={() => setShowForm(!showForm)}
               style={[sc.addBtn, glassControlStyle(colors, showForm ? 'secondary' : 'gold')]}>
               <Feather name={showForm ? 'x' : 'plus'} size={14} color={showForm ? colors.foreground : colors.primaryActionForeground} />
               <Text style={[sc.addBtnText, { color: showForm ? colors.foreground : colors.primaryActionForeground }]}>
                 {showForm ? 'Cancel' : 'Schedule'}
               </Text>
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         </AnimatedReveal>
 
         {/* Stats banner */}
         <AnimatedReveal delay={40}>
-          <View style={[sc.banner, { backgroundColor: colors.action, marginHorizontal: 20, marginTop: 16 }]}>
+          <NavyGradientSurface style={[sc.banner, { backgroundColor: colors.action, marginHorizontal: 20, marginTop: 16 }]}>
             {[
               { label: 'Today',    value: todayCount },
               { label: 'Upcoming', value: upcomingCount },
@@ -331,7 +333,7 @@ export default function AgentVisitsScreen() {
                 <Text style={sc.bannerLabel}>{s.label}</Text>
               </View>
             ))}
-          </View>
+          </NavyGradientSurface>
         </AnimatedReveal>
 
         {/* Add form */}
@@ -354,9 +356,9 @@ export default function AgentVisitsScreen() {
                 style={[sc.tabPill, glassControlStyle(colors, tab === t ? 'selected' : 'secondary')]}>
                 <Text style={[sc.tabText, { color: tab === t ? colors.selectionForeground : colors.mutedForeground }]}>{t}</Text>
                 {tabCounts[t] > 0 && (
-                  <View style={[sc.tabBadge, { backgroundColor: tab === t ? colors.selectionForeground : colors.border }]}>
+                  <NavyGradientSurface style={[sc.tabBadge, { backgroundColor: tab === t ? colors.selectionForeground : colors.border }]}>
                     <Text style={[sc.tabBadgeText, { color: tab === t ? colors.primaryForeground : colors.mutedForeground }]}>{tabCounts[t]}</Text>
-                  </View>
+                  </NavyGradientSurface>
                 )}
               </Pressable>
             ))}
@@ -376,11 +378,11 @@ export default function AgentVisitsScreen() {
                     : `Your ${tab.toLowerCase()} visits will appear here.`}
                 </Text>
                 {tab === 'Today' || tab === 'Upcoming' ? (
-                  <Pressable onPress={() => setShowForm(true)}
+                  <NavyGradientPressable onPress={() => setShowForm(true)}
                     style={[sc.emptyBtn, glassControlStyle(colors, 'gold')]}>
                     <Feather name="plus" size={14} color={colors.primaryActionForeground} />
                     <Text style={[sc.emptyBtnText, { color: colors.primaryActionForeground }]}>Schedule Visit</Text>
-                  </Pressable>
+                  </NavyGradientPressable>
                 ) : null}
               </View>
             </AnimatedReveal>

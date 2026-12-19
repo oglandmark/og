@@ -11,10 +11,12 @@ import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useAuth } from '@/context/AuthContext';
 import { useColors } from '@/hooks/useColors';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { glassControlStyle } from '@/components/glassControls';
 import { BrandMark } from '@/components/BrandMark';
 import brandColors from '@/constants/colors';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 type Step = 'credentials' | 'otp';
 
@@ -70,9 +72,13 @@ export default function AdminLoginScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={[s.root, { backgroundColor: colors.actionDeep }]}
+      style={[s.root, { backgroundColor: 'transparent' }]}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
+      <NavyGradientSurface
+        pointerEvents="none"
+        style={[StyleSheet.absoluteFill, { backgroundColor: colors.actionDeep }]}
+      />
       <ScrollView
         contentContainerStyle={[s.scroll, { paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 24 }]}
         keyboardShouldPersistTaps="handled"
@@ -90,43 +96,47 @@ export default function AdminLoginScreen() {
         </View>
 
         {/* Card */}
-        <View style={[s.card, { backgroundColor: colors.actionGlassSoft, borderColor: colors.actionGlassBorder }]}>
+        <NavyGradientSurface style={[s.card, { backgroundColor: colors.actionGlassSoft, borderColor: colors.actionGlassBorder }]}>
           {step === 'credentials' ? (
             <>
               <Text style={s.title}>Admin Sign In</Text>
               <Text style={s.hint}>Enter your admin credentials. An email OTP may be required.</Text>
 
               <Text style={s.label}>Email Address</Text>
-              <TextInput
-                style={[s.input, { color: colors.primaryForeground, borderColor: colors.actionGlassBorder, backgroundColor: colors.actionGlassSoft }]}
-                placeholder="admin@oglandmark.com"
-                placeholderTextColor={colors.splashMuted}
-                value={email}
-                onChangeText={setEmail}
-                keyboardType="email-address"
-                autoCapitalize="none"
-                autoComplete="email"
-                returnKeyType="next"
-              />
+              <NavyGradientSurface style={[s.inputFrame, { backgroundColor: colors.actionGlassSoft, borderColor: colors.actionGlassBorder }]}>
+                <TextInput
+                  style={[s.inputText, { color: colors.primaryForeground }]}
+                  placeholder="admin@oglandmark.com"
+                  placeholderTextColor={colors.splashMuted}
+                  value={email}
+                  onChangeText={setEmail}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                  autoComplete="email"
+                  returnKeyType="next"
+                />
+              </NavyGradientSurface>
 
               <Text style={s.label}>Password</Text>
               <View style={s.pwdWrap}>
-                <TextInput
-                  style={[s.input, s.pwdInput, { color: colors.primaryForeground, borderColor: colors.actionGlassBorder, backgroundColor: colors.actionGlassSoft }]}
-                  placeholder="••••••••"
-                  placeholderTextColor={colors.splashMuted}
-                  value={password}
-                  onChangeText={setPassword}
-                  secureTextEntry={!showPwd}
-                  returnKeyType="done"
-                  onSubmitEditing={handleVerify}
-                />
+                <NavyGradientSurface style={[s.inputFrame, { backgroundColor: colors.actionGlassSoft, borderColor: colors.actionGlassBorder }]}>
+                  <TextInput
+                    style={[s.inputText, s.pwdInput, { color: colors.primaryForeground }]}
+                    placeholder="••••••••"
+                    placeholderTextColor={colors.splashMuted}
+                    value={password}
+                    onChangeText={setPassword}
+                    secureTextEntry={!showPwd}
+                    returnKeyType="done"
+                    onSubmitEditing={handleVerify}
+                  />
+                </NavyGradientSurface>
                 <Pressable style={[s.eyeBtn, glassControlStyle(colors, 'secondary')]} onPress={() => setShowPwd(v => !v)} hitSlop={8}>
                   <Feather name={showPwd ? 'eye-off' : 'eye'} size={18} color={colors.splashMuted} />
                 </Pressable>
               </View>
 
-              <Pressable
+              <NavyGradientPressable
                  style={({ pressed }) => [s.btn, { ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.85 : 1 }]}
                 onPress={handleVerify}
                 disabled={loading}
@@ -135,7 +145,7 @@ export default function AdminLoginScreen() {
                   ? <ActivityIndicator color={colors.goldForeground} />
                   : <><Text style={[s.btnText, { color: colors.primaryActionForeground }]}>Send OTP</Text><Feather name="arrow-right" size={18} color={colors.primaryActionForeground} /></>
                 }
-              </Pressable>
+              </NavyGradientPressable>
             </>
           ) : (
             <>
@@ -146,21 +156,23 @@ export default function AdminLoginScreen() {
               </Text>
 
               <Text style={s.label}>One-Time Password</Text>
-              <TextInput
-                ref={otpRef}
-                style={[s.input, s.otpInput, { color: colors.primaryForeground, borderColor: colors.goldGlassBorder, backgroundColor: colors.actionGlassSoft, letterSpacing: 10 }]}
-                placeholder="— — — — — —"
-                placeholderTextColor={colors.splashMuted}
-                value={otp}
-                onChangeText={setOtp}
-                keyboardType="number-pad"
-                maxLength={6}
-                returnKeyType="done"
-                onSubmitEditing={handleOtp}
-              />
+              <NavyGradientSurface style={[s.inputFrame, { backgroundColor: colors.actionGlassSoft, borderColor: colors.goldGlassBorder }]}>
+                <TextInput
+                  ref={otpRef}
+                  style={[s.inputText, s.otpInput, { color: colors.primaryForeground, letterSpacing: 10 }]}
+                  placeholder="— — — — — —"
+                  placeholderTextColor={colors.splashMuted}
+                  value={otp}
+                  onChangeText={setOtp}
+                  keyboardType="number-pad"
+                  maxLength={6}
+                  returnKeyType="done"
+                  onSubmitEditing={handleOtp}
+                />
+              </NavyGradientSurface>
               <Text style={s.otpNote}>Code valid for 5 minutes · check server logs if email is not configured</Text>
 
-              <Pressable
+              <NavyGradientPressable
                  style={({ pressed }) => [s.btn, { ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.85 : 1 }]}
                 onPress={handleOtp}
                 disabled={loading}
@@ -169,7 +181,7 @@ export default function AdminLoginScreen() {
                   ? <ActivityIndicator color={colors.goldForeground} />
                   : <><Text style={[s.btnText, { color: colors.primaryActionForeground }]}>Verify &amp; Sign In</Text><Feather name="check" size={18} color={colors.primaryActionForeground} /></>
                 }
-              </Pressable>
+              </NavyGradientPressable>
 
               <Pressable
                 style={[s.resend, glassControlStyle(colors, 'secondary')]}
@@ -179,7 +191,7 @@ export default function AdminLoginScreen() {
               </Pressable>
             </>
           )}
-        </View>
+        </NavyGradientSurface>
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -195,7 +207,8 @@ const s = StyleSheet.create({
   title:    { fontFamily: 'Inter_700Bold', fontSize: 20, color: brandColors.light.primaryForeground, marginBottom: 6 },
   hint:     { fontFamily: 'Inter_400Regular', fontSize: 13, color: brandColors.light.splashMuted, marginBottom: 20, lineHeight: 19 },
   label:    { fontFamily: 'Inter_600SemiBold', fontSize: 12, color: brandColors.light.splashMuted, marginBottom: 6, letterSpacing: 0.5 },
-  input:    { borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 13, fontFamily: 'Inter_400Regular', fontSize: 15, marginBottom: 14 },
+  inputFrame: { minHeight: 48, borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, marginBottom: 14, justifyContent: 'center' },
+  inputText: { flex: 1, paddingVertical: 12, backgroundColor: 'transparent', fontFamily: 'Inter_400Regular', fontSize: 15 },
   pwdWrap:  { position: 'relative' },
   pwdInput: { paddingRight: 44 },
   eyeBtn:   { position: 'absolute', right: 14, top: 14 },

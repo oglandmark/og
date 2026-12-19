@@ -5,6 +5,7 @@ import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { glassControlStyle } from '@/components/glassControls';
 import { AnimatedReveal } from '@/components/AnimatedReveal';
 import { getMobileSettings } from '@/lib/api';
@@ -111,7 +112,7 @@ export default function HelpScreen() {
 
       {/* Hero */}
       <AnimatedReveal delay={50}>
-        <View style={[styles.heroCard, { backgroundColor: colors.action }]}>
+        <NavyGradientSurface style={[styles.heroCard, { backgroundColor: colors.action }]}>
           <View style={[styles.heroIcon, { backgroundColor: '#FFFDF722' }]}>
             <Feather name="help-circle" size={26} color="#FFFDF7" />
           </View>
@@ -119,7 +120,7 @@ export default function HelpScreen() {
             <Text style={styles.heroTitle}>{content?.heroTitle || "We're here to help"}</Text>
             <Text style={styles.heroSub}>{content?.heroSubtitle || 'OG Landmark support team is available 6 days a week'}</Text>
           </View>
-        </View>
+        </NavyGradientSurface>
       </AnimatedReveal>
 
       {/* Contact options */}
@@ -162,11 +163,11 @@ export default function HelpScreen() {
                   onPress={() => setOpenFaq(isOpen ? null : i)}
                   style={[styles.faqRow, glassControlStyle(colors, isOpen ? 'selected' : 'secondary')]}
                 >
-                  <View style={[styles.faqNumBadge, { backgroundColor: isOpen ? colors.selectionBackground : colors.secondary }]}>
+                  <NavyGradientSurface style={[styles.faqNumBadge, { backgroundColor: isOpen ? colors.selectionBackground : colors.secondary }]}>
                     <Text style={[styles.faqNum, { color: isOpen ? colors.selectionForeground : colors.mutedForeground }]}>
                       {i + 1}
                     </Text>
-                  </View>
+                  </NavyGradientSurface>
                   <Text style={[styles.faqQ, { color: colors.foreground, flex: 1 }]}>{faq.q}</Text>
                   <Feather name={isOpen ? 'chevron-up' : 'chevron-down'} size={16} color={colors.mutedForeground} />
                 </Pressable>

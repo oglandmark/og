@@ -4,6 +4,7 @@ import {
   Pressable,
   PressableProps,
   StyleProp,
+  StyleSheet,
   ViewStyle,
 } from 'react-native';
 import Animated, {
@@ -12,6 +13,7 @@ import Animated, {
   useSharedValue,
   withSpring,
 } from 'react-native-reanimated';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 
 const MotionPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -34,6 +36,8 @@ export function AnimatedPressable({
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: pressScale.value }],
   }));
+  const flattened = StyleSheet.flatten(style) ?? {};
+  const { backgroundColor, ...surfaceStyle } = flattened;
 
   const handlePressIn = React.useCallback(
     (event: GestureResponderEvent) => {
@@ -66,8 +70,14 @@ export function AnimatedPressable({
       {...props}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
-      style={[style, animatedStyle]}
+      style={[surfaceStyle, animatedStyle]}
     >
+      {!!backgroundColor && (
+        <NavyGradientSurface
+          pointerEvents="none"
+          style={[StyleSheet.absoluteFill, { backgroundColor, borderRadius: flattened.borderRadius }]}
+        />
+      )}
       {children}
     </MotionPressable>
   );

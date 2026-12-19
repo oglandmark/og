@@ -10,6 +10,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();
@@ -61,10 +62,10 @@ export default function LoginScreen() {
       </View>
 
       {!!error && (
-        <View style={[styles.errorBox, { backgroundColor: `${colors.destructive}0D`, borderColor: `${colors.destructive}30` }]}>
+        <NavyGradientSurface style={[styles.errorBox, { backgroundColor: `${colors.destructive}0D`, borderColor: `${colors.destructive}30` }]}>
           <Feather name="alert-circle" size={15} color={colors.destructive} />
           <Text style={[styles.errorText, { color: colors.destructive, textAlign: rtl }]}>{error}</Text>
-        </View>
+        </NavyGradientSurface>
       )}
 
       <View style={styles.inputStack}>

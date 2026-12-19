@@ -17,6 +17,8 @@ import Animated, {
 import { LinearGradient } from 'expo-linear-gradient';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 const promisePoints = [
   { label: 'Verified Listings', icon: 'check-circle' as const },
@@ -198,7 +200,7 @@ export function PromiseSection({ onExplore }: { onExplore: () => void }) {
 
   return (
     <View style={styles.section}>
-      <View style={styles.card}>
+      <NavyGradientSurface style={styles.card}>
         <LinearGradient
           pointerEvents="none"
           colors={[colors.splashNavy, '#001F3F', '#001F3F']}
@@ -258,7 +260,7 @@ export function PromiseSection({ onExplore }: { onExplore: () => void }) {
             ))}
           </View>
 
-          <Pressable
+          <NavyGradientPressable
             onPress={onExplore}
             accessibilityRole="button"
             accessibilityLabel="Explore listings"
@@ -273,9 +275,9 @@ export function PromiseSection({ onExplore }: { onExplore: () => void }) {
             <Animated.View style={arrowStyle}>
               <Feather name="arrow-up-right" size={20} color={colors.primaryActionForeground} />
             </Animated.View>
-          </Pressable>
+          </NavyGradientPressable>
         </View>
-      </View>
+      </NavyGradientSurface>
     </View>
   );
 }

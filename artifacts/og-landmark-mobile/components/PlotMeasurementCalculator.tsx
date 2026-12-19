@@ -16,6 +16,8 @@ import {
 import {
   getMeasurements, saveMeasurement, deleteMeasurement, type SavedMeasurement,
 } from '@/lib/measurementsStore';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 type Colors = ReturnType<typeof useColors>;
 
@@ -244,9 +246,9 @@ export function PlotMeasurementCalculator({
   return (
     <View style={[styles.wrapper, { backgroundColor: colors.card, borderColor: colors.border }]}>
       <View style={styles.header}>
-        <View style={[styles.headerIcon, { backgroundColor: colors.action + '18' }]}>
+        <NavyGradientSurface style={[styles.headerIcon, { backgroundColor: colors.action + '18' }]}>
           <Feather name="grid" size={16} color={colors.action} />
-        </View>
+        </NavyGradientSurface>
         <View style={styles.headerCopy}>
           <Text style={[styles.title, { color: colors.foreground }]}>Land Plot Calculator</Text>
           <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>3 to 8 sides · feet or meters</Text>
@@ -310,7 +312,7 @@ export function PlotMeasurementCalculator({
         {!!error && <View style={styles.errorRow}><Feather name="alert-circle" size={13} color="#001F3F" /><Text style={styles.errorText}>{error}</Text></View>}
         <View style={styles.actionRow}>
           <Pressable onPress={reset} style={[styles.secondaryButton, glassControlStyle(colors, 'secondary')]}><Feather name="trash-2" size={14} color={colors.mutedForeground} /><Text style={[styles.buttonText, { color: colors.mutedForeground }]}>Clear All</Text></Pressable>
-          <Pressable onPress={calculate} style={[styles.primaryButton, glassControlStyle(colors, 'action')]}><Feather name="check" size={14} color={colors.actionForeground} /><Text style={[styles.buttonText, { color: colors.actionForeground }]}>Calculate Area</Text></Pressable>
+          <NavyGradientPressable onPress={calculate} style={[styles.primaryButton, glassControlStyle(colors, 'action')]}><Feather name="check" size={14} color={colors.actionForeground} /><Text style={[styles.buttonText, { color: colors.actionForeground }]}>Calculate Area</Text></NavyGradientPressable>
         </View>
 
         {result && <ResultCard result={result} colors={colors} />}
@@ -330,7 +332,7 @@ export function PlotMeasurementCalculator({
                   <Text style={[styles.historyName, { color: colors.foreground }]}>{item.name}</Text>
                   <Text style={[styles.historyMeta, { color: colors.mutedForeground }]}>{item.corners} sides · {item.unit === 'ft' ? 'Feet' : 'Meters'} · {item.result ? `${formatNumber(item.result.sqft)} sq ft` : 'Saved draft'}</Text>
                 </Pressable>
-                <Pressable onPress={() => removeSaved(item)} hitSlop={8} style={glassControlStyle(colors, 'destructive')}><Feather name="x" size={15} color={colors.destructiveForeground} /></Pressable>
+                <NavyGradientPressable onPress={() => removeSaved(item)} hitSlop={8} style={glassControlStyle(colors, 'destructive')}><Feather name="x" size={15} color={colors.destructiveForeground} /></NavyGradientPressable>
               </View>
             ))}
           </View>
@@ -346,7 +348,7 @@ export function PlotMeasurementCalculator({
               placeholderTextColor={colors.mutedForeground} style={[styles.modalInput, { color: colors.foreground, borderColor: colors.border, backgroundColor: colors.secondary }]} />
             <View style={styles.actionRow}>
               <Pressable onPress={() => setSaveModalOpen(false)} style={[styles.secondaryButton, { ...glassControlStyle(colors, 'secondary'), flex: 1 }]}><Text style={[styles.buttonText, { color: colors.mutedForeground }]}>Cancel</Text></Pressable>
-              <Pressable onPress={confirmSave} style={[styles.primaryButton, { ...glassControlStyle(colors, 'gold'), flex: 1 }]}><Text style={[styles.buttonText, { color: colors.primaryActionForeground }]}>Save</Text></Pressable>
+              <NavyGradientPressable onPress={confirmSave} style={[styles.primaryButton, { ...glassControlStyle(colors, 'gold'), flex: 1 }]}><Text style={[styles.buttonText, { color: colors.primaryActionForeground }]}>Save</Text></NavyGradientPressable>
             </View>
           </PopupGlassSurface>
         </View>

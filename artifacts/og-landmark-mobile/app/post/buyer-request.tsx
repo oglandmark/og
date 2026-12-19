@@ -20,6 +20,7 @@ import { createProperty } from '@/lib/api';
 import { okaraDistrict } from '@/lib/cities';
 import { AnimatedReveal } from '@/components/AnimatedReveal';
 import { AnimatedPressable } from '@/components/AnimatedPressable';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 
 // ── Constants ──────────────────────────────────────────────────────────────────
 
@@ -101,17 +102,17 @@ export default function BuyerRequestScreen() {
   if (submitted) {
     return (
       <View style={[st.screen, { backgroundColor: colors.background, justifyContent: 'center', alignItems: 'center', padding: 32 }]}>
-        <View style={[st.successIcon, { backgroundColor: colors.action + '18', borderColor: colors.action + '44' }]}>
+        <NavyGradientSurface style={[st.successIcon, { backgroundColor: colors.action + '18', borderColor: colors.action + '44' }]}>
           <Feather name="check-circle" size={42} color={colors.action} />
-        </View>
+        </NavyGradientSurface>
         <Text style={[st.successTitle, { color: colors.foreground }]}>Request Submitted!</Text>
         <Text style={[st.successBody, { color: colors.mutedForeground }]}>
           Verified agents and sellers will reach out with matching properties via your preferred contact method.
         </Text>
-        <View style={[st.statusBadge, { backgroundColor: brandColors.light.selectionBackground, borderColor: brandColors.light.selectionBorder + '55' }]}>
+        <NavyGradientSurface style={[st.statusBadge, { backgroundColor: brandColors.light.selectionBackground, borderColor: brandColors.light.selectionBorder + '55' }]}>
           <Feather name="radio" size={12} color={brandColors.light.action} />
           <Text style={[st.statusText, { color: brandColors.light.action }]}>ACTIVE REQUEST</Text>
-        </View>
+        </NavyGradientSurface>
         <AnimatedPressable onPress={() => router.push('/(tabs)/listings')} style={[st.successBtn, { ...glassControlStyle(colors, 'success'), marginTop: 24 }]}>
           <Text style={[st.successBtnText, { color: colors.successForeground }]}>View My Requests</Text>
           <Feather name="arrow-right" size={16} color={colors.successForeground} />

@@ -18,6 +18,7 @@ import { GlassCard } from '@/components/GlassCard';
 import { useTabBarScrollHandler } from '@/context/TabBarScrollContext';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 export default function SavedScreen() {
   const colors = useColors();
@@ -104,7 +105,7 @@ export default function SavedScreen() {
           </View>
           <Text style={[styles.emptyTitle, { color: colors.foreground }]}>Your shortlist is empty</Text>
           <Text style={[styles.emptyText, { color: colors.mutedForeground }]}>Tap the heart on a property to keep it here.</Text>
-          <Pressable
+          <NavyGradientPressable
             onPress={() => router.push('/explore')}
             accessibilityRole="button"
             accessibilityLabel="Explore properties"
@@ -112,7 +113,7 @@ export default function SavedScreen() {
           >
             <Text style={[styles.exploreText, { color: colors.actionForeground }]}>Explore properties</Text>
             <Feather name="arrow-right" size={15} color={colors.actionForeground} />
-          </Pressable>
+          </NavyGradientPressable>
         </GlassCard>
       )}
     </ScrollView>

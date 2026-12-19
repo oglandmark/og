@@ -3,6 +3,7 @@ import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import { OGLandmarkLogo } from '@/components/OGLandmarkLogo';
 import { useColors } from '@/hooks/useColors';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 
 export function VideoWatermark({
   style,
@@ -20,7 +21,7 @@ export function VideoWatermark({
       pointerEvents="none"
       style={[placement === 'top-left' ? styles.topLeftAnchor : styles.anchor, style]}
     >
-      <View
+      <NavyGradientSurface
         style={[
           styles.watermark,
           compact && styles.compactWatermark,
@@ -32,8 +33,8 @@ export function VideoWatermark({
       >
         <OGLandmarkLogo size={compact ? 22 : 32} inverse />
         <Text style={[styles.title, compact && styles.compactTitle, { color: colors.primaryForeground }]}>OG Landmark</Text>
-        <View style={[styles.glint, { backgroundColor: colors.actionGlassHighlight }]} />
-      </View>
+        <NavyGradientSurface style={[styles.glint, { backgroundColor: colors.actionGlassHighlight }]} />
+      </NavyGradientSurface>
     </View>
   );
 }

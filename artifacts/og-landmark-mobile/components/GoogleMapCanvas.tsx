@@ -8,6 +8,7 @@ import { getCurrentPosition } from '@/lib/locationService';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
 import brandColors from '@/constants/colors';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 
 export interface GoogleMapPoint {
   id?: string | number;
@@ -242,7 +243,7 @@ export function GoogleMapCanvas({
               }}
             >
               {isUser ? (
-                <View style={styles.userMarker} />
+                <NavyGradientSurface style={styles.userMarker} />
               ) : point.label ? (
                 <View style={styles.priceMarker}>
                   <View style={styles.pricePill}>

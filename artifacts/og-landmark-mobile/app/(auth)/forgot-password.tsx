@@ -20,6 +20,7 @@ import { AnimatedPressable } from '@/components/AnimatedPressable';
 import { AnimatedReveal } from '@/components/AnimatedReveal';
 import { KeyboardAwareScrollViewCompat } from '@/components/KeyboardAwareScrollViewCompat';
 import { requestPasswordReset, confirmPasswordReset } from '@/lib/api';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 
 // ── Main screen ───────────────────────────────────────────────────────────────
 
@@ -200,7 +201,7 @@ export default function ForgotPasswordScreen() {
           <View style={{ flex: 1, marginLeft: 14 }}>
             <Text style={[st.stepLabel, { color: colors.mutedForeground }]}>Step {step} of 3</Text>
             <View style={[st.progressTrack, { backgroundColor: colors.border }]}>
-              <View style={[st.progressFill, { width: `${pct}%`, backgroundColor: colors.action }]} />
+              <NavyGradientSurface style={[st.progressFill, { width: `${pct}%`, backgroundColor: colors.action }]} />
             </View>
           </View>
         </View>
@@ -412,10 +413,10 @@ export default function ForgotPasswordScreen() {
 
 function ErrorBox({ error, colors }: { error: string; colors: any }) {
   return (
-    <View style={[st.errorBox, { backgroundColor: '#001F3F18', borderColor: '#001F3F44' }]}>
+    <NavyGradientSurface style={[st.errorBox, { backgroundColor: '#001F3F18', borderColor: '#001F3F44' }]}>
       <Feather name="alert-circle" size={14} color="#001F3F" />
       <Text style={[st.errorText, { color: '#001F3F' }]}>{error}</Text>
-    </View>
+    </NavyGradientSurface>
   );
 }
 

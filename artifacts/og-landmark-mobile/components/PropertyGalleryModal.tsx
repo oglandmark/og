@@ -16,6 +16,7 @@ import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
 import { propertyImages, Property } from '@/lib/properties';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 export function PropertyGalleryModal({
   property,
@@ -81,35 +82,35 @@ export function PropertyGalleryModal({
           <Text style={[styles.counter, { color: colors.primaryForeground }]}>
             {currentIndex + 1} / {images.length}
           </Text>
-          <Pressable
+          <NavyGradientPressable
             onPress={onClose}
             style={[styles.closeButton, glassControlStyle(colors, 'action')]}
             accessibilityLabel="Close full screen gallery"
             hitSlop={8}
           >
             <Feather name="x" size={22} color={colors.actionForeground} />
-          </Pressable>
+          </NavyGradientPressable>
         </View>
 
         {currentIndex > 0 && (
-          <Pressable
+          <NavyGradientPressable
             onPress={() => moveTo(currentIndex - 1)}
             style={[styles.arrowButton, styles.leftArrow, glassControlStyle(colors, 'action')]}
             accessibilityLabel="View previous property image"
             hitSlop={8}
           >
             <Feather name="chevron-left" size={28} color={colors.actionForeground} />
-          </Pressable>
+          </NavyGradientPressable>
         )}
         {currentIndex < images.length - 1 && (
-          <Pressable
+          <NavyGradientPressable
             onPress={() => moveTo(currentIndex + 1)}
             style={[styles.arrowButton, styles.rightArrow, glassControlStyle(colors, 'action')]}
             accessibilityLabel="View next property image"
             hitSlop={8}
           >
             <Feather name="chevron-right" size={28} color={colors.actionForeground} />
-          </Pressable>
+          </NavyGradientPressable>
         )}
 
         <View style={[styles.hint, { bottom: insets.bottom + 18 }]}>

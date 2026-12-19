@@ -16,6 +16,8 @@ import { glassControlStyle } from '@/components/glassControls';
 import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import { saveSiteVisit, newVisitId as newSiteVisitId } from '@/lib/siteVisitStore';
 import { saveAgentVisit, newVisitId as newAgentVisitId } from '@/lib/agentVisitsStore';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -166,9 +168,9 @@ export default function VisitSchedulerModal({
           {submitted ? (
             /* ── Success screen ─────────────────────────────────────────── */
             <ScrollView contentContainerStyle={vs.successWrap} showsVerticalScrollIndicator={false}>
-              <View style={[vs.successIcon, { backgroundColor: brandColors.light.selectionBackground }]}>
+              <NavyGradientSurface style={[vs.successIcon, { backgroundColor: brandColors.light.selectionBackground }]}>
                 <Feather name="check-circle" size={40} color={brandColors.light.action} />
-              </View>
+              </NavyGradientSurface>
               <Text style={[vs.successTitle, { color: colors.foreground }]}>Visit Requested!</Text>
               <Text style={[vs.successSub, { color: colors.mutedForeground }]}>
                 Your visit request has been sent. You'll hear back from the {providerType} soon.
@@ -217,9 +219,9 @@ export default function VisitSchedulerModal({
                 Check Profile → My Visits for status updates. The {providerType} will confirm or reschedule your visit.
               </Text>
 
-              <Pressable onPress={handleClose} style={[vs.doneBtn, glassControlStyle(colors, 'action')]}>
+              <NavyGradientPressable onPress={handleClose} style={[vs.doneBtn, glassControlStyle(colors, 'action')]}>
                 <Text style={[vs.doneBtnText, { color: colors.actionForeground }]}>Done</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </ScrollView>
           ) : (
             /* ── Scheduler form ─────────────────────────────────────────── */
@@ -328,13 +330,13 @@ export default function VisitSchedulerModal({
                 </View>
 
                 {/* ── Submit ───────────────────────────────────────────── */}
-                <Pressable onPress={handleSubmit} disabled={submitting}
+                <NavyGradientPressable onPress={handleSubmit} disabled={submitting}
                   style={({ pressed }) => [vs.submitBtn, { ...glassControlStyle(colors, 'action'), opacity: submitting || pressed ? 0.7 : 1 }]}>
                   <Feather name="calendar" size={16} color={colors.actionForeground} />
                   <Text style={[vs.submitBtnText, { color: colors.actionForeground }]}>
                     {submitting ? 'Scheduling…' : 'Request Visit'}
                   </Text>
-                </Pressable>
+                </NavyGradientPressable>
               </ScrollView>
             </>
           )}

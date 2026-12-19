@@ -16,6 +16,8 @@ import { glassControlStyle } from '@/components/glassControls';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
 import { apiAgentToSample, SampleAgent } from '@/lib/agentsData';
 import { getAgents } from '@/lib/api';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ── Filter data ────────────────────────────────────────────────────────────────
 
@@ -168,9 +170,9 @@ export default function FindAgentScreen() {
              { ...glassControlStyle(colors, verifiedOnly ? 'selected' : 'secondary'), opacity: pressed ? 0.85 : 1 },
           ]}
         >
-          <View style={[st.verifiedDot, { backgroundColor: verifiedOnly ? colors.teal : colors.mutedForeground }]}>
+          <NavyGradientSurface style={[st.verifiedDot, { backgroundColor: verifiedOnly ? colors.teal : colors.mutedForeground }]}>
             {verifiedOnly && <Feather name="check" size={9} color="#FFFDF7" />}
-          </View>
+          </NavyGradientSurface>
           <Feather name="check-circle" size={14} color={verifiedOnly ? colors.teal : colors.mutedForeground} />
           <Text style={[st.verifiedToggleText, { color: verifiedOnly ? colors.selectionForeground : colors.mutedForeground }]}>
             Verified agents only
@@ -263,9 +265,9 @@ export default function FindAgentScreen() {
           </View>
           <Text style={[st.emptyTitle, { color: colors.foreground }]}>Could not load agents</Text>
           <Text style={[st.emptyText, { color: colors.mutedForeground }]}>{loadError}</Text>
-          <Pressable onPress={() => void loadAgents()} style={[st.emptyBtn, glassControlStyle(colors, 'action')]}>
+          <NavyGradientPressable onPress={() => void loadAgents()} style={[st.emptyBtn, glassControlStyle(colors, 'action')]}>
             <Text style={[st.emptyBtnText, { color: colors.actionForeground }]}>Try again</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </GlassCard>
       ) : filtered.length > 0 ? (
         filtered.map((agent, index) => (
@@ -283,9 +285,9 @@ export default function FindAgentScreen() {
             <Text style={[st.emptyText, { color: colors.mutedForeground }]}>
               Try a different specialty, location, or experience level.
             </Text>
-            <Pressable onPress={resetFilters} style={[st.emptyBtn, glassControlStyle(colors, 'action')]}>
+            <NavyGradientPressable onPress={resetFilters} style={[st.emptyBtn, glassControlStyle(colors, 'action')]}>
               <Text style={[st.emptyBtnText, { color: colors.actionForeground }]}>Clear all filters</Text>
-            </Pressable>
+            </NavyGradientPressable>
           </GlassCard>
         </AnimatedReveal>
       )}
@@ -321,10 +323,10 @@ function AgentListCard({
               {agent.displayName}
             </Text>
             {agent.verified && (
-              <View style={[lc.verifiedBadge, { backgroundColor: colors.tealSoft, borderColor: colors.teal + '33' }]}>
+              <NavyGradientSurface style={[lc.verifiedBadge, { backgroundColor: colors.tealSoft, borderColor: colors.teal + '33' }]}>
                 <Feather name="check-circle" size={9} color={colors.teal} />
                 <Text style={[lc.verifiedText, { color: colors.teal }]}>VERIFIED</Text>
-              </View>
+              </NavyGradientSurface>
             )}
           </View>
           <Text style={[lc.agency, { color: colors.mutedForeground }]} numberOfLines={1}>{agent.agency}</Text>

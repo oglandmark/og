@@ -34,6 +34,8 @@ import {
   PUBLIC_CONTACT_PHONE_E164,
   publicWhatsAppUrl,
 } from '@/lib/publicContact';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ── Safe initials helper — never crashes on empty/null agent name ─────────────
 function safeInitials(name: string | null | undefined, maxLen = 2): string {
@@ -209,9 +211,9 @@ function InquiryModal({
           {sent ? (
             /* ── Success State ── */
             <View style={iq.successWrap}>
-              <View style={[iq.successIcon, { backgroundColor: colors.tealSoft }]}>
+              <NavyGradientSurface style={[iq.successIcon, { backgroundColor: colors.tealSoft }]}>
                 <Feather name="check-circle" size={36} color={colors.teal} />
-              </View>
+              </NavyGradientSurface>
               <Text style={[iq.successTitle, { color: colors.foreground }]}>
                 {sentAppt ? 'Viewing Booked!' : 'Inquiry Sent!'}
               </Text>
@@ -228,11 +230,11 @@ function InquiryModal({
                     <Text style={[iq.successBtnText, { color: colors.foreground }]}>Call</Text>
                   </Pressable>
                 ) : null}
-                <Pressable onPress={handleClose}
+                <NavyGradientPressable onPress={handleClose}
                   style={[iq.successBtn, glassControlStyle(colors, 'gold')]}>
                   <Text style={[iq.successBtnText, { color: colors.primaryActionForeground }]}>Done</Text>
                   <Feather name="check" size={15} color={colors.primaryActionForeground} />
-                </Pressable>
+                </NavyGradientPressable>
               </View>
             </View>
           ) : (
@@ -253,19 +255,19 @@ function InquiryModal({
 
               {/* Agent row */}
               <View style={[iq.agentRow, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
-                <View style={[iq.agentAvatar, { backgroundColor: colors.action + '22' }]}>
+                <NavyGradientSurface style={[iq.agentAvatar, { backgroundColor: colors.action + '22' }]}>
                   <Text style={[iq.agentInitials, { color: colors.action }]}>
                     {safeInitials(property.agent)}
                   </Text>
-                </View>
+                </NavyGradientSurface>
                 <View style={{ flex: 1 }}>
                   <Text style={[iq.agentName, { color: colors.foreground }]}>{property.agent}</Text>
                   <Text style={[iq.agentTitle, { color: colors.mutedForeground }]}>{property.agentTitle}</Text>
                 </View>
-                <View style={[iq.verifiedBadge, { backgroundColor: colors.tealSoft }]}>
+                <NavyGradientSurface style={[iq.verifiedBadge, { backgroundColor: colors.tealSoft }]}>
                   <Feather name="check-circle" size={10} color={colors.teal} />
                   <Text style={iq.verifiedText}>Verified</Text>
-                </View>
+                </NavyGradientSurface>
               </View>
 
               {/* Contact fields */}
@@ -302,9 +304,9 @@ function InquiryModal({
               <Pressable
                 onPress={() => setBookVisit((v) => !v)}
                 style={[iq.visitToggle, glassControlStyle(colors, bookVisit ? 'selected' : 'secondary')]}>
-                <View style={[iq.toggleCheck, { backgroundColor: bookVisit ? colors.action : 'transparent', borderColor: bookVisit ? colors.action : colors.border }]}>
+                <NavyGradientSurface style={[iq.toggleCheck, { backgroundColor: bookVisit ? colors.action : 'transparent', borderColor: bookVisit ? colors.action : colors.border }]}>
                   {bookVisit && <Feather name="check" size={10} color={colors.actionForeground} />}
-                </View>
+                </NavyGradientSurface>
                 <Feather name="calendar" size={14} color={bookVisit ? colors.action : colors.mutedForeground} />
                 <Text style={[iq.visitToggleText, { color: bookVisit ? colors.action : colors.foreground }]}>
                   Also book a site visit
@@ -357,13 +359,13 @@ function InquiryModal({
                     <Text style={[iq.altBtnText, { color: '#001F3F' }]}>WhatsApp</Text>
                   </Pressable>
                 ) : null}
-                <Pressable onPress={handleSend} disabled={sending}
+                <NavyGradientPressable onPress={handleSend} disabled={sending}
                   style={[iq.sendBtn, { ...glassControlStyle(colors, 'gold'), opacity: sending ? 0.72 : 1 }]}>
                   <Text style={[iq.sendBtnText, { color: colors.primaryActionForeground }]}>
                     {sending ? 'Sending…' : bookVisit ? 'Send & Book Visit' : 'Send Inquiry'}
                   </Text>
                   <Feather name={bookVisit ? 'calendar' : 'send'} size={15} color={colors.primaryActionForeground} />
-                </Pressable>
+                </NavyGradientPressable>
               </View>
             </ScrollView>
           )}
@@ -440,9 +442,9 @@ function AppointmentModal({
 
           {booked ? (
             <View style={iq.successWrap}>
-              <View style={[iq.successIcon, { backgroundColor: colors.tealSoft }]}>
+              <NavyGradientSurface style={[iq.successIcon, { backgroundColor: colors.tealSoft }]}>
                 <Feather name="calendar" size={36} color={colors.teal} />
-              </View>
+              </NavyGradientSurface>
               <Text style={[iq.successTitle, { color: colors.foreground }]}>Visit Booked!</Text>
               <Text style={[iq.successDesc, { color: colors.mutedForeground }]}>
                 Your {visitType.toLowerCase()} request for{'\n'}
@@ -455,11 +457,11 @@ function AppointmentModal({
                   <Feather name="phone" size={15} color={colors.foreground} />
                   <Text style={[iq.successBtnText, { color: colors.foreground }]}>Call Agent</Text>
                 </Pressable>
-                <Pressable onPress={handleClose}
+                <NavyGradientPressable onPress={handleClose}
                 style={[iq.successBtn, glassControlStyle(colors, 'gold')]}>
                   <Text style={[iq.successBtnText, { color: colors.primaryActionForeground }]}>Done</Text>
                   <Feather name="check" size={15} color={colors.primaryActionForeground} />
-                </Pressable>
+                </NavyGradientPressable>
               </View>
             </View>
           ) : (
@@ -525,7 +527,7 @@ function AppointmentModal({
               </View>
 
               {/* Submit */}
-              <Pressable
+              <NavyGradientPressable
                 onPress={handleBook}
                 disabled={booking}
                 accessibilityRole="button"
@@ -548,7 +550,7 @@ function AppointmentModal({
                   {booking ? 'Booking…' : 'Confirm Site Visit'}
                 </Text>
                 {!booking ? <Feather name="arrow-right" size={16} color={colors.primaryActionForeground} /> : null}
-              </Pressable>
+              </NavyGradientPressable>
             </>
           )}
         </PopupGlassSurface>
@@ -749,14 +751,14 @@ function PropertyDetailScreen() {
         <Text style={{ color: colors.foreground, fontFamily: 'Inter_700Bold', fontSize: 18, marginTop: 14, textAlign: 'center' }}>
           This property is unavailable right now.
         </Text>
-        <Pressable
+        <NavyGradientPressable
           accessibilityRole="button"
           accessibilityLabel="Go back"
           onPress={() => router.back()}
           style={[styles.returnButton, { ...glassControlStyle(colors, 'action'), marginTop: 18 }]}
         >
           <Text style={{ color: colors.actionForeground, fontFamily: 'Inter_600SemiBold', fontSize: 13 }}>Go back</Text>
-        </Pressable>
+        </NavyGradientPressable>
       </View>
     );
   }
@@ -768,13 +770,13 @@ function PropertyDetailScreen() {
         <Text style={{ color: colors.foreground, fontFamily: 'Inter_700Bold', fontSize: 18, marginTop: 14, textAlign: 'center' }}>
           Demo listings are not part of the approved live property catalogue.
         </Text>
-        <Pressable
+        <NavyGradientPressable
           accessibilityRole="button"
           onPress={() => router.back()}
           style={[styles.returnButton, { ...glassControlStyle(colors, 'action'), marginTop: 18 }]}
         >
           <Text style={{ color: colors.actionForeground, fontFamily: 'Inter_600SemiBold', fontSize: 13 }}>Go back</Text>
-        </Pressable>
+        </NavyGradientPressable>
       </View>
     );
   }
@@ -810,11 +812,11 @@ function PropertyDetailScreen() {
 
         {/* Back + Share + Save */}
         <View style={[styles.backRow, { top: topInset + 8 }]}>
-          <Pressable onPress={() => router.back()} style={[styles.roundButton, glassControlStyle(colors, 'action')]} hitSlop={8}>
+          <NavyGradientPressable onPress={() => router.back()} style={[styles.roundButton, glassControlStyle(colors, 'action')]} hitSlop={8}>
             <Feather name="arrow-left" size={20} color={colors.actionForeground} />
-          </Pressable>
+          </NavyGradientPressable>
           <View style={styles.topActions}>
-            <Pressable
+            <NavyGradientPressable
               onPress={() => void shareProperty(property)}
               style={[styles.roundButton, glassControlStyle(colors, 'action')]}
               hitSlop={10}
@@ -823,7 +825,7 @@ function PropertyDetailScreen() {
               testID={`detail-share-property-${property.id}`}
             >
               <Feather name="share-2" size={18} color="#FFFDF7" />
-            </Pressable>
+            </NavyGradientPressable>
             <Pressable
               onPress={() => toggleSaved(property.id)}
               style={[styles.roundButton, glassControlStyle(colors, isSaved(property.id) ? 'gold' : 'action')]}
@@ -839,9 +841,9 @@ function PropertyDetailScreen() {
 
         {/* Bottom: status badge + image count */}
         <View style={styles.imageBottomRow} pointerEvents="none">
-          <View style={styles.imageStatusBadge}>
+          <NavyGradientSurface style={styles.imageStatusBadge}>
             <Text style={styles.imageLabelText}>{property.status}</Text>
-          </View>
+          </NavyGradientSurface>
           {images.length > 1 && (
             <View style={styles.imageCountBadge}>
               <Feather name="image" size={10} color="rgba(255, 253, 247, 0.85)" />
@@ -906,10 +908,10 @@ function PropertyDetailScreen() {
 
         {/* Verified badge + listing freshness */}
         <View style={styles.verifiedRow}>
-          <View style={[styles.verifiedBadge, { backgroundColor: colors.primary + '1a', borderColor: colors.primary + '44' }]}>
+          <NavyGradientSurface style={[styles.verifiedBadge, { backgroundColor: colors.primary + '1a', borderColor: colors.primary + '44' }]}>
             <Feather name="shield" size={11} color={colors.primary} />
             <Text style={[styles.verifiedBadgeText, { color: colors.primary }]}>OG VERIFIED</Text>
-          </View>
+          </NavyGradientSurface>
           {property.listedDate ? (
             <View style={[styles.listedPill, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
               <Feather name="clock" size={9} color={colors.mutedForeground} />
@@ -920,13 +922,13 @@ function PropertyDetailScreen() {
 
         {/* Primary actions: Schedule Visit + Inquire */}
         <View style={styles.actionRow}>
-          <Pressable
+          <NavyGradientPressable
             onPress={openBooking}
              style={({ pressed }) => [styles.cta, styles.primaryCta, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.85 : 1 }]}
           >
             <Feather name="calendar" size={16} color="#FFFDF7" />
             <Text style={[styles.ctaText, { color: '#FFFDF7' }]}>Schedule a Visit</Text>
-          </Pressable>
+          </NavyGradientPressable>
           <Pressable
             onPress={openInquiry}
              style={({ pressed }) => [styles.cta, styles.secondaryCta, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.8 : 1 }]}
@@ -988,16 +990,16 @@ function PropertyDetailScreen() {
         {property.agriDetails && (
           <>
             <View style={[styles.agriHeader, { borderColor: colors.teal + '44' }]}>
-              <View style={[styles.agriHeaderIcon, { backgroundColor: colors.tealSoft }]}>
+              <NavyGradientSurface style={[styles.agriHeaderIcon, { backgroundColor: colors.tealSoft }]}>
                 <Feather name="sun" size={20} color={colors.action} />
-              </View>
+              </NavyGradientSurface>
               <View>
                 <Text style={[styles.agriHeaderEyebrow, { color: colors.teal }]}>LAND DETAILS</Text>
                 <Text style={[styles.agriHeaderTitle, { color: colors.foreground }]}>Agricultural Information</Text>
               </View>
             </View>
 
-            <View style={[styles.agriGrid, { borderColor: colors.teal + '22', backgroundColor: colors.tealSoft }]}>
+            <NavyGradientSurface style={[styles.agriGrid, { borderColor: colors.teal + '22', backgroundColor: colors.tealSoft }]}>
               {/* Size */}
               <AgriRow
                 icon="maximize"
@@ -1054,25 +1056,25 @@ function PropertyDetailScreen() {
               {property.agriDetails.gpsBoundary && (
                 <AgriRow icon="crosshair" label="GPS Boundary" value={property.agriDetails.gpsBoundary} colors={colors} accent={colors.teal} isLast />
               )}
-            </View>
+            </NavyGradientSurface>
           </>
         )}
 
         {property.investmentScore && property.landSize && (
-          <View style={[styles.intelligenceCard, { backgroundColor: colors.actionDeep }]}>
+          <NavyGradientSurface style={[styles.intelligenceCard, { backgroundColor: colors.actionDeep }]}>
             <View style={styles.intelligenceTop}>
               <View>
                 <Text style={styles.intelligenceEyebrow}>INVESTMENT SCORE</Text>
                 <Text style={styles.intelligenceTitle}>OG Landmark rating</Text>
               </View>
-              <View style={[styles.scoreCircle, { backgroundColor: colors.gold }]}>
+              <NavyGradientSurface style={[styles.scoreCircle, { backgroundColor: colors.gold }]}>
                 <Text style={[styles.scoreNumber, { color: colors.goldForeground }]}>{property.investmentScore.toFixed(1)}</Text>
                 <Text style={[styles.scoreOutOf, { color: colors.goldForeground }]}>/10</Text>
-              </View>
+              </NavyGradientSurface>
             </View>
             <Text style={styles.intelligenceCopy}>OG Landmark investment rating based on location, construction quality, amenities, and projected market growth.</Text>
             <Text style={styles.landSize}>{property.landSize}</Text>
-          </View>
+          </NavyGradientSurface>
         )}
 
         {property.listedDate && (
@@ -1113,9 +1115,9 @@ function PropertyDetailScreen() {
             <Pressable onPress={() => Linking.openURL(waUrl)} style={[styles.callButton, glassControlStyle(colors, 'secondary')]}>
               <WhatsAppLogo size={20} />
             </Pressable>
-            <Pressable onPress={() => Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`)} style={[styles.callButton, glassControlStyle(colors, 'action')]}>
+            <NavyGradientPressable onPress={() => Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`)} style={[styles.callButton, glassControlStyle(colors, 'action')]}>
               <Feather name="phone" size={17} color={colors.actionForeground} />
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         </View>
 
@@ -1144,14 +1146,14 @@ function PropertyDetailScreen() {
       </Pressable>
 
       {/* Schedule Visit — primary navy CTA */}
-      <Pressable
+      <NavyGradientPressable
         onPress={openBooking}
         style={({ pressed }) => [styles.fixedCallBtn, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.85 : 1 }]}
         accessibilityRole="button" accessibilityLabel="Schedule a site visit"
       >
         <Feather name="calendar" size={17} color="#FFFDF7" />
         <Text style={[styles.fixedCallTxt, { color: '#FFFDF7' }]}>Schedule Visit</Text>
-      </Pressable>
+      </NavyGradientPressable>
 
       {/* WhatsApp */}
       <Pressable

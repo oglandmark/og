@@ -19,6 +19,7 @@ import {
   DevLead, DevLeadSource, DEV_LEAD_SOURCES, newDevLeadId, saveDevLead,
 } from '@/lib/devLeadsStore';
 import { getDevProjects } from '@/lib/developerStore';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 export default function AddDevLeadScreen() {
   const colors  = useColors();
@@ -166,14 +167,14 @@ export default function AddDevLeadScreen() {
 
       {/* Save button */}
       <View style={[s.footer, { paddingBottom: botPad + 12, backgroundColor: colors.card, borderTopColor: colors.border }]}>
-        <Pressable
+        <NavyGradientPressable
           onPress={() => { void handleSave(); }}
           disabled={saving}
           style={({ pressed }) => [s.saveBtn, { ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.87 : 1 }]}
         >
           <Feather name="check" size={16} color={colors.primaryActionForeground} />
           <Text style={[s.saveBtnText, { color: colors.primaryActionForeground }]}>{saving ? 'Saving...' : tr('saveDevLeadBtn')}</Text>
-        </Pressable>
+        </NavyGradientPressable>
       </View>
     </KeyboardAvoidingView>
   );

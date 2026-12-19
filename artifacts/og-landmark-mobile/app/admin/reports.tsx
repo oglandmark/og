@@ -12,9 +12,11 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import { useColors } from '@/hooks/useColors';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
 import { glassControlStyle } from '@/components/glassControls';
 import { AdminReport, getAdminReports, updateAdminReport } from '@/lib/api';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 const FILTERS = ['All', 'Pending', 'Resolved', 'Dismissed'] as const;
 type ReportFilter = typeof FILTERS[number];
@@ -56,7 +58,7 @@ export default function AdminReportsScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <View style={[styles.header, { backgroundColor: colors.actionDeep, paddingTop: topInset + 12 }]}>
+      <NavyGradientSurface style={[styles.header, { backgroundColor: colors.actionDeep, paddingTop: topInset + 12 }]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Go back"
@@ -69,7 +71,7 @@ export default function AdminReportsScreen() {
         </Pressable>
         <Text style={[styles.headerTitle, { color: colors.primaryForeground }]}>Property Reports</Text>
         <View style={{ width: 24 }} />
-      </View>
+      </NavyGradientSurface>
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -137,7 +139,7 @@ export default function AdminReportsScreen() {
                 )}
                 {String(report.status).toLowerCase() === 'pending' && (
                   <View style={styles.actions}>
-                    <Pressable
+                    <NavyGradientPressable
                       accessibilityRole="button"
                       testID={`admin-report-resolve-${report.id}`}
                       onPress={() => { void resolveReport(report, 'Resolved'); }}
@@ -145,7 +147,7 @@ export default function AdminReportsScreen() {
                     >
                       <Feather name="check" size={15} color={colors.successForeground} />
                       <Text style={{ color: colors.successForeground, fontFamily: 'Inter_600SemiBold' }}>Resolve</Text>
-                    </Pressable>
+                    </NavyGradientPressable>
                     <Pressable
                       accessibilityRole="button"
                       testID={`admin-report-dismiss-${report.id}`}

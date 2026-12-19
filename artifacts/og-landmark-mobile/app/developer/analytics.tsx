@@ -20,6 +20,7 @@ import {
 } from '@/lib/devLeadsStore';
 import { getSiteVisits, SiteVisit } from '@/lib/siteVisitStore';
 import { getDevProjects, formatPKR, DeveloperProject } from '@/lib/developerStore';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 
 // ── Funnel bar component ──────────────────────────────────────────────────────
 function FunnelBar({
@@ -211,7 +212,7 @@ export default function AnalyticsScreen() {
             {/* ── Revenue potential ─────────────────────── */}
             {totalRevPot > 0 && (
               <AnimatedReveal delay={100}>
-                <View style={[an.revCard, { backgroundColor: colors.action, marginHorizontal: 20, marginBottom: 20 }]}>
+                <NavyGradientSurface style={[an.revCard, { backgroundColor: colors.action, marginHorizontal: 20, marginBottom: 20 }]}>
                   <View style={an.revRow}>
                     <Feather name="trending-up" size={20} color="#FFFDF799" />
                     <View style={{ flex: 1, marginLeft: 12 }}>
@@ -222,7 +223,7 @@ export default function AnalyticsScreen() {
                       <Text style={an.revBadgeText}>{projects.length} {projects.length === 1 ? 'project' : 'projects'}</Text>
                     </View>
                   </View>
-                </View>
+                </NavyGradientSurface>
               </AnimatedReveal>
             )}
 

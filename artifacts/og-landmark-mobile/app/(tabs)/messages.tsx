@@ -4,6 +4,7 @@ import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/compon
 import { Feather } from '@expo/vector-icons';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { useLanguage } from '@/context/LanguageContext';
 import { BrandMark } from '@/components/BrandMark';
 import { AnimatedReveal } from '@/components/AnimatedReveal';
@@ -12,6 +13,7 @@ import { glassControlStyle } from '@/components/glassControls';
 import { useTabBarScrollHandler } from '@/context/TabBarScrollContext';
 import { useAuth } from '@/context/AuthContext';
 import { getConversations, getMessages, sendMessage as sendMessageAPI, type ApiConversation, type ApiMessage } from '@/lib/api';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 type Message = { id: number; text: string; fromMe: boolean; time: string };
 type Conversation = {
@@ -168,9 +170,9 @@ export default function MessagesScreen() {
             <Pressable onPress={() => setActiveConv(null)} hitSlop={12} style={[styles.backBtn, glassControlStyle(colors, 'secondary')]} accessibilityRole="button" accessibilityLabel="Back to conversations">
             <Feather name="arrow-left" size={21} color={colors.foreground} />
           </Pressable>
-          <View style={[styles.chatAvatar, { backgroundColor: colors.action }]}>
+          <NavyGradientSurface style={[styles.chatAvatar, { backgroundColor: colors.action }]}>
             <Text style={styles.chatAvatarText}>{activeConv.name[0]}</Text>
-          </View>
+          </NavyGradientSurface>
           <View style={{ flex: 1 }}>
             <Text style={[styles.chatName, { color: colors.foreground, textAlign: rtl }]}>{activeConv.name}</Text>
             <Text style={[styles.chatStatus, { color: colors.mutedForeground }]} numberOfLines={1}>
@@ -211,9 +213,9 @@ export default function MessagesScreen() {
             ) : messagesError ? (
               <View style={styles.inlineState}>
                 <Text style={[styles.emptyDesc, { color: colors.mutedForeground }]}>{messagesError}</Text>
-                <Pressable onPress={() => void openConversation(activeConv)} style={[styles.retryButton, glassControlStyle(colors, 'action')]}>
+                <NavyGradientPressable onPress={() => void openConversation(activeConv)} style={[styles.retryButton, glassControlStyle(colors, 'action')]}>
                   <Text style={[styles.retryText, { color: colors.actionForeground }]}>Try again</Text>
-                </Pressable>
+                </NavyGradientPressable>
               </View>
             ) : (
               <View style={styles.inlineState}>
@@ -228,10 +230,10 @@ export default function MessagesScreen() {
                   <Text style={[styles.msgAvatarText, { color: colors.action }]}>{activeConv.name[0]}</Text>
                 </View>
               )}
-              <View style={[styles.bubble, m.fromMe ? { backgroundColor: colors.action } : { backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1 }]}>
+              <NavyGradientSurface style={[styles.bubble, m.fromMe ? { backgroundColor: colors.action } : { backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1 }]}>
                 <Text style={[styles.bubbleText, { color: m.fromMe ? colors.actionForeground : colors.foreground }]}>{m.text}</Text>
                 <Text style={[styles.bubbleTime, { color: m.fromMe ? colors.actionForeground : colors.mutedForeground }]}>{m.time}</Text>
-              </View>
+              </NavyGradientSurface>
             </View>
           )}
         />
@@ -242,9 +244,9 @@ export default function MessagesScreen() {
             textAlign={rtl}
             style={[styles.msgInput, { backgroundColor: colors.background, borderColor: colors.border, color: colors.foreground }]}
              onSubmitEditing={() => void sendMessage()} returnKeyType="send" editable={!sending} />
-   <Pressable onPress={() => void sendMessage()} disabled={sending || !inputText.trim()} accessibilityRole="button" accessibilityLabel="Send message" style={[styles.sendBtn, { ...glassControlStyle(colors, 'action'), opacity: inputText.trim() && !sending ? 1 : 0.5 }]}>
+   <NavyGradientPressable onPress={() => void sendMessage()} disabled={sending || !inputText.trim()} accessibilityRole="button" accessibilityLabel="Send message" style={[styles.sendBtn, { ...glassControlStyle(colors, 'action'), opacity: inputText.trim() && !sending ? 1 : 0.5 }]}>
             <Feather name={isRTL ? 'arrow-left' : 'send'} size={17} color={colors.actionForeground} />
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       </KeyboardAvoidingView>
     );
@@ -289,17 +291,17 @@ export default function MessagesScreen() {
             <Feather name="alert-circle" size={48} color={colors.border} />
             <Text style={[styles.emptyTitle, { color: colors.foreground }]}>Unable to load conversations</Text>
             <Text style={[styles.emptyDesc, { color: colors.mutedForeground }]}>{error}</Text>
-            <Pressable onPress={() => void loadConversations()} style={[styles.retryButton, glassControlStyle(colors, 'action')]}>
+            <NavyGradientPressable onPress={() => void loadConversations()} style={[styles.retryButton, glassControlStyle(colors, 'action')]}>
               <Text style={[styles.retryText, { color: colors.actionForeground }]}>Try again</Text>
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         ) : conversations.map((conv, i) => (
           <AnimatedReveal key={conv.id} delay={80 + i * 55}>
             <Pressable onPress={() => openConversation(conv)}
               style={({ pressed }) => [styles.convItem, { borderBottomColor: colors.border, opacity: pressed ? 0.78 : 1 }]}>
-              <View style={[styles.convAvatar, { backgroundColor: colors.action }]}>
+              <NavyGradientSurface style={[styles.convAvatar, { backgroundColor: colors.action }]}>
                 <Text style={styles.convAvatarText}>{conv.name[0]}</Text>
-              </View>
+              </NavyGradientSurface>
               <View style={styles.convCopy}>
                 <View style={[styles.convTopRow, isRTL && { flexDirection: 'row-reverse' }]}>
                   <Text style={[styles.convName, { color: colors.foreground }]}>{conv.name}</Text>
@@ -308,9 +310,9 @@ export default function MessagesScreen() {
                 <View style={[styles.convBottomRow, isRTL && { flexDirection: 'row-reverse' }]}>
                   <Text style={[styles.convPreview, { color: colors.mutedForeground, textAlign: rtl }]} numberOfLines={1}>{conv.preview}</Text>
                   {conv.unread > 0 && (
-                    <View style={[styles.unreadBadge, { backgroundColor: colors.action }]}>
+                    <NavyGradientSurface style={[styles.unreadBadge, { backgroundColor: colors.action }]}>
                       <Text style={[styles.unreadText, { color: colors.actionForeground }]}>{conv.unread}</Text>
-                    </View>
+                    </NavyGradientSurface>
                   )}
                 </View>
               </View>

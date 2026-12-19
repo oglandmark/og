@@ -14,6 +14,7 @@ import { glassControlStyle } from '@/components/glassControls';
 import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import { Feather } from '@expo/vector-icons';
 import { reloadAppAsync } from 'expo';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 export type ErrorFallbackProps = {
   error: Error;
@@ -78,7 +79,7 @@ export function ErrorFallback({ error, resetError }: ErrorFallbackProps) {
           Please reload the app to continue.
         </Text>
 
-        <Pressable
+        <NavyGradientPressable
           onPress={handleRestart}
           style={({ pressed }) => [
             styles.button,
@@ -94,7 +95,7 @@ export function ErrorFallback({ error, resetError }: ErrorFallbackProps) {
           >
             Try Again
           </Text>
-        </Pressable>
+        </NavyGradientPressable>
       </View>
 
       {__DEV__ ? (

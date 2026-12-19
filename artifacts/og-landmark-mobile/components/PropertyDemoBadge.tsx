@@ -2,6 +2,7 @@ import React from 'react';
 import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import { useColors } from '@/hooks/useColors';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 
 export function PropertyDemoBadge({
   visible = true,
@@ -17,7 +18,7 @@ export function PropertyDemoBadge({
   if (!visible) return null;
 
   return (
-    <View
+    <NavyGradientSurface
       pointerEvents="none"
       style={[
         styles.badge,
@@ -29,11 +30,11 @@ export function PropertyDemoBadge({
         style,
       ]}
     >
-      <View style={[styles.dot, { backgroundColor: colors.gold }]} />
+      <NavyGradientSurface style={[styles.dot, { backgroundColor: colors.gold }]} />
       <Text style={[styles.text, compact && styles.compactText, { color: colors.primaryForeground }]}>
         DEMO
       </Text>
-    </View>
+    </NavyGradientSurface>
   );
 }
 

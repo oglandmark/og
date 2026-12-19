@@ -12,6 +12,7 @@ import {
   MAP_AREA_RANGE_STEPS,
   normalizeMapAreaRange,
 } from '@/components/mapRadius';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 export {
   formatMapAreaRange,
@@ -135,7 +136,7 @@ export function MapAreaRange({ value, onChange, onChangeEnd, onApply, resultCoun
           </Text>
         </View>
         {onApply && (
-          <Pressable
+          <NavyGradientPressable
             onPress={onApply}
             accessibilityRole="button"
             accessibilityLabel={`Show ${resultCount} properties from this area in Explore`}
@@ -149,7 +150,7 @@ export function MapAreaRange({ value, onChange, onChangeEnd, onApply, resultCoun
               Show {resultCount} properties in Explore
             </Text>
             <Feather name="arrow-right" size={14} color={colors.actionForeground} />
-          </Pressable>
+          </NavyGradientPressable>
         )}
     </View>
   );

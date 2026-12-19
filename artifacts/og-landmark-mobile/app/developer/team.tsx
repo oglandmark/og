@@ -23,6 +23,8 @@ import {
   getTeamMembers, saveTeamMember, toggleMemberActive, deleteTeamMember,
 } from '@/lib/teamStore';
 import { getDevLeads } from '@/lib/devLeadsStore';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 export default function TeamScreen() {
   const colors = useColors();
@@ -138,7 +140,7 @@ export default function TeamScreen() {
               <Text style={[tm.eyebrow, { color: colors.action }]}>DEVELOPER PORTAL</Text>
               <Text style={[tm.title, { color: colors.foreground }]}>{tr('teamTitle')}</Text>
             </View>
-            <Pressable
+            <NavyGradientPressable
               onPress={() => { setShowForm(!showForm); resetForm(); }}
               style={[tm.addBtn, glassControlStyle(colors, showForm ? 'secondary' : 'gold')]}
             >
@@ -146,7 +148,7 @@ export default function TeamScreen() {
               <Text style={[tm.addBtnText, { color: showForm ? colors.foreground : colors.primaryActionForeground }]}>
                 {showForm ? 'Cancel' : tr('addTeamMemberBtn')}
               </Text>
-            </Pressable>
+            </NavyGradientPressable>
           </View>
           <Text style={[tm.subtitle, { color: colors.mutedForeground, paddingHorizontal: 20, marginTop: 4, marginBottom: 16 }]}>
             {tr('teamSubtitle')}
@@ -155,7 +157,7 @@ export default function TeamScreen() {
 
         {/* ── Stats banner ──────────────────────────────── */}
         <AnimatedReveal delay={40}>
-          <View style={[tm.banner, { backgroundColor: colors.action, marginHorizontal: 20 }]}>
+          <NavyGradientSurface style={[tm.banner, { backgroundColor: colors.action, marginHorizontal: 20 }]}>
             {[
               { label: 'Total Members',       value: members.length },
               { label: tr('teamActiveLabel'), value: activeCount },
@@ -166,7 +168,7 @@ export default function TeamScreen() {
                 <Text style={tm.bannerLabel}>{s.label}</Text>
               </View>
             ))}
-          </View>
+          </NavyGradientSurface>
         </AnimatedReveal>
 
         {/* ── Add member form ───────────────────────────── */}
@@ -207,11 +209,11 @@ export default function TeamScreen() {
                 </View>
               </View>
 
-              <Pressable onPress={() => { void handleSave(); }} disabled={saving}
+              <NavyGradientPressable onPress={() => { void handleSave(); }} disabled={saving}
                 style={[tm.saveBtn, glassControlStyle(colors, 'gold')]}>
                 <Feather name="check" size={15} color={colors.primaryActionForeground} />
                 <Text style={[tm.saveBtnText, { color: colors.primaryActionForeground }]}>{saving ? 'Saving...' : tr('saveTeamMemberBtn')}</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           </AnimatedReveal>
         )}
@@ -226,10 +228,10 @@ export default function TeamScreen() {
                 </View>
                 <Text style={[tm.emptyTitle, { color: colors.foreground }]}>{tr('noTeamYet')}</Text>
                 <Text style={[tm.emptyDesc, { color: colors.mutedForeground }]}>{tr('noTeamDesc')}</Text>
-                <Pressable onPress={() => setShowForm(true)} style={[tm.emptyBtn, glassControlStyle(colors, 'gold')]}>
+                <NavyGradientPressable onPress={() => setShowForm(true)} style={[tm.emptyBtn, glassControlStyle(colors, 'gold')]}>
                   <Feather name="user-plus" size={14} color={colors.primaryActionForeground} />
                   <Text style={[tm.emptyBtnText, { color: colors.primaryActionForeground }]}>{tr('addTeamMemberBtn')}</Text>
-                </Pressable>
+                </NavyGradientPressable>
               </View>
             </AnimatedReveal>
           ) : (
@@ -241,9 +243,9 @@ export default function TeamScreen() {
                   <View style={[tm.memberCard, { backgroundColor: colors.card, borderColor: m.active ? colors.border : colors.border + '55', opacity: m.active ? 1 : 0.65 }]}>
                     <View style={tm.memberTop}>
                       {/* Avatar */}
-                      <View style={[tm.avatar, { backgroundColor: colors.action }]}>
+                      <NavyGradientSurface style={[tm.avatar, { backgroundColor: colors.action }]}>
                         <Text style={tm.avatarText}>{m.name[0]}</Text>
-                      </View>
+                      </NavyGradientSurface>
                       <View style={{ flex: 1 }}>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                           <Text style={[tm.memberName, { color: colors.foreground }]}>{m.name}</Text>
@@ -260,10 +262,10 @@ export default function TeamScreen() {
                         {m.email ? <Text style={[tm.memberEmail, { color: colors.mutedForeground }]}>{m.email}</Text> : null}
                       </View>
                       {/* Leads count badge */}
-                      <View style={[tm.leadsBadge, { backgroundColor: colors.action + '18' }]}>
+                      <NavyGradientSurface style={[tm.leadsBadge, { backgroundColor: colors.action + '18' }]}>
                         <Text style={[tm.leadsCount, { color: colors.action }]}>{leadsCount}</Text>
                         <Text style={[tm.leadsLabel, { color: colors.mutedForeground }]}>{tr('assignedLeadsLabel')}</Text>
-                      </View>
+                      </NavyGradientSurface>
                     </View>
 
                     {/* Actions */}
@@ -275,11 +277,11 @@ export default function TeamScreen() {
                           {m.active ? tr('teamInactiveLabel') : tr('teamActiveLabel')}
                         </Text>
                       </Pressable>
-                      <Pressable onPress={() => handleDelete(m.id, m.name)}
+                      <NavyGradientPressable onPress={() => handleDelete(m.id, m.name)}
                         style={[tm.memberActionBtn, glassControlStyle(colors, 'destructive')]}>
                         <Feather name="user-x" size={13} color={colors.destructiveForeground} />
                         <Text style={[tm.memberActionText, { color: colors.destructiveForeground }]}>Remove</Text>
-                      </Pressable>
+                      </NavyGradientPressable>
                     </View>
                   </View>
                 </AnimatedReveal>

@@ -28,6 +28,8 @@ import {
   publicWhatsAppUrl,
 } from '@/lib/publicContact';
 import { glassControlStyle } from '@/components/glassControls';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 type PropertyCardProps = {
   property: Property;
@@ -86,7 +88,7 @@ function PropertyCardInner({
   }, [toggleSaved, property.id]);
 
   const renderFeaturedBadge = (inline = false) => property.featured ? (
-    <View
+    <NavyGradientSurface
       style={[
         styles.featuredBadge,
         inline && styles.featuredBadgeInline,
@@ -102,11 +104,11 @@ function PropertyCardInner({
       />
       <Feather name="star" size={8} color={colors.goldForeground} />
       <Text style={[styles.featuredText, { color: colors.goldForeground }]}>FEATURED</Text>
-    </View>
+    </NavyGradientSurface>
   ) : null;
 
   const renderVideoVisitButton = (inFeaturedRow = false) => hasVideo ? (
-    <Pressable
+    <NavyGradientPressable
       onPress={(event) => {
         event.stopPropagation();
         setVideoVisible(true);
@@ -133,7 +135,7 @@ function PropertyCardInner({
         end={{ x: 1, y: 1 }}
         style={StyleSheet.absoluteFill}
       />
-      <View
+      <NavyGradientSurface
         pointerEvents="none"
         style={[
           styles.videoTourIcon,
@@ -142,9 +144,9 @@ function PropertyCardInner({
         ]}
       >
         <Feather name="play" size={compact ? 9 : 10} color={colors.goldForeground} />
-      </View>
+      </NavyGradientSurface>
       <Text style={[styles.videoTourText, compact && styles.compactVideoTourText, { color: colors.actionForeground }]}>Video visit</Text>
-    </Pressable>
+    </NavyGradientPressable>
   ) : null;
 
   return (
@@ -176,16 +178,20 @@ function PropertyCardInner({
               : `Open property images for ${property.title}`}
             testID={`property-image-${property.id}`}
           >
+            <NavyGradientSurface
+              pointerEvents="none"
+              style={[styles.image, { backgroundColor: colors.actionDeep }]}
+            />
             <ExpoImage
               source={toExpoImageSource(images[activeImage] ?? images[0])}
-              style={[styles.image, { backgroundColor: colors.actionDeep }]}
+              style={[styles.image, { backgroundColor: 'transparent' }]}
               contentFit="cover"
               cachePolicy="memory-disk"
             />
           </Pressable>
           {images.length > 1 && showGalleryArrows && (
             <>
-              <Pressable
+              <NavyGradientPressable
                 onPress={(event) => {
                   event.stopPropagation();
                   setActiveImage((current) => (current - 1 + images.length) % images.length);
@@ -195,8 +201,8 @@ function PropertyCardInner({
                 accessibilityLabel="Previous property image"
               >
                 <Feather name="chevron-left" size={17} color={colors.actionForeground} />
-              </Pressable>
-              <Pressable
+              </NavyGradientPressable>
+              <NavyGradientPressable
                 onPress={(event) => {
                   event.stopPropagation();
                   setActiveImage((current) => (current + 1) % images.length);
@@ -206,22 +212,27 @@ function PropertyCardInner({
                 accessibilityLabel="Next property image"
               >
                 <Feather name="chevron-right" size={17} color={colors.actionForeground} />
-              </Pressable>
+              </NavyGradientPressable>
             </>
           )}
           {images.length > 1 && (
-            <View pointerEvents="none" style={[
+            <NavyGradientSurface pointerEvents="none" style={[
               styles.imageCounter,
               videoVisitPlacement === 'featured-row' && styles.imageCounterAboveActions,
               { backgroundColor: colors.actionGlassStrong },
             ]}>
               <Feather name="image" size={10} color={colors.actionForeground} />
               <Text style={[styles.imageCounterText, { color: colors.actionForeground }]}>{activeImage + 1}/{images.length}</Text>
-            </View>
+            </NavyGradientSurface>
           )}
           <LinearGradient
             pointerEvents="none"
-            colors={[colors.actionDeep + '00', colors.actionDeep + '66']}
+            colors={[
+              colors.splashGradientTop + '00',
+              colors.splashGradientMid + '33',
+              colors.splashGradientBottom + '66',
+            ]}
+            locations={[0, 0.44, 1]}
             start={{ x: 0.5, y: 0 }}
             end={{ x: 0.5, y: 1 }}
             style={styles.imageShade}
@@ -241,7 +252,7 @@ function PropertyCardInner({
           {/* Action buttons */}
           <View style={[styles.cardActions, compact && styles.compactCardActions]}>
             {videoVisitPlacement === 'top' && renderVideoVisitButton()}
-            <Pressable
+            <NavyGradientPressable
               onPress={handleShare}
               style={({ pressed }) => [
                 styles.circleAction,
@@ -254,8 +265,8 @@ function PropertyCardInner({
               testID={`share-property-${property.id}`}
             >
               <Feather name="share-2" size={16} color={colors.actionForeground} />
-            </Pressable>
-            <Pressable
+            </NavyGradientPressable>
+            <NavyGradientPressable
               onPress={handleSave}
               style={({ pressed }) => [
                 styles.circleAction,
@@ -275,7 +286,7 @@ function PropertyCardInner({
                 size={17}
                 color={saved ? colors.goldForeground : colors.splashGold}
               />
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         </View>
 
@@ -337,7 +348,7 @@ function PropertyCardInner({
           <Text style={[ctaStyles.smsTxt, { color: colors.foreground }]}>SMS</Text>
         </Pressable>
 
-        <Pressable
+        <NavyGradientPressable
           onPress={(e) => { e.stopPropagation(); void Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`); }}
           style={({ pressed }) => [ctaStyles.callBtn, compact && ctaStyles.compactButton, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.82 : 1 }]}
           hitSlop={6}
@@ -346,7 +357,7 @@ function PropertyCardInner({
         >
           <Feather name="phone" size={14} color={colors.actionForeground} />
           <Text style={[ctaStyles.callTxt, { color: colors.actionForeground }]}>Call</Text>
-        </Pressable>
+        </NavyGradientPressable>
 
         <Pressable
           onPress={(e) => { e.stopPropagation(); void Linking.openURL(publicWhatsAppUrl(`I am interested in ${property.title}`)); }}

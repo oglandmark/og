@@ -18,6 +18,8 @@ import {
   type AppNotification,
   type NotificationCategory,
 } from '@/lib/api';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 const filters: Array<{ key: NotificationCategory | 'all'; label: string }> = [
   { key: 'all', label: 'All' },
@@ -170,7 +172,7 @@ export default function NotificationsScreen() {
           <Text style={[styles.centerText, { color: colors.mutedForeground }]}>
             Sign in to see your property alerts, project updates and important announcements.
           </Text>
-          <Pressable
+          <NavyGradientPressable
             accessibilityRole="button"
             accessibilityLabel="Sign in to view your notifications"
             testID="notification-sign-in"
@@ -179,7 +181,7 @@ export default function NotificationsScreen() {
           >
             <Feather name="log-in" size={16} color={colors.actionForeground} />
             <Text style={[styles.signInText, { color: colors.actionForeground }]}>Sign in</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       ) : loading ? (
         <View style={styles.center}>
@@ -216,15 +218,15 @@ export default function NotificationsScreen() {
                 { backgroundColor: item.isRead || item.read ? colors.card : colors.secondary, borderColor: colors.border, opacity: pressed ? 0.82 : 1 },
               ]}
             >
-              <View style={[styles.cardIcon, { backgroundColor: colors.action + '18' }]}>
+              <NavyGradientSurface style={[styles.cardIcon, { backgroundColor: colors.action + '18' }]}>
                 <Feather name={notificationIcon(item)} size={18} color={colors.action} />
-              </View>
+              </NavyGradientSurface>
               <View style={styles.cardBody}>
                 <View style={styles.cardHeading}>
                   <Text style={[styles.cardTitle, { color: colors.foreground, fontFamily: item.isRead || item.read ? 'Inter_500Medium' : 'Inter_700Bold' }]} numberOfLines={2}>
                     {item.title}
                   </Text>
-                  {!item.isRead && !item.read ? <View style={[styles.dot, { backgroundColor: colors.action }]} /> : null}
+                  {!item.isRead && !item.read ? <NavyGradientSurface style={[styles.dot, { backgroundColor: colors.action }]} /> : null}
                 </View>
                 <Text style={[styles.cardMessage, { color: colors.mutedForeground }]} numberOfLines={3}>{item.body || item.message}</Text>
                 <View style={styles.cardFooter}>

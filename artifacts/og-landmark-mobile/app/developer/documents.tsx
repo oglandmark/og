@@ -23,6 +23,7 @@ import {
   getDocuments, saveDocument, deleteDocument,
 } from '@/lib/documentStore';
 import { getDevProjects } from '@/lib/developerStore';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 export default function DocumentsScreen() {
   const colors = useColors();
@@ -145,7 +146,7 @@ export default function DocumentsScreen() {
               <Text style={[dc.eyebrow, { color: colors.action }]}>DEVELOPER PORTAL</Text>
               <Text style={[dc.title, { color: colors.foreground }]}>{tr('documentsTitle')}</Text>
             </View>
-            <Pressable
+            <NavyGradientPressable
               onPress={() => { setShowForm(!showForm); resetForm(); }}
               style={[dc.addBtn, glassControlStyle(colors, showForm ? 'secondary' : 'gold')]}
             >
@@ -153,7 +154,7 @@ export default function DocumentsScreen() {
               <Text style={[dc.addBtnText, { color: showForm ? colors.foreground : colors.primaryActionForeground }]}>
                 {showForm ? 'Cancel' : tr('addDocumentBtn')}
               </Text>
-            </Pressable>
+            </NavyGradientPressable>
           </View>
           <Text style={[dc.subtitle, { color: colors.mutedForeground, paddingHorizontal: 20, marginTop: 4, marginBottom: 16 }]}>
             {tr('documentsSubtitle')} · {docs.length} {docs.length === 1 ? 'document' : 'documents'}
@@ -230,18 +231,18 @@ export default function DocumentsScreen() {
                       <Text style={[dc.previewName, { color: colors.foreground }]} numberOfLines={2}>{docFileName}</Text>
                       <Text style={[dc.previewOk, { color: colors.action }]}>✓ File selected</Text>
                     </View>
-                    <Pressable onPress={() => { setDocUri(''); setDocFileName(''); }} hitSlop={8} style={glassControlStyle(colors, 'destructive')}>
+                    <NavyGradientPressable onPress={() => { setDocUri(''); setDocFileName(''); }} hitSlop={8} style={glassControlStyle(colors, 'destructive')}>
                       <Feather name="x" size={16} color={colors.mutedForeground} />
-                    </Pressable>
+                    </NavyGradientPressable>
                   </View>
                 ) : null}
               </View>
 
-              <Pressable onPress={() => { void handleUpload(); }} disabled={saving}
+              <NavyGradientPressable onPress={() => { void handleUpload(); }} disabled={saving}
                 style={[dc.saveBtn, glassControlStyle(colors, 'gold')]}>
                 <Feather name="upload" size={15} color={colors.primaryActionForeground} />
                 <Text style={[dc.saveBtnText, { color: colors.primaryActionForeground }]}>{saving ? 'Uploading...' : 'Upload Document'}</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           </AnimatedReveal>
         )}
@@ -255,10 +256,10 @@ export default function DocumentsScreen() {
               </View>
               <Text style={[dc.emptyTitle, { color: colors.foreground }]}>{tr('noDocumentsYet')}</Text>
               <Text style={[dc.emptyDesc, { color: colors.mutedForeground }]}>{tr('noDocumentsDesc')}</Text>
-              <Pressable onPress={() => setShowForm(true)} style={[dc.emptyBtn, glassControlStyle(colors, 'gold')]}>
+              <NavyGradientPressable onPress={() => setShowForm(true)} style={[dc.emptyBtn, glassControlStyle(colors, 'gold')]}>
                 <Feather name="upload" size={14} color={colors.primaryActionForeground} />
                 <Text style={[dc.emptyBtnText, { color: colors.primaryActionForeground }]}>{tr('addDocumentBtn')}</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           </AnimatedReveal>
         ) : (
@@ -304,9 +305,9 @@ export default function DocumentsScreen() {
                           </View>
 
                           {/* Delete */}
-                          <Pressable onPress={() => handleDelete(doc.id, doc.title)} hitSlop={10} style={[dc.deleteBtn, glassControlStyle(colors, 'destructive')]}>
+                          <NavyGradientPressable onPress={() => handleDelete(doc.id, doc.title)} hitSlop={10} style={[dc.deleteBtn, glassControlStyle(colors, 'destructive')]}>
                             <Feather name="trash-2" size={14} color={colors.destructiveForeground} />
-                          </Pressable>
+                          </NavyGradientPressable>
                         </View>
                       ))}
                     </View>

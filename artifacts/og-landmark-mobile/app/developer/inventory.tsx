@@ -24,6 +24,8 @@ import {
   BLOCK_DEV_STATUSES, BlockDevelopmentStatus,
 } from '@/lib/inventoryStore';
 import { formatPKR } from '@/lib/developerStore';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ── Pill chip ─────────────────────────────────────────────────────────────────
 function Chip({ label, value, color, bg }: { label: string; value: string | number; color: string; bg: string }) {
@@ -72,7 +74,7 @@ function AddBlockModal({
   };
 
   return (
-    <View style={[modal.overlay]}>
+    <NavyGradientSurface style={[modal.overlay]}>
       <View style={[modal.box, { backgroundColor: colors.card, borderColor: colors.border }]}>
         <Text style={[modal.title, { color: colors.foreground }]}>Add Block / Phase</Text>
         <Text style={[modal.sub, { color: colors.mutedForeground }]}>e.g. "Block A", "Phase 1", "Tower 1"</Text>
@@ -99,13 +101,13 @@ function AddBlockModal({
           <Pressable onPress={onCancel} style={[modal.cancelBtn, glassControlStyle(colors, 'secondary')]}>
             <Text style={[modal.cancelText, { color: colors.foreground }]}>Cancel</Text>
           </Pressable>
-          <Pressable onPress={() => { void handleSave(); }} disabled={saving}
+          <NavyGradientPressable onPress={() => { void handleSave(); }} disabled={saving}
             style={[modal.saveBtn, { ...glassControlStyle(colors, 'gold'), opacity: saving ? 0.6 : 1 }]}>
             <Text style={[modal.saveText, { color: colors.primaryActionForeground }]}>{saving ? 'Saving...' : 'Add Block'}</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       </View>
-    </View>
+    </NavyGradientSurface>
   );
 }
 
@@ -154,14 +156,14 @@ function UnitRow({
         </Text>
         <View style={row.badges}>
           {unit.isCorner && (
-            <View style={[row.badge, { backgroundColor: colors.action + '15' }]}>
+            <NavyGradientSurface style={[row.badge, { backgroundColor: colors.action + '15' }]}>
               <Text style={[row.badgeText, { color: colors.action }]}>Corner</Text>
-            </View>
+            </NavyGradientSurface>
           )}
           {unit.isParkFacing && (
-            <View style={[row.badge, { backgroundColor: colors.selectionBackground }]}>
+            <NavyGradientSurface style={[row.badge, { backgroundColor: colors.selectionBackground }]}>
               <Text style={[row.badgeText, { color: colors.primary }]}>Park Facing</Text>
-            </View>
+            </NavyGradientSurface>
           )}
           {unit.facing && (
             <View style={[row.badge, { backgroundColor: colors.secondary }]}>
@@ -178,9 +180,9 @@ function UnitRow({
           <Pressable onPress={onEdit} hitSlop={8} style={[row.iconBtn, glassControlStyle(colors, 'secondary')]}>
             <Feather name="edit-2" size={13} color={colors.action} />
           </Pressable>
-          <Pressable onPress={onDelete} hitSlop={8} style={[row.iconBtn, glassControlStyle(colors, 'destructive')]}>
+          <NavyGradientPressable onPress={onDelete} hitSlop={8} style={[row.iconBtn, glassControlStyle(colors, 'destructive')]}>
             <Feather name="trash-2" size={13} color={colors.destructive} />
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       </View>
     </View>
@@ -209,9 +211,9 @@ function BlockSection({
     <View style={[blk.wrap, { backgroundColor: colors.card, borderColor: colors.border }]}>
       {/* Block header */}
       <Pressable onPress={() => setCollapsed(!collapsed)} style={[blk.header, glassControlStyle(colors, 'secondary')]}>
-        <View style={[blk.icon, { backgroundColor: colors.action + '18' }]}>
+        <NavyGradientSurface style={[blk.icon, { backgroundColor: colors.action + '18' }]}>
           <Feather name="layers" size={16} color={colors.action} />
-        </View>
+        </NavyGradientSurface>
         <View style={{ flex: 1 }}>
           <Text style={[blk.name, { color: colors.foreground }]}>{block.name}</Text>
           <Text style={[blk.meta, { color: colors.mutedForeground }]}>
@@ -219,7 +221,7 @@ function BlockSection({
           </Text>
         </View>
         <View style={blk.headerRight}>
-          <Pressable
+          <NavyGradientPressable
             onPress={() => router.push({
               pathname: '/developer/add-unit' as Parameters<typeof router.push>[0],
               params: { projectId, blockId: block.id, blockName: block.name },
@@ -228,8 +230,8 @@ function BlockSection({
           >
             <Feather name="plus" size={13} color={colors.primaryActionForeground} />
             <Text style={[blk.addText, { color: colors.primaryActionForeground }]}>Add Unit</Text>
-          </Pressable>
-          <Pressable
+          </NavyGradientPressable>
+          <NavyGradientPressable
             onPress={() => Alert.alert(block.name, '', [
               { text: 'Delete Block', style: 'destructive', onPress: onDeleteBlock },
               { text: 'Cancel', style: 'cancel' },
@@ -238,7 +240,7 @@ function BlockSection({
             style={[blk.menuBtn, glassControlStyle(colors, 'destructive')]}
           >
             <Feather name="trash-2" size={13} color={colors.destructive} />
-          </Pressable>
+          </NavyGradientPressable>
           <Pressable onPress={() => setCollapsed(!collapsed)} hitSlop={8} style={glassControlStyle(colors, 'secondary')}>
             <Feather name={collapsed ? 'chevron-down' : 'chevron-up'} size={16} color={colors.mutedForeground} />
           </Pressable>
@@ -356,13 +358,13 @@ export default function InventoryScreen() {
           <Text style={[sc.eyebrow, { color: colors.action }]}>INVENTORY</Text>
           <Text style={[sc.title, { color: colors.foreground }]} numberOfLines={1}>{projectName ?? 'Project'}</Text>
         </View>
-        <Pressable
+        <NavyGradientPressable
           onPress={() => setShowAddBlock(true)}
           style={[sc.addBlockBtn, glassControlStyle(colors, 'gold')]}
         >
           <Feather name="plus" size={15} color={colors.primaryActionForeground} />
           <Text style={[sc.addBlockText, { color: colors.primaryActionForeground }]}>Add Block</Text>
-        </Pressable>
+        </NavyGradientPressable>
       </View>
 
       <ScrollView

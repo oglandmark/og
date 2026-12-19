@@ -15,6 +15,7 @@ import { useColors } from '@/hooks/useColors';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
 import { glassControlStyle } from '@/components/glassControls';
 import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import brandColors from '@/constants/colors';
 import {
   getAdminStats, AdminStats,
@@ -22,6 +23,7 @@ import {
   getAdminProperties, ApiProperty,
   approveProperty, rejectProperty, deleteAdminProperty,
 } from '@/lib/api';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 export default function AdminDashboard() {
   const { user, logout } = useAuth();
@@ -122,7 +124,7 @@ export default function AdminDashboard() {
   return (
     <View style={[s.root, { backgroundColor: colors.background }]}>
       {/* Header */}
-      <View style={[s.header, { backgroundColor: colors.actionDeep, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
+      <NavyGradientSurface style={[s.header, { backgroundColor: colors.actionDeep, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
         <View>
           <Text style={s.greeting}>Admin Panel</Text>
           <Text style={s.adminName}>{user?.name ?? 'Administrator'}</Text>
@@ -130,7 +132,7 @@ export default function AdminDashboard() {
         <Pressable onPress={handleLogout} style={[s.logoutBtn, glassControlStyle(colors, 'secondary')]} hitSlop={8} accessibilityRole="button" accessibilityLabel="Log out of admin panel">
           <Feather name="log-out" size={18} color="#FFFDF7" />
         </Pressable>
-      </View>
+      </NavyGradientSurface>
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -171,14 +173,14 @@ export default function AdminDashboard() {
             <Text style={[s.sectionTitle, { color: colors.foreground }]}>Manage</Text>
             <View style={s.navRow}>
               {navItems.map((n) => (
-                <Pressable
+                <NavyGradientPressable
                   key={n.label}
                   style={({ pressed }) => [s.navCard, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.85 : 1 }]}
                   onPress={() => router.push(n.route as any)}
                 >
                   <Feather name={n.icon} size={22} color={colors.actionForeground} />
                   <Text style={s.navLabel}>{n.label}</Text>
-                </Pressable>
+                </NavyGradientPressable>
               ))}
             </View>
 
@@ -199,22 +201,22 @@ export default function AdminDashboard() {
                       </Text>
                     </View>
                     <View style={s.pendingActions}>
-                      <Pressable
+                      <NavyGradientPressable
                         style={[s.approveBtn, glassControlStyle(colors, 'success')]}
                         onPress={() => handleApprove(p)}
                         accessibilityRole="button"
                         accessibilityLabel={`Approve ${p.title}`}
                       >
                         <Feather name="check" size={14} color="#FFFDF7" />
-                      </Pressable>
-                      <Pressable
+                      </NavyGradientPressable>
+                      <NavyGradientPressable
                         style={[s.approveBtn, glassControlStyle(colors, 'destructive')]}
                         onPress={() => beginReject(p)}
                         accessibilityRole="button"
                         accessibilityLabel={`Reject ${p.title}`}
                       >
                         <Feather name="x" size={14} color="#FFFDF7" />
-                      </Pressable>
+                      </NavyGradientPressable>
                     </View>
                   </View>
                 ))}
@@ -260,14 +262,14 @@ export default function AdminDashboard() {
               >
                 <Text style={[s.modalCancelText, { color: colors.foreground }]}>Cancel</Text>
               </Pressable>
-              <Pressable
+              <NavyGradientPressable
                 onPress={submitReject}
                 disabled={rejecting}
                  style={[s.modalReject, { ...glassControlStyle(colors, 'destructive'), opacity: rejecting ? 0.6 : 1 }]}
               >
                 {rejecting ? <ActivityIndicator size="small" color="#FFFDF7" /> : <Feather name="x" size={15} color="#FFFDF7" />}
                 <Text style={s.modalRejectText}>{rejecting ? 'Rejecting…' : 'Reject Listing'}</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           </PopupGlassSurface>
         </View>

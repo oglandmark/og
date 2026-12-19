@@ -37,6 +37,8 @@ import {
   registerPushTokenForUser,
   type NotificationPermissionState,
 } from '@/lib/pushNotifications';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ── Role helpers ───────────────────────────────────────────────────────────────
 
@@ -143,11 +145,11 @@ function InquiriesModal({
             <Text style={[im.emptyDesc, { color: colors.mutedForeground }]}>
               When you tap "Arrange a viewing" on a property, your inquiry will appear here.
             </Text>
-            <Pressable onPress={() => { onClose(); router.push('/explore'); }}
+            <NavyGradientPressable onPress={() => { onClose(); router.push('/explore'); }}
               style={[im.exploreBtn, glassControlStyle(colors, 'action')]}>
               <Text style={[im.exploreBtnText, { color: colors.actionForeground }]}>Browse Properties</Text>
               <Feather name="arrow-right" size={14} color={colors.actionForeground} />
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         ) : inquiries.map((inq) => {
           const isExpanded = expanded === inq.id;
@@ -157,9 +159,9 @@ function InquiriesModal({
               style={[im.card, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
               {/* Header row */}
               <View style={im.cardTop}>
-                <View style={[im.propIcon, { backgroundColor: colors.action + '18' }]}>
+                <NavyGradientSurface style={[im.propIcon, { backgroundColor: colors.action + '18' }]}>
                   <Feather name={inq.propertyType === 'Plot' ? 'map-pin' : inq.propertyType === 'Agriculture Land' ? 'map' : 'home'} size={16} color={colors.action} />
-                </View>
+                </NavyGradientSurface>
                 <View style={im.cardInfo}>
                   <Text style={[im.propTitle, { color: colors.foreground }]} numberOfLines={1}>{inq.propertyTitle}</Text>
                   <Text style={[im.propMeta, { color: colors.mutedForeground }]}>
@@ -180,35 +182,35 @@ function InquiriesModal({
                 <View style={[im.expandedContent, { borderTopColor: colors.border }]}>
                   {/* Your message */}
                   <Text style={[im.msgLabel, { color: colors.mutedForeground }]}>YOUR INQUIRY</Text>
-                  <View style={[im.msgBubble, { backgroundColor: colors.action + '12', borderColor: colors.action + '22' }]}>
+                  <NavyGradientSurface style={[im.msgBubble, { backgroundColor: colors.action + '12', borderColor: colors.action + '22' }]}>
                     <Text style={[im.msgText, { color: colors.foreground }]}>{inq.message}</Text>
-                  </View>
+                  </NavyGradientSurface>
 
                   {/* Agent reply */}
                   {inq.reply && (
                     <>
                       <Text style={[im.msgLabel, { color: '#001F3F' }, { marginTop: 10 }]}>AGENT REPLY</Text>
-                      <View style={[im.msgBubble, { backgroundColor: '#001F3F12', borderColor: '#001F3F22' }]}>
+                      <NavyGradientSurface style={[im.msgBubble, { backgroundColor: '#001F3F12', borderColor: '#001F3F22' }]}>
                         <Text style={[im.msgText, { color: colors.foreground }]}>{inq.reply}</Text>
                         <Text style={[im.replyAgent, { color: colors.mutedForeground }]}>— {inq.agentName}</Text>
-                      </View>
+                      </NavyGradientSurface>
                     </>
                   )}
 
                   {/* Actions */}
                   <View style={im.actionRow}>
-                    <Pressable onPress={() => Linking.openURL('tel:+923272569000')}
+                    <NavyGradientPressable onPress={() => Linking.openURL('tel:+923272569000')}
                       style={[im.actionBtn, glassControlStyle(colors, 'action')]}>
                       <Feather name="phone" size={13} color={colors.actionForeground} />
                       <Text style={[im.actionBtnText, { color: colors.actionForeground }]}>Call Agent</Text>
-                    </Pressable>
-                    <Pressable onPress={() => Alert.alert('Delete Inquiry', 'Remove this inquiry from your list?', [
+                    </NavyGradientPressable>
+                    <NavyGradientPressable onPress={() => Alert.alert('Delete Inquiry', 'Remove this inquiry from your list?', [
                       { text: 'Cancel', style: 'cancel' },
                       { text: 'Delete', style: 'destructive', onPress: () => { onDelete(inq.id); setExpanded(null); } },
                     ])} style={[im.actionBtn, im.actionBtnDelete, glassControlStyle(colors, 'destructive')]}>
                       <Feather name="trash-2" size={13} color={colors.destructiveForeground} />
                       <Text style={[im.actionBtnText, { color: colors.destructiveForeground }]}>Delete</Text>
-                    </Pressable>
+                    </NavyGradientPressable>
                   </View>
                 </View>
               )}
@@ -293,20 +295,20 @@ function VisitHistoryModal({
             <Text style={[vh.emptyDesc, { color: colors.mutedForeground }]}>
               Properties you open will appear here so you can easily find them again.
             </Text>
-            <Pressable onPress={() => { onClose(); router.push('/explore'); }}
+            <NavyGradientPressable onPress={() => { onClose(); router.push('/explore'); }}
               style={[vh.exploreBtn, glassControlStyle(colors, 'action')]}>
               <Text style={[vh.exploreBtnText, { color: colors.actionForeground }]}>Start Browsing</Text>
               <Feather name="arrow-right" size={14} color={colors.actionForeground} />
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         ) : history.map((v) => (
           <Pressable key={v.propertyId}
             onPress={() => { onClose(); router.push(`/property/${v.propertyId}`); }}
             style={({ pressed }) => [vh.card, { backgroundColor: colors.secondary, borderColor: colors.border, opacity: pressed ? 0.88 : 1 }]}>
             {/* Icon */}
-            <View style={[vh.iconWrap, { backgroundColor: colors.action + '18' }]}>
+            <NavyGradientSurface style={[vh.iconWrap, { backgroundColor: colors.action + '18' }]}>
               <Feather name={typeIcon(v.propertyType)} size={17} color={colors.action} />
-            </View>
+            </NavyGradientSurface>
             {/* Info */}
             <View style={vh.info}>
               <Text style={[vh.propTitle, { color: colors.foreground }]} numberOfLines={1}>{v.propertyTitle}</Text>
@@ -323,10 +325,10 @@ function VisitHistoryModal({
               </View>
             </View>
             {/* Remove */}
-            <Pressable onPress={(e) => { e.stopPropagation(); onRemove(v.propertyId); }}
+            <NavyGradientPressable onPress={(e) => { e.stopPropagation(); onRemove(v.propertyId); }}
               hitSlop={10} style={[vh.removeBtn, glassControlStyle(colors, 'destructive')]}>
               <Feather name="x" size={13} color={colors.destructiveForeground} />
-            </Pressable>
+            </NavyGradientPressable>
           </Pressable>
         ))}
       </ScrollView>
@@ -382,17 +384,17 @@ function SavedSearchesModal({
               Search for properties and tap "Save this search" to keep it here for quick access later.
             </Text>
             {/* How to save tip */}
-            <View style={[ss.tipCard, { backgroundColor: colors.action + '0e', borderColor: colors.action + '22' }]}>
+            <NavyGradientSurface style={[ss.tipCard, { backgroundColor: colors.action + '0e', borderColor: colors.action + '22' }]}>
               <Feather name="info" size={14} color={colors.action} />
               <Text style={[ss.tipText, { color: colors.action }]}>
                 Search in the Explore tab → filter → tap the bookmark icon to save
               </Text>
-            </View>
-            <Pressable onPress={() => { onClose(); router.push('/explore'); }}
+            </NavyGradientSurface>
+            <NavyGradientPressable onPress={() => { onClose(); router.push('/explore'); }}
               style={[ss.exploreBtn, glassControlStyle(colors, 'action')]}>
               <Text style={[ss.exploreBtnText, { color: colors.actionForeground }]}>Open Search</Text>
               <Feather name="search" size={14} color={colors.actionForeground} />
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         ) : searches.map((s) => {
           const date = new Date(s.savedAt).toLocaleDateString('en-PK', { day: 'numeric', month: 'short' });
@@ -400,9 +402,9 @@ function SavedSearchesModal({
           return (
             <View key={s.id} style={[ss.card, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
               <View style={ss.cardLeft}>
-                <View style={[ss.searchIcon, { backgroundColor: colors.action + '18' }]}>
+                <NavyGradientSurface style={[ss.searchIcon, { backgroundColor: colors.action + '18' }]}>
                   <Feather name="search" size={14} color={colors.action} />
-                </View>
+                </NavyGradientSurface>
                 <View style={ss.cardInfo}>
                   <Text style={[ss.label, { color: colors.foreground }]} numberOfLines={1}>{s.label}</Text>
                   <Text style={[ss.meta, { color: colors.mutedForeground }]}>
@@ -411,18 +413,18 @@ function SavedSearchesModal({
                 </View>
               </View>
               <View style={ss.actions}>
-                <Pressable onPress={() => {
+                <NavyGradientPressable onPress={() => {
                   onClose();
                   router.push({ pathname: '/explore', params: { search: s.query, ...s.filters } });
                 }} style={[ss.searchAgainBtn, glassControlStyle(colors, 'action')]}>
                   <Text style={[ss.searchAgainText, { color: colors.actionForeground }]}>Search</Text>
-                </Pressable>
-                <Pressable onPress={() => Alert.alert('Delete Search', `Remove "${s.label}"?`, [
+                </NavyGradientPressable>
+                <NavyGradientPressable onPress={() => Alert.alert('Delete Search', `Remove "${s.label}"?`, [
                   { text: 'Cancel', style: 'cancel' },
                   { text: 'Delete', style: 'destructive', onPress: () => onDelete(s.id) },
                 ])} hitSlop={8} style={[ss.deleteBtn, glassControlStyle(colors, 'destructive')]}>
                   <Feather name="trash-2" size={13} color={colors.destructiveForeground} />
-                </Pressable>
+                </NavyGradientPressable>
               </View>
             </View>
           );
@@ -515,11 +517,11 @@ function MyVisitsModal({
             <Text style={[mv.emptyDesc, { color: colors.mutedForeground }]}>
               Tap "Schedule Visit" on any project or agent page to book a property viewing.
             </Text>
-            <Pressable onPress={() => { onClose(); router.push('/explore'); }}
+            <NavyGradientPressable onPress={() => { onClose(); router.push('/explore'); }}
               style={[mv.exploreBtn, glassControlStyle(colors, 'action')]}>
               <Text style={[mv.exploreBtnText, { color: colors.actionForeground }]}>Browse Properties</Text>
               <Feather name="arrow-right" size={14} color={colors.actionForeground} />
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         ) : visits.map((v) => {
           const cfg = visitStatusCfg(v.status);
@@ -683,7 +685,7 @@ function RowLink({
 }) {
   const col = destructive ? '#001F3F' : iconColor ?? colors.action;
   return (
-    <Pressable onPress={onPress} testID={testID}
+    <NavyGradientPressable onPress={onPress} testID={testID}
       style={({ pressed }) => [rl.row, { ...glassControlStyle(colors, destructive ? 'destructive' : 'secondary'), opacity: pressed ? 0.83 : 1 }]}>
       <View style={[rl.iconBox, { backgroundColor: col + '14' }]}>
         <Feather name={icon} size={17} color={col} />
@@ -698,7 +700,7 @@ function RowLink({
         </View>
       ) : null}
       {!destructive && <Feather name="chevron-right" size={15} color={colors.mutedForeground} />}
-    </Pressable>
+    </NavyGradientPressable>
   );
 }
 const rl = StyleSheet.create({
@@ -751,11 +753,11 @@ function NotificationSettingsPanel({
             Get property approvals and OG Landmark announcements.
           </Text>
         </View>
-        <View style={[notificationPanel.statusPill, { backgroundColor: permission?.granted ? colors.action + '18' : colors.muted }]}>
+        <NavyGradientSurface style={[notificationPanel.statusPill, { backgroundColor: permission?.granted ? colors.action + '18' : colors.muted }]}>
           <Text style={[notificationPanel.statusText, { color: permission?.granted ? colors.action : colors.mutedForeground }]}>
             {statusLabel}
           </Text>
-        </View>
+        </NavyGradientSurface>
       </View>
 
       {message ? (
@@ -765,7 +767,7 @@ function NotificationSettingsPanel({
       ) : null}
 
       {!isUnsupported && permission?.status !== 'granted' ? (
-        <Pressable
+        <NavyGradientPressable
           onPress={onAction}
           disabled={busy}
           style={({ pressed }) => [
@@ -777,7 +779,7 @@ function NotificationSettingsPanel({
           <Text style={[notificationPanel.actionText, { color: colors.actionForeground }]}>
             {busy ? 'Updating…' : actionLabel}
           </Text>
-        </Pressable>
+        </NavyGradientPressable>
       ) : null}
       <Pressable onPress={onManage} style={[notificationPanel.manageAction, glassControlStyle(colors, 'secondary')]}>
         <Feather name="sliders" size={13} color={colors.action} />
@@ -825,9 +827,9 @@ function ProfileCompletionCard({
         style={[pc.card, glassControlStyle(colors, 'secondary')]}>
         {/* Header */}
         <View style={pc.header}>
-          <View style={[pc.headerIcon, { backgroundColor: colors.action + '15' }]}>
+          <NavyGradientSurface style={[pc.headerIcon, { backgroundColor: colors.action + '15' }]}>
             <Feather name="user-check" size={16} color={colors.action} />
-          </View>
+          </NavyGradientSurface>
           <View style={{ flex: 1 }}>
             <Text style={[pc.title, { color: colors.foreground }]}>Complete Your Profile</Text>
             <Text style={[pc.sub, { color: colors.mutedForeground }]}>{done} of {steps.length} steps done · {pct}%</Text>
@@ -836,7 +838,7 @@ function ProfileCompletionCard({
         </View>
         {/* Progress bar */}
         <View style={[pc.track, { backgroundColor: colors.secondary }]}>
-          <View style={[pc.fill, { width: `${pct}%` as any, backgroundColor: colors.action }]} />
+          <NavyGradientSurface style={[pc.fill, { width: `${pct}%` as any, backgroundColor: colors.action }]} />
         </View>
         {/* Steps */}
         <View style={pc.steps}>
@@ -937,16 +939,16 @@ function GuestScreen({
           <Text style={[gst.welcomeCopy, { color: colors.splashMuted }]}>
             Sign in to unlock your profile, saved searches, visits and instant alerts.
           </Text>
-          <Pressable testID="guest-sign-in" onPress={() => router.push('/(auth)/login' as any)}
+          <NavyGradientPressable testID="guest-sign-in" onPress={() => router.push('/(auth)/login' as any)}
             style={({ pressed }) => [gst.loginBtn, { ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.86 : 1 }]}>
             <Text style={[gst.loginBtnText, { color: colors.goldForeground }]}>Sign In</Text>
             <Feather name="arrow-right" size={17} color={colors.goldForeground} />
-          </Pressable>
-          <Pressable testID="guest-create-account" onPress={() => router.push('/(auth)/signup' as any)}
+          </NavyGradientPressable>
+          <NavyGradientPressable testID="guest-create-account" onPress={() => router.push('/(auth)/signup' as any)}
             accessibilityRole="button" accessibilityLabel="Create Account"
             style={({ pressed }) => [gst.registerBtn, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.82 : 1 }]}>
             <Text style={[gst.registerBtnText, { color: colors.splashWhite }]}>Create Account</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       </AnimatedReveal>
 
@@ -1321,13 +1323,13 @@ export default function ProfileScreen() {
 
       {/* ── Profile card ───────────────────────────────────────────────── */}
       <AnimatedReveal delay={50}>
-        <View style={[styles.profileCard, { backgroundColor: colors.actionDeep }]}>
+        <NavyGradientSurface style={[styles.profileCard, { backgroundColor: colors.actionDeep }]}>
           {/* Avatar */}
-          <View style={styles.avatar}>
+          <NavyGradientSurface style={styles.avatar}>
             {photoUri
               ? <Image source={{ uri: photoUri }} style={styles.avatarPhoto} />
               : <Text style={styles.avatarText}>{initials}</Text>}
-          </View>
+          </NavyGradientSurface>
           {/* Info */}
           <View style={styles.profileCopy}>
             <Text style={styles.pcGreeting}>{tr('profileHi')}</Text>
@@ -1338,16 +1340,16 @@ export default function ProfileScreen() {
                 <Text style={styles.rolePillText}>{role ? (roleLabels(tr)[role] ?? 'User') : 'User'}</Text>
               </View>
               {isVerified && (
-                <View style={[styles.rolePill, { backgroundColor: '#001F3F30' }]}>
+                <NavyGradientSurface style={[styles.rolePill, { backgroundColor: '#001F3F30' }]}>
                   <Feather name="check-circle" size={9} color="#001F3F" />
                   <Text style={[styles.rolePillText, { color: '#001F3F' }]}>Verified</Text>
-                </View>
+                </NavyGradientSurface>
               )}
               {isPending && (
-                <View style={[styles.rolePill, { backgroundColor: '#001F3F28' }]}>
+                <NavyGradientSurface style={[styles.rolePill, { backgroundColor: '#001F3F28' }]}>
                   <Feather name="clock" size={9} color="#001F3F" />
                   <Text style={[styles.rolePillText, { color: '#001F3F' }]}>Pending</Text>
-                </View>
+                </NavyGradientSurface>
               )}
             </View>
             {memberSince ? (
@@ -1360,7 +1362,7 @@ export default function ProfileScreen() {
             <Feather name="edit-2" size={13} color={colors.action} />
             <Text style={[styles.editBtnText, { color: colors.action }]}>Edit</Text>
           </Pressable>
-        </View>
+        </NavyGradientSurface>
       </AnimatedReveal>
 
       {/* ── Profile completion ─────────────────────────────────────────── */}

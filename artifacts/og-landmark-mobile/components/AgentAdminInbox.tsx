@@ -6,9 +6,11 @@ import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
 import { useAuth } from '@/context/AuthContext';
 import { useColors } from '@/hooks/useColors';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import brandColors from '@/constants/colors';
 import { getAgentAdminThreads, sendAgentAdminMessage, type AgentAdminThread } from '@/lib/api';
 import { glassControlStyle } from '@/components/glassControls';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 export function AgentAdminInbox({ admin = false }: { admin?: boolean }) {
   const colors = useColors();
@@ -62,17 +64,17 @@ export function AgentAdminInbox({ admin = false }: { admin?: boolean }) {
 
   return (
     <KeyboardAvoidingView style={[s.root, { backgroundColor: colors.background }]} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-      <View style={[s.header, { backgroundColor: colors.actionDeep, paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
+      <NavyGradientSurface style={[s.header, { backgroundColor: colors.actionDeep, paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
         <View style={s.headerRow}>
-          <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back" style={[s.backButton, glassControlStyle(colors, 'action')]}><Feather name="arrow-left" size={19} color="#FFFDF7" /></Pressable>
+          <NavyGradientPressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back" style={[s.backButton, glassControlStyle(colors, 'action')]}><Feather name="arrow-left" size={19} color="#FFFDF7" /></NavyGradientPressable>
           <View style={{ flex: 1 }}>
             <Text style={s.eyebrow}>{admin ? 'ADMIN SUPPORT' : 'AGENT PORTAL'}</Text>
             <Text style={s.title}>{admin ? 'Agent messages' : 'Message Admin'}</Text>
           </View>
-          <Pressable onPress={() => void load()} accessibilityRole="button" accessibilityLabel="Refresh messages" style={[s.backButton, glassControlStyle(colors, 'action')]}><Feather name="refresh-cw" size={17} color="#FFFDF7" /></Pressable>
+          <NavyGradientPressable onPress={() => void load()} accessibilityRole="button" accessibilityLabel="Refresh messages" style={[s.backButton, glassControlStyle(colors, 'action')]}><Feather name="refresh-cw" size={17} color="#FFFDF7" /></NavyGradientPressable>
         </View>
         <Text style={s.subtitle}>{admin ? 'Reply to Agents and keep the conversation in one place.' : 'Contact the OG Landmark Admin team. Replies will appear here.'}</Text>
-      </View>
+      </NavyGradientSurface>
       {admin && (
         <ScrollView horizontal style={[s.threadStrip, { borderBottomColor: colors.border }]} contentContainerStyle={s.threadStripContent}>
           {threads.map((thread) => (
@@ -90,20 +92,20 @@ export function AgentAdminInbox({ admin = false }: { admin?: boolean }) {
         ) : active.messages.map((message) => {
           const mine = String(message.senderId) === String(user?.id);
           return (
-            <View key={message.id} style={[s.bubble, { alignSelf: mine ? 'flex-end' : 'flex-start', backgroundColor: mine ? colors.action : colors.card, borderColor: colors.border }]}>
+            <NavyGradientSurface key={message.id} style={[s.bubble, { alignSelf: mine ? 'flex-end' : 'flex-start', backgroundColor: mine ? colors.action : colors.card, borderColor: colors.border }]}>
               <Text style={{ color: mine ? '#FFFDF7' : colors.mutedForeground, fontSize: 11, fontWeight: '700', marginBottom: 4 }}>{mine ? 'You' : message.senderName}</Text>
               <Text style={{ color: mine ? '#FFFDF7' : colors.foreground, lineHeight: 21 }}>{message.text}</Text>
               <Text style={{ color: mine ? '#FFFDF7BB' : colors.mutedForeground, fontSize: 10, textAlign: 'right', marginTop: 6 }}>{new Date(message.createdAt).toLocaleString()}</Text>
-            </View>
+            </NavyGradientSurface>
           );
         })}
       </ScrollView>
       {!!error && <Text style={[s.error, { color: colors.destructive }]}>{error}</Text>}
       <View style={[s.composer, { borderTopColor: colors.border, backgroundColor: colors.card, paddingBottom: insets.bottom + 10 }]}>
         <TextInput value={text} onChangeText={setText} multiline maxLength={4000} placeholder="Write a message…" placeholderTextColor={colors.mutedForeground} style={[s.input, { color: colors.foreground, backgroundColor: colors.background, borderColor: colors.border }]} />
-        <Pressable accessibilityRole="button" accessibilityLabel="Send message" disabled={!text.trim() || sending || (admin && !active)} onPress={() => void send()} style={[s.send, { ...glassControlStyle(colors, 'action'), opacity: !text.trim() || sending || (admin && !active) ? 0.5 : 1 }]}>
+        <NavyGradientPressable accessibilityRole="button" accessibilityLabel="Send message" disabled={!text.trim() || sending || (admin && !active)} onPress={() => void send()} style={[s.send, { ...glassControlStyle(colors, 'action'), opacity: !text.trim() || sending || (admin && !active) ? 0.5 : 1 }]}>
           <Feather name="send" size={17} color="#FFFDF7" />
-        </Pressable>
+        </NavyGradientPressable>
       </View>
     </KeyboardAvoidingView>
   );

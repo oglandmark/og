@@ -21,6 +21,8 @@ import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
 import { useLanguage } from '@/context/LanguageContext';
 import { markOnboardingComplete } from '@/lib/onboarding';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 const slides = [
   {
@@ -151,7 +153,7 @@ export default function OnboardingScreen() {
               />
               <View style={[styles.heroHeader, { paddingTop: 16 }]}>
                 <BrandMark inverse compact animateOnWeb />
-                <Pressable
+                <NavyGradientPressable
                   accessibilityRole="button"
                   accessibilityLabel={skipLabel}
                   disabled={isCompleting}
@@ -164,18 +166,18 @@ export default function OnboardingScreen() {
                 >
                   <Text style={[styles.skipText, { color: colors.splashWhite }]}>{skipLabel}</Text>
                   <Feather name={isUrdu ? 'arrow-left' : 'arrow-right'} size={14} color={colors.splashWhite} />
-                </Pressable>
+                </NavyGradientPressable>
               </View>
               <View style={[styles.heroFooter, { alignItems: isRTL ? 'flex-end' : 'flex-start' }]}>
-                <View style={[
+                <NavyGradientSurface style={[
                   styles.categoryPill,
                   { backgroundColor: colors.actionGlass, borderColor: colors.actionGlassBorder },
                 ]}>
-                  <View style={[styles.pillDot, { backgroundColor: colors.gold }]} />
+                  <NavyGradientSurface style={[styles.pillDot, { backgroundColor: colors.gold }]} />
                   <Text style={[styles.categoryLabel, { color: colors.splashWhite }]}>
                     {slide.eyebrow[isUrdu ? 'ur' : 'en']}
                   </Text>
-                </View>
+                </NavyGradientSurface>
                 <Text style={[
                   styles.slideCount,
                   { color: colors.splashWhite, alignSelf: isRTL ? 'flex-end' : 'flex-start' },
@@ -226,7 +228,7 @@ export default function OnboardingScreen() {
               <View style={styles.bottomRow}>
                 <View style={[styles.progressDots, { direction: 'ltr' }]}>
                   {slides.map((dot, dotIndex) => (
-                    <Pressable
+                    <NavyGradientPressable
                       key={dot.key}
                       accessibilityRole="button"
                       accessibilityLabel={`${dotIndex + 1} / ${slides.length}`}
@@ -239,7 +241,7 @@ export default function OnboardingScreen() {
                     />
                   ))}
                 </View>
-                <Pressable
+                <NavyGradientPressable
                   accessibilityRole="button"
                   accessibilityLabel={actionLabel}
                   disabled={isCompleting}
@@ -255,7 +257,7 @@ export default function OnboardingScreen() {
                     {actionLabel}
                   </Text>
                   <Feather name={isUrdu ? 'arrow-left' : 'arrow-right'} size={17} color={colors.splashWhite} />
-                </Pressable>
+                </NavyGradientPressable>
               </View>
             </View>
           </View>

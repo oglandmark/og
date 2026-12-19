@@ -12,9 +12,11 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import brandColors from '@/constants/colors';
 import { useAuth } from '@/context/AuthContext';
 import { DeveloperProject, formatPKR, getDevProjectById, getDevProjects, statusColor } from '@/lib/developerStore';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ── Sample developer for demo static projects ─────────────────────────────────
 
@@ -155,7 +157,7 @@ export default function DeveloperProfileScreen() {
       showsVerticalScrollIndicator={false}>
 
       {/* ── HEADER ──────────────────────────────────────────────────── */}
-      <View style={[styles.header, { backgroundColor: colors.actionDeep }]}>
+      <NavyGradientSurface style={[styles.header, { backgroundColor: colors.actionDeep }]}>
         <Pressable onPress={() => router.back()} style={[styles.backCircle, glassControlStyle(colors, 'secondary'), { top: topInset + 10 }]}>
           <Feather name="arrow-left" size={20} color="#FFFDF7" />
         </Pressable>
@@ -181,7 +183,7 @@ export default function DeveloperProfileScreen() {
             <Text style={styles.sampleText}>SAMPLE DATA</Text>
           </View>
         )}
-      </View>
+      </NavyGradientSurface>
 
       {/* ── STATS ROW ────────────────────────────────────────────────── */}
       <View style={[styles.statsCard, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
@@ -224,16 +226,16 @@ export default function DeveloperProfileScreen() {
 
       {/* ── CONTACT ACTIONS ──────────────────────────────────────────── */}
       <View style={styles.contactRow}>
-        <Pressable onPress={() => Linking.openURL(`tel:${devInfo.phone}`)}
+        <NavyGradientPressable onPress={() => Linking.openURL(`tel:${devInfo.phone}`)}
           style={({ pressed }) => [styles.contactBtn, { ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.8 : 1 }]}>
           <Feather name="phone" size={15} color={colors.primaryActionForeground} />
           <Text style={[styles.contactBtnText, { color: colors.primaryActionForeground }]}>Call Office</Text>
-        </Pressable>
-        <Pressable onPress={() => Linking.openURL(`https://wa.me/92${devInfo.phone.replace(/^0/, '')}`)}
+        </NavyGradientPressable>
+        <NavyGradientPressable onPress={() => Linking.openURL(`https://wa.me/92${devInfo.phone.replace(/^0/, '')}`)}
           style={({ pressed }) => [styles.contactBtn, { ...glassControlStyle(colors, 'secondary'), backgroundColor: '#001F3F15', borderColor: '#001F3F40', opacity: pressed ? 0.8 : 1 }]}>
           <Feather name="message-circle" size={15} color="#001F3F" />
           <Text style={[styles.contactBtnText, { color: '#001F3F' }]}>WhatsApp</Text>
-        </Pressable>
+        </NavyGradientPressable>
         {devInfo.website ? (
           <Pressable onPress={() => Linking.openURL(devInfo.website)}
             style={({ pressed }) => [styles.contactBtn, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.8 : 1 }]}>
@@ -244,7 +246,7 @@ export default function DeveloperProfileScreen() {
       </View>
 
       {/* ── VERIFICATION CARD ─────────────────────────────────────────── */}
-      <View style={[styles.verCard, { backgroundColor: colors.selectionBackground, borderColor: colors.selectionBorder + '33' }]}>
+      <NavyGradientSurface style={[styles.verCard, { backgroundColor: colors.selectionBackground, borderColor: colors.selectionBorder + '33' }]}>
         <View style={styles.verHeader}>
           <Feather name="shield" size={16} color={colors.action} />
           <Text style={[styles.verTitle, { color: colors.action }]}>Why is this developer verified?</Text>
@@ -260,7 +262,7 @@ export default function DeveloperProfileScreen() {
             <Text style={[styles.verItemText, { color: colors.foreground }]}>{c}</Text>
           </View>
         ))}
-      </View>
+      </NavyGradientSurface>
 
       {/* ── PROJECTS TABS ────────────────────────────────────────────── */}
       <View style={styles.section}>

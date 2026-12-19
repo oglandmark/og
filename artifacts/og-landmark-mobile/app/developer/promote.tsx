@@ -21,6 +21,8 @@ import { AnimatedReveal } from '@/components/AnimatedReveal';
 import {
   DeveloperProject, getDevProjects, formatPKR,
 } from '@/lib/developerStore';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ── Marketing copy generator ─────────────────────────────────────────────────
 function generateCopy(p: DeveloperProject, lang: 'en' | 'ur'): string {
@@ -79,11 +81,11 @@ function generateCopy(p: DeveloperProject, lang: 'en' | 'ur'): string {
 function PromoCard({ p, colors }: { p: DeveloperProject; colors: ReturnType<typeof import('@/hooks/useColors').useColors> }) {
   const hasPrice = p.startingPrice > 0;
   return (
-    <View style={[pc.card, { backgroundColor: colors.actionDeep }]}>
+    <NavyGradientSurface style={[pc.card, { backgroundColor: colors.actionDeep }]}>
       {/* Top band */}
       <View style={pc.topBand}>
         <View style={pc.brandRow}>
-          <View style={pc.brandDot} />
+          <NavyGradientSurface style={pc.brandDot} />
           <Text style={pc.brandText}>OG LANDMARK</Text>
           <View style={[pc.statusPill, { backgroundColor: '#FFFDF722' }]}>
             <Text style={pc.statusText}>{p.status.toUpperCase()}</Text>
@@ -141,7 +143,7 @@ function PromoCard({ p, colors }: { p: DeveloperProject; colors: ReturnType<type
           )}
         </View>
       )}
-    </View>
+    </NavyGradientSurface>
   );
 }
 
@@ -313,7 +315,7 @@ export default function PromoteScreen() {
                 return (
                   <Pressable key={p.id} onPress={() => selectProject(p)}
                     style={[pr.projChip, glassControlStyle(colors, active ? 'selected' : 'secondary')]}>
-                    <View style={[pr.projChipDot, { backgroundColor: active ? colors.gold : colors.mutedForeground }]} />
+                    <NavyGradientSurface style={[pr.projChipDot, { backgroundColor: active ? colors.gold : colors.mutedForeground }]} />
                     <View>
                       <Text style={[pr.projChipName, { color: active ? colors.selectionForeground : colors.foreground }]} numberOfLines={1}>
                         {p.name}
@@ -402,24 +404,24 @@ export default function PromoteScreen() {
                     placeholderTextColor={colors.mutedForeground + '77'}
                   />
                   {/* Copy button overlay */}
-                  <Pressable
+                  <NavyGradientPressable
                     onPress={() => { void copyToClipboard(); }}
                     style={[pr.copyBtn, { ...glassControlStyle(colors, copied ? 'success' : 'action') }]}
                   >
                     <Feather name={copied ? 'check' : 'copy'} size={13} color="#FFFDF7" />
                     <Text style={pr.copyBtnText}>{copied ? tr('promoteCopied') : tr('promoteCopyText')}</Text>
-                  </Pressable>
+                  </NavyGradientPressable>
                 </View>
 
                 {/* Quick-send to WhatsApp button */}
-                <Pressable
+                <NavyGradientPressable
                   onPress={() => { void shareWhatsApp(); }}
                    style={[pr.whatsappSend, { ...glassControlStyle(colors, 'secondary'), backgroundColor: '#001F3F' }]}
                 >
                   <Feather name="message-circle" size={16} color="#FFFDF7" />
                   <Text style={pr.whatsappSendText}>Send via WhatsApp</Text>
                   <Feather name="arrow-up-right" size={14} color="#FFFDF7" style={{ marginLeft: 'auto' }} />
-                </Pressable>
+                </NavyGradientPressable>
               </View>
             </AnimatedReveal>
 

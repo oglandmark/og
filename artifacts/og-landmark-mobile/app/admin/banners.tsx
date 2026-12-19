@@ -16,7 +16,9 @@ import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/compon
 import { useColors } from '@/hooks/useColors';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
 import { glassControlStyle } from '@/components/glassControls';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { BannerSlide, createBanner, deleteBanner, getAdminBanners, toggleBanner } from '@/lib/api';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 const CATEGORIES = ['homes', 'commercial', 'agriculture', 'plots', 'projects'] as const;
 type BannerCategory = typeof CATEGORIES[number];
@@ -105,7 +107,7 @@ export default function AdminBannersScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <View style={[styles.header, { backgroundColor: colors.actionDeep, paddingTop: topInset + 12 }]}>
+      <NavyGradientSurface style={[styles.header, { backgroundColor: colors.actionDeep, paddingTop: topInset + 12 }]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Go back"
@@ -118,7 +120,7 @@ export default function AdminBannersScreen() {
         </Pressable>
         <Text style={[styles.headerTitle, { color: colors.primaryForeground }]}>Mobile Home Banners</Text>
         <View style={{ width: 24 }} />
-      </View>
+      </NavyGradientSurface>
 
       <KeyboardAwareScrollViewCompat
         style={styles.scroll}
@@ -186,7 +188,7 @@ export default function AdminBannersScreen() {
             keyboardType="url"
           />
           {error ? <Text accessibilityRole="alert" style={{ color: colors.destructive }}>{error}</Text> : null}
-          <Pressable
+          <NavyGradientPressable
             accessibilityRole="button"
             testID="admin-banner-save"
             onPress={() => { void saveBanner(); }}
@@ -195,7 +197,7 @@ export default function AdminBannersScreen() {
           >
             {saving ? <ActivityIndicator size="small" color={colors.actionForeground} /> : <Feather name="save" size={16} color={colors.actionForeground} />}
             <Text style={{ color: colors.actionForeground, fontFamily: 'Inter_600SemiBold' }}>Save banner</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </View>
 
         <Text style={[styles.sectionTitle, styles.listTitle, { color: colors.foreground }]}>All banners</Text>
@@ -227,7 +229,7 @@ export default function AdminBannersScreen() {
                   >
                     <Feather name={banner.active ? 'eye-off' : 'eye'} size={19} color={colors.action} />
                   </Pressable>
-                  <Pressable
+                  <NavyGradientPressable
                     accessibilityRole="button"
                     testID={`admin-banner-delete-${banner.id}`}
                     accessibilityLabel="Delete banner"
@@ -236,7 +238,7 @@ export default function AdminBannersScreen() {
                     style={[styles.iconAction, glassControlStyle(colors, 'destructive')]}
                   >
                     <Feather name="trash-2" size={19} color={colors.destructiveForeground} />
-                  </Pressable>
+                  </NavyGradientPressable>
                 </View>
               </View>
             ))}

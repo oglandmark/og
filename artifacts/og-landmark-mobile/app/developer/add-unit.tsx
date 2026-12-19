@@ -19,6 +19,7 @@ import {
   UNIT_TYPES, UNIT_STATUSES, PLOT_SIZES, FACINGS,
   getUnits, saveUnit, newUnitId, unitStatusColor,
 } from '@/lib/inventoryStore';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ── Field components ──────────────────────────────────────────────────────────
 function Field({
@@ -242,10 +243,10 @@ export default function AddUnitScreen() {
                 const active = unit.status === st;
                 const stColor = unitStatusColor(st);
                 return (
-                  <Pressable key={st} onPress={() => set({ status: st as UnitStatus })}
+                  <NavyGradientPressable key={st} onPress={() => set({ status: st as UnitStatus })}
                     style={[f.statusChip, glassControlStyle(colors, active ? st === 'Available' ? 'success' : st === 'Reserved' ? 'warning' : st === 'Sold' ? 'destructive' : 'selected' : 'secondary'), { borderColor: active ? stColor.text : colors.border }]}>
                     <Text style={[f.statusChipText, { color: active ? stColor.text : colors.mutedForeground }]}>{st}</Text>
-                  </Pressable>
+                  </NavyGradientPressable>
                 );
               })}
             </View>
@@ -327,14 +328,14 @@ export default function AddUnitScreen() {
 
         {/* ── Footer ───────────────────────────────────────────── */}
         <View style={[w.footer, { paddingBottom: botPad + 16, borderTopColor: colors.border, backgroundColor: colors.background }]}>
-          <Pressable
+          <NavyGradientPressable
             onPress={() => { void handleSave(); }}
             disabled={saving}
             style={[w.saveBtn, { ...glassControlStyle(colors, 'gold'), opacity: saving ? 0.6 : 1 }]}
           >
             <Feather name={isEditing ? 'check' : 'plus'} size={16} color={colors.primaryActionForeground} />
             <Text style={[w.saveBtnText, { color: colors.primaryActionForeground }]}>{saving ? 'Saving...' : (isEditing ? 'Update Unit' : 'Add Unit')}</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       </View>
     </KeyboardAvoidingView>

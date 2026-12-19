@@ -26,6 +26,7 @@ import {
   deleteAdminUser,
   ApiUser,
 } from '@/lib/api';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 const NAVY = brandColors.light.actionDeep;
 const GOLD = brandColors.light.action;
@@ -241,13 +242,13 @@ export default function AdminUsers() {
           >
             <Feather name="edit-2" size={13} color={GOLD} />
           </Pressable>
-          <Pressable
+          <NavyGradientPressable
             style={[s.actBtn, glassControlStyle(colors, 'destructive')]}
             onPress={() => handleDelete(item)}
             hitSlop={6}
           >
             <Feather name="trash-2" size={13} color={colors.destructiveForeground} />
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       </View>
     );
@@ -260,10 +261,10 @@ export default function AdminUsers() {
           <Feather name="arrow-left" size={20} color="#FFFDF7" />
         </Pressable>
         <Text style={s.headerTitle}>{roleFilter === 'agents' ? 'Agents' : 'Users'} ({filtered.length})</Text>
-        <Pressable onPress={() => openEditor()} accessibilityRole="button" accessibilityLabel="Add user" style={[s.addButton, glassControlStyle(colors, 'action')]}>
+        <NavyGradientPressable onPress={() => openEditor()} accessibilityRole="button" accessibilityLabel="Add user" style={[s.addButton, glassControlStyle(colors, 'action')]}>
           <Feather name="user-plus" size={17} color={colors.actionForeground} />
           <Text style={{ color: colors.actionForeground, fontWeight: '700', fontSize: 12 }}>Add</Text>
-        </Pressable>
+        </NavyGradientPressable>
       </View>
 
       <View style={[s.filterRow, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
@@ -314,9 +315,9 @@ export default function AdminUsers() {
       ) : error ? (
         <View style={s.errorCard}>
           <Text style={[s.errorText, { color: colors.foreground }]}>{error}</Text>
-          <Pressable onPress={() => { void load(); }} style={[s.retryButton, glassControlStyle(colors, 'action')]}>
+          <NavyGradientPressable onPress={() => { void load(); }} style={[s.retryButton, glassControlStyle(colors, 'action')]}>
             <Text style={{ color: colors.actionForeground, fontFamily: 'Inter_600SemiBold', fontSize: 12 }}>Retry</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       ) : (
         <FlatList
@@ -376,12 +377,12 @@ export default function AdminUsers() {
               {editingUser ? <>
                 <Text style={[s.fieldLabel, { color: colors.mutedForeground }]}>ACCOUNT STATUS</Text>
                 <View style={s.optionRow}>
-                  {(['Active', 'Suspended'] as const).map((status) => <Pressable key={status} onPress={() => setForm((current) => ({ ...current, status }))} style={[s.option, glassControlStyle(colors, status === 'Suspended' && form.status === status ? 'destructive' : form.status === status ? 'selected' : 'secondary')]}><Text style={{ color: status === 'Suspended' && form.status === status ? colors.destructiveForeground : form.status === status ? colors.selectionForeground : colors.foreground, fontWeight: '700', fontSize: 12 }}>{status}</Text></Pressable>)}
+                  {(['Active', 'Suspended'] as const).map((status) => <NavyGradientPressable key={status} onPress={() => setForm((current) => ({ ...current, status }))} style={[s.option, glassControlStyle(colors, status === 'Suspended' && form.status === status ? 'destructive' : form.status === status ? 'selected' : 'secondary')]}><Text style={{ color: status === 'Suspended' && form.status === status ? colors.destructiveForeground : form.status === status ? colors.selectionForeground : colors.foreground, fontWeight: '700', fontSize: 12 }}>{status}</Text></NavyGradientPressable>)}
                 </View>
               </> : null}
-              <Pressable onPress={() => void saveUser()} disabled={savingUser} style={[s.saveButton, { ...glassControlStyle(colors, 'action'), opacity: savingUser ? 0.6 : 1 }]}>
+              <NavyGradientPressable onPress={() => void saveUser()} disabled={savingUser} style={[s.saveButton, { ...glassControlStyle(colors, 'action'), opacity: savingUser ? 0.6 : 1 }]}>
                 {savingUser ? <ActivityIndicator color={colors.actionForeground} /> : <Text style={{ color: colors.actionForeground, fontWeight: '800' }}>{editingUser ? 'Save account' : 'Create account'}</Text>}
-              </Pressable>
+              </NavyGradientPressable>
             </KeyboardAwareScrollViewCompat>
           </PopupGlassSurface>
         </View>

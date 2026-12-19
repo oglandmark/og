@@ -28,6 +28,8 @@ import { addInquiry } from '@/lib/inquiriesStore';
 import { PinnedMapCard } from '@/components/LocationPicker';
 import { AnimatedReveal } from '@/components/AnimatedReveal';
 import VisitSchedulerModal from '@/components/VisitSchedulerModal';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 // ── Development milestone derivation ─────────────────────────────────────────
 
 const MILESTONES = [
@@ -119,17 +121,17 @@ function ProjectInquiryModal({
           <View style={[iqm.handle, { backgroundColor: colors.border }]} />
           {sent ? (
             <View style={iqm.successWrap}>
-              <View style={[iqm.successIcon, { backgroundColor: colors.tealSoft }]}>
+              <NavyGradientSurface style={[iqm.successIcon, { backgroundColor: colors.tealSoft }]}>
                 <Feather name="check-circle" size={36} color={colors.teal} />
-              </View>
+              </NavyGradientSurface>
               <Text style={[iqm.successTitle, { color: colors.foreground }]}>Inquiry Sent!</Text>
               <Text style={[iqm.successDesc, { color: colors.mutedForeground }]}>
                 Your inquiry has been submitted. The developer will contact you within 24 hours. You can view it in Profile → My Inquiries.
               </Text>
-              <Pressable onPress={() => { reset(); onClose(); }}
+              <NavyGradientPressable onPress={() => { reset(); onClose(); }}
                 style={[iqm.successBtn, glassControlStyle(colors, 'success')]}>
                 <Text style={[iqm.successBtnText, { color: colors.successForeground }]}>Done</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           ) : (
             <>
@@ -157,11 +159,11 @@ function ProjectInquiryModal({
                   placeholder="Any specific requirements or questions…"
                   placeholderTextColor={colors.mutedForeground}
                   style={[iqm.input, iqm.multiline, { backgroundColor: colors.secondary, borderColor: colors.border, color: colors.foreground }]} />
-                <Pressable onPress={handleSend} disabled={sending}
+                <NavyGradientPressable onPress={handleSend} disabled={sending}
                   style={[iqm.sendBtn, { ...glassControlStyle(colors, 'gold'), opacity: sending ? 0.7 : 1 }]}>
                   <Text style={[iqm.sendBtnText, { color: colors.primaryActionForeground }]}>{sending ? 'Sending…' : 'Submit Inquiry'}</Text>
                   <Feather name="send" size={15} color={colors.primaryActionForeground} />
-                </Pressable>
+                </NavyGradientPressable>
               </ScrollView>
             </>
           )}
@@ -338,16 +340,16 @@ export default function ProjectDetailScreen() {
 
         {/* top controls — zIndex above gallery tap */}
         <View style={[styles.heroTopRow, { top: topInset + 8, zIndex: 10 }]}>
-          <Pressable onPress={() => router.back()} style={[styles.heroRound, glassControlStyle(colors, 'action')]} hitSlop={10}>
+          <NavyGradientPressable onPress={() => router.back()} style={[styles.heroRound, glassControlStyle(colors, 'action')]} hitSlop={10}>
             <Feather name="arrow-left" size={20} color="#FFFDF7" />
-          </Pressable>
+          </NavyGradientPressable>
           <View style={styles.heroTopRight}>
-            <Pressable onPress={() => setSaved(!saved)} style={[styles.heroRound, glassControlStyle(colors, saved ? 'gold' : 'action')]} hitSlop={10}>
+            <NavyGradientPressable onPress={() => setSaved(!saved)} style={[styles.heroRound, glassControlStyle(colors, saved ? 'gold' : 'action')]} hitSlop={10}>
               <Feather name="heart" size={19} color={saved ? '#001F3F' : '#FFFDF7'} />
-            </Pressable>
-            <Pressable onPress={handleShare} style={[styles.heroRound, glassControlStyle(colors, 'action')]} hitSlop={10}>
+            </NavyGradientPressable>
+            <NavyGradientPressable onPress={handleShare} style={[styles.heroRound, glassControlStyle(colors, 'action')]} hitSlop={10}>
               <Feather name="share-2" size={19} color="#FFFDF7" />
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         </View>
 
@@ -387,10 +389,10 @@ export default function ProjectDetailScreen() {
           <Text style={[styles.priceLabel, { color: colors.mutedForeground }]}>STARTING FROM</Text>
           <Text style={[styles.priceText, { color: colors.foreground }]} numberOfLines={1}>{priceText.replace('Starting from ', '')}</Text>
         </View>
-        <Pressable onPress={() => setInquiryOpen(true)}
+        <NavyGradientPressable onPress={() => setInquiryOpen(true)}
           style={({ pressed }) => [styles.enquireBtn, { ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.85 : 1 }]}>
           <Text style={[styles.enquireBtnText, { color: colors.primaryActionForeground }]}>Enquire Now</Text>
-        </Pressable>
+        </NavyGradientPressable>
       </View>
 
       {/* ── QUICK ACTIONS ────────────────────────────────────────────────── */}
@@ -406,15 +408,15 @@ export default function ProjectDetailScreen() {
           }},
           { icon: 'share-2', label: 'Share', onPress: handleShare },
         ].map((a: any) => (
-          <Pressable key={a.label} onPress={a.onPress} style={[styles.quickAction, glassControlStyle(colors, a.highlight ? 'gold' : 'secondary')]}>
-            <View style={[styles.quickIcon, {
+          <NavyGradientPressable key={a.label} onPress={a.onPress} style={[styles.quickAction, glassControlStyle(colors, a.highlight ? 'gold' : 'secondary')]}>
+            <NavyGradientSurface style={[styles.quickIcon, {
               backgroundColor: a.highlight ? colors.goldGlass : colors.card,
               borderColor: a.highlight ? colors.goldGlassBorder : colors.border,
             }]}>
               <Feather name={a.icon as any} size={16} color={a.highlight ? colors.primaryActionForeground : colors.action} />
-            </View>
+            </NavyGradientSurface>
             <Text style={[styles.quickLabel, { color: a.highlight ? colors.primaryActionForeground : colors.mutedForeground, fontFamily: a.highlight ? 'Inter_600SemiBold' : 'Inter_400Regular' }]}>{a.label}</Text>
-          </Pressable>
+          </NavyGradientPressable>
         ))}
       </View>
 
@@ -449,10 +451,10 @@ export default function ProjectDetailScreen() {
                 </View>
               ) : null}
               {devProject.nocStatus === 'Approved' && (
-                <View style={[styles.statusChip, { backgroundColor: colors.tealSoft }]}>
+                <NavyGradientSurface style={[styles.statusChip, { backgroundColor: colors.tealSoft }]}>
                   <Feather name="check-circle" size={10} color={colors.teal} />
                   <Text style={[styles.statusChipText, { color: colors.teal }]}>NOC Approved</Text>
-                </View>
+                </NavyGradientSurface>
               )}
               {devProject.approvedBy.length > 0 && (
                 <View style={[styles.statusChip, { backgroundColor: colors.accent }]}>
@@ -470,18 +472,18 @@ export default function ProjectDetailScreen() {
         <View style={[styles.devCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[styles.sectionEyebrow, { color: colors.primary }]}>DEVELOPED BY</Text>
           <View style={styles.devCardRow}>
-            <View style={[styles.devAvatar, { backgroundColor: colors.action }]}>
+            <NavyGradientSurface style={[styles.devAvatar, { backgroundColor: colors.action }]}>
               <Text style={styles.devAvatarText}>
                 {developer.split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase()}
               </Text>
-            </View>
+            </NavyGradientSurface>
             <View style={{ flex: 1 }}>
               <View style={styles.devNameRow}>
                 <Text style={[styles.devName, { color: colors.foreground }]}>{developer}</Text>
-                <View style={[styles.verifiedBadge, { backgroundColor: colors.tealSoft }]}>
+                <NavyGradientSurface style={[styles.verifiedBadge, { backgroundColor: colors.tealSoft }]}>
                   <Feather name="check-circle" size={10} color={colors.teal} />
                   <Text style={styles.verifiedText}>Verified</Text>
-                </View>
+                </NavyGradientSurface>
               </View>
               {devProject?.type && <Text style={[styles.devType, { color: colors.mutedForeground }]}>{devProject.type}</Text>}
             </View>
@@ -572,9 +574,9 @@ export default function ProjectDetailScreen() {
                     <Text style={[styles.unitNumber, { color: colors.foreground }]}>{u.name}</Text>
                     {u.bedrooms !== '—' && <Text style={[styles.unitType, { color: colors.mutedForeground }]}>{u.bedrooms} Bed · {u.bathrooms} Bath</Text>}
                   </View>
-                  <View style={[styles.unitStatus, { backgroundColor: colors.tealSoft }]}>
+                  <NavyGradientSurface style={[styles.unitStatus, { backgroundColor: colors.tealSoft }]}>
                     <Text style={[styles.unitStatusText, { color: colors.teal }]}>Available</Text>
-                  </View>
+                  </NavyGradientSurface>
                 </View>
                 <View style={[styles.unitDivider, { backgroundColor: colors.border }]} />
                 <View style={styles.unitMeta}>
@@ -613,11 +615,11 @@ export default function ProjectDetailScreen() {
                 </View>
               ))}
             </View>
-            <Pressable onPress={() => setInquiryOpen(true)}
+            <NavyGradientPressable onPress={() => setInquiryOpen(true)}
               style={({ pressed }) => [styles.payRequestBtn, { ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.85 : 1 }]}>
               <Text style={[styles.payRequestText, { color: colors.primaryActionForeground }]}>Request Full Payment Plan</Text>
               <Feather name="arrow-right" size={14} color={colors.primaryActionForeground} />
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         </AnimatedReveal>
       )}
@@ -676,9 +678,9 @@ export default function ProjectDetailScreen() {
                 const done = i < milestonesComplete(devStatus);
                 return (
                   <View key={m} style={styles.milestoneRow}>
-                    <View style={[styles.milestoneIcon, { backgroundColor: done ? colors.tealSoft : colors.border }]}>
+                    <NavyGradientSurface style={[styles.milestoneIcon, { backgroundColor: done ? colors.tealSoft : colors.border }]}>
                       <Feather name={done ? 'check' : 'circle'} size={11} color={done ? colors.teal : colors.mutedForeground} />
-                    </View>
+                    </NavyGradientSurface>
                     <Text style={[styles.milestoneText, { color: done ? colors.foreground : colors.mutedForeground }]}>{m}</Text>
                   </View>
                 );
@@ -748,10 +750,10 @@ export default function ProjectDetailScreen() {
     {/* ── GALLERY MODAL ────────────────────────────────────────────────── */}
     {/* ── INLINE GALLERY MODAL ─────────────────────────────────────── */}
     <Modal visible={galleryOpen} transparent animationType="none" onRequestClose={() => setGalleryOpen(false)} statusBarTranslucent>
-      <View style={{ flex: 1, backgroundColor: '#001F3FEE', justifyContent: 'center', alignItems: 'center' }}>
-        <Pressable style={[{ position: 'absolute', top: (Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top) + 12, right: insets.right + 12, zIndex: 10, width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' }, glassControlStyle(colors, 'action')]} onPress={() => setGalleryOpen(false)}>
+      <NavyGradientSurface style={{ flex: 1, backgroundColor: '#001F3FEE', justifyContent: 'center', alignItems: 'center' }}>
+        <NavyGradientPressable style={[{ position: 'absolute', top: (Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top) + 12, right: insets.right + 12, zIndex: 10, width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' }, glassControlStyle(colors, 'action')]} onPress={() => setGalleryOpen(false)}>
           <Feather name="x" size={20} color="#FFFDF7" />
-        </Pressable>
+        </NavyGradientPressable>
         <Image
           source={photos[galleryIndex] ?? photos[0]}
           style={{
@@ -762,16 +764,16 @@ export default function ProjectDetailScreen() {
         />
         {photos.length > 1 && (
           <View style={{ flexDirection: 'row', gap: 12, marginTop: 16 }}>
-            <Pressable onPress={() => setGalleryIndex(Math.max(0, galleryIndex - 1))} style={[{ padding: 10 }, glassControlStyle(colors, 'action')]}>
+            <NavyGradientPressable onPress={() => setGalleryIndex(Math.max(0, galleryIndex - 1))} style={[{ padding: 10 }, glassControlStyle(colors, 'action')]}>
               <Feather name="chevron-left" size={24} color="#FFFDF7" />
-            </Pressable>
+            </NavyGradientPressable>
             <Text style={{ color: '#FFFDF7', fontFamily: 'Inter_400Regular', fontSize: 13, paddingTop: 12 }}>{galleryIndex + 1} / {photos.length}</Text>
-            <Pressable onPress={() => setGalleryIndex(Math.min(photos.length - 1, galleryIndex + 1))} style={[{ padding: 10 }, glassControlStyle(colors, 'action')]}>
+            <NavyGradientPressable onPress={() => setGalleryIndex(Math.min(photos.length - 1, galleryIndex + 1))} style={[{ padding: 10 }, glassControlStyle(colors, 'action')]}>
               <Feather name="chevron-right" size={24} color="#FFFDF7" />
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         )}
-      </View>
+      </NavyGradientSurface>
     </Modal>
     </>
   );

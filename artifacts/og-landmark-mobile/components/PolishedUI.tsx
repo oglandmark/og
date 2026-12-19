@@ -13,6 +13,7 @@ import { LocalizedText as Text } from '@/components/LocalizedText';
 import { AnimatedPressable } from '@/components/AnimatedPressable';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 
 type ButtonVariant = 'primary' | 'secondary' | 'quiet' | 'destructive';
 
@@ -52,10 +53,14 @@ export function Button({
       style={[
         styles.button,
         { borderRadius: colors.radii.md },
-        { backgroundColor: palette.backgroundColor, borderColor: palette.borderColor, shadowColor: palette.shadowColor, shadowOffset: palette.shadowOffset, shadowOpacity: palette.shadowOpacity, shadowRadius: palette.shadowRadius, elevation: palette.elevation, opacity: disabled ? 0.52 : 1 },
+        { backgroundColor: 'transparent', borderColor: palette.borderColor, shadowColor: palette.shadowColor, shadowOffset: palette.shadowOffset, shadowOpacity: palette.shadowOpacity, shadowRadius: palette.shadowRadius, elevation: palette.elevation, opacity: disabled ? 0.52 : 1 },
         style,
       ]}
     >
+      <NavyGradientSurface
+        pointerEvents="none"
+        style={[StyleSheet.absoluteFill, { borderRadius: colors.radii.md, backgroundColor: palette.backgroundColor }]}
+      />
       {loading ? (
         <ActivityIndicator size="small" color={palette.color} />
       ) : (

@@ -25,6 +25,8 @@ import {
 import { getDevLeads, calcDevLeadStats } from '@/lib/devLeadsStore';
 import { getSiteVisits, isUpcoming } from '@/lib/siteVisitStore';
 import type { MobileContent } from '@/lib/api';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 // ── Lead status display map ───────────────────────────────────────────────────
 const LEAD_STATUS_MAP: Record<string, { label: string; color: string }> = {
@@ -143,24 +145,24 @@ function DeveloperDashboard({
       {/* ── Company header ────────────────────────────────────────── */}
       <AnimatedReveal delay={60}>
         <View style={[ds.companyCard, { backgroundColor: colors.card, borderColor: colors.border, marginHorizontal: 20, marginTop: 16 }]}>
-          <View style={[ds.companyIcon, { backgroundColor: colors.action + '18' }]}>
+          <NavyGradientSurface style={[ds.companyIcon, { backgroundColor: colors.action + '18' }]}>
             <Feather name="layers" size={22} color={colors.action} />
-          </View>
+          </NavyGradientSurface>
           <View style={{ flex: 1 }}>
             <Text style={[ds.companyName, { color: colors.foreground, textAlign: rtl }]} numberOfLines={1}>
               {user?.companyName ?? portal?.companyFallback ?? 'My Company'}
             </Text>
             <View style={ds.badgeRow}>
               {isVerified ? (
-                <View style={[ds.badge, { backgroundColor: colors.tealSoft }]}>
+                <NavyGradientSurface style={[ds.badge, { backgroundColor: colors.tealSoft }]}>
                   <Feather name="shield" size={9} color={colors.teal} />
                   <Text style={[ds.badgeText, { color: colors.teal }]}>{tr('verifiedBadge')}</Text>
-                </View>
+                </NavyGradientSurface>
               ) : isPending ? (
-                <View style={[ds.badge, { backgroundColor: colors.gold + '18' }]}>
+                <NavyGradientSurface style={[ds.badge, { backgroundColor: colors.gold + '18' }]}>
                   <Feather name="clock" size={9} color={colors.action} />
                   <Text style={[ds.badgeText, { color: colors.action }]}>{tr('pendingBadge')}</Text>
-                </View>
+                </NavyGradientSurface>
               ) : (
                 <View style={[ds.badge, { backgroundColor: colors.secondary }]}>
                   <Feather name="alert-circle" size={9} color={colors.mutedForeground} />
@@ -237,7 +239,7 @@ function DeveloperDashboard({
 
       {/* ── Promote banner ────────────────────────────────────────── */}
       {portal?.showPromotion !== false && <AnimatedReveal delay={330}>
-        <Pressable
+        <NavyGradientPressable
           onPress={() => router.push('/developer/promote' as Parameters<typeof router.push>[0])}
           style={({ pressed }) => [{ ...ds.promoteBanner, ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.88 : 1, marginHorizontal: 20, marginTop: 22 }]}
         >
@@ -251,7 +253,7 @@ function DeveloperDashboard({
             </View>
           </View>
           <Feather name="arrow-right" size={18} color="#FFFDF799" />
-        </Pressable>
+        </NavyGradientPressable>
       </AnimatedReveal>}
 
       {/* ── Quick actions ─────────────────────────────────────────── */}
@@ -262,7 +264,7 @@ function DeveloperDashboard({
         <View style={ds.kpiGrid}>
           {quickActions.map((a, i) => (
             <AnimatedReveal key={a.label} delay={370 + i * 30} style={ds.kpiWrap}>
-              <Pressable
+              <NavyGradientPressable
                 onPress={a.onPress}
                  style={({ pressed }) => [{ ...ds.actionCard, ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.85 : 1 }]}
               >
@@ -270,7 +272,7 @@ function DeveloperDashboard({
                   <Feather name={a.icon} size={18} color="#FFFDF7" />
                 </View>
                 <Text style={[ds.actionLabel, { textAlign: rtl }]}>{a.label}</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </AnimatedReveal>
           ))}
         </View>
@@ -311,9 +313,9 @@ function DeveloperDashboard({
                     onPress={() => router.push('/(tabs)/projects' as Parameters<typeof router.push>[0])}
                     style={[ds.projectCard, { backgroundColor: colors.card, borderColor: colors.border }]}
                   >
-                    <View style={[ds.projectIconBox, { backgroundColor: colors.action + '18' }]}>
+                    <NavyGradientSurface style={[ds.projectIconBox, { backgroundColor: colors.action + '18' }]}>
                       <Feather name="layers" size={20} color={colors.action} />
-                    </View>
+                    </NavyGradientSurface>
                     <View style={{ flex: 1 }}>
                       <Text style={[ds.projectName, { color: colors.foreground, textAlign: rtl }]} numberOfLines={1}>
                         {p.name}
@@ -464,18 +466,18 @@ export default function DashboardScreen() {
       </AnimatedReveal>
 
       {dashboardError && (
-        <View style={[styles.verifyBanner, { backgroundColor: colors.destructive + '12', borderColor: colors.destructive + '30', marginHorizontal: 20, marginTop: 16 }]}>
+        <NavyGradientSurface style={[styles.verifyBanner, { backgroundColor: colors.destructive + '12', borderColor: colors.destructive + '30', marginHorizontal: 20, marginTop: 16 }]}>
           <Feather name="wifi-off" size={18} color={colors.destructive} />
           <Text style={[styles.verifyDesc, { color: colors.destructive, flex: 1 }]}>{dashboardError}</Text>
-        </View>
+        </NavyGradientSurface>
       )}
 
       {isPending && (
         <AnimatedReveal delay={80}>
           <View style={[styles.verifyBanner, { backgroundColor: colors.accent, borderColor: colors.primary + '44', marginHorizontal: 20, marginTop: 16 }]}>
-            <View style={[styles.verifyIconWrap, { backgroundColor: colors.primary + '22' }]}>
+            <NavyGradientSurface style={[styles.verifyIconWrap, { backgroundColor: colors.primary + '22' }]}>
               <Feather name="clock" size={18} color={colors.accentForeground} />
-            </View>
+            </NavyGradientSurface>
             <View style={{ flex: 1 }}>
               <Text style={[styles.verifyTitle, { color: colors.accentForeground, textAlign: rtl }]}>{agentPortal?.pendingTitle || tr('verificationPending')}</Text>
               <Text style={[styles.verifyDesc, { color: colors.accentForeground + 'cc', textAlign: rtl }]}>{agentPortal?.pendingSubtitle || tr('verificationPendingDesc')}</Text>
@@ -516,7 +518,7 @@ export default function DashboardScreen() {
         <View style={styles.actionsGrid}>
           {agentActions.map((a, i) => (
             <AnimatedReveal key={a.label} delay={220 + i * 30} style={styles.statCardWrap}>
-              <Pressable
+              <NavyGradientPressable
                 onPress={() => router.push(a.route as Parameters<typeof router.push>[0])}
                  style={({ pressed }) => [{ ...styles.actionCard, ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.85 : 1 }]}
               >
@@ -524,7 +526,7 @@ export default function DashboardScreen() {
                   <Feather name={a.icon} size={20} color="#FFFDF7" />
                 </View>
                 <Text style={[styles.actionLabel, { textAlign: rtl }]}>{a.label}</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </AnimatedReveal>
           ))}
         </View>
@@ -556,9 +558,9 @@ export default function DashboardScreen() {
                     onPress={() => router.push('/(tabs)/leads')}
                     style={[styles.leadCard, { backgroundColor: colors.card, borderColor: colors.border }]}
                   >
-                    <View style={[styles.leadAvatar, { backgroundColor: colors.action }]}>
+                    <NavyGradientSurface style={[styles.leadAvatar, { backgroundColor: colors.action }]}>
                       <Text style={styles.leadAvatarText}>{lead.name[0]}</Text>
-                    </View>
+                    </NavyGradientSurface>
                     <View style={{ flex: 1 }}>
                       <Text style={[styles.leadName, { color: colors.foreground, textAlign: rtl }]}>{lead.name}</Text>
                       <Text style={[styles.leadProp, { color: colors.mutedForeground, textAlign: rtl }]} numberOfLines={1}>{lead.property}</Text>

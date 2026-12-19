@@ -20,6 +20,7 @@ import {
   Lead, LeadPriority, LeadSource, LeadStatus,
   LEAD_SOURCES, addLead, getLeads, nextLeadId,
 } from '@/lib/leadsStore';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 const STATUSES: { key: LeadStatus; label: string; color: string }[] = [
   { key: 'new',        label: 'New',       color: brandColors.light.action },
@@ -234,11 +235,11 @@ export default function AddLeadScreen() {
 
           {/* Save */}
           <AnimatedReveal delay={100}>
-            <Pressable onPress={() => { void save(); }} disabled={saving}
+            <NavyGradientPressable onPress={() => { void save(); }} disabled={saving}
               style={[al.saveBtn, glassControlStyle(colors, 'gold')]}>
               <Feather name="user-plus" size={16} color={colors.primaryActionForeground} />
               <Text style={[al.saveBtnText, { color: colors.primaryActionForeground }]}>{saving ? 'Adding Lead…' : 'Add Lead to CRM'}</Text>
-            </Pressable>
+            </NavyGradientPressable>
           </AnimatedReveal>
         </View>
       </ScrollView>

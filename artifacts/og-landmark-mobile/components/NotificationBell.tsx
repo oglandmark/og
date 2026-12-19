@@ -5,6 +5,7 @@ import { LocalizedText as Text } from '@/components/LocalizedText';
 import { useAuth } from '@/context/AuthContext';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useColors } from '@/hooks/useColors';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { getNotificationUnreadCount } from '@/lib/api';
 import { glassControlStyle } from '@/components/glassControls';
 
@@ -52,9 +53,9 @@ export function NotificationBell({ compact = false, inverse = false }: { compact
     >
       <Feather name="bell" size={compact ? 17 : 19} color={inverse ? colors.splashWhite : colors.action} />
       {unread > 0 ? (
-        <View style={[styles.count, { backgroundColor: colors.action }]}>
+        <NavyGradientSurface style={[styles.count, { backgroundColor: colors.action }]}>
           <Text style={styles.countText}>{unread > 9 ? '9+' : unread}</Text>
-        </View>
+        </NavyGradientSurface>
       ) : null}
     </Pressable>
   );

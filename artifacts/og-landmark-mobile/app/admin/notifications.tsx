@@ -14,6 +14,7 @@ import {
   sendAdminAnnouncement,
   type AdminAnnouncement,
 } from '@/lib/api';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 const NAVY = brandColors.light.actionDeep;
 const GOLD = brandColors.light.gold;
@@ -85,7 +86,7 @@ export default function AdminNotifications() {
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <View style={[styles.header, { backgroundColor: NAVY, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
-        <Pressable onPress={() => router.back()} hitSlop={8} style={glassControlStyle(colors, 'action')}><Feather name="arrow-left" size={20} color="#FFFDF7" /></Pressable>
+        <NavyGradientPressable onPress={() => router.back()} hitSlop={8} style={glassControlStyle(colors, 'action')}><Feather name="arrow-left" size={20} color="#FFFDF7" /></NavyGradientPressable>
         <View style={{ flex: 1, marginLeft: 14 }}>
           <Text style={styles.eyebrow}>ADMIN TOOLS</Text>
           <Text style={styles.headerTitle}>Notifications & Announcements</Text>
@@ -107,17 +108,17 @@ export default function AdminNotifications() {
           <Text style={[styles.label, { color: colors.mutedForeground }]}>Type</Text>
           <View style={styles.choiceRow}>
             {(['general', 'important', 'system', 'promotional'] as const).map(value => (
-              <Pressable key={value} onPress={() => setType(value)} style={[styles.choice, glassControlStyle(colors, type === value ? value === 'important' ? 'warning' : 'selected' : 'secondary')]}>
+              <NavyGradientPressable key={value} onPress={() => setType(value)} style={[styles.choice, glassControlStyle(colors, type === value ? value === 'important' ? 'warning' : 'selected' : 'secondary')]}>
                 <Text style={[styles.choiceText, { color: type === value ? value === 'important' ? colors.warningForeground : colors.selectionForeground : colors.mutedForeground }]}>{value[0].toUpperCase() + value.slice(1)}</Text>
-              </Pressable>
+              </NavyGradientPressable>
             ))}
           </View>
           <Text style={[styles.label, { color: colors.mutedForeground }]}>Priority</Text>
           <View style={styles.choiceRow}>
             {(['NORMAL', 'HIGH', 'URGENT'] as const).map(value => (
-              <Pressable key={value} onPress={() => setPriority(value)} style={[styles.choice, glassControlStyle(colors, priority === value ? value === 'URGENT' ? 'destructive' : value === 'HIGH' ? 'warning' : 'selected' : 'secondary')]}>
+              <NavyGradientPressable key={value} onPress={() => setPriority(value)} style={[styles.choice, glassControlStyle(colors, priority === value ? value === 'URGENT' ? 'destructive' : value === 'HIGH' ? 'warning' : 'selected' : 'secondary')]}>
                 <Text style={[styles.choiceText, { color: priority === value ? value === 'URGENT' ? colors.destructiveForeground : value === 'HIGH' ? colors.warningForeground : colors.selectionForeground : colors.mutedForeground }]}>{value}</Text>
-              </Pressable>
+              </NavyGradientPressable>
             ))}
           </View>
 
@@ -139,9 +140,9 @@ export default function AdminNotifications() {
             <Pressable disabled={saving} onPress={() => { void submit(false); }} style={[styles.secondaryButton, glassControlStyle(colors, 'secondary')]}>
               <Text style={[styles.secondaryText, { color: colors.foreground }]}>Save Draft</Text>
             </Pressable>
-            <Pressable disabled={saving} onPress={() => { void submit(true); }} style={[styles.primaryButton, glassControlStyle(colors, 'gold')]}>
+            <NavyGradientPressable disabled={saving} onPress={() => { void submit(true); }} style={[styles.primaryButton, glassControlStyle(colors, 'gold')]}>
               {saving ? <ActivityIndicator color={colors.primaryActionForeground} /> : <><Feather name="send" size={14} color={colors.primaryActionForeground} /><Text style={[styles.primaryText, { color: colors.primaryActionForeground }]}>Send Now</Text></>}
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         </View>
 
@@ -149,9 +150,9 @@ export default function AdminNotifications() {
         {loading ? <ActivityIndicator color={colors.action} /> : loadError ? (
           <View style={[styles.loadError, { borderColor: colors.border, backgroundColor: colors.card }]}>
             <Text style={[styles.empty, { color: colors.foreground }]}>{loadError}</Text>
-            <Pressable onPress={load} style={[styles.retryButton, glassControlStyle(colors, 'gold')]}>
+            <NavyGradientPressable onPress={load} style={[styles.retryButton, glassControlStyle(colors, 'gold')]}>
               <Text style={[styles.primaryText, { color: colors.primaryActionForeground }]}>Retry</Text>
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         ) : items.length === 0 ? (
           <Text style={[styles.empty, { color: colors.mutedForeground }]}>No announcements created yet.</Text>
@@ -161,7 +162,7 @@ export default function AdminNotifications() {
               <Text style={[styles.historyTitle, { color: colors.foreground }]}>{item.title}</Text>
               <Text style={[styles.historyMeta, { color: colors.mutedForeground }]}>{item.status} · {item.recipientCount || 0} recipients · {new Date(item.createdAt).toLocaleDateString('en-PK')}</Text>
             </View>
-            {item.status !== 'sent' ? <Pressable onPress={() => { void sendAdminAnnouncement(item.id).then(updated => setItems(current => current.map(entry => entry.id === updated.id ? updated : entry))).catch(() => Alert.alert('Could not send', 'Please try again.')); }} style={[styles.sendSmall, glassControlStyle(colors, 'gold')]}><Feather name="send" size={13} color={colors.primaryActionForeground} /></Pressable> : <Feather name="check-circle" size={18} color={colors.action} />}
+            {item.status !== 'sent' ? <NavyGradientPressable onPress={() => { void sendAdminAnnouncement(item.id).then(updated => setItems(current => current.map(entry => entry.id === updated.id ? updated : entry))).catch(() => Alert.alert('Could not send', 'Please try again.')); }} style={[styles.sendSmall, glassControlStyle(colors, 'gold')]}><Feather name="send" size={13} color={colors.primaryActionForeground} /></NavyGradientPressable> : <Feather name="check-circle" size={18} color={colors.action} />}
           </View>
         ))}
       </ScrollView>

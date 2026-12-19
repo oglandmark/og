@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useColors } from '@/hooks/useColors';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 
 export type BrowseIconName =
   | 'home'
@@ -94,7 +95,7 @@ export function PremiumBrowseIcon({
           <Feather name={name} size={iconSize} color={active ? colors.primary : colors.mutedForeground} />
         </View>
       </LinearGradient>
-      {active && <View style={[styles.status, { backgroundColor: colors.primary, borderColor: colors.card }]} />}
+      {active && <NavyGradientSurface style={[styles.status, { backgroundColor: colors.primary, borderColor: colors.card }]} />}
     </View>
   );
 }

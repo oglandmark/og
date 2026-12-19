@@ -14,6 +14,7 @@ import { AnimatedReveal } from '@/components/AnimatedReveal';
 import { getLeads, Lead } from '@/lib/leadsStore';
 import { getMyListings, UserListing, calcListingStats } from '@/lib/listingsStore';
 import { getAgentVisits } from '@/lib/agentVisitsStore';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 
 type Period = '7d' | '30d' | '90d' | '6m';
 
@@ -34,10 +35,10 @@ function cutoffDate(period: Period): Date {
 function ChangeChip({ val }: { val: number }) {
   const isPos = val >= 0;
   return (
-    <View style={[chip.wrap, { backgroundColor: isPos ? '#001F3F18' : '#001F3F18' }]}>
+    <NavyGradientSurface style={[chip.wrap, { backgroundColor: isPos ? '#001F3F18' : '#001F3F18' }]}>
       <Feather name={isPos ? 'trending-up' : 'trending-down'} size={10} color={isPos ? '#001F3F' : '#001F3F'} />
       <Text style={[chip.text, { color: isPos ? '#001F3F' : '#001F3F' }]}>{isPos ? '+' : ''}{val}%</Text>
-    </View>
+    </NavyGradientSurface>
   );
 }
 const chip = StyleSheet.create({
@@ -244,11 +245,11 @@ export default function AnalyticsScreen() {
                 {i > 0 && <View style={[st.divider, { backgroundColor: colors.border }]} />}
                 <View style={st.funnelRow}>
                   <Text style={[st.funnelLabel, { color: colors.mutedForeground }]}>{row.label}</Text>
-                  <View style={st.funnelBarWrap}>
+                  <NavyGradientSurface style={st.funnelBarWrap}>
                     <View style={[st.funnelBar, { width: `${pct}%` as `${number}%`, backgroundColor: row.color + '40' }]}>
                       <View style={[st.funnelBarInner, { backgroundColor: row.color, width: '50%' }]} />
                     </View>
-                  </View>
+                  </NavyGradientSurface>
                   <Text style={[st.funnelValue, { color: colors.foreground }]}>{row.value}</Text>
                 </View>
               </View>
@@ -266,9 +267,9 @@ export default function AnalyticsScreen() {
               <View key={l.id}>
                 {i > 0 && <View style={[st.divider, { backgroundColor: colors.border }]} />}
                 <View style={st.listingRow}>
-                  <View style={[st.rankBadge, { backgroundColor: i === 0 ? colors.gold + '22' : colors.secondary }]}>
+                  <NavyGradientSurface style={[st.rankBadge, { backgroundColor: i === 0 ? colors.gold + '22' : colors.secondary }]}>
                     <Text style={[st.rankText, { color: i === 0 ? colors.action : colors.mutedForeground }]}>#{i + 1}</Text>
-                  </View>
+                  </NavyGradientSurface>
                   <View style={{ flex: 1 }}>
                     <Text style={[st.listingTitle, { color: colors.foreground }]} numberOfLines={1}>{l.title}</Text>
                     <Text style={[st.listingArea, { color: colors.mutedForeground }]}>{l.city}</Text>
@@ -319,14 +320,14 @@ export default function AnalyticsScreen() {
               <View style={[st.funnelRow, { paddingVertical: 12 }]}>
                 <View style={[st.dot, { backgroundColor: row.color }]} />
                 <Text style={[st.funnelLabel, { color: colors.foreground, width: 80 }]}>{row.label}</Text>
-                <View style={st.funnelBarWrap}>
+                <NavyGradientSurface style={st.funnelBarWrap}>
                   <View style={[st.funnelBar, {
                     width: leads.length > 0 ? `${Math.round((row.count / leads.length) * 100)}%` as `${number}%` : '0%',
                     backgroundColor: row.color + '40',
                   }]}>
                     <View style={[st.funnelBarInner, { backgroundColor: row.color }]} />
                   </View>
-                </View>
+                </NavyGradientSurface>
                 <Text style={[st.funnelValue, { color: colors.foreground }]}>{row.count}</Text>
               </View>
             </View>

@@ -32,7 +32,7 @@ import { markNotificationRead } from '@/lib/api';
 
 SplashScreen.preventAutoHideAsync();
 const queryClient = new QueryClient();
-const STARTUP_SPLASH_DURATION_MS = 6_000;
+const STARTUP_SPLASH_DURATION_MS = 3_000;
 
 function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
   const colors = useColors();

@@ -47,14 +47,14 @@ const splashPlugin = appConfig.expo.plugins.find(
     Array.isArray(plugin) && plugin[0] === 'expo-splash-screen',
 );
 
-test('static splash releases the native screen and stays visible for six seconds', () => {
+test('static splash releases the native screen and stays visible for three seconds', () => {
   assert.ok(splashPlugin);
   assert.match(startupSplash, /onLayout=\{handleRootLayout\}/);
   assert.match(startupSplash, /onLoadEnd=\{handleLogoLoadEnd\}/);
   assert.match(startupSplash, /SplashScreen\.hideAsync/);
   assert.match(layout, /splashReady/);
   assert.match(layout, /onSplashReady=\{handleSplashReady\}/);
-  assert.match(layout, /STARTUP_SPLASH_DURATION_MS = 6_000/);
+  assert.match(layout, /STARTUP_SPLASH_DURATION_MS = 3_000/);
   assert.match(layout, /if \(!splashReady\) return;/);
   assert.match(layout, /setSplashDurationElapsed\(true\)/);
   assert.match(layout, /STARTUP_SPLASH_DURATION_MS/);

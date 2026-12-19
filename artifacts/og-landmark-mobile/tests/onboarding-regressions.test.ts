@@ -19,10 +19,10 @@ function contrastRatio(foreground: string, background: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-test('first launch skips onboarding and opens Home after the six-second static splash', () => {
+test('first launch skips onboarding and opens Home after the three-second static splash', () => {
   assert.match(layout, /splashReady/);
   assert.match(layout, /onSplashReady=\{handleSplashReady\}/);
-  assert.match(layout, /STARTUP_SPLASH_DURATION_MS = 6_000/);
+  assert.match(layout, /STARTUP_SPLASH_DURATION_MS = 3_000/);
   assert.match(layout, /splashDurationElapsed/);
   assert.match(layout, /router\.replace\('\/\(tabs\)'\)/);
   assert.doesNotMatch(layout, /getOnboardingCompletion\(\)|router\.replace\('\/onboarding'\)/);

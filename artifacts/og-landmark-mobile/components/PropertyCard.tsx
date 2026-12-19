@@ -180,11 +180,11 @@ function PropertyCardInner({
           >
             <NavyGradientSurface
               pointerEvents="none"
-              style={[styles.image, { backgroundColor: colors.actionDeep }]}
+              style={[StyleSheet.absoluteFill, { backgroundColor: colors.actionDeep }]}
             />
             <ExpoImage
               source={toExpoImageSource(images[activeImage] ?? images[0])}
-              style={[styles.image, { backgroundColor: 'transparent' }]}
+              style={StyleSheet.absoluteFill}
               contentFit="cover"
               cachePolicy="memory-disk"
             />

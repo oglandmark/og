@@ -39,11 +39,11 @@ The newly uploaded house-and-OG symbol and “OG LANDMARK” wordmark are the of
 
 **How to apply:** Keep both transparent contrast variants available, preserve the official wordmark in visible brand lockups, and leave unrelated page layouts unchanged.
 
-Mobile page canvases use #F8F9FB; the startup splash uses a static #F0F3F8 canvas with a rounded blue gradient panel and static white logo. Keep the cream app-icon background and creamy-white cards unchanged.
+Mobile page canvases use #F8F9FB; the static startup splash uses the reference blue gradient across the full screen with a white logo. Keep the cream app-icon background and creamy-white cards unchanged.
 
-**Why:** The user asked for #F8F9FB on app pages, then selected the screenshot's two-tone colors and requested a static splash.
+**Why:** The user asked for #F8F9FB on app pages, removed splash motion, then asked for the blue splash color to fill the screen.
 
-**How to apply:** Keep the startup splash static and use the sampled light-gray canvas and blue panel. Preserve other app logo animations, cards, and the app icon.
+**How to apply:** Keep the startup splash static and use the sampled blue gradient edge to edge. Preserve other app logo animations, cards, and the app icon.
 
 **Why:** The user requested a looping animation on the OG-and-roof mark in the mobile app, starting ten seconds after each page opens.
 

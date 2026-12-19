@@ -66,26 +66,26 @@ test('Expo Router keeps Home as the only root route', () => {
   assert.match(layout, /'\(tabs\)'/);
 });
 
-test('splash matches the reference canvas, rounded blue panel, and static logo', () => {
-  assert.equal(colors.light.splashBackground, '#F0F3F8');
-  assert.equal(colors.light.splashPanelTop, '#004D91');
-  assert.equal(colors.light.splashPanelMid, '#013D7C');
-  assert.equal(colors.light.splashPanelBottom, '#011748');
-  assert.match(startupSplash, /colors=\{\[colors\.splashPanelTop, colors\.splashPanelMid, colors\.splashPanelBottom\]\}/);
-  assert.match(startupSplash, /borderRadius: panelWidth \* 0\.095/);
+test('splash uses the reference blue gradient across the entire screen', () => {
+  assert.equal(colors.light.splashBackground, '#004D91');
+  assert.equal(colors.light.splashGradientTop, '#004D91');
+  assert.equal(colors.light.splashGradientMid, '#013D7C');
+  assert.equal(colors.light.splashGradientBottom, '#011748');
+  assert.match(startupSplash, /colors=\{\[colors\.splashGradientTop, colors\.splashGradientMid, colors\.splashGradientBottom\]\}/);
+  assert.doesNotMatch(startupSplash, /borderRadius|styles\.panel/);
   assert.match(startupSplash, /og-landmark-official-full-white\.png/);
   assert.match(startupSplash, /accessibilityLabel="OG Landmark logo"/);
-  assert.match(startupSplash, /StatusBar style="dark"/);
+  assert.match(startupSplash, /StatusBar style="light"/);
   assert.match(startupSplash, /<Svg/);
 });
 
-test('native splash uses the light screenshot canvas and keeps the app icon unchanged', () => {
-  assert.equal(splashPlugin?.[1].backgroundColor, '#F0F3F8');
-  assert.equal(splashPlugin?.[1].dark?.backgroundColor, '#F0F3F8');
+test('native splash uses full-screen blue and keeps the app icon unchanged', () => {
+  assert.equal(splashPlugin?.[1].backgroundColor, '#004D91');
+  assert.equal(splashPlugin?.[1].dark?.backgroundColor, '#004D91');
   assert.equal(splashPlugin?.[1].image, undefined);
   assert.equal(splashPlugin?.[1].dark?.image, undefined);
-  assert.equal(appConfig.expo.androidStatusBar?.barStyle, 'dark-content');
-  assert.equal(appConfig.expo.androidStatusBar?.backgroundColor, '#F0F3F8');
+  assert.equal(appConfig.expo.androidStatusBar?.barStyle, 'light-content');
+  assert.equal(appConfig.expo.androidStatusBar?.backgroundColor, '#004D91');
   assert.equal(appConfig.expo.android?.adaptiveIcon?.backgroundColor, '#F7F2E5');
   assert.equal(appConfig.expo.assetBundlePatterns?.includes('assets/splash/*'), false);
   assert.equal(existsSync(new URL('../assets/splash/og-landmark-intro.html', import.meta.url)), false);

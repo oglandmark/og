@@ -310,14 +310,17 @@ if (!fs.readFileSync(transparentSplashPath, "utf8").includes('android:fillColor=
 if (!splashOptions?.backgroundColor || !splashOptions?.dark?.backgroundColor) {
   fail("Light and dark native splash screens must define matching brand backgrounds.");
 }
-if (splashOptions?.backgroundColor !== "#F0F3F8" || splashOptions?.dark?.backgroundColor !== "#F0F3F8") {
-  fail("Native splash backgrounds must use the sampled light-gray canvas color.");
+if (splashOptions?.backgroundColor !== "#004D91" || splashOptions?.dark?.backgroundColor !== "#004D91") {
+  fail("Native splash backgrounds must use the full-screen blue color.");
 }
 if (config.android?.adaptiveIcon?.backgroundColor !== "#F7F2E5") {
   fail("Android adaptive icon background must use the cream app canvas color.");
 }
-if (config.androidStatusBar?.backgroundColor !== "#F0F3F8") {
-  fail("Android status bar must match the static splash canvas.");
+if (
+  config.androidStatusBar?.backgroundColor !== "#004D91" ||
+  config.androidStatusBar?.barStyle !== "light-content"
+) {
+  fail("Android status bar must match the full-screen blue splash.");
 }
 
 const sharedLogoComponent = fs.readFileSync(
@@ -372,11 +375,12 @@ const startupSplash = fs.readFileSync(
 if (
   !/<StartupSplash\s+colors=\{colors\}\s+overlay\s+onSplashReady=\{handleSplashReady\}\s*\/>/.test(startupLayout) ||
   !startupSplash.includes("og-landmark-official-full-white.png") ||
-  !startupSplash.includes("colors.splashPanelTop") ||
+  !startupSplash.includes("colors.splashGradientTop") ||
   !startupSplash.includes("onLayout={handleRootLayout}") ||
   !startupSplash.includes("onLoadEnd={handleLogoLoadEnd}") ||
+  /borderRadius|styles\.panel/.test(startupSplash) ||
   /WebView|iframe|requestAnimationFrame|withRepeat|withTiming/.test(startupSplash)
 ) {
-  fail("The in-app startup screen must show the static logo on the reference-style panel.");
+  fail("The in-app startup screen must show the static logo on a full-screen blue gradient.");
 }
-console.log("✓ Native splash uses the light canvas; the in-app splash is static with the official white logo.");
+console.log("✓ Native and in-app splash backgrounds are full-screen blue with a static official white logo.");

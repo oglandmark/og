@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef } from 'react';
-import { Image, Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Image, Platform, StyleSheet, useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -17,13 +17,12 @@ export function StartupSplash({
   overlay?: boolean;
   onSplashReady?: () => void;
 }) {
-  const { width, height } = useWindowDimensions();
+  const { width } = useWindowDimensions();
   const readyReported = useRef(false);
   const layoutReady = useRef(false);
   const logoReady = useRef(false);
   const nativeSplashHidePromise = useRef<Promise<void> | null>(null);
-  const panelWidth = Math.min(width * 0.78, height * 0.36, 380);
-  const logoWidth = panelWidth * 0.72;
+  const logoWidth = Math.min(width * 0.56, 320);
 
   const hideNativeSplash = useCallback(() => {
     if (!nativeSplashHidePromise.current) {
@@ -81,65 +80,55 @@ export function StartupSplash({
   const rootStyle = [
     styles.root,
     overlay && styles.overlay,
-    { backgroundColor: colors.splashBackground },
   ];
 
   return (
-    <View onLayout={handleRootLayout} style={rootStyle}>
-      <StatusBar style="dark" hidden={Platform.OS !== 'web'} />
-      <LinearGradient
-        colors={[colors.splashPanelTop, colors.splashPanelMid, colors.splashPanelBottom]}
-        locations={[0, 0.44, 1]}
-        style={[
-          styles.panel,
-          {
-            width: panelWidth,
-            height: panelWidth * 2.16,
-            borderRadius: panelWidth * 0.095,
-            shadowColor: colors.splashPanelBottom,
-          },
-        ]}
+    <LinearGradient
+      onLayout={handleRootLayout}
+      colors={[colors.splashGradientTop, colors.splashGradientMid, colors.splashGradientBottom]}
+      locations={[0, 0.44, 1]}
+      style={rootStyle}
+    >
+      <StatusBar style="light" hidden={Platform.OS !== 'web'} />
+      <Svg
+        pointerEvents="none"
+        viewBox="0 0 320 692"
+        preserveAspectRatio="none"
+        style={styles.blueprint}
       >
-        <Svg
-          pointerEvents="none"
-          viewBox="0 0 320 692"
-          preserveAspectRatio="none"
-          style={styles.blueprint}
-        >
-          <Path
-            d="M0 365h55v-68h43v-94h30v-70l32-34 32 34v70h30v95h43v67h22 M0 510h320 M74 297v68h24v-68z M130 203v-70l30-32 30 32v70 M224 365v-98h54v98 M0 452h50v-64h47v-23 M278 452h42"
-            fill="none"
-            stroke={colors.splashBackground}
-            strokeOpacity={0.09}
-            strokeWidth={1.5}
-          />
-          <Rect
-            x="144"
-            y="263"
-            width="38"
-            height="102"
-            fill="none"
-            stroke={colors.splashBackground}
-            strokeOpacity={0.08}
-            strokeWidth={1.5}
-          />
-          <Path
-            d="M163 0v98 M0 585h92v-54h49v54h38v-34h60v34h81"
-            fill="none"
-            stroke={colors.splashBackground}
-            strokeOpacity={0.07}
-            strokeWidth={1.5}
-          />
-        </Svg>
-        <Image
-          source={splashLogo}
-          resizeMode="contain"
-          onLoadEnd={handleLogoLoadEnd}
-          accessibilityLabel="OG Landmark logo"
-          style={{ width: logoWidth, height: logoWidth * 847 / 1147 }}
+        <Path
+          d="M0 365h55v-68h43v-94h30v-70l32-34 32 34v70h30v95h43v67h22 M0 510h320 M74 297v68h24v-68z M130 203v-70l30-32 30 32v70 M224 365v-98h54v98 M0 452h50v-64h47v-23 M278 452h42"
+          fill="none"
+          stroke={colors.splashWhite}
+          strokeOpacity={0.08}
+          strokeWidth={1.5}
         />
-      </LinearGradient>
-    </View>
+        <Rect
+          x="144"
+          y="263"
+          width="38"
+          height="102"
+          fill="none"
+          stroke={colors.splashWhite}
+          strokeOpacity={0.07}
+          strokeWidth={1.5}
+        />
+        <Path
+          d="M163 0v98 M0 585h92v-54h49v54h38v-34h60v34h81"
+          fill="none"
+          stroke={colors.splashWhite}
+          strokeOpacity={0.06}
+          strokeWidth={1.5}
+        />
+      </Svg>
+      <Image
+        source={splashLogo}
+        resizeMode="contain"
+        onLoadEnd={handleLogoLoadEnd}
+        accessibilityLabel="OG Landmark logo"
+        style={{ width: logoWidth, height: logoWidth * 847 / 1147 }}
+      />
+    </LinearGradient>
   );
 }
 
@@ -149,15 +138,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  panel: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    overflow: 'hidden',
-    elevation: 7,
-    shadowOpacity: 0.18,
-    shadowRadius: 22,
-    shadowOffset: { width: 0, height: 12 },
   },
   blueprint: {
     ...StyleSheet.absoluteFill,

@@ -24,15 +24,15 @@ test('Home top discovery structure matches the new header, search, hero, and cat
   assert.match(home, /<Feather name="menu" size=\{22\} color=\{colors\.action\} \/>/);
   assert.match(home, /testID="home-menu-action"[\s\S]*?s\.homeHeaderIconButton/);
   assert.match(home, /<MenuDrawer open=\{drawerOpen\}/);
-  assert.match(home, /testID="home-messages-action"/);
-  assert.match(home, /onPress=\{\(\) => router\.push\('\/\(tabs\)\/messages' as any\)\}/);
-  assert.match(home, /<Feather name="message-square" size=\{22\} color=\{colors\.action\} \/>/);
-  assert.match(home, /testID="home-messages-action"[\s\S]*?s\.homeHeaderIconButton/);
+  assert.doesNotMatch(home, /home-messages-action|message-square/);
+  assert.doesNotMatch(home, /Good morning,|Let’s find your next home/);
+  assert.match(home, /pointerEvents="none" style=\{s\.homeBrandCenter\}[\s\S]*?<BrandMark compact \/>/);
   const headerIconButtonStyle = home.slice(
     home.indexOf('homeHeaderIconButton:'),
     home.indexOf('homeBellWrap:', home.indexOf('homeHeaderIconButton:')),
   );
   assert.doesNotMatch(headerIconButtonStyle, /backgroundColor|borderWidth|borderColor|borderRadius/);
+  assert.match(home, /homeBrandCenter: \{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' \}/);
   assert.match(home, /<NotificationBell compact \/>/);
   assert.match(home, /testID="home-search-action"[\s\S]*?router\.push\('\/explore'/);
   assert.match(home, /testID="home-filter-action"[\s\S]*?router\.push\('\/explore'/);

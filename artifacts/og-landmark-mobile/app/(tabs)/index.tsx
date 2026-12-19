@@ -1704,19 +1704,9 @@ export default function HomeScreen() {
             >
               <Feather name="menu" size={22} color={colors.action} />
             </Pressable>
-            <View style={s.homeGreetingCopy}>
-              <Text style={[s.homeGreetingEyebrow, { color: colors.action }]}>Good morning,</Text>
-              <Text style={[s.homeGreetingTitle, { color: colors.foreground }]} numberOfLines={1}>Let’s find your next home</Text>
+            <View pointerEvents="none" style={s.homeBrandCenter}>
+              <BrandMark compact />
             </View>
-            <Pressable
-              onPress={() => router.push('/(tabs)/messages' as any)}
-              accessibilityRole="button"
-              accessibilityLabel="Open Messages"
-              testID="home-messages-action"
-              style={({ pressed }) => [s.homeHeaderIconButton, { opacity: pressed ? 0.72 : 1 }]}
-            >
-              <Feather name="message-square" size={22} color={colors.action} />
-            </Pressable>
             <View style={s.homeBellWrap}><NotificationBell compact /></View>
           </View>
 
@@ -2089,11 +2079,9 @@ const s = StyleSheet.create({
 
   homeDiscoveryTop: { paddingBottom: 15 },
   homeDiscoveryContent: { paddingHorizontal: 18 },
-  homeGreetingRow: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 9 },
+  homeGreetingRow: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', position: 'relative' },
   homeHeaderIconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  homeGreetingCopy: { flex: 1, minWidth: 0, paddingLeft: 2 },
-  homeGreetingEyebrow: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18 },
-  homeGreetingTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 15, lineHeight: 20, letterSpacing: -0.2 },
+  homeBrandCenter: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
   homeBellWrap: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   homeSearchRow: { minHeight: 52, marginTop: 17, marginBottom: 16, borderRadius: 17, borderWidth: 1, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 12 },
   homeSearchAction: { flex: 1, minWidth: 0, minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 12 },

@@ -240,9 +240,14 @@ const HOME_CATEGORY_ASSETS = {
 } as const;
 const HOME_DISCOVERY_CATEGORIES = [
   { key: 'for-you', label: 'For You', icon: 'grid', propertyType: undefined },
-  { key: 'house', label: 'House', icon: 'home', propertyType: 'House' },
-  { key: 'condo', label: 'Condo', icon: 'columns', propertyType: 'Apartment' },
-  { key: 'land', label: 'Land', icon: 'map-pin', propertyType: 'Plot,Agriculture Land' },
+  { key: 'houses', label: 'Houses', icon: 'home', propertyType: 'House' },
+  { key: 'apartments', label: 'Apartments', icon: 'columns', propertyType: 'Apartment' },
+  { key: 'plots-land', label: 'Plots & Land', icon: 'map-pin', propertyType: 'Plot,Agriculture Land' },
+  { key: 'commercial', label: 'Commercial', icon: 'briefcase', propertyType: 'Commercial' },
+  { key: 'agriculture-land', label: 'Agriculture Land', icon: 'sun', propertyType: 'Agriculture Land' },
+  { key: 'farmhouses', label: 'Farmhouses', icon: 'home', propertyType: 'Farmhouse,Farm House' },
+  { key: 'industrial', label: 'Industrial', icon: 'tool', propertyType: 'Industrial' },
+  { key: 'projects', label: 'Projects', icon: 'layers', propertyType: undefined, routeCategory: 'Projects' },
 ] as const;
 
 // ─── Static placeholder images ────────────────────────────────────────────────
@@ -1764,29 +1769,51 @@ export default function HomeScreen() {
             contentContainerStyle={s.homeCategoryRow}
             testID="home-property-category-shortcuts"
           >
-            {HOME_DISCOVERY_CATEGORIES.map((category, index) => (
-              <NavyGradientPressable
-                key={category.key}
-                testID={`home-property-category-${category.key}`}
-                accessibilityRole="button"
-                accessibilityLabel={`Browse ${category.label}`}
-                accessibilityHint={`Show ${category.label.toLowerCase()} properties in Explore`}
-                onPress={() => router.push({
-                  pathname: '/explore',
-                  params: {
-                    type: transaction,
-                    ...(category.propertyType ? { propertyType: category.propertyType } : {}),
-                  },
-                })}
-                style={({ pressed }) => [
-                  s.homeCategoryChip,
-                  { backgroundColor: index === 0 ? colors.action : colors.card, borderColor: colors.action, opacity: pressed ? 0.76 : 1 },
-                ]}
-              >
-                <Feather name={category.icon} size={15} color={index === 0 ? colors.primaryForeground : colors.action} />
-                <Text style={[s.homeCategoryLabel, { color: index === 0 ? colors.primaryForeground : colors.action }]}>{category.label}</Text>
-              </NavyGradientPressable>
-            ))}
+            {HOME_DISCOVERY_CATEGORIES.map((category, index) => {
+              const selected = index === 0;
+              const routeCategory = 'routeCategory' in category ? category.routeCategory : undefined;
+              return (
+                <NavyGradientPressable
+                  key={category.key}
+                  testID={`home-property-category-${category.key}`}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected }}
+                  accessibilityLabel={`Browse ${category.label}`}
+                  accessibilityHint={`Show ${category.label.toLowerCase()} in Explore`}
+                  onPress={() => router.push({
+                    pathname: '/explore',
+                    params: {
+                      type: transaction,
+                      ...(category.propertyType ? { propertyType: category.propertyType } : {}),
+                      ...(routeCategory ? { category: routeCategory } : {}),
+                    },
+                  })}
+                  style={({ pressed }) => [
+                    s.homeCategoryChip,
+                    {
+                      backgroundColor: selected ? colors.action : colors.card,
+                      borderColor: selected ? colors.action : colors.border,
+                      opacity: pressed ? 0.76 : 1,
+                    },
+                  ]}
+                >
+                  <NavyGradientSurface
+                    style={[
+                      s.homeCategoryIconWrap,
+                      {
+                        backgroundColor: selected ? colors.actionGlassHighlight : colors.actionGlassSoft,
+                        borderColor: selected ? colors.actionGlassHighlight : colors.actionGlassBorder,
+                      },
+                    ]}
+                  >
+                    <Feather name={category.icon} size={13} color={selected ? colors.primaryForeground : colors.action} />
+                  </NavyGradientSurface>
+                  <Text style={[s.homeCategoryLabel, { color: selected ? colors.primaryForeground : colors.action }]}>
+                    {category.label}
+                  </Text>
+                </NavyGradientPressable>
+              );
+            })}
           </ScrollView>
         </View>
       </View>
@@ -2077,9 +2104,10 @@ const s = StyleSheet.create({
   homeBannerSkeleton: { height: 22, width: '72%', borderRadius: 6 },
   homeBannerSkeletonShort: { height: 12, width: '48%', borderRadius: 5 },
   homeBannerRetry: { minHeight: 36, borderRadius: 10, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' },
-  homeCategoryRow: { gap: 9, paddingTop: 15, paddingBottom: 1 },
-  homeCategoryChip: { minHeight: 46, borderWidth: 1, borderRadius: 24, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
-  homeCategoryLabel: { fontFamily: 'Inter_500Medium', fontSize: 13 },
+  homeCategoryRow: { gap: 9, paddingTop: 15, paddingBottom: 2 },
+  homeCategoryChip: { minHeight: 48, borderWidth: 1, borderRadius: 24, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  homeCategoryIconWrap: { width: 25, height: 25, borderRadius: 13, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  homeCategoryLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 12, letterSpacing: 0.1 },
 
   // Section headers
   sectionHeader:    { paddingHorizontal: 18, paddingTop: 36, paddingBottom: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },

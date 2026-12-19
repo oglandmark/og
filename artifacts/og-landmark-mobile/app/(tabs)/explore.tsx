@@ -221,10 +221,10 @@ function matchesProperty(p: Property, f: FilterState, query: string): boolean {
   // Property type (OR)
   if (f.propertyTypes.length > 0) {
     const typeMatch = f.propertyTypes.some((t) => {
-      if (t === 'House')          return ['House', 'Villa', 'Apartment', 'Farm House', 'Duplex', 'Townhouse', 'Studio', 'Farmhouse'].includes(p.type);
+      if (t === 'House')          return ['House', 'Villa', 'Duplex', 'Townhouse', 'Studio'].includes(p.type);
       if (t === 'Plot')           return /plot/i.test(p.type);
       if (t === 'Industrial')     return /industrial|factory|warehouse/i.test(p.type);
-      if (t === 'Agriculture Land') return ['Agriculture Land', 'Farmhouse', 'Farm', 'Farm House'].includes(p.type) || /agri|farm/i.test(p.type);
+      if (t === 'Agriculture Land') return ['Agriculture Land', 'Farm', 'Farm Land'].includes(p.type) || /agricultur|farm land/i.test(p.type);
       if (t === 'Commercial')     return ['Commercial', 'Shop', 'Office', 'Plaza', 'Building', 'Warehouse', 'Showroom', 'Hotel'].includes(p.type) || /commercial|shop|office/i.test(p.type);
       return p.type === t;
     });

@@ -28,14 +28,24 @@ test('Home top discovery structure matches the new header, search, hero, and cat
   assert.match(home, /<HomeCategoryBannerCarousel slides=\{bannerSlides\} isVisible=\{tabFocused\} \/>/);
   assert.match(home, /testID="home-hero-banner"/);
   assert.match(home, /testID="home-property-category-shortcuts"/);
-  for (const label of ['For You', 'House', 'Condo', 'Land']) {
+  for (const label of ['For You', 'Houses', 'Apartments', 'Plots & Land', 'Commercial', 'Agriculture Land', 'Farmhouses', 'Industrial', 'Projects']) {
     assert.ok(home.includes(`label: '${label}'`), `${label} chip should be present`);
   }
-  for (const icon of ['grid', 'home', 'columns', 'map-pin']) {
+  for (const icon of ['grid', 'home', 'columns', 'map-pin', 'briefcase', 'sun', 'tool', 'layers']) {
     assert.ok(home.includes(`icon: '${icon}'`), `${icon} icon should be present on its category chip`);
   }
+  assert.match(home, /propertyType: 'House'/);
   assert.match(home, /propertyType: 'Apartment'/);
   assert.match(home, /propertyType: 'Plot,Agriculture Land'/);
+  assert.match(home, /propertyType: 'Commercial'/);
+  assert.match(home, /propertyType: 'Agriculture Land'/);
+  assert.match(home, /propertyType: 'Farmhouse,Farm House'/);
+  assert.match(home, /propertyType: 'Industrial'/);
+  assert.match(home, /routeCategory: 'Projects'/);
+  assert.match(home, /accessibilityState=\{\{ selected \}\}/);
+  assert.match(explore, /if \(t === 'House'\)\s+return \['House', 'Villa', 'Duplex', 'Townhouse', 'Studio'\]\.includes\(p\.type\)/);
+  assert.match(explore, /if \(t === 'Agriculture Land'\)\s+return \['Agriculture Land', 'Farm', 'Farm Land'\]\.includes\(p\.type\) \|\| \/agricultur\|farm land\/i\.test\(p\.type\)/);
+  assert.match(explore, /params\.category === 'Projects' \|\| params\.propertyType === 'Project'/);
   const top = home.slice(home.indexOf('testID="home-discovery-top"'), home.indexOf('testID="home-property-category-shortcuts"'));
   assert.ok(top.indexOf('home-profile-action') < top.indexOf('home-search-action'));
   assert.ok(top.indexOf('home-search-action') < top.indexOf('home-hero-banner'));

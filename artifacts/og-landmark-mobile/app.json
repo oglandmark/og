@@ -34,7 +34,7 @@
     },
     "androidStatusBar": {
       "barStyle": "dark-content",
-      "backgroundColor": "#F7F2E5"
+      "backgroundColor": "#F0F3F8"
     },
     "web": {
       "favicon": "./assets/images/og-landmark-app-icon.png",
@@ -43,8 +43,7 @@
     "assetBundlePatterns": [
       "assets/images/*",
       "assets/videos/*",
-      "assets/audio/*",
-      "assets/splash/*"
+      "assets/audio/*"
     ],
     "plugins": [
       [
@@ -56,7 +55,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F7F2E5",
+          "backgroundColor": "#F0F3F8",
           "resizeMode": "contain",
           "android": {
             "drawable": {
@@ -65,7 +64,7 @@
             }
           },
           "dark": {
-            "backgroundColor": "#F7F2E5"
+            "backgroundColor": "#F0F3F8"
           }
         }
       ],

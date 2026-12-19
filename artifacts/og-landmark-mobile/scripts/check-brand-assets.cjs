@@ -291,14 +291,14 @@ if (!splashOptions) {
   fail("The Expo native splash plugin must stay configured.");
 }
 if (splashOptions.image || splashOptions.dark?.image) {
-  fail("Native splash screens must not show a static logo; branding belongs to the animated in-app splash.");
+  fail("Native splash screens must not show a logo; branding belongs to the in-app splash.");
 }
 const transparentSplashDrawable = "./plugins/splash-transparent.xml";
 if (
   splashOptions.android?.drawable?.icon !== transparentSplashDrawable ||
   splashOptions.android?.drawable?.darkIcon !== transparentSplashDrawable
 ) {
-  fail("Android native splash must use a transparent icon drawable before the animated splash.");
+  fail("Android native splash must use a transparent icon drawable before the in-app splash.");
 }
 const transparentSplashPath = resolveAsset(
   "Transparent Android splash drawable",
@@ -310,11 +310,14 @@ if (!fs.readFileSync(transparentSplashPath, "utf8").includes('android:fillColor=
 if (!splashOptions?.backgroundColor || !splashOptions?.dark?.backgroundColor) {
   fail("Light and dark native splash screens must define matching brand backgrounds.");
 }
-if (splashOptions?.backgroundColor !== "#F7F2E5" || splashOptions?.dark?.backgroundColor !== "#F7F2E5") {
-  fail("Native splash backgrounds must use the cream app canvas color.");
+if (splashOptions?.backgroundColor !== "#F0F3F8" || splashOptions?.dark?.backgroundColor !== "#F0F3F8") {
+  fail("Native splash backgrounds must use the sampled light-gray canvas color.");
 }
 if (config.android?.adaptiveIcon?.backgroundColor !== "#F7F2E5") {
   fail("Android adaptive icon background must use the cream app canvas color.");
+}
+if (config.androidStatusBar?.backgroundColor !== "#F0F3F8") {
+  fail("Android status bar must match the static splash canvas.");
 }
 
 const sharedLogoComponent = fs.readFileSync(
@@ -366,30 +369,14 @@ const startupSplash = fs.readFileSync(
   path.resolve(projectRoot, "components/StartupSplash.tsx"),
   "utf8"
 );
-const splashReference = fs.readFileSync(
-  path.resolve(projectRoot, "assets/splash/og-landmark-intro.html"),
-  "utf8"
-);
-const splashTiming = fs.readFileSync(
-  path.resolve(projectRoot, "lib/splashHtml.ts"),
-  "utf8"
-);
 if (
-  !/<StartupSplash\s+colors=\{colors\}\s+overlay\s+fontsReady=\{fontsReady\}\s+onAnimationReady=\{handleSplashReady\}\s*\/>/.test(startupLayout) ||
-  !startupSplash.includes("og-landmark-intro.html") ||
-  !startupSplash.includes("prepareSplashHtml") ||
-  !startupSplash.includes("loadSplashLogoDataUri") ||
-  !splashReference.includes('id="officialMark"') ||
-  !splashReference.includes("__OG_LANDMARK_OFFICIAL_MARK_DATA_URI__") ||
-  !splashReference.includes("LANDMARK") ||
-  !splashReference.includes("requestAnimationFrame(loop)")
+  !/<StartupSplash\s+colors=\{colors\}\s+overlay\s+onSplashReady=\{handleSplashReady\}\s*\/>/.test(startupLayout) ||
+  !startupSplash.includes("og-landmark-official-full-white.png") ||
+  !startupSplash.includes("colors.splashPanelTop") ||
+  !startupSplash.includes("onLayout={handleRootLayout}") ||
+  !startupSplash.includes("onLoadEnd={handleLogoLoadEnd}") ||
+  /WebView|iframe|requestAnimationFrame|withRepeat|withTiming/.test(startupSplash)
 ) {
-  fail("The in-app startup splash must load the supplied animated OG Landmark HTML.");
+  fail("The in-app startup screen must show the static logo on the reference-style panel.");
 }
-if (
-  !/STARTUP_SPLASH_ANIMATION_DURATION_MS\s*=\s*7_000\b/.test(splashTiming) ||
-  !/const D=7\b/.test(splashReference)
-) {
-  fail("The branded startup animation and its display duration must both be seven seconds.");
-}
-console.log("✓ Native splash is color-only; the in-app splash loads the supplied animated scene and runs for seven seconds.");
+console.log("✓ Native splash uses the light canvas; the in-app splash is static with the official white logo.");

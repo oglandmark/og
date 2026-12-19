@@ -30,7 +30,6 @@ import {
 } from '@/lib/pushNotifications';
 import { markNotificationRead } from '@/lib/api';
 import { getOnboardingCompletion } from '@/lib/onboarding';
-import { STARTUP_SPLASH_ANIMATION_DURATION_MS } from '@/lib/splashHtml';
 
 SplashScreen.preventAutoHideAsync();
 const queryClient = new QueryClient();
@@ -42,22 +41,10 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
   const segments = useSegments();
   const router = useRouter();
   const [navigationReady, setNavigationReady] = React.useState(false);
-  const [splashDurationElapsed, setSplashDurationElapsed] = React.useState(false);
-  const splashDurationTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [splashReady, setSplashReady] = React.useState(false);
   const handledNotificationResponses = React.useRef(new Set<string>());
 
-  const handleSplashReady = React.useCallback((animated: boolean) => {
-    if (splashDurationTimer.current) return;
-    const remaining = animated ? STARTUP_SPLASH_ANIMATION_DURATION_MS : 0;
-    splashDurationTimer.current = setTimeout(
-      () => setSplashDurationElapsed(true),
-      remaining,
-    );
-  }, []);
-
-  useEffect(() => () => {
-    if (splashDurationTimer.current) clearTimeout(splashDurationTimer.current);
-  }, []);
+  const handleSplashReady = React.useCallback(() => setSplashReady(true), []);
 
   useEffect(() => {
     let mounted = true;
@@ -228,12 +215,11 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
         <Stack.Screen name="(auth)" options={{ presentation: 'card' }} />
         <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false }} />
       </Stack>
-      {(isLoading || !navigationReady || !splashDurationElapsed) && (
+      {(isLoading || !navigationReady || !splashReady) && (
         <StartupSplash
           colors={colors}
           overlay
-          fontsReady={fontsReady}
-          onAnimationReady={handleSplashReady}
+          onSplashReady={handleSplashReady}
         />
       )}
     </View>

@@ -19,9 +19,10 @@ function contrastRatio(foreground: string, background: string): number {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-test('first launch routes through three category onboarding slides after the animated splash', () => {
-  assert.match(layout, /STARTUP_SPLASH_ANIMATION_DURATION_MS/);
-  assert.match(layout, /onAnimationReady=\{handleSplashReady\}/);
+test('first launch routes through onboarding after the static startup screen is ready', () => {
+  assert.match(layout, /splashReady/);
+  assert.match(layout, /onSplashReady=\{handleSplashReady\}/);
+  assert.doesNotMatch(layout, /STARTUP_SPLASH_ANIMATION_DURATION_MS|splashDurationTimer/);
   assert.match(layout, /getOnboardingCompletion\(\)/);
   assert.match(layout, /router\.replace\('\/onboarding'\)/);
   assert.match(onboarding, /key: 'homes'/);

@@ -70,5 +70,5 @@
 - [Promise section visual reference](promise-section-design.md) — the Expo Promise card must follow the supplied portrait artwork with its abstract background, not a landscape photo card.
 - [Mobile button colors](mobile-button-brand-colors.md) — use the new blue palette for mobile actions; reserve the official logo colors for its artwork.
 - [Android tab refresh rendering](android-tab-refresh.md) — on the user's Android Expo Go preview, native pull-to-refresh blanked buyer tab content even with plain props.
-- [Silent startup splash](splash-audio-autoplay.md) — keep the startup animation silent while preserving unrelated app audio, such as listing videos.
+- [Static silent startup splash](splash-audio-autoplay.md) — keep the startup screen static and silent while preserving unrelated app audio.
 - [iPad orientation config](ipad-orientation-config.md) — enabling Expo tablet support adds the four iPad orientations without changing the app's root portrait setting for phones and Android.

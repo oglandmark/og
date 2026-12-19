@@ -12,6 +12,7 @@ import { router } from 'expo-router';
 import { useAuth } from '@/context/AuthContext';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { BrandMark } from '@/components/BrandMark';
 import brandColors from '@/constants/colors';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 
@@ -84,10 +85,7 @@ export default function AdminLoginScreen() {
 
         {/* Logo area */}
         <View style={s.logoWrap}>
-          <View style={s.shield}>
-            <Feather name="shield" size={36} color={colors.gold} />
-          </View>
-          <Text style={s.brand}>OG Landmark</Text>
+          <BrandMark inverse size="hero" />
           <Text style={s.sub}>Admin Panel</Text>
         </View>
 
@@ -192,8 +190,6 @@ const s = StyleSheet.create({
   scroll:   { flexGrow: 1, padding: 20 },
   back:     { marginBottom: 16 },
   logoWrap: { alignItems: 'center', marginBottom: 28 },
-  shield:   { width: 72, height: 72, borderRadius: 22, backgroundColor: brandColors.light.gold + '18', alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
-  brand:    { fontFamily: 'Inter_700Bold', fontSize: 22, color: brandColors.light.gold, letterSpacing: 0.5 },
   sub:      { fontFamily: 'Inter_400Regular', fontSize: 12, color: brandColors.light.splashMuted, letterSpacing: 2, marginTop: 3, textTransform: 'uppercase' },
   card:     { borderRadius: 22, padding: 22 },
   title:    { fontFamily: 'Inter_700Bold', fontSize: 20, color: brandColors.light.primaryForeground, marginBottom: 6 },

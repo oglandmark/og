@@ -1,0 +1,23 @@
+/* Preserve the compiled Admin UI while using the official wordmark on navy. */
+#root h1.text-3xl.tracking-wide {
+  width: min(260px, 84vw);
+  height: 29px;
+  margin: 0 auto;
+  overflow: hidden;
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0;
+  background: center / contain no-repeat
+    url("/og-landmark-official-wordmark-white.png");
+}
+
+#root aside > div:first-child > div > div:first-child {
+  width: 128px;
+  height: 16px;
+  overflow: hidden;
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0;
+  background: left center / contain no-repeat
+    url("/og-landmark-official-wordmark-white.png");
+}

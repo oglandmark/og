@@ -21,6 +21,7 @@ const cachedBuildStart = 'function build(f){E.clear();';
 const defaultParticleMarkup = 'pts+=`<circle id="p${i}" r="2" fill="${PT[i].c}"/>`';
 const sizedParticleMarkup = 'pts+=`<circle id="p${i}" r="${PT[i].r}" fill="${PT[i].c}"/>`';
 const dynamicParticleRadius = "e.setAttribute('r',p.r);";
+const officialMarkPlaceholder = '__OG_LANDMARK_OFFICIAL_MARK_DATA_URI__';
 const paletteColors = {
   cream: [247, 242, 229],
   creamyWhite: [255, 253, 247],
@@ -99,9 +100,12 @@ export function resolveSplashAssetUri(uri: string, origin: string): string {
   return new URL(`${asset.pathname}${asset.search}${asset.hash}`, appOrigin).href;
 }
 
-export function prepareSplashHtml(source: string): string {
+export function prepareSplashHtml(source: string, officialMarkDataUri: string): string {
   if (!controlPanelMarkup.test(source)) {
     throw new Error('Splash reference is missing its expected control panel.');
+  }
+  if (!officialMarkDataUri.startsWith('data:image/png;base64,')) {
+    throw new Error('Splash needs the transparent OG Landmark mark as a PNG data URI.');
   }
   if (
     !source.includes('let snd=false;') ||
@@ -114,7 +118,8 @@ export function prepareSplashHtml(source: string): string {
     !source.includes(defaultParticleMarkup) ||
     !source.includes(dynamicParticleRadius) ||
     (!source.includes(legacySplashBackground) && !source.includes(creamSplashBackground)) ||
-    (!source.includes(legacyLogoGradient) && !source.includes(navyLogoGradient))
+    (!source.includes(legacyLogoGradient) && !source.includes(navyLogoGradient)) ||
+    !source.includes(officialMarkPlaceholder)
   ) {
     throw new Error('Splash reference changed; update the splash adapter.');
   }
@@ -135,7 +140,8 @@ export function prepareSplashHtml(source: string): string {
     .replace(directElementLookup, cachedElementLookup)
     .replace(buildStart, cachedBuildStart)
     .replace(defaultParticleMarkup, sizedParticleMarkup)
-    .replace(dynamicParticleRadius, '');
+    .replace(dynamicParticleRadius, '')
+    .replaceAll(officialMarkPlaceholder, officialMarkDataUri);
 
   return normalizeSplashColors(prepared);
 }

@@ -1,12 +1,12 @@
 /** Monochrome navy OG Landmark roof-and-OG brand mark. */
 import React, { useCallback, useEffect } from 'react';
-import { Defs, G, LinearGradient, Path, Stop, Svg } from 'react-native-svg';
+import { Image, StyleSheet } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { Platform } from 'react-native';
 import Animated, {
   cancelAnimation,
   Easing,
-  useAnimatedProps,
+  useAnimatedStyle,
   useSharedValue,
   withDelay,
   withRepeat,
@@ -14,26 +14,11 @@ import Animated, {
   withTiming,
   ReduceMotion,
 } from 'react-native-reanimated';
-import { useColors } from '@/hooks/useColors';
 
-const O_PATH = 'M110 100 A40 40 0 0 0 30 100 A40 40 0 0 0 110 100';
-const G_PATH = 'M182.8 77.1 A40 40 0 1 0 190 100 L152 100';
-const ROOF_PATH = 'M60 38 L110 5 L160 38';
-const O_LENGTH = 2 * Math.PI * 40;
-const G_LENGTH = 265;
-const ROOF_LENGTH = 120;
+const NAVY_MARK = require('../assets/images/og-landmark-official-mark-navy.png');
+const LIGHT_MARK = require('../assets/images/og-landmark-official-mark-white.png');
 
-const AnimatedPath = Animated.createAnimatedComponent(Path);
-const AnimatedGroup = Animated.createAnimatedComponent(G);
-
-function easedProgress(value: number, start: number, end: number, easeOut = false) {
-  'worklet';
-  const progress = Math.min(1, Math.max(0, (value - start) / (end - start)));
-  if (easeOut) return 1 - Math.pow(1 - progress, 3);
-  return progress < 0.5
-    ? 4 * progress * progress * progress
-    : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-}
+const AnimatedMark = Animated.createAnimatedComponent(Image);
 
 export function OGLandmarkLogo({
   size = 80,
@@ -46,25 +31,27 @@ export function OGLandmarkLogo({
   animateOnWeb?: boolean;
   focused?: boolean;
 }) {
-  const colors = useColors();
-  const timeline = useSharedValue(8);
-  const gradientId = React.useId().replace(/:/g, '');
+  const scale = useSharedValue(1);
 
   const startAnimation = useCallback(() => {
-    cancelAnimation(timeline);
-    timeline.value = 8;
+    cancelAnimation(scale);
+    scale.value = 1;
     // The user explicitly wants the brand-mark animation on iOS even when
     // Reduce Motion is enabled. Keep this exception local to the logo.
     if (Platform.OS === 'web' && !animateOnWeb) return;
-    timeline.value = withDelay(
+    scale.value = withDelay(
       5_000,
       withRepeat(
         withSequence(
           ReduceMotion.Never,
-          withTiming(0, { duration: 1, reduceMotion: ReduceMotion.Never }),
-          withTiming(8, {
-            duration: 8000,
-            easing: Easing.linear,
+          withTiming(1.035, {
+            duration: 950,
+            easing: Easing.inOut(Easing.quad),
+            reduceMotion: ReduceMotion.Never,
+          }),
+          withTiming(1, {
+            duration: 950,
+            easing: Easing.inOut(Easing.quad),
             reduceMotion: ReduceMotion.Never,
           }),
         ),
@@ -75,11 +62,11 @@ export function OGLandmarkLogo({
       ),
       ReduceMotion.Never,
     );
-  }, [animateOnWeb, timeline]);
+  }, [animateOnWeb, scale]);
   const stopAnimation = useCallback(() => {
-    cancelAnimation(timeline);
-    timeline.value = 8;
-  }, [timeline]);
+    cancelAnimation(scale);
+    scale.value = 1;
+  }, [scale]);
 
   useFocusEffect(
     useCallback(() => {
@@ -98,123 +85,21 @@ export function OGLandmarkLogo({
     return stopAnimation;
   }, [focused, startAnimation, stopAnimation]);
 
-  const oAnimatedProps = useAnimatedProps(() => ({
-    strokeDashoffset:
-      O_LENGTH * (1 - easedProgress(timeline.value, 0.5, 1.75)),
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.value }],
   }));
-  const gAnimatedProps = useAnimatedProps(() => ({
-    strokeDashoffset:
-      G_LENGTH * (1 - easedProgress(timeline.value, 1.25, 2.55)),
-  }));
-  const roofAnimatedProps = useAnimatedProps(() => {
-    const progress = easedProgress(timeline.value, 2.45, 3.1, true);
-    return {
-      transform: `translate(0, ${-16 * (1 - progress)})`,
-    };
-  });
-  const roofStrokeAnimatedProps = useAnimatedProps(() => {
-    const progress = easedProgress(timeline.value, 2.45, 3.1, true);
-    return {
-      strokeDashoffset: ROOF_LENGTH * (1 - progress),
-    };
-  });
-
-  const markStroke = inverse
-    ? colors.splashWhite
-    : `url(#${gradientId})`;
-  const logoColor = inverse ? colors.splashWhite : colors.action;
 
   return (
-    <Svg
-      width={size}
-      height={size}
-      viewBox="15 0 190 150"
-      preserveAspectRatio="xMidYMid meet"
-      accessibilityLabel="OG Landmark roof and OG logo"
-    >
-      <Defs>
-        <LinearGradient
-          id={gradientId}
-          x1="30"
-          y1="0"
-          x2="198"
-          y2="0"
-          gradientUnits="userSpaceOnUse"
-        >
-          <Stop offset="0" stopColor={logoColor} />
-          <Stop offset="0.5" stopColor={logoColor} />
-          <Stop offset="1" stopColor={logoColor} />
-        </LinearGradient>
-      </Defs>
-
-      <AnimatedPath
-        d={O_PATH}
-        fill="none"
-        stroke={markStroke}
-        strokeWidth={18}
-        strokeOpacity={0.18}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeDasharray={`${O_LENGTH} ${O_LENGTH}`}
-        animatedProps={oAnimatedProps}
-      />
-      <AnimatedPath
-        d={G_PATH}
-        fill="none"
-        stroke={markStroke}
-        strokeWidth={18}
-        strokeOpacity={0.18}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeDasharray={`${G_LENGTH} ${G_LENGTH}`}
-        animatedProps={gAnimatedProps}
-      />
-      <AnimatedGroup animatedProps={roofAnimatedProps}>
-        <AnimatedPath
-          d={ROOF_PATH}
-          fill="none"
-          stroke={logoColor}
-          strokeWidth={14}
-          strokeOpacity={0.2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray={`${ROOF_LENGTH} ${ROOF_LENGTH}`}
-          animatedProps={roofStrokeAnimatedProps}
-        />
-      </AnimatedGroup>
-
-      <AnimatedPath
-        d={O_PATH}
-        fill="none"
-        stroke={markStroke}
-        strokeWidth={16}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeDasharray={`${O_LENGTH} ${O_LENGTH}`}
-        animatedProps={oAnimatedProps}
-      />
-      <AnimatedPath
-        d={G_PATH}
-        fill="none"
-        stroke={markStroke}
-        strokeWidth={16}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeDasharray={`${G_LENGTH} ${G_LENGTH}`}
-        animatedProps={gAnimatedProps}
-      />
-      <AnimatedGroup animatedProps={roofAnimatedProps}>
-        <AnimatedPath
-          d={ROOF_PATH}
-          fill="none"
-          stroke={logoColor}
-          strokeWidth={12}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeDasharray={`${ROOF_LENGTH} ${ROOF_LENGTH}`}
-          animatedProps={roofStrokeAnimatedProps}
-        />
-      </AnimatedGroup>
-    </Svg>
+    <AnimatedMark
+      source={inverse ? LIGHT_MARK : NAVY_MARK}
+      resizeMode="contain"
+      style={[styles.mark, { width: size, height: size }, animatedStyle]}
+      accessibilityRole="image"
+      accessibilityLabel="Official OG Landmark logo mark"
+    />
   );
 }
+
+const styles = StyleSheet.create({
+  mark: { alignSelf: 'center' },
+});

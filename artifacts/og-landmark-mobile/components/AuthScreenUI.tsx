@@ -13,7 +13,7 @@ import { Feather, FontAwesome5 } from '@expo/vector-icons';
 import Svg, { Circle } from 'react-native-svg';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { OGLandmarkLogo } from '@/components/OGLandmarkLogo';
+import { BrandMark } from '@/components/BrandMark';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import { KeyboardAwareScrollViewCompat } from '@/components/KeyboardAwareScrollViewCompat';
 import { useLanguage } from '@/context/LanguageContext';
@@ -62,11 +62,7 @@ export function AuthScreenFrame({
         <Circle cx={22} cy={206} r={1} fill={colors.splashWhite} />
       </Svg>
       <View style={[styles.brand, { top: brandTop }]}>
-        <OGLandmarkLogo size={42} animateOnWeb />
-        <Text style={styles.wordmark}>
-          <Text style={{ color: colors.action, fontFamily: 'Inter_700Bold' }}>OG</Text>
-          <Text style={{ color: colors.foreground, fontFamily: 'Inter_600SemiBold' }}> LANDMARK</Text>
-        </Text>
+        <BrandMark animateOnWeb />
       </View>
       <Image
         source={HOUSE}
@@ -257,8 +253,7 @@ const styles = StyleSheet.create({
   root: { flex: 1 },
   hero: { position: 'absolute', top: 0, left: 0, right: 0, height: 360 },
   heroDetails: { position: 'absolute', top: 0, left: 0 },
-  brand: { position: 'absolute', left: 24, flexDirection: 'row', alignItems: 'center', gap: 10 },
-  wordmark: { fontFamily: 'Inter_600SemiBold', fontSize: 13, letterSpacing: 3 },
+  brand: { position: 'absolute', left: 24, alignItems: 'flex-start' },
   backArrowButton: {
     position: 'absolute',
     top: 10,

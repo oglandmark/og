@@ -3,7 +3,7 @@ name: Mobile polish guardrails
 description: Durable UI rules for extending the OG Landmark Expo app without changing its product identity or creating invalid web markup.
 ---
 
-Use shared semantic tokens and reusable controls for new mobile UI. Keep mobile UI, app icons, and splash output within cream (#F7F2E5), creamy white (#FFFDF7), Navy Blue (#001F3F), and opacity variants. Use cream canvases, creamy-white cards, accessible navy accents, and a cream-backed navy app icon. The shared mobile roof + OG logo is monochrome navy on light surfaces and white-inverse on dark/photo surfaces; keep the separate website master mark and its original teal-to-gold artwork unchanged. Keep the former three-pillar mark out of the product. The Home header must show the full “OG Landmark” wordmark beside the mark; keep app icons symbol-only and use symbol-only marks in other compact headers unless requested otherwise. Keep the animated app-opening splash visible for at least 7 seconds; do not restore a separate static logo-only native splash image. Interactive property cards must keep their image, favorite, share, and media controls outside the body detail press target; do not nest pressable controls inside another pressable.
+Use shared semantic tokens and reusable controls for new mobile UI. Keep mobile UI, app icons, and splash output within cream (#F7F2E5), creamy white (#FFFDF7), Navy Blue (#001F3F), and opacity variants. Use cream canvases, creamy-white cards, accessible navy accents, and a cream-backed navy app icon. Use the newly approved OG Landmark house-and-OG symbol and wordmark across the mobile app and website, with navy artwork on light surfaces and creamy-white artwork on dark/photo surfaces. Keep the former three-pillar mark out of the product. The Home header must show the full “OG LANDMARK” wordmark beside the mark; keep app icons symbol-only and use symbol-only marks in other compact headers unless requested otherwise. Keep the animated app-opening splash visible for at least 7 seconds; do not restore a separate static logo-only native splash image. Interactive property cards must keep their image, favorite, share, and media controls outside the body detail press target; do not nest pressable controls inside another pressable.
 
 For property-listing selection UI, use premium flat 2D Feather line icons rather than emoji glyphs, with navy treatments only.
 
@@ -33,11 +33,11 @@ Guest Profile keeps six locked activity shortcuts and the five public Settings l
 
 **How to apply:** Extend `PolishedUI` and the semantic color/layout tokens before adding one-off controls. Use the official roof/house + OG mark in #001F3F on light surfaces and its white inverse on dark surfaces. Keep the three-pillar artwork out of active app, web, portal, legal-page, and icon assets. Keep cards borderless while retaining accessible outlines for inputs and selection controls. For cards, make the body the detail target and leave media/action controls as sibling press targets. Respect reduced-motion settings in shared animations, except the official logo mark, which the user explicitly wants animated on iOS even when Reduce Motion is enabled; keep that override local to the logo.
 
-The user-provided navy rounded-square logo with a gold roof and turquoise-to-gold OG monogram is the official website logo. Use this master mark consistently in public pages, account portals, admin areas, and browser icons; do not substitute older logo variants.
+The newly uploaded house-and-OG symbol and “OG LANDMARK” wordmark are the official logo across the website and mobile app. Use navy artwork on light surfaces and creamy-white artwork on dark or photo surfaces; use the symbol alone for icons and compact placements, and the full wordmark for larger brand placements. Do not use the former teal-and-gold mark.
 
-**Why:** The user identified this specific image as the official logo on November 6, 2026.
+**Why:** The user designated the new upload as the official logo for both products on December 19, 2026.
 
-**How to apply:** When updating website branding, use the supplied master mark as-is and preserve its square silhouette. Keep unrelated website assets and page layouts unchanged.
+**How to apply:** Keep both transparent contrast variants available, preserve the official wordmark in visible brand lockups, and leave unrelated page layouts unchanged.
 
 **Why:** The user requested a looping animation on the OG-and-roof mark in the mobile app, starting ten seconds after each page opens.
 

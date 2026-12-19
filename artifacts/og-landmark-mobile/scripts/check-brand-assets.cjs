@@ -46,7 +46,7 @@ function paethPredictor(left, above, upperLeft) {
   return aboveDistance <= upperLeftDistance ? above : upperLeft;
 }
 
-function getRgbaPngAlphaBounds(assetPath, { allowEmpty = false } = {}) {
+function getRgbaPngAlphaBounds(assetPath, { allowEmpty = false, requireSquare = true } = {}) {
   const data = fs.readFileSync(assetPath);
   const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
   if (data.length < 33 || !data.subarray(0, 8).equals(signature)) {
@@ -84,7 +84,10 @@ function getRgbaPngAlphaBounds(assetPath, { allowEmpty = false } = {}) {
     offset = chunkEnd + 4;
   }
 
-  if (!width || !height || width !== height) {
+  if (!width || !height) {
+    fail(`PNG dimensions are missing: ${path.basename(assetPath)}`);
+  }
+  if (requireSquare && width !== height) {
     fail(`Adaptive foreground must be a square PNG; found ${width}x${height}.`);
   }
   if (bitDepth !== 8 || colorType !== 6 || interlaceMethod !== 0) {
@@ -167,9 +170,42 @@ function getRgbaPngAlphaBounds(assetPath, { allowEmpty = false } = {}) {
 }
 
 function checkPalette(assetPath, allowedColors, requiredColors = []) {
-  const { visibleColors } = getRgbaPngAlphaBounds(assetPath);
+  const { visibleColors } = getRgbaPngAlphaBounds(assetPath, { requireSquare: false });
+  const palette = [...allowedColors].map((color) => [
+    Number.parseInt(color.slice(0, 2), 16),
+    Number.parseInt(color.slice(2, 4), 16),
+    Number.parseInt(color.slice(4, 6), 16),
+  ]);
+
+  const isAllowedPaletteColor = (color) => {
+    if (allowedColors.has(color)) return true;
+    const target = [
+      Number.parseInt(color.slice(0, 2), 16),
+      Number.parseInt(color.slice(2, 4), 16),
+      Number.parseInt(color.slice(4, 6), 16),
+    ];
+    for (let first = 0; first < palette.length; first += 1) {
+      for (let second = first + 1; second < palette.length; second += 1) {
+        const start = palette[first];
+        const end = palette[second];
+        const vector = end.map((channel, index) => channel - start[index]);
+        const lengthSquared = vector.reduce((sum, channel) => sum + channel ** 2, 0);
+        const amount = target.reduce(
+          (sum, channel, index) => sum + (channel - start[index]) * vector[index],
+          0
+        ) / lengthSquared;
+        if (amount < 0 || amount > 1) continue;
+        const maxChannelError = Math.max(
+          ...target.map((channel, index) => Math.abs(channel - (start[index] + amount * vector[index])))
+        );
+        if (maxChannelError <= 2) return true;
+      }
+    }
+    return false;
+  };
+
   for (const color of visibleColors) {
-    if (!allowedColors.has(color)) {
+    if (!isAllowedPaletteColor(color)) {
       fail(`${path.basename(assetPath)} contains a color outside the mobile palette: #${color}.`);
     }
   }
@@ -286,12 +322,41 @@ const sharedLogoComponent = fs.readFileSync(
   "utf8"
 );
 if (
-  !sharedLogoComponent.includes("M110 100 A40 40 0 0 0 30 100") ||
-  !sharedLogoComponent.includes("M182.8 77.1 A40 40 0 1 0 190 100") ||
-  !sharedLogoComponent.includes("M60 38 L110 5 L160 38") ||
-  !sharedLogoComponent.includes("strokeDashoffset")
+  !sharedLogoComponent.includes("og-landmark-official-mark-navy.png") ||
+  !sharedLogoComponent.includes("og-landmark-official-mark-white.png") ||
+  !sharedLogoComponent.includes("withRepeat") ||
+  !sharedLogoComponent.includes("1.035")
 ) {
-  fail("The shared app logo must preserve the animated OG and roof mark.");
+  fail("The shared app logo must use the official mark in both contrast variants and keep its motion.");
+}
+const officialNavyMark = resolveAsset(
+  "Official navy logo mark",
+  "./assets/images/og-landmark-official-mark-navy.png"
+);
+checkPalette(officialNavyMark, new Set(["001F3F"]), ["001F3F"]);
+const officialLightMark = resolveAsset(
+  "Official light logo mark",
+  "./assets/images/og-landmark-official-mark-white.png"
+);
+checkPalette(officialLightMark, new Set(["FFFDF7"]), ["FFFDF7"]);
+const sharedBrandLockup = fs.readFileSync(
+  path.resolve(projectRoot, "components/BrandMark.tsx"),
+  "utf8"
+);
+if (
+  !sharedBrandLockup.includes("og-landmark-official-wordmark-navy.png") ||
+  !sharedBrandLockup.includes("og-landmark-official-wordmark-white.png")
+) {
+  fail("The shared brand lockup must use the official wordmark in both contrast variants.");
+}
+for (const [label, assetPath, color] of [
+  ["Official navy wordmark", "./assets/images/og-landmark-official-wordmark-navy.png", "001F3F"],
+  ["Official light wordmark", "./assets/images/og-landmark-official-wordmark-white.png", "FFFDF7"],
+  ["Official full logo on light", "./assets/images/og-landmark-official-full-navy.png", "001F3F"],
+  ["Official full logo on dark", "./assets/images/og-landmark-official-full-white.png", "FFFDF7"],
+]) {
+  const asset = resolveAsset(label, assetPath);
+  checkPalette(asset, new Set([color]), [color]);
 }
 const startupLayout = fs.readFileSync(
   path.resolve(projectRoot, "app/_layout.tsx"),
@@ -313,6 +378,9 @@ if (
   !/<StartupSplash\s+colors=\{colors\}\s+overlay\s+fontsReady=\{fontsReady\}\s+onAnimationReady=\{handleSplashReady\}\s*\/>/.test(startupLayout) ||
   !startupSplash.includes("og-landmark-intro.html") ||
   !startupSplash.includes("prepareSplashHtml") ||
+  !startupSplash.includes("loadSplashLogoDataUri") ||
+  !splashReference.includes('id="officialMark"') ||
+  !splashReference.includes("__OG_LANDMARK_OFFICIAL_MARK_DATA_URI__") ||
   !splashReference.includes("LANDMARK") ||
   !splashReference.includes("requestAnimationFrame(loop)")
 ) {

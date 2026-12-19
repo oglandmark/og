@@ -51,9 +51,12 @@ $('wrap').innerHTML=`<svg id="sv" shape-rendering="geometricPrecision" text-rend
 <g id="rg" opacity="0">${ring(r1,0,'ra')}${ring(r2,0,'rb')}</g>
 <circle id="sw1" cx="${lcx}" cy="${lcy}" r="0" fill="none" stroke="#C9A55C" opacity="0"/><circle id="sw2" cx="${lcx}" cy="${lcy}" r="0" fill="none" stroke="#19C3B1" opacity="0"/>
 <g id="logo" transform="translate(${lx},${C.lt}) scale(${s}) translate(0,8)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g id="legacyMark" opacity="0">
 <g filter="url(#bl)" opacity=".5" stroke="url(#lg)" stroke-width="18"><path id="oG" d="${OD}"/><path id="gG" d="${GD}"/><g id="rfg"><path id="rG" d="${RD}" stroke="#C9A55C"/></g></g>
 <path id="o" d="${OD}" stroke="url(#lg)" stroke-width="16"/><path id="g" d="${GD}" stroke="url(#lg)" stroke-width="16"/><g id="rf"><path id="r" d="${RD}" stroke="#C9A55C" stroke-width="12"/></g>
 <g id="cm" opacity="0" stroke="none"><circle r="18" fill="#fff" filter="url(#bl)"/><circle r="6" fill="#fff"/></g></g>
+<image id="officialMark" href="__OG_LANDMARK_OFFICIAL_MARK_DATA_URI__" x="0" y="0" width="220" height="220" opacity="0" preserveAspectRatio="xMidYMid meet"/>
+</g>
 <rect id="fl" x="0" y="${lcy-4}" width="0" height="8" fill="url(#sheen)" filter="url(#bl2)" opacity="0"/>
 <g clip-path="url(#cWm)">${wmT('wm','#C9A55C','#FFFFFF')}</g>
 <g mask="url(#mWm)"><rect id="sh" x="-999" y="${C.wmY-C.wf}" width="${C.wf*3}" height="${C.wf*1.4}" fill="url(#sheen)" transform="skewX(-18)" opacity=".8"/></g>
@@ -73,6 +76,9 @@ const {W,H,s,lcx,lcy}=C;
 $('cam').setAttribute('transform',`translate(${W/2},${H/2}) scale(${1+.05*t/D}) translate(${-W/2},${-H/2})`);
 const po=eio(pr(t,.5,1.75)),pg=eio(pr(t,1.25,2.55)),prf=eo(pr(t,2.45,3.1)),drop=-16*(1-prf);
 dash(R.o,R.oG,Ls.o,po);dash(R.g,R.gG,Ls.g,pg);dash(R.r,R.rG,Ls.r,prf);
+const markProgress=eo(pr(t,.25,1.55)),markScale=.82+.18*markProgress;
+$('officialMark').setAttribute('opacity',markProgress);
+$('officialMark').setAttribute('transform',`translate(110,110) scale(${markScale}) translate(-110,-110)`);
 $('rf').setAttribute('transform',`translate(0,${drop})`);$('rfg').setAttribute('transform',`translate(0,${drop})`);
 let cp=null,v=0,L=0,off=0;
 if(pg>0&&pg<1){cp=R.g;L=Ls.g;v=pg}else if(po>0&&po<1){cp=R.o;L=Ls.o;v=po}else if(prf>0&&prf<1){cp=R.r;L=Ls.r;v=prf;off=drop}

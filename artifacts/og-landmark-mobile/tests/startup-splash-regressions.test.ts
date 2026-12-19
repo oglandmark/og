@@ -42,6 +42,7 @@ const splashReference = readFileSync(
   new URL('../assets/splash/og-landmark-intro.html', import.meta.url),
   'utf8',
 );
+const testSplashLogoDataUri = 'data:image/png;base64,dGVzdA==';
 const colorTokens = readFileSync(new URL('../constants/colors.ts', import.meta.url), 'utf8');
 const splashPlugin = appConfig.expo.plugins.find(
   (plugin): plugin is [
@@ -93,7 +94,7 @@ test('Expo Router uses the Home tab as the only root route', () => {
 });
 
 test('startup splash uses the full viewport and hides Android system bars temporarily', () => {
-  const preparedHtml = prepareSplashHtml(splashReference);
+  const preparedHtml = prepareSplashHtml(splashReference, testSplashLogoDataUri);
   assert.match(splashReference, /fonts\.googleapis\.com/);
   assert.doesNotMatch(preparedHtml, /fonts\.googleapis\.com/);
   assert.ok(preparedHtml.includes('const {W,H}=C,k=Math.min(innerWidth/W,innerHeight/H);'));
@@ -146,7 +147,7 @@ test('startup splash uses the supplied HTML scene and its complete animation tim
 });
 
 test('startup splash uses cream and a monochrome navy logo', () => {
-  const preparedHtml = prepareSplashHtml(splashReference);
+  const preparedHtml = prepareSplashHtml(splashReference, testSplashLogoDataUri);
   const preparedLogo = preparedHtml.slice(
     preparedHtml.indexOf('<g id="logo"'),
     preparedHtml.indexOf('<rect id="fl"'),
@@ -160,6 +161,8 @@ test('startup splash uses cream and a monochrome navy logo', () => {
     '<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="198" y2="0"><stop offset="0" stop-color="#001F3F"/><stop offset=".5" stop-color="#001F3F"/><stop offset="1" stop-color="#001F3F"/></linearGradient>',
   ));
   assert.ok(preparedHtml.includes("wmT('wm','#001F3F','#001F3F')"));
+  assert.ok(preparedHtml.includes(`href="${testSplashLogoDataUri}"`));
+  assert.doesNotMatch(preparedHtml, /__OG_LANDMARK_OFFICIAL_MARK_DATA_URI__/);
   assert.ok(preparedHtml.includes('stroke="#001F3F" stroke-width="12"/></g>'));
   assert.doesNotMatch(preparedLogo, /#C9A55C|#19C3B1|#7FE0D4/);
   assert.ok(preparedHtml.includes(
@@ -184,8 +187,10 @@ test('startup splash uses cream and a monochrome navy logo', () => {
 });
 
 test('shared app logo is navy on light surfaces and white-inverse on dark surfaces', () => {
-  assert.match(sharedLogo, /const logoColor = inverse \? colors\.splashWhite : colors\.action/);
-  assert.doesNotMatch(sharedLogo, /colors\.splashGold|colors\.splashTeal|colors\.splashMint/);
+  assert.match(sharedLogo, /source=\{inverse \? LIGHT_MARK : NAVY_MARK\}/);
+  assert.match(sharedLogo, /og-landmark-official-mark-navy\.png/);
+  assert.match(sharedLogo, /og-landmark-official-mark-white\.png/);
+  assert.match(brandMark, /source=\{inverse \? LIGHT_WORDMARK : NAVY_WORDMARK\}/);
 });
 
 test('startup splash plays once and holds its final frame instead of restarting', () => {
@@ -195,7 +200,7 @@ test('startup splash plays once and holds its final frame instead of restarting'
 });
 
 test('startup splash removes embedded audio and stays silent', () => {
-  const preparedHtml = prepareSplashHtml(splashReference);
+  const preparedHtml = prepareSplashHtml(splashReference, testSplashLogoDataUri);
   assert.match(preparedHtml, /let snd=false/);
   assert.doesNotMatch(preparedHtml, /<audio id="au"/);
   assert.doesNotMatch(preparedHtml, /data:audio\/mpeg;base64/);
@@ -210,33 +215,25 @@ test('shared OG and roof mark loops after five focused seconds, including with i
   assert.match(sharedLogo, /useFocusEffect/);
   assert.match(sharedLogo, /withDelay\(\s*5_000/);
   assert.match(sharedLogo, /withRepeat/);
-  assert.match(sharedLogo, /cancelAnimation\(timeline\)/);
+  assert.match(sharedLogo, /cancelAnimation\(scale\)/);
   assert.doesNotMatch(sharedLogo, /useReducedMotion/);
   assert.match(sharedLogo, /withSequence\(\s*ReduceMotion\.Never/);
   assert.match(sharedLogo, /withRepeat\([\s\S]*?undefined,\s*ReduceMotion\.Never,\s*\)/);
   assert.match(sharedLogo, /withDelay\([\s\S]*?ReduceMotion\.Never,\s*\)/);
   assert.equal((sharedLogo.match(/reduceMotion: ReduceMotion\.Never/g) || []).length, 2);
   assert.match(sharedLogo, /Platform\.OS === 'web'/);
-  assert.match(sharedLogo, /OG Landmark roof and OG logo/);
-  assert.match(sharedLogo, /M110 100 A40 40 0 0 0 30 100/);
-  assert.match(sharedLogo, /M182\.8 77\.1 A40 40 0 1 0 190 100/);
-  assert.match(sharedLogo, /M60 38 L110 5 L160 38/);
-  assert.match(sharedLogo, /easedProgress\(timeline\.value, 0\.5, 1\.75\)/);
-  assert.match(sharedLogo, /easedProgress\(timeline\.value, 1\.25, 2\.55\)/);
-  assert.match(sharedLogo, /easedProgress\(timeline\.value, 2\.45, 3\.1, true\)/);
-  assert.match(sharedLogo, /withTiming\(8, \{\s*duration: 8000/);
-  assert.match(sharedLogo, /strokeDashoffset/);
-  assert.doesNotMatch(sharedLogo, /markPulse|scale: 1 \+ markPulse/);
+  assert.match(sharedLogo, /Official OG Landmark logo mark/);
+  assert.match(sharedLogo, /withTiming\(1\.035/);
+  assert.match(sharedLogo, /withTiming\(1,/);
+  assert.match(sharedLogo, /transform: \[\{ scale: scale\.value \}\]/);
 });
 
 test('Home uses the animated OG mark in its message card without the top wordmark', () => {
   assert.doesNotMatch(homeScreen, /<BrandMark showName compact \/>/);
   assert.match(homeScreen, /<BrandMark showName=\{false\} size="hero" animateOnWeb focused=\{isFocused\} \/>/);
-  assert.match(brandMark, /accessibilityLabel="OG Landmark"/);
-  assert.match(brandMark, /OG Landmark\s*<\/NativeText>/);
-  assert.match(brandMark, /numberOfLines=\{1\}/);
-  assert.match(brandMark, /adjustsFontSizeToFit=\{compact\}/);
-  assert.match(brandMark, /compactTitle: \{ fontSize: 15/);
-  assert.match(brandMark, /flexShrink: 0/);
+  assert.match(brandMark, /accessibilityLabel="OG Landmark wordmark"/);
+  assert.match(brandMark, /og-landmark-official-wordmark-navy\.png/);
+  assert.match(brandMark, /og-landmark-official-wordmark-white\.png/);
+  assert.match(brandMark, /flexShrink: 1/);
 });
 

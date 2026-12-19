@@ -16,7 +16,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
-import { OGLandmarkLogo } from '@/components/OGLandmarkLogo';
+import { BrandMark } from '@/components/BrandMark';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
 import { useLanguage } from '@/context/LanguageContext';
@@ -150,10 +150,7 @@ export default function OnboardingScreen() {
                 style={StyleSheet.absoluteFill}
               />
               <View style={[styles.heroHeader, { paddingTop: 16 }]}>
-                <View style={styles.brandLockup}>
-                  <OGLandmarkLogo size={34} inverse />
-                  <Text style={[styles.brandName, { color: colors.splashWhite }]}>OG LANDMARK</Text>
-                </View>
+                <BrandMark inverse compact animateOnWeb />
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={skipLabel}
@@ -280,12 +277,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-  },
-  brandLockup: { flexDirection: 'row', alignItems: 'center', gap: 9 },
-  brandName: {
-    fontSize: 10,
-    fontWeight: '700',
-    letterSpacing: 1.8,
   },
   skipButton: {
     flexDirection: 'row',

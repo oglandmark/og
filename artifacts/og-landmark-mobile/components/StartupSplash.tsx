@@ -15,6 +15,9 @@ import {
 const splashHtmlAsset = Asset.fromModule(
   require('@/assets/splash/og-landmark-intro.html'),
 );
+const splashLogoAsset = Asset.fromModule(
+  require('../assets/images/og-landmark-official-mark-navy.png'),
+);
 
 async function fetchSplashHtml(uri: string): Promise<string> {
   let lastError: unknown;
@@ -35,6 +38,34 @@ async function fetchSplashHtml(uri: string): Promise<string> {
   throw lastError;
 }
 
+async function fetchSplashLogoDataUri(uri: string): Promise<string> {
+  const response = await fetch(uri, { cache: 'no-store' });
+  if (!response.ok) {
+    throw new Error(`Splash logo request failed (${response.status}).`);
+  }
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  let binary = '';
+  for (let offset = 0; offset < bytes.length; offset += 0x4000) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x4000));
+  }
+  return `data:image/png;base64,${btoa(binary)}`;
+}
+
+async function loadSplashLogoDataUri(): Promise<string> {
+  if (Platform.OS === 'web') {
+    return fetchSplashLogoDataUri(
+      resolveSplashAssetUri(splashLogoAsset.uri, window.location.origin),
+    );
+  }
+
+  if (!splashLogoAsset.localUri) await splashLogoAsset.downloadAsync();
+  const sourceUri = splashLogoAsset.localUri ?? splashLogoAsset.uri;
+  const logoBase64 = await FileSystem.readAsStringAsync(sourceUri, {
+    encoding: FileSystem.EncodingType.Base64,
+  });
+  return `data:image/png;base64,${logoBase64}`;
+}
+
 const splashHtmlPromise = (async () => {
   let sourceUri = splashHtmlAsset.uri;
   try {
@@ -47,7 +78,8 @@ const splashHtmlPromise = (async () => {
       sourceUri = splashHtmlAsset.localUri ?? splashHtmlAsset.uri;
       source = await FileSystem.readAsStringAsync(sourceUri);
     }
-    return { html: prepareSplashHtml(source), sourceUri };
+    const logoDataUri = await loadSplashLogoDataUri();
+    return { html: prepareSplashHtml(source, logoDataUri), sourceUri };
   } catch (error) {
     return { error, sourceUri };
   }

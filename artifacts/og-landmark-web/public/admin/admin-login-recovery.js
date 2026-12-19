@@ -43,7 +43,7 @@
   function replaceLogo() {
     const logo = document.querySelector('img[src="/og-logo.png"]');
     if (!logo || logo.dataset.ogCurrentLogo) return;
-    logo.src = '/og-landmark-logo-v20261106.png';
+    logo.src = '/og-landmark-official-mark-white.png';
     logo.alt = 'OG Landmark';
     logo.dataset.ogCurrentLogo = 'true';
   }

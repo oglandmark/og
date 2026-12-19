@@ -268,7 +268,7 @@ function emailWrapper(bodyHtml) {
 
           <!-- HEADER -->
           <tr><td style="background:#0B1F3A;border-radius:12px 12px 0 0;padding:28px 32px;text-align:center">
-            <img src="${(process.env.APP_URL||'https://oglandmark.com').replace(/\/$/,'')}/og-landmark-logo.png?v=20261003" alt="OG Landmark" width="72" height="72" style="display:block;margin:0 auto 12px;border-radius:14px;object-fit:contain;background:#fff;padding:4px"/>
+            <img src="${(process.env.APP_URL||'https://oglandmark.com').replace(/\/$/,'')}/og-landmark-logo.png?v=20261219" alt="OG Landmark" width="72" height="72" style="display:block;margin:0 auto 12px;border-radius:14px;object-fit:contain;background:#fff;padding:4px"/>
             <h1 style="color:#C8A45A;font-size:24px;margin:4px 0 2px;letter-spacing:1px">OG Landmark</h1>
             <p style="color:#8a9ab5;font-size:11px;margin:0;letter-spacing:3px;text-transform:uppercase">Premium Real Estate</p>
           </td></tr>
@@ -6367,7 +6367,8 @@ app.get('/agents/:id', async (req, res) => {
     *{margin:0;padding:0;box-sizing:border-box}
     body{font-family:'Inter',sans-serif;background:#f8fafc;color:#1e293b}
     .nav{background:#0B1F3A;padding:14px 24px;display:flex;align-items:center;gap:16px}
-    .nav-brand{color:#C8A45A;font-size:18px;font-weight:800}
+    .nav-brand{display:flex;align-items:center}
+    .nav-brand img{display:block;width:150px;height:auto;max-height:18px;object-fit:contain}
     .nav-sub{color:#64748b;font-size:10px;letter-spacing:3px;text-transform:uppercase}
     .back{display:inline-flex;align-items:center;gap:6px;color:#64748b;font-size:14px;text-decoration:none;margin:20px 24px;font-weight:500}
     .back:hover{color:#C8A45A}
@@ -6398,8 +6399,8 @@ app.get('/agents/:id', async (req, res) => {
 </head>
 <body>
 <nav class="nav">
-  <a href="/"><img src="/og-landmark-logo-white.png" width="36" height="36" style="object-fit:contain;border-radius:6px" onerror="this.style.display='none'" alt=""/></a>
-  <div><div class="nav-brand">OG Landmark</div><div class="nav-sub">Premium Real Estate</div></div>
+  <a href="/"><img src="/og-landmark-official-mark-white.png" width="36" height="36" style="object-fit:contain;border-radius:6px" onerror="this.style.display='none'" alt=""/></a>
+  <div><div class="nav-brand"><img src="/og-landmark-official-wordmark-white.png" alt="OG Landmark"/></div><div class="nav-sub">Premium Real Estate</div></div>
   <a href="/agents" style="margin-left:auto;color:#C8A45A;font-size:13px;font-weight:600;text-decoration:none">← All Agents</a>
 </nav>
 <a href="/agents" class="back">← Back to Agents</a>
@@ -6538,7 +6539,8 @@ app.get('/properties/:id', async (req, res) => {
     a{text-decoration:none}
     /* NAV */
     .nav{background:#0B1F3A;padding:14px 28px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100}
-    .nav-brand{color:#C8A45A;font-size:17px;font-weight:800;letter-spacing:.4px}
+    .nav-brand{display:flex;align-items:center}
+    .nav-brand img{display:block;width:150px;height:auto;max-height:17px;object-fit:contain}
     .nav-sub{color:#94a3b8;font-size:9px;letter-spacing:3px;text-transform:uppercase}
     /* BREADCRUMB */
     .breadcrumb{font-size:12px;color:#64748b;padding:14px 28px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -6662,9 +6664,9 @@ app.get('/properties/:id', async (req, res) => {
 
 <!-- NAV -->
 <nav class="nav">
-  <a href="/"><img src="/og-landmark-logo-white.png" onerror="this.style.display='none'" alt="" style="width:36px;height:36px;object-fit:contain"/></a>
+  <a href="/"><img src="/og-landmark-official-mark-white.png" onerror="this.style.display='none'" alt="" style="width:36px;height:36px;object-fit:contain"/></a>
   <div>
-    <div class="nav-brand">OG Landmark</div>
+    <div class="nav-brand"><img src="/og-landmark-official-wordmark-white.png" alt="OG Landmark"/></div>
     <div class="nav-sub">Premium Real Estate</div>
   </div>
   <a href="/properties" style="margin-left:auto;color:#C8A45A;font-size:13px;font-weight:600">← All Properties</a>

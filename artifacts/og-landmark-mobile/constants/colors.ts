@@ -19,7 +19,7 @@ const colors = {
     tint: '#001F3F',
 
     // Core surfaces
-    background: '#F7F2E5',
+    background: '#F8F9FB',
     foreground: '#001F3F',
 
     // Cards / elevated surfaces
@@ -33,7 +33,7 @@ const colors = {
     mapGlassPanel: 'rgba(255, 253, 247, 0.94)',
     mapGlassPanelBorder: 'rgba(0, 31, 63, 0.20)',
 
-    // Three-color brand system: cream surfaces, creamy-white cards, and navy UI.
+    // Neutral page canvases, creamy-white cards, and navy UI.
     primary: '#001F3F',
     primaryForeground: '#FFFDF7',
 
@@ -73,9 +73,9 @@ const colors = {
     authGoldHighlight: '#001F3F',
     authGoldShadow: '#001F3F',
 
-    // Cream and creamy-white surfaces retain hierarchy without extra hues.
+    // Neutral and creamy-white surfaces retain hierarchy around the canvas.
     surfaceRaised: '#FFFDF7',
-    surfaceTint: '#F7F2E5',
+    surfaceTint: '#F8F9FB',
     surfaceDeep: '#001F3F',
     shadow: '#001F3F',
     focusRing: '#001F3F',
@@ -90,7 +90,7 @@ const colors = {
     secondary: '#FFFDF7',
     secondaryForeground: '#001F3F',
 
-    // Muted elements use the same three brand colors.
+    // Muted elements keep their established cream surface.
     muted: '#F7F2E5',
     mutedForeground: '#001F3F',
 

@@ -119,10 +119,12 @@ test('mobile primary actions use navy with accessible creamy-white text', () => 
   assert.match(polishedUiSource, /color:\s*colors\.primaryActionForeground/);
 });
 
-test('mobile theme uses only cream, creamy white, and navy', () => {
-  assert.equal(colors.light.background, '#F7F2E5');
+test('mobile pages use a neutral background with creamy-white cards and a cream splash', () => {
+  assert.equal(colors.light.background, '#F8F9FB');
+  assert.equal(colors.light.surfaceTint, '#F8F9FB');
   assert.equal(colors.light.card, '#FFFDF7');
   assert.equal(colors.light.secondary, '#FFFDF7');
+  assert.equal(colors.light.splashBackground, '#F7F2E5');
   assert.deepEqual(
     [
       colors.light.text,
@@ -136,12 +138,12 @@ test('mobile theme uses only cream, creamy white, and navy', () => {
   );
 });
 
-test('mobile UI source contains only the three requested color families', () => {
+test('mobile UI source uses only approved canvas, card, splash, and brand colors', () => {
   const projectRoot = fileURLToPath(new URL('..', import.meta.url));
   const sourceFiles = ['app', 'components', 'lib', 'constants']
     .flatMap((directory) => collectMobileSourceFiles(join(projectRoot, directory)))
     .filter((path) => !path.endsWith('/lib/splashHtml.ts'));
-  const allowedBases = new Set(['F7F2E5', 'FFFDF7', '001F3F']);
+  const allowedBases = new Set(['F8F9FB', 'F7F2E5', 'FFFDF7', '001F3F']);
 
   for (const path of sourceFiles) {
     const source = readFileSync(path, 'utf8');

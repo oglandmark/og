@@ -3,7 +3,7 @@ name: Mobile polish guardrails
 description: Durable UI rules for extending the OG Landmark Expo app without changing its product identity or creating invalid web markup.
 ---
 
-Use shared semantic tokens and reusable controls for new mobile UI. Keep mobile UI, app icons, and splash output within cream (#F7F2E5), creamy white (#FFFDF7), Navy Blue (#001F3F), and opacity variants. Use cream canvases, creamy-white cards, accessible navy accents, and a cream-backed navy app icon. Use the newly approved OG Landmark house-and-OG symbol and wordmark across the mobile app and website, with navy artwork on light surfaces and creamy-white artwork on dark/photo surfaces. Keep the former three-pillar mark out of the product. The Home header must show the full “OG LANDMARK” wordmark beside the mark; keep app icons symbol-only and use symbol-only marks in other compact headers unless requested otherwise. Keep the animated app-opening splash visible for at least 7 seconds; do not restore a separate static logo-only native splash image. Interactive property cards must keep their image, favorite, share, and media controls outside the body detail press target; do not nest pressable controls inside another pressable.
+Use shared semantic tokens and reusable controls for new mobile UI. Use #F8F9FB page canvases, creamy-white (#FFFDF7) cards, Navy Blue (#001F3F) accents, a cream-backed navy app icon, and the existing cream startup splash. Use the newly approved OG Landmark house-and-OG symbol and wordmark across the mobile app and website, with navy artwork on light surfaces and creamy-white artwork on dark/photo surfaces. Keep the former three-pillar mark out of the product. The Home header must show the full “OG LANDMARK” wordmark beside the mark; keep app icons symbol-only and use symbol-only marks in other compact headers unless requested otherwise. Keep the animated app-opening splash visible for at least 7 seconds; do not restore a separate static logo-only native splash image. Interactive property cards must keep their image, favorite, share, and media controls outside the body detail press target; do not nest pressable controls inside another pressable.
 
 For property-listing selection UI, use premium flat 2D Feather line icons rather than emoji glyphs, with navy treatments only.
 
@@ -38,6 +38,12 @@ The newly uploaded house-and-OG symbol and “OG LANDMARK” wordmark are the of
 **Why:** The user designated the new upload as the official logo for both products on December 19, 2026.
 
 **How to apply:** Keep both transparent contrast variants available, preserve the official wordmark in visible brand lockups, and leave unrelated page layouts unchanged.
+
+Mobile page canvases use #F8F9FB; keep cream for the startup splash and app-icon background, and keep creamy-white cards unchanged.
+
+**Why:** The user asked for #F8F9FB instead of cream on app pages.
+
+**How to apply:** Change shared page-background tokens and page-level fallbacks; do not recolor cards or the splash animation unless the user asks.
 
 **Why:** The user requested a looping animation on the OG-and-roof mark in the mobile app, starting ten seconds after each page opens.
 

@@ -197,7 +197,7 @@ export function GoogleMapCanvas({
     || center.longitude < -180
     || center.longitude > 180
   ) {
-    return <View style={styles.placeholder} />;
+    return <View style={[styles.placeholder, { backgroundColor: colors.background }]} />;
   }
 
   return (
@@ -338,7 +338,7 @@ export function GoogleMapCanvas({
 
 const styles = StyleSheet.create({
   container: { flex: 1, overflow: 'hidden' },
-  placeholder: { flex: 1, backgroundColor: '#F7F2E5' },
+  placeholder: { flex: 1 },
   zoomControls: {
     position: 'absolute',
     overflow: 'hidden',

@@ -81,7 +81,7 @@ test('startup goes directly to the complete animation without a pre-animation lo
   assert.doesNotMatch(startupSplash, /fallbackName/);
   assert.match(startupSplash, /readyState && readyState !== 'loading'/);
   assert.ok(appConfig.expo.assetBundlePatterns?.includes('assets/splash/*'));
-  assert.match(colorTokens, /background: '#F7F2E5'/);
+  assert.match(colorTokens, /background: '#F8F9FB'/);
   assert.match(colorTokens, /teal: '#001F3F'/);
   assert.match(colorTokens, /gold: '#001F3F'/);
   assert.match(colorTokens, /splashBackground: '#F7F2E5'/);

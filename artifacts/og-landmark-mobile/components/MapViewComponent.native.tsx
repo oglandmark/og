@@ -41,8 +41,9 @@ export function StaticMap({
   satellite = true,
   interactive = true,
 }: StaticMapProps) {
+  const colors = useColors();
   if (latitude == null || longitude == null || !Number.isFinite(latitude) || !Number.isFinite(longitude)) {
-    return <View style={styles.placeholder} />;
+    return <View style={[styles.placeholder, { backgroundColor: colors.background }]} />;
   }
 
   return (
@@ -152,7 +153,7 @@ export function InteractiveMap({
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  placeholder: { flex: 1, backgroundColor: '#F7F2E5' },
+  placeholder: { flex: 1 },
   myLocBtn: {
     position: 'absolute', bottom: 16, right: 12, width: 42, height: 42,
     borderRadius: 21, backgroundColor: '#FFFDF7', borderWidth: 1.5,

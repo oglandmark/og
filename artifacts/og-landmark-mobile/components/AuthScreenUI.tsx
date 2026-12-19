@@ -42,9 +42,9 @@ export function AuthScreenFrame({
   const houseWidth = Math.min(width - 48, 330);
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.splashBackground }]}>
+    <View style={[styles.root, { backgroundColor: colors.background }]}>
       <LinearGradient
-        colors={[colors.splashGlow, colors.surfaceTint, colors.splashBackground]}
+        colors={[colors.background, colors.surfaceTint, colors.background]}
         locations={[0, 0.52, 1]}
         start={{ x: 0.9, y: 0 }}
         end={{ x: 0.1, y: 1 }}

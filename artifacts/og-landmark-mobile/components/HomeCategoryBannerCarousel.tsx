@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { setAudioModeAsync } from 'expo-audio';
 import { LinearGradient } from 'expo-linear-gradient';
+import Svg, { Path } from 'react-native-svg';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -358,6 +359,25 @@ export default function HomeCategoryBannerCarousel({
               style={[styles.bottomGradient, { height: Math.round(slideHeight * 0.6) }]}
               pointerEvents="none"
             />
+            <Svg
+              width="100%"
+              height={18}
+              viewBox="0 0 400 26"
+              preserveAspectRatio="none"
+              style={styles.bottomWave}
+              pointerEvents="none"
+            >
+              <Path
+                d="M0 8 C52 1 82 2 132 9 S214 19 264 11 S346 1 400 8 L400 26 L0 26 Z"
+                fill={colors.background}
+              />
+              <Path
+                d="M0 8 C52 1 82 2 132 9 S214 19 264 11 S346 1 400 8"
+                fill="none"
+                stroke={colors.splashWhite}
+                strokeWidth={1.25}
+              />
+            </Svg>
             {showBannerCopy ? (
               <View style={styles.copy} pointerEvents="none">
                 <View style={styles.eyebrowGroup}>
@@ -487,6 +507,12 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
   },
+  bottomWave: {
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    left: 0,
+  },
   eyebrowGroup: {
     minWidth: 0,
     flexDirection: 'row',
@@ -510,7 +536,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 18,
     right: 18,
-    bottom: 16,
+    bottom: 23,
     alignItems: 'flex-start',
   },
   title: {

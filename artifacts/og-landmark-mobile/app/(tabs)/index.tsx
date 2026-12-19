@@ -406,19 +406,6 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
           contentFit="cover"
           cachePolicy="memory-disk"
         />
-        {images.length > 1 && (
-          <NavyGradientSurface pointerEvents="none" style={fp.galleryStatus}>
-            <View style={fp.galleryDots}>
-              {images.slice(0, 5).map((_, index) => (
-                <View
-                  key={index}
-                  style={[fp.galleryDot, index === activeImage % 5 && fp.galleryDotActive]}
-                />
-              ))}
-            </View>
-            <Text style={fp.galleryCount}>{activeImage + 1}/{images.length}</Text>
-          </NavyGradientSurface>
-        )}
         <LinearGradient colors={['#001F3F00', '#001F3FCC']} style={StyleSheet.absoluteFill} />
 
         {/* ── Top row: type badge + verified + save ── */}
@@ -453,11 +440,8 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
             <Text style={fp.meta}>{property.area} {property.areaUnit}</Text>
           </View>
 
-          {/* Agent row + Video Tour button */}
-          <View style={fp.agentRow}>
-            <NavyGradientSurface style={fp.agentDot}><Text style={fp.agentInitial}>{property.agent.charAt(0)}</Text></NavyGradientSurface>
-            <Text style={fp.agentName}>{property.agent}</Text>
-
+          {/* Actions only; keep seller identity off the property card. */}
+          <View style={fp.cardActionsRow}>
             {/* Video Tour pill */}
             <NavyGradientPressable
               onPress={openVideoTour}
@@ -568,11 +552,6 @@ const fp = StyleSheet.create({
   // ── Card ──────────────────────────────────────────────────────────────────
   card:         { width: 300, height: 320, borderRadius: 22, overflow: 'hidden', marginRight: 16, shadowColor: '#001F3F', shadowOpacity: 0.18, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 6 },
   image:        { ...StyleSheet.absoluteFill },
-  galleryStatus:{ position: 'absolute', top: 56, right: 14, flexDirection: 'row', alignItems: 'center', gap: 7, backgroundColor: '#001F3FCC', borderWidth: 1, borderColor: '#FFFDF733', borderRadius: 12, paddingHorizontal: 8, paddingVertical: 5 },
-  galleryDots:  { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  galleryDot:   { width: 4, height: 4, borderRadius: 2, backgroundColor: '#FFFDF766' },
-  galleryDotActive:{ width: 10, backgroundColor: brandColors.light.splashWhite },
-  galleryCount: { color: '#FFFDF7', fontFamily: 'Inter_700Bold', fontSize: 9 },
   topRow:       { position: 'absolute', top: 14, left: 14, right: 14, flexDirection: 'row', alignItems: 'center', gap: 8 },
   badge:        { borderRadius: 8, paddingHorizontal: 9, paddingVertical: 5 },
   badgeText:    { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#FFFDF7', letterSpacing: 0.5 },
@@ -583,10 +562,7 @@ const fp = StyleSheet.create({
   metaRow:      { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 12 },
   meta:         { fontFamily: 'Inter_400Regular', fontSize: 11, color: '#FFFDF7AA' },
   metaDot:      { width: 3, height: 3, borderRadius: 1.5, backgroundColor: '#FFFDF755' },
-  agentRow:     { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  agentDot:     { width: 26, height: 26, borderRadius: 13, backgroundColor: brandColors.light.gold, alignItems: 'center', justifyContent: 'center' },
-  agentInitial: { fontFamily: 'Inter_700Bold', fontSize: 11, color: '#FFFDF7' },
-  agentName:    { fontFamily: 'Inter_500Medium', fontSize: 11, color: '#FFFDF7CC', flex: 1 },
+  cardActionsRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 8 },
 
   // Video Tour pill: translucent surface and sheen simulate glass without native blur.
   videoTourBtn:  {

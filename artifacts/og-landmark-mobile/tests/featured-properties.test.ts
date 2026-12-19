@@ -11,6 +11,18 @@ test('Home shows the complete Featured Properties title and fixes the known trun
   assert.match(home, /title=\{featuredTitle\}/);
 });
 
+test('Featured property cards hide seller identity and image-count overlays', () => {
+  const cardStart = home.indexOf('function FeaturedPropertyCard');
+  const cardEnd = home.indexOf('const fp = StyleSheet.create', cardStart);
+  const featuredCard = home.slice(cardStart, cardEnd);
+  assert.ok(cardStart >= 0 && cardEnd > cardStart);
+  assert.doesNotMatch(featuredCard, /property\.agent|galleryStatus|galleryDots|galleryCount|agentDot|agentInitial|agentName/);
+  assert.match(featuredCard, /property\.title/);
+  assert.match(featuredCard, /fp\.cardActionsRow/);
+  assert.match(featuredCard, /fp\.videoTourBtn/);
+  assert.match(featuredCard, /fp\.viewBtn/);
+});
+
 test('Home removes its Buy and Rent switch and defaults browsing to Buy', () => {
   assert.doesNotMatch(home, /home-transaction-|switcher:|switchItem:|switchText:/);
   assert.match(home, /const transaction: 'Buy' \| 'Rent' = 'Buy'/);

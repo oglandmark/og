@@ -18,18 +18,12 @@ const homeScreen = readFileSync(
   'utf8',
 );
 
-test('Home animates the OG mark inside the message card while text changes every seven seconds', () => {
-  assert.doesNotMatch(homeScreen, /HomeCategoryBannerCarousel|getBanners\(/);
-  assert.match(homeScreen, /HOME_BRAND_MESSAGE_INTERVAL_MS = 7_000/);
-  assert.match(homeScreen, /setInterval\([\s\S]*?HOME_BRAND_MESSAGE_INTERVAL_MS/);
-  assert.match(homeScreen, /home-brand-message-card/);
-  assert.doesNotMatch(homeScreen, /og-landmark-brand-mark-color\.png/);
-  assert.match(homeScreen, /<BrandMark showName=\{false\} size="hero" animateOnWeb focused=\{isFocused\} \/>/);
-  assert.match(homeScreen, /entering=\{FadeInDown\.duration\(360\)\}/);
-  assert.match(homeScreen, /exiting=\{FadeOutUp\.duration\(220\)\}/);
-  assert.match(homeScreen, /testID="home-brand-card-backdrop"[\s\S]*?<HomeBrandMessageCard isFocused=\{tabFocused\} \/>[\s\S]*?testID="home-property-category-shortcuts"/);
-  assert.match(homeScreen, /testID="home-brand-card-backdrop"[\s\S]*?testID="open-navigation-menu"[\s\S]*?<HomeBrandMessageCard isFocused=\{tabFocused\} \/>/);
-  assert.match(homeScreen, /barStyle=\{tabFocused \? 'light-content' : 'dark-content'\}/);
+test('Home hero uses the approved local homes banner artwork and visible copy', () => {
+  assert.match(homeScreen, /const HOME_HERO_IMAGE = require\('@\/assets\/images\/banner-categories\/homes\.jpg'\)/);
+  assert.match(homeScreen, /source=\{HOME_HERO_IMAGE\}/);
+  assert.match(homeScreen, /A Brighter Way to Home/);
+  assert.match(homeScreen, /Discover properties that match your goals\./);
+  assert.match(homeScreen, /Browse Homes/);
 });
 
 test('banner video cleanup does not pause an already released native player', () => {

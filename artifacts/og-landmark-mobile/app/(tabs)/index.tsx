@@ -227,72 +227,23 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
   );
 }
 
-// ─── Home promotional card and category shortcuts ────────────────────────────
-const HOME_CATEGORY_IMAGES = {
-  homes: require('@/assets/images/banner-categories/homes.jpg'),
-  agriculture: require('@/assets/images/banner-categories/agriculture.jpg'),
-  plots: require('@/assets/images/banner-categories/plots.jpg'),
-  projects: require('@/assets/images/banner-categories/projects.jpg'),
-};
-
-const HOME_BRAND_MESSAGE_INTERVAL_MS = 7_000;
-const HOME_BRAND_MESSAGES = [
-  {
-    title: 'Find your next home',
-    subtitle: 'Browse approved homes, apartments and plots.',
-  },
-  {
-    title: 'Your next move starts here',
-    subtitle: 'Explore live listings across your area.',
-  },
-  {
-    title: 'Discover land with potential',
-    subtitle: 'Find residential and agricultural options.',
-  },
+// ─── Home discovery shortcuts ────────────────────────────────────────────────
+const HOME_HERO_IMAGE = require('@/assets/images/banner-categories/homes.jpg');
+const HOME_SAGE = {
+  canvas: '#F5F4EE',
+  accent: '#315F50',
+  accentSoft: '#E8EEE8',
+  ink: '#26352F',
+  muted: '#78817B',
+  border: '#E5E6DF',
+  white: '#FFFDF8',
+} as const;
+const HOME_DISCOVERY_CATEGORIES = [
+  { key: 'for-you', label: 'For You', icon: 'grid', propertyType: undefined },
+  { key: 'house', label: 'House', icon: 'home', propertyType: 'House' },
+  { key: 'condo', label: 'Condo', icon: 'columns', propertyType: 'Apartment' },
+  { key: 'land', label: 'Land', icon: 'map-pin', propertyType: 'Plot,Agriculture Land' },
 ] as const;
-
-const HOME_PROPERTY_SHORTCUTS: {
-  key: string;
-  label: string;
-  propertyType?: string;
-  fallbackImage: number;
-  matches: (property: Property) => boolean;
-}[] = [
-  {
-    key: 'all',
-    label: 'All',
-    fallbackImage: HOME_CATEGORY_IMAGES.homes,
-    matches: () => true,
-  },
-  {
-    key: 'house',
-    label: 'House',
-    propertyType: 'House',
-    fallbackImage: HOME_CATEGORY_IMAGES.homes,
-    matches: (property) => /\bhouse\b|\bvilla\b|\bportion\b/i.test(property.type),
-  },
-  {
-    key: 'apartment',
-    label: 'Apartment',
-    propertyType: 'Apartment',
-    fallbackImage: HOME_CATEGORY_IMAGES.projects,
-    matches: (property) => /\bapartment\b|\bflat\b|\bstudio\b|\bpenthouse\b/i.test(property.type),
-  },
-  {
-    key: 'plots',
-    label: 'Plots & Land',
-    propertyType: 'Plot',
-    fallbackImage: HOME_CATEGORY_IMAGES.plots,
-    matches: (property) => /\bplot\b/i.test(property.type),
-  },
-  {
-    key: 'agriculture',
-    label: 'Agriculture Land',
-    propertyType: 'Agriculture Land',
-    fallbackImage: HOME_CATEGORY_IMAGES.agriculture,
-    matches: (property) => /\bagriculture\b|\bagricultural\b|\borchard\b|\bfarm land\b/i.test(property.type),
-  },
-];
 
 // ─── Static placeholder images ────────────────────────────────────────────────
 
@@ -1390,59 +1341,6 @@ const cc = StyleSheet.create({
   resultNote:   { fontFamily: 'Inter_400Regular', fontSize: 9, textAlign: 'center', lineHeight: 13 },
 });
 
-function HomeBrandMessageCard({ isFocused }: { isFocused: boolean }) {
-  const colors = useColors();
-  const [messageIndex, setMessageIndex] = useState(0);
-  const message = HOME_BRAND_MESSAGES[messageIndex]!;
-
-  useEffect(() => {
-    if (!isFocused) return undefined;
-    const interval = setInterval(() => {
-      setMessageIndex((current) => (current + 1) % HOME_BRAND_MESSAGES.length);
-    }, HOME_BRAND_MESSAGE_INTERVAL_MS);
-    return () => clearInterval(interval);
-  }, [isFocused]);
-
-  return (
-    <View
-      testID="home-brand-message-card"
-      accessibilityLabel="OG Landmark property message"
-      style={[
-        s.brandMessageCard,
-        { backgroundColor: colors.surfaceRaised, shadowColor: colors.shadow },
-      ]}
-    >
-      <LinearGradient
-        colors={[colors.surfaceRaised, colors.surfaceTint]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0.8 }}
-        style={StyleSheet.absoluteFill}
-        pointerEvents="none"
-      />
-      <View style={s.brandMessageCopy}>
-        <View style={s.brandMessageTextWindow}>
-          <Animated.View
-            key={messageIndex}
-            entering={FadeInDown.duration(360)}
-            exiting={FadeOutUp.duration(220)}
-            style={s.brandMessageAnimatedText}
-          >
-            <Text style={[s.brandMessageTitle, { color: colors.foreground }]} numberOfLines={2}>
-              {message.title}
-            </Text>
-            <Text style={[s.brandMessageSubtitle, { color: colors.mutedForeground }]} numberOfLines={2}>
-              {message.subtitle}
-            </Text>
-          </Animated.View>
-        </View>
-      </View>
-      <View style={s.brandMessageLogoWrap}>
-        <BrandMark showName={false} size="hero" animateOnWeb focused={isFocused} />
-      </View>
-    </View>
-  );
-}
-
 // ─── Home Screen ──────────────────────────────────────────────────────────────
 
 export default function HomeScreen() {
@@ -1714,14 +1612,6 @@ export default function HomeScreen() {
     () => filterVisibleDemoProperties(propertySource, hiddenDemoPropertyIds),
     [propertySource, hiddenDemoPropertyIds],
   );
-  const homePropertyShortcuts = useMemo(
-    () => HOME_PROPERTY_SHORTCUTS.map((category) => ({
-      ...category,
-      image: allProps.find(category.matches)?.image ?? category.fallbackImage,
-    })),
-    [allProps],
-  );
-
   // Keep the Home viewport light; the complete catalogue remains available in Explore.
   const featuredProps = useMemo(() => allProps.filter((p) => p.featured).slice(0, 8), [allProps]);
   const agriProps = useMemo(
@@ -1757,67 +1647,121 @@ export default function HomeScreen() {
         <BrandedRefreshControl refreshing={refreshing} onRefresh={() => { void refreshHome(); }} />
       )}
     >
-      <LinearGradient
-        colors={[colors.actionDeep, colors.primary]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={s.brandCardBackdrop}
-        testID="home-brand-card-backdrop"
-      >
-        <StatusBar barStyle={tabFocused ? 'light-content' : 'dark-content'} />
-        {/* ─── HEADER ─────────────────────────────────────────────────────── */}
-        <View style={[s.header, { paddingTop: topInset + 12 }]}>
-          <View style={s.topBar}>
+      <View style={[s.homeDiscoveryTop, { backgroundColor: HOME_SAGE.canvas }]} testID="home-discovery-top">
+        <StatusBar barStyle="dark-content" />
+        <View style={[s.homeDiscoveryContent, { paddingTop: topInset + 10 }]}>
+          <View style={s.homeGreetingRow}>
             <Pressable
-              onPress={() => setDrawerOpen(true)}
-              accessibilityRole="button" accessibilityLabel="Open navigation menu" testID="open-navigation-menu"
-              style={s.headerIcon}
-            >
-              <Feather name="menu" size={21} color={colors.splashWhite} />
-            </Pressable>
-            <NotificationBell compact inverse />
-          </View>
-        </View>
-        <HomeBrandMessageCard isFocused={tabFocused} />
-      </LinearGradient>
-
-      {/* ─── HOME PROPERTY CATEGORY SHORTCUTS ───────────────────────────── */}
-      <View style={s.categoryShortcutSection} testID="home-property-category-shortcuts">
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={s.categoryShortcutsRow}
-        >
-          {homePropertyShortcuts.map((category) => (
-            <Pressable
-              key={category.key}
-              testID={`home-property-category-${category.key}`}
+              onPress={() => router.push('/(tabs)/profile' as any)}
               accessibilityRole="button"
-              accessibilityLabel={`Browse ${category.label}`}
-              accessibilityHint={`Show ${category.label.toLowerCase()} properties`}
-              onPress={() => router.push({
-                pathname: '/explore',
-                params: {
-                  type: transaction,
-                  ...(category.propertyType ? { propertyType: category.propertyType } : {}),
-                },
-              })}
-              style={({ pressed }) => [s.categoryShortcut, { opacity: pressed ? 0.76 : 1 }]}
+              accessibilityLabel="Open Profile"
+              testID="home-profile-action"
+              style={({ pressed }) => [s.homeAvatar, { backgroundColor: HOME_SAGE.accentSoft, opacity: pressed ? 0.72 : 1 }]}
             >
-              <View style={[s.categoryShortcutImageFrame, { borderColor: colors.border, backgroundColor: colors.card }]}>
-                <ExpoImage
-                  source={toExpoImageSource(category.image)}
-                  contentFit="cover"
-                  cachePolicy="memory-disk"
-                  style={s.categoryShortcutImage}
-                />
-              </View>
-              <Text style={[s.categoryShortcutLabel, { color: colors.foreground }]} numberOfLines={2}>
-                {category.label}
-              </Text>
+              <Feather name="user" size={22} color={HOME_SAGE.accent} />
             </Pressable>
-          ))}
-        </ScrollView>
+            <View style={s.homeGreetingCopy}>
+              <Text style={[s.homeGreetingEyebrow, { color: HOME_SAGE.muted }]}>Good morning,</Text>
+              <Text style={[s.homeGreetingTitle, { color: HOME_SAGE.ink }]} numberOfLines={1}>Let’s find your next home</Text>
+            </View>
+            <Pressable
+              onPress={() => router.push('/(tabs)/messages' as any)}
+              accessibilityRole="button"
+              accessibilityLabel="Open Messages"
+              testID="home-messages-action"
+              style={({ pressed }) => [s.homeActionButton, { backgroundColor: HOME_SAGE.white, opacity: pressed ? 0.72 : 1 }]}
+            >
+              <Feather name="message-square" size={19} color={HOME_SAGE.ink} />
+            </Pressable>
+            <View style={s.homeBellWrap}><NotificationBell compact /></View>
+          </View>
+
+          <View style={[s.homeSearchRow, { backgroundColor: HOME_SAGE.white, borderColor: HOME_SAGE.border }]}>
+            <Pressable
+              onPress={() => router.push('/explore' as any)}
+              accessibilityRole="button"
+              accessibilityLabel="Search properties by city or neighborhood"
+              testID="home-search-action"
+              style={({ pressed }) => [s.homeSearchAction, { opacity: pressed ? 0.82 : 1 }]}
+            >
+              <Feather name="search" size={19} color={HOME_SAGE.ink} />
+              <Text style={[s.homeSearchPlaceholder, { color: HOME_SAGE.muted }]} numberOfLines={1}>Search by city, neighborhood...</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => router.push('/explore' as any)}
+              accessibilityRole="button"
+              accessibilityLabel="Open property filters"
+              testID="home-filter-action"
+              hitSlop={8}
+              style={s.homeFilterButton}
+            >
+              <Feather name="sliders" size={19} color={HOME_SAGE.ink} />
+            </Pressable>
+          </View>
+
+          <View style={s.homeHeroCard} testID="home-hero-banner">
+            <ExpoImage
+              source={HOME_HERO_IMAGE}
+              contentFit="cover"
+              cachePolicy="memory-disk"
+              style={StyleSheet.absoluteFill}
+              accessibilityLabel="A welcoming home surrounded by trees"
+            />
+            <LinearGradient
+              colors={['rgba(35, 73, 62, 0.93)', 'rgba(35, 73, 62, 0.68)', 'rgba(35, 73, 62, 0.02)']}
+              locations={[0, 0.54, 1]}
+              start={{ x: 0, y: 0.5 }}
+              end={{ x: 1, y: 0.5 }}
+              style={StyleSheet.absoluteFill}
+              pointerEvents="none"
+            />
+            <View style={s.homeHeroCopy}>
+              <Text style={s.homeHeroTitle}>A Brighter Way to Home</Text>
+              <Text style={s.homeHeroSubtitle}>Discover properties that match your goals.</Text>
+              <Pressable
+                onPress={() => router.push({ pathname: '/explore', params: { type: transaction, propertyType: 'House' } })}
+                accessibilityRole="button"
+                accessibilityLabel="Browse Homes"
+                testID="home-browse-homes"
+                style={({ pressed }) => [s.homeHeroCta, { backgroundColor: HOME_SAGE.white, opacity: pressed ? 0.8 : 1 }]}
+              >
+                <Text style={[s.homeHeroCtaText, { color: HOME_SAGE.accent }]}>Browse Homes</Text>
+                <Feather name="arrow-up-right" size={15} color={HOME_SAGE.accent} />
+              </Pressable>
+            </View>
+          </View>
+
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={s.homeCategoryRow}
+            testID="home-property-category-shortcuts"
+          >
+            {HOME_DISCOVERY_CATEGORIES.map((category, index) => (
+              <Pressable
+                key={category.key}
+                testID={`home-property-category-${category.key}`}
+                accessibilityRole="button"
+                accessibilityLabel={`Browse ${category.label}`}
+                accessibilityHint={`Show ${category.label.toLowerCase()} properties in Explore`}
+                onPress={() => router.push({
+                  pathname: '/explore',
+                  params: {
+                    type: transaction,
+                    ...(category.propertyType ? { propertyType: category.propertyType } : {}),
+                  },
+                })}
+                style={({ pressed }) => [
+                  s.homeCategoryChip,
+                  { backgroundColor: index === 0 ? HOME_SAGE.accent : HOME_SAGE.white, borderColor: index === 0 ? HOME_SAGE.accent : HOME_SAGE.border, opacity: pressed ? 0.76 : 1 },
+                ]}
+              >
+                <Feather name={category.icon} size={15} color={index === 0 ? HOME_SAGE.white : HOME_SAGE.ink} />
+                <Text style={[s.homeCategoryLabel, { color: index === 0 ? HOME_SAGE.white : HOME_SAGE.ink }]}>{category.label}</Text>
+              </Pressable>
+            ))}
+          </ScrollView>
+        </View>
       </View>
 
       {/* ─── FEATURED PROPERTIES ────────────────────────────────────────── */}
@@ -2089,24 +2033,28 @@ export default function HomeScreen() {
 const s = StyleSheet.create({
   screen: { flex: 1 },
 
-  // Header
-  header:           { paddingHorizontal: 18 },
-  topBar:           { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 },
-  headerIcon:       { width: 42, height: 42, alignItems: 'center', justifyContent: 'center' },
-  categoryShortcutSection: { marginTop: 15, marginBottom: 8 },
-  brandCardBackdrop: { paddingBottom: 18, borderBottomLeftRadius: 30, borderBottomRightRadius: 30 },
-  categoryShortcutsRow: { paddingHorizontal: 18, gap: 9 },
-  categoryShortcut: { width: 68, alignItems: 'center' },
-  categoryShortcutImageFrame: { width: 60, height: 60, borderRadius: 30, borderWidth: 2, padding: 2, overflow: 'hidden' },
-  categoryShortcutImage: { width: '100%', height: '100%', borderRadius: 28 },
-  categoryShortcutLabel: { minHeight: 30, marginTop: 6, textAlign: 'center', fontFamily: 'Inter_600SemiBold', fontSize: 10, lineHeight: 13 },
-  brandMessageCard: { minHeight: 148, marginHorizontal: 18, marginTop: 15, marginBottom: 14, borderRadius: 22, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', shadowOpacity: 0.09, shadowRadius: 15, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
-  brandMessageCopy: { flex: 1, minWidth: 0, paddingLeft: 18, paddingVertical: 18 },
-  brandMessageTextWindow: { height: 90, justifyContent: 'center', overflow: 'hidden' },
-  brandMessageAnimatedText: { justifyContent: 'center' },
-  brandMessageTitle: { fontFamily: 'Inter_700Bold', fontSize: 18, lineHeight: 22, letterSpacing: -0.25 },
-  brandMessageSubtitle: { marginTop: 7, fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16 },
-  brandMessageLogoWrap: { width: 136, height: 128, alignItems: 'center', justifyContent: 'center', marginRight: 7 },
+  homeDiscoveryTop: { paddingBottom: 15 },
+  homeDiscoveryContent: { paddingHorizontal: 18 },
+  homeGreetingRow: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 9 },
+  homeAvatar: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
+  homeGreetingCopy: { flex: 1, minWidth: 0, paddingLeft: 2 },
+  homeGreetingEyebrow: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18 },
+  homeGreetingTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 15, lineHeight: 20, letterSpacing: -0.2 },
+  homeActionButton: { width: 42, height: 42, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  homeBellWrap: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center' },
+  homeSearchRow: { minHeight: 52, marginTop: 17, marginBottom: 16, borderRadius: 17, borderWidth: 1, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 12, shadowOpacity: 0.05, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
+  homeSearchAction: { flex: 1, minWidth: 0, minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  homeSearchPlaceholder: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13 },
+  homeFilterButton: { width: 32, height: 38, alignItems: 'center', justifyContent: 'center' },
+  homeHeroCard: { height: 202, borderRadius: 19, overflow: 'hidden', justifyContent: 'center' },
+  homeHeroCopy: { width: '62%', paddingHorizontal: 17, paddingVertical: 16, gap: 9 },
+  homeHeroTitle: { color: HOME_SAGE.white, fontFamily: 'Inter_700Bold', fontSize: 24, lineHeight: 28, letterSpacing: -0.45 },
+  homeHeroSubtitle: { color: HOME_SAGE.white, fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18 },
+  homeHeroCta: { minHeight: 42, alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 7, borderRadius: 14, paddingHorizontal: 15, marginTop: 1 },
+  homeHeroCtaText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
+  homeCategoryRow: { gap: 9, paddingTop: 15, paddingBottom: 1 },
+  homeCategoryChip: { minHeight: 46, borderWidth: 1, borderRadius: 24, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  homeCategoryLabel: { fontFamily: 'Inter_500Medium', fontSize: 13 },
 
   // Section headers
   sectionHeader:    { paddingHorizontal: 18, paddingTop: 36, paddingBottom: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },

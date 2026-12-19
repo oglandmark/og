@@ -16,27 +16,42 @@ test('Home removes its Buy and Rent switch and defaults browsing to Buy', () => 
   assert.match(home, /const transaction: 'Buy' \| 'Rent' = 'Buy'/);
 });
 
-test('Home replaces Find your property with circular photo category shortcuts', () => {
-  assert.doesNotMatch(home, /BrowseDiscoveryModule|Find your property/);
-  assert.match(home, /testID="home-property-category-shortcuts"/);
-  for (const label of ['All', 'House', 'Apartment', 'Plots & Land', 'Agriculture Land']) {
-    assert.ok(home.includes(`label: '${label}'`), `${label} shortcut should be present`);
+test('Home top discovery structure matches the new header, search, hero, and category order', () => {
+  assert.match(home, /testID="home-discovery-top"/);
+  assert.match(home, /testID="home-profile-action"/);
+  assert.match(home, /onPress=\{\(\) => router\.push\('\/\(tabs\)\/profile' as any\)\}/);
+  assert.match(home, /testID="home-messages-action"/);
+  assert.match(home, /onPress=\{\(\) => router\.push\('\/\(tabs\)\/messages' as any\)\}/);
+  assert.match(home, /<NotificationBell compact \/>/);
+  assert.match(home, /testID="home-search-action"[\s\S]*?router\.push\('\/explore'/);
+  assert.match(home, /testID="home-filter-action"[\s\S]*?router\.push\('\/explore'/);
+  assert.match(home, /source=\{HOME_HERO_IMAGE\}/);
+  for (const copy of ['A Brighter Way to Home', 'Discover properties that match your goals.', 'Browse Homes']) {
+    assert.ok(home.includes(copy), `hero should include the exact copy: ${copy}`);
   }
-  assert.match(home, /propertyType: 'Plot'/);
-  assert.match(home, /propertyType: 'Agriculture Land'/);
-  assert.match(home, /categoryShortcutImageFrame: \{ width: 60, height: 60, borderRadius: 30/);
-  assert.match(home, /homePropertyShortcuts\.map/);
+  assert.match(home, /testID="home-browse-homes"/);
+  assert.match(home, /onPress=\{\(\) => router\.push\(\{[\s\S]*?propertyType: 'House'[\s\S]*?\}\)\}/);
+  assert.match(home, /testID="home-property-category-shortcuts"/);
+  for (const label of ['For You', 'House', 'Condo', 'Land']) {
+    assert.ok(home.includes(`label: '${label}'`), `${label} chip should be present`);
+  }
+  for (const icon of ['grid', 'home', 'columns', 'map-pin']) {
+    assert.ok(home.includes(`icon: '${icon}'`), `${icon} icon should be present on its category chip`);
+  }
+  assert.match(home, /propertyType: 'Apartment'/);
+  assert.match(home, /propertyType: 'Plot,Agriculture Land'/);
+  const top = home.slice(home.indexOf('testID="home-discovery-top"'), home.indexOf('testID="home-property-category-shortcuts"'));
+  assert.ok(top.indexOf('home-profile-action') < top.indexOf('home-search-action'));
+  assert.ok(top.indexOf('home-search-action') < top.indexOf('home-hero-banner'));
   assert.ok(
-    home.indexOf('<HomeBrandMessageCard') < home.indexOf('home-property-category-shortcuts'),
-    'the branded message card should appear above category shortcuts',
+    home.indexOf('testID="home-property-category-shortcuts"') < home.indexOf('FEATURED PROPERTIES'),
+    'the category chips should directly precede Featured Properties',
   );
-  assert.match(home, /colors=\{\[colors\.actionDeep, colors\.primary\]\}/);
 });
 
-test('Home removes its top search and keeps the live featured list bounded', () => {
+test('Home keeps the live featured list bounded and separate from the new top section', () => {
   assert.match(home, /featuredProps = useMemo\(\(\) => allProps\.filter\(\(p\) => p\.featured\)\.slice\(0, 8\)/);
-  assert.doesNotMatch(home, /searchRow|searchIconWrap|locationChip|queryRef/);
-  assert.doesNotMatch(home, /Search properties|Search rentals/);
+  assert.match(home, /FEATURED PROPERTIES[\s\S]*?title=\{featuredTitle\}/);
   assert.doesNotMatch(home, /const \[query,\s*setQuery\] = useState/);
 });
 

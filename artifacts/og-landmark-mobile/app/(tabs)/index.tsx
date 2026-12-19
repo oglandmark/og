@@ -1696,13 +1696,13 @@ export default function HomeScreen() {
         <View style={[s.homeDiscoveryContent, { paddingTop: topInset + 10 }]}>
           <View style={s.homeGreetingRow}>
             <Pressable
-              onPress={() => router.push('/(tabs)/profile' as any)}
+              onPress={() => setDrawerOpen(true)}
               accessibilityRole="button"
-              accessibilityLabel="Open Profile"
-              testID="home-profile-action"
+              accessibilityLabel="Open navigation menu"
+              testID="home-menu-action"
               style={({ pressed }) => [s.homeAvatar, { backgroundColor: colors.card, borderColor: colors.action, borderWidth: 1, opacity: pressed ? 0.72 : 1 }]}
             >
-              <Feather name="user" size={22} color={colors.action} />
+              <Feather name="menu" size={22} color={colors.action} />
             </Pressable>
             <View style={s.homeGreetingCopy}>
               <Text style={[s.homeGreetingEyebrow, { color: colors.action }]}>Good morning,</Text>

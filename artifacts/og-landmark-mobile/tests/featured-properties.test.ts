@@ -18,8 +18,11 @@ test('Home removes its Buy and Rent switch and defaults browsing to Buy', () => 
 
 test('Home top discovery structure matches the new header, search, hero, and category order', () => {
   assert.match(home, /testID="home-discovery-top"/);
-  assert.match(home, /testID="home-profile-action"/);
-  assert.match(home, /onPress=\{\(\) => router\.push\('\/\(tabs\)\/profile' as any\)\}/);
+  assert.match(home, /testID="home-menu-action"/);
+  assert.match(home, /accessibilityLabel="Open navigation menu"/);
+  assert.match(home, /onPress=\{\(\) => setDrawerOpen\(true\)\}/);
+  assert.match(home, /<Feather name="menu" size=\{22\} color=\{colors\.action\} \/>/);
+  assert.match(home, /<MenuDrawer open=\{drawerOpen\}/);
   assert.match(home, /testID="home-messages-action"/);
   assert.match(home, /onPress=\{\(\) => router\.push\('\/\(tabs\)\/messages' as any\)\}/);
   assert.match(home, /<NotificationBell compact \/>/);
@@ -47,7 +50,7 @@ test('Home top discovery structure matches the new header, search, hero, and cat
   assert.match(explore, /if \(t === 'Agriculture Land'\)\s+return \['Agriculture Land', 'Farm', 'Farm Land'\]\.includes\(p\.type\) \|\| \/agricultur\|farm land\/i\.test\(p\.type\)/);
   assert.match(explore, /params\.category === 'Projects' \|\| params\.propertyType === 'Project'/);
   const top = home.slice(home.indexOf('testID="home-discovery-top"'), home.indexOf('testID="home-property-category-shortcuts"'));
-  assert.ok(top.indexOf('home-profile-action') < top.indexOf('home-search-action'));
+  assert.ok(top.indexOf('home-menu-action') < top.indexOf('home-search-action'));
   assert.ok(top.indexOf('home-search-action') < top.indexOf('home-hero-banner'));
   assert.ok(
     home.indexOf('testID="home-property-category-shortcuts"') < home.indexOf('FEATURED PROPERTIES'),

@@ -43,3 +43,10 @@ test('Latest property cards place Video visit beside FEATURED over the photo', (
   assert.doesNotMatch(propertyCard, /videoVisitPlacement === 'featured-row' && \(property\.featured \|\| hasVideo\) && \(\s*<View style=\{\[styles\.featuredActionRow/);
   assert.match(propertyCard, /accessibilityLabel=\{`Play video visit for \$\{property\.title\}`\}/);
 });
+
+test('Home Latest cards hide gallery arrows and photo counts', () => {
+  assert.match(home, /property=\{p\} videoVisitPlacement="featured-row" showGalleryArrows=\{false\} showImageCounter=\{false\}/);
+  assert.match(propertyCard, /images\.length > 1 && showGalleryArrows/);
+  assert.match(propertyCard, /images\.length > 1 && showImageCounter/);
+  assert.match(propertyCard, /onPanResponderRelease/);
+});

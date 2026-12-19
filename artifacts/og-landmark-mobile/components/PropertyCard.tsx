@@ -36,6 +36,7 @@ type PropertyCardProps = {
   compact?: boolean;
   imageTapAction?: 'gallery' | 'details';
   showGalleryArrows?: boolean;
+  showImageCounter?: boolean;
   videoVisitPlacement?: 'top' | 'featured-row';
 };
 
@@ -44,6 +45,7 @@ function PropertyCardInner({
   compact = false,
   imageTapAction = 'gallery',
   showGalleryArrows = true,
+  showImageCounter = true,
   videoVisitPlacement = 'top',
 }: PropertyCardProps) {
   const colors = useColors();
@@ -215,7 +217,7 @@ function PropertyCardInner({
               </NavyGradientPressable>
             </>
           )}
-          {images.length > 1 && (
+          {images.length > 1 && showImageCounter && (
             <NavyGradientSurface pointerEvents="none" style={[
               styles.imageCounter,
               videoVisitPlacement === 'featured-row' && styles.imageCounterAboveActions,

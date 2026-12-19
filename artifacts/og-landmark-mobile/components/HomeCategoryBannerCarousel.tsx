@@ -27,6 +27,7 @@ import {
   shouldShowHomeBannerCopy,
 } from '@/lib/homeBannerPlayback';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { WaveEdgeMask } from '@/components/WaveEdgeMask';
 
 export type HomeCategoryBannerSlide = {
   id: string | number;
@@ -304,7 +305,7 @@ export default function HomeCategoryBannerCarousel({
                 width: Math.max(0, carouselWidth - 20),
                 height: slideHeight,
                 borderRadius: colors.radii?.xl ?? 22,
-                backgroundColor: colors.card,
+                backgroundColor: colors.background,
                 shadowColor: colors.shadow,
               },
             ]}
@@ -326,6 +327,11 @@ export default function HomeCategoryBannerCarousel({
             }
             testID={`home-category-slide-${logicalIndex + 1}${loopCloneSuffix}`}
           >
+            <WaveEdgeMask
+              width={Math.max(0, carouselWidth - 20)}
+              height={slideHeight}
+              style={StyleSheet.absoluteFill}
+            >
             <NavyGradientSurface
               pointerEvents="none"
               style={[StyleSheet.absoluteFill, { backgroundColor: colors.actionDeep }]}
@@ -359,25 +365,6 @@ export default function HomeCategoryBannerCarousel({
               style={[styles.bottomGradient, { height: Math.round(slideHeight * 0.6) }]}
               pointerEvents="none"
             />
-            <Svg
-              width="100%"
-              height={18}
-              viewBox="0 0 400 26"
-              preserveAspectRatio="none"
-              style={styles.bottomWave}
-              pointerEvents="none"
-            >
-              <Path
-                d="M0 8 C52 1 82 2 132 9 S214 19 264 11 S346 1 400 8 L400 26 L0 26 Z"
-                fill={colors.background}
-              />
-              <Path
-                d="M0 8 C52 1 82 2 132 9 S214 19 264 11 S346 1 400 8"
-                fill="none"
-                stroke={colors.splashWhite}
-                strokeWidth={1.25}
-              />
-            </Svg>
             {showBannerCopy ? (
               <View style={styles.copy} pointerEvents="none">
                 <View style={styles.eyebrowGroup}>
@@ -413,6 +400,22 @@ export default function HomeCategoryBannerCarousel({
                 </Text>
               </View>
             ) : null}
+            </WaveEdgeMask>
+            <Svg
+              width="100%"
+              height={18}
+              viewBox="0 0 400 26"
+              preserveAspectRatio="none"
+              style={styles.bottomWave}
+              pointerEvents="none"
+            >
+              <Path
+                d="M0 8 C52 1 82 2 132 9 S214 19 264 11 S346 1 400 8"
+                fill="none"
+                stroke={colors.splashWhite}
+                strokeWidth={1.25}
+              />
+            </Svg>
           </View>
           </View>
           </View>
@@ -481,7 +484,10 @@ const styles = StyleSheet.create({
   },
   slide: {
     overflow: 'hidden',
-    borderWidth: StyleSheet.hairlineWidth,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderRightWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: 0,
+    borderLeftWidth: StyleSheet.hairlineWidth,
   },
   cardShadow: {
     shadowOffset: { width: 0, height: 3 },

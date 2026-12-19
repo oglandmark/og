@@ -19,6 +19,14 @@ const bannerCarousel = readFileSync(
   new URL('../components/HomeCategoryBannerCarousel.tsx', import.meta.url).pathname,
   'utf8',
 );
+const nativeWaveMask = readFileSync(
+  new URL('../components/WaveEdgeMask.native.tsx', import.meta.url).pathname,
+  'utf8',
+);
+const webWaveMask = readFileSync(
+  new URL('../components/WaveEdgeMask.web.tsx', import.meta.url).pathname,
+  'utf8',
+);
 const homeScreen = readFileSync(
   new URL('../app/(tabs)/index.tsx', import.meta.url).pathname,
   'utf8',
@@ -79,8 +87,12 @@ test('banner uses a rounded photo-card treatment with readable left-aligned over
   assert.match(bannerCarousel, /cardShadow:\s*\{[\s\S]*?shadowOpacity:\s*0\.14,[\s\S]*?shadowRadius:\s*7,[\s\S]*?elevation:\s*2/);
   assert.match(bannerCarousel, /slide:\s*\{[\s\S]*?overflow:\s*'hidden'/);
   assert.match(bannerCarousel, /fontFamily:\s*'Inter_700Bold'/);
-  assert.match(bannerCarousel, /d="M0 8 C52 1 82 2 132 9 S214 19 264 11 S346 1 400 8 L400 26 L0 26 Z"[\s\S]*?fill=\{colors\.background\}/);
-  assert.match(bannerCarousel, /<Svg[\s\S]*?height=\{18\}[\s\S]*?viewBox="0 0 400 26"[\s\S]*?<Path[\s\S]*?fill="none"[\s\S]*?stroke=\{colors\.splashWhite\}/);
+  assert.match(bannerCarousel, /<WaveEdgeMask[\s\S]*?styles\.bottomGradient[\s\S]*?styles\.copy[\s\S]*?<\/WaveEdgeMask>/);
+  assert.doesNotMatch(bannerCarousel, /fill=\{colors\.background\}/);
+  assert.match(nativeWaveMask, /<MaskedView[\s\S]*?maskElement[\s\S]*?createWaveEdgeMaskPath\(maskHeight\)[\s\S]*?fill="white"/);
+  assert.match(webWaveMask, /createWaveEdgeCssClipPath\(width,\s*height\)[\s\S]*?clipPath/);
+  assert.match(bannerCarousel, /borderBottomWidth:\s*0/);
+  assert.match(bannerCarousel, /styles\.bottomWave[\s\S]*?fill="none"[\s\S]*?stroke=\{colors\.splashWhite\}/);
   assert.match(bannerCarousel, /bottomWave:\s*\{[\s\S]*?bottom:\s*0,[\s\S]*?left:\s*0/);
   assert.match(bannerCarousel, /numberOfLines=\{2\}/);
 });

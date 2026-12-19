@@ -368,10 +368,6 @@ export default function HomeCategoryBannerCarousel({
               pointerEvents="none"
             >
               <Path
-                d="M0 8 C52 1 82 2 132 9 S214 19 264 11 S346 1 400 8 L400 26 L0 26 Z"
-                fill={colors.background}
-              />
-              <Path
                 d="M0 8 C52 1 82 2 132 9 S214 19 264 11 S346 1 400 8"
                 fill="none"
                 stroke={colors.splashWhite}

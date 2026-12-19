@@ -315,8 +315,9 @@ test('shared blue controls use translucent liquid-glass fills and highlights', (
   assert.match(authSource, /backgroundColor:\s*colors\.actionGlass/);
   assert.match(authSource, /isNavy\s*\?\s*colors\.primaryForeground\s*:\s*colors\.primaryActionForeground/);
   assert.match(authSource, /colors\.primaryAction/);
-  assert.match(homeBannerSource, /glassControlStyle\(colors,\s*'gold'\)/);
-  assert.match(homeBannerSource, /colors\.primaryActionForeground/);
+  assert.match(homeBannerSource, /NavyGradientSurface/);
+  assert.match(homeBannerSource, /styles\.dot/);
+  assert.doesNotMatch(homeBannerSource, /glassControlStyle|NavyGradientPressable/);
   for (const source of glassCoverageSources) {
     assert.match(source, /glassControlStyle/);
   }
@@ -341,14 +342,17 @@ test('all mobile UI files with Pressable actions use the shared glass helper', (
   ];
   const primitivePath = join(projectRoot, 'components', 'AnimatedPressable.tsx');
   const gradientPressablePath = join(projectRoot, 'components', 'NavyGradientPressable.tsx');
+  const bannerCarouselPath = join(projectRoot, 'components', 'HomeCategoryBannerCarousel.tsx');
   const interactiveSources = sourceFiles
-    .filter((path) => path !== primitivePath && path !== gradientPressablePath)
+    .filter((path) => path !== primitivePath && path !== gradientPressablePath && path !== bannerCarouselPath)
     .map((path) => ({ path, source: readFileSync(path, 'utf8') }))
     .filter(({ source }) => /<(?:Pressable|TouchableOpacity)\b/.test(source));
   assert.ok(interactiveSources.length > 0, 'expected to find mobile Pressable controls');
   for (const { path, source } of interactiveSources) {
     assert.match(source, /glassControlStyle/, `${path} should use the shared control treatment`);
   }
+  const bannerCarousel = readFileSync(bannerCarouselPath, 'utf8');
+  assert.match(bannerCarousel, /NavyGradientSurface[\s\S]*?styles\.dot/);
 });
 
 test('accent and status roles stay within the three-color palette', () => {

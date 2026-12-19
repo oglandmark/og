@@ -73,7 +73,11 @@ import {
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 import HomeCategoryBannerCarousel, { type HomeCategoryBannerSlide } from '@/components/HomeCategoryBannerCarousel';
-import { selectHomeBannerRecords, type HomeBannerCategory } from '@/lib/homeBannerSlides';
+import {
+  repeatHomeBannerSlides,
+  selectHomeBannerRecords,
+  type HomeBannerCategory,
+} from '@/lib/homeBannerSlides';
 import { selectHomeBannerListingPhotos } from '@/lib/homeBannerListingPhotos';
 
 const HOME_REFRESH_INTERVAL_MS = 60_000;
@@ -1377,8 +1381,8 @@ export default function HomeScreen() {
     setBannerLoading(true);
     try {
       const records: BannerSlide[] = await getBanners();
-      const slides = selectHomeBannerRecords(records)
-        .map((banner): HomeCategoryBannerSlide => {
+      const slides = repeatHomeBannerSlides(
+        selectHomeBannerRecords(records).map((banner): HomeCategoryBannerSlide => {
           const category = banner.category!.toLowerCase() as HomeBannerCategory;
           return {
             id: banner.id,
@@ -1387,11 +1391,9 @@ export default function HomeScreen() {
             eyebrow: banner.eyebrow,
             title: banner.title,
             subtitle: banner.subtitle,
-            cta: banner.cta,
-            route: banner.route,
-            ctaParams: banner.ctaParams ?? {},
           };
-        });
+        }),
+      );
       setBannerSlides(slides);
       setBannerError(false);
     } catch {

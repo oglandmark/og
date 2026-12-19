@@ -1,9 +1,7 @@
-import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { setAudioModeAsync } from 'expo-audio';
 import { LinearGradient } from 'expo-linear-gradient';
-import { useRouter } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -20,7 +18,6 @@ import {
 import type { ImageSourcePropType } from 'react-native';
 import { useColors } from '@/hooks/useColors';
 import { toExpoImageSource } from '@/lib/expoImageSource';
-import { glassControlStyle } from '@/components/glassControls';
 import {
   getHomeBannerAutoplayMode,
   HOME_BANNER_IMAGE_AUTOPLAY_MS,
@@ -29,7 +26,6 @@ import {
   shouldShowHomeBannerCopy,
 } from '@/lib/homeBannerPlayback';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
-import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 export type HomeCategoryBannerSlide = {
   id: string | number;
@@ -39,9 +35,6 @@ export type HomeCategoryBannerSlide = {
   eyebrow: string;
   title: string;
   subtitle: string;
-  cta: string;
-  route: string;
-  ctaParams: Record<string, string>;
 };
 
 type HomeCategoryBannerCarouselProps = {
@@ -161,7 +154,6 @@ export default function HomeCategoryBannerCarousel({
   isVisible,
 }: HomeCategoryBannerCarouselProps) {
   const colors = useColors();
-  const router = useRouter();
   const { width: windowWidth } = useWindowDimensions();
   const slideHeight = Math.round(Math.min(192, Math.max(176, windowWidth * 0.46)));
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
@@ -313,7 +305,7 @@ export default function HomeCategoryBannerCarousel({
             importantForAccessibility={
               isLoopClone ? 'no-hide-descendants' : 'auto'
             }
-            testID={`home-category-slide-${slide.category}${loopCloneSuffix}`}
+                testID={`home-category-slide-${logicalIndex + 1}${loopCloneSuffix}`}
           >
             <NavyGradientSurface
               pointerEvents="none"
@@ -360,23 +352,6 @@ export default function HomeCategoryBannerCarousel({
                     {slide.eyebrow}
                   </Text>
                 </View>
-                <NavyGradientSurface
-                  style={[
-                    styles.countPill,
-                    {
-                      backgroundColor: colors.actionGlass,
-                      borderColor: colors.actionGlassBorder,
-                    },
-                  ]}
-                >
-                  <Text style={[styles.countText, { color: colors.primaryForeground }]}>
-                    {String(logicalIndex + 1).padStart(2, '0')}
-                    <Text style={[styles.countDivider, { color: colors.glassOverlay }]}>
-                      {' / '}
-                    </Text>
-                    {String(slides.length).padStart(2, '0')}
-                  </Text>
-                </NavyGradientSurface>
               </View>
             ) : null}
             {showBannerCopy ? (
@@ -399,41 +374,6 @@ export default function HomeCategoryBannerCarousel({
                 >
                   {slide.subtitle}
                 </Text>
-                <NavyGradientPressable
-                  accessibilityRole="button"
-                  accessibilityLabel={`${slide.cta}: ${slide.title}`}
-                  testID={`home-category-cta-${slide.category}${loopCloneSuffix}`}
-                  onPress={() =>
-                    router.push({
-                      pathname: slide.route as never,
-                      params: slide.ctaParams,
-                    })
-                  }
-                  style={({ pressed }) => [
-                    styles.cta,
-                    glassControlStyle(colors, 'gold'),
-                    {
-                      opacity: pressed ? 0.88 : 1,
-                      transform: [{ scale: pressed ? 0.985 : 1 }],
-                    },
-                  ]}
-                >
-                  <LinearGradient
-                    pointerEvents="none"
-                    colors={[colors.actionGlassHighlight, 'transparent']}
-                    locations={[0, 1]}
-                    style={styles.ctaSheen}
-                  />
-                    <Text style={[styles.ctaText, { color: colors.primaryActionForeground }]}>
-                    {slide.cta}
-                  </Text>
-                  <Feather
-                    name="arrow-up-right"
-                    size={14}
-                    color={colors.primaryActionForeground}
-                    accessible={false}
-                  />
-                </NavyGradientPressable>
               </View>
             ) : null}
           </View>
@@ -547,20 +487,6 @@ const styles = StyleSheet.create({
     letterSpacing: 1.45,
     textTransform: 'uppercase',
   },
-  countPill: {
-    marginLeft: 12,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 20,
-    borderWidth: StyleSheet.hairlineWidth,
-  },
-  countText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 10,
-    letterSpacing: 0.5,
-  },
-  countDivider: {
-  },
   copy: {
     position: 'absolute',
     left: 18,
@@ -579,28 +505,11 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     marginTop: 3,
-    marginBottom: 7,
+    marginBottom: 0,
     maxWidth: 310,
     fontFamily: 'Inter_400Regular',
     fontSize: 11,
     lineHeight: 16,
-    letterSpacing: 0.1,
-  },
-  cta: {
-    minHeight: 31,
-    paddingHorizontal: 11,
-    borderRadius: 7,
-    overflow: 'hidden',
-    position: 'relative',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-  },
-  ctaSheen: { position: 'absolute', top: 0, left: 0, right: 0, height: '52%' },
-  ctaText: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 11,
     letterSpacing: 0.1,
   },
   pagination: {

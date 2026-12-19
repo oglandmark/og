@@ -8,7 +8,11 @@ import {
   HOME_BANNER_VIDEO_PLAYBACK_RATE,
   shouldShowHomeBannerCopy,
 } from '../lib/homeBannerPlayback';
-import { selectHomeBannerRecords } from '../lib/homeBannerSlides';
+import {
+  HOME_BANNER_SLIDE_LIMIT,
+  repeatHomeBannerSlides,
+  selectHomeBannerRecords,
+} from '../lib/homeBannerSlides';
 import type { BannerSlide } from '../lib/api';
 
 const bannerCarousel = readFileSync(
@@ -41,6 +45,25 @@ test('Home banner selector returns active slides sorted by Admin order and caps 
   assert.equal(selected.length, 5);
   assert.deepEqual(selected.map((slide) => slide.order), [1, 2, 3, 4, 6]);
   assert.ok(selected.every((slide) => slide.active));
+});
+
+test('Home repeats available banner copy to fill five unique slides', () => {
+  const slides = repeatHomeBannerSlides([
+    { id: 4, title: 'Homes' },
+    { id: 7, title: 'Plots' },
+  ]);
+
+  assert.equal(HOME_BANNER_SLIDE_LIMIT, 5);
+  assert.equal(slides.length, 5);
+  assert.deepEqual(slides.map((slide) => slide.title), ['Homes', 'Plots', 'Homes', 'Plots', 'Homes']);
+  assert.equal(new Set(slides.map((slide) => slide.id)).size, 5);
+  assert.deepEqual(repeatHomeBannerSlides([]), []);
+});
+
+test('banner slides omit the number counter and Explore button', () => {
+  assert.doesNotMatch(bannerCarousel, /countPill|countText|countDivider|slide\.cta|home-category-cta|NavyGradientPressable/);
+  assert.match(bannerCarousel, /home-category-banner-pagination/);
+  assert.match(bannerCarousel, /styles\.dots/);
 });
 
 test('banner video cleanup does not pause an already released native player', () => {

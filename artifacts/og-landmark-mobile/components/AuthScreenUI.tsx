@@ -145,7 +145,7 @@ export function AuthPrimaryButton({
         pressed && !loading && { opacity: 0.9 },
       ]}
     >
-      <NavyGradientSurface style={[styles.primaryButtonFill, { backgroundColor: isNavy ? colors.actionDeep : colors.primaryAction }]}>
+        <NavyGradientSurface style={[styles.primaryButtonFill, { backgroundColor: colors.actionGlass }]}>
         {loading ? (
           <ActivityIndicator color={buttonForeground} />
         ) : (

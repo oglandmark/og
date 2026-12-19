@@ -35,6 +35,7 @@ export function NavyGradientSurface({ children, style, ...props }: Props) {
   const alpha = navyAlpha(flattened.backgroundColor);
   const { backgroundColor: _backgroundColor, ...surfaceStyle } = flattened;
   if (alpha === null) return <View {...props} style={style}>{children}</View>;
+  const showGlassSheen = alpha >= 0.5 && alpha < 1;
 
   const stops = [colors.splashGradientTop, colors.splashGradientMid, colors.splashGradientBottom]
     .map((color) => {
@@ -51,6 +52,15 @@ export function NavyGradientSurface({ children, style, ...props }: Props) {
         locations={[0, 0.44, 1]}
         style={[StyleSheet.absoluteFill, { borderRadius: flattened.borderRadius }]}
       />
+      {showGlassSheen && (
+        <LinearGradient
+          pointerEvents="none"
+          colors={[colors.actionGlassHighlight, 'transparent']}
+          start={{ x: 0.5, y: 0 }}
+          end={{ x: 0.5, y: 1 }}
+          style={[StyleSheet.absoluteFill, { borderRadius: flattened.borderRadius }]}
+        />
+      )}
       {children}
     </View>
   );

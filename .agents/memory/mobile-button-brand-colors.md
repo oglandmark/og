@@ -8,3 +8,9 @@ Use cream (#F7F2E5) for the app background, creamy white (#FFFDF7) for cards and
 **Why:** The user asked for cream backgrounds and creamy-white cards, then explicitly chose the splash gradient for all navy-filled mobile surfaces while keeping text, icons, borders, shadows, and official logos solid for readability. The later Home-only sage exception was explicitly replaced by the user’s request to use the app’s blue palette.
 
 **How to apply:** Use the shared gradient surface component for navy-filled buttons, selected states, panels, chips, badges, and overlays. Preserve existing translucency, use white foregrounds where needed, keep light cards and page backgrounds unchanged, and keep semantic status colors distinct.
+
+Blue-filled buttons and blue accents on property cards should use a premium liquid-glass treatment while creamy card bodies remain unchanged.
+
+**Why:** The user explicitly requested a full premium liquid-glass treatment for the mobile app's blue buttons and blue property-card areas.
+
+**How to apply:** Apply the treatment consistently through shared mobile controls and property-card components. Prefer translucent brand-blue gradients and restrained highlights over GPU-heavy blur so Android remains responsive.

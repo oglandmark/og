@@ -294,7 +294,7 @@ test('Home discovery is blue/navy and the new top section has no elevation', () 
   assert.doesNotMatch(source.slice(start, end), /shadowOpacity|shadowRadius|elevation:/);
 });
 
-test('shared button controls use solid semantic colors without glass effects', () => {
+test('shared blue controls use translucent liquid-glass fills and highlights', () => {
   const glassSource = readFileSync(
     resolve(fileURLToPath(new URL('../components/glassControls.ts', import.meta.url))),
     'utf8',
@@ -305,10 +305,14 @@ test('shared button controls use solid semantic colors without glass effects', (
   );
   assert.match(glassSource, /primaryAction/);
   assert.match(glassSource, /colors\.action/);
+  assert.match(glassSource, /backgroundColor: colors\.actionGlass/);
+  assert.match(glassSource, /borderColor: colors\.actionGlassBorder/);
   assert.match(glassSource, /colors\.selectionBackground/);
   assert.doesNotMatch(glassSource, /shadowOpacity|shadowRadius|elevation/);
+  assert.match(gradientSurfaceSource, /alpha >= 0\.5 && alpha < 1/);
+  assert.match(gradientSurfaceSource, /colors\.actionGlassHighlight/);
   assert.doesNotMatch(polishedUiSource, /glassHighlightStyle|actionGlassHighlight/);
-  assert.match(authSource, /backgroundColor:\s*isNavy\s*\?\s*colors\.actionDeep\s*:\s*colors\.primaryAction/);
+  assert.match(authSource, /backgroundColor:\s*colors\.actionGlass/);
   assert.match(authSource, /isNavy\s*\?\s*colors\.primaryForeground\s*:\s*colors\.primaryActionForeground/);
   assert.match(authSource, /colors\.primaryAction/);
   assert.match(homeBannerSource, /glassControlStyle\(colors,\s*'gold'\)/);
@@ -325,6 +329,8 @@ test('property card Call action uses an accessible navy treatment', () => {
   );
   assert.match(propertyCardSource, /ctaStyles\.callBtn[\s\S]*?glassControlStyle\(colors,\s*'action'\)/);
   assert.match(propertyCardSource, /ctaStyles\.callTxt,\s*\{\s*color:\s*colors\.actionForeground\s*\}/);
+  assert.match(propertyCardSource, /backgroundColor: colors\.actionGlassStrong/);
+  assert.match(propertyCardSource, /backgroundColor: colors\.actionGlass,/);
 });
 
 test('all mobile UI files with Pressable actions use the shared glass helper', () => {

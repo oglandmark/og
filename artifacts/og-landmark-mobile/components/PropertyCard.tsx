@@ -92,7 +92,7 @@ function PropertyCardInner({
       style={[
         styles.featuredBadge,
         inline && styles.featuredBadgeInline,
-        { backgroundColor: colors.goldGlass, borderColor: colors.goldGlassBorder },
+        { backgroundColor: colors.actionGlassStrong, borderColor: colors.actionGlassBorder },
       ]}
     >
       <LinearGradient
@@ -140,7 +140,7 @@ function PropertyCardInner({
         style={[
           styles.videoTourIcon,
           compact && styles.compactVideoTourIcon,
-          { backgroundColor: inFeaturedRow ? colors.splashGold : colors.goldGlass, borderColor: colors.goldGlassBorder },
+          { backgroundColor: colors.actionGlass, borderColor: colors.actionGlassBorder },
         ]}
       >
         <Feather name="play" size={compact ? 9 : 10} color={colors.goldForeground} />

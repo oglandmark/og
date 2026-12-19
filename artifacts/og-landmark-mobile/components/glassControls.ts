@@ -28,19 +28,23 @@ type GlassColors = object & Partial<Record<
 
 export type GlassControlTone = 'gold' | 'secondary' | 'action' | 'selected' | 'destructive' | 'success' | 'warning';
 
-/** Shared solid surface for interactive controls, using the app's semantic brand colors. */
+/** Shared translucent navy-glass surface for branded interactive controls. */
 export function glassControlStyle(
   colors: GlassColors,
   tone: GlassControlTone = 'secondary',
 ): ViewStyle {
+  const navyGlass = {
+    backgroundColor: colors.actionGlass ?? colors.action,
+    borderColor: colors.actionGlassBorder ?? colors.action,
+  };
   const surface = {
-    gold: { backgroundColor: colors.primaryAction ?? colors.gold, borderColor: colors.primaryAction ?? colors.gold },
+    gold: navyGlass,
     secondary: { backgroundColor: colors.secondary, borderColor: colors.border },
-    action: { backgroundColor: colors.action, borderColor: colors.action },
+    action: navyGlass,
     selected: { backgroundColor: colors.selectionBackground, borderColor: colors.selectionBorder },
-    destructive: { backgroundColor: colors.destructive, borderColor: colors.destructive },
-    success: { backgroundColor: colors.success, borderColor: colors.success },
-    warning: { backgroundColor: colors.warning, borderColor: colors.warning },
+    destructive: navyGlass,
+    success: navyGlass,
+    warning: navyGlass,
   }[tone];
   return {
     ...surface,

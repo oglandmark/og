@@ -292,9 +292,15 @@ export default function HomeCategoryBannerCarousel({
           <View
             key={isLoopClone ? `${slide.id}-loop-clone` : slide.id}
             style={[
+              styles.slidePage,
+              { width: carouselWidth, height: slideHeight + 20 },
+            ]}
+          >
+          <View
+            style={[
               styles.cardShadow,
               {
-                width: carouselWidth,
+                width: Math.max(0, carouselWidth - 20),
                 height: slideHeight,
                 borderRadius: colors.radii?.xl ?? 22,
                 backgroundColor: colors.card,
@@ -389,6 +395,7 @@ export default function HomeCategoryBannerCarousel({
             ) : null}
           </View>
           </View>
+          </View>
           );
         })}
       </ScrollView>
@@ -443,10 +450,14 @@ const styles = StyleSheet.create({
   },
   scroller: {
     width: '100%',
-    overflow: 'visible',
+    overflow: 'hidden',
   },
   scrollerContent: {
     alignItems: 'stretch',
+  },
+  slidePage: {
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   slide: {
     overflow: 'hidden',

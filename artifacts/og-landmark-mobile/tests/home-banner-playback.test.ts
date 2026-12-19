@@ -82,6 +82,13 @@ test('banner uses a rounded photo-card treatment with readable left-aligned over
   assert.match(bannerCarousel, /numberOfLines=\{2\}/);
 });
 
+test('Home banner clips neighboring slides and keeps the card shadow inside its page', () => {
+  assert.match(bannerCarousel, /scroller:\s*\{[\s\S]*?overflow:\s*'hidden'/);
+  assert.match(bannerCarousel, /styles\.slidePage[\s\S]*?width:\s*carouselWidth[\s\S]*?height:\s*slideHeight \+ 20/);
+  assert.match(bannerCarousel, /slidePage:\s*\{[\s\S]*?alignItems:\s*'center'[\s\S]*?justifyContent:\s*'center'/);
+  assert.match(bannerCarousel, /width:\s*Math\.max\(0,\s*carouselWidth - 20\)/);
+});
+
 test('banner video cleanup does not pause an already released native player', () => {
   assert.match(bannerCarousel, /useVideoPlayer/);
   assert.match(bannerCarousel, /cancelled = true/);

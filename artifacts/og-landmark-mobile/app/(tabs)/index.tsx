@@ -1700,7 +1700,7 @@ export default function HomeScreen() {
               accessibilityRole="button"
               accessibilityLabel="Open navigation menu"
               testID="home-menu-action"
-              style={({ pressed }) => [s.homeAvatar, { backgroundColor: colors.card, borderColor: colors.action, borderWidth: 1, opacity: pressed ? 0.72 : 1 }]}
+              style={({ pressed }) => [s.homeHeaderIconButton, { opacity: pressed ? 0.72 : 1 }]}
             >
               <Feather name="menu" size={22} color={colors.action} />
             </Pressable>
@@ -1713,7 +1713,7 @@ export default function HomeScreen() {
               accessibilityRole="button"
               accessibilityLabel="Open Messages"
               testID="home-messages-action"
-              style={({ pressed }) => [s.homeActionButton, { backgroundColor: colors.card, borderColor: colors.action, borderWidth: 1, opacity: pressed ? 0.72 : 1 }]}
+              style={({ pressed }) => [s.homeHeaderIconButton, { opacity: pressed ? 0.72 : 1 }]}
             >
               <Feather name="message-square" size={19} color={colors.action} />
             </Pressable>
@@ -2090,11 +2090,10 @@ const s = StyleSheet.create({
   homeDiscoveryTop: { paddingBottom: 15 },
   homeDiscoveryContent: { paddingHorizontal: 18 },
   homeGreetingRow: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 9 },
-  homeAvatar: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
+  homeHeaderIconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   homeGreetingCopy: { flex: 1, minWidth: 0, paddingLeft: 2 },
   homeGreetingEyebrow: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18 },
   homeGreetingTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 15, lineHeight: 20, letterSpacing: -0.2 },
-  homeActionButton: { width: 42, height: 42, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   homeBellWrap: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center' },
   homeSearchRow: { minHeight: 52, marginTop: 17, marginBottom: 16, borderRadius: 17, borderWidth: 1, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 12 },
   homeSearchAction: { flex: 1, minWidth: 0, minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 12 },

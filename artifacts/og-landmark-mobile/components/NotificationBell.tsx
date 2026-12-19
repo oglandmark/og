@@ -42,11 +42,11 @@ export function NotificationBell({ compact = false, inverse = false }: { compact
       onPress={() => router.push('/notifications' as any)}
       style={({ pressed }) => [
         styles.button,
-        !inverse && glassControlStyle(colors, 'secondary'),
+        !inverse && !compact && glassControlStyle(colors, 'secondary'),
         {
           width: compact ? 36 : 42,
           height: compact ? 36 : 42,
-          borderWidth: inverse ? 0 : 1,
+          borderWidth: inverse || compact ? 0 : 1,
           opacity: pressed ? 0.75 : 1,
         },
       ]}

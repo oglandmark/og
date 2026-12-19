@@ -22,9 +22,16 @@ test('Home top discovery structure matches the new header, search, hero, and cat
   assert.match(home, /accessibilityLabel="Open navigation menu"/);
   assert.match(home, /onPress=\{\(\) => setDrawerOpen\(true\)\}/);
   assert.match(home, /<Feather name="menu" size=\{22\} color=\{colors\.action\} \/>/);
+  assert.match(home, /testID="home-menu-action"[\s\S]*?s\.homeHeaderIconButton/);
   assert.match(home, /<MenuDrawer open=\{drawerOpen\}/);
   assert.match(home, /testID="home-messages-action"/);
   assert.match(home, /onPress=\{\(\) => router\.push\('\/\(tabs\)\/messages' as any\)\}/);
+  assert.match(home, /testID="home-messages-action"[\s\S]*?s\.homeHeaderIconButton/);
+  const headerIconButtonStyle = home.slice(
+    home.indexOf('homeHeaderIconButton:'),
+    home.indexOf('homeBellWrap:', home.indexOf('homeHeaderIconButton:')),
+  );
+  assert.doesNotMatch(headerIconButtonStyle, /backgroundColor|borderWidth|borderColor|borderRadius/);
   assert.match(home, /<NotificationBell compact \/>/);
   assert.match(home, /testID="home-search-action"[\s\S]*?router\.push\('\/explore'/);
   assert.match(home, /testID="home-filter-action"[\s\S]*?router\.push\('\/explore'/);

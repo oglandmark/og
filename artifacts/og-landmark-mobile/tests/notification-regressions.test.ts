@@ -68,7 +68,8 @@ test('home notification bell and notification center remain accessible to guests
   assert.match(home, /<NotificationBell compact \/>/);
   assert.match(home, /testID="home-discovery-top"[\s\S]*?<NotificationBell compact \/>/);
   assert.match(bell, /inverse \? colors\.splashWhite : colors\.action/);
-  assert.match(bell, /borderWidth: inverse \? 0 : 1/);
+  assert.match(bell, /!inverse && !compact && glassControlStyle/);
+  assert.match(bell, /borderWidth: inverse \|\| compact \? 0 : 1/);
   assert.doesNotMatch(home, /backgroundColor: colors\.surfaceTint, borderRadius: 13/);
   assert.match(bell, /router\.push\('\/notifications' as any\)/);
   assert.match(center, /Sign in to view notifications/);

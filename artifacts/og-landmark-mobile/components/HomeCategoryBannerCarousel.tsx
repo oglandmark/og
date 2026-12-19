@@ -34,7 +34,7 @@ import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 export type HomeCategoryBannerSlide = {
   id: string | number;
   category: 'homes' | 'commercial' | 'agriculture' | 'plots' | 'projects';
-  image: ImageSourcePropType;
+  image?: ImageSourcePropType;
   videoUrl?: string;
   eyebrow: string;
   title: string;
@@ -59,7 +59,7 @@ function BannerVideo({
   loadingIndicatorColor,
 }: {
   uri: string;
-  poster: ImageSourcePropType;
+  poster?: ImageSourcePropType;
   loop: boolean;
   shouldAdvance: boolean;
   onFinished: () => void;
@@ -130,12 +130,14 @@ function BannerVideo({
       />
       {!isPlaying ? (
         <>
-          <Image
-            source={toExpoImageSource(poster)}
-            style={StyleSheet.absoluteFill}
-            contentFit="cover"
-            accessibilityIgnoresInvertColors
-          />
+          {poster ? (
+            <Image
+              source={toExpoImageSource(poster)}
+              style={StyleSheet.absoluteFill}
+              contentFit="cover"
+              accessibilityIgnoresInvertColors
+            />
+          ) : null}
           {!hasError ? (
             <View style={styles.videoLoadingOverlay} pointerEvents="none">
               <View
@@ -313,6 +315,10 @@ export default function HomeCategoryBannerCarousel({
             }
             testID={`home-category-slide-${slide.category}${loopCloneSuffix}`}
           >
+            <NavyGradientSurface
+              pointerEvents="none"
+              style={[StyleSheet.absoluteFill, { backgroundColor: colors.actionDeep }]}
+            />
             {slide.videoUrl && !isLoopClone && isVisible && logicalIndex === activeIndex ? (
               <BannerVideo
                 uri={slide.videoUrl}
@@ -324,13 +330,15 @@ export default function HomeCategoryBannerCarousel({
                 loadingIndicatorColor={colors.primaryForeground}
               />
             ) : (
-              <Image
-                source={toExpoImageSource(slide.image)}
-                style={StyleSheet.absoluteFill}
-                contentFit="cover"
-                transition={reduceMotion ? 0 : 350}
-                accessibilityIgnoresInvertColors
-              />
+              slide.image ? (
+                <Image
+                  source={toExpoImageSource(slide.image)}
+                  style={StyleSheet.absoluteFill}
+                  contentFit="cover"
+                  transition={reduceMotion ? 0 : 350}
+                  accessibilityIgnoresInvertColors
+                />
+              ) : null
             )}
             <LinearGradient
               colors={[colors.actionGlassSoft, 'transparent']}

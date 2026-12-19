@@ -73,8 +73,8 @@ import {
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 import HomeCategoryBannerCarousel, { type HomeCategoryBannerSlide } from '@/components/HomeCategoryBannerCarousel';
-import { shouldUseBundledHomeBanner } from '@/lib/homeBannerImageSource';
 import { selectHomeBannerRecords, type HomeBannerCategory } from '@/lib/homeBannerSlides';
+import { selectHomeBannerListingPhotos } from '@/lib/homeBannerListingPhotos';
 
 const HOME_REFRESH_INTERVAL_MS = 60_000;
 
@@ -231,13 +231,6 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
 }
 
 // ─── Home discovery shortcuts ────────────────────────────────────────────────
-const HOME_CATEGORY_ASSETS = {
-  homes: require('@/assets/images/banner-categories/homes.jpg'),
-  commercial: require('@/assets/images/banner-categories/commercial.jpg'),
-  agriculture: require('@/assets/images/banner-categories/agriculture.jpg'),
-  plots: require('@/assets/images/banner-categories/plots.jpg'),
-  projects: require('@/assets/images/banner-categories/projects.jpg'),
-} as const;
 const HOME_DISCOVERY_CATEGORIES = [
   { key: 'for-you', label: 'For You', icon: 'grid', propertyType: undefined },
   { key: 'houses', label: 'Houses', icon: 'home', propertyType: 'House' },
@@ -1387,12 +1380,9 @@ export default function HomeScreen() {
       const slides = selectHomeBannerRecords(records)
         .map((banner): HomeCategoryBannerSlide => {
           const category = banner.category!.toLowerCase() as HomeBannerCategory;
-          const defaultImage = shouldUseBundledHomeBanner(banner.imageUrl, category);
-          const resolvedImage = defaultImage ? undefined : resolveMediaUrl(banner.imageUrl);
           return {
             id: banner.id,
             category,
-            image: resolvedImage ? { uri: resolvedImage } : HOME_CATEGORY_ASSETS[category],
             ...(banner.type === 'video' && banner.videoUrl ? { videoUrl: resolveMediaUrl(banner.videoUrl) ?? banner.videoUrl } : {}),
             eyebrow: banner.eyebrow,
             title: banner.title,
@@ -1643,6 +1633,19 @@ export default function HomeScreen() {
     [allProps],
   );
   const latestProps = useMemo(() => selectLatestProperties(allProps), [allProps]);
+  const bannerListingPhotos = useMemo(
+    () => selectHomeBannerListingPhotos(featuredProps, latestProps),
+    [featuredProps, latestProps],
+  );
+  const bannerSlidesWithListingPhotos = useMemo(
+    () => bannerSlides.map((slide, index) => ({
+      ...slide,
+      image: bannerListingPhotos.length
+        ? bannerListingPhotos[index % bannerListingPhotos.length]
+        : undefined,
+    })),
+    [bannerListingPhotos, bannerSlides],
+  );
   const recommendedProps = useMemo(
     () => selectRecommendedProperties(allProps, transaction),
     [allProps, transaction],
@@ -1710,7 +1713,7 @@ export default function HomeScreen() {
           </View>
 
           <View testID="home-hero-banner">
-            {bannerSlides.length ? <HomeCategoryBannerCarousel slides={bannerSlides} isVisible={tabFocused} /> : (
+            {bannerSlidesWithListingPhotos.length ? <HomeCategoryBannerCarousel slides={bannerSlidesWithListingPhotos} isVisible={tabFocused} /> : (
               bannerLoading ? (
                 <View style={[s.homeBannerLoading, { backgroundColor: colors.card, borderColor: colors.border }]} testID="home-banner-loading">
                   <View style={[s.homeBannerSkeleton, { backgroundColor: colors.muted }]} />

@@ -20,13 +20,14 @@ const homeScreen = readFileSync(
   'utf8',
 );
 
-test('Home loads Admin-managed banners and includes all supported bundled categories', () => {
+test('Home keeps Admin banner content and replaces banner images with property-card photos', () => {
   assert.match(homeScreen, /getBanners\(\)/);
   assert.match(homeScreen, /selectHomeBannerRecords\(records\)/);
-  assert.match(homeScreen, /<HomeCategoryBannerCarousel slides=\{bannerSlides\}/);
-  for (const category of ['homes', 'commercial', 'agriculture', 'plots', 'projects']) {
-    assert.match(homeScreen, new RegExp(`${category}: require\\('@\\/assets\\/images\\/banner-categories\\/${category}\\.jpg'\\)`));
-  }
+  assert.match(homeScreen, /selectHomeBannerListingPhotos\(featuredProps,\s*latestProps\)/);
+  assert.match(homeScreen, /<HomeCategoryBannerCarousel slides=\{bannerSlidesWithListingPhotos\}/);
+  assert.doesNotMatch(homeScreen, /HOME_CATEGORY_ASSETS|banner\.imageUrl/);
+  assert.match(bannerCarousel, /image\?: ImageSourcePropType/);
+  assert.match(bannerCarousel, /slide\.image \?/);
 });
 
 test('Home banner selector returns active slides sorted by Admin order and caps at five', () => {

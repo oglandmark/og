@@ -48,7 +48,7 @@ test('Home top discovery structure matches the new header, search, hero, and cat
   assert.match(home, /<NotificationBell compact \/>/);
   assert.match(home, /testID="home-search-action"[\s\S]*?router\.push\('\/explore'/);
   assert.match(home, /testID="home-filter-action"[\s\S]*?router\.push\('\/explore'/);
-  assert.match(home, /<HomeCategoryBannerCarousel slides=\{bannerSlides\} isVisible=\{tabFocused\} \/>/);
+  assert.match(home, /<HomeCategoryBannerCarousel slides=\{bannerSlidesWithListingPhotos\} isVisible=\{tabFocused\} \/>/);
   assert.match(home, /testID="home-hero-banner"/);
   assert.match(home, /testID="home-property-category-shortcuts"/);
   for (const label of ['For You', 'Houses', 'Apartments', 'Plots & Land', 'Commercial', 'Agriculture Land', 'Farmhouses', 'Industrial', 'Projects']) {
@@ -86,8 +86,10 @@ test('Home discovery uses brand blue, splash-backed category banners, and no top
   const end = home.indexOf('// Section headers', start);
   const topStyles = home.slice(start, end);
   assert.doesNotMatch(topStyles, /shadowOpacity|shadowRadius|elevation:/);
-  assert.match(home, /shouldUseBundledHomeBanner\(banner\.imageUrl,\s*category\)/);
   assert.match(home, /banner\.type === 'video'[\s\S]*?videoUrl/);
+  assert.match(home, /selectHomeBannerListingPhotos\(featuredProps,\s*latestProps\)/);
+  assert.match(home, /bannerSlidesWithListingPhotos/);
+  assert.doesNotMatch(home, /HOME_CATEGORY_ASSETS|shouldUseBundledHomeBanner/);
 });
 
 test('Profile keeps the complete former Home menu available without leaking admin destinations', () => {

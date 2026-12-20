@@ -195,3 +195,50 @@ test('settings home is reachable and retains public, account, notification and d
     assert.ok(settings.includes(behavior), `settings home is missing ${behavior}`);
   }
 });
+
+test('signed-in Profile follows the account reference with live completion, activity and account controls', () => {
+  const profile = read('app/(tabs)/profile.tsx');
+
+  assert.match(profile, /<BrandMark compact animateOnWeb focused=\{profileFocused\} \/>/);
+  assert.match(profile, /<NotificationBell compact \/>/);
+  assert.match(profile, /name="sliders"/);
+  assert.match(profile, /testID="profile-avatar-edit"[\s\S]*?router\.push\('\/settings\/account' as any\)/);
+  assert.match(profile, /testID="profile-edit-account"/);
+  assert.match(profile, /accessibilityRole="progressbar"[\s\S]*?testID="profile-completion-progress"/);
+  assert.match(profile, /accessibilityLabel=\{`Add \$\{s\.label\.toLowerCase\(\)\}`\}[\s\S]*?router\.push\('\/settings\/account' as any\)/);
+  assert.match(profile, /<Text style=\{\[pc\.percent,[\s\S]*?\{pct\}%/);
+  assert.match(profile, /profile-completion-add-/);
+
+  const buyerActivity = profile.match(/\{\/\* Activity stats strip \*\/\}([\s\S]*?)\{\/\* Quick access tiles \*\/\}/)?.[1] ?? '';
+  assert.equal((buyerActivity.match(/<Stat /g) ?? []).length, 4);
+  assert.match(buyerActivity, /icon="heart"/);
+  assert.match(buyerActivity, /icon="message-circle"/);
+  assert.match(buyerActivity, /icon="calendar"/);
+  assert.match(buyerActivity, /icon="eye"/);
+  const buyerQuickAccess = profile.match(/\{\/\* Quick access tiles \*\/\}([\s\S]*?)\{\/\* Shortcuts \*\/\}/)?.[1] ?? '';
+  assert.equal((buyerQuickAccess.match(/<ActivityTile /g) ?? []).length, 3);
+  assert.match(profile, /badge=\{String\(savedIds\.length\)\}/);
+  assert.match(profile, /menuGroup:\s+\{[^}]*borderRadius:\s*18/);
+
+  assert.match(profile, /testID="profile-menu-language"/);
+  assert.match(profile, /testID="profile-language-en"[\s\S]*?setLang\('en'\)/);
+  assert.match(profile, /testID="profile-language-ur"[\s\S]*?setLang\('ur'\)/);
+  assert.match(profile, /testID="profile-account-notifications"/);
+  assert.match(profile, /<NotificationSettingsPanel/);
+  assert.match(profile, /testID="profile-logout"[\s\S]*?handleLogout/);
+  assert.match(profile, /const handleLogout = async \(\) => \{\s*await logout\(\);\s*router\.replace\('\/\(auth\)\/login'\);/);
+  assert.match(profile, /testID="profile-version"[^>]*>OG Landmark v1\.0/);
+});
+
+test('signed-in role shortcuts, Buyer routes, and Admin-only destinations remain available', () => {
+  const profile = read('app/(tabs)/profile.tsx');
+  for (const route of [
+    '/(tabs)/saved', '/my-properties', '/(tabs)/leads', '/(tabs)/projects',
+    '/settings/analytics', '/(tabs)/post-ad', '/explore', '/settings/legal?section=legal',
+  ]) {
+    assert.ok(profile.includes(route), `signed-in Profile is missing ${route}`);
+  }
+  assert.match(profile, /role === 'agent' && \([\s\S]*?Agent Activity[\s\S]*?Leads/);
+  assert.match(profile, /role === 'developer' && \([\s\S]*?Developer Activity[\s\S]*?My Projects/);
+  assert.match(profile, /role === 'admin' && <>[\s\S]*?Admin Dashboard[\s\S]*?Property Management[\s\S]*?User Management/);
+});

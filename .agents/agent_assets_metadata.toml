@@ -126,3 +126,17 @@ mtime_ms = 1797787249193
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/4d38bf7e-5d02-41f3-8e08-4a1c96aa29a3/b3fcb118-27c3-4726-9fb6-1f82ccf1ecc1"
 storage_version_token = "1797787273100403"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "AJ5h7ixWsGahNZPaaq8aU"
+uri = "file://generated-artifacts/onboarding-preview/01-home.png"
+type = "image"
+title = "Home onboarding screen · mobile preview"
+description = "402 × 874 capture from the running Expo preview after startup."
+logical_id = "4c9b2225-c609-45d3-ab25-5f5a74f8763e"
+content_hash = "sha256:8447a90124e0d4f0f54bd05e5c439d8a518f635f6e9fc5c3b94ac0167bff6634"
+size = 164977
+mtime_ms = 1797787246673
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/4c9b2225-c609-45d3-ab25-5f5a74f8763e/ff99950d-c750-42e2-b6ef-35a83eb3da26"
+storage_version_token = "1797787366117119"
+content_type = "image/png"

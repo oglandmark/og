@@ -12,6 +12,10 @@ export function BrandMark({
   compact = false,
   animateOnWeb = false,
   focused,
+  markSize,
+  wordmarkWidth,
+  wordmarkHeight,
+  gap,
 }: {
   inverse?: boolean;
   size?: 'default' | 'hero';
@@ -19,11 +23,23 @@ export function BrandMark({
   compact?: boolean;
   animateOnWeb?: boolean;
   focused?: boolean;
+  markSize?: number;
+  wordmarkWidth?: number;
+  wordmarkHeight?: number;
+  gap?: number;
 }) {
+  const resolvedMarkSize = markSize ?? (size === 'hero' ? (!showName ? 116 : 68) : compact ? 38 : 46);
   return (
-    <View style={[styles.container, compact && styles.compactContainer, size === 'hero' && styles.heroContainer]}>
+    <View
+      style={[
+        styles.container,
+        compact && styles.compactContainer,
+        size === 'hero' && styles.heroContainer,
+        gap === undefined ? null : { gap },
+      ]}
+    >
       <OGLandmarkLogo
-        size={size === 'hero' ? (!showName ? 116 : 68) : compact ? 38 : 46}
+        size={resolvedMarkSize}
         inverse={inverse}
         animateOnWeb={animateOnWeb}
         focused={focused}
@@ -38,6 +54,8 @@ export function BrandMark({
             styles.wordmark,
             compact && styles.compactWordmark,
             size === 'hero' && styles.heroWordmark,
+            wordmarkWidth === undefined ? null : { width: wordmarkWidth },
+            wordmarkHeight === undefined ? null : { height: wordmarkHeight },
           ]}
         />
       )}

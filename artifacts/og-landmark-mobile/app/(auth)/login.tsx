@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import * as Haptics from 'expo-haptics';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
@@ -19,7 +20,7 @@ export default function LoginScreen() {
   const { tr, isRTL } = useLanguage();
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
-  const [focusedField, setFocusedField] = useState<'identifier' | 'password' | null>(null);
+  const [focusedField, setFocusedField] = useState<'identifier' | 'password' | null>('identifier');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -52,16 +53,22 @@ export default function LoginScreen() {
   };
 
   return (
-    <AuthScreenFrame
-      topInset={insets.top + (Platform.OS === 'web' ? 67 : 0)}
-      bottomInset={insets.bottom + (Platform.OS === 'web' ? 34 : 0)}
-      sheetTop={270}
-      sheetPaddingTop={28}
-      contentGap={11}
-      heroTitle={tr('authLoginHeading')}
-      heroSubtitle={tr('authLoginSubtitle')}
-      heroArt="landscape"
-    >
+    <>
+      <StatusBar style="light" />
+      <AuthScreenFrame
+        topInset={insets.top + (Platform.OS === 'web' ? 67 : 0)}
+        bottomInset={insets.bottom + (Platform.OS === 'web' ? 34 : 0)}
+        sheetTop={270}
+        sheetRadius={30}
+        sheetPaddingTop={27}
+        brandTop={54}
+        contentGap={11}
+        heroTitle={tr('authLoginHeading')}
+        heroSubtitle={tr('authLoginSubtitle')}
+        heroCopyTop={121}
+        heroSubtitleWidth={196}
+        heroArt="landscape"
+      >
       {!!error && (
         <NavyGradientSurface style={[styles.errorBox, { backgroundColor: `${colors.destructive}0D`, borderColor: `${colors.destructive}30` }]}>
           <Feather name="alert-circle" size={15} color={colors.destructive} />
@@ -78,12 +85,12 @@ export default function LoginScreen() {
               focusedField === 'identifier' && styles.inputFieldFocused,
               {
                 borderColor: focusedField === 'identifier' ? colors.marketplaceBlue : colors.marketplaceBorder,
-                backgroundColor: focusedField === 'identifier' ? colors.marketplaceSurface : colors.marketplaceInput,
+                backgroundColor: colors.marketplaceSurface,
                 shadowColor: colors.marketplaceBlue,
               },
             ]}
           >
-            <Feather name="mail" size={17} color={focusedField === 'identifier' ? colors.marketplaceBlue : colors.marketplaceMuted} />
+            <Feather name="mail" size={15} color={focusedField === 'identifier' ? colors.marketplaceBlue : colors.marketplaceMuted} />
             <TextInput
               testID="login-identifier-input"
               value={identifier}
@@ -93,8 +100,8 @@ export default function LoginScreen() {
               keyboardType={isMobileIdentifier ? 'phone-pad' : 'email-address'}
               autoCapitalize="none"
               autoComplete="email"
-              placeholder={tr('authEmailPlaceholder')}
-              placeholderTextColor={colors.marketplaceMuted}
+              placeholder="ahmed@email.com"
+              placeholderTextColor={colors.marketplaceNavy}
               textAlign={rtl}
               style={[styles.input, { color: colors.foreground }]}
             />
@@ -102,19 +109,19 @@ export default function LoginScreen() {
         </View>
 
         <View style={styles.fieldGroup}>
-          <Text style={[styles.inputLabel, { color: colors.marketplaceNavy }]}>Password</Text>
+          <Text style={[styles.inputLabel, { color: colors.marketplaceNavy }]}>{tr('passwordLabel')}</Text>
           <View
             style={[
               styles.inputField,
               focusedField === 'password' && styles.inputFieldFocused,
               {
                 borderColor: focusedField === 'password' ? colors.marketplaceBlue : colors.marketplaceBorder,
-                backgroundColor: focusedField === 'password' ? colors.marketplaceSurface : colors.marketplaceInput,
+                backgroundColor: focusedField === 'password' ? colors.marketplaceSurface : colors.authPasswordSurface,
                 shadowColor: colors.marketplaceBlue,
               },
             ]}
           >
-            <Feather name="lock" size={17} color={focusedField === 'password' ? colors.marketplaceBlue : colors.marketplaceMuted} />
+            <Feather name="lock" size={16} color={colors.marketplaceGold} />
             <TextInput
               testID="login-password-input"
               value={password}
@@ -123,8 +130,8 @@ export default function LoginScreen() {
               onBlur={() => setFocusedField((current) => current === 'password' ? null : current)}
               secureTextEntry={!showPassword}
               autoComplete="current-password"
-              placeholder={tr('authPasswordPlaceholder')}
-              placeholderTextColor={colors.marketplaceMuted}
+              placeholder="••••••••••"
+              placeholderTextColor={colors.marketplaceNavy}
               textAlign={rtl}
               style={[styles.input, { color: colors.foreground }]}
             />
@@ -145,16 +152,28 @@ export default function LoginScreen() {
           <View style={[styles.rememberCheck, { backgroundColor: colors.marketplaceBlue }]}>
             <Feather name="check" size={12} color={colors.marketplaceSurface} />
           </View>
-          <Text style={[styles.rememberText, { color: colors.marketplaceMuted }]}>{tr('rememberMe')}</Text>
+          <Text style={[styles.rememberText, { color: colors.marketplaceMuted }]}>{tr('authLoginRememberMe')}</Text>
         </View>
         <Pressable onPress={() => router.push('/(auth)/forgot-password')} accessibilityRole="button" testID="login-forgot-password">
-          <Text style={[styles.forgotText, { color: colors.marketplaceBlue }]}>{tr('forgotPassword')}</Text>
+          <Text style={[styles.forgotText, { color: colors.marketplaceBlue }]}>{tr('authLoginForgotPassword')}</Text>
         </Pressable>
       </View>
 
-      <AuthPrimaryButton label={tr('authSignInButton')} accessibilityLabel={tr('loginBtn')} loading={loading} onPress={() => { void handleLogin(); }} variant="navy" />
+      <View style={styles.primaryButtonSpacing}>
+        <AuthPrimaryButton
+          label={tr('authLoginSubmit')}
+          accessibilityLabel={tr('authLoginSubmit')}
+          loading={loading}
+          onPress={() => { void handleLogin(); }}
+          variant="navy"
+          gradient="reference"
+          buttonHeight={58}
+        />
+      </View>
       <AuthDivider label={tr('authLoginDivider')} />
-      <AuthSocialButtons disabled={loading} providers={['Google', 'Apple']} />
+      <View style={styles.socialSpacing}>
+        <AuthSocialButtons disabled={loading} providers={['Google', 'Apple']} />
+      </View>
       <View style={styles.footerRow}>
         <Text style={[styles.footerText, { color: colors.marketplaceMuted }]}>{tr('noAccount')}</Text>
         <Pressable onPress={() => router.push('/(auth)/signup')} accessibilityRole="button" testID="login-signup">
@@ -164,22 +183,25 @@ export default function LoginScreen() {
       <Pressable onPress={() => router.replace('/(tabs)')} accessibilityRole="button" testID="login-continue-as-guest">
         <Text style={[styles.guestLink, { color: colors.marketplaceNavy }]}>{tr('authContinueAsGuest')}</Text>
       </Pressable>
-    </AuthScreenFrame>
+      </AuthScreenFrame>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
   errorBox: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 12, padding: 11 },
   errorText: { fontFamily: 'Inter_500Medium', fontSize: 12, flex: 1 },
-  inputStack: { gap: 12 },
+  inputStack: { gap: 16 },
   fieldGroup: { gap: 7 },
   inputLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginLeft: 4 },
-  inputField: { height: 58, borderRadius: 20, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16 },
+  inputField: { height: 58, borderRadius: 20, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 16, paddingHorizontal: 16, paddingStart: 24 },
   inputFieldFocused: { borderWidth: 1.5, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 6, elevation: 2 },
   input: { flex: 1, minWidth: 0, borderWidth: 0, outlineWidth: 0, outlineColor: 'transparent', backgroundColor: 'transparent', fontFamily: 'Inter_400Regular', fontSize: 14, paddingVertical: 0 },
   passwordToggle: { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   passwordToggleText: { fontFamily: 'Inter_500Medium', fontSize: 12 },
-  optionsRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: -2 },
+  optionsRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 3 },
+  primaryButtonSpacing: { marginTop: 4 },
+  socialSpacing: { marginTop: 12 },
   rememberRow: { flexDirection: 'row', alignItems: 'center', gap: 9 },
   rememberCheck: { width: 22, height: 22, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
   rememberText: { fontFamily: 'Inter_400Regular', fontSize: 13 },
@@ -189,9 +211,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 4,
     flexWrap: 'wrap',
-    marginTop: 'auto',
+    marginTop: 6,
     marginBottom: Platform.OS === 'android' ? 20 : 0,
-    paddingTop: 12,
+    paddingTop: 0,
   },
   footerText: { fontFamily: 'Inter_400Regular', fontSize: 13 },
   footerLink: { fontFamily: 'Inter_700Bold', fontSize: 13 },

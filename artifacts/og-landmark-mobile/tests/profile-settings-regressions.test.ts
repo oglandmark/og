@@ -65,7 +65,7 @@ test('login and signup use the branded navy-and-blue skyline hero', () => {
   const signup = read('app/(auth)/signup.tsx');
   assert.match(login, /AuthScreenFrame/);
   assert.match(signup, /AuthScreenFrame/);
-  assert.match(auth, /<BrandMark inverse animateOnWeb \/>/);
+  assert.match(auth, /<BrandMark[\s\S]*?inverse[\s\S]*?animateOnWeb/);
   assert.match(auth, /marketplaceBlue/);
   assert.match(auth, /<Path/);
   assert.doesNotMatch(auth, /const HOUSE = require/);
@@ -97,7 +97,7 @@ test('dedicated mobile actions use reference-sized heights without shrinking fie
   };
   const controls: [string, string, 'height' | 'minHeight', number][] = [
     ['components/AuthScreenUI.tsx', 'primaryButton', 'height', 56],
-    ['components/AuthScreenUI.tsx', 'socialButton', 'height', 52],
+    ['components/AuthScreenUI.tsx', 'socialButton', 'height', 56],
     ['app/onboarding.tsx', 'continueButton', 'minHeight', 46],
     ['app/post/listing.tsx', 'submitBtn', 'minHeight', 46],
     ['app/(tabs)/post-ad.tsx', 'unitChip', 'height', 46],

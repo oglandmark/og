@@ -131,6 +131,18 @@ const colors = {
     marketplaceHeroMid: 'rgba(0, 71, 171, 0.55)',
     marketplaceHeroBottom: 'rgba(0, 31, 63, 0.92)',
     marketplacePhotoOverlay: 'rgba(0, 31, 63, 0.72)',
+
+    // Login reference colors sampled from the supplied screen.
+    authHeroTop: '#1A63C8',
+    authHeroUpper: '#074EAE',
+    authHeroLower: '#003881',
+    authHeroBottom: '#00306F',
+    authHeroSubtitle: '#FFFFFFD6',
+    authActionStart: '#0060C0',
+    authActionMid: '#00377F',
+    authActionEnd: '#00254B',
+    authGoogleBrand: '#EA4537',
+    authPasswordSurface: '#F1F5FB',
   },
 
   // Shared layout tokens. Keeping these beside the semantic palette prevents

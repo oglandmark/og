@@ -11,12 +11,27 @@ const forgot = read('app/(auth)/forgot-password.tsx');
 test('login keeps the reference hero, remembered state, social buttons, and guest entry', () => {
   assert.match(login, /heroTitle=\{tr\('authLoginHeading'\)\}/);
   assert.match(login, /heroArt="landscape"/);
+  assert.match(login, /heroCopyTop=\{121\}/);
+  assert.match(login, /heroSubtitleWidth=\{196\}/);
+  assert.match(login, /sheetRadius=\{30\}/);
+  assert.match(login, /brandTop=\{54\}/);
+  assert.match(login, /buttonHeight=\{58\}/);
+  assert.match(login, /placeholder="ahmed@email\.com"/);
+  assert.match(login, /placeholder="••••••••••"/);
+  assert.match(login, /socialSpacing: \{ marginTop: 12 \}/);
+  assert.match(login, /marginTop: 6/);
+  assert.doesNotMatch(login, /marginTop: 'auto'/);
   assert.match(login, /accessibilityRole="checkbox"[\s\S]*accessibilityState=\{\{ checked: true \}\}/);
   assert.match(login, /testID="login-forgot-password"/);
   assert.match(login, /providers=\{\['Google', 'Apple'\]\}/);
+  assert.match(login, /authLoginSubmit/);
+  assert.match(login, /StatusBar style="light"/);
   assert.match(login, /testID="login-continue-as-guest"/);
   assert.match(authUI, /RadialGradient/);
-  assert.match(authUI, /borderTopLeftRadius: 38/);
+  assert.match(authUI, /borderTopLeftRadius: sheetRadius/);
+  assert.match(authUI, /colors\.authActionStart/);
+  assert.match(authUI, /colors\.authGoogleBrand/);
+  assert.match(authUI, /provider === 'Apple' \?/);
   assert.match(authUI, /showArrow = false/);
 });
 

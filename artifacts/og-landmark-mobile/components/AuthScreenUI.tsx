@@ -32,12 +32,15 @@ export function AuthScreenFrame({
   heroTitle,
   heroSubtitle,
   sheetTop = AUTH_SHEET_TOP,
+  sheetRadius = 38,
   sheetPaddingTop = 24,
+  brandTop: brandTopOverride,
   showBrand = true,
   showHeroBackButton = false,
   heroIcon,
   heroIconTop,
   heroCopyTop,
+  heroSubtitleWidth = 285,
   heroArt = 'none',
   bottomOffset,
   onBack,
@@ -49,12 +52,15 @@ export function AuthScreenFrame({
   heroTitle?: string;
   heroSubtitle?: string;
   sheetTop?: number;
+  sheetRadius?: number;
   sheetPaddingTop?: number;
+  brandTop?: number;
   showBrand?: boolean;
   showHeroBackButton?: boolean;
   heroIcon?: 'key' | 'mail';
   heroIconTop?: number;
   heroCopyTop?: number;
+  heroSubtitleWidth?: number;
   heroArt?: 'none' | 'landscape';
   bottomOffset?: number;
   onBack?: () => void;
@@ -62,55 +68,82 @@ export function AuthScreenFrame({
   const colors = useColors();
   const { tr, isRTL } = useLanguage();
   const { width, height } = useWindowDimensions();
-  const brandTop = Math.max(topInset, 44);
+  const isLandscapeHero = heroArt === 'landscape';
+  const brandTop = brandTopOverride ?? Math.max(topInset + (isLandscapeHero ? 7 : 0), 44);
+  const glowCenterX = isLandscapeHero ? width * 0.84 : width * 0.82;
+  const glowCenterY = isLandscapeHero ? 58 : 112;
+  const glowRadius = isLandscapeHero ? 140 : 170;
+  const heroGradientColors: [string, string, ...string[]] = isLandscapeHero
+    ? [colors.authHeroTop, colors.authHeroUpper, colors.authHeroLower, colors.authHeroBottom]
+    : [colors.marketplaceBlue, colors.splashGradientMid, colors.splashGradientBottom];
 
   return (
     <View style={[styles.root, { backgroundColor: colors.marketplaceCanvas }]}>
       <LinearGradient
-        colors={[colors.marketplaceBlue, colors.splashGradientMid, colors.splashGradientBottom]}
-        locations={[0, 0.48, 1]}
+        colors={heroGradientColors}
+        locations={isLandscapeHero ? [0, 0.24, 0.68, 1] : [0, 0.48, 1]}
         start={{ x: 0.1, y: 0 }}
         end={{ x: 0.9, y: 1 }}
         style={[styles.hero, { height: sheetTop + 36 }]}
       />
       <Svg width={width} height={sheetTop + 36} style={[styles.heroDetails, { pointerEvents: 'none' }]}>
         <Defs>
-          <RadialGradient id="auth-gold-glow" cx="82%" cy="14%" r="48%">
-            <Stop offset="0" stopColor={colors.marketplaceGold} stopOpacity="0.38" />
+          <RadialGradient
+            id="auth-gold-glow"
+            gradientUnits={isLandscapeHero ? 'userSpaceOnUse' : undefined}
+            cx={isLandscapeHero ? glowCenterX : '82%'}
+            cy={isLandscapeHero ? glowCenterY : '14%'}
+            r={isLandscapeHero ? glowRadius : '48%'}
+          >
+            <Stop offset="0" stopColor={colors.marketplaceGold} stopOpacity={isLandscapeHero ? 0.34 : 0.38} />
+            <Stop
+              offset="0.48"
+              stopColor={colors.marketplaceGold}
+              stopOpacity={isLandscapeHero ? 0.13 : 0}
+            />
             <Stop offset="1" stopColor={colors.marketplaceGold} stopOpacity="0" />
           </RadialGradient>
         </Defs>
-        <Circle cx={width * 0.82} cy={112} r={170} fill="url(#auth-gold-glow)" />
+        <Circle cx={glowCenterX} cy={glowCenterY} r={glowRadius} fill="url(#auth-gold-glow)" />
         {heroArt === 'landscape' && (
           <>
             <Path
-              d={`M${width * 0.57} ${sheetTop - 76} C${width * 0.72} ${sheetTop - 126}, ${width * 0.86} ${sheetTop - 126}, ${width} ${sheetTop - 80} L${width} ${sheetTop + 2} L${width * 0.57} ${sheetTop + 2}Z`}
+              d={`M${width * 0.57} ${sheetTop - 64} C${width * 0.70} ${sheetTop - 108}, ${width * 0.86} ${sheetTop - 110}, ${width} ${sheetTop - 68} L${width} ${sheetTop + 2} L${width * 0.57} ${sheetTop + 2}Z`}
               fill={colors.splashWhite}
-              fillOpacity={0.11}
+              fillOpacity={0.17}
             />
             <Path
-              d={`M${width * 0.58} ${sheetTop - 76} C${width * 0.73} ${sheetTop - 126}, ${width * 0.87} ${sheetTop - 126}, ${width * 0.99} ${sheetTop - 82}`}
+              d={`M${width * 0.58} ${sheetTop - 64} C${width * 0.71} ${sheetTop - 82}, ${width * 0.87} ${sheetTop - 82}, ${width * 0.99} ${sheetTop - 66}`}
               fill="none"
               stroke={colors.marketplaceGold}
-              strokeWidth={2}
+              strokeWidth={2.2}
+              strokeLinecap="round"
             />
             <Path
-              d={`M${width * 0.57} ${sheetTop - 20} C${width * 0.71} ${sheetTop - 60}, ${width * 0.88} ${sheetTop - 60}, ${width} ${sheetTop - 18} L${width} ${sheetTop + 2} L${width * 0.57} ${sheetTop + 2}Z`}
+              d={`M${width * 0.56} ${sheetTop + 4} C${width * 0.56} ${sheetTop - 32}, ${width * 0.64} ${sheetTop - 55}, ${width * 0.77} ${sheetTop - 52} C${width * 0.90} ${sheetTop - 50}, ${width * 0.98} ${sheetTop - 35}, ${width} ${sheetTop - 18} L${width} ${sheetTop + 2} L${width * 0.56} ${sheetTop + 2}Z`}
               fill={colors.splashWhite}
-              fillOpacity={0.16}
+              fillOpacity={0.2}
             />
             <Path
-              d={`M${width * 0.59} ${sheetTop - 20} C${width * 0.73} ${sheetTop - 60}, ${width * 0.88} ${sheetTop - 60}, ${width * 0.99} ${sheetTop - 18}`}
+              d={`M${width * 0.60} ${sheetTop - 22} C${width * 0.70} ${sheetTop - 3}, ${width * 0.88} ${sheetTop - 6}, ${width * 0.99} ${sheetTop - 28}`}
               fill="none"
               stroke={colors.marketplaceGold}
-              strokeWidth={2}
+              strokeWidth={2.2}
+              strokeLinecap="round"
             />
           </>
         )}
       </Svg>
       {showBrand && (
-        <View style={[styles.brand, { top: brandTop }]}>
-          <BrandMark inverse animateOnWeb />
+        <View style={[styles.brand, { top: brandTop, left: isLandscapeHero ? 28 : 24 }]}>
+          <BrandMark
+            inverse
+            animateOnWeb
+            markSize={isLandscapeHero ? 34 : undefined}
+            wordmarkWidth={isLandscapeHero ? 149 : undefined}
+            wordmarkHeight={isLandscapeHero ? 17 : undefined}
+            gap={isLandscapeHero ? 5 : undefined}
+          />
         </View>
       )}
       {showHeroBackButton && (
@@ -148,8 +181,12 @@ export function AuthScreenFrame({
       )}
       {heroTitle ? (
         <View style={[styles.heroCopy, { top: heroCopyTop ?? Math.max(brandTop + 66, 145) }]}>
-          <Text style={styles.heroTitle}>{heroTitle}</Text>
-          {heroSubtitle ? <Text style={styles.heroSubtitle}>{heroSubtitle}</Text> : null}
+          <Text style={[styles.heroTitle, { color: colors.marketplaceSurface }]}>{heroTitle}</Text>
+          {heroSubtitle ? (
+            <Text style={[styles.heroSubtitle, { color: colors.authHeroSubtitle, maxWidth: heroSubtitleWidth }]}>
+              {heroSubtitle}
+            </Text>
+          ) : null}
         </View>
       ) : null}
       <KeyboardAwareScrollViewCompat
@@ -166,7 +203,9 @@ export function AuthScreenFrame({
               {
                 minHeight: Math.max(height - sheetTop, 520),
                 paddingBottom: Math.max(bottomInset, Platform.OS === 'android' ? 24 : 16) + 24,
-                  paddingTop: sheetPaddingTop,
+                paddingTop: sheetPaddingTop,
+                borderTopLeftRadius: sheetRadius,
+                borderTopRightRadius: sheetRadius,
                 backgroundColor: colors.marketplaceSurface,
               },
             ]}
@@ -187,6 +226,8 @@ export function AuthPrimaryButton({
   loading,
   onPress,
   variant = 'gold',
+  gradient = 'default',
+  buttonHeight = 56,
   showArrow = false,
 }: {
   label: string;
@@ -194,10 +235,16 @@ export function AuthPrimaryButton({
   loading: boolean;
   onPress: () => void;
   variant?: 'gold' | 'navy';
+  gradient?: 'default' | 'reference';
+  buttonHeight?: number;
   showArrow?: boolean;
 }) {
   const colors = useColors();
   const isNavy = variant === 'navy';
+  const gradientColors: [string, string, string] = gradient === 'reference'
+    ? [colors.authActionStart, colors.authActionMid, colors.authActionEnd]
+    : [colors.marketplaceBlue, colors.splashGradientMid, colors.splashGradientBottom];
+  const overlayColor = gradient === 'reference' ? colors.actionGlassSoft : colors.actionGlass;
   const buttonForeground = isNavy ? colors.primaryForeground : colors.primaryActionForeground;
   return (
     <NavyGradientPressable
@@ -207,6 +254,7 @@ export function AuthPrimaryButton({
       accessibilityLabel={accessibilityLabel}
       style={({ pressed }) => [
         styles.primaryButton,
+        { height: buttonHeight },
         glassControlStyle(colors, 'action'),
         {
           backgroundColor: colors.actionGlass,
@@ -217,7 +265,7 @@ export function AuthPrimaryButton({
     >
       <View style={styles.primaryButtonFill}>
         <LinearGradient
-          colors={[colors.marketplaceBlue, colors.splashGradientMid, colors.splashGradientBottom]}
+          colors={gradientColors}
           locations={[0, 0.48, 1]}
           start={{ x: 0, y: 0.5 }}
           end={{ x: 1, y: 0.5 }}
@@ -227,7 +275,7 @@ export function AuthPrimaryButton({
           pointerEvents="none"
           style={[
             StyleSheet.absoluteFill,
-            { backgroundColor: colors.actionGlass, borderRadius: 18 },
+            { backgroundColor: overlayColor, borderRadius: 18 },
           ]}
         />
         {loading ? (
@@ -267,19 +315,27 @@ export function AuthSocialButtons({
             disabled={disabled}
             accessibilityRole="button"
             accessibilityLabel={`Continue with ${provider}`}
-            style={[styles.socialButton, glassControlStyle(colors, 'secondary')]}
+            style={[
+              styles.socialButton,
+              glassControlStyle(colors, 'secondary'),
+              {
+                backgroundColor: colors.marketplaceSurface,
+                borderColor: colors.marketplaceBorder,
+                shadowColor: colors.marketplaceNavy,
+              },
+            ]}
           >
             <View
               style={[
                 styles.socialIconCircle,
-                { backgroundColor: colors.marketplaceBlue },
+                { backgroundColor: provider === 'Google' ? colors.authGoogleBrand : colors.marketplaceNavy },
               ]}
             >
-              <FontAwesome5
-                name={provider.toLowerCase()}
-                size={provider === 'Apple' ? 15 : 13}
-                color={colors.marketplaceSurface}
-              />
+              {provider === 'Apple' ? (
+                <Text style={[styles.socialProviderLetter, { color: colors.marketplaceSurface }]}>A</Text>
+              ) : (
+                <FontAwesome5 name="google" size={13} color={colors.marketplaceSurface} />
+              )}
             </View>
             <Text style={[styles.socialLabel, { color: colors.marketplaceNavy }]}>{provider}</Text>
           </Pressable>
@@ -331,9 +387,9 @@ export function AuthDivider({ label }: { label: string }) {
   const colors = useColors();
   return (
     <View style={styles.dividerRow}>
-      <View style={[styles.dividerLine, { backgroundColor: colors.authBorder }]} />
-      <Text style={[styles.dividerText, { color: colors.authMuted }]}>{label}</Text>
-      <View style={[styles.dividerLine, { backgroundColor: colors.authBorder }]} />
+      <View style={[styles.dividerLine, { backgroundColor: colors.marketplaceBorder }]} />
+      <Text style={[styles.dividerText, { color: colors.marketplaceMuted }]}>{label}</Text>
+      <View style={[styles.dividerLine, { backgroundColor: colors.marketplaceBorder }]} />
     </View>
   );
 }
@@ -401,14 +457,14 @@ const styles = StyleSheet.create({
   },
   primaryButtonFill: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
   primaryButtonText: { fontFamily: 'Inter_700Bold', fontSize: 16 },
-  dividerRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 2 },
+  dividerRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: -2 },
   dividerLine: { flex: 1, height: 1 },
-  dividerText: { fontFamily: 'Inter_400Regular', fontSize: 12, letterSpacing: 0.3 },
+  dividerText: { fontFamily: 'Inter_400Regular', fontSize: 13, letterSpacing: 0.1 },
   socialRow: { flexDirection: 'row', gap: 12 },
   socialButton: {
     flex: 1,
-    height: 52,
-    borderRadius: 16,
+    height: 56,
+    borderRadius: 17,
     borderWidth: 1,
     borderColor: 'transparent',
     backgroundColor: 'transparent',
@@ -416,14 +472,14 @@ const styles = StyleSheet.create({
     gap: 8,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: 'transparent',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
+    shadowOpacity: 0.08,
+    shadowRadius: 9,
     elevation: 2,
   },
   socialIconCircle: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
-  socialLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
+  socialProviderLetter: { fontFamily: 'Inter_700Bold', fontSize: 14, lineHeight: 17 },
+  socialLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   socialModalBackdrop: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   socialModalCard: { width: '100%', maxWidth: 360, alignItems: 'center', borderRadius: 24, padding: 24, gap: 12, elevation: 8 },
   socialModalIcon: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 18 },

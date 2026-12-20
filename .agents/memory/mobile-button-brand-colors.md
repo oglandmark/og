@@ -14,3 +14,9 @@ Blue-filled buttons and blue accents on property cards should use a premium liqu
 **Why:** The user explicitly requested a full premium liquid-glass treatment for the mobile app's blue buttons and blue property-card areas.
 
 **How to apply:** Apply the treatment consistently through shared mobile controls and property-card components. Prefer translucent brand-blue gradients and restrained highlights over GPU-heavy blur so Android remains responsive.
+
+Third-party sign-in marks may keep their official provider colors, but only inside the mark; surrounding buttons and surfaces must stay within the OG Landmark palette.
+
+**Why:** The user asked to reproduce the Login reference, which uses Google's red G and a navy Apple option with a white A.
+
+**How to apply:** Use semantic tokens for provider marks and do not spread provider colors to button fills, borders, or page backgrounds.

@@ -124,61 +124,74 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
     <Modal visible={mounted} transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
       <View style={s.drawerRoot}>
         <View style={[StyleSheet.absoluteFill, s.drawerBackdrop]}>
-          <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0, 31, 63, 0.251)' }]} />
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.marketplaceDrawerScrim }]} />
           <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close menu" />
         </View>
-        <View style={[s.drawerPanel, { width: Math.min(width * 0.86, 360), paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 0) + 18, paddingBottom: insets.bottom + 18, backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-          <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.122)' }]} />
-          <LinearGradient pointerEvents="none" colors={[colors.glassOverlay, 'transparent']} style={StyleSheet.absoluteFill} />
+        <View style={[s.drawerPanel, { width: Math.min(width * 0.86, 360), paddingBottom: insets.bottom, backgroundColor: colors.marketplaceCanvas, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }]}>
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.drawerScrollContent} keyboardShouldPersistTaps="handled">
-            <View style={s.drawerHeader}>
-              <BrandMark />
-              <NavyGradientPressable onPress={onClose} style={({ pressed }) => [s.drawerClose, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.72 : 1 }]} accessibilityRole="button" accessibilityLabel="Close navigation menu">
-                <Feather name="x" size={18} color={colors.actionForeground} />
-              </NavyGradientPressable>
-            </View>
-            <NavyGradientPressable onPress={() => onNavigate('/(auth)/login')} style={({ pressed }) => [s.drawerAccount, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.78 : 1 }]} accessibilityRole="button" accessibilityLabel="Sign in to your account">
-              <View style={[s.drawerAccountIcon, { backgroundColor: `${colors.splashGold}26` }]}><Feather name="user" size={18} color={colors.goldForeground} /></View>
-              <View style={s.drawerAccountCopy}><Text style={[s.drawerAccountTitle, { color: colors.actionForeground }]}>Welcome to OG Landmark</Text><Text style={[s.drawerAccountDetail, { color: colors.actionForeground }]}>Sign in to manage your properties</Text></View>
-              <Feather name="arrow-up-right" size={16} color={colors.primaryActionForeground} />
-            </NavyGradientPressable>
-            <Text style={[s.drawerSectionLabel, { color: colors.mutedForeground }]}>EXPLORE</Text>
+            <LinearGradient
+              colors={[colors.marketplaceDrawerHeroTop, colors.marketplaceDrawerHeroMid, colors.marketplaceDrawerHeroBottom]}
+              locations={[0, 0.52, 1]}
+              style={[s.drawerHero, { paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 0) + 16 }]}
+              testID="home-drawer-gradient-hero"
+            >
+              <View style={s.drawerHeader}>
+                <BrandMark inverse />
+                <Pressable onPress={onClose} style={({ pressed }) => [s.drawerClose, { backgroundColor: colors.marketplaceDrawerHeroGlass, borderColor: colors.marketplaceDrawerHeroBorder, opacity: pressed ? 0.72 : 1 }]} accessibilityRole="button" accessibilityLabel="Close navigation menu" testID="home-drawer-close">
+                  <Feather name="x" size={18} color={colors.marketplaceSurface} />
+                </Pressable>
+              </View>
+              <Pressable onPress={() => onNavigate('/(auth)/login')} style={({ pressed }) => [s.drawerAccount, { backgroundColor: colors.marketplaceDrawerHeroGlass, borderColor: colors.marketplaceDrawerHeroBorder, opacity: pressed ? 0.78 : 1 }]} accessibilityRole="button" accessibilityLabel="Sign in to your account" testID="home-drawer-sign-in">
+                <View style={[s.drawerAccountIcon, { backgroundColor: colors.marketplaceGold + '2B' }]}><Feather name="user" size={18} color={colors.marketplaceGold} /></View>
+                <View style={s.drawerAccountCopy}><Text style={[s.drawerAccountTitle, { color: colors.marketplaceSurface }]}>Welcome to OG Landmark</Text><Text style={[s.drawerAccountDetail, { color: colors.marketplaceSurface }]}>Sign in to manage your properties</Text></View>
+                <Feather name="arrow-up-right" size={16} color={colors.marketplaceGold} />
+              </Pressable>
+            </LinearGradient>
+            <View style={s.drawerSectionHeading}><View style={[s.drawerSectionRule, { backgroundColor: colors.marketplaceGold }]} /><Text style={[s.drawerSectionLabel, { color: colors.marketplaceNavy }]}>EXPLORE</Text></View>
             <View style={s.drawerList}>
               {drawerItems.map((item, i) => (
-                  <NavyGradientPressable key={item.label} onPress={() => item.info ? onInfo(item.info) : onNavigate(item.route)} style={({ pressed }) => [s.drawerItem, i === 0 ? glassControlStyle(colors, 'gold') : glassControlStyle(colors, 'secondary'), { opacity: pressed ? 0.72 : 1 }]} accessibilityRole="button" accessibilityLabel={item.label}>
-                  <View style={[s.drawerItemIcon, { backgroundColor: i === 0 ? `${colors.splashGold}26` : colors.glassOverlay }]}><Feather name={item.icon} size={18} color={i === 0 ? colors.goldForeground : colors.action} /></View>
-                  <View style={s.drawerItemCopy}><Text style={[s.drawerItemLabel, { color: colors.foreground }]}>{item.label}</Text><Text style={[s.drawerItemDetail, { color: colors.mutedForeground }]}>{item.detail}</Text></View>
-                  <Feather name="chevron-right" size={16} color={colors.mutedForeground} />
-                </NavyGradientPressable>
+                i === 0 ? (
+                  <NavyGradientPressable key={item.label} onPress={() => onNavigate(item.route)} style={({ pressed }) => [s.drawerItem, { backgroundColor: colors.marketplaceNavy, borderColor: colors.marketplaceNavy, shadowColor: colors.marketplaceNavy, opacity: pressed ? 0.84 : 1 }]} accessibilityRole="button" accessibilityLabel={item.label} accessibilityState={{ selected: true }} testID="home-drawer-selected-home">
+                    <View style={[s.drawerItemIcon, { backgroundColor: colors.marketplaceDrawerHeroGlass }]}><Feather name={item.icon} size={18} color={colors.marketplaceGold} /></View>
+                    <View style={s.drawerItemCopy}><Text style={[s.drawerItemLabel, { color: colors.marketplaceSurface }]}>{item.label}</Text><Text style={[s.drawerItemDetail, { color: colors.marketplaceSurface, opacity: 0.76 }]}>{item.detail}</Text></View>
+                    <Feather name="chevron-right" size={17} color={colors.marketplaceGold} />
+                  </NavyGradientPressable>
+                ) : (
+                  <Pressable key={item.label} onPress={() => item.info ? onInfo(item.info) : onNavigate(item.route)} style={({ pressed }) => [s.drawerItem, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy, opacity: pressed ? 0.76 : 1 }]} accessibilityRole="button" accessibilityLabel={item.label} testID={`home-drawer-item-${item.label.toLowerCase().replaceAll(' ', '-')}`}>
+                    <View style={[s.drawerItemIcon, { backgroundColor: colors.marketplaceLightBlue }]}><Feather name={item.icon} size={18} color={colors.marketplaceBlue} /></View>
+                    <View style={s.drawerItemCopy}><Text style={[s.drawerItemLabel, { color: colors.marketplaceNavy }]}>{item.label}</Text><Text style={[s.drawerItemDetail, { color: colors.marketplaceMuted }]}>{item.detail}</Text></View>
+                    <Feather name="chevron-right" size={16} color={colors.marketplaceMuted} />
+                  </Pressable>
+                )
               ))}
             </View>
-            <View style={[s.drawerDivider, { backgroundColor: colors.border }]} />
-            <Text style={[s.drawerSectionLabel, { color: colors.mutedForeground }]}>DISCOVER</Text>
+            <View style={[s.drawerDivider, { backgroundColor: colors.marketplaceBorder }]} />
+            <View style={s.drawerSectionHeading}><View style={[s.drawerSectionRule, { backgroundColor: colors.marketplaceGold }]} /><Text style={[s.drawerSectionLabel, { color: colors.marketplaceNavy }]}>DISCOVER</Text></View>
             <View style={s.drawerList}>
               {discoverItems.map((item) => (
-                <Pressable key={item.label} onPress={() => { if (item.info) { setSelectedInfo(item.info); onInfo(item.info); } }} style={({ pressed }) => [s.drawerItem, glassControlStyle(colors, 'secondary'), { opacity: pressed ? 0.72 : 1 }]} accessibilityRole="button" accessibilityLabel={item.label}>
-                  <View style={[s.drawerItemIcon, { backgroundColor: colors.glassOverlay }]}><Feather name={item.icon} size={18} color={colors.action} /></View>
-                  <View style={s.drawerItemCopy}><Text style={[s.drawerItemLabel, { color: colors.foreground }]}>{item.label}</Text><Text style={[s.drawerItemDetail, { color: colors.mutedForeground }]}>{item.detail}</Text></View>
-                  <Feather name="chevron-right" size={16} color={colors.mutedForeground} />
+                <Pressable key={item.label} onPress={() => { if (item.info) { setSelectedInfo(item.info); onInfo(item.info); } }} style={({ pressed }) => [s.drawerItem, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy, opacity: pressed ? 0.76 : 1 }]} accessibilityRole="button" accessibilityLabel={item.label}>
+                  <View style={[s.drawerItemIcon, { backgroundColor: colors.marketplaceLightBlue }]}><Feather name={item.icon} size={18} color={colors.marketplaceBlue} /></View>
+                  <View style={s.drawerItemCopy}><Text style={[s.drawerItemLabel, { color: colors.marketplaceNavy }]}>{item.label}</Text><Text style={[s.drawerItemDetail, { color: colors.marketplaceMuted }]}>{item.detail}</Text></View>
+                  <Feather name="chevron-right" size={16} color={colors.marketplaceMuted} />
                 </Pressable>
               ))}
             </View>
-            <View style={[s.drawerDivider, { backgroundColor: colors.border }]} />
-            <Text style={[s.drawerSectionLabel, { color: colors.mutedForeground }]}>COMPANY & SUPPORT</Text>
+            <View style={[s.drawerDivider, { backgroundColor: colors.marketplaceBorder }]} />
+            <View style={s.drawerSectionHeading}><View style={[s.drawerSectionRule, { backgroundColor: colors.marketplaceGold }]} /><Text style={[s.drawerSectionLabel, { color: colors.marketplaceNavy }]}>COMPANY & SUPPORT</Text></View>
             <View style={s.drawerList}>
               {companyItems.map((item) => (
-                <Pressable key={item.label} onPress={() => { if (item.info) { setSelectedInfo(item.info); onInfo(item.info); } }} style={({ pressed }) => [s.drawerSupportItem, glassControlStyle(colors, 'secondary'), { opacity: pressed ? 0.72 : 1 }]} accessibilityRole="button" accessibilityLabel={item.label}>
-                  <View style={[s.drawerItemIcon, { backgroundColor: colors.glassOverlay }]}><Feather name={item.icon} size={18} color={colors.action} /></View>
-                  <View style={s.drawerItemCopy}><Text style={[s.drawerItemLabel, { color: colors.foreground }]}>{item.label}</Text><Text style={[s.drawerItemDetail, { color: colors.mutedForeground }]}>{item.detail}</Text></View>
-                  <Feather name="chevron-right" size={16} color={colors.mutedForeground} />
+                <Pressable key={item.label} onPress={() => { if (item.info) { setSelectedInfo(item.info); onInfo(item.info); } }} style={({ pressed }) => [s.drawerSupportItem, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy, opacity: pressed ? 0.76 : 1 }]} accessibilityRole="button" accessibilityLabel={item.label}>
+                  <View style={[s.drawerItemIcon, { backgroundColor: colors.marketplaceLightBlue }]}><Feather name={item.icon} size={18} color={colors.marketplaceBlue} /></View>
+                  <View style={s.drawerItemCopy}><Text style={[s.drawerItemLabel, { color: colors.marketplaceNavy }]}>{item.label}</Text><Text style={[s.drawerItemDetail, { color: colors.marketplaceMuted }]}>{item.detail}</Text></View>
+                  <Feather name="chevron-right" size={16} color={colors.marketplaceMuted} />
                 </Pressable>
               ))}
             </View>
             {/* Admin Panel — only visible to admin role */}
             {drawerRole === 'admin' && (
               <>
-                <View style={[s.drawerDivider, { backgroundColor: colors.border }]} />
-                <Text style={[s.drawerSectionLabel, { color: colors.mutedForeground }]}>ADMIN</Text>
+                <View style={[s.drawerDivider, { backgroundColor: colors.marketplaceBorder }]} />
+                <View style={s.drawerSectionHeading}><View style={[s.drawerSectionRule, { backgroundColor: colors.marketplaceGold }]} /><Text style={[s.drawerSectionLabel, { color: colors.marketplaceNavy }]}>ADMIN</Text></View>
                 <View style={s.drawerList}>
                   {[
                     { label: 'Admin Dashboard', detail: 'Stats, approvals & overview', icon: 'shield' as const, route: '/admin/' },
@@ -189,27 +202,30 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
                     <Pressable
                       key={item.label}
                       onPress={() => { onClose(); drawerRouter.push(item.route as any); }}
-                      style={({ pressed }) => [s.drawerItem, glassControlStyle(colors, 'secondary'), { opacity: pressed ? 0.88 : 1 }]}
+                      style={({ pressed }) => [s.drawerItem, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy, opacity: pressed ? 0.76 : 1 }]}
+                      accessibilityRole="button"
+                      accessibilityLabel={item.label}
+                      testID={`home-drawer-admin-${item.label.toLowerCase().replaceAll(' ', '-')}`}
                     >
-                      <View style={[s.drawerItemIcon, { backgroundColor: colors.splashGold + '26' }]}>
-                        <Feather name={item.icon} size={18} color={colors.splashGold} />
+                      <View style={[s.drawerItemIcon, { backgroundColor: colors.marketplaceLightBlue }]}>
+                        <Feather name={item.icon} size={18} color={colors.marketplaceBlue} />
                       </View>
                       <View style={s.drawerItemCopy}>
-                        <Text style={[s.drawerItemLabel, { color: colors.foreground }]}>{item.label}</Text>
-                        <Text style={[s.drawerItemDetail, { color: colors.mutedForeground }]}>{item.detail}</Text>
+                        <Text style={[s.drawerItemLabel, { color: colors.marketplaceNavy }]}>{item.label}</Text>
+                        <Text style={[s.drawerItemDetail, { color: colors.marketplaceMuted }]}>{item.detail}</Text>
                       </View>
-                      <Feather name="chevron-right" size={16} color={colors.splashGold} />
+                      <Feather name="chevron-right" size={16} color={colors.marketplaceMuted} />
                     </Pressable>
                   ))}
                 </View>
               </>
             )}
-            <View style={[s.drawerDivider, { backgroundColor: colors.border }]} />
-            <Text style={[s.drawerSectionLabel, { color: colors.mutedForeground }]}>LANGUAGE / زبان</Text>
+            <View style={[s.drawerDivider, { backgroundColor: colors.marketplaceBorder }]} />
+            <View style={s.drawerSectionHeading}><View style={[s.drawerSectionRule, { backgroundColor: colors.marketplaceGold }]} /><Text style={[s.drawerSectionLabel, { color: colors.marketplaceNavy }]}>LANGUAGE / زبان</Text></View>
             <View style={s.drawerLangRow}>
               {(['en', 'ur'] as const).map((l) => (
-                <NavyGradientPressable key={l} onPress={() => { void setLang(l); }} style={[s.drawerLangBtn, glassControlStyle(colors, lang === l ? 'action' : 'secondary')]}>
-                <Text style={[s.drawerLangBtnText, { color: lang === l ? colors.actionForeground : colors.mutedForeground }]}>{l === 'en' ? 'English' : 'اردو'}</Text>
+                <NavyGradientPressable key={l} onPress={() => { void setLang(l); }} style={[s.drawerLangBtn, { backgroundColor: lang === l ? colors.marketplaceNavy : colors.marketplaceSurface, borderColor: lang === l ? colors.marketplaceNavy : colors.marketplaceBorder }]} accessibilityRole="button" accessibilityLabel={l === 'en' ? 'English' : 'Urdu'} accessibilityState={{ selected: lang === l }} testID={`home-drawer-language-${l}`}>
+                <Text style={[s.drawerLangBtnText, { color: lang === l ? colors.marketplaceSurface : colors.marketplaceNavy }]}>{l === 'en' ? 'English' : 'اردو'}</Text>
                 </NavyGradientPressable>
               ))}
             </View>
@@ -2286,28 +2302,31 @@ const s = StyleSheet.create({
   homeLiveStatValue:{ fontFamily: 'Inter_700Bold', fontSize: 21 },
   homeLiveStatLabel:{ fontFamily: 'Inter_400Regular', fontSize: 10, textAlign: 'center' },
 
-  // Drawer styles (unchanged)
+  // Reference-led marketplace navigation drawer
   drawerRoot:         { flex: 1, flexDirection: 'row' },
-  drawerBackdrop:     { backgroundColor: 'rgba(0,31,63,0.76)' },
-  drawerPanel:        { height: '100%', overflow: 'hidden', borderRightWidth: 1, shadowColor: '#001F3F', shadowOpacity: 0.3, shadowRadius: 24, shadowOffset: { width: 8, height: 0 }, elevation: 16 },
-  drawerScrollContent:{ paddingTop: 0, paddingBottom: 18, flexGrow: 1 },
+  drawerBackdrop:     { backgroundColor: 'transparent' },
+  drawerPanel:        { height: '100%', overflow: 'hidden', borderRightWidth: 1, shadowOpacity: 0.26, shadowRadius: 24, shadowOffset: { width: 8, height: 0 }, elevation: 16 },
+  drawerScrollContent:{ paddingTop: 0, paddingBottom: 22, flexGrow: 1 },
+  drawerHero:         { paddingBottom: 19 },
   drawerHeader:       { paddingHorizontal: 18, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   drawerClose:        { width: 38, height: 38, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
-  drawerAccount:      { marginHorizontal: 18, marginTop: 24, borderRadius: 18, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  drawerAccount:      { minHeight: 68, marginHorizontal: 17, marginTop: 22, borderRadius: 17, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 10 },
   drawerAccountIcon:  { width: 38, height: 38, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   drawerAccountCopy:  { flex: 1 },
   drawerAccountTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginBottom: 4 },
   drawerAccountDetail:{ opacity: 0.7, fontFamily: 'Inter_400Regular', fontSize: 9 },
-  drawerSectionLabel: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5, marginHorizontal: 20, marginTop: 26, marginBottom: 9 },
-  drawerList:         { paddingHorizontal: 12, gap: 7 },
-  drawerItem:         { minHeight: 60, borderRadius: 16, paddingHorizontal: 10, paddingVertical: 9, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  drawerSectionHeading:{ flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 19, marginTop: 18, marginBottom: 10 },
+  drawerSectionRule:  { width: 18, height: 2, borderRadius: 2 },
+  drawerSectionLabel: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.55 },
+  drawerList:         { paddingHorizontal: 12, gap: 8 },
+  drawerItem:         { minHeight: 60, borderRadius: 15, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 9, flexDirection: 'row', alignItems: 'center', gap: 10, shadowOpacity: 0.08, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
   drawerItemIcon:     { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   drawerItemCopy:     { flex: 1 },
   drawerItemLabel:    { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginBottom: 3 },
   drawerItemDetail:   { fontFamily: 'Inter_400Regular', fontSize: 9 },
-  drawerDivider:      { height: 1, marginHorizontal: 20, marginTop: 22 },
-  drawerSupportItem:  { minHeight: 60, marginHorizontal: 12, borderRadius: 16, paddingHorizontal: 10, paddingVertical: 9, flexDirection: 'row', alignItems: 'center', gap: 10 },
-  drawerLangRow:      { flexDirection: 'row', paddingHorizontal: 12, gap: 8, marginTop: 4, marginBottom: 8 },
+  drawerDivider:      { height: 1, marginHorizontal: 20, marginTop: 18 },
+  drawerSupportItem:  { minHeight: 60, marginHorizontal: 12, borderWidth: 1, borderRadius: 15, paddingHorizontal: 10, paddingVertical: 9, flexDirection: 'row', alignItems: 'center', gap: 10, shadowOpacity: 0.08, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
+  drawerLangRow:      { flexDirection: 'row', paddingHorizontal: 12, gap: 8, marginTop: 1, marginBottom: 8 },
   drawerLangBtn:      { flex: 1, borderRadius: 13, borderWidth: 1.5, paddingVertical: 12, alignItems: 'center', justifyContent: 'center' },
   drawerLangBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   drawerFooter:       { flex: 1, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 4 },

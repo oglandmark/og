@@ -162,3 +162,32 @@ test('Home and Explore avoid duplicate loads and short public-feed polling', () 
   assert.doesNotMatch(home, /setInterval\([^;]*15_000/);
   assert.doesNotMatch(explore, /setInterval\([^;]*15_000/);
 });
+
+test('Home drawer matches the branded marketplace reference and keeps role and language controls', () => {
+  const drawerStart = home.indexOf('function MenuDrawer');
+  const drawerEnd = home.indexOf('// ───', drawerStart + 1);
+  const drawer = home.slice(drawerStart, drawerEnd);
+  assert.ok(drawerStart >= 0 && drawerEnd > drawerStart, 'drawer component should be present');
+  assert.match(drawer, /testID="home-drawer-gradient-hero"/);
+  assert.match(drawer, /<LinearGradient[\s\S]*?colors=\{\[colors\.marketplaceDrawerHeroTop,\s*colors\.marketplaceDrawerHeroMid,\s*colors\.marketplaceDrawerHeroBottom\]\}/);
+  assert.match(drawer, /<BrandMark inverse \/>/);
+  assert.match(drawer, /accessibilityLabel="Close navigation menu"[\s\S]*?testID="home-drawer-close"/);
+  assert.match(drawer, /marketplaceGold[\s\S]*?Welcome to OG Landmark/);
+  assert.match(drawer, /accessibilityState=\{\{ selected: true \}\} testID="home-drawer-selected-home"/);
+  assert.match(drawer, /drawerItems\.map[\s\S]*?home-drawer-item-\$\{item\.label\.toLowerCase\(\)\.replaceAll\(' ', '-'\)\}[\s\S]*?marketplaceLightBlue/);
+  for (const label of ['Add Property', 'Search Properties', 'Favorites', 'Saved Searches']) {
+    assert.ok(home.includes(`label: '${label}'`), `Explore drawer should retain ${label}`);
+  }
+  for (const route of ["route: '/(tabs)/post-ad'", "route: '/explore'", "route: '/(tabs)/saved'"]) {
+    assert.ok(home.includes(route), `Explore drawer should retain ${route}`);
+  }
+  assert.match(drawer, /onPress=\{\(\) => onNavigate\('\/\(auth\)\/login'\)\}/);
+  assert.match(drawer, /onPress=\{\(\) => item\.info \? onInfo\(item\.info\) : onNavigate\(item\.route\)\}/);
+  assert.match(drawer, /drawerRole === 'admin'[\s\S]*?home-drawer-admin-\$\{item\.label\.toLowerCase\(\)\.replaceAll\(' ', '-'\)\}/);
+  for (const route of ['/admin/', '/admin/properties', '/admin/users', '/admin/settings']) {
+    assert.ok(drawer.includes(`route: '${route}'`), `Admin drawer should retain ${route}`);
+  }
+  assert.match(drawer, /\['en', 'ur'\] as const/);
+  assert.match(drawer, /testID=\{`home-drawer-language-\$\{l\}`\}/);
+  assert.match(drawer, /void setLang\(l\)/);
+});

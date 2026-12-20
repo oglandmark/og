@@ -131,6 +131,12 @@ const colors = {
     marketplaceHeroMid: 'rgba(0, 71, 171, 0.55)',
     marketplaceHeroBottom: 'rgba(0, 31, 63, 0.92)',
     marketplacePhotoOverlay: 'rgba(0, 31, 63, 0.72)',
+    marketplaceDrawerHeroTop: '#1A63C8',
+    marketplaceDrawerHeroMid: '#074EAE',
+    marketplaceDrawerHeroBottom: '#001F3F',
+    marketplaceDrawerHeroGlass: 'rgba(255, 255, 255, 0.14)',
+    marketplaceDrawerHeroBorder: 'rgba(255, 255, 255, 0.23)',
+    marketplaceDrawerScrim: 'rgba(0, 31, 63, 0.58)',
 
     // Login reference colors sampled from the supplied screen.
     authHeroTop: '#1A63C8',

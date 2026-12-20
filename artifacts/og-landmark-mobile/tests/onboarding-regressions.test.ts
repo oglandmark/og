@@ -29,19 +29,37 @@ test('first launch shows three onboarding screens after the three-second splash'
   assert.match(onboarding, /markOnboardingComplete\(\)/);
   assert.match(onboarding, /slides\.map/);
   assert.match(onboarding, /key: 'homes'/);
-  assert.match(onboarding, /key: 'community'/);
   assert.match(onboarding, /key: 'commercial'/);
-  assert.match(onboarding, /assets\/images\/onboarding\/home\.jpg/);
-  assert.match(onboarding, /assets\/images\/onboarding\/community\.jpg/);
-  assert.match(onboarding, /assets\/images\/onboarding\/commercial\.jpg/);
+  assert.match(onboarding, /key: 'agriculture'/);
+  assert.match(onboarding, /assets\/images\/onboarding\/home-pdf\.png/);
+  assert.match(onboarding, /assets\/images\/onboarding\/commercial-pdf\.png/);
+  assert.match(onboarding, /assets\/images\/onboarding\/agriculture-pdf\.png/);
+  assert.doesNotMatch(onboarding, /key: 'community'/);
+  for (const copy of [
+    'Welcome to Your', 'Perfect Home', 'Villas, houses and apartments you will love, all verified.',
+    'Verified homes', 'Houses · Villas · Flats', 'Start Your Visit',
+    'Grow with Your', 'Perfect Space', 'Shops, offices and plazas in prime business locations.',
+    'Prime locations', 'Shops · Offices · Plazas', 'Next',
+    'Invest in Your', 'Perfect Land', 'Farmland and plots with clear papers, ready to grow.',
+    'Clear ownership', 'Farmland · Plots · Orchards', 'Get Started',
+  ]) assert.ok(onboarding.includes(copy), `Missing onboarding reference copy: ${copy}`);
 });
 
 test('onboarding uses the current navy and gold brand tokens', () => {
-  assert.match(onboarding, /BrandMark inverse compact/);
-  assert.match(onboarding, /colors\.splashNavy/);
+  assert.match(onboarding, /BrandMark compact/);
+  assert.match(onboarding, /colors\.marketplaceNavy/);
+  assert.match(onboarding, /colors\.marketplaceLightBlue/);
+  assert.match(onboarding, /colors\.marketplaceSurface/);
+  assert.match(onboarding, /colors\.authHeroTop/);
+  assert.match(onboarding, /colors\.authHeroLower/);
+  assert.match(onboarding, /colors\.authHeroBottom/);
   assert.match(onboarding, /colors\.splashWhite/);
-  assert.match(onboarding, /colors\.action/);
-  assert.match(onboarding, /colors\.background/);
+  assert.match(onboarding, /shadowColor: colors\.shadow/);
+  assert.match(onboarding, /statusIcon: 'briefcase'/);
+  assert.doesNotMatch(onboarding, /chevron-right/);
+  assert.equal((onboarding.match(/<NavyGradientPressable/g) ?? []).length, 3);
+  assert.doesNotMatch(onboarding, /<Pressable\b/);
+  assert.doesNotMatch(onboarding, /#[0-9a-fA-F]{3,8}\b/);
   assert.doesNotMatch(onboarding, /#132A43|rgba\(6, 19, 37/);
 });
 
@@ -61,15 +79,13 @@ test('Home defaults to Buy and exposes live listing modes', () => {
   assert.ok(contrastRatio(colors.light.mutedForeground, colors.light.secondary) >= 4.5);
 });
 
-test('onboarding sizes to the available safe-area viewport and keeps controls outside scrollable copy', () => {
+test('onboarding sizes to the safe-area viewport and keeps controls on the wave footer', () => {
   assert.match(onboarding, /pageHeight = Math\.max\(1, height - topInset - bottomInset\)/);
-  assert.match(onboarding, /heroHeight = Math\.min\(Math\.max\(Math\.round\(pageHeight \* 0\.59\), 240\), 510\)/);
-  assert.match(onboarding, /<ScrollView[\s\S]*?style=\{styles\.copyScroll\}[\s\S]*?styles\.copyContent/);
-  assert.match(onboarding, /styles\.hero,[\s\S]*?styles\.heroHeader[\s\S]*?styles\.skipButton/);
-  assert.match(onboarding, /styles\.bottomRow[\s\S]*?styles\.progressDots[\s\S]*?styles\.continueButton/);
-  assert.match(onboarding, /styles\.copyScroll[\s\S]*?flex: 1,[\s\S]*?minHeight: 0/);
-  assert.match(onboarding, /styles\.content[\s\S]*?minHeight: 0/);
-  assert.match(onboarding, /width: '100%',\s*flexShrink: 1/);
+  assert.match(onboarding, /paddingTop: topInset, paddingBottom: bottomInset/);
+  assert.match(onboarding, /styles\.header[\s\S]*?styles\.skipButton/);
+  assert.match(onboarding, /styles\.footer[\s\S]*?styles\.progressDots[\s\S]*?styles\.continueButton/);
+  assert.match(onboarding, /styles\.artwork/);
+  assert.match(onboarding, /styles\.copy/);
 });
 
 test('legacy onboarding controls still complete and route back to Home', () => {

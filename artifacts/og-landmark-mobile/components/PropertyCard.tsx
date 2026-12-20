@@ -34,6 +34,7 @@ import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 type PropertyCardProps = {
   property: Property;
   compact?: boolean;
+  homeCompact?: boolean;
   imageTapAction?: 'gallery' | 'details';
   showGalleryArrows?: boolean;
   showImageCounter?: boolean;
@@ -43,6 +44,7 @@ type PropertyCardProps = {
 function PropertyCardInner({
   property,
   compact = false,
+  homeCompact = false,
   imageTapAction = 'gallery',
   showGalleryArrows = true,
   showImageCounter = true,
@@ -63,6 +65,7 @@ function PropertyCardInner({
   const hasVideo = videoSource != null;
   const areaDisplay = formatAreaDisplay(property.area, property.areaUnit);
   const saved = isSaved(property.id);
+  const compactControls = compact || homeCompact;
   const swipeResponder = useMemo(() => PanResponder.create({
     onMoveShouldSetPanResponder: (_, gesture) =>
       images.length > 1
@@ -117,7 +120,7 @@ function PropertyCardInner({
       }}
       style={({ pressed }) => [
         styles.videoTourButton,
-        compact && styles.compactVideoTourButton,
+        compactControls && styles.compactVideoTourButton,
         inFeaturedRow && styles.videoTourButtonInFeaturedRow,
         {
           ...glassControlStyle(colors, inFeaturedRow ? 'gold' : 'action'),
@@ -141,13 +144,13 @@ function PropertyCardInner({
         pointerEvents="none"
         style={[
           styles.videoTourIcon,
-          compact && styles.compactVideoTourIcon,
+          compactControls && styles.compactVideoTourIcon,
           { backgroundColor: colors.actionGlass, borderColor: colors.actionGlassBorder },
         ]}
       >
-        <Feather name="play" size={compact ? 9 : 10} color={colors.goldForeground} />
+        <Feather name="play" size={compactControls ? 9 : 10} color={colors.goldForeground} />
       </NavyGradientSurface>
-      <Text style={[styles.videoTourText, compact && styles.compactVideoTourText, { color: colors.actionForeground }]}>Video visit</Text>
+      <Text style={[styles.videoTourText, compactControls && styles.compactVideoTourText, { color: colors.actionForeground }]}>Video visit</Text>
     </NavyGradientPressable>
   ) : null;
 
@@ -157,13 +160,14 @@ function PropertyCardInner({
         styles.card,
         { backgroundColor: colors.glassCard, shadowColor: colors.shadow },
         compact && styles.compactCard,
+        homeCompact && styles.homeCompactCard,
       ]}
     >
       {/* Solid overlay replaces BlurView — same visual, zero GPU cost */}
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
 
       <View style={styles.pressable}>
-        <View style={[styles.imageWrap, compact && styles.compactImageWrap]} {...swipeResponder.panHandlers}>
+        <View style={[styles.imageWrap, compact && styles.compactImageWrap, homeCompact && styles.homeCompactImageWrap]} {...swipeResponder.panHandlers}>
           <Pressable
             onPress={(event) => {
               event.stopPropagation();
@@ -240,8 +244,8 @@ function PropertyCardInner({
             style={styles.imageShade}
           />
           {/* Status badge */}
-          <View style={[styles.status, compact && styles.compactStatus, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-            <Text style={[styles.statusText, compact && styles.compactStatusText, { color: colors.foreground }]}>{property.status}</Text>
+          <View style={[styles.status, compactControls && styles.compactStatus, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
+            <Text style={[styles.statusText, compactControls && styles.compactStatusText, { color: colors.foreground }]}>{property.status}</Text>
           </View>
           <PropertyDemoBadge visible={property.isDemo === true} style={styles.demoBadge} />
           {videoVisitPlacement === 'top' && renderFeaturedBadge()}
@@ -252,13 +256,13 @@ function PropertyCardInner({
             </View>
           )}
           {/* Action buttons */}
-          <View style={[styles.cardActions, compact && styles.compactCardActions]}>
+          <View style={[styles.cardActions, compactControls && styles.compactCardActions]}>
             {videoVisitPlacement === 'top' && renderVideoVisitButton()}
             <NavyGradientPressable
               onPress={handleShare}
               style={({ pressed }) => [
                 styles.circleAction,
-                compact && styles.compactCircleAction,
+                compactControls && styles.compactCircleAction,
                 { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.78 : 1 },
               ]}
               hitSlop={10}
@@ -272,7 +276,7 @@ function PropertyCardInner({
               onPress={handleSave}
               style={({ pressed }) => [
                 styles.circleAction,
-                compact && styles.compactCircleAction,
+                compactControls && styles.compactCircleAction,
                 {
                   ...glassControlStyle(colors, saved ? 'gold' : 'secondary'),
                   opacity: pressed ? 0.78 : 1,
@@ -294,7 +298,12 @@ function PropertyCardInner({
 
         <Pressable
           onPress={() => router.push(`/property/${property.id}`)}
-            style={({ pressed }) => [styles.body, compact && styles.compactBody, { borderTopColor: colors.glassBorder, opacity: pressed ? 0.82 : 1 }]}
+            style={({ pressed }) => [
+              styles.body,
+              compact && styles.compactBody,
+              homeCompact && styles.homeCompactBody,
+              { borderTopColor: colors.glassBorder, opacity: pressed ? 0.82 : 1 },
+            ]}
           testID={`property-card-${property.id}`}
           accessibilityRole="button"
           accessibilityLabel={`${property.title}. ${formatPrice(property.price, property.status)}. ${property.city}. Open property details.`}
@@ -305,60 +314,68 @@ function PropertyCardInner({
             pointerEvents="none"
             style={[styles.bodyHighlight, { backgroundColor: colors.card, opacity: 0.28 }]}
           />
-          <Text style={[styles.price, compact && styles.compactPrice, { color: colors.foreground }]}>{formatPrice(property.price, property.status)}</Text>
-          <Text numberOfLines={1} style={[styles.title, compact && styles.compactTitle, { color: colors.foreground }]}>{property.title}</Text>
+          <Text style={[styles.price, compactControls && styles.compactPrice, homeCompact && styles.homeCompactPrice, { color: colors.foreground }]}>{formatPrice(property.price, property.status)}</Text>
+          <Text numberOfLines={1} style={[styles.title, compactControls && styles.compactTitle, homeCompact && styles.homeCompactTitle, { color: colors.foreground }]}>{property.title}</Text>
           <View style={styles.metaRow}>
             <Feather name="map-pin" size={13} color={colors.mutedForeground} />
-            <Text numberOfLines={1} style={[styles.location, styles.metaCity, compact && styles.compactLocation, { color: colors.mutedForeground }]}>{property.city}</Text>
-            <View style={[styles.metaMetric, compact && styles.compactMetaMetric]}>
-              <Feather name="home" size={12} color={colors.mutedForeground} />
-              <Text numberOfLines={1} style={[styles.metaMetricText, compact && styles.compactMetaMetricText, { color: colors.mutedForeground }]}>
-                {property.bedrooms > 0 ? `${property.bedrooms} Beds` : '— Beds'}
-              </Text>
-            </View>
-            <View style={[styles.metaMetric, compact && styles.compactMetaMetric]}>
-              <Feather name="droplet" size={12} color={colors.mutedForeground} />
-              <Text numberOfLines={1} style={[styles.metaMetricText, compact && styles.compactMetaMetricText, { color: colors.mutedForeground }]}>
-                {property.bathrooms > 0 ? `${property.bathrooms} Baths` : '— Baths'}
-              </Text>
-            </View>
-            <View style={[styles.metaMetric, compact && styles.compactMetaMetric]}>
+            <Text numberOfLines={1} style={[styles.location, styles.metaCity, compactControls && styles.compactLocation, homeCompact && styles.homeCompactLocation, { color: colors.mutedForeground }]}>
+              {homeCompact ? `${property.type} · ${property.city}` : property.city}
+            </Text>
+            {!homeCompact && (
+              <View style={[styles.metaMetric, compactControls && styles.compactMetaMetric]}>
+                <Feather name="home" size={12} color={colors.mutedForeground} />
+                <Text numberOfLines={1} style={[styles.metaMetricText, compactControls && styles.compactMetaMetricText, { color: colors.mutedForeground }]}>
+                  {property.bedrooms > 0 ? `${property.bedrooms} Beds` : '— Beds'}
+                </Text>
+              </View>
+            )}
+            {!homeCompact && (
+              <View style={[styles.metaMetric, compactControls && styles.compactMetaMetric]}>
+                <Feather name="droplet" size={12} color={colors.mutedForeground} />
+                <Text numberOfLines={1} style={[styles.metaMetricText, compactControls && styles.compactMetaMetricText, { color: colors.mutedForeground }]}>
+                  {property.bathrooms > 0 ? `${property.bathrooms} Baths` : '— Baths'}
+                </Text>
+              </View>
+            )}
+            <View style={[styles.metaMetric, compactControls && styles.compactMetaMetric]}>
               <Feather name="maximize" size={12} color={colors.mutedForeground} />
-              <Text numberOfLines={1} style={[styles.metaMetricText, compact && styles.compactMetaMetricText, { color: colors.mutedForeground }]}>
+              <Text numberOfLines={1} style={[styles.metaMetricText, compactControls && styles.compactMetaMetricText, homeCompact && styles.homeCompactMetaMetricText, { color: colors.mutedForeground }]}>
                 {property.area > 0 ? `${areaDisplay.value} ${areaDisplay.label}` : '— Marla'}
               </Text>
             </View>
-            <View style={[styles.metaMetric, compact && styles.compactMetaMetric]}>
+            {!homeCompact && (
+              <View style={[styles.metaMetric, compactControls && styles.compactMetaMetric]}>
               <Feather name="tag" size={12} color={colors.mutedForeground} />
-              <Text numberOfLines={1} style={[styles.metaMetricText, compact && styles.compactMetaMetricText, { color: colors.mutedForeground }]}>
+              <Text numberOfLines={1} style={[styles.metaMetricText, compactControls && styles.compactMetaMetricText, { color: colors.mutedForeground }]}>
                 {property.type || '—'}
               </Text>
-            </View>
+              </View>
+            )}
           </View>
         </Pressable>
       </View>
 
-      <View style={[ctaStyles.row, compact && ctaStyles.compactRow, { borderTopColor: colors.border, backgroundColor: colors.surfaceRaised }]}>
+      <View style={[ctaStyles.row, compactControls && ctaStyles.compactRow, { borderTopColor: colors.border, backgroundColor: colors.surfaceRaised }]}>
         <Pressable
           onPress={(e) => { e.stopPropagation(); void Linking.openURL(`sms:${PUBLIC_CONTACT_PHONE}`); }}
-          style={({ pressed }) => [ctaStyles.smsBtn, compact && ctaStyles.compactButton, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.75 : 1 }]}
+          style={({ pressed }) => [ctaStyles.smsBtn, compactControls && ctaStyles.compactButton, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.75 : 1 }]}
           hitSlop={6}
           accessibilityRole="button"
           accessibilityLabel="Send SMS"
         >
           <Feather name="message-square" size={14} color={colors.foreground} />
-          <Text style={[ctaStyles.smsTxt, { color: colors.foreground }]}>SMS</Text>
+          <Text style={[ctaStyles.smsTxt, homeCompact && ctaStyles.homeCompactText, { color: colors.foreground }]}>SMS</Text>
         </Pressable>
 
         <NavyGradientPressable
           onPress={(e) => { e.stopPropagation(); void Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`); }}
-          style={({ pressed }) => [ctaStyles.callBtn, compact && ctaStyles.compactButton, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.82 : 1 }]}
+          style={({ pressed }) => [ctaStyles.callBtn, compactControls && ctaStyles.compactButton, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.82 : 1 }]}
           hitSlop={6}
           accessibilityRole="button"
           accessibilityLabel="Call agent"
         >
           <Feather name="phone" size={14} color={colors.actionForeground} />
-          <Text style={[ctaStyles.callTxt, { color: colors.actionForeground }]}>Call</Text>
+          <Text style={[ctaStyles.callTxt, homeCompact && ctaStyles.homeCompactText, { color: colors.actionForeground }]}>Call</Text>
         </NavyGradientPressable>
 
         <Pressable
@@ -368,7 +385,7 @@ function PropertyCardInner({
           accessibilityRole="button"
           accessibilityLabel="WhatsApp agent"
         >
-          <WhatsAppLogo size={compact ? 30 : 34} />
+          <WhatsAppLogo size={compact ? 30 : homeCompact ? 22 : 34} />
         </Pressable>
       </View>
 
@@ -399,6 +416,7 @@ const ctaStyles = StyleSheet.create({
   compactRow: { gap: 5, paddingHorizontal: 9, paddingVertical: 7 },
   smsBtn:  { flex: 1, minHeight: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, borderWidth: 1, borderRadius: 8, paddingVertical: 6 },
   compactButton: { minHeight: 36, paddingVertical: 4 },
+  homeCompactText: { fontSize: 9, lineHeight: 13 },
   smsTxt:  { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
   callBtn: { flex: 1.6, minHeight: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderRadius: 8, paddingVertical: 6 },
   callTxt: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
@@ -408,10 +426,12 @@ const ctaStyles = StyleSheet.create({
 const styles = StyleSheet.create({
   card:          { width: 268, borderRadius: 20, overflow: 'hidden', marginRight: 14, shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 2 },
   compactCard:   { width: '100%', marginRight: 0, marginBottom: 14 },
+  homeCompactCard: { width: 174, marginRight: 12, borderRadius: 18 },
   pressable:     { flex: 1 },
   imageTap:      { flex: 1 },
   imageWrap:     { height: 188, position: 'relative' },
   compactImageWrap: { height: 158 },
+  homeCompactImageWrap: { height: 108 },
   image:         { width: '100%', height: '100%' },
   galleryArrow:  { position: 'absolute', top: '44%', width: 30, height: 30, borderRadius: 15, backgroundColor: '#001F3FCC', borderWidth: 1, borderColor: '#FFFDF755', alignItems: 'center', justifyContent: 'center', zIndex: 4 },
   galleryArrowLeft: { left: 8 },
@@ -442,17 +462,22 @@ const styles = StyleSheet.create({
   compactCircleAction: { width: 32, height: 32, borderRadius: 16 },
   body:          { padding: 16, overflow: 'hidden', borderTopWidth: 1 },
   compactBody: { padding: 13 },
+  homeCompactBody: { padding: 9 },
   bodyHighlight: { position: 'absolute', top: 0, left: 0, right: 0, height: 36 },
   price:         { fontFamily: 'Inter_700Bold', fontSize: 18, letterSpacing: 0.1, marginBottom: 7 },
   compactPrice: { fontSize: 15, marginBottom: 4 },
+  homeCompactPrice: { fontSize: 13, marginBottom: 3 },
   title:         { fontFamily: 'PlayfairDisplay_500Medium', fontSize: 15, lineHeight: 20, marginBottom: 11 },
   compactTitle: { fontSize: 13, lineHeight: 17, marginBottom: 7 },
+  homeCompactTitle: { fontSize: 11, lineHeight: 14, marginBottom: 4 },
   metaRow:       { flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap', gap: 5 },
   metaCity:      { flex: 1, minWidth: 0 },
   metaMetric:    { flexDirection: 'row', alignItems: 'center', gap: 3, minWidth: 0, flexShrink: 1 },
   compactMetaMetric: { gap: 2 },
   metaMetricText: { fontFamily: 'Inter_400Regular', fontSize: 10, maxWidth: 68, flexShrink: 1 },
   compactMetaMetricText: { fontSize: 9, maxWidth: 58 },
+  homeCompactMetaMetricText: { fontSize: 8, maxWidth: 42 },
   location:      { fontFamily: 'Inter_400Regular', fontSize: 11 },
   compactLocation: { fontSize: 10 },
+  homeCompactLocation: { fontSize: 9 },
 });

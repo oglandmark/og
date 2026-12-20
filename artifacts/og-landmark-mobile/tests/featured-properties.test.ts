@@ -7,7 +7,7 @@ const explore = readFileSync(new URL('../app/(tabs)/explore.tsx', import.meta.ur
 
 test('Home shows the complete Featured Properties title and fixes the known truncated label', () => {
   assert.match(home, /configuredFeaturedTitle\.toLowerCase\(\) === 'featured properti'/);
-  assert.match(home, /'Featured Properties'/);
+  assert.match(home, /'Featured properties'/);
   assert.match(home, /title=\{featuredTitle\}/);
 });
 
@@ -65,7 +65,7 @@ test('Home top discovery matches the reference header, search, banner, and six c
     home.indexOf('const HOME_DISCOVERY_CATEGORIES = ['),
     home.indexOf('] as const;', home.indexOf('const HOME_DISCOVERY_CATEGORIES = [')),
   );
-  for (const label of ['For You', 'Houses', 'Apartments', 'Plots', 'Shops', 'Offices']) {
+  for (const label of ['For you', 'Houses', 'Apartments', 'Plots', 'Shops', 'Offices']) {
     assert.ok(categories.includes(`label: '${label}'`), `${label} chip should be present`);
   }
   assert.doesNotMatch(categories, /label: '(?:Agriculture Land|Farmhouses|Industrial|Projects)'|icon:/);

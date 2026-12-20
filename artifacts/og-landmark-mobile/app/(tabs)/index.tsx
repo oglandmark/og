@@ -53,6 +53,7 @@ import { StatusNotice } from '@/components/PolishedUI';
 import { glassControlStyle } from '@/components/glassControls';
 import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
+import { PropertyCard } from '@/components/PropertyCard';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -235,7 +236,7 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
 
 // ─── Home discovery shortcuts ────────────────────────────────────────────────
 const HOME_DISCOVERY_CATEGORIES = [
-  { key: 'for-you', label: 'For You', propertyType: undefined },
+  { key: 'for-you', label: 'For you', propertyType: undefined },
   { key: 'houses', label: 'Houses', propertyType: 'House' },
   { key: 'apartments', label: 'Apartments', propertyType: 'Apartment' },
   { key: 'plots', label: 'Plots', propertyType: 'Plot,Agriculture Land' },
@@ -412,7 +413,7 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
 
         <View style={fp.topRow} pointerEvents="box-none">
           <View style={[fp.badge, { backgroundColor: colors.marketplaceNavy + 'D1' }]}>
-            <Text style={fp.badgeText}>{property.type.toUpperCase()}</Text>
+            <Text style={[fp.badgeText, { color: colors.marketplaceSurface }]}>{property.type.toUpperCase()}</Text>
           </View>
           <PropertyDemoBadge visible={property.isDemo === true} compact />
           <View style={{ flex: 1 }} />
@@ -420,13 +421,13 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
             onPress={handleSave}
             accessibilityRole="button"
             accessibilityLabel={saved ? 'Remove from favorites' : 'Save to favorites'}
-            style={fp.saveBtn}
+            style={[fp.saveBtn, { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy }]}
           >
             <Feather name="heart" size={16} color={saved ? colors.marketplaceBlue : colors.marketplaceNavy} />
           </Pressable>
         </View>
 
-        <Text style={fp.price}>{priceStr}</Text>
+        <Text style={[fp.price, { color: colors.marketplaceSurface, textShadowColor: colors.marketplaceHeroBottom }]}>{priceStr}</Text>
       </View>
 
       <View style={fp.info}>
@@ -573,9 +574,9 @@ const fp = StyleSheet.create({
   image:        { ...StyleSheet.absoluteFill },
   topRow:       { position: 'absolute', top: 9, left: 9, right: 9, flexDirection: 'row', alignItems: 'center', gap: 5 },
   badge:        { borderRadius: 8, paddingHorizontal: 8, paddingVertical: 5 },
-  badgeText:    { fontFamily: 'Inter_600SemiBold', fontSize: 9, color: '#FFFFFF' },
-  saveBtn:      { width: 30, height: 30, borderRadius: 15, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', shadowColor: '#001F3F', shadowOpacity: 0.14, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
-  price:        { position: 'absolute', left: 11, bottom: 8, fontFamily: 'Inter_700Bold', fontSize: 16, color: '#FFFFFF', textShadowColor: 'rgba(0, 31, 63, 0.40)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 5 },
+  badgeText:    { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
+  saveBtn:      { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', shadowOpacity: 0.14, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
+  price:        { position: 'absolute', left: 11, bottom: 8, fontFamily: 'Inter_700Bold', fontSize: 16, textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 5 },
   info:         { paddingHorizontal: 11, paddingTop: 10, paddingBottom: 11 },
   detailsHit:   { minWidth: 0 },
   title:        { fontFamily: 'Inter_600SemiBold', fontSize: 13, lineHeight: 17 },
@@ -757,7 +758,7 @@ function AgentCard({ agent, colors, isDuplicate = false, onPress }: { agent: Sam
           <Image source={agent.profileImage} style={ac.avatarImage} resizeMode="cover" />
         ) : (
           <NavyGradientSurface style={ac.avatar}>
-            <Text style={ac.initials}>{agent.initials}</Text>
+            <Text style={[ac.initials, { color: colors.marketplaceSurface }]}>{agent.initials}</Text>
           </NavyGradientSurface>
         )}
         {agent.verified && (
@@ -800,7 +801,7 @@ const ac = StyleSheet.create({
   avatarWrap: { width: 68, height: 68, borderWidth: 2, borderRadius: 34, padding: 3, marginBottom: 8, position: 'relative' },
   avatarImage: { width: '100%', height: '100%', borderRadius: 30 },
   avatar: { flex: 1, borderRadius: 30, alignItems: 'center', justifyContent: 'center' },
-  initials: { fontFamily: 'Inter_700Bold', fontSize: 21, color: '#FFFFFF' },
+  initials: { fontFamily: 'Inter_700Bold', fontSize: 21 },
   verifiedBadge: { position: 'absolute', right: -2, bottom: -1, width: 21, height: 21, borderRadius: 11, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#FFFFFF' },
   profile: { width: '100%', alignItems: 'center', flex: 1, minHeight: 59 },
   name: { fontFamily: 'Inter_700Bold', fontSize: 12, marginBottom: 2 },
@@ -851,8 +852,8 @@ function ProjectComingSoonCard({ colors }: { colors: Colors }) {
 
 const pcs = StyleSheet.create({
   card: {
-    width: 250,
-    height: 270,
+    width: 320,
+    height: 224,
     marginRight: 14,
     padding: 17,
     justifyContent: 'space-between',
@@ -911,7 +912,7 @@ function DevProjectCard({ project, colors, onPress }: { project: DeveloperProjec
           <Feather name="layers" size={28} color={colors.marketplaceBlue} />
         </View>
       )}
-      <LinearGradient colors={['rgba(0, 31, 63, 0.04)', 'rgba(0, 31, 63, 0.88)']} locations={[0.28, 1]} style={dpc.gradient} />
+      <LinearGradient colors={['transparent', colors.marketplaceHeroBottom]} locations={[0.25, 1]} style={dpc.gradient} />
       <View style={dpc.badgeRow}>
         <View style={[dpc.statusBadge, { backgroundColor: project.paymentPlanAvailable ? colors.marketplaceGold : colors.marketplaceNavy }]}>
           <Text style={[dpc.statusText, { color: project.paymentPlanAvailable ? colors.marketplaceGoldForeground : colors.marketplaceSurface }]}>
@@ -919,20 +920,20 @@ function DevProjectCard({ project, colors, onPress }: { project: DeveloperProjec
           </Text>
         </View>
         {project.expectedCompletion ? (
-          <View style={dpc.completionBadge}>
-            <Text style={dpc.completionText} numberOfLines={1}>Possession {project.expectedCompletion}</Text>
+          <View style={[dpc.completionBadge, { backgroundColor: `${colors.marketplaceSurface}47` }]}>
+            <Text style={[dpc.completionText, { color: colors.marketplaceSurface }]} numberOfLines={1}>Possession {project.expectedCompletion}</Text>
           </View>
         ) : null}
       </View>
       <View style={dpc.info}>
         <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`View ${project.name}`} style={dpc.infoText}>
-          <Text style={dpc.name} numberOfLines={1}>{project.name}</Text>
-          <Text style={dpc.type} numberOfLines={1}>{project.area ? `${project.area}, ` : ''}{project.city}</Text>
+          <Text style={[dpc.name, { color: colors.marketplaceSurface }]} numberOfLines={1}>{project.name}</Text>
+          <Text style={[dpc.type, { color: colors.marketplaceSurface }]} numberOfLines={1}>{project.area ? `${project.area}, ` : ''}{project.city}</Text>
         </Pressable>
         <View style={dpc.footer}>
           <View style={dpc.priceWrap}>
-            <Text style={dpc.priceLabel}>Starting price</Text>
-            <Text style={dpc.price}>{formatPrice(project.startingPrice, 'For Sale')}</Text>
+            <Text style={[dpc.priceLabel, { color: `${colors.marketplaceSurface}C9` }]}>Starting price</Text>
+            <Text style={[dpc.price, { color: colors.marketplaceGold }]}>{formatPrice(project.startingPrice, 'For Sale')}</Text>
           </View>
           <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`Explore ${project.name}`} style={[dpc.exploreButton, { backgroundColor: colors.marketplaceSurface }]}>
             <Text style={[dpc.exploreText, { color: colors.marketplaceNavy }]}>Explore</Text>
@@ -951,16 +952,16 @@ const dpc = StyleSheet.create({
   badgeRow:         { position: 'absolute', top: 12, left: 12, right: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
   statusBadge:      { borderRadius: 9, paddingHorizontal: 10, paddingVertical: 6 },
   statusText:       { fontFamily: 'Inter_700Bold', fontSize: 9 },
-  completionBadge:  { maxWidth: '55%', borderRadius: 9, paddingHorizontal: 10, paddingVertical: 6, backgroundColor: 'rgba(255,255,255,0.28)' },
-  completionText:   { fontFamily: 'Inter_600SemiBold', fontSize: 9, color: '#FFFFFF' },
+  completionBadge:  { maxWidth: '55%', borderRadius: 9, paddingHorizontal: 10, paddingVertical: 6 },
+  completionText:   { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
   info:             { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 14 },
   infoText:         { marginBottom: 9 },
-  name:             { fontFamily: 'Inter_700Bold', fontSize: 16, color: '#FFFFFF', marginBottom: 2 },
-  type:             { fontFamily: 'Inter_400Regular', fontSize: 10, color: '#FFFFFFD6', marginBottom: 9 },
+  name:             { fontFamily: 'Inter_700Bold', fontSize: 16, marginBottom: 2 },
+  type:             { fontFamily: 'Inter_400Regular', fontSize: 10, marginBottom: 9 },
   footer:           { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 },
   priceWrap:        { flex: 1 },
-  priceLabel:       { fontFamily: 'Inter_500Medium', fontSize: 9, color: '#FFFFFFC9', marginBottom: 2 },
-  price:            { fontFamily: 'Inter_700Bold', fontSize: 15, color: '#F2B84B' },
+  priceLabel:       { fontFamily: 'Inter_500Medium', fontSize: 9, marginBottom: 2 },
+  price:            { fontFamily: 'Inter_700Bold', fontSize: 15 },
   exploreButton:    { minWidth: 72, minHeight: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
   exploreText:      { fontFamily: 'Inter_700Bold', fontSize: 11 },
 });
@@ -998,7 +999,7 @@ function RecommendedCard({ property, colors, onPress }: { property: Property; co
         onPress={() => { toggleSaved(property.id); Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); }}
         accessibilityRole="button"
         accessibilityLabel={saved ? 'Remove from favorites' : 'Save to favorites'}
-        style={rc.saveBtn}
+        style={[rc.saveBtn, { backgroundColor: colors.marketplaceSurface }]}
       >
         <Feather name="heart" size={14} color={saved ? colors.marketplaceBlue : colors.marketplaceNavy} />
       </Pressable>
@@ -1010,7 +1011,7 @@ const rc = StyleSheet.create({
   card:         { width: '100%', minHeight: 104, flexDirection: 'row', gap: 10, padding: 8, borderRadius: 18, overflow: 'hidden', shadowOpacity: 0.11, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
   imageWrap:    { width: 92, height: 88, borderRadius: 14, overflow: 'hidden', flexShrink: 0, position: 'relative' },
   image:        { ...StyleSheet.absoluteFill },
-  saveBtn:      { position: 'absolute', top: 11, right: 11, width: 28, height: 28, borderRadius: 14, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
+  saveBtn:      { position: 'absolute', top: 11, right: 11, width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   matchChip:    { position: 'absolute', top: 6, left: 6, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 4, maxWidth: '88%' },
   demoBadge:    { position: 'absolute', top: 38, left: 8 },
   matchText:    { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 0.25 },
@@ -1020,71 +1021,6 @@ const rc = StyleSheet.create({
   title:        { fontFamily: 'Inter_600SemiBold', fontSize: 12, lineHeight: 15, marginBottom: 2 },
   meta:         { fontFamily: 'Inter_400Regular', fontSize: 10, marginBottom: 3 },
   spec:         { fontFamily: 'Inter_400Regular', fontSize: 9 },
-});
-
-function HomeLatestCard({ property, colors, onPress }: { property: Property; colors: Colors; onPress: () => void }) {
-  const { isSaved, toggleSaved } = useSaved();
-  const saved = isSaved(property.id);
-  const image = propertyImages(property)[0] ?? property.image;
-
-  return (
-    <View style={[hl.card, { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy }]}>
-      <Pressable
-        onPress={onPress}
-        accessibilityRole="button"
-        accessibilityLabel={`View ${property.title}`}
-        style={hl.imageWrap}
-      >
-        <ExpoImage source={toExpoImageSource(image)} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" />
-        <LinearGradient
-          pointerEvents="none"
-          colors={['transparent', 'rgba(0, 31, 63, 0.34)']}
-          style={StyleSheet.absoluteFill}
-        />
-        <View style={[hl.typeBadge, { backgroundColor: colors.marketplaceNavy }]}>
-          <Text style={hl.typeBadgeText} numberOfLines={1}>{property.type}</Text>
-        </View>
-        <PropertyDemoBadge visible={property.isDemo === true} compact style={hl.demoBadge} />
-      </Pressable>
-      <Pressable
-        onPress={() => { toggleSaved(property.id); void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); }}
-        accessibilityRole="button"
-        accessibilityLabel={saved ? 'Remove from favorites' : 'Save to favorites'}
-        style={hl.saveBtn}
-      >
-        <Feather name="heart" size={14} color={saved ? colors.marketplaceBlue : colors.marketplaceNavy} />
-      </Pressable>
-      <Pressable
-        onPress={onPress}
-        accessibilityRole="button"
-        accessibilityLabel={`View ${property.title}`}
-        style={hl.body}
-      >
-        <Text style={[hl.price, { color: colors.marketplaceNavy }]} numberOfLines={1}>
-          {formatPrice(property.price, property.status)}
-        </Text>
-        <Text style={[hl.title, { color: colors.marketplaceNavy }]} numberOfLines={2}>
-          {property.title}
-        </Text>
-        <Text style={[hl.meta, { color: colors.marketplaceMuted }]} numberOfLines={1}>
-          {property.type} · {property.city}
-        </Text>
-      </Pressable>
-    </View>
-  );
-}
-
-const hl = StyleSheet.create({
-  card: { width: 174, marginRight: 12, borderRadius: 18, overflow: 'hidden', shadowOpacity: 0.1, shadowRadius: 13, shadowOffset: { width: 0, height: 7 }, elevation: 3 },
-  imageWrap: { height: 108, overflow: 'hidden', position: 'relative' },
-  typeBadge: { position: 'absolute', top: 8, left: 8, maxWidth: '78%', borderRadius: 7, paddingHorizontal: 7, paddingVertical: 4 },
-  typeBadgeText: { color: '#FFFFFF', fontFamily: 'Inter_600SemiBold', fontSize: 8 },
-  demoBadge: { position: 'absolute', top: 35, left: 8 },
-  saveBtn: { position: 'absolute', top: 8, right: 8, width: 28, height: 28, borderRadius: 14, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
-  body: { minHeight: 78, paddingHorizontal: 10, paddingTop: 8, paddingBottom: 10 },
-  price: { fontFamily: 'Inter_700Bold', fontSize: 13, marginBottom: 3 },
-  title: { fontFamily: 'Inter_600SemiBold', fontSize: 11, lineHeight: 14, marginBottom: 3 },
-  meta: { fontFamily: 'Inter_400Regular', fontSize: 9 },
 });
 
 // ─── Agricultural & Commercial Card ──────────────────────────────────────────
@@ -1384,8 +1320,8 @@ export default function HomeScreen() {
   const homeSections = homeContent?.sections ?? {};
   const configuredFeaturedTitle = String(homeSections.featuredTitle || '').trim();
   const featuredTitle = configuredFeaturedTitle.toLowerCase() === 'featured properti'
-    ? 'Featured Properties'
-    : configuredFeaturedTitle || 'Featured Properties';
+    ? 'Featured properties'
+    : configuredFeaturedTitle || 'Featured properties';
   const colors = useMemo(() => ({
     ...baseColors,
     primary: homeContent?.theme?.primary || baseColors.primary,
@@ -1727,6 +1663,10 @@ export default function HomeScreen() {
     () => new Set(allProps.map((property) => property.city.trim()).filter(Boolean)).size,
     [allProps],
   );
+  const installmentProject = useMemo(
+    () => homeProjects.find((project) => project.paymentPlanAvailable),
+    [homeProjects],
+  );
 
   return (
     <ScrollView
@@ -1909,7 +1849,7 @@ export default function HomeScreen() {
                   style={({ pressed }) => [
                     s.homeCategoryChip,
                     selected && s.homeCategoryChipSelected,
-                    { backgroundColor: selected ? 'transparent' : colors.marketplaceSurface, borderColor: colors.marketplaceBorder, opacity: pressed ? 0.76 : 1 },
+                    { backgroundColor: selected ? 'transparent' : colors.marketplaceSurface, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy, opacity: pressed ? 0.76 : 1 },
                   ]}
                 >
                   {selected ? (
@@ -2001,7 +1941,16 @@ export default function HomeScreen() {
       <AnimatedReveal delay={170}>
         <SectionHeader eyebrow={homeSections.latestEyebrow || 'JUST LISTED'} title={homeSections.latestTitle || 'Latest properties'} onViewAll={() => router.push({ pathname: '/explore', params: { type: transaction } })} colors={colors} />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} removeClippedSubviews contentContainerStyle={s.hRow}>
-          {latestProps.map((p, i) => <PropertyCard key={`latest-${p.id}-${i}`} property={p} videoVisitPlacement="featured-row" showGalleryArrows={false} showImageCounter={false} />)}
+          {latestProps.map((p) => (
+            <PropertyCard
+              key={`latest-${p.id}`}
+              property={p}
+              homeCompact
+              showGalleryArrows={false}
+              showImageCounter={false}
+              videoVisitPlacement="featured-row"
+            />
+          ))}
         </ScrollView>
       </AnimatedReveal>
 
@@ -2027,58 +1976,19 @@ export default function HomeScreen() {
         </AnimatedReveal>
       )}
 
-      {/* ─── AGRICULTURAL & COMMERCIAL OPPORTUNITIES ────────────────────── */}
-      {(agriProps.length > 0 || commercialProps.length > 0) && (
-        <AnimatedReveal delay={230}>
-          {/* Section header with dual tabs */}
-          <View style={[s.acHeader, { backgroundColor: colors.card, borderColor: colors.border }]}>
-            {/* Agricultural */}
-            <Pressable onPress={() => router.push({ pathname: '/explore', params: { propertyType: 'Agriculture Land' } })} style={[s.acTab, glassControlStyle(colors, 'secondary'), { borderRightColor: colors.border }]}>
-                <NavyGradientSurface style={[s.acTabIcon, { backgroundColor: colors.tealSoft }]}>
-                  <Feather name="sun" size={16} color={colors.teal} />
-              </NavyGradientSurface>
-              <View>
-                  <Text style={[s.acTabEyebrow, { color: colors.teal }]}>AGRICULTURE</Text>
-                <Text style={[s.acTabTitle, { color: colors.foreground }]}>Farm & Land</Text>
-              </View>
-                <Feather name="arrow-up-right" size={14} color={colors.teal} style={{ marginLeft: 'auto' }} />
-            </Pressable>
-            {/* Commercial */}
-            <Pressable onPress={() => router.push({ pathname: '/explore', params: { propertyType: 'Commercial' } })} style={[s.acTab, glassControlStyle(colors, 'secondary')]}>
-              <NavyGradientSurface style={[s.acTabIcon, { backgroundColor: colors.action + '18' }]}>
-                <Feather name="briefcase" size={16} color={colors.action} />
-              </NavyGradientSurface>
-              <View>
-                <Text style={[s.acTabEyebrow, { color: colors.action }]}>COMMERCIAL</Text>
-                <Text style={[s.acTabTitle, { color: colors.foreground }]}>Shops & Offices</Text>
-              </View>
-              <Feather name="arrow-up-right" size={14} color={colors.action} style={{ marginLeft: 'auto' }} />
-            </Pressable>
-          </View>
-
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} removeClippedSubviews contentContainerStyle={s.hRow}>
-            {agriProps.map((p) => (
-              <AgriCommCard key={`agri-${p.id}`} property={p} colors={colors} isAgri onPress={() => router.push(`/property/${p.id}`)} />
-            ))}
-            {commercialProps.map((p) => (
-              <AgriCommCard key={`comm-${p.id}`} property={p} colors={colors} isAgri={false} onPress={() => router.push(`/property/${p.id}`)} />
-            ))}
-          </ScrollView>
-        </AnimatedReveal>
-      )}
-
       {/* ─── VERIFIED AGENTS ─────────────────────────────────────────────── */}
       <AnimatedReveal delay={260}>
-        {/* Section header with inline See All */}
         <View style={s.agentSectionRow}>
-          <View>
-            <Text style={[s.agentEyebrow, { color: colors.action }]}>{homeSections.agentsEyebrow || 'VERIFIED PROFESSIONALS'}</Text>
-            <Text style={[s.agentTitle, { color: colors.foreground }]}>{homeSections.agentsTitle || 'Verified Agents'}</Text>
+          <View style={s.agentHeading}>
+            <View style={s.agentTitleLine}>
+              <View style={[s.sectionAccent, { backgroundColor: colors.marketplaceGold }]} />
+              <Text style={[s.agentTitle, { color: colors.marketplaceNavy }]}>{homeSections.agentsTitle || 'Verified agents'}</Text>
+            </View>
+            <Text style={[s.agentSubtitle, { color: colors.marketplaceMuted }]}>Public agent profiles and contact details</Text>
           </View>
           <Pressable onPress={() => router.push('/agent/find' as any)}
-            style={({ pressed }) => [s.seeAllPill, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.8 : 1 }]}>
-            <Text style={[s.seeAllText, { color: colors.action }]}>See All</Text>
-            <Feather name="arrow-right" size={12} color={colors.action} />
+            style={({ pressed }) => [s.seeAllPill, { opacity: pressed ? 0.75 : 1 }]}>
+            <Text style={[s.seeAllText, { color: colors.marketplaceBlue }]}>See all</Text>
           </Pressable>
         </View>
         {visibleAgents.length > 0 ? (
@@ -2106,8 +2016,8 @@ export default function HomeScreen() {
           </View>
         ) : (
           <View style={{ alignItems: 'center', paddingHorizontal: 20, paddingVertical: 24 }}>
-            <Text style={{ color: colors.mutedForeground, fontSize: 14, textAlign: 'center' }}>
-              No Agents are available right now.
+            <Text style={{ color: colors.marketplaceMuted, fontSize: 13, textAlign: 'center' }}>
+              No verified agents are available right now.
             </Text>
           </View>
         )}
@@ -2116,64 +2026,104 @@ export default function HomeScreen() {
       {/* ─── TOOLS & CALCULATORS ─────────────────────────────────────────── */}
       <AnimatedReveal delay={290}>
         <View style={s.toolsSectionRow}>
-          <View>
-            <Text style={[s.agentEyebrow, { color: colors.action }]}>OG LANDMARK</Text>
-            <Text style={[s.agentTitle, { color: colors.foreground }]}>{homeSections.toolsTitle || 'Explore Tools'}</Text>
+          <View style={s.agentTitleLine}>
+            <View style={[s.sectionAccent, { backgroundColor: colors.marketplaceGold }]} />
+            <Text style={[s.agentTitle, { color: colors.marketplaceNavy }]}>{homeSections.toolsTitle || 'Explore tools'}</Text>
           </View>
           <Pressable onPress={() => router.push('/tools' as any)}
-            style={({ pressed }) => [s.seeAllPill, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.8 : 1 }]}>
-            <Text style={[s.seeAllText, { color: colors.action }]}>Open All</Text>
-            <Feather name="arrow-right" size={12} color={colors.action} />
+            style={({ pressed }) => [s.seeAllPill, { opacity: pressed ? 0.75 : 1 }]}>
+            <Text style={[s.seeAllText, { color: colors.marketplaceBlue }]}>All tools</Text>
           </Pressable>
         </View>
-        {/* 4-tile compact utility grid — each deep-links to the right section */}
-        <View style={s.toolsGrid}>
+        <View style={s.toolsGrid} testID="home-tools-grid">
           {([
-            { icon: 'maximize-2'  as const, label: 'Area\nConverter',   sub: 'Marla · Kanal · Sq.ft', toolKey: 'area'  },
-            { icon: 'trending-up' as const, label: 'Price\nEstimator',  sub: '6 cities · 5 types',    toolKey: 'price' },
-            { icon: 'percent'     as const, label: 'ROI\nCalculator',   sub: 'Yield & returns',        toolKey: 'roi'   },
-            { icon: 'feather'     as const, label: 'Agri\nLand Tools',  sub: '8 farming terms',        toolKey: 'agri'  },
-            { icon: 'grid'        as const, label: 'Land\nCalculator',  sub: 'Area, price & ROI',      toolKey: 'calc'  },
+            { icon: 'map-pin' as const, label: 'Search properties', sub: 'Browse live listings', kind: 'explore' },
+            { icon: 'trending-up' as const, label: 'Price estimator', sub: 'Estimate from your own details', kind: 'tool', toolKey: 'price' },
+            { icon: 'maximize-2' as const, label: 'Area converter', sub: 'Marla, Kanal, sq ft and more', kind: 'tool', toolKey: 'area' },
+            { icon: 'percent' as const, label: 'ROI calculator', sub: 'Model costs and returns', kind: 'tool', toolKey: 'roi' },
+            { icon: 'grid' as const, label: 'Land calculator', sub: 'Area, price and ROI', kind: 'tool', toolKey: 'land' },
+            { icon: 'bookmark' as const, label: 'Saved searches', sub: 'Open your saved filters', kind: 'profile' },
           ]).map((tool) => (
-            <Pressable key={tool.label}
-              onPress={() =>
-                tool.toolKey === 'calc'
-                  ? router.push('/(tabs)/calculator' as any)
-                  : router.push({ pathname: '/tools', params: { tool: tool.toolKey } } as any)
-              }
-              style={({ pressed }) => [s.toolTile, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.85 : 1 }]}>
-              <NavyGradientSurface style={[s.toolTileIcon, { backgroundColor: colors.action + '14' }]}>
-                <Feather name={tool.icon} size={18} color={colors.action} />
-              </NavyGradientSurface>
-              <Text style={[s.toolTileLabel, { color: colors.foreground }]}>{tool.label}</Text>
-              <Text style={[s.toolTileSub, { color: colors.mutedForeground }]}>{tool.sub}</Text>
+            <Pressable
+              key={tool.label}
+              testID={`home-tool-${tool.label.toLowerCase().replaceAll(' ', '-')}`}
+              onPress={() => {
+                if (tool.kind === 'explore') router.push('/explore' as any);
+                else if (tool.kind === 'profile') router.push('/(tabs)/profile' as any);
+                else router.push({ pathname: '/tools', params: { tool: tool.toolKey } } as any);
+              }}
+              style={({ pressed }) => [
+                s.toolTile,
+                { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy, opacity: pressed ? 0.82 : 1 },
+              ]}
+            >
+              <View style={[s.toolTileIcon, { backgroundColor: colors.marketplaceGold, shadowColor: colors.marketplaceNavy }]}>
+                <Feather name={tool.icon} size={19} color={colors.marketplaceNavy} />
+              </View>
+              <Text style={[s.toolTileLabel, { color: colors.marketplaceNavy }]} numberOfLines={2}>{tool.label}</Text>
+              <Text style={[s.toolTileSub, { color: colors.marketplaceMuted }]} numberOfLines={2}>{tool.sub}</Text>
             </Pressable>
           ))}
         </View>
       </AnimatedReveal>
 
-      {/* ─── OG LANDMARK PROMISE ──────────────────────────────────────────── */}
-      <PromiseSection onExplore={() => router.push('/explore')} />
-
-      {/* ─── SMART POST-AN-AD CTA ─────────────────────────────────────────── */}
       <AnimatedReveal delay={310}>
-        <View style={[s.ctaCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <NavyGradientSurface style={[s.ctaIcon, { backgroundColor: colors.action + '15' }]}>
-            <Feather name={role === 'developer' ? 'layers' : role === 'agent' ? 'briefcase' : 'home'} size={22} color={colors.action} />
-          </NavyGradientSurface>
-          <Text style={[s.ctaEyebrow, { color: colors.primary }]}>{ctaContent.eyebrow}</Text>
-          <Text style={[s.ctaTitle, { color: colors.foreground }]}>{ctaContent.title}</Text>
-          <Text style={[s.ctaDesc, { color: colors.mutedForeground }]}>{ctaContent.desc}</Text>
-          <View style={s.ctaBtns}>
-            <NavyGradientPressable onPress={() => router.push(ctaContent.btn1Route as any)} style={({ pressed }) => [s.ctaBtn1, { ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.82 : 1 }]}>
-              <Text style={[s.ctaBtn1Text, { color: colors.primaryActionForeground }]}>{ctaContent.btn1}</Text>
-              <Feather name="arrow-up-right" size={15} color={colors.primaryActionForeground} />
-            </NavyGradientPressable>
-            {ctaContent.btn2Route !== '/(auth)/login' && (
-              <Pressable onPress={() => router.push(ctaContent.btn2Route as any)} style={({ pressed }) => [s.ctaBtn2, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.82 : 1 }]}>
-                <Text style={[s.ctaBtn2Text, { color: colors.foreground }]}>{ctaContent.btn2}</Text>
-              </Pressable>
-            )}
+        <View style={s.homeCtaStack}>
+          <View style={[s.homeValueCard, { shadowColor: colors.marketplaceNavy, borderColor: colors.marketplaceGold }]} testID="home-valuation-card">
+            <LinearGradient
+              colors={[colors.marketplaceBlue, colors.marketplaceNavy]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={StyleSheet.absoluteFill}
+            />
+            <View style={[s.homeValueGlow, { backgroundColor: `${colors.marketplaceGold}35` }]} />
+            <Text style={[s.homeCtaTitle, { color: colors.marketplaceSurface }]}>What is your property worth?</Text>
+            <Text style={[s.homeCtaDescription, { color: colors.marketplaceSurface }]}>Get an indicative estimate from your property area and price details.</Text>
+            <Pressable
+              onPress={() => router.push({ pathname: '/tools', params: { tool: 'price' } } as any)}
+              accessibilityRole="button"
+              testID="home-valuation-action"
+              style={({ pressed }) => [s.homeValueButton, { backgroundColor: colors.marketplaceSurface, opacity: pressed ? 0.82 : 1 }]}
+            >
+              <Text style={[s.homeValueButtonText, { color: colors.marketplaceNavy }]}>Get free valuation</Text>
+              <Feather name="arrow-right" size={15} color={colors.marketplaceNavy} />
+            </Pressable>
+          </View>
+
+          <View style={[s.homeBudgetCard, { shadowColor: colors.marketplaceNavy }]} testID="home-budget-card">
+            <LinearGradient
+              colors={[colors.marketplaceBlue, colors.marketplaceNavy]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={StyleSheet.absoluteFill}
+            />
+            <View style={s.homeBudgetCopy}>
+              <Text style={[s.homeCtaTitle, { color: colors.marketplaceSurface }]}>Plan your installments</Text>
+              <Text style={[s.homeCtaDescription, { color: colors.marketplaceSurface }]}>Review payment plans published on live developer projects.</Text>
+            </View>
+            <Pressable
+              onPress={() => installmentProject
+                ? router.push(`/project/${installmentProject.id}` as any)
+                : router.push({ pathname: '/explore', params: { category: 'Projects' } } as any)}
+              accessibilityRole="button"
+              testID="home-budget-action"
+              style={({ pressed }) => [s.homeBudgetButton, { backgroundColor: colors.marketplaceGold, opacity: pressed ? 0.82 : 1 }]}
+            >
+              <Text style={[s.homeBudgetButtonText, { color: colors.marketplaceGoldForeground }]}>View plans</Text>
+            </Pressable>
+          </View>
+
+          <View style={[s.homeLiveStats, { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy }]} testID="home-live-stats">
+            {[
+              { value: apiLoading ? '—' : allProps.length.toLocaleString(), label: 'Listings' },
+              { value: managedAgentsLoading ? '—' : visibleAgents.length.toLocaleString(), label: 'Verified agents' },
+              { value: apiLoading ? '—' : cityCount.toLocaleString(), label: 'Cities' },
+            ].map((stat) => (
+              <View key={stat.label} style={s.homeLiveStat}>
+                <Text style={[s.homeLiveStatValue, { color: colors.marketplaceNavy }]}>{stat.value}</Text>
+                <Text style={[s.homeLiveStatLabel, { color: colors.marketplaceMuted }]}>{stat.label}</Text>
+              </View>
+            ))}
           </View>
         </View>
       </AnimatedReveal>
@@ -2189,7 +2139,7 @@ export default function HomeScreen() {
 const s = StyleSheet.create({
   screen: { flex: 1 },
 
-  homeBackgroundGlow: { position: 'absolute', top: 0, left: 0, right: 0, height: 430 },
+  homeBackgroundGlow: { position: 'absolute', top: 0, left: 0, right: 0, height: 560 },
   homeDiscoveryTop: { paddingBottom: 0 },
   homeDiscoveryContent: { paddingHorizontal: 20 },
   homeGreetingRow: { minHeight: 46, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', position: 'relative', marginBottom: 8 },
@@ -2209,7 +2159,7 @@ const s = StyleSheet.create({
   homeFilterButton: { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   homeNearbyAction: { minHeight: 28, alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 10, marginBottom: 2, paddingRight: 6 },
   homeNearbyText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  homeHeroWrap: { marginTop: 14, marginBottom: 10 },
+  homeHeroWrap: { marginTop: 12, marginBottom: 8 },
   homeBannerLoading: { height: 210, borderRadius: 26, borderWidth: 1, padding: 18, justifyContent: 'flex-end', gap: 8, overflow: 'hidden' },
   homeBannerSkeleton: { height: 22, width: '72%', borderRadius: 6 },
   homeBannerSkeletonShort: { height: 12, width: '48%', borderRadius: 5 },
@@ -2217,15 +2167,15 @@ const s = StyleSheet.create({
   homeCategoryScroll: { marginHorizontal: -20 },
   homeCategoryRow: { gap: 10, paddingHorizontal: 20, paddingTop: 0, paddingBottom: 2 },
   homeCategoryChip: { minHeight: 42, borderWidth: 1, borderRadius: 16, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  homeCategoryChipSelected: { borderWidth: 0, shadowColor: '#001F3F', shadowOpacity: 0.2, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 3 },
+  homeCategoryChipSelected: { borderWidth: 0, shadowOpacity: 0.2, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 3 },
   homeCategoryGradient: { borderRadius: 16 },
   homeCategoryLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 13.5 },
 
   // Section headers
-  sectionHeader:    { paddingHorizontal: 18, paddingTop: 24, paddingBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  sectionHeader:    { paddingHorizontal: 18, paddingTop: 18, paddingBottom: 10, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   sectionHeaderContent: { flex: 1, minWidth: 0, paddingRight: 12, flexDirection: 'row', alignItems: 'center', gap: 9 },
   sectionAccent:    { width: 4, height: 19, borderRadius: 4, flexShrink: 0 },
-  sectionTitle:     { fontFamily: 'Inter_700Bold', fontSize: 19, flexShrink: 1 },
+  sectionTitle:     { fontFamily: 'Inter_700Bold', fontSize: 18, flexShrink: 1 },
   viewAllBtn:       { minHeight: 30, flexDirection: 'row', alignItems: 'center', gap: 4, paddingLeft: 8 },
   viewAllText:      { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   hRow:             { paddingHorizontal: 18, paddingBottom: 4 },
@@ -2233,43 +2183,42 @@ const s = StyleSheet.create({
   agentTrack:       { flexDirection: 'row', paddingLeft: 18, paddingBottom: 4 },
 
   // Recommended property rows
-  recommendedList:  { marginHorizontal: 18, gap: 12, paddingBottom: 4 },
+  recommendedList:  { marginHorizontal: 18, gap: 9, paddingBottom: 4 },
   recommendedEmpty: { marginHorizontal: 18, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: 10 },
   recommendedEmptyText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19 },
 
-  // Agricultural & Commercial section
-  acHeader:         { marginHorizontal: 18, marginTop: 36, marginBottom: 16, borderWidth: 1, borderRadius: 20, overflow: 'hidden', flexDirection: 'row' },
-  acTab:            { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, padding: 16, borderRightWidth: 0.5 },
-  acTabIcon:        { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  acTabEyebrow:     { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1.5, marginBottom: 2 },
-  acTabTitle:       { fontFamily: 'Inter_700Bold', fontSize: 13 },
-
   // Agents section header
-  agentSectionRow:  { paddingHorizontal: 18, paddingTop: 36, paddingBottom: 14, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  agentEyebrow:     { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.8, marginBottom: 5 },
-  agentTitle:       { fontFamily: 'Inter_700Bold', fontSize: 22 },
-  seeAllPill:       { flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1, borderRadius: 20, paddingHorizontal: 13, paddingVertical: 8 },
+  agentSectionRow:  { paddingHorizontal: 18, paddingTop: 20, paddingBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  agentHeading:     { flex: 1, minWidth: 0, paddingRight: 10 },
+  agentTitleLine:   { flexDirection: 'row', alignItems: 'center', gap: 9 },
+  agentTitle:       { fontFamily: 'Inter_700Bold', fontSize: 18, flexShrink: 1 },
+  agentSubtitle:    { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 5, marginLeft: 13 },
+  seeAllPill:       { minHeight: 30, alignItems: 'center', justifyContent: 'center', paddingLeft: 8 },
   seeAllText:       { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
 
   // Tools utility section
-  toolsSectionRow:  { paddingHorizontal: 18, paddingTop: 36, paddingBottom: 14, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  toolsGrid:        { marginHorizontal: 18, marginBottom: 6, flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  toolTile:         { width: '47.5%', borderRadius: 18, padding: 16, gap: 8 },
-  toolTileIcon:     { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  toolsSectionRow:  { paddingHorizontal: 18, paddingTop: 22, paddingBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  toolsGrid:        { marginHorizontal: 18, marginBottom: 4, flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  toolTile:         { width: '48%', minHeight: 142, borderRadius: 20, padding: 13, gap: 8, shadowOpacity: 0.09, shadowRadius: 13, shadowOffset: { width: 0, height: 7 }, elevation: 3 },
+  toolTileIcon:     { width: 44, height: 44, borderRadius: 13, alignItems: 'center', justifyContent: 'center', shadowOpacity: 0.12, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
   toolTileLabel:    { fontFamily: 'Inter_700Bold', fontSize: 13, lineHeight: 17 },
-  toolTileSub:      { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 13 },
+  toolTileSub:      { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14 },
 
-  // Smart CTA
-  ctaCard:          { marginHorizontal: 18, marginTop: 36, borderRadius: 24, padding: 24 },
-  ctaIcon:          { width: 52, height: 52, borderRadius: 17, alignItems: 'center', justifyContent: 'center', marginBottom: 18 },
-  ctaEyebrow:       { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.8, marginBottom: 6 },
-  ctaTitle:         { fontFamily: 'Inter_700Bold', fontSize: 26, lineHeight: 31, marginBottom: 10 },
-  ctaDesc:          { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 21, marginBottom: 22 },
-  ctaBtns:          { flexDirection: 'row', gap: 12 },
-  ctaBtn1:          { flex: 1, minHeight: 36, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 14, paddingVertical: 6 },
-  ctaBtn1Text:      { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
-  ctaBtn2:          { flex: 1, minHeight: 36, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 14, paddingVertical: 6 },
-  ctaBtn2Text:      { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
+  homeCtaStack:     { marginHorizontal: 18, marginTop: 18, gap: 14 },
+  homeValueCard:    { minHeight: 164, borderRadius: 22, borderWidth: 1, overflow: 'hidden', padding: 18, justifyContent: 'center', gap: 8, shadowOpacity: 0.16, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 4 },
+  homeValueGlow:    { position: 'absolute', width: 150, height: 150, borderRadius: 75, top: -42, right: -28 },
+  homeCtaTitle:     { fontFamily: 'Inter_700Bold', fontSize: 18, lineHeight: 23 },
+  homeCtaDescription:{ maxWidth: 260, fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17 },
+  homeValueButton:  { minHeight: 40, alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 13, paddingHorizontal: 15, marginTop: 4 },
+  homeValueButtonText:{ fontFamily: 'Inter_700Bold', fontSize: 12 },
+  homeBudgetCard:   { minHeight: 112, borderRadius: 22, overflow: 'hidden', padding: 17, flexDirection: 'row', alignItems: 'center', gap: 10, shadowOpacity: 0.14, shadowRadius: 15, shadowOffset: { width: 0, height: 7 }, elevation: 4 },
+  homeBudgetCopy:   { flex: 1, gap: 5 },
+  homeBudgetButton: { minHeight: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14 },
+  homeBudgetButtonText:{ fontFamily: 'Inter_700Bold', fontSize: 12 },
+  homeLiveStats:    { minHeight: 90, marginTop: 2, borderRadius: 20, paddingVertical: 15, flexDirection: 'row', alignItems: 'center', shadowOpacity: 0.1, shadowRadius: 14, shadowOffset: { width: 0, height: 7 }, elevation: 3 },
+  homeLiveStat:     { flex: 1, alignItems: 'center', gap: 3 },
+  homeLiveStatValue:{ fontFamily: 'Inter_700Bold', fontSize: 21 },
+  homeLiveStatLabel:{ fontFamily: 'Inter_400Regular', fontSize: 10, textAlign: 'center' },
 
   // Drawer styles (unchanged)
   drawerRoot:         { flex: 1, flexDirection: 'row' },

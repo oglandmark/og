@@ -263,10 +263,17 @@ test('mobile UI source uses only approved canvas, card, splash, and brand colors
     '0047AB',
     'F2B84B',
     '5D6F87',
+    '65788F',
     'F4F7FB',
+    'F3F5F9',
+    'F7F9FC',
     'FFFFFF',
     'F1F5FB',
     'E3EBF6',
+    'E3EDFA',
+    'E5ECF4',
+    'E8EEF6',
+    'E9F0F9',
     'DBE6F4',
     'CFE2FA',
     'E8F0FB',
@@ -343,7 +350,7 @@ test('property card Call action uses an accessible navy treatment', () => {
     'utf8',
   );
   assert.match(propertyCardSource, /ctaStyles\.callBtn[\s\S]*?glassControlStyle\(colors,\s*'action'\)/);
-  assert.match(propertyCardSource, /ctaStyles\.callTxt,\s*\{\s*color:\s*colors\.actionForeground\s*\}/);
+  assert.match(propertyCardSource, /ctaStyles\.callTxt,\s*homeCompact\s*&&\s*ctaStyles\.homeCompactText,\s*\{\s*color:\s*colors\.actionForeground\s*\}/);
   assert.match(propertyCardSource, /backgroundColor: colors\.actionGlassStrong/);
   assert.match(propertyCardSource, /backgroundColor: colors\.actionGlass,/);
 });

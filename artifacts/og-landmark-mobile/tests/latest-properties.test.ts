@@ -36,17 +36,21 @@ test('section titles can wrap instead of clipping beside the View all button', (
   assert.match(home, /numberOfLines=\{2\} style=\{\[s\.sectionTitle/);
 });
 
-test('Latest property cards place Video visit beside FEATURED over the photo', () => {
-  assert.match(home, /property=\{p\} videoVisitPlacement="featured-row"/);
+test('Latest cards use a compact PropertyCard and retain Video visit behavior', () => {
+  assert.match(home, /<PropertyCard[\s\S]*?property=\{p\}[\s\S]*?homeCompact[\s\S]*?videoVisitPlacement="featured-row"/);
   assert.match(propertyCard, /styles\.featuredActionsOverlay/);
   assert.match(propertyCard, /styles\.videoTourButtonInFeaturedRow/);
   assert.doesNotMatch(propertyCard, /videoVisitPlacement === 'featured-row' && \(property\.featured \|\| hasVideo\) && \(\s*<View style=\{\[styles\.featuredActionRow/);
   assert.match(propertyCard, /accessibilityLabel=\{`Play video visit for \$\{property\.title\}`\}/);
+  assert.match(propertyCard, /Linking\.openURL\(`sms:\$\{PUBLIC_CONTACT_PHONE\}`\)/);
+  assert.match(propertyCard, /Linking\.openURL\(`tel:\$\{PUBLIC_CONTACT_PHONE_E164\}`\)/);
+  assert.match(propertyCard, /publicWhatsAppUrl\(`I am interested in \$\{property\.title\}`\)/);
 });
 
 test('Home Latest cards hide gallery arrows and photo counts', () => {
-  assert.match(home, /property=\{p\} videoVisitPlacement="featured-row" showGalleryArrows=\{false\} showImageCounter=\{false\}/);
+  assert.match(home, /homeCompact[\s\S]*?showGalleryArrows=\{false\}[\s\S]*?showImageCounter=\{false\}[\s\S]*?videoVisitPlacement="featured-row"/);
   assert.match(propertyCard, /images\.length > 1 && showGalleryArrows/);
   assert.match(propertyCard, /images\.length > 1 && showImageCounter/);
   assert.match(propertyCard, /onPanResponderRelease/);
+  assert.match(propertyCard, /homeCompactCard: \{ width: 174/);
 });

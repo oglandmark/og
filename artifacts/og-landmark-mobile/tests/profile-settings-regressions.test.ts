@@ -199,7 +199,8 @@ test('settings home is reachable and retains public, account, notification and d
 test('signed-in Profile follows the account reference with live completion, activity and account controls', () => {
   const profile = read('app/(tabs)/profile.tsx');
 
-  assert.match(profile, /<BrandMark compact animateOnWeb focused=\{profileFocused\} \/>/);
+  assert.match(profile, /<BrandMark animateOnWeb focused=\{profileFocused\} \/>/);
+  assert.match(profile, /Your property account, in one place/);
   assert.match(profile, /<NotificationBell compact \/>/);
   assert.match(profile, /name="sliders"/);
   assert.match(profile, /testID="profile-avatar-edit"[\s\S]*?router\.push\('\/settings\/account' as any\)/);
@@ -212,19 +213,17 @@ test('signed-in Profile follows the account reference with live completion, acti
   const buyerActivity = profile.match(/\{\/\* Activity stats strip \*\/\}([\s\S]*?)\{\/\* Quick access tiles \*\/\}/)?.[1] ?? '';
   assert.equal((buyerActivity.match(/<Stat /g) ?? []).length, 4);
   assert.match(buyerActivity, /icon="heart"/);
-  assert.match(buyerActivity, /icon="message-circle"/);
+  assert.match(buyerActivity, /icon="message-square"/);
   assert.match(buyerActivity, /icon="calendar"/);
   assert.match(buyerActivity, /icon="eye"/);
   const buyerQuickAccess = profile.match(/\{\/\* Quick access tiles \*\/\}([\s\S]*?)\{\/\* Shortcuts \*\/\}/)?.[1] ?? '';
   assert.equal((buyerQuickAccess.match(/<ActivityTile /g) ?? []).length, 3);
-  assert.match(profile, /badge=\{String\(savedIds\.length\)\}/);
-  assert.match(profile, /menuGroup:\s+\{[^}]*borderRadius:\s*18/);
+  assert.match(profile, /badge=\{savedIds\.length > 0 \? String\(savedIds\.length\) : undefined\}/);
+  assert.match(profile, /menuGroup:\s+\{[^}]*borderRadius:\s*24/);
 
   assert.match(profile, /testID="profile-menu-language"/);
   assert.match(profile, /testID="profile-language-en"[\s\S]*?setLang\('en'\)/);
   assert.match(profile, /testID="profile-language-ur"[\s\S]*?setLang\('ur'\)/);
-  assert.match(profile, /testID="profile-account-notifications"/);
-  assert.match(profile, /<NotificationSettingsPanel/);
   assert.match(profile, /testID="profile-logout"[\s\S]*?handleLogout/);
   assert.match(profile, /const handleLogout = async \(\) => \{\s*await logout\(\);\s*router\.replace\('\/\(auth\)\/login'\);/);
   assert.match(profile, /testID="profile-version"[^>]*>OG Landmark v1\.0/);

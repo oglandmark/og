@@ -624,20 +624,26 @@ const mv = StyleSheet.create({
 
 // ── Stat ────────────────────────────────────────────────────────────────────────
 
-function Stat({ v, l, icon, onPress, colors }: { v: string; l: string; icon: keyof typeof Feather.glyphMap; onPress?: () => void; colors: ReturnType<typeof useColors> }) {
-  if (!onPress) return (
-    <View style={styles.stat}>
-      <Feather name={icon} size={15} color={colors.marketplaceBlue} />
-      <Text style={[styles.statValue, { color: colors.foreground }]}>{v}</Text>
-      <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>{l}</Text>
-    </View>
+function Stat({
+  v, l, icon, highlighted, onPress, colors,
+}: {
+  v: string; l: string; icon: keyof typeof Feather.glyphMap;
+  highlighted?: boolean; onPress?: () => void; colors: ReturnType<typeof useColors>;
+}) {
+  const iconBg = highlighted ? colors.marketplaceGold : colors.marketplaceLightBlue;
+  const content = (
+    <>
+      <View style={[styles.statIconWrap, { backgroundColor: iconBg }]}>
+        <Feather name={icon} size={17} color={colors.marketplaceNavy} />
+      </View>
+      <Text style={[styles.statValue, { color: colors.marketplaceNavy }]}>{v}</Text>
+      <Text style={[styles.statLabel, { color: colors.marketplaceMuted }]}>{l}</Text>
+    </>
   );
+  if (!onPress) return <View style={styles.stat}>{content}</View>;
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [styles.stat, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.76 : 1 }]}>
-      <Feather name={icon} size={15} color={colors.marketplaceBlue} />
-      <Text style={[styles.statValue, { color: colors.foreground }]}>{v}</Text>
-      <Text style={[styles.statLabel, { color: colors.mutedForeground }]}>{l}</Text>
-      <Feather name="chevron-up" size={10} color={colors.action} style={{ marginTop: 2 }} />
+    <Pressable onPress={onPress} style={({ pressed }) => [styles.stat, { opacity: pressed ? 0.76 : 1 }]}>
+      {content}
     </Pressable>
   );
 }
@@ -645,74 +651,115 @@ function Stat({ v, l, icon, onPress, colors }: { v: string; l: string; icon: key
 // ── Activity Tile (logged-in quick access) ─────────────────────────────────────
 
 function ActivityTile({
-  icon, label, value, caption, onPress, colors, accentColor,
+  icon, label, value, caption, onPress, colors,
 }: {
   icon: keyof typeof Feather.glyphMap; label: string;
   value: string; caption?: string;
   onPress: () => void;
   colors: ReturnType<typeof useColors>; accentColor?: string;
 }) {
-  const col = accentColor ?? colors.action;
   return (
     <Pressable onPress={onPress}
-      style={({ pressed }) => [at.tile, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.87 : 1 }]}>
-      <View style={[at.iconWrap, { backgroundColor: col + '14' }]}>
-        <Feather name={icon} size={19} color={col} />
-      </View>
-      <Text style={[at.value, { color: colors.foreground }]}>{value}</Text>
-      {caption ? <Text style={[at.caption, { color: col }]}>{caption}</Text> : null}
-      <Text style={[at.label, { color: colors.mutedForeground }]}>{label}</Text>
-      <Feather name="chevron-right" size={11} color={col} style={at.arrow} />
+      style={({ pressed }) => [
+        at.tile,
+        {
+          backgroundColor: colors.marketplaceSurface,
+          borderColor: colors.marketplaceBorder,
+          opacity: pressed ? 0.85 : 1,
+        },
+      ]}>
+      <Feather name="chevron-right" size={13} color={colors.marketplaceMuted} style={at.arrow} />
+      <LinearGradient
+        colors={[colors.marketplaceBlue, colors.marketplaceNavy]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={at.iconWrap}
+      >
+        <Feather name={icon} size={20} color={colors.marketplaceSurface} />
+      </LinearGradient>
+      <Text style={[at.value, { color: colors.marketplaceNavy }]}>{value}</Text>
+      {caption ? <Text style={[at.caption, { color: colors.marketplaceBlue }]}>{caption}</Text> : null}
+      <Text style={[at.label, { color: colors.marketplaceMuted }]}>{label}</Text>
     </Pressable>
   );
 }
 const at = StyleSheet.create({
-  tile:     { flex: 1, minWidth: 90, borderRadius: 18, padding: 14, alignItems: 'center', gap: 2, overflow: 'hidden' },
-  iconWrap: { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
-  value:    { fontFamily: 'Inter_700Bold', fontSize: 22, letterSpacing: -0.4 },
-  caption:  { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 0.9 },
-  label:    { fontFamily: 'Inter_400Regular', fontSize: 10, textAlign: 'center', lineHeight: 13 },
-  arrow:    { position: 'absolute', top: 12, right: 12 },
+  tile: {
+    flex: 1,
+    minWidth: 96,
+    borderRadius: 22,
+    borderWidth: 1,
+    paddingVertical: 16,
+    paddingHorizontal: 10,
+    alignItems: 'center',
+    overflow: 'hidden',
+    shadowColor: brandColors.light.marketplaceNavy,
+    shadowOpacity: 0.07,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 5 },
+    elevation: 3,
+  },
+  iconWrap: {
+    width: 46,
+    height: 46,
+    borderRadius: 15,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 10,
+    shadowColor: brandColors.light.marketplaceNavy,
+    shadowOpacity: 0.16,
+    shadowRadius: 7,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 4,
+  },
+  value:    { fontFamily: 'Inter_700Bold', fontSize: 22, letterSpacing: -0.4, lineHeight: 26 },
+  caption:  { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 0.8, marginTop: 2 },
+  label:    { fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', lineHeight: 16, marginTop: 3 },
+  arrow:    { position: 'absolute', top: 12, right: 11 },
 });
 
 // ── Row link (shortcut / setting row) ─────────────────────────────────────────
 
 function RowLink({
-  icon, label, sublabel, badge, onPress, colors, iconColor, destructive, testID,
+  icon, label, sublabel, badge, onPress, colors, iconColor, destructive, testID, isLast,
 }: {
   icon: keyof typeof Feather.glyphMap; label: string; sublabel?: string;
   badge?: string; onPress?: () => void;
   colors: ReturnType<typeof useColors>;
-  iconColor?: string; destructive?: boolean; testID?: string;
+  iconColor?: string; destructive?: boolean; testID?: string; isLast?: boolean;
 }) {
-  const col = destructive ? colors.marketplaceNavy : iconColor ?? colors.marketplaceBlue;
+  const col = destructive ? colors.authGoogleBrand : iconColor ?? colors.marketplaceNavy;
   return (
-    <NavyGradientPressable onPress={onPress} testID={testID}
-      style={({ pressed }) => [rl.row, { ...glassControlStyle(colors, destructive ? 'destructive' : 'secondary'), borderBottomColor: colors.marketplaceBorder, opacity: pressed ? 0.83 : 1 }]}>
-      <View style={[rl.iconBox, { backgroundColor: col + '14' }]}>
-        <Feather name={icon} size={17} color={col} />
+    <Pressable onPress={onPress} testID={testID}
+      style={({ pressed }) => [
+        rl.row,
+        !isLast && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.marketplaceBorder },
+        { opacity: pressed ? 0.78 : 1 },
+      ]}>
+      <View style={[rl.iconBox, { backgroundColor: colors.marketplaceLightBlue }]}>
+        <Feather name={icon} size={18} color={col} />
       </View>
       <View style={rl.copy}>
-        <Text style={[rl.label, { color: destructive ? col : colors.foreground }]}>{label}</Text>
-        {sublabel ? <Text style={[rl.sub, { color: colors.mutedForeground }]}>{sublabel}</Text> : null}
+        <Text style={[rl.label, { color: destructive ? col : colors.marketplaceNavy }]}>{label}</Text>
+        {sublabel ? <Text style={[rl.sub, { color: colors.marketplaceMuted }]}>{sublabel}</Text> : null}
       </View>
       {badge ? (
-        <View style={[rl.badge, { backgroundColor: col + '18' }]}>
-          <Text style={[rl.badgeText, { color: col }]}>{badge}</Text>
+        <View style={[rl.badge, { backgroundColor: colors.marketplaceGold }]}>
+          <Text style={[rl.badgeText, { color: colors.marketplaceNavy }]}>{badge}</Text>
         </View>
       ) : null}
-      {!destructive && <Feather name="chevron-right" size={15} color={colors.mutedForeground} />}
-    </NavyGradientPressable>
+      {!destructive && <Feather name="chevron-right" size={16} color={colors.marketplaceMuted} />}
+    </Pressable>
   );
 }
 const rl = StyleSheet.create({
-  row:       { flexDirection: 'row', alignItems: 'center', gap: 13, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 0, borderBottomWidth: StyleSheet.hairlineWidth },
-  iconBox:   { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  row:       { flexDirection: 'row', alignItems: 'center', gap: 13, paddingHorizontal: 16, paddingVertical: 14, minHeight: 68 },
+  iconBox:   { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   copy:      { flex: 1 },
-  label:     { fontFamily: 'Inter_500Medium', fontSize: 14 },
-  sub:       { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 1 },
-  badge:     { borderRadius: 8, paddingHorizontal: 9, paddingVertical: 4 },
-  badgeText: { fontFamily: 'Inter_700Bold', fontSize: 10 },
+  label:     { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 19 },
+  sub:       { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17, marginTop: 2 },
+  badge:     { minWidth: 28, height: 28, borderRadius: 9, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center' },
+  badgeText: { fontFamily: 'Inter_700Bold', fontSize: 12 },
 });
 
 function NotificationSettingsPanel({
@@ -821,18 +868,24 @@ function ProfileCompletionCard({
   ];
   const done  = steps.filter((s) => s.done).length;
   const pct   = Math.round((done / steps.length) * 100);
+  if (pct === 100) return null;
 
   return (
     <AnimatedReveal delay={110}>
       <View style={[pc.card, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
         {/* Header */}
         <View style={pc.header}>
-          <NavyGradientSurface style={[pc.headerIcon, { backgroundColor: colors.action + '15' }]}>
-            <Feather name="user-check" size={16} color={colors.action} />
-          </NavyGradientSurface>
+          <LinearGradient
+            colors={[colors.marketplaceBlue, colors.marketplaceNavy]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={pc.headerIcon}
+          >
+            <Feather name="user-check" size={19} color={colors.marketplaceSurface} />
+          </LinearGradient>
           <View style={{ flex: 1 }}>
-            <Text style={[pc.title, { color: colors.foreground }]}>{pct === 100 ? 'Profile complete' : 'Complete your profile'}</Text>
-            <Text style={[pc.sub, { color: colors.marketplaceMuted }]}>{done} of {steps.length} steps complete</Text>
+            <Text style={[pc.title, { color: colors.marketplaceNavy }]}>Complete your profile</Text>
+            <Text style={[pc.sub, { color: colors.marketplaceMuted }]}>{done} of {steps.length} steps done</Text>
           </View>
           <Text style={[pc.percent, { color: colors.marketplaceBlue }]}>{pct}%</Text>
         </View>
@@ -843,58 +896,97 @@ function ProfileCompletionCard({
           testID="profile-completion-progress"
           style={[pc.track, { backgroundColor: colors.marketplaceSegment }]}
         >
-          <View style={[pc.fill, { width: `${pct}%` as any, backgroundColor: colors.marketplaceBlue }]} />
+          <LinearGradient
+            colors={[colors.marketplaceBlue, colors.marketplaceGold]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+            style={[pc.fill, { width: `${pct}%` as any }]}
+          />
         </View>
         {/* Steps */}
         <View style={pc.steps}>
-          {steps.map((s) => (
-            <View key={s.label} style={pc.step}>
-              <Feather name={s.done ? 'check-circle' : 'circle'} size={14}
-                color={s.done ? colors.marketplaceBlue : colors.marketplaceMuted} />
-              <Text style={[pc.stepText, { color: s.done ? colors.marketplaceMuted : colors.foreground,
-                textDecorationLine: s.done ? 'line-through' : 'none' }]}>
-                {s.label}
-              </Text>
-              {!s.done && (
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={`Add ${s.label.toLowerCase()}`}
-                  testID={`profile-completion-add-${s.label.toLowerCase().replaceAll(' ', '-')}`}
-                  onPress={() => router.push('/settings/account' as any)}
-                  hitSlop={8}
-                  style={pc.addButton}
-                >
-                  <Text style={[pc.addText, { color: colors.marketplaceBlue }]}>Add</Text>
-                  <Feather name="arrow-up-right" size={13} color={colors.marketplaceBlue} />
-                </Pressable>
-              )}
-            </View>
-          ))}
+          {steps.map((s) =>
+            !s.done ? (
+              <Pressable
+                key={s.label}
+                accessibilityRole="button"
+                accessibilityLabel={`Add ${s.label.toLowerCase()}`}
+                testID={`profile-completion-add-${s.label.toLowerCase().replaceAll(' ', '-')}`}
+                onPress={() => router.push('/settings/account' as any)}
+                style={({ pressed }) => [
+                  pc.pendingStep,
+                  {
+                    backgroundColor: colors.muted,
+                    borderColor: `${colors.marketplaceGold}88`,
+                    opacity: pressed ? 0.84 : 1,
+                  },
+                ]}
+              >
+                <View style={[pc.pendingDot, { borderColor: colors.marketplaceGold }]} />
+                <Text style={[pc.pendingText, { color: colors.marketplaceNavy }]}>{s.label}</Text>
+                <View style={[pc.addPill, { backgroundColor: colors.marketplaceGold }]}>
+                  <Text style={[pc.addText, { color: colors.marketplaceNavy }]}>Add</Text>
+                </View>
+              </Pressable>
+            ) : (
+              <View key={s.label} style={pc.step}>
+                <View style={[pc.doneDot, { backgroundColor: colors.marketplaceNavy }]}>
+                  <Feather name="check" size={12} color={colors.marketplaceSurface} />
+                </View>
+                <Text style={[pc.stepText, { color: colors.marketplaceMuted, textDecorationLine: 'line-through' }]}>
+                  {s.label}
+                </Text>
+              </View>
+            ),
+          )}
         </View>
       </View>
     </AnimatedReveal>
   );
 }
 const pc = StyleSheet.create({
-  card:      { borderRadius: 19, borderWidth: 1, padding: 16, gap: 12, marginBottom: 4, shadowColor: '#001F3F', shadowOpacity: 0.05, shadowRadius: 9, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
-  header:    { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  headerIcon:{ width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
-  title:     { fontFamily: 'Inter_700Bold', fontSize: 14 },
-  sub:       { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 2 },
-  percent:   { fontFamily: 'Inter_700Bold', fontSize: 18, letterSpacing: -0.4 },
-  track:     { height: 7, borderRadius: 4, overflow: 'hidden' },
-  fill:      { height: 7, borderRadius: 4 },
-  steps:     { gap: 8 },
-  step:      { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  stepText:  { fontFamily: 'Inter_400Regular', fontSize: 12 },
-  addButton: { flexDirection: 'row', alignItems: 'center', gap: 3, marginLeft: 'auto', paddingVertical: 2 },
-  addText:   { fontFamily: 'Inter_700Bold', fontSize: 11 },
+  card: {
+    borderRadius: 24,
+    borderWidth: 1,
+    padding: 18,
+    gap: 14,
+    marginBottom: 4,
+    shadowColor: brandColors.light.marketplaceNavy,
+    shadowOpacity: 0.07,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 3,
+  },
+  header:      { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  headerIcon:  { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  title:       { fontFamily: 'Inter_700Bold', fontSize: 16, lineHeight: 20 },
+  sub:         { fontFamily: 'Inter_400Regular', fontSize: 12, marginTop: 2 },
+  percent:     { fontFamily: 'Inter_700Bold', fontSize: 18, letterSpacing: -0.3 },
+  track:       { height: 7, borderRadius: 4, overflow: 'hidden' },
+  fill:        { height: 7, borderRadius: 4 },
+  steps:       { gap: 10 },
+  pendingStep: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    borderRadius: 16,
+    borderWidth: 1,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  pendingDot:  { width: 22, height: 22, borderRadius: 11, borderWidth: 1.8 },
+  pendingText: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 14 },
+  addPill:     { borderRadius: 12, paddingHorizontal: 16, paddingVertical: 8 },
+  addText:     { fontFamily: 'Inter_700Bold', fontSize: 12 },
+  step:        { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 4, paddingVertical: 2 },
+  doneDot:     { width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  stepText:    { fontFamily: 'Inter_400Regular', fontSize: 13 },
 });
 
 // ── Section header ─────────────────────────────────────────────────────────────
 
 function SectionHeader({ title, colors }: { title: string; colors: ReturnType<typeof useColors> }) {
-  return <Text style={[styles.sectionTitle, { color: colors.foreground }]}>{title}</Text>;
+  return <Text style={[styles.sectionTitle, { color: colors.marketplaceNavy }]}>{title}</Text>;
 }
 
 type ProfileInfo = { eyebrow: string; title: string; body: string };
@@ -1480,14 +1572,25 @@ export default function ProfileScreen() {
       onScroll={onScroll}
       scrollEventThrottle={16}
     >
+      <LinearGradient
+        colors={[colors.marketplaceGlow, colors.marketplaceCanvas]}
+        style={styles.topAtmosphere}
+        pointerEvents="none"
+      />
+
       {/* ── Header ─────────────────────────────────────────────────────── */}
       <AnimatedReveal>
         <View style={styles.header}>
-          <View>
-            <BrandMark compact animateOnWeb focused={profileFocused} />
+          <View style={styles.headerBrand}>
+            <BrandMark animateOnWeb focused={profileFocused} />
+            <Text style={[styles.profileSubtitle, { color: colors.marketplaceMuted }]}>
+              {profileContent?.subtitle || 'Your property account, in one place'}
+            </Text>
           </View>
           <View style={styles.headerActions}>
-            <NotificationBell compact />
+            <View style={[styles.iconButton, { backgroundColor: colors.marketplaceSurface }]}>
+              <NotificationBell compact />
+            </View>
             <Pressable testID="profile-settings" accessibilityLabel="Settings" onPress={() => router.push('/settings' as any)}
               style={({ pressed }) => [styles.iconButton, { backgroundColor: colors.marketplaceSurface, opacity: pressed ? 0.76 : 1 }]}>
               <Feather name="sliders" size={18} color={colors.marketplaceNavy} />
@@ -1498,13 +1601,20 @@ export default function ProfileScreen() {
 
       {/* ── Profile card ───────────────────────────────────────────────── */}
       <AnimatedReveal delay={50}>
-        <NavyGradientSurface style={[styles.profileCard, { backgroundColor: colors.marketplaceNavy, borderColor: `${colors.marketplaceGold}88` }]}>
+        <LinearGradient
+          colors={[colors.marketplaceBlue, colors.splashGradientMid, colors.splashGradientBottom]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[styles.profileCard, { borderColor: `${colors.marketplaceGold}66` }]}
+        >
+          <View style={styles.cardGlowOuter} pointerEvents="none" />
+          <View style={styles.cardGlowInner} pointerEvents="none" />
           <View style={styles.profileIdentity}>
             <View style={styles.avatarWrap}>
               <View style={styles.avatar}>
-              {photoUri
-                ? <Image source={{ uri: photoUri }} style={styles.avatarPhoto} />
-                : <Text style={styles.avatarText}>{initials}</Text>}
+                {photoUri
+                  ? <Image source={{ uri: photoUri }} style={styles.avatarPhoto} />
+                  : <Text style={styles.avatarText}>{initials}</Text>}
               </View>
               <Pressable
                 testID="profile-avatar-edit"
@@ -1542,7 +1652,7 @@ export default function ProfileScreen() {
             <Pressable testID="profile-edit-account" accessibilityRole="button" accessibilityLabel="Edit profile"
               onPress={() => router.push('/settings/account' as any)}
               style={({ pressed }) => [styles.editBtn, { backgroundColor: colors.marketplaceGold, opacity: pressed ? 0.78 : 1 }]}>
-              <Feather name="edit-2" size={14} color={colors.marketplaceNavy} />
+              <Feather name="edit-2" size={15} color={colors.marketplaceNavy} />
               <Text style={[styles.editBtnText, { color: colors.marketplaceNavy }]}>Edit</Text>
             </Pressable>
           </View>
@@ -1550,25 +1660,25 @@ export default function ProfileScreen() {
             <View style={styles.profileDetails}>
               {userEmail ? (
                 <View style={styles.profileDetail}>
-                  <Feather name="mail" size={13} color={colors.marketplaceGold} />
+                  <Feather name="mail" size={14} color={colors.marketplaceGold} />
                   <Text style={styles.profileDetailText} numberOfLines={1}>{userEmail}</Text>
                 </View>
               ) : null}
               {userPhone ? (
                 <View style={styles.profileDetail}>
-                  <Feather name="phone" size={13} color={colors.marketplaceGold} />
+                  <Feather name="phone" size={14} color={colors.marketplaceGold} />
                   <Text style={styles.profileDetailText} numberOfLines={1}>{userPhone}</Text>
                 </View>
               ) : null}
               {memberSince ? (
                 <View style={styles.memberSince}>
-                  <Feather name="calendar" size={12} color={colors.marketplaceGold} />
+                  <Feather name="calendar" size={14} color={colors.marketplaceGold} />
                   <Text style={styles.pcSince}>Member since {memberSince}</Text>
                 </View>
               ) : null}
             </View>
           ) : null}
-        </NavyGradientSurface>
+        </LinearGradient>
       </AnimatedReveal>
 
       {/* ── Profile completion ─────────────────────────────────────────── */}
@@ -1579,56 +1689,58 @@ export default function ProfileScreen() {
         <>
           {/* Activity stats strip */}
           <AnimatedReveal delay={120}>
-            <SectionHeader title="Your Activity" colors={colors} />
-            <View style={[styles.statsStrip, { backgroundColor: colors.card, borderColor: colors.border }]}>
-              <Stat v={String(savedIds.length)}    l="Saved"     icon="heart" onPress={() => router.push('/(tabs)/saved')} colors={colors} />
-              <View style={[styles.statDiv, { backgroundColor: colors.border }]} />
-              <Stat v={String(inquiries.length)}   l="Inquiries" icon="message-circle" onPress={() => setInquiriesOpen(true)} colors={colors} />
-              <View style={[styles.statDiv, { backgroundColor: colors.border }]} />
-              <Stat v={String(myVisits.length)}    l="Visits"    icon="calendar" onPress={() => setVisitsOpen(true)} colors={colors} />
-              <View style={[styles.statDiv, { backgroundColor: colors.border }]} />
-              <Stat v={String(visitHistory.length)} l="Viewed"   icon="eye" onPress={() => setHistoryOpen(true)} colors={colors} />
+            <SectionHeader title="Your activity" colors={colors} />
+            <View style={[styles.statsStrip, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
+              <Stat v={String(savedIds.length)}     l="Saved"     icon="heart"          highlighted onPress={() => router.push('/(tabs)/saved')} colors={colors} />
+              <View style={[styles.statDiv, { backgroundColor: colors.marketplaceBorder }]} />
+              <Stat v={String(inquiries.length)}    l="Inquiries" icon="message-square" onPress={() => setInquiriesOpen(true)} colors={colors} />
+              <View style={[styles.statDiv, { backgroundColor: colors.marketplaceBorder }]} />
+              <Stat v={String(myVisits.length)}     l="Visits"    icon="calendar"       onPress={() => setVisitsOpen(true)} colors={colors} />
+              <View style={[styles.statDiv, { backgroundColor: colors.marketplaceBorder }]} />
+              <Stat v={String(visitHistory.length)} l="Viewed"    icon="eye"            onPress={() => setHistoryOpen(true)} colors={colors} />
             </View>
           </AnimatedReveal>
 
           {/* Quick access tiles */}
           <AnimatedReveal delay={160}>
-            <SectionHeader title="Quick Access" colors={colors} />
+            <SectionHeader title="Quick access" colors={colors} />
             <View style={styles.tilesRow}>
-              <ActivityTile icon="message-circle" label="Inquiries"
+              <ActivityTile icon="message-square" label="Inquiries"
                 value={String(inquiries.length)}
                 caption={inquiries.filter((i) => i.status === 'replied').length > 0
                   ? `${inquiries.filter((i) => i.status === 'replied').length} REPLIED` : undefined}
-                onPress={() => setInquiriesOpen(true)} colors={colors} accentColor={colors.action} />
+                onPress={() => setInquiriesOpen(true)} colors={colors} />
               <ActivityTile icon="calendar" label="Visits"
                 value={String(myVisits.length)}
                 caption={myVisits.filter((v) => v.status === 'Confirmed').length > 0
                   ? `${myVisits.filter((v) => v.status === 'Confirmed').length} CONFIRMED` : undefined}
-                onPress={() => setVisitsOpen(true)} colors={colors} accentColor={colors.teal} />
-              <ActivityTile icon="bookmark" label="Searches"
-                value={String(savedSearches.length)} caption="SAVED"
-                onPress={() => setSearchesOpen(true)} colors={colors} accentColor={colors.action} />
+                onPress={() => setVisitsOpen(true)} colors={colors} />
+              <ActivityTile icon="bookmark" label={'Saved\nsearches'}
+                value={String(savedSearches.length)}
+                onPress={() => setSearchesOpen(true)} colors={colors} />
             </View>
           </AnimatedReveal>
 
           {/* Shortcuts */}
           <AnimatedReveal delay={200}>
             <View style={styles.menuGroup}>
-              <RowLink icon="home" label="My Listed Properties"
+              <RowLink icon="home" label="My listed properties"
                 sublabel={listingsCount > 0 ? `${listingsCount} propert${listingsCount !== 1 ? 'ies' : 'y'} listed` : 'View properties you have listed'}
-                badge={String(listingsCount)} onPress={() => router.push('/my-properties' as any)} colors={colors} iconColor={colors.action} />
+                badge={listingsCount > 0 ? String(listingsCount) : undefined}
+                onPress={() => router.push('/my-properties' as any)} colors={colors} />
               <RowLink icon="heart" label="Favorites"
                 sublabel={savedIds.length > 0 ? `${savedIds.length} propert${savedIds.length !== 1 ? 'ies' : 'y'} shortlisted` : 'Your favourites'}
-                badge={String(savedIds.length)} onPress={() => router.push('/(tabs)/saved')} colors={colors} iconColor={colors.marketplaceNavy} />
-              {profileContent?.showRecentlyViewed !== false && <RowLink icon="eye" label="Recently Viewed"
+                badge={savedIds.length > 0 ? String(savedIds.length) : undefined}
+                onPress={() => router.push('/(tabs)/saved')} colors={colors} />
+              {profileContent?.showRecentlyViewed !== false && <RowLink icon="eye" label="Recently viewed"
                 sublabel={visitHistory.length > 0 ? `${visitHistory.length} properties opened` : 'Properties you have opened'}
-                badge={String(visitHistory.length)} onPress={() => setHistoryOpen(true)} colors={colors} iconColor={colors.action} />}
-              <RowLink icon="search" label="Saved Searches"
+                onPress={() => setHistoryOpen(true)} colors={colors} />}
+              <RowLink icon="search" label="Saved searches"
                 sublabel={savedSearches.length > 0 ? `${savedSearches.length} searches saved` : 'Quick-access search filters'}
-                badge={String(savedSearches.length)} onPress={() => setSearchesOpen(true)} colors={colors} iconColor={colors.action} />
-              <RowLink icon="tool" label="Tools & Calculators"
+                onPress={() => setSearchesOpen(true)} colors={colors} />
+              <RowLink icon="tool" label="Tools & calculators"
                 sublabel="Area calc · Price estimator · ROI"
-                onPress={() => router.push('/tools' as any)} colors={colors} iconColor={colors.action} />
+                onPress={() => router.push('/tools' as any)} colors={colors} isLast />
             </View>
           </AnimatedReveal>
         </>
@@ -1639,44 +1751,44 @@ export default function ProfileScreen() {
         <>
           <AnimatedReveal delay={120}>
             <SectionHeader title="Agent Activity" colors={colors} />
-            <View style={[styles.statsStrip, { backgroundColor: colors.card, borderColor: colors.border }]}>
-              <Stat v={String(listingsCount)}   l="Listings" icon="home" onPress={() => router.push('/my-properties' as any)} colors={colors} />
-              <View style={[styles.statDiv, { backgroundColor: colors.border }]} />
-              <Stat v={String(agentLeadsCount)} l="Leads" icon="users" onPress={() => router.push('/(tabs)/leads' as any)} colors={colors} />
-              <View style={[styles.statDiv, { backgroundColor: colors.border }]} />
-              <Stat v={String(inquiries.length)} l="Inquiries" icon="message-circle" onPress={() => setInquiriesOpen(true)} colors={colors} />
-              <View style={[styles.statDiv, { backgroundColor: colors.border }]} />
-              <Stat v={String(myVisits.length)} l="Visits" icon="calendar" onPress={() => setVisitsOpen(true)} colors={colors} />
+            <View style={[styles.statsStrip, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
+              <Stat v={String(listingsCount)}    l="Listings"  icon="home"           highlighted onPress={() => router.push('/my-properties' as any)} colors={colors} />
+              <View style={[styles.statDiv, { backgroundColor: colors.marketplaceBorder }]} />
+              <Stat v={String(agentLeadsCount)}  l="Leads"     icon="users"          onPress={() => router.push('/(tabs)/leads' as any)} colors={colors} />
+              <View style={[styles.statDiv, { backgroundColor: colors.marketplaceBorder }]} />
+              <Stat v={String(inquiries.length)} l="Inquiries" icon="message-square" onPress={() => setInquiriesOpen(true)} colors={colors} />
+              <View style={[styles.statDiv, { backgroundColor: colors.marketplaceBorder }]} />
+              <Stat v={String(myVisits.length)}  l="Visits"    icon="calendar"       onPress={() => setVisitsOpen(true)} colors={colors} />
             </View>
           </AnimatedReveal>
 
           <AnimatedReveal delay={160}>
-            <SectionHeader title="Quick Access" colors={colors} />
+            <SectionHeader title="Quick access" colors={colors} />
             <View style={styles.tilesRow}>
               <ActivityTile icon="home" label="Listings" value={String(listingsCount)} onPress={() => router.push('/my-properties' as any)} colors={colors} />
-              <ActivityTile icon="users" label="Leads" value={String(agentLeadsCount)} onPress={() => router.push('/(tabs)/leads' as any)} colors={colors} accentColor={colors.teal} />
-              <ActivityTile icon="message-circle" label="Inquiries" value={String(inquiries.length)} onPress={() => setInquiriesOpen(true)} colors={colors} accentColor={colors.marketplaceBlue} />
+              <ActivityTile icon="users" label="Leads" value={String(agentLeadsCount)} onPress={() => router.push('/(tabs)/leads' as any)} colors={colors} />
+              <ActivityTile icon="message-square" label="Inquiries" value={String(inquiries.length)} onPress={() => setInquiriesOpen(true)} colors={colors} />
             </View>
             <View style={styles.menuGroup}>
               <RowLink icon="home" label="My Listings"
                 sublabel={`${listingsCount} active listing${listingsCount !== 1 ? 's' : ''}`}
-                badge={String(listingsCount)}
-                onPress={() => router.push('/my-properties' as any)} colors={colors} iconColor={colors.action} />
+                badge={listingsCount > 0 ? String(listingsCount) : undefined}
+                onPress={() => router.push('/my-properties' as any)} colors={colors} />
               <RowLink icon="users" label="Leads"
                 sublabel={`${agentLeadsCount} lead${agentLeadsCount !== 1 ? 's' : ''}`}
-                badge={String(agentLeadsCount)}
-                onPress={() => router.push('/(tabs)/leads' as any)} colors={colors} iconColor={colors.teal} />
-              <RowLink icon="message-circle" label="Inquiries"
+                badge={agentLeadsCount > 0 ? String(agentLeadsCount) : undefined}
+                onPress={() => router.push('/(tabs)/leads' as any)} colors={colors} />
+              <RowLink icon="message-square" label="Inquiries"
                 sublabel={`${inquiries.length} inquiry${inquiries.length !== 1 ? 'ies' : 'y'}`}
-                badge={String(inquiries.length)}
-                onPress={() => setInquiriesOpen(true)} colors={colors} iconColor={colors.action} />
+                badge={inquiries.length > 0 ? String(inquiries.length) : undefined}
+                onPress={() => setInquiriesOpen(true)} colors={colors} />
               <RowLink icon="calendar" label="Scheduled Visits"
                 sublabel={`${myVisits.length} visit${myVisits.length !== 1 ? 's' : ''} booked`}
-                badge={String(myVisits.length)}
-                onPress={() => setVisitsOpen(true)} colors={colors} iconColor="#001F3F" />
-              <RowLink icon="tool" label="Tools & Calculators"
+                badge={myVisits.length > 0 ? String(myVisits.length) : undefined}
+                onPress={() => setVisitsOpen(true)} colors={colors} />
+              <RowLink icon="tool" label="Tools & calculators"
                 sublabel="Area calc · Price estimator · ROI"
-                onPress={() => router.push('/tools' as any)} colors={colors} iconColor={colors.action} />
+                onPress={() => router.push('/tools' as any)} colors={colors} isLast />
             </View>
           </AnimatedReveal>
         </>
@@ -1687,37 +1799,37 @@ export default function ProfileScreen() {
         <>
           <AnimatedReveal delay={120}>
             <SectionHeader title="Developer Activity" colors={colors} />
-            <View style={[styles.statsStrip, { backgroundColor: colors.card, borderColor: colors.border }]}>
-              <Stat v={String(listingsCount)} l="Projects" icon="layers" colors={colors} />
-              <View style={[styles.statDiv, { backgroundColor: colors.border }]} />
-              <Stat v={String(agentLeadsCount)} l="Leads" icon="users" colors={colors} />
-              <View style={[styles.statDiv, { backgroundColor: colors.border }]} />
-              <Stat v="—" l="Units" icon="grid" colors={colors} />
+            <View style={[styles.statsStrip, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
+              <Stat v={String(listingsCount)}   l="Projects" icon="layers" highlighted colors={colors} />
+              <View style={[styles.statDiv, { backgroundColor: colors.marketplaceBorder }]} />
+              <Stat v={String(agentLeadsCount)} l="Leads"    icon="users"  colors={colors} />
+              <View style={[styles.statDiv, { backgroundColor: colors.marketplaceBorder }]} />
+              <Stat v="—"                       l="Units"    icon="grid"   colors={colors} />
             </View>
           </AnimatedReveal>
 
           <AnimatedReveal delay={160}>
-            <SectionHeader title="Quick Access" colors={colors} />
+            <SectionHeader title="Quick access" colors={colors} />
             <View style={styles.tilesRow}>
               <ActivityTile icon="layers" label="Projects" value={String(listingsCount)} onPress={() => router.push('/(tabs)/projects' as any)} colors={colors} />
-              <ActivityTile icon="users" label="Leads" value={String(agentLeadsCount)} onPress={() => router.push('/(tabs)/leads' as any)} colors={colors} accentColor={colors.teal} />
+              <ActivityTile icon="users" label="Leads" value={String(agentLeadsCount)} onPress={() => router.push('/(tabs)/leads' as any)} colors={colors} />
               <ActivityTile icon="bar-chart-2" label="Analytics" value="View" onPress={() => router.push('/settings/analytics' as any)} colors={colors} />
             </View>
             <View style={styles.menuGroup}>
               <RowLink icon="layers" label="My Projects"
                 sublabel="Manage your developments"
-                badge={String(listingsCount)}
-                onPress={() => router.push('/(tabs)/projects' as any)} colors={colors} iconColor={colors.action} />
+                badge={listingsCount > 0 ? String(listingsCount) : undefined}
+                onPress={() => router.push('/(tabs)/projects' as any)} colors={colors} />
               <RowLink icon="users" label="Leads & Enquiries"
                 sublabel={`${agentLeadsCount} lead${agentLeadsCount !== 1 ? 's' : ''}`}
-                badge={String(agentLeadsCount)}
-                onPress={() => router.push('/(tabs)/leads' as any)} colors={colors} iconColor={colors.teal} />
+                badge={agentLeadsCount > 0 ? String(agentLeadsCount) : undefined}
+                onPress={() => router.push('/(tabs)/leads' as any)} colors={colors} />
               <RowLink icon="bar-chart-2" label="Project Analytics"
                 sublabel="Views, inquiries, performance"
-                onPress={() => router.push('/settings/analytics' as any)} colors={colors} iconColor={colors.action} />
-              <RowLink icon="tool" label="Tools & Calculators"
+                onPress={() => router.push('/settings/analytics' as any)} colors={colors} />
+              <RowLink icon="tool" label="Tools & calculators"
                 sublabel="Area calc · Price estimator · ROI"
-                onPress={() => router.push('/tools' as any)} colors={colors} iconColor={colors.action} />
+                onPress={() => router.push('/tools' as any)} colors={colors} isLast />
             </View>
           </AnimatedReveal>
         </>
@@ -1748,7 +1860,7 @@ export default function ProfileScreen() {
             onPress={() => setProfileInfo(PROFILE_INFO['Contact Us'])} colors={colors} testID="profile-menu-contact" />
           <RowLink icon="file-text" label="Terms & Privacy Policy" sublabel="Current terms and privacy information"
             onPress={() => router.push('/settings/legal?section=legal' as any)} colors={colors} testID="profile-menu-terms" />
-          <View style={[styles.languageRow, { borderBottomColor: colors.marketplaceBorder }]}>
+          <View style={[styles.languageRow, role === 'admin' && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.marketplaceBorder }]}>
             <Pressable
               testID="profile-menu-language"
               accessibilityRole="button"
@@ -1757,11 +1869,11 @@ export default function ProfileScreen() {
               style={({ pressed }) => [styles.languageMain, { opacity: pressed ? 0.78 : 1 }]}
             >
               <View style={[rl.iconBox, { backgroundColor: colors.marketplaceLightBlue }]}>
-                <Feather name="globe" size={17} color={colors.marketplaceBlue} />
+                <Feather name="globe" size={18} color={colors.marketplaceNavy} />
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={[rl.label, { color: colors.foreground }]}>Language</Text>
-                <Text style={[rl.sub, { color: colors.marketplaceMuted }]}>Choose your app language</Text>
+                <Text style={[rl.label, { color: colors.marketplaceNavy }]}>Language</Text>
+                <Text style={[rl.sub, { color: colors.marketplaceMuted }]}>English / اردو</Text>
               </View>
             </Pressable>
             <View style={[styles.languageControl, { backgroundColor: colors.marketplaceSegment }]}>
@@ -1795,56 +1907,28 @@ export default function ProfileScreen() {
             <RowLink icon="users" label="User Management" sublabel="View & manage user accounts"
               onPress={() => router.push('/admin/users' as any)} colors={colors} testID="profile-menu-user-management" />
             <RowLink icon="settings" label="App Settings" sublabel="Feature flags & push notifications"
-              onPress={() => router.push('/admin/settings' as any)} colors={colors} testID="profile-menu-app-settings" />
+              onPress={() => router.push('/admin/settings' as any)} colors={colors} testID="profile-menu-app-settings" isLast />
           </>}
         </View>
       </AnimatedReveal>
 
       <AnimatedReveal delay={280}>
-        <SectionHeader title="Your Account" colors={colors} />
-        <View style={styles.menuGroup}>
-          {commonSettings.map((item) => (
-            <React.Fragment key={item.label}>
-              <RowLink
-                icon={item.icon}
-                label={item.label}
-                sublabel={item.sub}
-                onPress={item.route
-                  ? () => router.push(item.route as any)
-                  : () => setNotificationSettingsOpen((open) => !open)}
-                colors={colors}
-                iconColor={item.icon === 'bell' ? colors.marketplaceBlue : undefined}
-                testID={item.label === 'Notifications'
-                  ? 'profile-account-notifications'
-                  : `profile-account-${item.label.toLowerCase().replaceAll(' ', '-')}`}
-              />
-              {item.label === 'Notifications' && notificationSettingsOpen ? (
-                <View style={styles.notificationPanelWrap}>
-                  <NotificationSettingsPanel
-                    colors={colors}
-                    permission={notificationPermission}
-                    busy={notificationBusy}
-                    message={notificationMessage}
-                    onAction={() => { void handleNotificationAction(); }}
-                    onManage={() => router.push('/settings/notifications' as any)}
-                  />
-                </View>
-              ) : null}
-            </React.Fragment>
-          ))}
-        </View>
-      </AnimatedReveal>
-
-      <AnimatedReveal delay={320}>
         <Pressable
           testID="profile-logout"
           accessibilityRole="button"
           accessibilityLabel="Log out"
           onPress={() => { void handleLogout(); }}
-          style={({ pressed }) => [styles.logoutButton, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder, opacity: pressed ? 0.78 : 1 }]}
+          style={({ pressed }) => [
+            styles.logoutButton,
+            {
+              backgroundColor: colors.marketplaceSurface,
+              borderColor: `${colors.authGoogleBrand}44`,
+              opacity: pressed ? 0.78 : 1,
+            },
+          ]}
         >
-          <Feather name="log-out" size={17} color={colors.marketplaceNavy} />
-          <Text style={[styles.logoutText, { color: colors.marketplaceNavy }]}>Log out</Text>
+          <Feather name="log-out" size={17} color={colors.authGoogleBrand} />
+          <Text style={[styles.logoutText, { color: colors.authGoogleBrand }]}>Log out</Text>
         </Pressable>
         <Text testID="profile-version" style={[styles.version, { color: colors.marketplaceMuted }]}>OG Landmark v1.0</Text>
       </AnimatedReveal>
@@ -1915,54 +1999,57 @@ const gst = StyleSheet.create({
 
 const styles = StyleSheet.create({
   screen:        { flex: 1 },
-  header:        { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 },
-  headerActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  topAtmosphere: { position: 'absolute', top: 0, left: 0, right: 0, height: 220 },
+  header:        { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
+  headerBrand:   { flex: 1, paddingRight: 10 },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: 9 },
   profileSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 4 },
-  iconButton:    { width: 46, height: 46, borderRadius: 15, borderWidth: 1, borderColor: brandColors.light.marketplaceBorder, alignItems: 'center', justifyContent: 'center', shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.1, shadowRadius: 9, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
+  iconButton:    { width: 46, height: 46, borderRadius: 15, borderWidth: 1, borderColor: brandColors.light.marketplaceBorder, alignItems: 'center', justifyContent: 'center', shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.08, shadowRadius: 9, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
   // Profile card
-  profileCard:   { borderRadius: 23, borderWidth: 1, padding: 16, marginBottom: 13, overflow: 'hidden', shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.16, shadowRadius: 15, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
-  profileIdentity: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  avatarWrap:    { width: 68, height: 68, flexShrink: 0, position: 'relative' },
-  avatar:        { width: 68, height: 68, flexShrink: 0, borderRadius: 22, borderWidth: 2, borderColor: brandColors.light.marketplaceGold, backgroundColor: '#FFFFFF18', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  avatarCamera:  { position: 'absolute', width: 26, height: 26, right: -5, bottom: -4, borderRadius: 13, borderWidth: 2, borderColor: brandColors.light.marketplaceNavy, alignItems: 'center', justifyContent: 'center', elevation: 3 },
-  avatarPhoto:   { width: 64, height: 64, borderRadius: 20 },
-  avatarText:    { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#FFFDF7' },
+  profileCard:   { borderRadius: 26, borderWidth: 1, padding: 18, marginBottom: 14, overflow: 'hidden', shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.2, shadowRadius: 16, shadowOffset: { width: 0, height: 9 }, elevation: 8 },
+  cardGlowOuter: { position: 'absolute', width: 130, height: 130, borderRadius: 65, right: -10, top: -6, backgroundColor: `${brandColors.light.marketplaceGold}1F` },
+  cardGlowInner: { position: 'absolute', width: 72, height: 72, borderRadius: 36, right: 18, top: 22, backgroundColor: `${brandColors.light.marketplaceGold}24` },
+  profileIdentity: { flexDirection: 'row', alignItems: 'center', gap: 13 },
+  avatarWrap:    { width: 74, height: 74, flexShrink: 0, position: 'relative' },
+  avatar:        { width: 74, height: 74, flexShrink: 0, borderRadius: 22, borderWidth: 2, borderColor: brandColors.light.marketplaceGold, backgroundColor: '#FFFFFF14', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  avatarCamera:  { position: 'absolute', width: 25, height: 25, right: -4, bottom: -4, borderRadius: 9, borderWidth: 2, borderColor: brandColors.light.marketplaceNavy, alignItems: 'center', justifyContent: 'center', elevation: 3 },
+  avatarPhoto:   { width: 70, height: 70, borderRadius: 20 },
+  avatarText:    { fontFamily: 'Inter_700Bold', fontSize: 26, color: '#FFFDF7' },
   profileCopy:   { flex: 1 },
-  pcGreeting:    { fontFamily: 'Inter_500Medium', fontSize: 11, color: 'rgba(255, 253, 247, 0.72)', marginBottom: 3 },
-  pcName:        { fontFamily: 'Inter_700Bold', fontSize: 19, lineHeight: 23, color: '#FFFDF7', letterSpacing: -0.35, marginBottom: 8 },
+  pcGreeting:    { fontFamily: 'Inter_400Regular', fontSize: 12, color: 'rgba(255, 253, 247, 0.72)', marginBottom: 2 },
+  pcName:        { fontFamily: 'Inter_700Bold', fontSize: 22, lineHeight: 26, color: '#FFFDF7', letterSpacing: -0.4, marginBottom: 8 },
   pcMeta:        { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
-  rolePill:      { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 6, backgroundColor: 'rgba(255, 253, 247, 0.15)' },
-  rolePillText:  { fontFamily: 'Inter_600SemiBold', fontSize: 10, color: '#FFFDF7', letterSpacing: 0.15 },
+  rolePill:      { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 11, paddingHorizontal: 10, paddingVertical: 5, backgroundColor: 'rgba(255, 253, 247, 0.14)' },
+  rolePillText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#FFFDF7' },
   verifiedPill:  { backgroundColor: brandColors.light.marketplaceGold },
   verifiedPillText: { color: brandColors.light.marketplaceNavy },
-  editBtn:       { minWidth: 48, height: 46, borderRadius: 14, flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 3, paddingHorizontal: 8 },
-  editBtnText:   { fontFamily: 'Inter_700Bold', fontSize: 10 },
-  profileDetails: { borderTopWidth: 1, borderTopColor: 'rgba(255,253,247,0.17)', marginTop: 15, paddingTop: 12, gap: 8 },
-  profileDetail: { flexDirection: 'row', alignItems: 'center', gap: 9, minHeight: 18 },
-  profileDetailText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 12, color: '#FFFDF7' },
-  memberSince: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 1 },
-  pcSince:       { fontFamily: 'Inter_400Regular', fontSize: 11, color: 'rgba(255, 253, 247, 0.75)' },
+  editBtn:       { width: 54, height: 54, borderRadius: 16, flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 3, shadowColor: brandColors.light.marketplaceGold, shadowOpacity: 0.35, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
+  editBtnText:   { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
+  profileDetails: { borderTopWidth: 1, borderTopColor: 'rgba(255,253,247,0.16)', marginTop: 16, paddingTop: 13, gap: 9 },
+  profileDetail: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 19 },
+  profileDetailText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13, color: '#FFFDF7' },
+  memberSince:   { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 1 },
+  pcSince:       { fontFamily: 'Inter_400Regular', fontSize: 12, color: 'rgba(255, 253, 247, 0.72)' },
   // Stats strip
-  statsStrip:    { borderRadius: 19, borderWidth: 1, flexDirection: 'row', marginBottom: 4, overflow: 'hidden', shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.07, shadowRadius: 10, shadowOffset: { width: 0, height: 5 }, elevation: 3 },
-  stat:          { flex: 1, minHeight: 86, paddingVertical: 11, alignItems: 'center', justifyContent: 'center', gap: 3 },
-  statValue:     { fontFamily: 'Inter_700Bold', fontSize: 19, letterSpacing: -0.4 },
-  statLabel:     { fontFamily: 'Inter_500Medium', fontSize: 10 },
-  statDiv:       { width: 1 },
+  statsStrip:    { borderRadius: 24, borderWidth: 1, flexDirection: 'row', marginBottom: 4, overflow: 'hidden', shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.07, shadowRadius: 11, shadowOffset: { width: 0, height: 5 }, elevation: 3 },
+  stat:          { flex: 1, minHeight: 104, paddingVertical: 14, alignItems: 'center', justifyContent: 'center' },
+  statIconWrap:  { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
+  statValue:     { fontFamily: 'Inter_700Bold', fontSize: 20, letterSpacing: -0.4, lineHeight: 24 },
+  statLabel:     { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 2 },
+  statDiv:       { width: 1, marginVertical: 16 },
   // Tiles
-  tilesRow:      { flexDirection: 'row', gap: 9, marginBottom: 8 },
+  tilesRow:      { flexDirection: 'row', gap: 10, marginBottom: 14 },
   // Section title
-  sectionTitle:  { fontFamily: 'Inter_700Bold', fontSize: 17, marginTop: 23, marginBottom: 11, paddingLeft: 11, borderLeftWidth: 4, borderLeftColor: brandColors.light.marketplaceGold, lineHeight: 22 },
+  sectionTitle:  { fontFamily: 'Inter_700Bold', fontSize: 18, letterSpacing: -0.3, marginTop: 24, marginBottom: 12, paddingLeft: 11, borderLeftWidth: 4, borderLeftColor: brandColors.light.marketplaceGold, lineHeight: 22 },
   // Menu group
-  menuGroup:     { gap: 0, marginBottom: 7, borderRadius: 18, overflow: 'hidden', backgroundColor: brandColors.light.marketplaceSurface, borderWidth: 1, borderColor: brandColors.light.marketplaceBorder },
-  languageRow:   { minHeight: 76, paddingHorizontal: 13, paddingVertical: 9, flexDirection: 'row', alignItems: 'center', gap: 8, borderBottomWidth: StyleSheet.hairlineWidth },
-  languageMain:  { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  menuGroup:     { gap: 0, marginBottom: 6, borderRadius: 24, overflow: 'hidden', backgroundColor: brandColors.light.marketplaceSurface, borderWidth: 1, borderColor: brandColors.light.marketplaceBorder, shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.07, shadowRadius: 11, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
+  languageRow:   { minHeight: 74, paddingHorizontal: 16, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  languageMain:  { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 13 },
   languageControl: { flexDirection: 'row', borderRadius: 12, padding: 3, gap: 2 },
-  languageOption: { minHeight: 38, minWidth: 54, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center', borderRadius: 9 },
-  languageOptionText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
-  notificationFeedback: { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16, paddingHorizontal: 15, paddingVertical: 9 },
-  notificationPanelWrap: { paddingHorizontal: 12, paddingBottom: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: brandColors.light.marketplaceBorder },
-  logoutButton:  { minHeight: 48, borderRadius: 15, borderWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, marginTop: 14 },
-  logoutText:    { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
+  languageOption: { minHeight: 38, minWidth: 56, paddingHorizontal: 9, alignItems: 'center', justifyContent: 'center', borderRadius: 9 },
+  languageOptionText: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
+  logoutButton:  { minHeight: 54, borderRadius: 18, borderWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, marginTop: 18, shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.04, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
+  logoutText:    { fontFamily: 'Inter_600SemiBold', fontSize: 15 },
   // Version
-  version:       { fontFamily: 'Inter_400Regular', fontSize: 10, textAlign: 'center', marginTop: 16, marginBottom: 8 },
+  version:       { fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', marginTop: 18, marginBottom: 8 },
 });

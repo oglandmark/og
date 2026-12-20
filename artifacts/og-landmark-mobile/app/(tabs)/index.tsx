@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, AppState, Image,
+  ActivityIndicator, Alert, AppState, Image, Linking,
   Modal, PanResponder, Platform, Pressable, ScrollView, StatusBar,
   StyleSheet, View, useWindowDimensions,
 } from 'react-native';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
 import { setAudioModeAsync } from 'expo-audio';
 import { VideoView, useVideoPlayer, type VideoPlayer, type VideoSource } from 'expo-video';
+import * as Location from 'expo-location';
 import { Image as ExpoImage } from 'expo-image';
 import { Feather, FontAwesome } from '@expo/vector-icons';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
@@ -236,15 +237,12 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
 
 // ─── Home discovery shortcuts ────────────────────────────────────────────────
 const HOME_DISCOVERY_CATEGORIES = [
-  { key: 'for-you', label: 'For You', icon: 'grid', propertyType: undefined },
-  { key: 'houses', label: 'Houses', icon: 'home', propertyType: 'House' },
-  { key: 'apartments', label: 'Apartments', icon: 'columns', propertyType: 'Apartment' },
-  { key: 'plots-land', label: 'Plots & Land', icon: 'map-pin', propertyType: 'Plot,Agriculture Land' },
-  { key: 'commercial', label: 'Commercial', icon: 'briefcase', propertyType: 'Commercial' },
-  { key: 'agriculture-land', label: 'Agriculture Land', icon: 'sun', propertyType: 'Agriculture Land' },
-  { key: 'farmhouses', label: 'Farmhouses', icon: 'home', propertyType: 'Farmhouse,Farm House' },
-  { key: 'industrial', label: 'Industrial', icon: 'tool', propertyType: 'Industrial' },
-  { key: 'projects', label: 'Projects', icon: 'layers', propertyType: undefined, routeCategory: 'Projects' },
+  { key: 'for-you', label: 'For You', propertyType: undefined },
+  { key: 'houses', label: 'Houses', propertyType: 'House' },
+  { key: 'apartments', label: 'Apartments', propertyType: 'Apartment' },
+  { key: 'plots', label: 'Plots', propertyType: 'Plot,Agriculture Land' },
+  { key: 'shops', label: 'Shops', propertyType: 'Shop' },
+  { key: 'offices', label: 'Offices', propertyType: 'Office' },
 ] as const;
 
 // ─── Static placeholder images ────────────────────────────────────────────────
@@ -255,19 +253,16 @@ type Colors = ReturnType<typeof useColors>;
 
 // ─── Section Header ───────────────────────────────────────────────────────────
 
-function SectionHeader({ eyebrow, title, onViewAll, colors }: { eyebrow: string; title: string; onViewAll?: () => void; colors: Colors }) {
+function SectionHeader({ eyebrow: _eyebrow, title, onViewAll, colors }: { eyebrow: string; title: string; onViewAll?: () => void; colors: Colors }) {
   return (
     <View style={s.sectionHeader}>
       <View style={s.sectionHeaderContent}>
-        <Text style={[s.sectionEyebrow, { color: colors.primary }]}>{eyebrow}</Text>
         <Text numberOfLines={2} style={[s.sectionTitle, { color: colors.foreground }]}>{title}</Text>
       </View>
       {onViewAll && (
-          <Pressable onPress={onViewAll} hitSlop={10}>
-          <View style={[s.viewAllBtn, glassControlStyle(colors, 'secondary')]}>
-            <Text style={[s.viewAllText, { color: colors.action }]}>View all</Text>
-            <Feather name="arrow-right" size={11} color={colors.action} />
-          </View>
+        <Pressable onPress={onViewAll} hitSlop={10} style={s.viewAllBtn}>
+          <Text style={[s.viewAllText, { color: colors.marketplaceBlue }]}>View all</Text>
+          <Feather name="arrow-right" size={13} color={colors.marketplaceBlue} />
         </Pressable>
       )}
     </View>
@@ -389,88 +384,115 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
 
   return (
     <>
-    <Pressable
-      onPress={onPress}
+    <View
+      style={[fp.card, { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy }]}
+      {...imageSwipeResponder.panHandlers}
     >
-      <View style={fp.card} {...imageSwipeResponder.panHandlers}>
-        <NavyGradientSurface
-          pointerEvents="none"
-          style={[fp.image, { backgroundColor: '#001F3F' }]}
-        />
-        <ExpoImage
-          source={toExpoImageSource(images[activeImage] ?? property.image)}
-          style={[fp.image, { backgroundColor: 'transparent' }]}
-          contentFit="cover"
-          cachePolicy="memory-disk"
-        />
-        <LinearGradient colors={['#001F3F00', '#001F3FCC']} style={StyleSheet.absoluteFill} />
+      <View style={fp.imageFrame}>
+        <Pressable
+          onPress={onPress}
+          accessibilityRole="button"
+          accessibilityLabel={`View ${property.title}`}
+          style={StyleSheet.absoluteFill}
+        >
+          <NavyGradientSurface
+            pointerEvents="none"
+            style={[fp.image, { backgroundColor: colors.marketplaceNavy }]}
+          />
+          <ExpoImage
+            source={toExpoImageSource(images[activeImage] ?? property.image)}
+            style={fp.image}
+            contentFit="cover"
+            cachePolicy="memory-disk"
+          />
+          <LinearGradient
+            colors={['transparent', colors.marketplacePhotoOverlay]}
+            style={StyleSheet.absoluteFill}
+          />
+        </Pressable>
 
-        {/* ── Top row: type badge + verified + save ── */}
-        <View style={fp.topRow}>
-          <NavyGradientSurface style={[fp.badge, { backgroundColor: colors.gold + 'cc' }]}>
+        <View style={fp.topRow} pointerEvents="box-none">
+          <View style={[fp.badge, { backgroundColor: colors.marketplaceNavy + 'D1' }]}>
             <Text style={fp.badgeText}>{property.type.toUpperCase()}</Text>
-          </NavyGradientSurface>
+          </View>
           <PropertyDemoBadge visible={property.isDemo === true} compact />
-          <NavyGradientSurface style={[fp.badge, { backgroundColor: colors.teal + 'cc', flexDirection: 'row', gap: 4, alignItems: 'center' }]}>
-            <Feather name="check-circle" size={9} color="#FFFDF7" />
-            <Text style={fp.badgeText}>VERIFIED</Text>
-          </NavyGradientSurface>
           <View style={{ flex: 1 }} />
-          <Pressable onPress={handleSave} style={[fp.saveBtn, glassControlStyle(colors, saved ? 'selected' : 'secondary')]}>
-            <Feather name="heart" size={14} color={saved ? colors.selectionForeground : colors.foreground} />
+          <Pressable
+            onPress={handleSave}
+            accessibilityRole="button"
+            accessibilityLabel={saved ? 'Remove from favorites' : 'Save to favorites'}
+            style={fp.saveBtn}
+          >
+            <Feather name="heart" size={16} color={saved ? colors.marketplaceBlue : colors.marketplaceNavy} />
           </Pressable>
         </View>
 
-        {/* ── Bottom info ── */}
-        <View style={fp.info}>
-          <Text style={fp.price}>{priceStr}</Text>
-          <Text style={fp.title} numberOfLines={1}>{property.title}</Text>
+        <Text style={fp.price}>{priceStr}</Text>
+      </View>
+
+      <View style={fp.info}>
+        <Pressable
+          onPress={onPress}
+          accessibilityRole="button"
+          accessibilityLabel={`View ${property.title}`}
+          style={fp.detailsHit}
+        >
+          <Text style={[fp.title, { color: colors.marketplaceNavy }]} numberOfLines={1}>
+            {property.title}
+          </Text>
           <View style={fp.metaRow}>
-            <Feather name="map-pin" size={11} color="#FFFDF7AA" />
-            <Text style={fp.meta}>{property.city}</Text>
-            {property.bedrooms > 0 && (<>
-              <View style={fp.metaDot} />
-              <Feather name="home" size={11} color="#FFFDF7AA" />
-              <Text style={fp.meta}>{property.bedrooms} bed</Text>
-            </>)}
-            <View style={fp.metaDot} />
-            <Text style={fp.meta}>{property.area} {property.areaUnit}</Text>
+            <Feather name="map-pin" size={12} color={colors.marketplaceMuted} />
+            <Text style={[fp.meta, { color: colors.marketplaceMuted }]} numberOfLines={1}>
+              {property.city}
+            </Text>
           </View>
-
-          {/* Actions only; keep seller identity off the property card. */}
-          <View style={fp.cardActionsRow}>
-            {/* Video Tour pill */}
-            <NavyGradientPressable
-              onPress={openVideoTour}
-              style={[fp.videoTourBtn, glassControlStyle(colors, 'action'), !hasVideo && { opacity: 0.4 }]}
-              hitSlop={6}
-            >
-              <LinearGradient
-                pointerEvents="none"
-                colors={[
-                  'rgba(255, 253, 247, 0.278)',
-                  'rgba(255, 253, 247, 0.122)',
-                  'rgba(0, 31, 63, 0.380)',
-                ]}
-                locations={[0, 0.48, 1]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={StyleSheet.absoluteFill}
-              />
-              <View style={fp.videoTourIcon}>
-                <Feather name="play" size={9} color={brandColors.light.splashWhite} />
-              </View>
-              <Text style={fp.videoTourText}>Video Tour</Text>
-            </NavyGradientPressable>
-
-            <View style={fp.viewBtn}>
-              <Text style={fp.viewBtnText}>View</Text>
-              <Feather name="arrow-up-right" size={11} color="#FFFDF7" />
-            </View>
+          <View style={fp.specRow}>
+            <Feather name="maximize-2" size={12} color={colors.marketplaceNavy} />
+            <Text style={[fp.spec, { color: colors.marketplaceNavy }]}>
+              {property.area} {property.areaUnit}
+            </Text>
+            {property.bedrooms > 0 ? (
+              <>
+                <Feather name="home" size={12} color={colors.marketplaceNavy} />
+                <Text style={[fp.spec, { color: colors.marketplaceNavy }]}>{property.bedrooms} bed</Text>
+              </>
+            ) : null}
+            {property.bathrooms > 0 ? (
+              <>
+                <Feather name="droplet" size={12} color={colors.marketplaceNavy} />
+                <Text style={[fp.spec, { color: colors.marketplaceNavy }]}>{property.bathrooms} bath</Text>
+              </>
+            ) : null}
           </View>
+        </Pressable>
+
+        <View style={fp.cardActionsRow}>
+          <Pressable
+            onPress={openVideoTour}
+            disabled={!hasVideo}
+            accessibilityRole="button"
+            accessibilityLabel={hasVideo ? 'Play video tour' : 'Video tour unavailable'}
+            style={({ pressed }) => [
+              fp.videoTourBtn,
+              { backgroundColor: colors.marketplaceLightBlue, opacity: !hasVideo ? 0.5 : pressed ? 0.78 : 1 },
+            ]}
+          >
+            <Feather name="play" size={13} color={colors.marketplaceBlue} />
+            <Text style={[fp.videoTourText, { color: colors.marketplaceBlue }]}>Video tour</Text>
+          </Pressable>
+
+          <Pressable
+            onPress={onPress}
+            accessibilityRole="button"
+            accessibilityLabel={`View ${property.title}`}
+            style={({ pressed }) => [fp.viewBtn, { backgroundColor: colors.marketplaceNavy, opacity: pressed ? 0.82 : 1 }]}
+          >
+            <Text style={[fp.viewBtnText, { color: colors.marketplaceSurface }]}>View</Text>
+            <Feather name="arrow-up-right" size={13} color={colors.marketplaceSurface} />
+          </Pressable>
         </View>
       </View>
-    </Pressable>
+    </View>
 
     {/* ── Fullscreen Video Player Modal ── */}
     <Modal
@@ -547,61 +569,26 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
 
 const fp = StyleSheet.create({
   // ── Card ──────────────────────────────────────────────────────────────────
-  card:         { width: 300, height: 320, borderRadius: 22, overflow: 'hidden', marginRight: 16, shadowColor: '#001F3F', shadowOpacity: 0.18, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 6 },
+  card:         { width: 272, borderRadius: 24, overflow: 'hidden', marginRight: 14, shadowOpacity: 0.24, shadowRadius: 18, shadowOffset: { width: 0, height: 12 }, elevation: 5 },
+  imageFrame:   { height: 170, overflow: 'hidden', position: 'relative' },
   image:        { ...StyleSheet.absoluteFill },
-  topRow:       { position: 'absolute', top: 14, left: 14, right: 14, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  badge:        { borderRadius: 8, paddingHorizontal: 9, paddingVertical: 5 },
-  badgeText:    { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#FFFDF7', letterSpacing: 0.5 },
-  saveBtn:      { width: 32, height: 32, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  info:         { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 18 },
-  price:        { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#FFFDF7', marginBottom: 4 },
-  title:        { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: '#FFFDF7EE', marginBottom: 8 },
-  metaRow:      { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 12 },
-  meta:         { fontFamily: 'Inter_400Regular', fontSize: 11, color: '#FFFDF7AA' },
-  metaDot:      { width: 3, height: 3, borderRadius: 1.5, backgroundColor: '#FFFDF755' },
-  cardActionsRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 8 },
-
-  // Video Tour pill: translucent surface and sheen simulate glass without native blur.
-  videoTourBtn:  {
-    position: 'relative',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: 'rgba(255, 253, 247, 0.122)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 253, 247, 0.478)',
-    borderRadius: 12,
-    paddingHorizontal: 9,
-    paddingVertical: 6,
-    overflow: 'hidden',
-    shadowColor: '#001F3F',
-    shadowOpacity: 0.24,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 3 },
-    elevation: 4,
-  },
-  videoTourIcon: {
-    width: 18,
-    height: 18,
-    borderRadius: 9,
-    backgroundColor: 'rgba(255, 253, 247, 0.180)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 253, 247, 0.502)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  videoTourText: {
-    fontFamily: 'Inter_700Bold',
-    fontSize: 9,
-    color: '#FFFDF7',
-    letterSpacing: 0.4,
-    textShadowColor: 'rgba(0, 31, 63, 0.420)',
-    textShadowOffset: { width: 0, height: 1 },
-    textShadowRadius: 2,
-  },
-
-  viewBtn:      { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: '#FFFDF722', borderWidth: 1, borderColor: '#FFFDF744', borderRadius: 9, paddingHorizontal: 10, paddingVertical: 6 },
-  viewBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#FFFDF7' },
+  topRow:       { position: 'absolute', top: 12, left: 12, right: 12, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  badge:        { borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6 },
+  badgeText:    { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#FFFFFF' },
+  saveBtn:      { width: 34, height: 34, borderRadius: 17, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', shadowColor: '#001F3F', shadowOpacity: 0.14, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
+  price:        { position: 'absolute', left: 14, bottom: 10, fontFamily: 'Inter_700Bold', fontSize: 20, color: '#FFFFFF', textShadowColor: 'rgba(0, 0, 0, 0.40)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 5 },
+  info:         { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 16 },
+  detailsHit:   { minWidth: 0 },
+  title:        { fontFamily: 'Inter_600SemiBold', fontSize: 15, lineHeight: 19 },
+  metaRow:      { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3 },
+  meta:         { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 12 },
+  specRow:      { flexDirection: 'row', alignItems: 'center', gap: 5, flexWrap: 'wrap', marginTop: 10, marginBottom: 12 },
+  spec:         { fontFamily: 'Inter_500Medium', fontSize: 12, marginRight: 4 },
+  cardActionsRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  videoTourBtn: { flex: 1, minHeight: 38, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 12, paddingHorizontal: 8 },
+  videoTourText: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
+  viewBtn:      { flex: 1, minHeight: 38, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderRadius: 12, paddingHorizontal: 10 },
+  viewBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
 
   // ── Fullscreen player ─────────────────────────────────────────────────────
   fsContainer:  { flex: 1, backgroundColor: '#001F3F' },
@@ -1015,57 +1002,54 @@ function RecommendedCard({ property, colors, onPress }: { property: Property; co
   const saved = isSaved(property.id);
 
   return (
-    <Pressable
-      onPress={onPress}
-    >
-      <View style={[rc.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+    <View style={[rc.card, { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy }]}>
+      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`View ${property.title}`} style={rc.imageWrap}>
         <Image source={property.image} style={rc.image} resizeMode="cover" />
-        <LinearGradient colors={['#001F3F00', '#001F3FAA']} style={rc.imageGradient} />
-
-        {/* Save */}
-        <Pressable
-          onPress={(e) => { e.stopPropagation(); toggleSaved(property.id); Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); }}
-          style={[rc.saveBtn, glassControlStyle(colors, saved ? 'selected' : 'secondary')]}
-        >
-          <Feather name="heart" size={12} color={saved ? colors.selectionForeground : colors.foreground} />
-        </Pressable>
-
-        {/* AI match chip */}
-        <NavyGradientSurface style={[rc.matchChip, { backgroundColor: colors.gold + 'cc' }]}>
-          <Feather name="zap" size={8} color="#FFFDF7" />
-          <Text style={rc.matchText}>RECOMMENDED</Text>
-        </NavyGradientSurface>
-        <PropertyDemoBadge visible={property.isDemo === true} compact style={rc.demoBadge} />
-
-        <View style={rc.body}>
-          <Text style={[rc.price, { color: colors.foreground }]}>{formatPrice(property.price, property.status)}</Text>
-          <Text style={[rc.title, { color: colors.foreground }]} numberOfLines={1}>{property.title}</Text>
-          <View style={rc.metaRow}>
-            <Feather name="map-pin" size={10} color={colors.mutedForeground} />
-            <Text style={[rc.meta, { color: colors.mutedForeground }]}>{property.city}</Text>
-            <View style={{ flex: 1 }} />
-            <Text style={[rc.area, { color: colors.mutedForeground }]}>{property.area} {property.areaUnit}</Text>
-          </View>
+        <View style={[rc.matchChip, { backgroundColor: colors.marketplaceGold }]}>
+          <Text style={[rc.matchText, { color: colors.marketplaceGoldForeground }]}>PICKED FOR YOU</Text>
         </View>
+        <PropertyDemoBadge visible={property.isDemo === true} compact style={rc.demoBadge} />
+      </Pressable>
+
+      <View style={rc.body}>
+        <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`View ${property.title}`} style={rc.detailsHit}>
+          <Text style={[rc.title, { color: colors.marketplaceNavy }]} numberOfLines={2}>{property.title}</Text>
+          <Text style={[rc.meta, { color: colors.marketplaceMuted }]} numberOfLines={1}>{property.city}</Text>
+          <Text style={[rc.spec, { color: colors.marketplaceMuted }]} numberOfLines={1}>
+            {property.type}
+            {property.bedrooms > 0 ? ` · ${property.bedrooms} bed` : ''}
+            {property.bathrooms > 0 ? ` · ${property.bathrooms} bath` : ''}
+          </Text>
+          <Text style={[rc.price, { color: colors.marketplaceBlue }]}>{formatPrice(property.price, property.status)}</Text>
+        </Pressable>
       </View>
-    </Pressable>
+
+      <Pressable
+        onPress={() => { toggleSaved(property.id); Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); }}
+        accessibilityRole="button"
+        accessibilityLabel={saved ? 'Remove from favorites' : 'Save to favorites'}
+        style={rc.saveBtn}
+      >
+        <Feather name="heart" size={14} color={saved ? colors.marketplaceBlue : colors.marketplaceNavy} />
+      </Pressable>
+    </View>
   );
 }
 
 const rc = StyleSheet.create({
-  card:         { width: 220, borderRadius: 18, overflow: 'hidden', marginRight: 14, shadowColor: '#001F3F', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
-  image:        { width: '100%', height: 140 },
-  imageGradient:{ position: 'absolute', top: 0, left: 0, right: 0, height: 140 },
-  saveBtn:      { position: 'absolute', top: 10, right: 10, width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  matchChip:    { position: 'absolute', top: 10, left: 10, flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 6, paddingHorizontal: 7, paddingVertical: 4 },
-  demoBadge:    { position: 'absolute', top: 46, left: 10 },
-  matchText:    { fontFamily: 'Inter_700Bold', fontSize: 7, color: '#FFFDF7', letterSpacing: 0.5 },
-  body:         { padding: 12 },
-  price:        { fontFamily: 'Inter_700Bold', fontSize: 15, marginBottom: 4 },
-  title:        { fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 17, marginBottom: 8 },
-  metaRow:      { flexDirection: 'row', alignItems: 'center', gap: 5 },
-  meta:         { fontFamily: 'Inter_400Regular', fontSize: 10 },
-  area:         { fontFamily: 'Inter_400Regular', fontSize: 10 },
+  card:         { width: '100%', minHeight: 144, flexDirection: 'row', gap: 12, padding: 10, borderRadius: 22, overflow: 'hidden', shadowOpacity: 0.15, shadowRadius: 14, shadowOffset: { width: 0, height: 8 }, elevation: 3 },
+  imageWrap:    { width: 116, height: 124, borderRadius: 16, overflow: 'hidden', flexShrink: 0, position: 'relative' },
+  image:        { ...StyleSheet.absoluteFill },
+  saveBtn:      { position: 'absolute', top: 14, right: 14, width: 30, height: 30, borderRadius: 15, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
+  matchChip:    { position: 'absolute', top: 8, left: 8, borderRadius: 9, paddingHorizontal: 8, paddingVertical: 5, maxWidth: '90%' },
+  demoBadge:    { position: 'absolute', top: 38, left: 8 },
+  matchText:    { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.3 },
+  body:         { flex: 1, minWidth: 0, paddingVertical: 3, paddingRight: 28 },
+  detailsHit:   { flex: 1 },
+  price:        { fontFamily: 'Inter_700Bold', fontSize: 17, marginTop: 'auto' },
+  title:        { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 18, marginBottom: 3 },
+  meta:         { fontFamily: 'Inter_400Regular', fontSize: 12, marginBottom: 4 },
+  spec:         { fontFamily: 'Inter_400Regular', fontSize: 11 },
 });
 
 // ─── Agricultural & Commercial Card ──────────────────────────────────────────
@@ -1328,7 +1312,8 @@ export default function HomeScreen() {
   const insets     = useSafeAreaInsets();
   const tabBarHeight = useTabBarHeight();
   const tabBarScrollHandler = useTabBarScrollHandler();
-  const { role, user } = useAuth();
+  const { role } = useAuth();
+  const [locationPermission, requestLocationPermission] = Location.useForegroundPermissions();
   const { hiddenDemoPropertyIds } = useDemoPropertyVisibility();
   const { toggleSaved } = useSaved();
 
@@ -1344,6 +1329,7 @@ export default function HomeScreen() {
   const [homeMode, setHomeMode] = useState<'Buy' | 'Rent' | 'Plots' | 'Commercial'>('Buy');
   const transaction: 'Buy' | 'Rent' = homeMode === 'Rent' ? 'Rent' : 'Buy';
   const [drawerOpen,       setDrawerOpen]       = useState(false);
+  const [nearbyLoading, setNearbyLoading] = useState(false);
   const [apiProps,         setApiProps]         = useState<Property[]>([]);
   const [apiLoading,       setApiLoading]       = useState(true);
   const [refreshing,       setRefreshing]       = useState(false);
@@ -1371,6 +1357,48 @@ export default function HomeScreen() {
     primary: homeContent?.theme?.primary || baseColors.primary,
     action: homeContent?.theme?.action || baseColors.action,
   }), [baseColors, homeContent?.theme?.primary, homeContent?.theme?.action]);
+
+  const handleShowNearby = useCallback(async () => {
+    if (nearbyLoading) return;
+    setNearbyLoading(true);
+    try {
+      let permissionGranted = locationPermission?.granted === true;
+      let canAskAgain = locationPermission?.canAskAgain ?? true;
+      if (!permissionGranted) {
+        const requestedPermission = await requestLocationPermission();
+        permissionGranted = requestedPermission.granted;
+        canAskAgain = requestedPermission.canAskAgain;
+      }
+
+      if (!permissionGranted) {
+        if (!canAskAgain && Platform.OS !== 'web') {
+          Alert.alert('Allow location access', 'Enable location access in Settings to see properties near you.', [
+            { text: 'Not now', style: 'cancel' },
+            { text: 'Open Settings', onPress: () => { void Linking.openSettings().catch(() => undefined); } },
+          ]);
+        } else {
+          Alert.alert('Location access needed', 'Allow location access to search for nearby properties.');
+        }
+        return;
+      }
+
+      const position = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      router.push({
+        pathname: '/explore',
+        params: {
+          type: transaction,
+          nearMe: '1',
+          lat: String(position.coords.latitude),
+          lng: String(position.coords.longitude),
+          radiusKm: '25',
+        },
+      });
+    } catch {
+      Alert.alert('Location unavailable', 'We could not read your location. Please try again.');
+    } finally {
+      setNearbyLoading(false);
+    }
+  }, [locationPermission, nearbyLoading, requestLocationPermission, router, transaction]);
 
   // ── Pause Home-only motion when another tab is active ─────────────────────
   const [tabFocused,     setTabFocused]     = useState(true);
@@ -1676,7 +1704,7 @@ export default function HomeScreen() {
   return (
     <ScrollView
       ref={mainScrollRef}
-      style={[s.screen, { backgroundColor: colors.background }]}
+      style={[s.screen, { backgroundColor: colors.marketplaceCanvas }]}
       contentContainerStyle={{ paddingBottom: tabBarHeight }}
       showsVerticalScrollIndicator={false}
       onScroll={tabBarScrollHandler}
@@ -1685,7 +1713,15 @@ export default function HomeScreen() {
         <BrandedRefreshControl refreshing={refreshing} onRefresh={() => { void refreshHome(); }} />
       )}
     >
-      <View style={[s.homeDiscoveryTop, { backgroundColor: colors.background }]} testID="home-discovery-top">
+      <LinearGradient
+        colors={[colors.marketplaceGlow, colors.marketplaceCanvas]}
+        locations={[0, 1]}
+        start={{ x: 0.5, y: 0 }}
+        end={{ x: 0.5, y: 1 }}
+        style={s.homeBackgroundGlow}
+        pointerEvents="none"
+      />
+      <View style={s.homeDiscoveryTop} testID="home-discovery-top">
         <StatusBar barStyle="dark-content" />
         <View style={[s.homeDiscoveryContent, { paddingTop: topInset + 10 }]}>
           <View style={s.homeGreetingRow}>
@@ -1694,23 +1730,26 @@ export default function HomeScreen() {
               accessibilityRole="button"
               accessibilityLabel="Open navigation menu"
               testID="home-menu-action"
-              style={({ pressed }) => [s.homeHeaderIconButton, { opacity: pressed ? 0.72 : 1 }]}
+              style={({ pressed }) => [
+                s.homeHeaderIconButton,
+                { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy, opacity: pressed ? 0.76 : 1 },
+              ]}
             >
-              <Feather name="menu" size={22} color={colors.action} />
+              <Feather name="menu" size={20} color={colors.marketplaceNavy} />
             </Pressable>
             <View pointerEvents="none" style={s.homeBrandCenter}>
               <BrandMark compact />
             </View>
-            <View style={s.homeBellWrap}><NotificationBell compact /></View>
+            <View style={[s.homeBellWrap, { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy }]}>
+              <NotificationBell compact />
+            </View>
           </View>
 
-          <Text style={[s.homeGreeting, { color: colors.marketplaceMuted }]}>
-            Assalam o Alaikum{user?.name ? `, ${user.name.split(' ')[0]}` : ''}
-          </Text>
+          <Text style={[s.homeGreeting, { color: colors.marketplaceMuted }]}>Assalam o Alaikum</Text>
           <Text style={[s.homeHeadline, { color: colors.marketplaceNavy }]}>
             Find your next{'\n'}place to call home
           </Text>
-          <View style={[s.homeModeTrack, { backgroundColor: colors.marketplaceInput, borderColor: colors.marketplaceBorder }]}>
+          <View style={[s.homeModeTrack, { backgroundColor: colors.marketplaceSegment }]}>
             {(['Buy', 'Rent', 'Plots', 'Commercial'] as const).map((mode) => {
               const selected = homeMode === mode;
               return (
@@ -1722,12 +1761,19 @@ export default function HomeScreen() {
                   onPress={() => setHomeMode(mode)}
                   style={[
                     s.homeModeTab,
-                    {
-                      backgroundColor: selected ? colors.marketplaceBlue : 'transparent',
-                      borderColor: selected ? colors.marketplaceBlue : 'transparent',
-                    },
+                    selected && s.homeModeTabSelected,
+                    { shadowColor: colors.marketplaceNavy, opacity: selected ? 1 : 0.82 },
                   ]}
                 >
+                  {selected ? (
+                    <LinearGradient
+                      colors={[colors.marketplaceBlue, colors.marketplaceNavy]}
+                      start={{ x: 0, y: 0 }}
+                      end={{ x: 1, y: 1 }}
+                      style={[StyleSheet.absoluteFill, s.homeModeGradient]}
+                      pointerEvents="none"
+                    />
+                  ) : null}
                   <Text
                     numberOfLines={1}
                     adjustsFontSizeToFit
@@ -1744,7 +1790,12 @@ export default function HomeScreen() {
             })}
           </View>
 
-          <View style={[s.homeSearchRow, { backgroundColor: colors.card, borderColor: colors.action }]}>
+          <View
+            style={[
+              s.homeSearchRow,
+              { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy },
+            ]}
+          >
             <Pressable
               onPress={() => router.push('/explore' as any)}
               accessibilityRole="button"
@@ -1752,8 +1803,8 @@ export default function HomeScreen() {
               testID="home-search-action"
               style={({ pressed }) => [s.homeSearchAction, { opacity: pressed ? 0.82 : 1 }]}
             >
-              <Feather name="search" size={19} color={colors.action} />
-              <Text style={[s.homeSearchPlaceholder, { color: colors.mutedForeground }]} numberOfLines={1}>Search by city, neighborhood...</Text>
+              <Feather name="search" size={19} color={colors.marketplaceMuted} />
+              <Text style={[s.homeSearchPlaceholder, { color: colors.marketplaceMuted }]} numberOfLines={1}>Search by city, neighborhood...</Text>
             </Pressable>
             <Pressable
               onPress={() => router.push('/explore' as any)}
@@ -1761,11 +1812,28 @@ export default function HomeScreen() {
               accessibilityLabel="Open property filters"
               testID="home-filter-action"
               hitSlop={8}
-              style={s.homeFilterButton}
+              style={[s.homeFilterButton, { backgroundColor: colors.marketplaceNavy }]}
             >
-              <Feather name="sliders" size={19} color={colors.action} />
+              <Feather name="sliders" size={17} color={colors.marketplaceSurface} />
             </Pressable>
           </View>
+
+          <Pressable
+            onPress={() => { void handleShowNearby(); }}
+            disabled={nearbyLoading}
+            accessibilityRole="button"
+            accessibilityLabel="Show properties near me"
+            accessibilityHint="Uses your current location to search within 25 kilometres"
+            testID="home-nearby-action"
+            style={({ pressed }) => [s.homeNearbyAction, { opacity: pressed || nearbyLoading ? 0.72 : 1 }]}
+          >
+            {nearbyLoading ? (
+              <ActivityIndicator size="small" color={colors.marketplaceBlue} />
+            ) : (
+              <Feather name="navigation" size={15} color={colors.marketplaceBlue} />
+            )}
+            <Text style={[s.homeNearbyText, { color: colors.marketplaceBlue }]}>Show properties near me</Text>
+          </Pressable>
 
           <View testID="home-hero-banner">
             {bannerSlidesWithListingPhotos.length ? <HomeCategoryBannerCarousel slides={bannerSlidesWithListingPhotos} isVisible={tabFocused} /> : (
@@ -1795,9 +1863,8 @@ export default function HomeScreen() {
           >
             {HOME_DISCOVERY_CATEGORIES.map((category, index) => {
               const selected = index === 0;
-              const routeCategory = 'routeCategory' in category ? category.routeCategory : undefined;
               return (
-                <NavyGradientPressable
+                <Pressable
                   key={category.key}
                   testID={`home-property-category-${category.key}`}
                   accessibilityRole="button"
@@ -1809,33 +1876,27 @@ export default function HomeScreen() {
                     params: {
                       type: transaction,
                       ...(category.propertyType ? { propertyType: category.propertyType } : {}),
-                      ...(routeCategory ? { category: routeCategory } : {}),
                     },
                   })}
                   style={({ pressed }) => [
                     s.homeCategoryChip,
-                    {
-                      backgroundColor: selected ? colors.action : colors.card,
-                      borderColor: selected ? colors.action : colors.border,
-                      opacity: pressed ? 0.76 : 1,
-                    },
+                    selected && s.homeCategoryChipSelected,
+                    { backgroundColor: selected ? 'transparent' : colors.marketplaceSurface, borderColor: colors.marketplaceBorder, opacity: pressed ? 0.76 : 1 },
                   ]}
                 >
-                  <NavyGradientSurface
-                    style={[
-                      s.homeCategoryIconWrap,
-                      {
-                        backgroundColor: selected ? colors.actionGlassHighlight : colors.actionGlassSoft,
-                        borderColor: selected ? colors.actionGlassHighlight : colors.actionGlassBorder,
-                      },
-                    ]}
-                  >
-                    <Feather name={category.icon} size={13} color={selected ? colors.primaryForeground : colors.action} />
-                  </NavyGradientSurface>
-                  <Text style={[s.homeCategoryLabel, { color: selected ? colors.primaryForeground : colors.action }]}>
+                  {selected ? (
+                    <LinearGradient
+                      colors={[colors.marketplaceBlue, colors.marketplaceNavy]}
+                      start={{ x: 0, y: 0 }}
+                      end={{ x: 1, y: 1 }}
+                      style={[StyleSheet.absoluteFill, s.homeCategoryGradient]}
+                      pointerEvents="none"
+                    />
+                  ) : null}
+                  <Text style={[s.homeCategoryLabel, { color: selected ? colors.marketplaceSurface : colors.marketplaceNavy }]}>
                     {category.label}
                   </Text>
-                </NavyGradientPressable>
+                </Pressable>
               );
             })}
           </ScrollView>

@@ -123,7 +123,14 @@ const colors = {
     marketplaceCanvas: '#F4F7FB',
     marketplaceSurface: '#FFFFFF',
     marketplaceInput: '#F1F5FB',
+    marketplaceSegment: '#E3EBF6',
     marketplaceBorder: '#DBE6F4',
+    marketplaceGlow: '#CFE2FA',
+    marketplaceLightBlue: '#E8F0FB',
+    marketplaceGoldForeground: '#3B2A05',
+    marketplaceHeroMid: 'rgba(0, 40, 90, 0.55)',
+    marketplaceHeroBottom: 'rgba(0, 22, 50, 0.92)',
+    marketplacePhotoOverlay: 'rgba(0, 22, 50, 0.72)',
   },
 
   // Shared layout tokens. Keeping these beside the semantic palette prevents

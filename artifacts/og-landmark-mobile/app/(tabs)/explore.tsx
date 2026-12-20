@@ -447,7 +447,22 @@ export default function ExploreScreen() {
     minArea?: string;  maxArea?: string;
     agriWater?: string; agriRoad?: string;
     verifiedOnly?: string;  // '1' = true
+    nearMe?: string; lat?: string; lng?: string; radiusKm?: string;
   }>();
+  const incomingNearbySearch = useMemo(() => {
+    if (params.nearMe !== '1') return null;
+    const lat = Number(params.lat);
+    const lng = Number(params.lng);
+    const requestedRadius = Number(params.radiusKm);
+    if (!Number.isFinite(lat) || lat < -90 || lat > 90 || !Number.isFinite(lng) || lng < -180 || lng > 180) {
+      return null;
+    }
+    return {
+      lat,
+      lng,
+      radiusKm: Number.isFinite(requestedRadius) ? Math.max(1, Math.min(100, requestedRadius)) : 25,
+    };
+  }, [params.lat, params.lng, params.nearMe, params.radiusKm]);
   const topInset   = insets.top + (Platform.OS === 'web' ? 67 : 0);
 
   // ── State ──────────────────────────────────────────────────────────────────
@@ -489,8 +504,8 @@ export default function ExploreScreen() {
   const [draftFilters, setDraftFilters]       = useState<FilterState>(filters);
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const [openSection, setOpenSection]         = useState<string | null>(null);
-  const [viewMode, setViewMode]               = useState<'list' | 'map'>('list');
-  const [mapScreenOpen, setMapScreenOpen]     = useState(false);
+  const [viewMode, setViewMode]               = useState<'list' | 'map'>(incomingNearbySearch ? 'map' : 'list');
+  const [mapScreenOpen, setMapScreenOpen]     = useState(Boolean(incomingNearbySearch));
   const [mapScreenSession, setMapScreenSession] = useState(0);
   const [mapSearchFocused, setMapSearchFocused] = useState(false);
   const [searchFocused, setSearchFocused]     = useState(false);
@@ -513,7 +528,7 @@ export default function ExploreScreen() {
     () => filterVisibleDemoProperties(allProperties, hiddenDemoPropertyIds),
     [allProperties, hiddenDemoPropertyIds],
   );
-  const [mapAreaSearch, setMapAreaSearch]     = useState<{ lat: number; lng: number; radiusKm: number } | null>(null);
+  const [mapAreaSearch, setMapAreaSearch]     = useState<{ lat: number; lng: number; radiusKm: number } | null>(incomingNearbySearch);
   const [searchedPlace, setSearchedPlace]     = useState<{ lat: number; lng: number; radiusKm: number; label: string } | null>(null);
   const [placeSuggestions, setPlaceSuggestions] = useState<AutocompleteSuggestion[]>([]);
   const [placeSuggestionsLoading, setPlaceSuggestionsLoading] = useState(false);
@@ -598,6 +613,10 @@ export default function ExploreScreen() {
       agriWater: undefined,
       agriRoad: undefined,
       verifiedOnly: undefined,
+      nearMe: undefined,
+      lat: undefined,
+      lng: undefined,
+      radiusKm: undefined,
     });
   }, [params, router]);
 

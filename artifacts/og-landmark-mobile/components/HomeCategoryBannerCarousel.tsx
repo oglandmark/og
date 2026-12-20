@@ -2,7 +2,6 @@ import { Image } from 'expo-image';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import { setAudioModeAsync } from 'expo-audio';
 import { LinearGradient } from 'expo-linear-gradient';
-import Svg, { Path } from 'react-native-svg';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -27,7 +26,6 @@ import {
   shouldShowHomeBannerCopy,
 } from '@/lib/homeBannerPlayback';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
-import { WaveEdgeMask } from '@/components/WaveEdgeMask';
 
 export type HomeCategoryBannerSlide = {
   id: string | number;
@@ -157,7 +155,7 @@ export default function HomeCategoryBannerCarousel({
 }: HomeCategoryBannerCarouselProps) {
   const colors = useColors();
   const { width: windowWidth } = useWindowDimensions();
-  const slideHeight = Math.round(Math.min(192, Math.max(176, windowWidth * 0.46)));
+  const slideHeight = Math.round(Math.min(210, Math.max(200, windowWidth * 0.54)));
   const scrollRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const activeIndexRef = useRef(0);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -295,16 +293,16 @@ export default function HomeCategoryBannerCarousel({
             key={isLoopClone ? `${slide.id}-loop-clone` : slide.id}
             style={[
               styles.slidePage,
-              { width: carouselWidth, height: slideHeight + 20 },
+              { width: carouselWidth, height: slideHeight + 34 },
             ]}
           >
           <View
             style={[
               styles.cardShadow,
               {
-                width: Math.max(0, carouselWidth - 20),
+                width: carouselWidth,
                 height: slideHeight,
-                borderRadius: colors.radii?.xl ?? 22,
+                borderRadius: 26,
                 backgroundColor: colors.background,
                 shadowColor: colors.shadow,
               },
@@ -316,8 +314,8 @@ export default function HomeCategoryBannerCarousel({
               {
                 width: '100%',
                 height: '100%',
-                borderColor: colors.glassBorder,
-                borderRadius: colors.radii?.xl ?? 22,
+                borderColor: colors.marketplaceSurface + '40',
+                borderRadius: 26,
               },
             ]}
             accessibilityLabel={`${slide.eyebrow}. ${slide.title}. ${slide.subtitle}`}
@@ -327,11 +325,6 @@ export default function HomeCategoryBannerCarousel({
             }
             testID={`home-category-slide-${logicalIndex + 1}${loopCloneSuffix}`}
           >
-            <WaveEdgeMask
-              width={Math.max(0, carouselWidth - 20)}
-              height={slideHeight}
-              style={StyleSheet.absoluteFill}
-            >
             <NavyGradientSurface
               pointerEvents="none"
               style={[StyleSheet.absoluteFill, { backgroundColor: colors.actionDeep }]}
@@ -358,24 +351,15 @@ export default function HomeCategoryBannerCarousel({
               ) : null
             )}
             <LinearGradient
-              colors={['transparent', colors.actionGlassSoft, colors.actionGlass]}
-              locations={[0, 0.42, 1]}
+              colors={['transparent', colors.marketplaceHeroMid, colors.marketplaceHeroBottom]}
+              locations={[0, 0.48, 1]}
               start={{ x: 0.5, y: 0 }}
               end={{ x: 0.5, y: 1 }}
-              style={[styles.bottomGradient, { height: Math.round(slideHeight * 0.6) }]}
+              style={StyleSheet.absoluteFill}
               pointerEvents="none"
             />
             {showBannerCopy ? (
               <View style={styles.copy} pointerEvents="none">
-                <View style={styles.eyebrowGroup}>
-                  <View style={[styles.goldRule, { backgroundColor: colors.splashWhite }]} />
-                  <Text
-                    style={[styles.eyebrow, { color: colors.splashWhite }]}
-                    numberOfLines={1}
-                  >
-                    {slide.eyebrow}
-                  </Text>
-                </View>
                 <Text
                   style={[
                     styles.title,
@@ -400,22 +384,11 @@ export default function HomeCategoryBannerCarousel({
                 </Text>
               </View>
             ) : null}
-            </WaveEdgeMask>
-            <Svg
-              width="100%"
-              height={18}
-              viewBox="0 0 400 26"
-              preserveAspectRatio="none"
-              style={styles.bottomWave}
-              pointerEvents="none"
-            >
-              <Path
-                d="M0 8 C52 1 82 2 132 9 S214 19 264 11 S346 1 400 8"
-                fill="none"
-                stroke={colors.splashWhite}
-                strokeWidth={1.25}
-              />
-            </Svg>
+            <View style={styles.categoryBadge} pointerEvents="none">
+              <Text style={[styles.eyebrow, { color: colors.marketplaceSurface }]} numberOfLines={1}>
+                {slide.eyebrow}
+              </Text>
+            </View>
           </View>
           </View>
           </View>
@@ -457,9 +430,6 @@ export default function HomeCategoryBannerCarousel({
               );
             })}
           </View>
-          <Text style={[styles.paginationLabel, { color: colors.mutedForeground }]}>
-            DISCOVER
-          </Text>
         </View>
       ) : null}
     </View>
@@ -484,16 +454,13 @@ const styles = StyleSheet.create({
   },
   slide: {
     overflow: 'hidden',
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderRightWidth: StyleSheet.hairlineWidth,
-    borderBottomWidth: 0,
-    borderLeftWidth: StyleSheet.hairlineWidth,
+    borderWidth: StyleSheet.hairlineWidth,
   },
   cardShadow: {
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.14,
-    shadowRadius: 7,
-    elevation: 2,
+    shadowOffset: { width: 0, height: 12 },
+    shadowOpacity: 0.24,
+    shadowRadius: 18,
+    elevation: 5,
   },
   videoLoadingOverlay: {
     ...StyleSheet.absoluteFill,
@@ -513,64 +480,54 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
   },
-  bottomWave: {
+  categoryBadge: {
     position: 'absolute',
-    right: 0,
-    bottom: 0,
-    left: 0,
-  },
-  eyebrowGroup: {
-    minWidth: 0,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    marginBottom: 7,
-  },
-  goldRule: {
-    width: 18,
-    height: 2,
-    flexShrink: 0,
+    top: 14,
+    left: 14,
+    maxWidth: '72%',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 12,
+    backgroundColor: 'rgba(255, 255, 255, 0.20)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.40)',
   },
   eyebrow: {
     flexShrink: 1,
     fontFamily: 'Inter_600SemiBold',
-    fontSize: 9,
-    letterSpacing: 1.35,
-    textTransform: 'uppercase',
+    fontSize: 11,
   },
   copy: {
     position: 'absolute',
-    left: 18,
-    right: 18,
-    bottom: 23,
+    left: 20,
+    right: 20,
+    bottom: 18,
     alignItems: 'flex-start',
   },
   title: {
     maxWidth: '100%',
     fontFamily: 'Inter_700Bold',
-    fontSize: 25,
-    lineHeight: 30,
-    letterSpacing: -0.35,
+    fontSize: 22,
+    lineHeight: 25,
+    letterSpacing: -0.2,
   },
   subtitle: {
-    marginTop: 4,
+    marginTop: 6,
     maxWidth: 310,
     fontFamily: 'Inter_400Regular',
-    fontSize: 12,
-    lineHeight: 17,
+    fontSize: 13,
+    lineHeight: 18,
     letterSpacing: 0.1,
   },
   pagination: {
-    minHeight: 38,
-    paddingHorizontal: 4,
+    minHeight: 34,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
   },
   dots: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginLeft: -8,
   },
   dotHitArea: {
     minWidth: 23,
@@ -581,10 +538,5 @@ const styles = StyleSheet.create({
   dot: {
     height: 6,
     borderRadius: 8,
-  },
-  paginationLabel: {
-    fontFamily: 'Inter_600SemiBold',
-    fontSize: 9,
-    letterSpacing: 1.8,
   },
 });

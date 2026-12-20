@@ -182,6 +182,7 @@ export default function ForgotPasswordScreen() {
       bottomInset={insets.bottom + (Platform.OS === 'web' ? 34 : 0)}
       bottomOffset={Platform.OS === 'android' ? 220 : 140}
       sheetTop={308}
+      sheetRadius={30}
       sheetPaddingTop={step === 2 ? 22 : 30}
       contentGap={14}
       showBrand={false}

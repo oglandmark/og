@@ -55,6 +55,17 @@ test('forgot password stays email-only and preserves API-backed reset actions', 
   assert.match(forgot, /testID="forgot-password-email"/);
 });
 
+test('login keeps the reference landscape while other auth screens use the clean hero', () => {
+  assert.match(login, /heroArt="landscape"/);
+  assert.doesNotMatch(signup, /heroArt="landscape"/);
+  assert.doesNotMatch(forgot, /heroArt="landscape"/);
+  assert.match(signup, /sheetRadius=\{30\}/);
+  assert.match(forgot, /sheetRadius=\{30\}/);
+  assert.match(authUI, /gradientUnits="userSpaceOnUse"/);
+  assert.match(authUI, /stroke=\{colors\.marketplaceGold\}/);
+  assert.match(authUI, /fill=\{colors\.splashWhite\}/);
+});
+
 test('password reset OTP keeps six-digit entry, resend timer, and change-email action', () => {
   assert.match(forgot, /keyboardType="number-pad"/);
   assert.match(forgot, /autoComplete=\{index === 0 \? 'one-time-code' : 'off'\}/);

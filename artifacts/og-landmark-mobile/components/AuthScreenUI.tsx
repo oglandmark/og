@@ -70,9 +70,9 @@ export function AuthScreenFrame({
   const { width, height } = useWindowDimensions();
   const isLandscapeHero = heroArt === 'landscape';
   const brandTop = brandTopOverride ?? Math.max(topInset + (isLandscapeHero ? 7 : 0), 44);
-  const glowCenterX = isLandscapeHero ? width * 0.84 : width * 0.82;
-  const glowCenterY = isLandscapeHero ? 58 : 112;
-  const glowRadius = isLandscapeHero ? 140 : 170;
+  const glowCenterX = width * 0.84;
+  const glowCenterY = 58;
+  const glowRadius = 140;
   const heroGradientColors: [string, string, ...string[]] = isLandscapeHero
     ? [colors.authHeroTop, colors.authHeroUpper, colors.authHeroLower, colors.authHeroBottom]
     : [colors.marketplaceBlue, colors.splashGradientMid, colors.splashGradientBottom];
@@ -90,10 +90,10 @@ export function AuthScreenFrame({
         <Defs>
           <RadialGradient
             id="auth-gold-glow"
-            gradientUnits={isLandscapeHero ? 'userSpaceOnUse' : undefined}
-            cx={isLandscapeHero ? glowCenterX : '82%'}
-            cy={isLandscapeHero ? glowCenterY : '14%'}
-            r={isLandscapeHero ? glowRadius : '48%'}
+            gradientUnits="userSpaceOnUse"
+            cx={glowCenterX}
+            cy={glowCenterY}
+            r={glowRadius}
           >
             <Stop offset="0" stopColor={colors.marketplaceGold} stopOpacity={isLandscapeHero ? 0.34 : 0.38} />
             <Stop
@@ -108,27 +108,39 @@ export function AuthScreenFrame({
         {heroArt === 'landscape' && (
           <>
             <Path
-              d={`M${width * 0.57} ${sheetTop - 64} C${width * 0.70} ${sheetTop - 108}, ${width * 0.86} ${sheetTop - 110}, ${width} ${sheetTop - 68} L${width} ${sheetTop + 2} L${width * 0.57} ${sheetTop + 2}Z`}
+              d={`M${width * 0.62} ${sheetTop - 154} C${width * 0.73} ${sheetTop - 190}, ${width * 0.88} ${sheetTop - 188}, ${width} ${sheetTop - 150} L${width} ${sheetTop - 94} C${width * 0.85} ${sheetTop - 117}, ${width * 0.72} ${sheetTop - 112}, ${width * 0.62} ${sheetTop - 154}Z`}
               fill={colors.splashWhite}
-              fillOpacity={0.17}
+              fillOpacity={0.08}
             />
             <Path
-              d={`M${width * 0.58} ${sheetTop - 64} C${width * 0.71} ${sheetTop - 82}, ${width * 0.87} ${sheetTop - 82}, ${width * 0.99} ${sheetTop - 66}`}
+              d={`M${width * 0.58} ${sheetTop - 151} C${width * 0.70} ${sheetTop - 190}, ${width * 0.87} ${sheetTop - 192}, ${width * 0.99} ${sheetTop - 154}`}
               fill="none"
               stroke={colors.marketplaceGold}
-              strokeWidth={2.2}
+              strokeWidth={1.4}
               strokeLinecap="round"
             />
             <Path
-              d={`M${width * 0.56} ${sheetTop + 4} C${width * 0.56} ${sheetTop - 32}, ${width * 0.64} ${sheetTop - 55}, ${width * 0.77} ${sheetTop - 52} C${width * 0.90} ${sheetTop - 50}, ${width * 0.98} ${sheetTop - 35}, ${width} ${sheetTop - 18} L${width} ${sheetTop + 2} L${width * 0.56} ${sheetTop + 2}Z`}
+              d={`M${width * 0.64} ${sheetTop - 117} C${width * 0.73} ${sheetTop - 148}, ${width * 0.87} ${sheetTop - 150}, ${width} ${sheetTop - 119} L${width} ${sheetTop - 69} C${width * 0.87} ${sheetTop - 90}, ${width * 0.73} ${sheetTop - 82}, ${width * 0.64} ${sheetTop - 117}Z`}
               fill={colors.splashWhite}
-              fillOpacity={0.2}
+              fillOpacity={0.13}
             />
             <Path
-              d={`M${width * 0.60} ${sheetTop - 22} C${width * 0.70} ${sheetTop - 3}, ${width * 0.88} ${sheetTop - 6}, ${width * 0.99} ${sheetTop - 28}`}
+              d={`M${width * 0.61} ${sheetTop - 116} C${width * 0.71} ${sheetTop - 147}, ${width * 0.87} ${sheetTop - 153}, ${width * 0.99} ${sheetTop - 121}`}
               fill="none"
               stroke={colors.marketplaceGold}
-              strokeWidth={2.2}
+              strokeWidth={1.4}
+              strokeLinecap="round"
+            />
+            <Path
+              d={`M${width * 0.66} ${sheetTop - 78} C${width * 0.76} ${sheetTop - 101}, ${width * 0.88} ${sheetTop - 102}, ${width} ${sheetTop - 79} L${width} ${sheetTop - 37} C${width * 0.87} ${sheetTop - 53}, ${width * 0.76} ${sheetTop - 49}, ${width * 0.66} ${sheetTop - 78}Z`}
+              fill={colors.splashWhite}
+              fillOpacity={0.16}
+            />
+            <Path
+              d={`M${width * 0.63} ${sheetTop - 77} C${width * 0.74} ${sheetTop - 103}, ${width * 0.89} ${sheetTop - 105}, ${width * 0.99} ${sheetTop - 82}`}
+              fill="none"
+              stroke={colors.marketplaceGold}
+              strokeWidth={1.4}
               strokeLinecap="round"
             />
           </>
@@ -169,6 +181,7 @@ export function AuthScreenFrame({
               top: heroIconTop ?? Math.max(topInset + 66, 112),
               borderColor: `${colors.splashWhite}55`,
               backgroundColor: `${colors.splashWhite}12`,
+              shadowColor: colors.marketplaceNavy,
             },
           ]}
         >
@@ -255,6 +268,7 @@ export function AuthPrimaryButton({
       style={({ pressed }) => [
         styles.primaryButton,
         { height: buttonHeight },
+        { shadowColor: colors.marketplaceNavy },
         glassControlStyle(colors, 'action'),
         {
           backgroundColor: colors.actionGlass,
@@ -419,15 +433,14 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#001F3F',
     shadowOpacity: 0.15,
     shadowRadius: 14,
     shadowOffset: { width: 0, height: 6 },
     elevation: 4,
   },
   heroCopy: { position: 'absolute', left: 28, right: 28, zIndex: 2 },
-  heroTitle: { color: '#FFFFFF', fontFamily: 'Inter_700Bold', fontSize: 29, lineHeight: 34, letterSpacing: -0.5 },
-  heroSubtitle: { color: '#FFFFFFD6', fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20, marginTop: 7, maxWidth: 285 },
+  heroTitle: { fontFamily: 'Inter_700Bold', fontSize: 29, lineHeight: 34, letterSpacing: -0.5 },
+  heroSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 20, marginTop: 7, maxWidth: 285 },
   keyboardFrame: { flex: 1 },
   scrollContent: { flexGrow: 1 },
   sheet: {
@@ -449,7 +462,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginTop: 2,
     marginBottom: 4,
-    shadowColor: '#001F3F',
     shadowOpacity: 0.18,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 6 },

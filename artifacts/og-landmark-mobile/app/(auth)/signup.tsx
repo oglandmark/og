@@ -145,6 +145,7 @@ export default function SignUpScreen() {
       topInset={insets.top + (Platform.OS === 'web' ? 67 : 0)}
       bottomInset={insets.bottom + (Platform.OS === 'web' ? 34 : 0)}
       sheetTop={verificationEmail ? 308 : 186}
+      sheetRadius={30}
       sheetPaddingTop={verificationEmail ? 28 : 24}
       contentGap={verificationEmail ? 12 : 8}
       heroTitle={verificationEmail ? 'Verify your code' : tr('authCreateHeading')}
@@ -159,19 +160,19 @@ export default function SignUpScreen() {
       {verificationEmail ? (
         <View style={styles.otpContent}>
           <View style={styles.otpEyebrow}>
-            <Feather name="shield" size={14} color={colors.teal} />
-            <Text style={[styles.otpEyebrowText, { color: colors.teal }]}>ACCOUNT VERIFICATION</Text>
+            <Feather name="shield" size={14} color={colors.marketplaceBlue} />
+            <Text style={[styles.otpEyebrowText, { color: colors.marketplaceBlue }]}>ACCOUNT VERIFICATION</Text>
           </View>
-          <View style={[styles.otpEmailCard, { backgroundColor: colors.surfaceTint, borderColor: colors.glassBorder }]}>
-            <NavyGradientSurface style={[styles.otpMailIcon, { backgroundColor: colors.tealSoft }]}>
-              <Feather name="mail" size={18} color={colors.teal} />
+          <View style={[styles.otpEmailCard, { backgroundColor: colors.marketplaceInput, borderColor: colors.marketplaceBorder }]}>
+            <NavyGradientSurface style={[styles.otpMailIcon, { backgroundColor: colors.marketplaceLightBlue }]}>
+              <Feather name="mail" size={18} color={colors.marketplaceBlue} />
             </NavyGradientSurface>
             <View style={{ flex: 1, minWidth: 0 }}>
-              <Text style={[styles.otpEmailLabel, { color: colors.mutedForeground }]}>CODE SENT TO</Text>
+              <Text style={[styles.otpEmailLabel, { color: colors.marketplaceMuted }]}>CODE SENT TO</Text>
               <Text style={[styles.otpEmail, { color: colors.foreground }]} numberOfLines={2}>{verificationEmail}</Text>
             </View>
           </View>
-          <Text style={[styles.otpCodeLabel, { color: colors.mutedForeground }]}>VERIFICATION CODE</Text>
+          <Text style={[styles.otpCodeLabel, { color: colors.marketplaceMuted }]}>VERIFICATION CODE</Text>
           <View style={styles.otpCodeInputWrap} accessibilityLabel="Six-digit email verification code">
             <View pointerEvents="none" style={styles.otpDigitRow}>
               {Array.from({ length: 6 }, (_, index) => {
@@ -182,9 +183,9 @@ export default function SignUpScreen() {
                     key={index}
                     style={[
                       styles.otpDigit,
-                      { backgroundColor: colors.card, borderColor: colors.border },
-                      digit ? { borderColor: `${colors.teal}88` } : null,
-                      active ? { borderColor: colors.teal, backgroundColor: colors.tealSoft } : null,
+                       { backgroundColor: colors.marketplaceInput, borderColor: colors.marketplaceBorder },
+                       digit ? { borderColor: `${colors.marketplaceBlue}88` } : null,
+                       active ? { borderColor: colors.marketplaceGold, backgroundColor: colors.marketplaceLightBlue } : null,
                       error ? { borderColor: colors.destructive, backgroundColor: `${colors.destructive}0D` } : null,
                     ]}
                   >
@@ -212,35 +213,35 @@ export default function SignUpScreen() {
               editable={!loading}
               accessibilityLabel="Six-digit email verification code"
               accessibilityHint="Enter the six-digit code from your email."
-              selectionColor={colors.teal}
+              selectionColor={colors.marketplaceBlue}
               style={styles.otpCodeInput}
             />
           </View>
-          <Text style={[styles.otpExpiry, { color: colors.mutedForeground }]}>The code expires in 10 minutes.</Text>
+          <Text style={[styles.otpExpiry, { color: colors.marketplaceMuted }]}>The code expires in 10 minutes.</Text>
           {(!!error || !!verificationNotice) && (
             <NavyGradientSurface
               style={[
                 styles.otpMessage,
-                { backgroundColor: error ? `${colors.destructive}0D` : colors.tealSoft },
-                { borderColor: error ? `${colors.destructive}30` : `${colors.teal}40` },
+                { backgroundColor: error ? `${colors.destructive}0D` : colors.marketplaceLightBlue },
+                { borderColor: error ? `${colors.destructive}30` : `${colors.marketplaceBlue}40` },
               ]}
               accessibilityLiveRegion="polite"
               accessibilityRole={error ? 'alert' : 'text'}
             >
-              <Feather name={error ? 'alert-circle' : 'check-circle'} size={15} color={error ? colors.destructive : colors.teal} />
-              <Text style={[styles.otpMessageText, { color: error ? colors.destructive : colors.teal }]}>{error || verificationNotice}</Text>
+              <Feather name={error ? 'alert-circle' : 'check-circle'} size={15} color={error ? colors.destructive : colors.marketplaceBlue} />
+              <Text style={[styles.otpMessageText, { color: error ? colors.destructive : colors.marketplaceBlue }]}>{error || verificationNotice}</Text>
             </NavyGradientSurface>
           )}
           <AuthPrimaryButton label="Verify email" accessibilityLabel="Verify email" loading={loading} onPress={() => { void handleVerifyEmail(); }} variant="navy" />
           <View style={styles.otpResendRow}>
             <Text style={[styles.footerText, { color: colors.authMuted }]}>Didn’t receive a code?</Text>
               <Pressable onPress={() => { void handleResendEmail(); }} disabled={loading || resending} accessibilityRole="button">
-              {resending ? <ActivityIndicator size="small" color={colors.teal} /> : <Text style={[styles.footerLink, { color: colors.teal }]}>Resend code</Text>}
+              {resending ? <ActivityIndicator size="small" color={colors.marketplaceBlue} /> : <Text style={[styles.footerLink, { color: colors.marketplaceBlue }]}>Resend code</Text>}
             </Pressable>
           </View>
           <View style={styles.otpTrustRow}>
-            <Feather name="lock" size={13} color={colors.teal} />
-            <Text style={[styles.otpTrustText, { color: colors.mutedForeground }]}>Your details stay protected</Text>
+            <Feather name="lock" size={13} color={colors.marketplaceGold} />
+            <Text style={[styles.otpTrustText, { color: colors.marketplaceMuted }]}>Your details stay protected</Text>
           </View>
         </View>
       ) : (

@@ -112,3 +112,17 @@ mtime_ms = 1796222855348
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/bb532083-1fe2-4fb0-92e8-7045c83e1fab/e3531321-67a0-4478-aa66-fc0986efeac1"
 storage_version_token = "1796222887168304"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "FxYBMxHlt_rrQsEQQAO_w"
+uri = "file://generated-artifacts/onboarding-preview/og-landmark-onboarding-three-screens.jpg"
+type = "image"
+title = "OG Landmark onboarding screens"
+description = "Live Expo preview captures: Home, Commercial, and Agriculture."
+logical_id = "4d38bf7e-5d02-41f3-8e08-4a1c96aa29a3"
+content_hash = "sha256:ab089b71eb1681bc055f621f96fb49dce02a2423c6f89a83fb55fc06e4899dde"
+size = 145998
+mtime_ms = 1797787249193
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/4d38bf7e-5d02-41f3-8e08-4a1c96aa29a3/b3fcb118-27c3-4726-9fb6-1f82ccf1ecc1"
+storage_version_token = "1797787273100403"
+content_type = "image/jpeg"

@@ -266,7 +266,11 @@ test('mobile UI source uses only approved canvas, card, splash, and brand colors
     'F4F7FB',
     'FFFFFF',
     'F1F5FB',
+    'E3EBF6',
     'DBE6F4',
+    'CFE2FA',
+    'E8F0FB',
+    '3B2A05',
     '013D7C',
     '011748',
     'F7F2E5',
@@ -291,14 +295,17 @@ test('mobile UI source uses only approved canvas, card, splash, and brand colors
   }
 });
 
-test('Home discovery is blue/navy and the new top section has no elevation', () => {
+test('Home discovery uses the reference blue palette and raised controls', () => {
   const homePath = resolve(fileURLToPath(new URL('../app/(tabs)/index.tsx', import.meta.url)));
   const source = readFileSync(homePath, 'utf8');
   assert.doesNotMatch(source, /HOME_SAGE|#315F50|#F5F4EE|#E8EEE8|#26352F|#78817B|#E5E6DF|#FFFDF8|rgba\(35,\s*73,\s*62/);
   const start = source.indexOf('homeDiscoveryTop:');
   const end = source.indexOf('// Section headers', start);
   assert.ok(start >= 0 && end > start);
-  assert.doesNotMatch(source.slice(start, end), /shadowOpacity|shadowRadius|elevation:/);
+  const topStyles = source.slice(start, end);
+  assert.match(topStyles, /homeHeaderIconButton:[\s\S]*?borderRadius: 14/);
+  assert.match(topStyles, /homeSearchRow:[\s\S]*?shadowOpacity:[\s\S]*?elevation:/);
+  assert.match(topStyles, /homeModeTabSelected:[\s\S]*?shadowOpacity:[\s\S]*?elevation:/);
 });
 
 test('shared blue controls use translucent liquid-glass fills and highlights', () => {

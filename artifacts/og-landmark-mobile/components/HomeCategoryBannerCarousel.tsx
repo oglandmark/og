@@ -293,7 +293,7 @@ export default function HomeCategoryBannerCarousel({
             key={isLoopClone ? `${slide.id}-loop-clone` : slide.id}
             style={[
               styles.slidePage,
-              { width: carouselWidth, height: slideHeight + 34 },
+              { width: carouselWidth, height: slideHeight + 8 },
             ]}
           >
           <View
@@ -474,12 +474,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  bottomGradient: {
-    position: 'absolute',
-    right: 0,
-    bottom: 0,
-    left: 0,
-  },
   categoryBadge: {
     position: 'absolute',
     top: 14,
@@ -520,7 +514,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.1,
   },
   pagination: {
-    minHeight: 34,
+    minHeight: 26,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -531,7 +525,7 @@ const styles = StyleSheet.create({
   },
   dotHitArea: {
     minWidth: 23,
-    height: 30,
+    height: 26,
     alignItems: 'center',
     justifyContent: 'center',
   },

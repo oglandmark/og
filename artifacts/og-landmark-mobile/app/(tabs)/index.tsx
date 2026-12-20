@@ -253,11 +253,12 @@ type Colors = ReturnType<typeof useColors>;
 
 // ─── Section Header ───────────────────────────────────────────────────────────
 
-function SectionHeader({ eyebrow: _eyebrow, title, onViewAll, colors }: { eyebrow: string; title: string; onViewAll?: () => void; colors: Colors }) {
+function SectionHeader({ title, onViewAll, colors }: { eyebrow: string; title: string; onViewAll?: () => void; colors: Colors }) {
   return (
     <View style={s.sectionHeader}>
       <View style={s.sectionHeaderContent}>
-        <Text numberOfLines={2} style={[s.sectionTitle, { color: colors.foreground }]}>{title}</Text>
+        <View style={[s.sectionAccent, { backgroundColor: colors.marketplaceGold }]} />
+        <Text numberOfLines={2} style={[s.sectionTitle, { color: colors.marketplaceNavy }]}>{title}</Text>
       </View>
       {onViewAll && (
         <Pressable onPress={onViewAll} hitSlop={10} style={s.viewAllBtn}>
@@ -576,7 +577,7 @@ const fp = StyleSheet.create({
   badge:        { borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6 },
   badgeText:    { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#FFFFFF' },
   saveBtn:      { width: 34, height: 34, borderRadius: 17, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', shadowColor: '#001F3F', shadowOpacity: 0.14, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
-  price:        { position: 'absolute', left: 14, bottom: 10, fontFamily: 'Inter_700Bold', fontSize: 20, color: '#FFFFFF', textShadowColor: 'rgba(0, 0, 0, 0.40)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 5 },
+  price:        { position: 'absolute', left: 14, bottom: 10, fontFamily: 'Inter_700Bold', fontSize: 20, color: '#FFFFFF', textShadowColor: 'rgba(0, 31, 63, 0.40)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 5 },
   info:         { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 16 },
   detailsHit:   { minWidth: 0 },
   title:        { fontFamily: 'Inter_600SemiBold', fontSize: 15, lineHeight: 19 },
@@ -1835,7 +1836,7 @@ export default function HomeScreen() {
             <Text style={[s.homeNearbyText, { color: colors.marketplaceBlue }]}>Show properties near me</Text>
           </Pressable>
 
-          <View testID="home-hero-banner">
+          <View style={s.homeHeroWrap} testID="home-hero-banner">
             {bannerSlidesWithListingPhotos.length ? <HomeCategoryBannerCarousel slides={bannerSlidesWithListingPhotos} isVisible={tabFocused} /> : (
               bannerLoading ? (
                 <View style={[s.homeBannerLoading, { backgroundColor: colors.card, borderColor: colors.border }]} testID="home-banner-loading">
@@ -1858,6 +1859,7 @@ export default function HomeScreen() {
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
+            style={s.homeCategoryScroll}
             contentContainerStyle={s.homeCategoryRow}
             testID="home-property-category-shortcuts"
           >
@@ -1909,7 +1911,7 @@ export default function HomeScreen() {
         {apiLoading ? (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.hRow}>
             {[1, 2, 3].map((i) => (
-              <SkeletonShimmer key={i} width={300} height={320} borderRadius={22} style={{ marginRight: 16 }} />
+              <SkeletonShimmer key={i} width={272} height={328} borderRadius={24} style={{ marginRight: 14 }} />
             ))}
           </ScrollView>
         ) : featuredProps.length > 0 ? (
@@ -1938,25 +1940,14 @@ export default function HomeScreen() {
 
       {/* ─── RECOMMENDED FOR YOU ─────────────────────────────────────────── */}
       <AnimatedReveal delay={140}>
-        <View style={[s.sectionHeader, { paddingTop: 36 }]}>
-          <View style={{ flex: 1 }}>
-            <View style={s.recommendedEyebrowRow}>
-              <NavyGradientSurface style={[s.recommendedDot, { backgroundColor: colors.primary }]} />
-              <Text style={[s.sectionEyebrow, { color: colors.primary, marginBottom: 0 }]}>
-                {transaction === 'Buy' ? (homeSections.recommendedEyebrow || 'FOR BUYERS') : (homeSections.recommendedEyebrow || 'FOR RENTERS')}
-              </Text>
-            </View>
-            <Text style={[s.sectionTitle, { color: colors.foreground }]}>{homeSections.recommendedTitle || 'Recommended for you'}</Text>
-          </View>
-          <Pressable onPress={() => router.push({ pathname: '/explore', params: { type: transaction } })} hitSlop={10}>
-            <View style={[s.viewAllBtn, glassControlStyle(colors, 'secondary')]}>
-              <Text style={[s.viewAllText, { color: colors.action }]}>View all</Text>
-              <Feather name="arrow-right" size={11} color={colors.action} />
-            </View>
-          </Pressable>
-        </View>
+        <SectionHeader
+          eyebrow={homeSections.recommendedEyebrow || (transaction === 'Buy' ? 'FOR BUYERS' : 'FOR RENTERS')}
+          title={homeSections.recommendedTitle || 'Recommended for you'}
+          onViewAll={() => router.push({ pathname: '/explore', params: { type: transaction } })}
+          colors={colors}
+        />
         {recommendedProps.length > 0 ? (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} removeClippedSubviews contentContainerStyle={s.hRow}>
+          <View style={s.recommendedList}>
             {recommendedProps.map((p) => (
               <RecommendedCard
                 key={`rec-${p.id}`}
@@ -1965,7 +1956,7 @@ export default function HomeScreen() {
                 onPress={() => router.push(`/property/${p.id}`)}
               />
             ))}
-          </ScrollView>
+          </View>
         ) : (
           <View style={[s.recommendedEmpty, { backgroundColor: colors.surfaceTint }]}>
             <Feather name={apiLoading ? 'loader' : 'star'} size={17} color={colors.action} />
@@ -2172,44 +2163,51 @@ export default function HomeScreen() {
 const s = StyleSheet.create({
   screen: { flex: 1 },
 
-  homeDiscoveryTop: { paddingBottom: 15 },
-  homeDiscoveryContent: { paddingHorizontal: 18 },
-  homeGreetingRow: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', position: 'relative' },
-  homeGreeting: { fontFamily: 'Inter_500Medium', fontSize: 12, marginTop: 8 },
-  homeHeadline: { fontFamily: 'Inter_700Bold', fontSize: 28, lineHeight: 33, letterSpacing: -0.45, marginTop: 4 },
-  homeModeTrack: { flexDirection: 'row', gap: 4, borderRadius: 17, borderWidth: 1, padding: 4, marginTop: 16 },
-  homeModeTab: { flex: 1, minWidth: 0, minHeight: 40, borderWidth: 1, borderRadius: 13, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center' },
-  homeModeText: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
-  homeHeaderIconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  homeBackgroundGlow: { position: 'absolute', top: 0, left: 0, right: 0, height: 430 },
+  homeDiscoveryTop: { paddingBottom: 0 },
+  homeDiscoveryContent: { paddingHorizontal: 20 },
+  homeGreetingRow: { minHeight: 46, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', position: 'relative', marginBottom: 8 },
+  homeGreeting: { fontFamily: 'Inter_400Regular', fontSize: 14, marginTop: 1 },
+  homeHeadline: { fontFamily: 'Inter_700Bold', fontSize: 24, lineHeight: 29, letterSpacing: -0.4, marginTop: 2, marginBottom: 2 },
+  homeModeTrack: { flexDirection: 'row', gap: 4, borderRadius: 16, padding: 4, marginTop: 13 },
+  homeModeTab: { flex: 1, minWidth: 0, minHeight: 42, borderRadius: 12, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  homeModeTabSelected: { shadowOpacity: 0.28, shadowRadius: 9, shadowOffset: { width: 0, height: 5 }, elevation: 4 },
+  homeModeGradient: { borderRadius: 12 },
+  homeModeText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
+  homeHeaderIconButton: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center', shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
   homeBrandCenter: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
-  homeBellWrap: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  homeSearchRow: { minHeight: 52, marginTop: 12, marginBottom: 16, borderRadius: 17, borderWidth: 1, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  homeSearchAction: { flex: 1, minWidth: 0, minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  homeBellWrap: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center', shadowOpacity: 0.18, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
+  homeSearchRow: { minHeight: 58, marginTop: 12, borderRadius: 18, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 12, shadowOpacity: 0.16, shadowRadius: 14, shadowOffset: { width: 0, height: 8 }, elevation: 3 },
+  homeSearchAction: { flex: 1, minWidth: 0, minHeight: 42, flexDirection: 'row', alignItems: 'center', gap: 10 },
   homeSearchPlaceholder: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13 },
-  homeFilterButton: { width: 32, height: 38, alignItems: 'center', justifyContent: 'center' },
-  homeBannerLoading: { height: 202, borderRadius: 19, borderWidth: 1, padding: 18, justifyContent: 'flex-end', gap: 8, overflow: 'hidden' },
+  homeFilterButton: { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  homeNearbyAction: { minHeight: 28, alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 10, marginBottom: 2, paddingRight: 6 },
+  homeNearbyText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
+  homeHeroWrap: { marginTop: 14, marginBottom: 10 },
+  homeBannerLoading: { height: 210, borderRadius: 26, borderWidth: 1, padding: 18, justifyContent: 'flex-end', gap: 8, overflow: 'hidden' },
   homeBannerSkeleton: { height: 22, width: '72%', borderRadius: 6 },
   homeBannerSkeletonShort: { height: 12, width: '48%', borderRadius: 5 },
   homeBannerRetry: { minHeight: 36, borderRadius: 10, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' },
-  homeCategoryRow: { gap: 9, paddingTop: 15, paddingBottom: 2 },
-  homeCategoryChip: { minHeight: 48, borderWidth: 1, borderRadius: 24, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
-  homeCategoryIconWrap: { width: 25, height: 25, borderRadius: 13, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  homeCategoryLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 12, letterSpacing: 0.1 },
+  homeCategoryScroll: { marginHorizontal: -20 },
+  homeCategoryRow: { gap: 10, paddingHorizontal: 20, paddingTop: 0, paddingBottom: 2 },
+  homeCategoryChip: { minHeight: 42, borderWidth: 1, borderRadius: 16, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  homeCategoryChipSelected: { borderWidth: 0, shadowColor: '#001F3F', shadowOpacity: 0.2, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 3 },
+  homeCategoryGradient: { borderRadius: 16 },
+  homeCategoryLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 13.5 },
 
   // Section headers
-  sectionHeader:    { paddingHorizontal: 18, paddingTop: 36, paddingBottom: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
-  sectionHeaderContent: { flex: 1, minWidth: 0, paddingRight: 12 },
-  sectionEyebrow:   { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.8, marginBottom: 6 },
-  sectionTitle:     { fontFamily: 'Inter_700Bold', fontSize: 22, flexShrink: 1 },
-  viewAllBtn:       { minHeight: 36, flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 4 },
-  viewAllText:      { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
+  sectionHeader:    { paddingHorizontal: 18, paddingTop: 24, paddingBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  sectionHeaderContent: { flex: 1, minWidth: 0, paddingRight: 12, flexDirection: 'row', alignItems: 'center', gap: 9 },
+  sectionAccent:    { width: 4, height: 19, borderRadius: 4, flexShrink: 0 },
+  sectionTitle:     { fontFamily: 'Inter_700Bold', fontSize: 19, flexShrink: 1 },
+  viewAllBtn:       { minHeight: 30, flexDirection: 'row', alignItems: 'center', gap: 4, paddingLeft: 8 },
+  viewAllText:      { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   hRow:             { paddingHorizontal: 18, paddingBottom: 4 },
   agentCarouselViewport: { width: '100%', overflow: 'hidden' },
   agentTrack:       { flexDirection: 'row', paddingLeft: 18, paddingBottom: 4 },
 
-  // Recommended eyebrow
-  recommendedEyebrowRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 5 },
-  recommendedDot:   { width: 6, height: 6, borderRadius: 3 },
+  // Recommended property rows
+  recommendedList:  { marginHorizontal: 18, gap: 12, paddingBottom: 4 },
   recommendedEmpty: { marginHorizontal: 18, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: 10 },
   recommendedEmptyText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19 },
 

@@ -78,26 +78,23 @@ test('banner slides omit the number counter and Explore button', () => {
   assert.match(bannerCarousel, /styles\.dots/);
 });
 
-test('banner uses a rounded photo-card treatment with readable left-aligned overlay copy', () => {
-  assert.match(bannerCarousel, /borderRadius:\s*colors\.radii\?\.xl/);
-  assert.match(bannerCarousel, /colors=\{\['transparent',\s*colors\.actionGlassSoft,\s*colors\.actionGlass\]\}/);
+test('banner matches the reference rounded photo card and overlay copy', () => {
+  assert.match(bannerCarousel, /borderRadius:\s*26/);
+  assert.match(bannerCarousel, /colors=\{\['transparent',\s*colors\.marketplaceHeroMid,\s*colors\.marketplaceHeroBottom\]\}/);
   assert.match(bannerCarousel, /start=\{\{ x:\s*0\.5,\s*y:\s*0 \}\}[\s\S]*?end=\{\{ x:\s*0\.5,\s*y:\s*1 \}\}/);
-  assert.match(bannerCarousel, /styles\.bottomGradient[\s\S]*?height:\s*Math\.round\(slideHeight \* 0\.6\)/);
-  assert.match(bannerCarousel, /bottomGradient:\s*\{[\s\S]*?bottom:\s*0,[\s\S]*?left:\s*0/);
-  assert.match(bannerCarousel, /styles\.copy[\s\S]*?styles\.eyebrowGroup[\s\S]*?styles\.title[\s\S]*?styles\.subtitle/);
-  assert.match(bannerCarousel, /copy:\s*\{[\s\S]*?left:\s*18,[\s\S]*?right:\s*18,[\s\S]*?bottom:\s*23,[\s\S]*?alignItems:\s*'flex-start'/);
+  assert.match(bannerCarousel, /style=\{StyleSheet\.absoluteFill\}[\s\S]*?pointerEvents="none"/);
+  assert.match(bannerCarousel, /styles\.copy[\s\S]*?styles\.title[\s\S]*?styles\.subtitle/);
+  assert.match(bannerCarousel, /copy:\s*\{[\s\S]*?left:\s*20,[\s\S]*?right:\s*20,[\s\S]*?bottom:\s*18,[\s\S]*?alignItems:\s*'flex-start'/);
+  assert.match(bannerCarousel, /styles\.categoryBadge[\s\S]*?slide\.eyebrow/);
   assert.doesNotMatch(bannerCarousel, /textShadowRadius:\s*(?:[3-9]|\d{2,})/);
   assert.match(bannerCarousel, /styles\.cardShadow[\s\S]*?shadowColor:\s*colors\.shadow/);
-  assert.match(bannerCarousel, /cardShadow:\s*\{[\s\S]*?shadowOpacity:\s*0\.14,[\s\S]*?shadowRadius:\s*7,[\s\S]*?elevation:\s*2/);
+  assert.match(bannerCarousel, /cardShadow:\s*\{[\s\S]*?shadowOpacity:\s*0\.24,[\s\S]*?shadowRadius:\s*18,[\s\S]*?elevation:\s*5/);
   assert.match(bannerCarousel, /slide:\s*\{[\s\S]*?overflow:\s*'hidden'/);
   assert.match(bannerCarousel, /fontFamily:\s*'Inter_700Bold'/);
-  assert.match(bannerCarousel, /<WaveEdgeMask[\s\S]*?styles\.bottomGradient[\s\S]*?styles\.copy[\s\S]*?<\/WaveEdgeMask>/);
+  assert.doesNotMatch(bannerCarousel, /WaveEdgeMask|bottomWave|Svg|Path/);
   assert.doesNotMatch(bannerCarousel, /fill=\{colors\.background\}/);
   assert.match(nativeWaveMask, /<CompatibleMaskedView[\s\S]*?maskElement[\s\S]*?createWaveEdgeMaskPath\(maskHeight\)[\s\S]*?fill="white"/);
   assert.match(webWaveMask, /createWaveEdgeCssClipPath\(width,\s*height\)[\s\S]*?clipPath/);
-  assert.match(bannerCarousel, /borderBottomWidth:\s*0/);
-  assert.match(bannerCarousel, /styles\.bottomWave[\s\S]*?fill="none"[\s\S]*?stroke=\{colors\.splashWhite\}/);
-  assert.match(bannerCarousel, /bottomWave:\s*\{[\s\S]*?bottom:\s*0,[\s\S]*?left:\s*0/);
   assert.match(bannerCarousel, /numberOfLines=\{2\}/);
 });
 
@@ -111,11 +108,11 @@ test('wave mask keeps the card above the wave and clips its lower area', () => {
   assert.ok(webPath.endsWith('L 180 0 L 0 0 Z")'));
 });
 
-test('Home banner clips neighboring slides and keeps the card shadow inside its page', () => {
+test('Home banner clips neighboring slides around a full-width card', () => {
   assert.match(bannerCarousel, /scroller:\s*\{[\s\S]*?overflow:\s*'hidden'/);
-  assert.match(bannerCarousel, /styles\.slidePage[\s\S]*?width:\s*carouselWidth[\s\S]*?height:\s*slideHeight \+ 20/);
+  assert.match(bannerCarousel, /styles\.slidePage[\s\S]*?width:\s*carouselWidth[\s\S]*?height:\s*slideHeight \+ 8/);
   assert.match(bannerCarousel, /slidePage:\s*\{[\s\S]*?alignItems:\s*'center'[\s\S]*?justifyContent:\s*'center'/);
-  assert.match(bannerCarousel, /width:\s*Math\.max\(0,\s*carouselWidth - 20\)/);
+  assert.match(bannerCarousel, /width:\s*carouselWidth,[\s\S]*?height:\s*slideHeight/);
 });
 
 test('banner video cleanup does not pause an already released native player', () => {

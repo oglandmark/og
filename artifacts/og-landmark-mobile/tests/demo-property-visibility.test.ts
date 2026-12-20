@@ -238,11 +238,15 @@ test('Home and Explore use live approved data only and retain cache only for fil
   assert.match(detail, /propertyLoadState === 'error'/);
 });
 
-test('Explore removes Near Me and clears temporary filters after leaving the page', () => {
+test('Home Near Me search is one-time and Explore clears temporary filters after leaving', () => {
   const explore = readScreen('app', '(tabs)', 'explore.tsx');
 
-  assert.doesNotMatch(explore, /Near Me|nearMe/);
+  assert.doesNotMatch(explore, />\s*Near Me\s*</i);
+  assert.match(explore, /nearMe\?: string; lat\?: string; lng\?: string; radiusKm\?: string/);
+  assert.match(explore, /setMapAreaSearch\]\s*=\s*useState[^\n]*\(incomingNearbySearch\)/);
+  assert.match(explore, /useEffect\(\(\) => \{\s*if \(!incomingNearbySearch\) return;[\s\S]*?setMapScreenOpen\(true\)/);
   assert.match(explore, /router\.setParams\(\{[\s\S]*?verifiedOnly: undefined,/);
+  assert.match(explore, /nearMe: undefined,[\s\S]*?radiusKm: undefined,/);
   assert.match(explore, /resetExploreStateOnBlur[\s\S]*?setFilters\(\{ \.\.\.emptyFilters \}\)[\s\S]*?setIsProjectsMode\(false\)/);
   assert.match(explore, /useFocusEffect\(useCallback\(\(\) => \{[\s\S]*?return \(\) => \{[\s\S]*?resetExploreStateOnBlur\(\)/);
 });

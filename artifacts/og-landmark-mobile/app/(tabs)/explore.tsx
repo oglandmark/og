@@ -544,6 +544,17 @@ export default function ExploreScreen() {
   const searchRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   const initialParamsCleared = useRef(false);
 
+  useEffect(() => {
+    if (!incomingNearbySearch) return;
+    setMapAreaSearch(incomingNearbySearch);
+    setSearchedPlace(null);
+    setMapBoundsFilter(null);
+    setCurrentPage(1);
+    setViewMode('map');
+    setMapScreenSession((session) => session + 1);
+    setMapScreenOpen(true);
+  }, [incomingNearbySearch]);
+
   const refreshExplore = useCallback(async () => {
     setRefreshing(true);
     setCurrentPage(1);

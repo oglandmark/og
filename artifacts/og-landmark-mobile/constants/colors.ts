@@ -128,9 +128,9 @@ const colors = {
     marketplaceGlow: '#CFE2FA',
     marketplaceLightBlue: '#E8F0FB',
     marketplaceGoldForeground: '#3B2A05',
-    marketplaceHeroMid: 'rgba(0, 40, 90, 0.55)',
-    marketplaceHeroBottom: 'rgba(0, 22, 50, 0.92)',
-    marketplacePhotoOverlay: 'rgba(0, 22, 50, 0.72)',
+    marketplaceHeroMid: 'rgba(0, 71, 171, 0.55)',
+    marketplaceHeroBottom: 'rgba(0, 31, 63, 0.92)',
+    marketplacePhotoOverlay: 'rgba(0, 31, 63, 0.72)',
   },
 
   // Shared layout tokens. Keeping these beside the semantic palette prevents

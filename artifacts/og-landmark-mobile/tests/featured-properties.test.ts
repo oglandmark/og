@@ -33,12 +33,12 @@ test('Home mode tabs filter the live property feed by purpose and property type'
   assert.doesNotMatch(home, /home-transaction-|switcher:|switchItem:|switchText:/);
 });
 
-test('Home top discovery structure matches the new header, search, hero, and category order', () => {
+test('Home top discovery matches the reference header, search, banner, and six categories', () => {
   assert.match(home, /testID="home-discovery-top"/);
   assert.match(home, /testID="home-menu-action"/);
   assert.match(home, /accessibilityLabel="Open navigation menu"/);
   assert.match(home, /onPress=\{\(\) => setDrawerOpen\(true\)\}/);
-  assert.match(home, /<Feather name="menu" size=\{22\} color=\{colors\.action\} \/>/);
+  assert.match(home, /<Feather name="menu" size=\{20\} color=\{colors\.marketplaceNavy\} \/>/);
   assert.match(home, /testID="home-menu-action"[\s\S]*?s\.homeHeaderIconButton/);
   assert.match(home, /<MenuDrawer open=\{drawerOpen\}/);
   assert.doesNotMatch(home, /home-messages-action|message-square/);
@@ -48,28 +48,32 @@ test('Home top discovery structure matches the new header, search, hero, and cat
     home.indexOf('homeHeaderIconButton:'),
     home.indexOf('homeBellWrap:', home.indexOf('homeHeaderIconButton:')),
   );
-  assert.doesNotMatch(headerIconButtonStyle, /backgroundColor|borderWidth|borderColor|borderRadius/);
+  assert.match(headerIconButtonStyle, /width: 42, height: 42, borderRadius: 14/);
+  assert.match(home, /backgroundColor: colors\.marketplaceSurface, shadowColor: colors\.marketplaceNavy/);
   assert.match(home, /homeBrandCenter: \{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' \}/);
   assert.match(home, /<NotificationBell compact \/>/);
   assert.match(home, /testID="home-search-action"[\s\S]*?router\.push\('\/explore'/);
   assert.match(home, /testID="home-filter-action"[\s\S]*?router\.push\('\/explore'/);
+  assert.match(home, /homeFilterButton[\s\S]*?backgroundColor: colors\.marketplaceNavy/);
+  assert.match(home, /testID="home-nearby-action"/);
+  assert.match(home, /onPress=\{\(\) => \{ void handleShowNearby\(\); \}\}/);
+  assert.match(home, /const handleShowNearby = useCallback/);
   assert.match(home, /<HomeCategoryBannerCarousel slides=\{bannerSlidesWithListingPhotos\} isVisible=\{tabFocused\} \/>/);
   assert.match(home, /testID="home-hero-banner"/);
   assert.match(home, /testID="home-property-category-shortcuts"/);
-  for (const label of ['For You', 'Houses', 'Apartments', 'Plots & Land', 'Commercial', 'Agriculture Land', 'Farmhouses', 'Industrial', 'Projects']) {
-    assert.ok(home.includes(`label: '${label}'`), `${label} chip should be present`);
+  const categories = home.slice(
+    home.indexOf('const HOME_DISCOVERY_CATEGORIES = ['),
+    home.indexOf('] as const;', home.indexOf('const HOME_DISCOVERY_CATEGORIES = [')),
+  );
+  for (const label of ['For You', 'Houses', 'Apartments', 'Plots', 'Shops', 'Offices']) {
+    assert.ok(categories.includes(`label: '${label}'`), `${label} chip should be present`);
   }
-  for (const icon of ['grid', 'home', 'columns', 'map-pin', 'briefcase', 'sun', 'tool', 'layers']) {
-    assert.ok(home.includes(`icon: '${icon}'`), `${icon} icon should be present on its category chip`);
-  }
+  assert.doesNotMatch(categories, /label: '(?:Agriculture Land|Farmhouses|Industrial|Projects)'|icon:/);
   assert.match(home, /propertyType: 'House'/);
   assert.match(home, /propertyType: 'Apartment'/);
   assert.match(home, /propertyType: 'Plot,Agriculture Land'/);
-  assert.match(home, /propertyType: 'Commercial'/);
-  assert.match(home, /propertyType: 'Agriculture Land'/);
-  assert.match(home, /propertyType: 'Farmhouse,Farm House'/);
-  assert.match(home, /propertyType: 'Industrial'/);
-  assert.match(home, /routeCategory: 'Projects'/);
+  assert.match(home, /propertyType: 'Shop'/);
+  assert.match(home, /propertyType: 'Office'/);
   assert.match(home, /accessibilityState=\{\{ selected \}\}/);
   assert.match(explore, /if \(t === 'House'\)\s+return \['House', 'Villa', 'Duplex', 'Townhouse', 'Studio'\]\.includes\(p\.type\)/);
   assert.match(explore, /if \(t === 'Agriculture Land'\)\s+return \['Agriculture Land', 'Farm', 'Farm Land'\]\.includes\(p\.type\) \|\| \/agricultur\|farm land\/i\.test\(p\.type\)/);
@@ -81,16 +85,20 @@ test('Home top discovery structure matches the new header, search, hero, and cat
     home.indexOf('testID="home-property-category-shortcuts"') < home.indexOf('FEATURED PROPERTIES'),
     'the category chips should directly precede Featured Properties',
   );
+  assert.match(home, /Location\.getCurrentPositionAsync\(\{ accuracy: Location\.Accuracy\.Balanced \}\)/);
+  assert.match(explore, /nearMe\?: string; lat\?: string; lng\?: string; radiusKm\?: string/);
+  assert.match(explore, /mapAreaSearch, setMapAreaSearch\].*= useState[^\n]*\(incomingNearbySearch\)/);
 });
 
-test('Home discovery uses brand blue, splash-backed category banners, and no top-section elevation', () => {
+test('Home discovery uses the reference palette and raised controls without placeholder listings', () => {
   assert.doesNotMatch(home, /HOME_SAGE|#315F50|#F5F4EE|rgba\(35,\s*73,\s*62/);
-  assert.match(home, /backgroundColor: colors\.background[\s\S]*?testID="home-discovery-top"/);
-  assert.match(home, /borderColor: colors\.action/);
+  assert.match(home, /backgroundColor: colors\.marketplaceCanvas/);
+  assert.match(home, /colors=\{\[colors\.marketplaceGlow,\s*colors\.marketplaceCanvas\]\}/);
+  assert.match(home, /backgroundColor: colors\.marketplaceSurface, shadowColor: colors\.marketplaceNavy/);
   const start = home.indexOf('homeDiscoveryTop:');
   const end = home.indexOf('// Section headers', start);
   const topStyles = home.slice(start, end);
-  assert.doesNotMatch(topStyles, /shadowOpacity|shadowRadius|elevation:/);
+  assert.match(topStyles, /shadowOpacity|shadowRadius|elevation:/);
   assert.match(home, /banner\.type === 'video'[\s\S]*?videoUrl/);
   assert.match(home, /selectHomeBannerListingPhotos\(featuredProps,\s*latestProps\)/);
   assert.match(home, /bannerSlidesWithListingPhotos/);

@@ -355,9 +355,9 @@ export function AuthSocialButtons({
               ]}
             >
               {provider === 'Apple' ? (
-                <Text style={[styles.socialProviderLetter, { color: colors.marketplaceSurface }]}>A</Text>
+                <FontAwesome5 name="apple" brand size={17} color={colors.marketplaceSurface} />
               ) : (
-                <FontAwesome5 name="google" size={13} color={colors.marketplaceSurface} />
+                <FontAwesome5 name="google" brand size={15} color={colors.marketplaceSurface} />
               )}
             </View>
             <Text style={[styles.socialLabel, { color: colors.marketplaceNavy }]}>{provider}</Text>
@@ -482,10 +482,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   primaryButtonFill: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, borderRadius: 18, overflow: 'hidden' },
-  primaryButtonText: { fontFamily: 'Inter_700Bold', fontSize: 16 },
+  primaryButtonText: { fontFamily: 'Inter_700Bold', fontSize: 16, lineHeight: 22, textAlign: 'center' },
   dividerRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: -2 },
   dividerLine: { flex: 1, height: 1 },
-  dividerText: { fontFamily: 'Inter_400Regular', fontSize: 13, letterSpacing: 0.1 },
+  dividerText: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18, letterSpacing: 0.1 },
   socialRow: { flexDirection: 'row', gap: 12 },
   socialButton: {
     flex: 1,
@@ -505,7 +505,7 @@ const styles = StyleSheet.create({
   },
   socialIconCircle: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   socialProviderLetter: { fontFamily: 'Inter_700Bold', fontSize: 14, lineHeight: 17 },
-  socialLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
+  socialLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
   socialModalBackdrop: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   socialModalCard: { width: '100%', maxWidth: 360, alignItems: 'center', borderRadius: 24, padding: 24, gap: 12, elevation: 8 },
   socialModalIcon: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 18 },

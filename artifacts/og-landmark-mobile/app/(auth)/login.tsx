@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -15,6 +15,9 @@ import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
+  const compactLogin = height < 760;
+  const loginSheetTop = height < 680 ? 188 : compactLogin ? 208 : 270;
   const colors = useColors();
   const { loginAPI } = useAuth();
   const { tr, isRTL } = useLanguage();
@@ -58,14 +61,14 @@ export default function LoginScreen() {
       <AuthScreenFrame
         topInset={insets.top + (Platform.OS === 'web' ? 67 : 0)}
         bottomInset={insets.bottom + (Platform.OS === 'web' ? 34 : 0)}
-        sheetTop={270}
+        sheetTop={loginSheetTop}
         sheetRadius={30}
-        sheetPaddingTop={27}
+        sheetPaddingTop={compactLogin ? 18 : 27}
         brandTop={54}
-        contentGap={11}
+        contentGap={compactLogin ? 5 : 11}
         heroTitle={tr('authLoginHeading')}
         heroSubtitle={tr('authLoginSubtitle')}
-        heroCopyTop={121}
+        heroCopyTop={compactLogin ? 96 : 121}
         heroSubtitleWidth={196}
         heroArt="landscape"
       >
@@ -159,7 +162,7 @@ export default function LoginScreen() {
         </Pressable>
       </View>
 
-      <View style={styles.primaryButtonSpacing}>
+      <View style={[styles.primaryButtonSpacing, compactLogin && styles.compactPrimaryButtonSpacing]}>
         <AuthPrimaryButton
           label={tr('authLoginSubmit')}
           accessibilityLabel={tr('authLoginSubmit')}
@@ -171,16 +174,16 @@ export default function LoginScreen() {
         />
       </View>
       <AuthDivider label={tr('authLoginDivider')} />
-      <View style={styles.socialSpacing}>
+      <View style={[styles.socialSpacing, compactLogin && styles.compactSocialSpacing]}>
         <AuthSocialButtons disabled={loading} providers={['Google', 'Apple']} />
       </View>
-      <View style={styles.footerRow}>
+      <View style={[styles.footerRow, compactLogin && styles.compactFooterRow]}>
         <Text style={[styles.footerText, { color: colors.marketplaceMuted }]}>{tr('noAccount')}</Text>
         <Pressable onPress={() => router.push('/(auth)/signup')} accessibilityRole="button" testID="login-signup">
           <Text style={[styles.footerLink, { color: colors.marketplaceBlue }]}>{tr('signUpWithEmail')}</Text>
         </Pressable>
       </View>
-      <Pressable onPress={() => router.replace('/(tabs)')} accessibilityRole="button" testID="login-continue-as-guest">
+      <Pressable onPress={() => router.replace('/(tabs)')} accessibilityRole="button" testID="login-continue-as-guest" style={styles.guestPressable}>
         <Text style={[styles.guestLink, { color: colors.marketplaceNavy }]}>{tr('authContinueAsGuest')}</Text>
       </Pressable>
       </AuthScreenFrame>
@@ -201,13 +204,16 @@ const styles = StyleSheet.create({
   passwordToggleText: { fontFamily: 'Inter_500Medium', fontSize: 12 },
   optionsRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 3 },
   primaryButtonSpacing: { marginTop: 4 },
+  compactPrimaryButtonSpacing: { marginTop: 0 },
   socialSpacing: { marginTop: 12 },
+  compactSocialSpacing: { marginTop: 5 },
   rememberRow: { flexDirection: 'row', alignItems: 'center', gap: 9 },
   rememberCheck: { width: 22, height: 22, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
   rememberText: { fontFamily: 'Inter_400Regular', fontSize: 13 },
   forgotText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   footerRow: {
     flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'center',
     gap: 4,
     flexWrap: 'wrap',
@@ -215,7 +221,9 @@ const styles = StyleSheet.create({
     marginBottom: Platform.OS === 'android' ? 20 : 0,
     paddingTop: 0,
   },
-  footerText: { fontFamily: 'Inter_400Regular', fontSize: 13 },
-  footerLink: { fontFamily: 'Inter_700Bold', fontSize: 13 },
-  guestLink: { alignSelf: 'center', fontFamily: 'Inter_600SemiBold', fontSize: 13, paddingVertical: 2 },
+  compactFooterRow: { marginTop: 2, marginBottom: Platform.OS === 'android' ? 8 : 0 },
+  footerText: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19 },
+  footerLink: { fontFamily: 'Inter_700Bold', fontSize: 13, lineHeight: 19 },
+  guestPressable: { minHeight: 26, alignSelf: 'center', justifyContent: 'center' },
+  guestLink: { alignSelf: 'center', fontFamily: 'Inter_600SemiBold', fontSize: 13, lineHeight: 19 },
 });

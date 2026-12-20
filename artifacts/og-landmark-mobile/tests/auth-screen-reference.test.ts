@@ -11,7 +11,10 @@ const forgot = read('app/(auth)/forgot-password.tsx');
 test('login keeps the reference hero, remembered state, social buttons, and guest entry', () => {
   assert.match(login, /heroTitle=\{tr\('authLoginHeading'\)\}/);
   assert.match(login, /heroArt="landscape"/);
-  assert.match(login, /heroCopyTop=\{121\}/);
+  assert.match(login, /const compactLogin = height < 760/);
+  assert.match(login, /const loginSheetTop = height < 680 \? 188 : compactLogin \? 208 : 270/);
+  assert.match(login, /heroCopyTop=\{compactLogin \? 96 : 121\}/);
+  assert.match(login, /sheetPaddingTop=\{compactLogin \? 18 : 27\}/);
   assert.match(login, /heroSubtitleWidth=\{196\}/);
   assert.match(login, /sheetRadius=\{30\}/);
   assert.match(login, /brandTop=\{54\}/);
@@ -27,11 +30,18 @@ test('login keeps the reference hero, remembered state, social buttons, and gues
   assert.match(login, /authLoginSubmit/);
   assert.match(login, /StatusBar style="light"/);
   assert.match(login, /testID="login-continue-as-guest"/);
+  assert.match(login, /guestPressable: \{ minHeight: 26/);
+  assert.match(login, /footerText: \{[^}]*lineHeight: 19/);
+  assert.match(authUI, /primaryButtonText: \{[^}]*lineHeight: 22/);
+  assert.match(authUI, /socialLabel: \{[^}]*lineHeight: 20/);
   assert.match(authUI, /RadialGradient/);
   assert.match(authUI, /borderTopLeftRadius: sheetRadius/);
   assert.match(authUI, /colors\.authActionStart/);
   assert.match(authUI, /colors\.authGoogleBrand/);
   assert.match(authUI, /provider === 'Apple' \?/);
+  assert.match(authUI, /name="apple" brand/);
+  assert.match(authUI, /name="google" brand/);
+  assert.doesNotMatch(authUI, /<Text[^>]*>A<\/Text>/);
   assert.match(authUI, /showArrow = false/);
 });
 

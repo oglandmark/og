@@ -96,6 +96,13 @@ test('legacy onboarding controls still complete and route back to Home', () => {
   assert.ok(existsSync(new URL('../app/(tabs)/index.tsx', import.meta.url)));
 });
 
+test('local preview reset clears onboarding only behind the dev web query flag', () => {
+  assert.match(storage, /if \(!__DEV__ \|\| Platform\.OS !== 'web' \|\| typeof window === 'undefined'\)/);
+  assert.match(storage, /resetOnboardingPreview/);
+  assert.match(storage, /AsyncStorage\.removeItem\(ONBOARDING_COMPLETED_KEY\)/);
+  assert.match(storage, /window\.history\.replaceState/);
+});
+
 test('onboarding is allowed until complete and is redirected to Home afterward', () => {
   assert.match(layout, /const inOnboarding = segments\[0\] === 'onboarding'/);
   assert.match(layout, /if \(inOnboarding\) \{[\s\S]*?if \(hasCompletedOnboarding\)[\s\S]*?router\.replace\('\/\(tabs\)'\)/);

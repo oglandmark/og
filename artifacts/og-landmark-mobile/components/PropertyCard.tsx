@@ -132,7 +132,7 @@ function PropertyCardInner({
       ]}
       hitSlop={6}
       accessibilityRole="button"
-      accessibilityLabel={`Play video visit for ${property.title}`}
+       accessibilityLabel={`Play ${exploreCompact ? 'video tour' : 'video visit'} for ${property.title}`}
       testID={`video-visit-property-${property.id}`}
     >
       <LinearGradient
@@ -152,7 +152,9 @@ function PropertyCardInner({
       >
         <Feather name="play" size={compactControls ? 9 : 10} color={colors.goldForeground} />
       </NavyGradientSurface>
-      <Text style={[styles.videoTourText, compactControls && styles.compactVideoTourText, { color: colors.actionForeground }]}>Video visit</Text>
+      <Text style={[styles.videoTourText, compactControls && styles.compactVideoTourText, { color: colors.actionForeground }]}>
+        {exploreCompact ? 'Video tour' : 'Video visit'}
+      </Text>
     </NavyGradientPressable>
   ) : null;
 

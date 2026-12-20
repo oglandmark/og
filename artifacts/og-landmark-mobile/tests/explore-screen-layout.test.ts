@@ -15,6 +15,12 @@ test('Explore type shortcuts filter live property types and More opens the exist
   }
   assert.match(explore, /if \(!item\.type\) \{\s*openFilterSheet\('type'\)/);
   assert.match(explore, /propertyTypes: previous\.propertyTypes\.includes\(item\.type\)/);
+  assert.match(explore, /testID="explore-quick-video-tour"/);
+  assert.match(explore, /testID="explore-quick-new-today"/);
+  assert.match(explore, /sortBy: 'newest'/);
+  assert.match(explore, /testID="explore-menu"/);
+  assert.match(explore, /testID="explore-save-search"/);
+  assert.doesNotMatch(explore, /testID="explore-map-open"/);
 });
 
 test('Explore map preview reuses the real map component and keeps full-map navigation', () => {
@@ -30,8 +36,10 @@ test('Explore map preview reuses the real map component and keeps full-map navig
   assert.match(nativeMapView, /!fullScreen && !compactPreview/);
   assert.match(nativeMapFallback, /props\.showModeControl !== false/);
   assert.match(nativeMapFallback, /props\.showZoomControls !== false/);
-  assert.match(mapView, /srcDoc=\{html\}/);
-  assert.doesNotMatch(mapView, /URL\.createObjectURL/);
+  assert.match(mapView, /React\.useEffect\(\(\) => \{\s*if \(typeof URL\.createObjectURL/);
+  assert.match(mapView, /src=\{blobUrl \?\? 'about:blank'\}/);
+  assert.ok(mapView.includes('zoomControl:${!compactPreview}'));
+  assert.match(mapView, /L\.circle\(map\.getCenter\(\)/);
 });
 
 test('Explore-only cards retain real listing actions and render only supplied verified state', () => {
@@ -41,6 +49,7 @@ test('Explore-only cards retain real listing actions and render only supplied ve
   assert.match(propertyCard, /\{!exploreCompact && \([\s\S]*?testID=\{`share-property-/);
   assert.match(propertyCard, /testID=\{`video-visit-property-\$\{property\.id\}`\}/);
   assert.match(propertyCard, /property\.verified === true/);
+  assert.match(propertyCard, /\{!exploreCompact && \([\s\S]*?testID=\{`share-property-/);
   assert.match(propertyModel, /verified:\s+ap\.verified === true \|\| \(ap\.tags \?\? \[\]\)\.some/);
   assert.match(explore, /if \(f\.verifiedOnly && !p\.verified\) return false/);
   assert.match(explore, /TRENDING_SEARCHES\.map/);

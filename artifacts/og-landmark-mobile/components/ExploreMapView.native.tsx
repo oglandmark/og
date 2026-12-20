@@ -136,6 +136,7 @@ export function ExploreMapView({
         points={points}
         radiusKm={areaRadiusKm}
         interactive
+        showAreaRadius={!compactPreview}
         showModeControl={!compactPreview}
         showZoomControls={!compactPreview}
         modeControlTop={fullScreen ? 60 : 100}

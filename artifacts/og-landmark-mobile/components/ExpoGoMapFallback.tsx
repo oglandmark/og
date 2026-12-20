@@ -32,6 +32,7 @@ type Props = {
   modeControlButtonHeight?: number;
   showModeControl?: boolean;
   showZoomControls?: boolean;
+  showAreaRadius?: boolean;
   zoomControlsBottomRight?: boolean;
   onSelect?: (id: string | number) => void;
   onPress?: (latitude: number, longitude: number) => void;
@@ -58,6 +59,7 @@ function buildMapHtml({
   radiusKm,
   interactive,
   satellite,
+  showAreaRadius = true,
 }: Required<Pick<Props, 'latitude' | 'longitude'>> & Omit<Props, 'latitude' | 'longitude'>) {
   const palette = brandColors.light;
   const mapAreaColor = palette.teal;
@@ -173,7 +175,7 @@ function buildMapHtml({
         });
       }
       function updateArea(nextLatitude, nextLongitude, nextRadiusKm) {
-        if (nextLatitude == null || nextLongitude == null || nextRadiusKm == null) return;
+        if (${showAreaRadius === false} || nextLatitude == null || nextLongitude == null || nextRadiusKm == null) return;
         var nextRadiusKmSafe = Math.min(10, Math.max(0.4, Math.round(Number(nextRadiusKm) * 10) / 10));
         var nextRadius = nextRadiusKmSafe * 1000;
         if (!areaCircle) {
@@ -329,6 +331,7 @@ export function ExpoGoMapFallback(props: Props) {
       radiusKm: props.radiusKm,
       interactive: props.interactive,
        satellite: props.satellite,
+       showAreaRadius: props.showAreaRadius,
     });
   }
 

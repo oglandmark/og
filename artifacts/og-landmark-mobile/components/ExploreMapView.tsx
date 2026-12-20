@@ -238,6 +238,7 @@ function buildExploreHtml(
     }
     .og-pop-btn:hover{background:${palette.splashGold};}
      .leaflet-control-attribution{display:none;}
+       ${compactPreview ? '.leaflet-overlay-pane path.leaflet-interactive{display:none!important;}' : ''}
        .leaflet-bar{background:${mapGlass}!important;border:1px solid ${mapGlassBorder}!important;border-radius:12px!important;overflow:hidden;box-shadow:0 8px 20px rgba(0, 31, 63, 0.2)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
        .leaflet-bar a{width:30px;height:30px;line-height:30px;background:transparent;color:#001F3F;border-bottom-color:${mapGlassBorder};}
        .leaflet-bar a:hover{background:rgba(255, 253, 247, 0.32);}
@@ -246,12 +247,12 @@ function buildExploreHtml(
 <body>
 <div id="map"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>if (!window.L) document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\/script>');</script>
+<script>if (!window.L) document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"><\\/script>');</script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script>if (!L.MarkerClusterGroup) document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"><\/script>');</script>
+<script>if (!L.MarkerClusterGroup) document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"><\\/script>');</script>
 <script>
   var map = L.map('map',{
-    zoomControl:!compactPreview,
+    zoomControl:${!compactPreview},
     attributionControl:false,
     dragging:true,
     touchZoom:true,
@@ -291,7 +292,7 @@ function buildExploreHtml(
   ${markersJs}
   if (clusterGroup && clusterGroup.getLayers().length) clusterGroup.addTo(map);
   ${userJs}
-   var areaCircle = L.circle([${centerLat},${centerLng}], {
+   var areaCircle = L.circle(map.getCenter(), {
      radius: ${mapAreaRadiusMeters(MAP_AREA_DEFAULT_KM)},
     color: '${MAP_AREA_COLOR}',
      weight: 2,
@@ -413,6 +414,14 @@ export function ExploreMapView({
     () => buildExploreHtml(properties, selectedId, userLat, userLng, centerLat, centerLng, channel, mapGlass, mapGlassBorder, colors ?? brandColors.light, compactPreview),
     [properties, selectedId, userLat, userLng, centerLat, centerLng, channel, mapGlass, mapGlassBorder, colors, compactPreview],
   );
+  const [blobUrl, setBlobUrl] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    if (typeof URL.createObjectURL !== 'function') return;
+    const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    setBlobUrl(url);
+    return () => URL.revokeObjectURL(url);
+  }, [html]);
 
   // Listen for postMessage from iframe on web
   React.useEffect(() => {
@@ -449,7 +458,7 @@ export function ExploreMapView({
       {/* @ts-ignore */}
       <iframe
         ref={iframeRef}
-        srcDoc={html}
+        src={blobUrl ?? 'about:blank'}
         style={{ width: '100%', height: '100%', border: 'none' } as any}
         title="Properties Map"
         sandbox="allow-scripts allow-same-origin"

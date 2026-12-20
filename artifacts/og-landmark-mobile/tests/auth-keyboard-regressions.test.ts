@@ -12,7 +12,7 @@ const signup = readFileSync(new URL('../app/(auth)/signup.tsx', import.meta.url)
 
 test('auth forms keep focused fields accessible while the keyboard is open', () => {
   assert.match(frame, /KeyboardAwareScrollViewCompat/);
-  assert.match(frame, /bottomOffset=\{Platform\.OS === 'android' \? 32 : 24\}/);
+  assert.match(frame, /bottomOffset=\{bottomOffset \?\? \(Platform\.OS === 'android' \? 32 : 24\)\}/);
   assert.match(frame, /keyboardShouldPersistTaps="handled"/);
   assert.match(frame, /paddingBottom: Math\.max\(bottomInset, Platform\.OS === 'android' \? 24 : 16\) \+ 24/);
   assert.doesNotMatch(frame, /KeyboardAvoidingView/);
@@ -21,11 +21,11 @@ test('auth forms keep focused fields accessible while the keyboard is open', () 
 });
 
 test('login and registration fields use the reference-sized touch targets', () => {
-  assert.match(login, /inputField: \{ height: 56,/);
-  assert.match(signup, /inputField: \{ height: 54,/);
+  assert.match(login, /inputField: \{ height: 58,/);
+  assert.match(signup, /inputField: \{ height: 58,/);
 });
 
 test('login and registration fields have comfortable vertical spacing', () => {
   assert.match(login, /inputStack: \{ gap: 12 \}/);
-  assert.match(signup, /inputStack: \{ gap: 10 \}/);
+  assert.match(signup, /inputStack: \{ gap: 8 \}/);
 });

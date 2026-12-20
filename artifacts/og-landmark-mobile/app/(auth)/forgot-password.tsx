@@ -4,24 +4,15 @@
  * Uses the production API and SMTP-backed OTP flow.
  */
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  Alert, Platform, Pressable,
-  StyleSheet, View,
-} from 'react-native';
+import { Alert, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
-// BlurView removed — crashes Android GPU
-import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
-import { glassControlStyle } from '@/components/glassControls';
-import { BrandMark } from '@/components/BrandMark';
-import { AnimatedPressable } from '@/components/AnimatedPressable';
-import { AnimatedReveal } from '@/components/AnimatedReveal';
-import { KeyboardAwareScrollViewCompat } from '@/components/KeyboardAwareScrollViewCompat';
 import { requestPasswordReset, confirmPasswordReset } from '@/lib/api';
-import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { AuthPrimaryButton, AuthScreenFrame } from '@/components/AuthScreenUI';
+import { glassControlStyle } from '@/components/glassControls';
 
 // ── Main screen ───────────────────────────────────────────────────────────────
 
@@ -41,14 +32,12 @@ export default function ForgotPasswordScreen() {
   const [resendSecs, setResendSecs]   = useState(0);
 
   const digitRefs = useRef<(React.ComponentRef<typeof TextInput> | null)[]>([]);
-  const scrollRef = useRef<any>(null);
 
-  const revealPasswordActions = () => {
-    // Android's IME can cover the reset button before the focused field is
-    // considered obscured. Move the whole final step above the keyboard so
-    // the action remains reachable without dragging the page manually.
-    setTimeout(() => scrollRef.current?.scrollToEnd?.({ animated: true }), 120);
-  };
+  useEffect(() => {
+    if (step !== 2) return;
+    const focusTimer = setTimeout(() => digitRefs.current[0]?.focus(), 280);
+    return () => clearTimeout(focusTimer);
+  }, [step]);
 
   // Countdown timer for resend
   useEffect(() => {
@@ -171,246 +160,228 @@ export default function ForgotPasswordScreen() {
     }
   };
 
-  // ── Progress bar ───────────────────────────────────────────────────────────
-
-  const pct = step === 1 ? 33 : step === 2 ? 66 : 100;
+  const handleBack = () => {
+    setError('');
+    if (step > 1) {
+      setStep((step - 1) as 1 | 2);
+      return;
+    }
+    router.replace('/(auth)/login');
+  };
+  const countdown = `${String(Math.floor(resendSecs / 60)).padStart(2, '0')}:${String(resendSecs % 60).padStart(2, '0')}`;
+  const heroTitle = step === 1 ? 'Forgot password?' : step === 2 ? 'Verify your code' : 'Create a new password';
+  const heroSubtitle = step === 1
+    ? 'No worries. We will send a code to reset it.'
+    : step === 2
+      ? `Enter the 6-digit code sent to ${email}.`
+      : 'Choose a strong password for your account.';
 
   return (
-    <View style={[st.screen, { backgroundColor: colors.marketplaceCanvas }]}>
-      <LinearGradient
-        colors={[colors.marketplaceBlue, colors.splashGradientMid, colors.splashGradientBottom]}
-        locations={[0, 0.48, 1]}
-        start={{ x: 0.1, y: 0 }}
-        end={{ x: 0.9, y: 1 }}
-        style={[st.authHero, { height: 286 + (Platform.OS === 'web' ? 67 : insets.top) }]}
-      />
-      <View style={[st.heroBrand, { top: Math.max(insets.top, 38) + (Platform.OS === 'web' ? 67 : 0) }]}>
-        <BrandMark inverse showName animateOnWeb />
-      </View>
-      <KeyboardAwareScrollViewCompat
-        ref={scrollRef}
-        style={{ flex: 1 }}
-        contentContainerStyle={{
-          flexGrow: 1,
-          paddingTop: 264 + (Platform.OS === 'web' ? 67 : insets.top),
-          paddingBottom: insets.bottom + 40,
-        }}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="on-drag"
-        showsVerticalScrollIndicator={false}
-        bottomOffset={Platform.OS === 'android' ? 220 : 140}
-      >
-        <View style={[st.authSheet, { backgroundColor: colors.marketplaceSurface }]}>
-        {/* ── Header ── */}
-        <View style={st.headerRow}>
-          <Pressable onPress={() => (step > 1 ? setStep((step - 1) as 1 | 2 | 3) : router.back())}
-            hitSlop={12} style={st.backBtn}>
-            <Feather name="arrow-left" size={18} color={colors.foreground} />
-          </Pressable>
-          <View style={{ flex: 1, marginLeft: 14 }}>
-            <Text style={[st.stepLabel, { color: colors.mutedForeground }]}>Step {step} of 3</Text>
-            <View style={[st.progressTrack, { backgroundColor: colors.border }]}>
-              <NavyGradientSurface style={[st.progressFill, { width: `${pct}%`, backgroundColor: colors.action }]} />
+    <AuthScreenFrame
+      topInset={insets.top + (Platform.OS === 'web' ? 67 : 0)}
+      bottomInset={insets.bottom + (Platform.OS === 'web' ? 34 : 0)}
+      bottomOffset={Platform.OS === 'android' ? 220 : 140}
+      sheetTop={308}
+      sheetPaddingTop={step === 2 ? 22 : 30}
+      contentGap={14}
+      showBrand={false}
+      showHeroBackButton
+      onBack={handleBack}
+      heroIcon={step === 2 ? 'mail' : 'key'}
+      heroIconTop={Math.max(insets.top + (Platform.OS === 'web' ? 78 : 68), 112)}
+      heroCopyTop={218}
+      heroTitle={heroTitle}
+      heroSubtitle={heroSubtitle}
+    >
+      {error ? <ErrorBox error={error} colors={colors} /> : null}
+
+      {step === 1 && (
+        <>
+          <View style={st.modeRow} accessibilityLabel="Password reset method">
+            <Pressable
+              disabled
+              accessibilityRole="button"
+              accessibilityState={{ disabled: true }}
+              accessibilityLabel="Phone reset is not supported"
+              accessibilityHint="Use email to receive your reset code."
+              style={[
+                st.modeOption,
+                glassControlStyle(colors, 'secondary'),
+                { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder },
+              ]}
+            >
+              <Text style={[st.modeText, { color: colors.marketplaceMuted }]}>Phone</Text>
+            </Pressable>
+            <View style={[st.modeOption, st.modeOptionSelected, { backgroundColor: colors.marketplaceNavy, borderColor: colors.marketplaceNavy }]}>
+              <Text style={[st.modeText, { color: colors.marketplaceSurface }]}>Email</Text>
             </View>
           </View>
-        </View>
 
-        {/* ════════════════════════════════════════════════════════
-            STEP 1 — Email
-        ════════════════════════════════════════════════════════ */}
-        {step === 1 && (
-          <AnimatedReveal distance={16}>
-            <Text style={[st.eyebrow, { color: colors.primary }]}>FORGOT PASSWORD</Text>
-            <Text style={[st.title, { color: colors.foreground }]}>Reset your{'\n'}password</Text>
-            <Text style={[st.sub, { color: colors.mutedForeground }]}>
-              Enter the email address linked to your OG Landmark account. We'll send a 6-digit verification code.
-            </Text>
-
-            {error ? <ErrorBox error={error} colors={colors} /> : null}
-
-            <Label colors={colors}>Email Address</Label>
-            <GlassInput
-              value={email} onChangeText={(v: string) => { setEmail(v); setError(''); }}
-              placeholder="you@example.com"
-              keyboardType="email-address"
-              autoCapitalize="none"
-              colors={colors}
-            />
-
-            <AnimatedPressable
-              onPress={sendCode}
-              style={[st.btn, { ...glassControlStyle(colors, 'action'), backgroundColor: loading ? colors.muted : colors.actionGlass }]}
-            >
-              {loading
-                ? <Text style={[st.btnText, { color: colors.mutedForeground }]}>Sending…</Text>
-                : <>
-                    <Text style={[st.btnText, { color: colors.primaryForeground }]}>Send Verification Code</Text>
-                    <Feather name="send" size={16} color={colors.primaryForeground} />
-                  </>}
-            </AnimatedPressable>
-
-            <Pressable onPress={() => router.back()} style={st.linkRow}>
-              <Text style={[st.link, { color: colors.action }]}>← Back to Login</Text>
-            </Pressable>
-          </AnimatedReveal>
-        )}
-
-        {/* ════════════════════════════════════════════════════════
-            STEP 2 — 6-digit code
-        ════════════════════════════════════════════════════════ */}
-        {step === 2 && (
-          <View style={st.otpStepContent}>
-            <AnimatedReveal distance={16}>
-              <Text style={[st.eyebrow, st.centerText, { color: colors.primary }]}>VERIFY EMAIL</Text>
-              <Text style={[st.title, st.centerText, { color: colors.foreground }]}>Enter the{'\n'}6-digit code</Text>
-              <Text style={[st.sub, st.centerText, { color: colors.mutedForeground }]}>
-                A verification code was sent to{' '}
-                <Text style={{ color: colors.foreground, fontFamily: 'Inter_600SemiBold' }}>{email}</Text>.
-                {'\n'}The code expires in 15 minutes.
-              </Text>
-
-              {error ? <ErrorBox error={error} colors={colors} /> : null}
-
-              {/* OTP boxes */}
-              <View style={st.otpRow}>
-                {code.map((digit, i) => (
-                  <View
-                    key={i}
-                    style={[
-                      st.otpBox,
-                      {
-                        backgroundColor: colors.glassCard,
-                        borderColor: digit ? colors.action : colors.glassBorder,
-                        shadowColor: digit ? colors.action : 'transparent',
-                      },
-                    ]}
-                  >
-                    <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.122)' }]} />
-                    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
-                    <TextInput
-                      ref={(r) => { digitRefs.current[i] = r; }}
-                      value={digit}
-                      onChangeText={(v) => handleDigit(v, i)}
-                      onKeyPress={(e) => handleDigitKeyPress(e, i)}
-                      keyboardType="number-pad"
-                      maxLength={1}
-                      selectTextOnFocus
-                      style={[st.otpInput, { color: colors.foreground }]}
-                    />
-                  </View>
-                ))}
-              </View>
-
-              <AnimatedPressable onPress={verifyCode} style={[st.btn, st.otpBtn, glassControlStyle(colors, 'gold')]}>
-                <Text style={[st.btnText, { color: colors.primaryActionForeground }]}>Verify Code</Text>
-                <Feather name="check" size={16} color={colors.primaryActionForeground} />
-              </AnimatedPressable>
-
-              {/* Resend */}
-              <View style={st.resendRow}>
-                <Text style={[st.resendLabel, { color: colors.mutedForeground }]}>Didn't receive it?</Text>
-              <Pressable onPress={resendCode} disabled={resendSecs > 0 || loading} hitSlop={8}>
-                  <Text style={[st.link, { color: resendSecs > 0 ? colors.mutedForeground : colors.action }]}>
-                    {resendSecs > 0 ? ` Resend in ${resendSecs}s` : ' Resend Code'}
-                  </Text>
-                </Pressable>
-              </View>
-
-              <Pressable onPress={() => { setStep(1); setCode(['','','','','','']); setError(''); }} style={st.linkRow} hitSlop={8}>
-                <Text style={[st.link, { color: colors.action }]}>← Change Email</Text>
-              </Pressable>
-            </AnimatedReveal>
-          </View>
-        )}
-
-        {/* ════════════════════════════════════════════════════════
-            STEP 3 — New password
-        ════════════════════════════════════════════════════════ */}
-        {step === 3 && (
-          <AnimatedReveal distance={16}>
-            <Text style={[st.eyebrow, { color: colors.primary }]}>NEW PASSWORD</Text>
-            <Text style={[st.title, { color: colors.foreground }]}>Create a new{'\n'}password</Text>
-            <Text style={[st.sub, { color: colors.mutedForeground }]}>
-              Choose a strong password. It must be at least 8 characters long.
-            </Text>
-
-            {error ? <ErrorBox error={error} colors={colors} /> : null}
-
-            <Label colors={colors}>New Password</Label>
-            <View style={[st.inputShell, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.122)' }]} />
-              <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
+          <View style={st.fieldGroup}>
+            <Text style={[st.label, { color: colors.marketplaceNavy }]}>Email address</Text>
+            <View style={[st.inputShell, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBlue }]}>
+              <Feather name="mail" size={18} color={colors.marketplaceBlue} />
               <TextInput
-                value={newPass} onChangeText={(v) => { setNewPass(v); setError(''); }}
-                onFocus={revealPasswordActions}
+                testID="forgot-password-email"
+                value={email}
+                onChangeText={(value) => { setEmail(value); setError(''); }}
+                placeholder="you@example.com"
+                placeholderTextColor={colors.marketplaceMuted}
+                keyboardType="email-address"
+                autoCapitalize="none"
+                autoComplete="email"
+                accessibilityLabel="Email address"
+                style={[st.input, { color: colors.marketplaceNavy }]}
+              />
+            </View>
+          </View>
+
+          <View style={st.helperRow}>
+            <Feather name="lock" size={14} color={colors.marketplaceGold} />
+            <Text style={[st.helperText, { color: colors.marketplaceMuted }]}>
+              We’ll email a 6-digit code to reset your password.
+            </Text>
+          </View>
+
+          <AuthPrimaryButton
+            label={loading ? 'Sending…' : 'Send code'}
+            accessibilityLabel="Send password reset code"
+            loading={loading}
+            onPress={() => { void sendCode(); }}
+            variant="navy"
+          />
+
+          <View style={st.footerRow}>
+            <Text style={[st.footerText, { color: colors.marketplaceMuted }]}>Remembered it?</Text>
+            <Pressable onPress={() => router.replace('/(auth)/login')} accessibilityRole="button">
+              <Text style={[st.link, { color: colors.marketplaceBlue }]}>Back to log in</Text>
+            </Pressable>
+          </View>
+        </>
+      )}
+
+      {step === 2 && (
+        <>
+          <View style={st.otpRow} accessibilityLabel="Six-digit reset code">
+            {code.map((digit, index) => (
+              <View
+                key={index}
+                style={[
+                  st.otpBox,
+                  {
+                    backgroundColor: colors.marketplaceInput,
+                    borderColor: digit ? colors.marketplaceBlue : colors.marketplaceBorder,
+                    shadowColor: digit ? colors.marketplaceBlue : colors.marketplaceNavy,
+                  },
+                  index === code.findIndex((value) => !value) && { borderColor: colors.marketplaceGold },
+                ]}
+              >
+                <TextInput
+                  ref={(ref) => { digitRefs.current[index] = ref; }}
+                  value={digit}
+                  onChangeText={(value) => {
+                    const digits = value.replace(/\D/g, '').slice(0, 6);
+                    if (index === 0 && digits.length > 1) {
+                      setCode([...digits.split(''), '', '', '', '', ''].slice(0, 6));
+                      setError('');
+                      digitRefs.current[Math.min(digits.length, 5)]?.focus();
+                    } else {
+                      handleDigit(value, index);
+                    }
+                  }}
+                  onKeyPress={(event) => handleDigitKeyPress(event, index)}
+                  keyboardType="number-pad"
+                  maxLength={index === 0 ? 6 : 1}
+                  selectTextOnFocus
+                  autoComplete={index === 0 ? 'one-time-code' : 'off'}
+                  accessibilityLabel={`Code digit ${index + 1}`}
+                  style={[st.otpInput, { color: colors.marketplaceNavy }]}
+                />
+              </View>
+            ))}
+          </View>
+
+          <View style={st.resendRow}>
+            {resendSecs > 0 ? (
+              <Text style={[st.resendLabel, { color: colors.marketplaceMuted }]}>
+                Resend code in <Text style={[st.resendTimer, { color: colors.marketplaceNavy }]}>{countdown}</Text>
+              </Text>
+            ) : (
+              <Pressable onPress={() => { void resendCode(); }} disabled={loading} accessibilityRole="button" testID="forgot-password-resend">
+                <Text style={[st.link, { color: colors.marketplaceBlue }]}>Resend code</Text>
+              </Pressable>
+            )}
+          </View>
+
+          <AuthPrimaryButton
+            label="Verify"
+            accessibilityLabel="Verify reset code"
+            loading={loading}
+            onPress={verifyCode}
+            variant="navy"
+          />
+
+          <View style={st.footerRow}>
+            <Text style={[st.footerText, { color: colors.marketplaceMuted }]}>Wrong email?</Text>
+            <Pressable onPress={() => { setStep(1); setCode(['', '', '', '', '', '']); setError(''); }} accessibilityRole="button">
+              <Text style={[st.link, { color: colors.marketplaceBlue }]}>Change</Text>
+            </Pressable>
+          </View>
+        </>
+      )}
+
+      {step === 3 && (
+        <>
+          <View style={st.fieldGroup}>
+            <Text style={[st.label, { color: colors.marketplaceNavy }]}>New password</Text>
+            <View style={[st.inputShell, { backgroundColor: colors.marketplaceInput, borderColor: colors.marketplaceBorder }]}>
+              <Feather name="lock" size={17} color={colors.marketplaceMuted} />
+              <TextInput
+                testID="forgot-password-new-password"
+                value={newPass}
+                onChangeText={(value) => { setNewPass(value); setError(''); }}
                 secureTextEntry={!showPass}
                 placeholder="At least 8 characters"
-                placeholderTextColor={colors.mutedForeground}
-                style={[st.input, { color: colors.foreground }]}
+                placeholderTextColor={colors.marketplaceMuted}
+                autoComplete="new-password"
+                style={[st.input, { color: colors.marketplaceNavy }]}
               />
-              <Pressable onPress={() => setShowPass(!showPass)} style={st.eyeBtn} hitSlop={8}>
-                <Feather name={showPass ? 'eye-off' : 'eye'} size={16} color={colors.mutedForeground} />
+              <Pressable onPress={() => setShowPass((value) => !value)} style={st.eyeBtn} hitSlop={8} accessibilityRole="button" accessibilityLabel={showPass ? 'Hide new password' : 'Show new password'}>
+                <Text style={[st.showText, { color: colors.marketplaceMuted }]}>{showPass ? 'Hide' : 'Show'}</Text>
               </Pressable>
             </View>
+          </View>
 
-            {/* Strength indicator */}
-            {newPass.length > 0 && (
-              <View style={st.strengthRow}>
-                {[4, 6, 8, 10].map((threshold, i) => {
-                  const filled = newPass.length >= threshold;
-                  const barColor = newPass.length < 6 ? colors.destructive : newPass.length < 8 ? colors.warning : colors.action;
-                  return (
-                    <View key={i} style={[st.strengthBar, { backgroundColor: filled ? barColor : colors.border }]} />
-                  );
-                })}
-                <Text style={[st.strengthLabel, { color: newPass.length < 8 ? colors.destructive : newPass.length < 10 ? colors.warning : colors.action }]}>
-                  {newPass.length < 8 ? 'Too short' : newPass.length < 10 ? 'Fair' : 'Strong'}
-                </Text>
-              </View>
-            )}
-
-            <Label colors={colors}>Confirm Password</Label>
-            <View style={[st.inputShell, { backgroundColor: colors.glassCard, borderColor: confirmPass && confirmPass !== newPass ? '#001F3F' : colors.glassBorder }]}>
-              <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.122)' }]} />
-              <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
+          <View style={st.fieldGroup}>
+            <Text style={[st.label, { color: colors.marketplaceNavy }]}>Confirm password</Text>
+            <View style={[st.inputShell, { backgroundColor: colors.marketplaceInput, borderColor: confirmPass && confirmPass !== newPass ? colors.destructive : colors.marketplaceBorder }]}>
+              <Feather name="lock" size={17} color={colors.marketplaceMuted} />
               <TextInput
-                value={confirmPass} onChangeText={(v) => { setConfirmPass(v); setError(''); }}
-                onFocus={revealPasswordActions}
+                testID="forgot-password-confirm-password"
+                value={confirmPass}
+                onChangeText={(value) => { setConfirmPass(value); setError(''); }}
                 secureTextEntry={!showConfirm}
                 placeholder="Re-enter password"
-                placeholderTextColor={colors.mutedForeground}
-                style={[st.input, { color: colors.foreground }]}
+                placeholderTextColor={colors.marketplaceMuted}
+                autoComplete="new-password"
+                style={[st.input, { color: colors.marketplaceNavy }]}
               />
-              <Pressable onPress={() => setShowConfirm(!showConfirm)} style={st.eyeBtn} hitSlop={8}>
-                <Feather name={showConfirm ? 'eye-off' : 'eye'} size={16} color={colors.mutedForeground} />
+              <Pressable onPress={() => setShowConfirm((value) => !value)} style={st.eyeBtn} hitSlop={8} accessibilityRole="button" accessibilityLabel={showConfirm ? 'Hide confirmation password' : 'Show confirmation password'}>
+                <Text style={[st.showText, { color: colors.marketplaceMuted }]}>{showConfirm ? 'Hide' : 'Show'}</Text>
               </Pressable>
-              {confirmPass.length > 0 && (
-                <View style={st.matchIcon}>
-                  <Feather
-                    name={confirmPass === newPass ? 'check-circle' : 'x-circle'}
-                    size={15}
-                    color={confirmPass === newPass ? colors.success : colors.destructive}
-                  />
-                </View>
-              )}
             </View>
+          </View>
 
-            <AnimatedPressable
-              onPress={resetPassword}
-              style={[st.btn, { ...glassControlStyle(colors, 'action'), backgroundColor: loading ? colors.muted : colors.actionGlass, marginTop: 8 }]}
-            >
-              {loading
-                ? <Text style={[st.btnText, { color: colors.mutedForeground }]}>Updating…</Text>
-                : <>
-                    <Text style={[st.btnText, { color: colors.primaryForeground }]}>Reset Password</Text>
-                    <Feather name="unlock" size={16} color={colors.primaryForeground} />
-                  </>}
-            </AnimatedPressable>
-          </AnimatedReveal>
-        )}
-        </View>
-      </KeyboardAwareScrollViewCompat>
-    </View>
+          <AuthPrimaryButton
+            label="Reset password"
+            accessibilityLabel="Reset password"
+            loading={loading}
+            onPress={() => { void resetPassword(); }}
+            variant="navy"
+          />
+        </>
+      )}
+    </AuthScreenFrame>
   );
 }
 
@@ -418,28 +389,9 @@ export default function ForgotPasswordScreen() {
 
 function ErrorBox({ error, colors }: { error: string; colors: any }) {
   return (
-    <NavyGradientSurface style={[st.errorBox, { backgroundColor: '#001F3F18', borderColor: '#001F3F44' }]}>
-      <Feather name="alert-circle" size={14} color="#001F3F" />
-      <Text style={[st.errorText, { color: '#001F3F' }]}>{error}</Text>
-    </NavyGradientSurface>
-  );
-}
-
-function Label({ children, colors }: { children: React.ReactNode; colors: any }) {
-  return <Text style={[st.label, { color: colors.foreground }]}>{children}</Text>;
-}
-
-function GlassInput({ value, onChangeText, placeholder, keyboardType, autoCapitalize, colors }: any) {
-  return (
-    <View style={[st.inputShell, { backgroundColor: colors.marketplaceInput, borderColor: colors.marketplaceBorder }]}>
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.122)' }]} />
-      <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
-      <TextInput
-        value={value} onChangeText={onChangeText}
-        placeholder={placeholder} placeholderTextColor={colors.marketplaceMuted}
-        keyboardType={keyboardType} autoCapitalize={autoCapitalize ?? 'none'}
-        style={[st.input, { color: colors.foreground }]}
-      />
+    <View style={[st.errorBox, { backgroundColor: colors.marketplaceLightBlue, borderColor: colors.marketplaceBorder }]}>
+      <Feather name="alert-circle" size={15} color={colors.marketplaceBlue} />
+      <Text style={[st.errorText, { color: colors.marketplaceNavy }]}>{error}</Text>
     </View>
   );
 }
@@ -447,40 +399,40 @@ function GlassInput({ value, onChangeText, placeholder, keyboardType, autoCapita
 // ── Styles ────────────────────────────────────────────────────────────────────
 
 const st = StyleSheet.create({
-  screen:        { flex: 1 },
-  authHero:      { position: 'absolute', top: 0, left: 0, right: 0 },
-  heroBrand:     { position: 'absolute', left: 24, zIndex: 2 },
-  authSheet:     { flexGrow: 1, borderTopLeftRadius: 34, borderTopRightRadius: 34, paddingTop: 22, paddingHorizontal: 24, paddingBottom: 28 },
-  headerRow:     { flexDirection: 'row', alignItems: 'center', marginBottom: 24 },
-  backBtn:       { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
-  stepLabel:     { fontFamily: 'Inter_400Regular', fontSize: 11, marginBottom: 6 },
-  progressTrack: { height: 3, borderRadius: 2, overflow: 'hidden' },
-  progressFill:  { height: 3, borderRadius: 2 },
-  eyebrow:       { fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 1.6, marginBottom: 8 },
-  title:         { fontFamily: 'Inter_700Bold', fontSize: 28, lineHeight: 34, letterSpacing: -0.4, marginBottom: 10 },
-  sub:           { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 20, marginBottom: 24 },
-  label:         { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginBottom: 8, marginTop: 4 },
-  inputShell:    { height: 56, borderWidth: 1, borderRadius: 18, overflow: 'hidden', marginBottom: 16, flexDirection: 'row', alignItems: 'center' },
-  input:         { flex: 1, paddingHorizontal: 14, fontFamily: 'Inter_400Regular', fontSize: 13, zIndex: 1 },
-  eyeBtn:        { paddingHorizontal: 14, zIndex: 1 },
-  matchIcon:     { paddingRight: 8, zIndex: 1 },
-  btn:           { height: 56, borderRadius: 18, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8, marginTop: 4 },
-  btnText:       { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
-  errorBox:      { alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16 },
-  errorText:     { fontFamily: 'Inter_400Regular', fontSize: 12, flex: 1 },
-  // OTP
-  otpStepContent: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingVertical: 20 },
-  centerText:    { textAlign: 'center' },
-  otpBtn:        { alignSelf: 'stretch' },
-  otpRow:        { flexDirection: 'row', gap: 10, justifyContent: 'center', marginBottom: 28, marginTop: 4 },
-  otpBox:        { width: 48, height: 58, borderRadius: 14, borderWidth: 1.5, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', shadowOpacity: 0.25, shadowRadius: 6, shadowOffset: { width: 0, height: 2 }, elevation: 3 },
-  otpInput:      { fontFamily: 'Inter_700Bold', fontSize: 24, textAlign: 'center', width: '100%', height: '100%', zIndex: 1 },
-  resendRow:     { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', marginTop: 16 },
-  resendLabel:   { fontFamily: 'Inter_400Regular', fontSize: 12 },
-  linkRow:       { alignItems: 'center', marginTop: 14 },
-  link:          { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
-  // Password strength
-  strengthRow:   { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: -10, marginBottom: 14 },
-  strengthBar:   { flex: 1, height: 3, borderRadius: 2 },
-  strengthLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 10, marginLeft: 4 },
+  modeRow: { flexDirection: 'row', gap: 10, marginBottom: 2 },
+  modeOption: { flex: 1, height: 48, borderWidth: 1, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  modeOptionSelected: {},
+  modeText: { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
+  fieldGroup: { gap: 7 },
+  label: { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginLeft: 4 },
+  inputShell: { height: 60, borderWidth: 1.5, borderRadius: 20, paddingHorizontal: 16, gap: 12, flexDirection: 'row', alignItems: 'center' },
+  input: { flex: 1, minWidth: 0, paddingVertical: 0, fontFamily: 'Inter_400Regular', fontSize: 14, outlineWidth: 0, backgroundColor: 'transparent' },
+  eyeBtn: { paddingHorizontal: 5, paddingVertical: 8 },
+  showText: { fontFamily: 'Inter_500Medium', fontSize: 12 },
+  helperRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginVertical: 1 },
+  helperText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18 },
+  footerRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 5, flexWrap: 'wrap', paddingVertical: 4 },
+  footerText: { fontFamily: 'Inter_400Regular', fontSize: 13 },
+  errorBox: { borderRadius: 12, borderWidth: 1, padding: 11, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  errorText: { fontFamily: 'Inter_500Medium', fontSize: 12, flex: 1, lineHeight: 17 },
+  otpRow: { flexDirection: 'row', gap: 8, justifyContent: 'center', marginTop: 10, marginBottom: 8 },
+  otpBox: {
+    flex: 1,
+    maxWidth: 52,
+    height: 60,
+    borderRadius: 19,
+    borderWidth: 1.5,
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowOpacity: 0.08,
+    shadowRadius: 7,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
+  },
+  otpInput: { fontFamily: 'Inter_700Bold', fontSize: 24, textAlign: 'center', width: '100%', height: '100%', paddingVertical: 0, zIndex: 1 },
+  resendRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', minHeight: 28, marginBottom: 4 },
+  resendLabel: { fontFamily: 'Inter_400Regular', fontSize: 13 },
+  resendTimer: { fontFamily: 'Inter_700Bold', fontSize: 14 },
+  link: { fontFamily: 'Inter_700Bold', fontSize: 13 },
 });

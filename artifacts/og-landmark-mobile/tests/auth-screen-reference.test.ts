@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const authUI = read('components/AuthScreenUI.tsx');
+const login = read('app/(auth)/login.tsx');
+const signup = read('app/(auth)/signup.tsx');
+const forgot = read('app/(auth)/forgot-password.tsx');
+
+test('login keeps the reference hero, remembered state, social buttons, and guest entry', () => {
+  assert.match(login, /heroTitle=\{tr\('authLoginHeading'\)\}/);
+  assert.match(login, /heroArt="landscape"/);
+  assert.match(login, /accessibilityRole="checkbox"[\s\S]*accessibilityState=\{\{ checked: true \}\}/);
+  assert.match(login, /testID="login-forgot-password"/);
+  assert.match(login, /providers=\{\['Google', 'Apple'\]\}/);
+  assert.match(login, /testID="login-continue-as-guest"/);
+  assert.match(authUI, /RadialGradient/);
+  assert.match(authUI, /borderTopLeftRadius: 38/);
+  assert.match(authUI, /showArrow = false/);
+});
+
+test('signup follows the reference field order and keeps the single public User account', () => {
+  const name = signup.indexOf('testID="signup-name-input"');
+  const phone = signup.indexOf('testID="signup-phone-input"');
+  const email = signup.indexOf('testID="signup-email-input"');
+  const password = signup.indexOf('testID="signup-password-input"');
+  assert.ok(name >= 0 && name < phone && phone < email && email < password);
+  assert.match(signup, /role: 'user'/);
+  assert.doesNotMatch(signup, /\bBuyer\b|\bOwner\b|\bAgent\b/);
+  assert.match(signup, /strengthBars/);
+  assert.doesNotMatch(signup, /AuthSocialButtons/);
+});
+
+test('forgot password stays email-only and preserves API-backed reset actions', () => {
+  assert.match(forgot, /requestPasswordReset\(email\.trim\(\)\.toLowerCase\(\)\)/);
+  assert.match(forgot, /confirmPasswordReset\(email\.trim\(\)\.toLowerCase\(\), sentCode, newPass\)/);
+  assert.match(forgot, /Phone reset is not supported/);
+  assert.match(forgot, /We’ll email a 6-digit code/);
+  assert.match(forgot, /testID="forgot-password-email"/);
+});
+
+test('password reset OTP keeps six-digit entry, resend timer, and change-email action', () => {
+  assert.match(forgot, /keyboardType="number-pad"/);
+  assert.match(forgot, /autoComplete=\{index === 0 \? 'one-time-code' : 'off'\}/);
+  assert.match(forgot, /const countdown =/);
+  assert.match(forgot, /testID="forgot-password-resend"/);
+  assert.match(forgot, /Wrong email\?/);
+  assert.match(forgot, /setCode\(\[\.\.\.digits\.split\(''\)/);
+});

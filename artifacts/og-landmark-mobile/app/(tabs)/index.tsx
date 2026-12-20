@@ -17,7 +17,6 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import { AnimatedReveal } from '@/components/AnimatedReveal';
 import { SkeletonShimmer } from '@/components/SkeletonShimmer';
-import { PropertyCard } from '@/components/PropertyCard';
 import { useColors } from '@/hooks/useColors';
 import brandColors from '@/constants/colors';
 import { useLanguage } from '@/context/LanguageContext';
@@ -54,7 +53,6 @@ import { StatusNotice } from '@/components/PolishedUI';
 import { glassControlStyle } from '@/components/glassControls';
 import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
-import { PromiseSection } from '@/components/PromiseSection';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -570,26 +568,26 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
 
 const fp = StyleSheet.create({
   // ── Card ──────────────────────────────────────────────────────────────────
-  card:         { width: 272, borderRadius: 24, overflow: 'hidden', marginRight: 14, shadowOpacity: 0.24, shadowRadius: 18, shadowOffset: { width: 0, height: 12 }, elevation: 5 },
-  imageFrame:   { height: 170, overflow: 'hidden', position: 'relative' },
+  card:         { width: 204, borderRadius: 20, overflow: 'hidden', marginRight: 12, shadowOpacity: 0.14, shadowRadius: 14, shadowOffset: { width: 0, height: 7 }, elevation: 4 },
+  imageFrame:   { height: 126, overflow: 'hidden', position: 'relative' },
   image:        { ...StyleSheet.absoluteFill },
-  topRow:       { position: 'absolute', top: 12, left: 12, right: 12, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  badge:        { borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6 },
-  badgeText:    { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: '#FFFFFF' },
-  saveBtn:      { width: 34, height: 34, borderRadius: 17, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', shadowColor: '#001F3F', shadowOpacity: 0.14, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
-  price:        { position: 'absolute', left: 14, bottom: 10, fontFamily: 'Inter_700Bold', fontSize: 20, color: '#FFFFFF', textShadowColor: 'rgba(0, 31, 63, 0.40)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 5 },
-  info:         { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 16 },
+  topRow:       { position: 'absolute', top: 9, left: 9, right: 9, flexDirection: 'row', alignItems: 'center', gap: 5 },
+  badge:        { borderRadius: 8, paddingHorizontal: 8, paddingVertical: 5 },
+  badgeText:    { fontFamily: 'Inter_600SemiBold', fontSize: 9, color: '#FFFFFF' },
+  saveBtn:      { width: 30, height: 30, borderRadius: 15, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', shadowColor: '#001F3F', shadowOpacity: 0.14, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
+  price:        { position: 'absolute', left: 11, bottom: 8, fontFamily: 'Inter_700Bold', fontSize: 16, color: '#FFFFFF', textShadowColor: 'rgba(0, 31, 63, 0.40)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 5 },
+  info:         { paddingHorizontal: 11, paddingTop: 10, paddingBottom: 11 },
   detailsHit:   { minWidth: 0 },
-  title:        { fontFamily: 'Inter_600SemiBold', fontSize: 15, lineHeight: 19 },
-  metaRow:      { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3 },
-  meta:         { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 12 },
-  specRow:      { flexDirection: 'row', alignItems: 'center', gap: 5, flexWrap: 'wrap', marginTop: 10, marginBottom: 12 },
-  spec:         { fontFamily: 'Inter_500Medium', fontSize: 12, marginRight: 4 },
-  cardActionsRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  videoTourBtn: { flex: 1, minHeight: 38, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 12, paddingHorizontal: 8 },
-  videoTourText: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
-  viewBtn:      { flex: 1, minHeight: 38, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderRadius: 12, paddingHorizontal: 10 },
-  viewBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
+  title:        { fontFamily: 'Inter_600SemiBold', fontSize: 13, lineHeight: 17 },
+  metaRow:      { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 3 },
+  meta:         { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 10 },
+  specRow:      { flexDirection: 'row', alignItems: 'center', gap: 4, flexWrap: 'wrap', marginTop: 7, marginBottom: 8 },
+  spec:         { fontFamily: 'Inter_500Medium', fontSize: 10, marginRight: 2 },
+  cardActionsRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  videoTourBtn: { flex: 1, minHeight: 32, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, borderRadius: 10, paddingHorizontal: 5 },
+  videoTourText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
+  viewBtn:      { flex: 1, minHeight: 32, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, borderRadius: 10, paddingHorizontal: 6 },
+  viewBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
 
   // ── Fullscreen player ─────────────────────────────────────────────────────
   fsContainer:  { flex: 1, backgroundColor: '#001F3F' },
@@ -739,133 +737,80 @@ function AgentCarousel({ agents, colors, isVisible, onAgentPress }: { agents: Sa
 }
 
 function AgentCard({ agent, colors, isDuplicate = false, onPress }: { agent: SampleAgent; colors: Colors; isDuplicate?: boolean; onPress: () => void }) {
-  const primarySpecialty = agent.specialties.find((specialty) => specialty.trim().length > 0);
+  const phone = (agent.profilePhone || agent.phone || '').replace(/[^\d+]/g, '');
+  const whatsappPhone = phone.replace(/\D/g, '');
+  const openCall = () => {
+    if (phone) void Linking.openURL(`tel:${phone}`).catch(() => undefined);
+  };
+  const openChat = () => {
+    if (whatsappPhone) void Linking.openURL(`https://wa.me/${whatsappPhone}`).catch(() => undefined);
+  };
 
   return (
-    <Pressable
-      onPress={onPress}
+    <View
+      style={[ac.card, { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy }]}
       accessibilityElementsHidden={isDuplicate}
       importantForAccessibility={isDuplicate ? 'no-hide-descendants' : 'auto'}
     >
-      <View style={[ac.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-        <NavyGradientSurface style={ac.photoWrap}>
-          {agent.profileImage ? (
-            <Image source={agent.profileImage} style={ac.photo} resizeMode="cover" />
-          ) : (
-            <View style={[ac.avatar, { backgroundColor: agent.color }]}>
-              <Text style={ac.initials}>{agent.initials}</Text>
-            </View>
-          )}
-          <LinearGradient
-            colors={['transparent', 'rgba(0, 31, 63, 0.780)']}
-            style={StyleSheet.absoluteFill}
-          />
-          <View style={ac.photoAccent} />
-          {agent.verified && (
-            <View style={ac.verifiedBadge}>
-              <Feather name="shield" size={10} color={brandColors.light.splashWhite} />
-              <Text style={ac.badgeText}>VERIFIED</Text>
-            </View>
-          )}
-          <View style={ac.photoMeta}>
-            <NavyGradientSurface style={ac.availabilityDot} />
-            <Text style={ac.availabilityText}>Available for consultation</Text>
+      <View style={[ac.avatarWrap, { borderColor: colors.marketplaceGold }]}>
+        {agent.profileImage ? (
+          <Image source={agent.profileImage} style={ac.avatarImage} resizeMode="cover" />
+        ) : (
+          <NavyGradientSurface style={ac.avatar}>
+            <Text style={ac.initials}>{agent.initials}</Text>
+          </NavyGradientSurface>
+        )}
+        {agent.verified && (
+          <View style={[ac.verifiedBadge, { backgroundColor: colors.marketplaceGold }]}>
+            <Feather name="check" size={11} color={colors.marketplaceNavy} />
           </View>
-        </NavyGradientSurface>
-
-        <View style={ac.body}>
-          <Text style={[ac.name, { color: colors.foreground }]} numberOfLines={1}>{agent.displayName}</Text>
-          <Text style={[ac.agency, { color: colors.mutedForeground }]} numberOfLines={1}>{agent.agency}</Text>
-
-          <View style={ac.ratingRow}>
-            <View style={ac.stars}>
-              {Array.from({ length: 5 }).map((_, index) => (
-                <FontAwesome key={index} name="star" size={12} color={brandColors.light.action} />
-              ))}
-            </View>
-            <Text style={[ac.ratingValue, { color: colors.foreground }]}>{agent.rating.toFixed(1)}</Text>
-            <Text style={[ac.reviewCount, { color: colors.mutedForeground }]}>({agent.reviewCount} reviews)</Text>
-          </View>
-
-          <View style={ac.stats}>
-            <View style={[ac.stat, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
-              <Feather name="award" size={13} color={colors.action} />
-              <View>
-                <Text style={[ac.statVal, { color: colors.foreground }]}>{agent.years}+ years</Text>
-                <Text style={[ac.statLabel, { color: colors.mutedForeground }]}>Experience</Text>
-              </View>
-            </View>
-            <View style={[ac.stat, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
-              <Feather name="home" size={13} color={colors.action} />
-              <View>
-                <Text style={[ac.statVal, { color: colors.foreground }]}>{agent.listings}</Text>
-                <Text style={[ac.statLabel, { color: colors.mutedForeground }]}>Active listings</Text>
-              </View>
-            </View>
-          </View>
-
-          <View style={ac.areasRow}>
-            <NavyGradientSurface style={[ac.locationIcon, { backgroundColor: colors.action + '13' }]}>
-              <Feather name="map-pin" size={10} color={colors.action} />
-            </NavyGradientSurface>
-            <Text style={[ac.areasText, { color: colors.mutedForeground }]} numberOfLines={1}>
-              {agent.areas.join(' · ')}
-            </Text>
-          </View>
-
-          <View style={ac.footerRow}>
-            {primarySpecialty ? (
-              <View style={[ac.chip, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
-                <Text style={[ac.chipText, { color: colors.mutedForeground }]} numberOfLines={1}>
-                  {primarySpecialty}
-                </Text>
-              </View>
-            ) : null}
-            <NavyGradientPressable onPress={onPress} style={[ac.cta, glassControlStyle(colors, 'gold')]}>
-              <Text style={[ac.ctaText, { color: colors.primaryActionForeground }]}>View profile</Text>
-              <Feather name="arrow-up-right" size={13} color={colors.primaryActionForeground} />
-            </NavyGradientPressable>
-          </View>
-        </View>
+        )}
       </View>
-    </Pressable>
+
+      <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`View ${agent.displayName}`} style={ac.profile}>
+        <Text style={[ac.name, { color: colors.marketplaceNavy }]} numberOfLines={1}>{agent.displayName}</Text>
+        <Text style={[ac.agency, { color: colors.marketplaceMuted }]} numberOfLines={1}>{agent.agency}</Text>
+        <View style={ac.ratingRow}>
+          {agent.rating > 0 ? <FontAwesome name="star" size={11} color={colors.marketplaceGold} /> : null}
+          <Text style={[ac.ratingValue, { color: colors.marketplaceNavy }]}>
+            {agent.rating > 0 ? agent.rating.toFixed(1) : 'Profile'}
+          </Text>
+          {agent.listings > 0 ? (
+            <Text style={[ac.reviewCount, { color: colors.marketplaceMuted }]}>· {agent.listings} listings</Text>
+          ) : null}
+        </View>
+      </Pressable>
+
+      <View style={ac.actionRow}>
+        <Pressable onPress={openCall} disabled={!phone} accessibilityRole="button" accessibilityLabel={`Call ${agent.displayName}`} style={[ac.actionButton, { backgroundColor: colors.marketplaceLightBlue, opacity: phone ? 1 : 0.5 }]}>
+          <Feather name="phone" size={13} color={colors.marketplaceBlue} />
+          <Text style={[ac.actionText, { color: colors.marketplaceBlue }]}>Call</Text>
+        </Pressable>
+        <Pressable onPress={openChat} disabled={!whatsappPhone} accessibilityRole="button" accessibilityLabel={`Chat with ${agent.displayName}`} style={[ac.actionButton, { backgroundColor: colors.marketplaceNavy, opacity: whatsappPhone ? 1 : 0.5 }]}>
+          <Feather name="message-circle" size={13} color={colors.marketplaceSurface} />
+          <Text style={[ac.actionText, { color: colors.marketplaceSurface }]}>Chat</Text>
+        </Pressable>
+      </View>
+    </View>
   );
 }
 
 const ac = StyleSheet.create({
-  card:         { width: 250, borderRadius: 22, overflow: 'hidden', marginRight: 14,
-                  shadowColor: '#001F3F', shadowOpacity: 0.16, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
-  photoWrap:    { height: 142, backgroundColor: '#001F3F', overflow: 'hidden' },
-  photo:        { width: '100%', height: '100%' },
-  photoAccent:  { position: 'absolute', left: 0, bottom: 0, width: 4, height: 46, backgroundColor: brandColors.light.splashWhite },
-  avatar:       { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  initials:     { fontFamily: 'Inter_700Bold', fontSize: 34, color: '#FFFDF7' },
-  verifiedBadge:{ position: 'absolute', top: 12, right: 12, flexDirection: 'row', alignItems: 'center', gap: 4,
-                  borderWidth: 1, borderColor: brandColors.light.splashWhite + '85', backgroundColor: 'rgba(0, 31, 63, 0.761)',
-                  borderRadius: 12, paddingHorizontal: 8, paddingVertical: 5 },
-  badgeText:    { fontFamily: 'Inter_700Bold', fontSize: 8, color: '#FFFDF7', letterSpacing: 0.7 },
-  photoMeta:    { position: 'absolute', left: 13, bottom: 11, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  availabilityDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#001F3F', borderWidth: 1, borderColor: '#FFFDF7' },
-  availabilityText:{ fontFamily: 'Inter_600SemiBold', fontSize: 9, color: '#FFFDF7', letterSpacing: 0.15 },
-  body:         { padding: 15 },
-  name:         { fontFamily: 'Inter_700Bold', fontSize: 16, lineHeight: 21, marginBottom: 2 },
-  agency:       { fontFamily: 'Inter_400Regular', fontSize: 10.5, marginBottom: 9 },
-  ratingRow:    { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
-  stars:        { flexDirection: 'row', gap: 2, marginRight: 7 },
-  ratingValue:  { fontFamily: 'Inter_700Bold', fontSize: 11, marginRight: 4 },
-  reviewCount:  { fontFamily: 'Inter_400Regular', fontSize: 9.5 },
-  stats:        { flexDirection: 'row', gap: 7, marginBottom: 10 },
-  stat:         { flex: 1, minHeight: 46, flexDirection: 'row', alignItems: 'center', gap: 7, borderWidth: 1, borderRadius: 11, paddingHorizontal: 8, paddingVertical: 7 },
-  statVal:      { fontFamily: 'Inter_700Bold', fontSize: 10.5 },
-  statLabel:    { fontFamily: 'Inter_400Regular', fontSize: 8.5, marginTop: 1 },
-  areasRow:     { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 12 },
-  locationIcon: { width: 24, height: 24, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
-  areasText:    { fontFamily: 'Inter_500Medium', fontSize: 9.5, flex: 1 },
-  footerRow:    { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  chip:         { flex: 1, borderRadius: 9, borderWidth: 1, paddingHorizontal: 8, paddingVertical: 8 },
-  chipText:     { fontFamily: 'Inter_600SemiBold', fontSize: 9, textAlign: 'center' },
-  cta:          { flex: 1, minHeight: 36, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5 },
-  ctaText:      { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
+  card: { width: 174, minHeight: 206, marginRight: 12, borderRadius: 20, padding: 12, alignItems: 'center', shadowOpacity: 0.11, shadowRadius: 13, shadowOffset: { width: 0, height: 7 }, elevation: 3 },
+  avatarWrap: { width: 68, height: 68, borderWidth: 2, borderRadius: 34, padding: 3, marginBottom: 8, position: 'relative' },
+  avatarImage: { width: '100%', height: '100%', borderRadius: 30 },
+  avatar: { flex: 1, borderRadius: 30, alignItems: 'center', justifyContent: 'center' },
+  initials: { fontFamily: 'Inter_700Bold', fontSize: 21, color: '#FFFFFF' },
+  verifiedBadge: { position: 'absolute', right: -2, bottom: -1, width: 21, height: 21, borderRadius: 11, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#FFFFFF' },
+  profile: { width: '100%', alignItems: 'center', flex: 1, minHeight: 59 },
+  name: { fontFamily: 'Inter_700Bold', fontSize: 12, marginBottom: 2 },
+  agency: { fontFamily: 'Inter_400Regular', fontSize: 9, marginBottom: 5 },
+  ratingRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  ratingValue: { fontFamily: 'Inter_700Bold', fontSize: 10 },
+  reviewCount: { fontFamily: 'Inter_500Medium', fontSize: 9 },
+  actionRow: { width: '100%', flexDirection: 'row', gap: 7, marginTop: 8 },
+  actionButton: { flex: 1, minHeight: 32, borderRadius: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
+  actionText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
 });
 
 // ─── Project Showcase Card ────────────────────────────────────────────────────
@@ -957,43 +902,67 @@ const pcs = StyleSheet.create({
 // ─── Dev Project Card ──────────────────────────────────────────────────────────
 
 function DevProjectCard({ project, colors, onPress }: { project: DeveloperProject; colors: Colors; onPress: () => void }) {
-  const fillPct = project.totalUnits > 0 ? Math.round(((project.totalUnits - project.availableUnits) / project.totalUnits) * 100) : 0;
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [dpc.card, { backgroundColor: colors.card, borderColor: colors.border, opacity: pressed ? 0.9 : 1 }]}>
+    <View style={[dpc.card, { shadowColor: colors.marketplaceNavy }]}>
       {project.coverImageUri ? (
         <Image source={{ uri: project.coverImageUri }} style={dpc.image} resizeMode="cover" />
       ) : (
-        <View style={[dpc.imagePlaceholder, { backgroundColor: colors.secondary }]}>
-          <Feather name="layers" size={28} color={colors.mutedForeground} />
+        <View style={[dpc.imagePlaceholder, { backgroundColor: colors.marketplaceLightBlue }]}>
+          <Feather name="layers" size={28} color={colors.marketplaceBlue} />
         </View>
       )}
-      <LinearGradient colors={['#001F3F00', '#001F3F88']} style={dpc.gradient} />
-      <NavyGradientSurface style={[dpc.statusBadge, { backgroundColor: colors.gold + 'cc' }]}>
-        <Text style={dpc.statusText}>{project.status}</Text>
-      </NavyGradientSurface>
-      <View style={dpc.info}>
-        <Text style={dpc.name} numberOfLines={1}>{project.name}</Text>
-        <Text style={dpc.type} numberOfLines={1}>{project.type} · {project.city}</Text>
-        <View style={dpc.progressBg}><View style={[dpc.progressFill, { width: `${fillPct}%` as any }]} /></View>
-        <Text style={dpc.units}>{project.availableUnits} of {project.totalUnits} units available</Text>
+      <LinearGradient colors={['rgba(0, 31, 63, 0.04)', 'rgba(0, 31, 63, 0.88)']} locations={[0.28, 1]} style={dpc.gradient} />
+      <View style={dpc.badgeRow}>
+        <View style={[dpc.statusBadge, { backgroundColor: project.paymentPlanAvailable ? colors.marketplaceGold : colors.marketplaceNavy }]}>
+          <Text style={[dpc.statusText, { color: project.paymentPlanAvailable ? colors.marketplaceGoldForeground : colors.marketplaceSurface }]}>
+            {project.paymentPlanAvailable ? 'Easy installments' : project.status}
+          </Text>
+        </View>
+        {project.expectedCompletion ? (
+          <View style={dpc.completionBadge}>
+            <Text style={dpc.completionText} numberOfLines={1}>Possession {project.expectedCompletion}</Text>
+          </View>
+        ) : null}
       </View>
-    </Pressable>
+      <View style={dpc.info}>
+        <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`View ${project.name}`} style={dpc.infoText}>
+          <Text style={dpc.name} numberOfLines={1}>{project.name}</Text>
+          <Text style={dpc.type} numberOfLines={1}>{project.area ? `${project.area}, ` : ''}{project.city}</Text>
+        </Pressable>
+        <View style={dpc.footer}>
+          <View style={dpc.priceWrap}>
+            <Text style={dpc.priceLabel}>Starting price</Text>
+            <Text style={dpc.price}>{formatPrice(project.startingPrice, 'For Sale')}</Text>
+          </View>
+          <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`Explore ${project.name}`} style={[dpc.exploreButton, { backgroundColor: colors.marketplaceSurface }]}>
+            <Text style={[dpc.exploreText, { color: colors.marketplaceNavy }]}>Explore</Text>
+          </Pressable>
+        </View>
+      </View>
+    </View>
   );
 }
 
 const dpc = StyleSheet.create({
-  card:             { width: 250, height: 270, borderRadius: 22, overflow: 'hidden', marginRight: 14, position: 'relative' },
+  card:             { width: 320, height: 224, borderRadius: 22, overflow: 'hidden', marginRight: 14, position: 'relative', shadowOpacity: 0.14, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 4 },
   image:            { ...StyleSheet.absoluteFill },
   imagePlaceholder: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   gradient:         { ...StyleSheet.absoluteFill },
-  statusBadge:      { position: 'absolute', top: 14, left: 14, borderRadius: 8, paddingHorizontal: 9, paddingVertical: 5 },
-  statusText:       { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#FFFDF7', letterSpacing: 0.4 },
-  info:             { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 16 },
-  name:             { fontFamily: 'Inter_700Bold', fontSize: 15, color: '#FFFDF7', marginBottom: 3 },
-  type:             { fontFamily: 'Inter_400Regular', fontSize: 10, color: '#FFFDF7BB', marginBottom: 8 },
-  progressBg:       { height: 3, backgroundColor: '#FFFDF733', borderRadius: 2, overflow: 'hidden', marginBottom: 5 },
-  progressFill:     { height: 3, backgroundColor: brandColors.light.splashWhite, borderRadius: 2 },
-  units:            { fontFamily: 'Inter_400Regular', fontSize: 9, color: '#FFFDF7AA' },
+  badgeRow:         { position: 'absolute', top: 12, left: 12, right: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
+  statusBadge:      { borderRadius: 9, paddingHorizontal: 10, paddingVertical: 6 },
+  statusText:       { fontFamily: 'Inter_700Bold', fontSize: 9 },
+  completionBadge:  { maxWidth: '55%', borderRadius: 9, paddingHorizontal: 10, paddingVertical: 6, backgroundColor: 'rgba(255,255,255,0.28)' },
+  completionText:   { fontFamily: 'Inter_600SemiBold', fontSize: 9, color: '#FFFFFF' },
+  info:             { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 14 },
+  infoText:         { marginBottom: 9 },
+  name:             { fontFamily: 'Inter_700Bold', fontSize: 16, color: '#FFFFFF', marginBottom: 2 },
+  type:             { fontFamily: 'Inter_400Regular', fontSize: 10, color: '#FFFFFFD6', marginBottom: 9 },
+  footer:           { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 },
+  priceWrap:        { flex: 1 },
+  priceLabel:       { fontFamily: 'Inter_500Medium', fontSize: 9, color: '#FFFFFFC9', marginBottom: 2 },
+  price:            { fontFamily: 'Inter_700Bold', fontSize: 15, color: '#F2B84B' },
+  exploreButton:    { minWidth: 72, minHeight: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
+  exploreText:      { fontFamily: 'Inter_700Bold', fontSize: 11 },
 });
 
 // ─── Recommended For You ───────────────────────────────────────────────────────
@@ -1007,7 +976,7 @@ function RecommendedCard({ property, colors, onPress }: { property: Property; co
       <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`View ${property.title}`} style={rc.imageWrap}>
         <Image source={property.image} style={rc.image} resizeMode="cover" />
         <View style={[rc.matchChip, { backgroundColor: colors.marketplaceGold }]}>
-          <Text style={[rc.matchText, { color: colors.marketplaceGoldForeground }]}>PICKED FOR YOU</Text>
+          <Text style={[rc.matchText, { color: colors.marketplaceGoldForeground }]} numberOfLines={1}>{property.type}</Text>
         </View>
         <PropertyDemoBadge visible={property.isDemo === true} compact style={rc.demoBadge} />
       </Pressable>
@@ -1038,19 +1007,84 @@ function RecommendedCard({ property, colors, onPress }: { property: Property; co
 }
 
 const rc = StyleSheet.create({
-  card:         { width: '100%', minHeight: 144, flexDirection: 'row', gap: 12, padding: 10, borderRadius: 22, overflow: 'hidden', shadowOpacity: 0.15, shadowRadius: 14, shadowOffset: { width: 0, height: 8 }, elevation: 3 },
-  imageWrap:    { width: 116, height: 124, borderRadius: 16, overflow: 'hidden', flexShrink: 0, position: 'relative' },
+  card:         { width: '100%', minHeight: 104, flexDirection: 'row', gap: 10, padding: 8, borderRadius: 18, overflow: 'hidden', shadowOpacity: 0.11, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
+  imageWrap:    { width: 92, height: 88, borderRadius: 14, overflow: 'hidden', flexShrink: 0, position: 'relative' },
   image:        { ...StyleSheet.absoluteFill },
-  saveBtn:      { position: 'absolute', top: 14, right: 14, width: 30, height: 30, borderRadius: 15, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
-  matchChip:    { position: 'absolute', top: 8, left: 8, borderRadius: 9, paddingHorizontal: 8, paddingVertical: 5, maxWidth: '90%' },
+  saveBtn:      { position: 'absolute', top: 11, right: 11, width: 28, height: 28, borderRadius: 14, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
+  matchChip:    { position: 'absolute', top: 6, left: 6, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 4, maxWidth: '88%' },
   demoBadge:    { position: 'absolute', top: 38, left: 8 },
-  matchText:    { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.3 },
-  body:         { flex: 1, minWidth: 0, paddingVertical: 3, paddingRight: 28 },
+  matchText:    { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 0.25 },
+  body:         { flex: 1, minWidth: 0, paddingVertical: 2, paddingRight: 26 },
   detailsHit:   { flex: 1 },
-  price:        { fontFamily: 'Inter_700Bold', fontSize: 17, marginTop: 'auto' },
-  title:        { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 18, marginBottom: 3 },
-  meta:         { fontFamily: 'Inter_400Regular', fontSize: 12, marginBottom: 4 },
-  spec:         { fontFamily: 'Inter_400Regular', fontSize: 11 },
+  price:        { fontFamily: 'Inter_700Bold', fontSize: 14, marginTop: 'auto' },
+  title:        { fontFamily: 'Inter_600SemiBold', fontSize: 12, lineHeight: 15, marginBottom: 2 },
+  meta:         { fontFamily: 'Inter_400Regular', fontSize: 10, marginBottom: 3 },
+  spec:         { fontFamily: 'Inter_400Regular', fontSize: 9 },
+});
+
+function HomeLatestCard({ property, colors, onPress }: { property: Property; colors: Colors; onPress: () => void }) {
+  const { isSaved, toggleSaved } = useSaved();
+  const saved = isSaved(property.id);
+  const image = propertyImages(property)[0] ?? property.image;
+
+  return (
+    <View style={[hl.card, { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy }]}>
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={`View ${property.title}`}
+        style={hl.imageWrap}
+      >
+        <ExpoImage source={toExpoImageSource(image)} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" />
+        <LinearGradient
+          pointerEvents="none"
+          colors={['transparent', 'rgba(0, 31, 63, 0.34)']}
+          style={StyleSheet.absoluteFill}
+        />
+        <View style={[hl.typeBadge, { backgroundColor: colors.marketplaceNavy }]}>
+          <Text style={hl.typeBadgeText} numberOfLines={1}>{property.type}</Text>
+        </View>
+        <PropertyDemoBadge visible={property.isDemo === true} compact style={hl.demoBadge} />
+      </Pressable>
+      <Pressable
+        onPress={() => { toggleSaved(property.id); void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); }}
+        accessibilityRole="button"
+        accessibilityLabel={saved ? 'Remove from favorites' : 'Save to favorites'}
+        style={hl.saveBtn}
+      >
+        <Feather name="heart" size={14} color={saved ? colors.marketplaceBlue : colors.marketplaceNavy} />
+      </Pressable>
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={`View ${property.title}`}
+        style={hl.body}
+      >
+        <Text style={[hl.price, { color: colors.marketplaceNavy }]} numberOfLines={1}>
+          {formatPrice(property.price, property.status)}
+        </Text>
+        <Text style={[hl.title, { color: colors.marketplaceNavy }]} numberOfLines={2}>
+          {property.title}
+        </Text>
+        <Text style={[hl.meta, { color: colors.marketplaceMuted }]} numberOfLines={1}>
+          {property.type} · {property.city}
+        </Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const hl = StyleSheet.create({
+  card: { width: 174, marginRight: 12, borderRadius: 18, overflow: 'hidden', shadowOpacity: 0.1, shadowRadius: 13, shadowOffset: { width: 0, height: 7 }, elevation: 3 },
+  imageWrap: { height: 108, overflow: 'hidden', position: 'relative' },
+  typeBadge: { position: 'absolute', top: 8, left: 8, maxWidth: '78%', borderRadius: 7, paddingHorizontal: 7, paddingVertical: 4 },
+  typeBadgeText: { color: '#FFFFFF', fontFamily: 'Inter_600SemiBold', fontSize: 8 },
+  demoBadge: { position: 'absolute', top: 35, left: 8 },
+  saveBtn: { position: 'absolute', top: 8, right: 8, width: 28, height: 28, borderRadius: 14, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
+  body: { minHeight: 78, paddingHorizontal: 10, paddingTop: 8, paddingBottom: 10 },
+  price: { fontFamily: 'Inter_700Bold', fontSize: 13, marginBottom: 3 },
+  title: { fontFamily: 'Inter_600SemiBold', fontSize: 11, lineHeight: 14, marginBottom: 3 },
+  meta: { fontFamily: 'Inter_400Regular', fontSize: 9 },
 });
 
 // ─── Agricultural & Commercial Card ──────────────────────────────────────────
@@ -1313,7 +1347,6 @@ export default function HomeScreen() {
   const insets     = useSafeAreaInsets();
   const tabBarHeight = useTabBarHeight();
   const tabBarScrollHandler = useTabBarScrollHandler();
-  const { role } = useAuth();
   const [locationPermission, requestLocationPermission] = Location.useForegroundPermissions();
   const { hiddenDemoPropertyIds } = useDemoPropertyVisibility();
   const { toggleSaved } = useSaved();
@@ -1668,14 +1701,6 @@ export default function HomeScreen() {
   }), [allProps, homeMode, transaction]);
   // Keep the Home viewport light; the complete catalogue remains available in Explore.
   const featuredProps = useMemo(() => modeProps.filter((p) => p.featured).slice(0, 8), [modeProps]);
-  const agriProps = useMemo(
-    () => modeProps.filter((p) => p.type === 'Agriculture Land').slice(0, 6),
-    [modeProps],
-  );
-  const commercialProps = useMemo(
-    () => modeProps.filter((p) => p.type === 'Commercial').slice(0, 6),
-    [modeProps],
-  );
   const latestProps = useMemo(() => selectLatestProperties(modeProps), [modeProps]);
   const bannerListingPhotos = useMemo(
     () => selectHomeBannerListingPhotos(featuredProps, latestProps),
@@ -1694,13 +1719,14 @@ export default function HomeScreen() {
     () => selectRecommendedProperties(modeProps, transaction),
     [modeProps, transaction],
   );
-  const visibleAgents = managedAgents;
-
-  const ctaContent = role === 'agent'
-    ? { eyebrow: 'AGENT PORTAL', title: 'Manage your\nlistings', desc: 'Add new properties or track your existing listings.', btn1: 'Add Property', btn1Route: '/(tabs)/post-ad', btn2: 'My Listings', btn2Route: '/(tabs)/listings' }
-    : role === 'developer'
-    ? { eyebrow: 'DEVELOPER PORTAL', title: 'Promote your\nprojects', desc: 'Showcase your developments to thousands of buyers.', btn1: 'My Projects', btn1Route: '/(tabs)/dashboard', btn2: 'Post Property', btn2Route: '/(tabs)/post-ad' }
-    : { eyebrow: 'HAVE A PROPERTY?', title: 'Sell or rent\nwith OG Landmark', desc: 'Connect your property with verified buyers and tenants across Okara District.', btn1: 'Post a Property', btn1Route: '/(tabs)/post-ad', btn2: 'Join as an Agent', btn2Route: '/(auth)/login' };
+  const visibleAgents = useMemo(
+    () => managedAgents.filter((agent) => agent.verified),
+    [managedAgents],
+  );
+  const cityCount = useMemo(
+    () => new Set(allProps.map((property) => property.city.trim()).filter(Boolean)).size,
+    [allProps],
+  );
 
   return (
     <ScrollView

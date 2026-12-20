@@ -85,8 +85,9 @@ export default function OnboardingScreen() {
   const isUrdu = lang === 'ur';
   const topInset = Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top;
   const bottomInset = Platform.OS === 'web' ? Math.max(insets.bottom, 34) : insets.bottom;
-  const pageHeight = Math.max(1, height - topInset - bottomInset);
-  const compact = pageHeight < 690;
+  const pageHeight = Math.max(1, height - topInset);
+  const contentHeight = Math.max(1, height - topInset - bottomInset);
+  const compact = contentHeight < 690;
 
   const completeOnboarding = useCallback(async () => {
     if (isCompleting) return;
@@ -122,7 +123,7 @@ export default function OnboardingScreen() {
   const skipLabel = isUrdu ? 'چھوڑیں' : 'Skip';
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.marketplaceLightBlue, paddingTop: topInset, paddingBottom: bottomInset }]}>
+    <View style={[styles.root, { backgroundColor: colors.marketplaceLightBlue, paddingTop: topInset }]}>
       <ScrollView
         ref={scrollRef}
         {...(Platform.OS === 'web' ? ({ dir: 'ltr' } as any) : {})}
@@ -179,7 +180,7 @@ export default function OnboardingScreen() {
             <View
               style={[
                 styles.statusPill,
-                { top: pageHeight * (compact ? 0.11 : 0.115), backgroundColor: colors.marketplaceSurface, shadowColor: colors.shadow },
+                { top: pageHeight * (compact ? 0.10 : 0.11), backgroundColor: colors.marketplaceSurface, shadowColor: colors.shadow },
               ]}
             >
               <Feather name={slide.statusIcon} size={14} color={colors.marketplaceNavy} />
@@ -190,7 +191,7 @@ export default function OnboardingScreen() {
             <View
               style={[
                 styles.categoryPill,
-                { top: pageHeight * (compact ? 0.48 : 0.49), backgroundColor: colors.marketplaceSurface, shadowColor: colors.shadow },
+                { top: pageHeight * (compact ? 0.46 : 0.47), backgroundColor: colors.marketplaceSurface, shadowColor: colors.shadow },
               ]}
             >
               <Text style={[styles.pillText, { color: colors.marketplaceNavy }, isUrdu && styles.urduText]}>
@@ -198,7 +199,7 @@ export default function OnboardingScreen() {
               </Text>
             </View>
 
-            <View style={[styles.copy, { bottom: pageHeight * (compact ? 0.16 : 0.17) }]}>
+            <View style={[styles.copy, { bottom: pageHeight * (compact ? 0.18 : 0.19) }]}>
               <Text style={[styles.headline, { fontSize: compact ? 28 : 30, lineHeight: compact ? 38 : 42, color: colors.splashWhite }, isUrdu && styles.urduText]}>
                 <Text style={styles.headlineLight}>{slide.headline[isUrdu ? 'ur' : 'en'][0]}{'\n'}</Text>
                 <Text style={[styles.headlineBold, { fontSize: compact ? 34 : 38 }]}>{slide.headline[isUrdu ? 'ur' : 'en'][1]}</Text>
@@ -208,7 +209,7 @@ export default function OnboardingScreen() {
               </Text>
             </View>
 
-            <View style={[styles.footer, { bottom: 0 }]}>
+            <View style={[styles.footer, { bottom: bottomInset + 14 }]}>
               <View style={styles.progressDots}>
                 {slides.map((dot, dotIndex) => (
                   <NavyGradientPressable
@@ -262,7 +263,7 @@ const styles = StyleSheet.create({
   artwork: {
     position: 'absolute',
     width: '172%',
-    left: '-34.5%',
+    left: '-38%',
     top: '-1.5%',
   },
   header: {
@@ -351,7 +352,7 @@ const styles = StyleSheet.create({
     minHeight: 60,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 12,
+    borderRadius: 14,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.15,
     shadowRadius: 9,

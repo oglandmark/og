@@ -87,19 +87,21 @@ test('Home defaults to Buy and exposes live listing modes', () => {
 });
 
 test('onboarding sizes to the safe-area viewport and keeps controls on the wave footer', () => {
-  assert.match(onboarding, /pageHeight = Math\.max\(1, height - topInset - bottomInset\)/);
-  assert.match(onboarding, /paddingTop: topInset, paddingBottom: bottomInset/);
+  assert.match(onboarding, /pageHeight = Math\.max\(1, height - topInset\)/);
+  assert.match(onboarding, /contentHeight = Math\.max\(1, height - topInset - bottomInset\)/);
+  assert.match(onboarding, /paddingTop: topInset/);
+  assert.doesNotMatch(onboarding, /paddingBottom: bottomInset/);
   assert.match(onboarding, /styles\.header[\s\S]*?styles\.skipButton/);
   assert.match(onboarding, /styles\.footer[\s\S]*?styles\.progressDots[\s\S]*?styles\.continueButton/);
   assert.match(onboarding, /styles\.artwork/);
   assert.match(onboarding, /styles\.copy/);
-  assert.match(onboarding, /top: pageHeight \* \(compact \? 0\.11 : 0\.115\)/);
-  assert.match(onboarding, /top: pageHeight \* \(compact \? 0\.48 : 0\.49\)/);
+  assert.match(onboarding, /top: pageHeight \* \(compact \? 0\.10 : 0\.11\)/);
+  assert.match(onboarding, /top: pageHeight \* \(compact \? 0\.46 : 0\.47\)/);
   assert.match(onboarding, /width: '172%'/);
-  assert.match(onboarding, /left: '-34\.5%'/);
+  assert.match(onboarding, /left: '-38%'/);
   assert.match(onboarding, /top: '-1\.5%'/);
-  assert.match(onboarding, /bottom: pageHeight \* \(compact \? 0\.16 : 0\.17\)/);
-  assert.match(onboarding, /bottom: 0 \}/);
+  assert.match(onboarding, /bottom: pageHeight \* \(compact \? 0\.18 : 0\.19\)/);
+  assert.match(onboarding, /bottom: bottomInset \+ 14/);
   assert.match(onboarding, /left: 27,\s*right: 27/);
   assert.match(onboarding, /minHeight: 60/);
   assert.match(onboarding, /minHeight: 42/);

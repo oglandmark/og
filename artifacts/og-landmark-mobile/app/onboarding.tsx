@@ -163,7 +163,8 @@ export default function OnboardingScreen() {
             <View style={[styles.header, Platform.OS !== 'android' && styles.headerLifted]}>
               <View style={styles.headerSpacer} />
               <View style={styles.brand}>
-                <BrandMark compact focused={false} markSize={29} wordmarkWidth={155} wordmarkHeight={17} gap={6} />
+                <BrandMark compact showName={false} focused={false} markSize={34} />
+                <Text style={[styles.brandWordmark, { color: colors.marketplaceNavy }]}>OG LANDMARK</Text>
               </View>
               <NavyGradientPressable
                 accessibilityRole="button"
@@ -277,7 +278,21 @@ const styles = StyleSheet.create({
   },
   headerLifted: { marginTop: -12 },
   headerSpacer: { width: 44 },
-  brand: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
+  brand: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 7,
+  },
+  brandWordmark: {
+    fontFamily: 'Inter_700Bold',
+    fontSize: 17,
+    lineHeight: 22,
+    letterSpacing: 0.35,
+  },
   skipButton: {
     minWidth: 44,
     minHeight: 36,

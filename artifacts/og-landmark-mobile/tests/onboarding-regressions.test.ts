@@ -62,8 +62,10 @@ test('onboarding uses the current navy and gold brand tokens', () => {
   assert.match(onboarding, /shadowColor: colors\.shadow/);
   assert.match(onboarding, /statusIcon: 'briefcase'/);
   assert.doesNotMatch(onboarding, /chevron-right/);
-  assert.match(onboarding, /BrandMark compact focused=\{false\}/);
-  assert.match(onboarding, /markSize=\{29\} wordmarkWidth=\{155\}/);
+  assert.match(onboarding, /BrandMark compact showName=\{false\} focused=\{false\} markSize=\{34\}/);
+  assert.match(onboarding, /OG LANDMARK<\/Text>/);
+  assert.match(onboarding, /brandWordmark:[\s\S]*fontFamily: 'Inter_700Bold'/);
+  assert.match(onboarding, /fontSize: 17,[\s\S]*letterSpacing: 0\.35/);
   assert.equal((onboarding.match(/<NavyGradientPressable/g) ?? []).length, 3);
   assert.doesNotMatch(onboarding, /<Pressable\b/);
   assert.doesNotMatch(onboarding, /#[0-9a-fA-F]{3,8}\b/);

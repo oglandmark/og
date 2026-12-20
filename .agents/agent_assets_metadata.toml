@@ -117,14 +117,14 @@ content_type = "application/octet-stream"
 id = "FxYBMxHlt_rrQsEQQAO_w"
 uri = "file://generated-artifacts/onboarding-preview/og-landmark-onboarding-three-screens.jpg"
 type = "image"
-title = "Corrected onboarding buttons and image alignment"
-description = "Updated 402×874 captures of all three mobile onboarding screens."
+title = "Updated official logo on onboarding"
+description = "All three 402×874 onboarding screens with the adjusted mark size and Inter wordmark."
 logical_id = "4d38bf7e-5d02-41f3-8e08-4a1c96aa29a3"
-content_hash = "sha256:925df6af7b283a83a89f9458aa3d6e30c8d67c98239961f8712b9889fb4ad543"
-size = 182929
-mtime_ms = 1797788538169
-storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/4d38bf7e-5d02-41f3-8e08-4a1c96aa29a3/1af09951-3569-45fd-b2db-22454a076e7c"
-storage_version_token = "1797788586949768"
+content_hash = "sha256:d21d4d92027fbca6e3ff6423d6858a27bcb094a67e457cebf5b6b78b5821dacd"
+size = 181243
+mtime_ms = 1797788776141
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/4d38bf7e-5d02-41f3-8e08-4a1c96aa29a3/94d89582-c5ea-4d34-bdb2-e6952e29f760"
+storage_version_token = "1797788793703277"
 content_type = "image/jpeg"
 
 [[outputs]]

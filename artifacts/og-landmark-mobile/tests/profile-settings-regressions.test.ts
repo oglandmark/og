@@ -59,16 +59,17 @@ test('guest Profile calls to action match the shared button sizing', () => {
   }
 });
 
-test('login and signup keep the original static house illustration', () => {
+test('login and signup use the branded navy-and-blue skyline hero', () => {
   const auth = read('components/AuthScreenUI.tsx');
   const login = read('app/(auth)/login.tsx');
   const signup = read('app/(auth)/signup.tsx');
   assert.match(login, /AuthScreenFrame/);
   assert.match(signup, /AuthScreenFrame/);
-  assert.match(auth, /const HOUSE = require\('\.\.\/assets\/images\/auth-house\.png'\)/);
-  assert.match(auth, /source=\{HOUSE\}/);
+  assert.match(auth, /<BrandMark inverse animateOnWeb \/>/);
+  assert.match(auth, /marketplaceBlue/);
+  assert.match(auth, /<Path/);
+  assert.doesNotMatch(auth, /const HOUSE = require/);
   assert.doesNotMatch(auth, /PALM_TREE|treeSway|treeAnimatedStyle|AnimatedImage/);
-  assert.doesNotThrow(() => readFileSync(new URL('assets/images/auth-house.png', base)));
 });
 
 test('Google, Apple and Facebook show a localized Coming Soon popup', () => {
@@ -89,30 +90,30 @@ test('Google, Apple and Facebook show a localized Coming Soon popup', () => {
   assert.match(translations, /authSocialComingSoon: '‏\{provider\} کے ذریعے سائن اِن اور سائن اپ جلد دستیاب ہوں گے/);
 });
 
-test('dedicated mobile actions use 46px heights without shrinking fields or rows', () => {
+test('dedicated mobile actions use reference-sized heights without shrinking fields or rows', () => {
   const getStyle = (file: string, name: string) => {
     const match = read(file).match(new RegExp(`\\b${name}:\\s*\\{([^}]*)\\}`));
     assert.ok(match, `${file} is missing ${name}`);
     return match[1];
   };
-  const controls: [string, string, 'height' | 'minHeight'][] = [
-    ['components/AuthScreenUI.tsx', 'primaryButton', 'height'],
-    ['components/AuthScreenUI.tsx', 'socialButton', 'height'],
-    ['app/onboarding.tsx', 'continueButton', 'minHeight'],
-    ['app/post/listing.tsx', 'submitBtn', 'minHeight'],
-    ['app/(tabs)/post-ad.tsx', 'unitChip', 'height'],
-    ['app/(tabs)/post-ad.tsx', 'submit', 'height'],
-    ['app/(tabs)/explore.tsx', 'filterBtn', 'height'],
-    ['app/(tabs)/explore.tsx', 'mapAction', 'height'],
-    ['app/(tabs)/profile.tsx', 'settingsButton', 'height'],
-    ['app/(tabs)/messages.tsx', 'sendBtn', 'height'],
-    ['components/PropertyGalleryModal.tsx', 'arrowButton', 'height'],
-    ['app/(tabs)/_layout.tsx', 'postIcon', 'height'],
-    ['app/(tabs)/projects.tsx', 'fab', 'height'],
-    ['app/(tabs)/leads.tsx', 'fab', 'height'],
+  const controls: [string, string, 'height' | 'minHeight', number][] = [
+    ['components/AuthScreenUI.tsx', 'primaryButton', 'height', 56],
+    ['components/AuthScreenUI.tsx', 'socialButton', 'height', 52],
+    ['app/onboarding.tsx', 'continueButton', 'minHeight', 46],
+    ['app/post/listing.tsx', 'submitBtn', 'minHeight', 46],
+    ['app/(tabs)/post-ad.tsx', 'unitChip', 'height', 46],
+    ['app/(tabs)/post-ad.tsx', 'submit', 'height', 46],
+    ['app/(tabs)/explore.tsx', 'filterBtn', 'height', 46],
+    ['app/(tabs)/explore.tsx', 'mapAction', 'height', 46],
+    ['app/(tabs)/profile.tsx', 'settingsButton', 'height', 46],
+    ['app/(tabs)/messages.tsx', 'sendBtn', 'height', 46],
+    ['components/PropertyGalleryModal.tsx', 'arrowButton', 'height', 46],
+    ['app/(tabs)/_layout.tsx', 'postIcon', 'height', 46],
+    ['app/(tabs)/projects.tsx', 'fab', 'height', 46],
+    ['app/(tabs)/leads.tsx', 'fab', 'height', 46],
   ];
-  for (const [file, name, dimension] of controls) {
-    assert.match(getStyle(file, name), new RegExp(`\\b${dimension}:\\s*46\\b`), `${name} should be 46px`);
+  for (const [file, name, dimension, size] of controls) {
+    assert.match(getStyle(file, name), new RegExp(`\\b${dimension}:\\s*${size}\\b`), `${name} should be ${size}px`);
   }
 
   for (const [file, name] of [
@@ -152,7 +153,8 @@ test('activity and Settings options use a restrained, professional card hierarch
   assert.match(profile, /signInPill: \{[^}]*borderWidth: 1/);
   assert.match(settings, /backgroundColor: colors\.surfaceTint/);
   assert.match(settings, /rowTitle: \{ fontFamily: 'Inter_500Medium'/);
-  assert.match(settings, /row: \{ minHeight: 72, borderWidth: 1, borderRadius: 17/);
+  assert.match(settings, /row: \{ minHeight: 72, borderRadius: 17/);
+  assert.match(settings, /styles\.row,\s*\{\s*\.\.\.glassControlStyle\(colors,\s*'secondary'\)/);
 });
 
 test('web preview loads brand fonts and keeps the tab dock opaque', () => {

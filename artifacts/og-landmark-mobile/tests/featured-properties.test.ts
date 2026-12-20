@@ -23,9 +23,14 @@ test('Featured property cards hide seller identity and image-count overlays', ()
   assert.match(featuredCard, /fp\.viewBtn/);
 });
 
-test('Home removes its Buy and Rent switch and defaults browsing to Buy', () => {
+test('Home mode tabs filter the live property feed by purpose and property type', () => {
+  assert.match(home, /useState<'Buy' \| 'Rent' \| 'Plots' \| 'Commercial'>\('Buy'\)/);
+  assert.match(home, /testID=\{`home-mode-\$\{mode\.toLowerCase\(\)\}`\}/);
+  assert.match(home, /transaction: 'Buy' \| 'Rent' = homeMode === 'Rent' \? 'Rent' : 'Buy'/);
+  assert.match(home, /const modeProps = useMemo\(\(\) => allProps\.filter/);
+  assert.match(home, /homeMode === 'Plots'[\s\S]*?type\.includes\('plot'\)/);
+  assert.match(home, /homeMode === 'Commercial'[\s\S]*?commercial\|shop\|office/);
   assert.doesNotMatch(home, /home-transaction-|switcher:|switchItem:|switchText:/);
-  assert.match(home, /const transaction: 'Buy' \| 'Rent' = 'Buy'/);
 });
 
 test('Home top discovery structure matches the new header, search, hero, and category order', () => {
@@ -111,7 +116,8 @@ test('Profile keeps the complete former Home menu available without leaking admi
 });
 
 test('Home keeps the live featured list bounded and separate from the new top section', () => {
-  assert.match(home, /featuredProps = useMemo\(\(\) => allProps\.filter\(\(p\) => p\.featured\)\.slice\(0, 8\)/);
+  assert.match(home, /featuredProps = useMemo\(\(\) => modeProps\.filter\(\(p\) => p\.featured\)\.slice\(0, 8\)/);
+  assert.match(home, /const modeProps = useMemo\(\(\) => allProps\.filter/);
   assert.match(home, /FEATURED PROPERTIES[\s\S]*?title=\{featuredTitle\}/);
   assert.doesNotMatch(home, /const \[query,\s*setQuery\] = useState/);
 });

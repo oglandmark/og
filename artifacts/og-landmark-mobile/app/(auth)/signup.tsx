@@ -137,6 +137,8 @@ export default function SignUpScreen() {
       topInset={insets.top + (Platform.OS === 'web' ? 67 : 0)}
       bottomInset={insets.bottom + (Platform.OS === 'web' ? 34 : 0)}
       contentGap={6}
+      heroTitle={verificationEmail ? 'Verify your email' : tr('authCreateHeading')}
+      heroSubtitle={verificationEmail ? 'Enter the six-digit code we sent to your email.' : tr('authCreateSubtitle')}
     >
       {verificationEmail ? (
         <View style={styles.otpContent}>
@@ -144,8 +146,6 @@ export default function SignUpScreen() {
             <Feather name="shield" size={14} color={colors.teal} />
             <Text style={[styles.otpEyebrowText, { color: colors.teal }]}>ACCOUNT VERIFICATION</Text>
           </View>
-          <Text style={[styles.otpTitle, { color: colors.foreground }]}>Verify your email</Text>
-          <Text style={[styles.otpIntro, { color: colors.authMuted }]}>Enter the six-digit code we sent to your email.</Text>
           <View style={[styles.otpEmailCard, { backgroundColor: colors.surfaceTint, borderColor: colors.glassBorder }]}>
             <NavyGradientSurface style={[styles.otpMailIcon, { backgroundColor: colors.tealSoft }]}>
               <Feather name="mail" size={18} color={colors.teal} />
@@ -229,11 +229,6 @@ export default function SignUpScreen() {
         </View>
       ) : (
         <>
-          <View style={styles.heading}>
-            <Text style={[styles.title, { color: colors.foreground }]}>{tr('authCreateHeading')}</Text>
-            <Text style={[styles.subtitle, { color: colors.authMuted }]}>{tr('authCreateSubtitle')}</Text>
-          </View>
-
           {!!error && (
             <NavyGradientSurface style={[styles.errorBox, { backgroundColor: `${colors.destructive}0D`, borderColor: `${colors.destructive}30` }]}>
               <Feather name="alert-circle" size={15} color={colors.destructive} />
@@ -242,23 +237,23 @@ export default function SignUpScreen() {
           )}
 
           <View style={styles.inputStack}>
-            <View style={[styles.inputField, focusedField === 'name' && styles.inputFieldFocused, { backgroundColor: focusedField === 'name' ? colors.background : colors.authFieldSurface, borderColor: focusedField === 'name' ? colors.splashGold : colors.authBorder, shadowColor: colors.splashGold }]}>
-              <Feather name="user" size={19} color={focusedField === 'name' ? colors.authGoldText : colors.authMuted} />
-              <TextInput testID="signup-name-input" value={name} onChangeText={(value) => { setFocusedField('name'); setName(value); setError(''); }} onFocus={() => setFocusedField('name')} onBlur={() => setFocusedField((current) => current === 'name' ? null : current)} placeholder={tr('authFullNamePlaceholder')} placeholderTextColor={colors.authMuted} autoCapitalize="words" textAlign={rtl} style={[styles.input, { color: colors.foreground }]} />
+            <View style={[styles.inputField, focusedField === 'name' && styles.inputFieldFocused, { backgroundColor: focusedField === 'name' ? colors.marketplaceSurface : colors.marketplaceInput, borderColor: focusedField === 'name' ? colors.marketplaceBlue : colors.marketplaceBorder, shadowColor: colors.marketplaceBlue }]}>
+              <Feather name="user" size={19} color={focusedField === 'name' ? colors.marketplaceBlue : colors.marketplaceMuted} />
+              <TextInput testID="signup-name-input" value={name} onChangeText={(value) => { setFocusedField('name'); setName(value); setError(''); }} onFocus={() => setFocusedField('name')} onBlur={() => setFocusedField((current) => current === 'name' ? null : current)} placeholder={tr('authFullNamePlaceholder')} placeholderTextColor={colors.marketplaceMuted} autoCapitalize="words" textAlign={rtl} style={[styles.input, { color: colors.foreground }]} />
             </View>
-            <View style={[styles.inputField, focusedField === 'email' && styles.inputFieldFocused, { backgroundColor: focusedField === 'email' ? colors.background : colors.authFieldSurface, borderColor: focusedField === 'email' ? colors.splashGold : colors.authBorder, shadowColor: colors.splashGold }]}>
-              <Feather name="mail" size={19} color={focusedField === 'email' ? colors.authGoldText : colors.authMuted} />
-              <TextInput testID="signup-email-input" value={identifier} onChangeText={(value) => { setFocusedField('email'); setIdentifier(value); setError(''); }} onFocus={() => setFocusedField('email')} onBlur={() => setFocusedField((current) => current === 'email' ? null : current)} keyboardType="email-address" autoCapitalize="none" autoComplete="email" placeholder={tr('authEmailPlaceholder')} placeholderTextColor={colors.authMuted} textAlign="left" style={[styles.input, { color: colors.foreground }]} />
+            <View style={[styles.inputField, focusedField === 'email' && styles.inputFieldFocused, { backgroundColor: focusedField === 'email' ? colors.marketplaceSurface : colors.marketplaceInput, borderColor: focusedField === 'email' ? colors.marketplaceBlue : colors.marketplaceBorder, shadowColor: colors.marketplaceBlue }]}>
+              <Feather name="mail" size={19} color={focusedField === 'email' ? colors.marketplaceBlue : colors.marketplaceMuted} />
+              <TextInput testID="signup-email-input" value={identifier} onChangeText={(value) => { setFocusedField('email'); setIdentifier(value); setError(''); }} onFocus={() => setFocusedField('email')} onBlur={() => setFocusedField((current) => current === 'email' ? null : current)} keyboardType="email-address" autoCapitalize="none" autoComplete="email" placeholder={tr('authEmailPlaceholder')} placeholderTextColor={colors.marketplaceMuted} textAlign="left" style={[styles.input, { color: colors.foreground }]} />
             </View>
-            <View style={[styles.inputField, focusedField === 'phone' && styles.inputFieldFocused, { backgroundColor: focusedField === 'phone' ? colors.background : colors.authFieldSurface, borderColor: focusedField === 'phone' ? colors.splashGold : colors.authBorder, shadowColor: colors.splashGold }]}>
-              <Feather name="smartphone" size={19} color={focusedField === 'phone' ? colors.authGoldText : colors.authMuted} />
-              <TextInput testID="signup-phone-input" value={mobileNumber} onChangeText={(value) => { setFocusedField('phone'); setMobileNumber(value); setError(''); }} onFocus={() => setFocusedField('phone')} onBlur={() => setFocusedField((current) => current === 'phone' ? null : current)} keyboardType="phone-pad" autoComplete="tel" placeholder={tr('authPhonePlaceholder')} placeholderTextColor={colors.authMuted} textAlign="left" style={[styles.input, { color: colors.foreground }]} />
+            <View style={[styles.inputField, focusedField === 'phone' && styles.inputFieldFocused, { backgroundColor: focusedField === 'phone' ? colors.marketplaceSurface : colors.marketplaceInput, borderColor: focusedField === 'phone' ? colors.marketplaceBlue : colors.marketplaceBorder, shadowColor: colors.marketplaceBlue }]}>
+              <Feather name="smartphone" size={19} color={focusedField === 'phone' ? colors.marketplaceBlue : colors.marketplaceMuted} />
+              <TextInput testID="signup-phone-input" value={mobileNumber} onChangeText={(value) => { setFocusedField('phone'); setMobileNumber(value); setError(''); }} onFocus={() => setFocusedField('phone')} onBlur={() => setFocusedField((current) => current === 'phone' ? null : current)} keyboardType="phone-pad" autoComplete="tel" placeholder={tr('authPhonePlaceholder')} placeholderTextColor={colors.marketplaceMuted} textAlign="left" style={[styles.input, { color: colors.foreground }]} />
             </View>
-            <View style={[styles.inputField, focusedField === 'password' && styles.inputFieldFocused, { backgroundColor: focusedField === 'password' ? colors.background : colors.authFieldSurface, borderColor: focusedField === 'password' ? colors.splashGold : colors.authBorder, shadowColor: colors.splashGold }]}>
-              <Feather name="lock" size={19} color={focusedField === 'password' ? colors.authGoldText : colors.authMuted} />
-              <TextInput testID="signup-password-input" value={password} onChangeText={(value) => { setFocusedField('password'); setPassword(value); setError(''); }} onFocus={() => setFocusedField('password')} onBlur={() => setFocusedField((current) => current === 'password' ? null : current)} secureTextEntry={!showPassword} autoComplete="new-password" placeholder={tr('authCreatePasswordPlaceholder')} placeholderTextColor={colors.authMuted} textAlign={rtl} style={[styles.input, { color: colors.foreground }]} />
+            <View style={[styles.inputField, focusedField === 'password' && styles.inputFieldFocused, { backgroundColor: focusedField === 'password' ? colors.marketplaceSurface : colors.marketplaceInput, borderColor: focusedField === 'password' ? colors.marketplaceBlue : colors.marketplaceBorder, shadowColor: colors.marketplaceBlue }]}>
+              <Feather name="lock" size={19} color={focusedField === 'password' ? colors.marketplaceBlue : colors.marketplaceMuted} />
+              <TextInput testID="signup-password-input" value={password} onChangeText={(value) => { setFocusedField('password'); setPassword(value); setError(''); }} onFocus={() => setFocusedField('password')} onBlur={() => setFocusedField((current) => current === 'password' ? null : current)} secureTextEntry={!showPassword} autoComplete="new-password" placeholder={tr('authCreatePasswordPlaceholder')} placeholderTextColor={colors.marketplaceMuted} textAlign={rtl} style={[styles.input, { color: colors.foreground }]} />
               <Pressable onPress={() => setShowPassword((value) => !value)} hitSlop={8} accessibilityRole="button" accessibilityLabel={showPassword ? 'Hide password' : 'Show password'} style={styles.passwordToggle}>
-                <Feather name={showPassword ? 'eye' : 'eye-off'} size={19} color={colors.authMuted} />
+                <Feather name={showPassword ? 'eye' : 'eye-off'} size={19} color={colors.marketplaceMuted} />
               </Pressable>
             </View>
           </View>
@@ -275,9 +270,9 @@ export default function SignUpScreen() {
             </NavyGradientPressable>
             <Text style={[styles.termsText, { color: colors.authMuted }]}>
               {tr('authTermsPrefix')}{' '}
-              <Text onPress={openLegal} style={[styles.termsLink, { color: colors.authGoldText }]}>{tr('authTermsLink')}</Text>
+              <Text onPress={openLegal} style={[styles.termsLink, { color: colors.marketplaceBlue }]}>{tr('authTermsLink')}</Text>
               {' & '}
-              <Text onPress={openLegal} style={[styles.termsLink, { color: colors.authGoldText }]}>{tr('authPrivacyLink')}</Text>
+              <Text onPress={openLegal} style={[styles.termsLink, { color: colors.marketplaceBlue }]}>{tr('authPrivacyLink')}</Text>
             </Text>
           </View>
 
@@ -287,7 +282,7 @@ export default function SignUpScreen() {
           <View style={styles.footerRow}>
             <Text style={[styles.footerText, { color: colors.authMuted }]}>{tr('authAlreadyHaveAccount')}</Text>
         <Pressable onPress={() => router.push('/(auth)/login')} accessibilityRole="button">
-              <Text style={[styles.footerLink, { color: colors.authGoldText }]}>{tr('authSignInButton')}</Text>
+              <Text style={[styles.footerLink, { color: colors.marketplaceBlue }]}>{tr('authSignInButton')}</Text>
             </Pressable>
           </View>
         </>
@@ -297,13 +292,10 @@ export default function SignUpScreen() {
 }
 
 const styles = StyleSheet.create({
-  heading: { gap: 4, marginBottom: 2 },
-  title: { fontFamily: 'Inter_700Bold', fontSize: 24, lineHeight: 31 },
-  subtitle: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19 },
   errorBox: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 12, padding: 11 },
   errorText: { fontFamily: 'Inter_500Medium', fontSize: 12, flex: 1 },
-  inputStack: { gap: 12 },
-  inputField: { height: 47, borderRadius: 14, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14 },
+  inputStack: { gap: 10 },
+  inputField: { height: 54, borderRadius: 18, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16 },
   inputFieldFocused: { borderWidth: 1.5, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 6, elevation: 2 },
   input: { flex: 1, minWidth: 0, borderWidth: 0, outlineWidth: 0, outlineColor: 'transparent', backgroundColor: 'transparent', fontFamily: 'Inter_400Regular', fontSize: 14, paddingVertical: 0 },
   passwordToggle: { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },

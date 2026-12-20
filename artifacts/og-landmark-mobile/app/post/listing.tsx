@@ -794,6 +794,28 @@ export default function ListingWizard() {
         showsVerticalScrollIndicator={false}
         bottomOffset={28}
       >
+        <NavyGradientSurface style={[s.listingHeroCard, { backgroundColor: colors.marketplaceBlue, borderColor: colors.marketplaceGold + '55' }]}>
+          <View style={s.listingHeroTop}>
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={[s.listingHeroEyebrow, { color: colors.marketplaceGold }]}>OG LANDMARK LISTING</Text>
+              <Text style={[s.listingHeroTitle, { color: colors.marketplaceSurface }]}>List your property in minutes</Text>
+              <Text style={[s.listingHeroSubtitle, { color: colors.marketplaceSurface }]}>
+                Add the key details once. You can review everything before submitting.
+              </Text>
+            </View>
+            <View style={[s.listingHeroScore, { borderColor: colors.marketplaceGold + '88' }]}>
+              <Text style={[s.listingHeroScoreValue, { color: colors.marketplaceGold }]}>{progressPercent}%</Text>
+              <Text style={[s.listingHeroScoreLabel, { color: colors.marketplaceSurface }]}>DONE</Text>
+            </View>
+          </View>
+          <View style={[s.listingHeroTrack, { backgroundColor: colors.marketplaceSurface + '45' }]}>
+            <View style={[s.listingHeroFill, { width: `${progressPercent}%`, backgroundColor: colors.marketplaceGold }]} />
+          </View>
+          <Text style={[s.listingHeroFootnote, { color: colors.marketplaceSurface }]}>
+            {progressPercent >= 80 ? 'Almost ready to submit' : 'Your progress updates as you complete the form'}
+          </Text>
+        </NavyGradientSurface>
+
         <ListingProgress form={form} locationConfirmed={locationConfirmed} colors={colors} />
 
         {Object.keys(errors).length > 0 && (
@@ -2285,6 +2307,17 @@ const s = StyleSheet.create({
   purposeBadge:         { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start', borderWidth: 1, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 8, marginTop: 1 },
   purposeBadgeText:     { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.4 },
   // Single-page sections
+  listingHeroCard:      { borderRadius: 22, borderWidth: 1, padding: 19, marginBottom: 16, gap: 13, overflow: 'hidden' },
+  listingHeroTop:       { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  listingHeroEyebrow:   { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5, marginBottom: 7 },
+  listingHeroTitle:     { fontFamily: 'Inter_700Bold', fontSize: 21, lineHeight: 26, letterSpacing: -0.3 },
+  listingHeroSubtitle:  { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 17, opacity: 0.84, marginTop: 5, maxWidth: 245 },
+  listingHeroScore:     { width: 62, height: 62, borderWidth: 1, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  listingHeroScoreValue:{ fontFamily: 'Inter_700Bold', fontSize: 17, lineHeight: 20 },
+  listingHeroScoreLabel:{ fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1 },
+  listingHeroTrack:     { height: 6, borderRadius: 4, overflow: 'hidden' },
+  listingHeroFill:      { height: 6, borderRadius: 4 },
+  listingHeroFootnote:  { fontFamily: 'Inter_500Medium', fontSize: 10, opacity: 0.9 },
   progressCard:         { borderRadius: 19, padding: 16, marginBottom: 14 },
   progressCardHeader:   { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 },
   progressCardEyebrow:  { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.2, marginBottom: 4 },

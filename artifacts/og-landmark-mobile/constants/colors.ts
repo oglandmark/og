@@ -112,6 +112,18 @@ const colors = {
     // Borders and input outlines use navy without adding new hues.
     border: '#001F3F66',
     input: '#001F3F',
+
+    // The supplied marketplace screen references use a brighter blue and
+    // warm gold alongside OG Landmark navy. Keep these tokens scoped to the
+    // redesigned Home, Explore, listing, and authentication screens.
+    marketplaceNavy: '#001F3F',
+    marketplaceBlue: '#0047AB',
+    marketplaceGold: '#F2B84B',
+    marketplaceMuted: '#5D6F87',
+    marketplaceCanvas: '#F4F7FB',
+    marketplaceSurface: '#FFFFFF',
+    marketplaceInput: '#F1F5FB',
+    marketplaceBorder: '#DBE6F4',
   },
 
   // Shared layout tokens. Keeping these beside the semantic palette prevents

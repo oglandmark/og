@@ -1341,7 +1341,8 @@ export default function HomeScreen() {
     return unsub;
   }, [navigation]);
 
-  const transaction: 'Buy' | 'Rent' = 'Buy';
+  const [homeMode, setHomeMode] = useState<'Buy' | 'Rent' | 'Plots' | 'Commercial'>('Buy');
+  const transaction: 'Buy' | 'Rent' = homeMode === 'Rent' ? 'Rent' : 'Buy';
   const [drawerOpen,       setDrawerOpen]       = useState(false);
   const [apiProps,         setApiProps]         = useState<Property[]>([]);
   const [apiLoading,       setApiLoading]       = useState(true);
@@ -1624,17 +1625,29 @@ export default function HomeScreen() {
     () => filterVisibleDemoProperties(propertySource, hiddenDemoPropertyIds),
     [propertySource, hiddenDemoPropertyIds],
   );
+  const modeProps = useMemo(() => allProps.filter((property) => {
+    const status = property.status?.toLowerCase() ?? '';
+    const matchesTransaction = !status
+      || (transaction === 'Rent' ? status.includes('rent') : !status.includes('rent'));
+    const type = property.type?.toLowerCase() ?? '';
+    const matchesType = homeMode === 'Plots'
+      ? type.includes('plot')
+      : homeMode === 'Commercial'
+        ? /commercial|shop|office|plaza|warehouse|building/.test(type)
+        : true;
+    return matchesTransaction && matchesType;
+  }), [allProps, homeMode, transaction]);
   // Keep the Home viewport light; the complete catalogue remains available in Explore.
-  const featuredProps = useMemo(() => allProps.filter((p) => p.featured).slice(0, 8), [allProps]);
+  const featuredProps = useMemo(() => modeProps.filter((p) => p.featured).slice(0, 8), [modeProps]);
   const agriProps = useMemo(
-    () => allProps.filter((p) => p.type === 'Agriculture Land').slice(0, 6),
-    [allProps],
+    () => modeProps.filter((p) => p.type === 'Agriculture Land').slice(0, 6),
+    [modeProps],
   );
   const commercialProps = useMemo(
-    () => allProps.filter((p) => p.type === 'Commercial').slice(0, 6),
-    [allProps],
+    () => modeProps.filter((p) => p.type === 'Commercial').slice(0, 6),
+    [modeProps],
   );
-  const latestProps = useMemo(() => selectLatestProperties(allProps), [allProps]);
+  const latestProps = useMemo(() => selectLatestProperties(modeProps), [modeProps]);
   const bannerListingPhotos = useMemo(
     () => selectHomeBannerListingPhotos(featuredProps, latestProps),
     [featuredProps, latestProps],
@@ -1649,8 +1662,8 @@ export default function HomeScreen() {
     [bannerListingPhotos, bannerSlides],
   );
   const recommendedProps = useMemo(
-    () => selectRecommendedProperties(allProps, transaction),
-    [allProps, transaction],
+    () => selectRecommendedProperties(modeProps, transaction),
+    [modeProps, transaction],
   );
   const visibleAgents = managedAgents;
 
@@ -1689,6 +1702,46 @@ export default function HomeScreen() {
               <BrandMark compact />
             </View>
             <View style={s.homeBellWrap}><NotificationBell compact /></View>
+          </View>
+
+          <Text style={[s.homeGreeting, { color: colors.marketplaceMuted }]}>
+            Assalam o Alaikum{user?.name ? `, ${user.name.split(' ')[0]}` : ''}
+          </Text>
+          <Text style={[s.homeHeadline, { color: colors.marketplaceNavy }]}>
+            Find your next{'\n'}place to call home
+          </Text>
+          <View style={[s.homeModeTrack, { backgroundColor: colors.marketplaceInput, borderColor: colors.marketplaceBorder }]}>
+            {(['Buy', 'Rent', 'Plots', 'Commercial'] as const).map((mode) => {
+              const selected = homeMode === mode;
+              return (
+                <Pressable
+                  key={mode}
+                  testID={`home-mode-${mode.toLowerCase()}`}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected }}
+                  onPress={() => setHomeMode(mode)}
+                  style={[
+                    s.homeModeTab,
+                    {
+                      backgroundColor: selected ? colors.marketplaceBlue : 'transparent',
+                      borderColor: selected ? colors.marketplaceBlue : 'transparent',
+                    },
+                  ]}
+                >
+                  <Text
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.8}
+                    style={[
+                      s.homeModeText,
+                      { color: selected ? colors.marketplaceSurface : colors.marketplaceMuted },
+                    ]}
+                  >
+                    {mode}
+                  </Text>
+                </Pressable>
+              );
+            })}
           </View>
 
           <View style={[s.homeSearchRow, { backgroundColor: colors.card, borderColor: colors.action }]}>
@@ -2061,10 +2114,15 @@ const s = StyleSheet.create({
   homeDiscoveryTop: { paddingBottom: 15 },
   homeDiscoveryContent: { paddingHorizontal: 18 },
   homeGreetingRow: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', position: 'relative' },
+  homeGreeting: { fontFamily: 'Inter_500Medium', fontSize: 12, marginTop: 8 },
+  homeHeadline: { fontFamily: 'Inter_700Bold', fontSize: 28, lineHeight: 33, letterSpacing: -0.45, marginTop: 4 },
+  homeModeTrack: { flexDirection: 'row', gap: 4, borderRadius: 17, borderWidth: 1, padding: 4, marginTop: 16 },
+  homeModeTab: { flex: 1, minWidth: 0, minHeight: 40, borderWidth: 1, borderRadius: 13, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center' },
+  homeModeText: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   homeHeaderIconButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   homeBrandCenter: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
   homeBellWrap: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  homeSearchRow: { minHeight: 52, marginTop: 17, marginBottom: 16, borderRadius: 17, borderWidth: 1, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  homeSearchRow: { minHeight: 52, marginTop: 12, marginBottom: 16, borderRadius: 17, borderWidth: 1, paddingHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 12 },
   homeSearchAction: { flex: 1, minWidth: 0, minHeight: 50, flexDirection: 'row', alignItems: 'center', gap: 12 },
   homeSearchPlaceholder: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13 },
   homeFilterButton: { width: 32, height: 38, alignItems: 'center', justifyContent: 'center' },

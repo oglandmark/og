@@ -20,12 +20,12 @@ test('auth forms keep focused fields accessible while the keyboard is open', () 
   assert.match(keyboardScroll, /bottomOffset=\{bottomOffset\}/);
 });
 
-test('login and register text input rows are exactly 47 pixels high', () => {
-  assert.match(login, /inputField: \{ height: 47,/);
-  assert.match(signup, /inputField: \{ height: 47,/);
+test('login and registration fields use the reference-sized touch targets', () => {
+  assert.match(login, /inputField: \{ height: 56,/);
+  assert.match(signup, /inputField: \{ height: 54,/);
 });
 
 test('login and registration fields have comfortable vertical spacing', () => {
-  assert.match(login, /inputStack: \{ gap: 14 \}/);
-  assert.match(signup, /inputStack: \{ gap: 12 \}/);
+  assert.match(login, /inputStack: \{ gap: 12 \}/);
+  assert.match(signup, /inputStack: \{ gap: 10 \}/);
 });

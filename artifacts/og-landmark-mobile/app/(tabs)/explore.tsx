@@ -1056,24 +1056,53 @@ export default function ExploreScreen() {
       return { ...prev, propertyTypes: types };
     });
   };
+  const selectedExploreMode = filters.purpose === 'Rent'
+    ? 'Rent'
+    : filters.propertyTypes.includes('Plot')
+      ? 'Plots'
+      : filters.propertyTypes.includes('Commercial')
+        ? 'Commercial'
+        : filters.propertyTypes.length === 0 ? 'Buy' : '';
 
   // ── Render ─────────────────────────────────────────────────────────────────
 
   return (
-    <View style={[ex.screen, { backgroundColor: colors.background }]}>
+    <View style={[ex.screen, { backgroundColor: colors.marketplaceCanvas }]}>
       {/* ── Search and filter tools ── */}
-      <View style={[ex.stickyHeader, { paddingTop: topInset + 10, backgroundColor: colors.background, borderBottomColor: colors.border }]}>
-        {/* Buy / Rent toggle */}
-        <View style={[ex.purposeRow, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          {(['Buy', 'Rent'] as const).map((p) => (
+      <View style={[ex.stickyHeader, { paddingTop: topInset + 10, backgroundColor: colors.marketplaceCanvas, borderBottomColor: colors.marketplaceBorder }]}>
+        <View style={ex.exploreHeading}>
+          <Text style={[ex.exploreTitle, { color: colors.marketplaceNavy }]}>Explore properties</Text>
+          <Text style={[ex.exploreSubtitle, { color: colors.marketplaceMuted }]}>Search live homes, land and commercial listings.</Text>
+        </View>
+        {/* Buy, rent, plot, and commercial filters */}
+        <View style={[ex.purposeRow, { backgroundColor: colors.marketplaceInput, borderColor: colors.marketplaceBorder }]}>
+          {(['Buy', 'Rent', 'Plots', 'Commercial'] as const).map((mode) => {
+            const selected = selectedExploreMode === mode;
+            return (
             <Pressable
-              key={p}
-              onPress={() => setFilters((prev) => ({ ...prev, purpose: p }))}
-               style={({ pressed }) => [ex.purposeTab, glassControlStyle(colors, filters.purpose === p ? 'selected' : 'secondary'), { borderWidth: filters.purpose === p ? 1.5 : 1, opacity: pressed ? 0.74 : 1 }]}
+              key={mode}
+              accessibilityRole="button"
+              accessibilityState={{ selected }}
+              onPress={() => {
+                setCurrentPage(1);
+                setFilters((prev) => ({
+                  ...prev,
+                  purpose: mode === 'Rent' ? 'Rent' : 'Buy',
+                  propertyTypes: mode === 'Plots' ? ['Plot'] : mode === 'Commercial' ? ['Commercial'] : [],
+                }));
+              }}
+              style={({ pressed }) => [
+                ex.purposeTab,
+                {
+                  backgroundColor: selected ? colors.marketplaceBlue : colors.marketplaceSurface,
+                  borderColor: selected ? colors.marketplaceBlue : colors.marketplaceBorder,
+                  opacity: pressed ? 0.74 : 1,
+                },
+              ]}
             >
-               <Text style={[ex.purposeTabText, { color: filters.purpose === p ? colors.selectionForeground : colors.mutedForeground, fontWeight: filters.purpose === p ? '600' : '400' }]}>{p}</Text>
+               <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[ex.purposeTabText, { color: selected ? colors.marketplaceSurface : colors.marketplaceMuted, fontWeight: selected ? '600' : '400' }]}>{mode}</Text>
             </Pressable>
-          ))}
+          );})}
         </View>
 
         {geoLoading && (
@@ -1085,9 +1114,8 @@ export default function ExploreScreen() {
 
         {/* Search row */}
         <View style={ex.searchRow}>
-          <View style={[ex.searchBar, { backgroundColor: colors.glassCard, borderColor: searchFocused ? colors.action : colors.glassBorder }]}>
-            <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.surfaceRaised + '18' }]} />
-            <Feather name="search" size={17} color={colors.mutedForeground} style={ex.searchIcon} />
+          <View style={[ex.searchBar, { backgroundColor: colors.marketplaceInput, borderColor: searchFocused ? colors.marketplaceBlue : colors.marketplaceBorder }]}>
+            <Feather name="search" size={17} color={colors.marketplaceBlue} style={ex.searchIcon} />
             <TextInput
               ref={searchRef}
               value={query}
@@ -1097,7 +1125,7 @@ export default function ExploreScreen() {
               onSubmitEditing={handleSearchSubmit}
               returnKeyType="search"
               placeholder="Search city, area, society or property…"
-              placeholderTextColor={colors.mutedForeground}
+              placeholderTextColor={colors.marketplaceMuted}
               style={[ex.searchInput, { color: colors.foreground }]}
             />
             {query.length > 0 && (
@@ -2187,6 +2215,9 @@ function ExplorePagination({
 const ex = StyleSheet.create({
   screen:          { flex: 1 },
   stickyHeader:    { borderBottomWidth: StyleSheet.hairlineWidth, paddingHorizontal: 20, paddingBottom: 10 },
+  exploreHeading:  { marginBottom: 14 },
+  exploreTitle:    { fontFamily: 'Inter_700Bold', fontSize: 25, lineHeight: 31, letterSpacing: -0.4 },
+  exploreSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, marginTop: 3 },
   mapScreen:       { flex: 1 },
   mapScreenHeader:  { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 14, paddingBottom: 14, borderBottomWidth: StyleSheet.hairlineWidth },
   mapScreenBack:   { width: 92, flexDirection: 'row', alignItems: 'center', gap: 1 },
@@ -2214,9 +2245,9 @@ const ex = StyleSheet.create({
   headerEyebrow:   { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 2, marginBottom: 5 },
   headerTitle:     { fontFamily: 'PlayfairDisplay_600SemiBold', fontSize: 25, lineHeight: 30 },
   // Purpose toggle
-  purposeRow:      { flexDirection: 'row', borderRadius: 16, borderWidth: 1, marginBottom: 12, overflow: 'hidden', alignSelf: 'stretch', padding: 3 },
-  purposeTab:      { flex: 1, paddingVertical: 9, alignItems: 'center', borderRadius: 13 },
-  purposeTabText:  { fontFamily: 'Inter_700Bold', fontSize: 12, letterSpacing: 0.3 },
+  purposeRow:      { flexDirection: 'row', gap: 4, borderRadius: 16, borderWidth: 1, marginBottom: 12, overflow: 'hidden', alignSelf: 'stretch', padding: 4 },
+  purposeTab:      { flex: 1, minWidth: 0, paddingHorizontal: 3, paddingVertical: 10, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 12 },
+  purposeTabText:  { fontFamily: 'Inter_700Bold', fontSize: 12, letterSpacing: 0.1 },
   // Search row
   searchRow:       { flexDirection: 'row', gap: 8, marginBottom: 10 },
   searchBar:       { flex: 1, height: 50, borderRadius: 17, borderWidth: 1, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', paddingRight: 10 },

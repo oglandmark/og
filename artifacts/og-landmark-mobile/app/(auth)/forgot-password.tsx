@@ -12,6 +12,7 @@ import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/compon
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 // BlurView removed — crashes Android GPU
+import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
@@ -27,8 +28,6 @@ import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 export default function ForgotPasswordScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const topPad = insets.top + (Platform.OS === 'web' ? 67 : 0);
-
   const [step, setStep]               = useState<1 | 2 | 3>(1);
   const [email, setEmail]             = useState('');
   const [code, setCode]               = useState(['', '', '', '', '', '']);
@@ -177,21 +176,31 @@ export default function ForgotPasswordScreen() {
   const pct = step === 1 ? 33 : step === 2 ? 66 : 100;
 
   return (
-    <View style={[st.screen, { backgroundColor: colors.background }]}>
+    <View style={[st.screen, { backgroundColor: colors.marketplaceCanvas }]}>
+      <LinearGradient
+        colors={[colors.marketplaceBlue, colors.splashGradientMid, colors.splashGradientBottom]}
+        locations={[0, 0.48, 1]}
+        start={{ x: 0.1, y: 0 }}
+        end={{ x: 0.9, y: 1 }}
+        style={[st.authHero, { height: 286 + (Platform.OS === 'web' ? 67 : insets.top) }]}
+      />
+      <View style={[st.heroBrand, { top: Math.max(insets.top, 38) + (Platform.OS === 'web' ? 67 : 0) }]}>
+        <BrandMark inverse showName animateOnWeb />
+      </View>
       <KeyboardAwareScrollViewCompat
         ref={scrollRef}
         style={{ flex: 1 }}
         contentContainerStyle={{
           flexGrow: 1,
-          paddingTop: topPad + 12,
+          paddingTop: 264 + (Platform.OS === 'web' ? 67 : insets.top),
           paddingBottom: insets.bottom + 40,
-          paddingHorizontal: 24,
         }}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         showsVerticalScrollIndicator={false}
         bottomOffset={Platform.OS === 'android' ? 220 : 140}
       >
+        <View style={[st.authSheet, { backgroundColor: colors.marketplaceSurface }]}>
         {/* ── Header ── */}
         <View style={st.headerRow}>
           <Pressable onPress={() => (step > 1 ? setStep((step - 1) as 1 | 2 | 3) : router.back())}
@@ -204,11 +213,6 @@ export default function ForgotPasswordScreen() {
               <NavyGradientSurface style={[st.progressFill, { width: `${pct}%`, backgroundColor: colors.action }]} />
             </View>
           </View>
-        </View>
-
-        {/* ── Brand ── */}
-        <View style={st.brandWrap}>
-          <BrandMark size="default" showName={false} />
         </View>
 
         {/* ════════════════════════════════════════════════════════
@@ -404,6 +408,7 @@ export default function ForgotPasswordScreen() {
             </AnimatedPressable>
           </AnimatedReveal>
         )}
+        </View>
       </KeyboardAwareScrollViewCompat>
     </View>
   );
@@ -426,12 +431,12 @@ function Label({ children, colors }: { children: React.ReactNode; colors: any })
 
 function GlassInput({ value, onChangeText, placeholder, keyboardType, autoCapitalize, colors }: any) {
   return (
-    <View style={[st.inputShell, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
+    <View style={[st.inputShell, { backgroundColor: colors.marketplaceInput, borderColor: colors.marketplaceBorder }]}>
       <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.122)' }]} />
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
       <TextInput
         value={value} onChangeText={onChangeText}
-        placeholder={placeholder} placeholderTextColor={colors.mutedForeground}
+        placeholder={placeholder} placeholderTextColor={colors.marketplaceMuted}
         keyboardType={keyboardType} autoCapitalize={autoCapitalize ?? 'none'}
         style={[st.input, { color: colors.foreground }]}
       />
@@ -443,21 +448,23 @@ function GlassInput({ value, onChangeText, placeholder, keyboardType, autoCapita
 
 const st = StyleSheet.create({
   screen:        { flex: 1 },
+  authHero:      { position: 'absolute', top: 0, left: 0, right: 0 },
+  heroBrand:     { position: 'absolute', left: 24, zIndex: 2 },
+  authSheet:     { flexGrow: 1, borderTopLeftRadius: 34, borderTopRightRadius: 34, paddingTop: 22, paddingHorizontal: 24, paddingBottom: 28 },
   headerRow:     { flexDirection: 'row', alignItems: 'center', marginBottom: 24 },
   backBtn:       { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
   stepLabel:     { fontFamily: 'Inter_400Regular', fontSize: 11, marginBottom: 6 },
   progressTrack: { height: 3, borderRadius: 2, overflow: 'hidden' },
   progressFill:  { height: 3, borderRadius: 2 },
-  brandWrap:     { alignItems: 'center', marginBottom: 28 },
   eyebrow:       { fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 1.6, marginBottom: 8 },
   title:         { fontFamily: 'Inter_700Bold', fontSize: 28, lineHeight: 34, letterSpacing: -0.4, marginBottom: 10 },
   sub:           { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 20, marginBottom: 24 },
   label:         { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginBottom: 8, marginTop: 4 },
-  inputShell:    { height: 52, borderWidth: 1, borderRadius: 13, overflow: 'hidden', marginBottom: 16, flexDirection: 'row', alignItems: 'center' },
+  inputShell:    { height: 56, borderWidth: 1, borderRadius: 18, overflow: 'hidden', marginBottom: 16, flexDirection: 'row', alignItems: 'center' },
   input:         { flex: 1, paddingHorizontal: 14, fontFamily: 'Inter_400Regular', fontSize: 13, zIndex: 1 },
   eyeBtn:        { paddingHorizontal: 14, zIndex: 1 },
   matchIcon:     { paddingRight: 8, zIndex: 1 },
-  btn:           { height: 44, borderRadius: 15, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8, marginTop: 4 },
+  btn:           { height: 56, borderRadius: 18, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8, marginTop: 4 },
   btnText:       { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   errorBox:      { alignSelf: 'stretch', borderRadius: 12, borderWidth: 1, padding: 12, flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16 },
   errorText:     { fontFamily: 'Inter_400Regular', fontSize: 12, flex: 1 },

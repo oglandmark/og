@@ -260,6 +260,13 @@ test('mobile UI source uses only approved canvas, card, splash, and brand colors
   const allowedBases = new Set([
     'F8F9FB',
     '004D91',
+    '0047AB',
+    'F2B84B',
+    '5D6F87',
+    'F4F7FB',
+    'FFFFFF',
+    'F1F5FB',
+    'DBE6F4',
     '013D7C',
     '011748',
     'F7F2E5',

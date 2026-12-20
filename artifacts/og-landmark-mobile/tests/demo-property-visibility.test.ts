@@ -223,8 +223,8 @@ test('Home and Explore use live approved data only and retain cache only for fil
   const detail = readScreen('app', 'property', '[id].tsx');
 
   assert.match(home, /selectHomePropertySource\(apiProps\)/);
-  assert.match(home, /selectLatestProperties\(allProps\)/);
-  assert.match(home, /selectRecommendedProperties\(allProps,\s*transaction\)/);
+  assert.match(home, /selectLatestProperties\(modeProps\)/);
+  assert.match(home, /selectRecommendedProperties\(modeProps,\s*transaction\)/);
   assert.match(explore, /useState<Property\[\]>\(\[\]\)/);
   assert.match(explore, /replacePropertiesFromSuccessfulPublicFeed\(/);
   assert.equal(

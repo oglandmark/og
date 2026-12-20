@@ -31,6 +31,9 @@ const slides = [
       en: 'Villas, houses and apartments you will love, all verified.',
       ur: 'خوبصورت ولاز، گھر اور اپارٹمنٹس — سب تصدیق شدہ۔',
     },
+    descriptionLines: {
+      en: ['Villas, houses and apartments you will', 'love, all verified.'],
+    },
     status: { en: 'Verified homes', ur: 'تصدیق شدہ گھر' },
     category: { en: 'Houses · Villas · Flats', ur: 'گھر · ولاز · فلیٹس' },
     action: { en: 'Start Your Visit', ur: 'اپنا سفر شروع کریں' },
@@ -44,6 +47,9 @@ const slides = [
       en: 'Shops, offices and plazas in prime business locations.',
       ur: 'بہترین کاروباری مقامات پر دکانیں، دفاتر اور پلازے۔',
     },
+    descriptionLines: {
+      en: ['Shops, offices and plazas in prime', 'business locations.'],
+    },
     status: { en: 'Prime locations', ur: 'بہترین مقامات' },
     category: { en: 'Shops · Offices · Plazas', ur: 'دکانیں · دفاتر · پلازے' },
     action: { en: 'Next', ur: 'اگلا' },
@@ -56,6 +62,9 @@ const slides = [
     description: {
       en: 'Farmland and plots with clear papers, ready to grow.',
       ur: 'صاف کاغذات کے ساتھ زرعی زمین اور پلاٹس، ترقی کے لیے تیار۔',
+    },
+    descriptionLines: {
+      en: ['Farmland and plots with clear papers,', 'ready to grow.'],
     },
     status: { en: 'Clear ownership', ur: 'واضح ملکیت' },
     category: { en: 'Farmland · Plots · Orchards', ur: 'زرعی زمین · پلاٹس · باغات' },
@@ -147,13 +156,13 @@ export default function OnboardingScreen() {
               source={slide.image}
               contentFit="contain"
               transition={150}
-              style={[styles.artwork, { height: pageHeight * (compact ? 0.59 : 0.64) }]}
+              style={[styles.artwork, { height: pageHeight * (compact ? 0.72 : 0.78) }]}
               accessibilityLabel={`${slide.key} onboarding artwork`}
             />
-            <View style={styles.header}>
+            <View style={[styles.header, Platform.OS !== 'android' && styles.headerLifted]}>
               <View style={styles.headerSpacer} />
               <View style={styles.brand}>
-                <BrandMark compact markSize={23} wordmarkWidth={145} wordmarkHeight={16} gap={4} />
+                <BrandMark compact focused={false} markSize={29} wordmarkWidth={155} wordmarkHeight={17} gap={6} />
               </View>
               <NavyGradientPressable
                 accessibilityRole="button"
@@ -170,10 +179,10 @@ export default function OnboardingScreen() {
             <View
               style={[
                 styles.statusPill,
-                { top: pageHeight * (compact ? 0.235 : 0.245), backgroundColor: colors.marketplaceSurface, shadowColor: colors.shadow },
+                { top: pageHeight * (compact ? 0.11 : 0.115), backgroundColor: colors.marketplaceSurface, shadowColor: colors.shadow },
               ]}
             >
-              <Feather name={slide.statusIcon} size={11} color={colors.marketplaceNavy} />
+              <Feather name={slide.statusIcon} size={14} color={colors.marketplaceNavy} />
               <Text style={[styles.pillText, { color: colors.marketplaceNavy }, isUrdu && styles.urduText]}>
                 {slide.status[isUrdu ? 'ur' : 'en']}
               </Text>
@@ -181,7 +190,7 @@ export default function OnboardingScreen() {
             <View
               style={[
                 styles.categoryPill,
-                { top: pageHeight * (compact ? 0.475 : 0.485), backgroundColor: colors.marketplaceSurface, shadowColor: colors.shadow },
+                { top: pageHeight * (compact ? 0.48 : 0.49), backgroundColor: colors.marketplaceSurface, shadowColor: colors.shadow },
               ]}
             >
               <Text style={[styles.pillText, { color: colors.marketplaceNavy }, isUrdu && styles.urduText]}>
@@ -189,17 +198,17 @@ export default function OnboardingScreen() {
               </Text>
             </View>
 
-            <View style={[styles.copy, { bottom: pageHeight * (compact ? 0.19 : 0.185) }]}>
-              <Text style={[styles.headline, { fontSize: compact ? 25 : 27, color: colors.splashWhite }, isUrdu && styles.urduText]}>
-                <Text style={styles.headlineLight}>{slide.headline[isUrdu ? 'ur' : 'en'][0]}{' '}</Text>
-                <Text style={styles.headlineBold}>{slide.headline[isUrdu ? 'ur' : 'en'][1]}</Text>
+            <View style={[styles.copy, { bottom: pageHeight * (compact ? 0.16 : 0.17) }]}>
+              <Text style={[styles.headline, { fontSize: compact ? 28 : 30, lineHeight: compact ? 38 : 42, color: colors.splashWhite }, isUrdu && styles.urduText]}>
+                <Text style={styles.headlineLight}>{slide.headline[isUrdu ? 'ur' : 'en'][0]}{'\n'}</Text>
+                <Text style={[styles.headlineBold, { fontSize: compact ? 34 : 38 }]}>{slide.headline[isUrdu ? 'ur' : 'en'][1]}</Text>
               </Text>
               <Text style={[styles.description, { color: colors.splashWhite }, isUrdu && styles.urduText]}>
-                {slide.description[isUrdu ? 'ur' : 'en']}
+                {isUrdu ? slide.description.ur : slide.descriptionLines.en.join('\n')}
               </Text>
             </View>
 
-            <View style={[styles.footer, { bottom: Math.max(15, pageHeight * 0.035) }]}>
+            <View style={[styles.footer, { bottom: 0 }]}>
               <View style={styles.progressDots}>
                 {slides.map((dot, dotIndex) => (
                   <NavyGradientPressable
@@ -252,9 +261,9 @@ const styles = StyleSheet.create({
   page: { position: 'relative', overflow: 'hidden' },
   artwork: {
     position: 'absolute',
-    width: '162%',
-    left: '-31%',
-    top: '5%',
+    width: '172%',
+    left: '-34.5%',
+    top: '-1.5%',
   },
   header: {
     height: 47,
@@ -265,6 +274,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     zIndex: 2,
   },
+  headerLifted: { marginTop: -12 },
   headerSpacer: { width: 44 },
   brand: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
   skipButton: {
@@ -278,11 +288,11 @@ const styles = StyleSheet.create({
   skipText: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
   statusPill: {
     position: 'absolute',
-    left: 22,
-    paddingHorizontal: 9,
-    minHeight: 24,
+    left: 26,
+    paddingHorizontal: 14,
+    minHeight: 42,
     flexDirection: 'row',
-    gap: 4,
+    gap: 6,
     alignItems: 'center',
     borderRadius: 999,
     shadowOffset: { width: 0, height: 2 },
@@ -293,8 +303,8 @@ const styles = StyleSheet.create({
   categoryPill: {
     position: 'absolute',
     right: 20,
-    paddingHorizontal: 10,
-    minHeight: 24,
+    paddingHorizontal: 14,
+    minHeight: 42,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 999,
@@ -303,7 +313,7 @@ const styles = StyleSheet.create({
     shadowRadius: 6,
     elevation: 2,
   },
-  pillText: { fontFamily: 'Inter_600SemiBold', fontSize: 9, lineHeight: 12 },
+  pillText: { fontFamily: 'Inter_600SemiBold', fontSize: 13, lineHeight: 17 },
   copy: {
     position: 'absolute',
     left: 27,
@@ -321,16 +331,16 @@ const styles = StyleSheet.create({
   description: {
     fontFamily: 'Inter_400Regular',
     textAlign: 'center',
-    fontSize: 11,
+    fontSize: 14,
     opacity: 0.91,
-    lineHeight: 16,
+    lineHeight: 19,
     maxWidth: 290,
     marginTop: 7,
   },
   footer: {
     position: 'absolute',
-    left: 20,
-    right: 20,
+    left: 27,
+    right: 27,
     alignItems: 'center',
   },
   progressDots: { height: 18, flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 5 },
@@ -338,7 +348,7 @@ const styles = StyleSheet.create({
   progressDotActive: { width: 16, height: 5, borderRadius: 4 },
   continueButton: {
     width: '100%',
-    minHeight: 46,
+    minHeight: 60,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 12,
@@ -347,7 +357,7 @@ const styles = StyleSheet.create({
     shadowRadius: 9,
     elevation: 4,
   },
-  continueText: { fontFamily: 'Inter_700Bold', fontSize: 12 },
+  continueText: { fontFamily: 'Inter_700Bold', fontSize: 15 },
   pressed: { opacity: 0.82, transform: [{ scale: 0.985 }] },
   disabled: { opacity: 0.65 },
   urduText: { fontFamily: 'Inter_500Medium' },

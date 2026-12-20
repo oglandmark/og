@@ -42,7 +42,12 @@ test('first launch shows three onboarding screens after the three-second splash'
     'Prime locations', 'Shops · Offices · Plazas', 'Next',
     'Invest in Your', 'Perfect Land', 'Farmland and plots with clear papers, ready to grow.',
     'Clear ownership', 'Farmland · Plots · Orchards', 'Get Started',
+    'Villas, houses and apartments you will', 'love, all verified.',
+    'Shops, offices and plazas in prime', 'business locations.',
+    'Farmland and plots with clear papers,', 'ready to grow.',
   ]) assert.ok(onboarding.includes(copy), `Missing onboarding reference copy: ${copy}`);
+  assert.match(onboarding, /headline\[isUrdu \? 'ur' : 'en'\]\[0\]\}\{'\\n'\}/);
+  assert.match(onboarding, /descriptionLines\.en\.join\('\\n'\)/);
 });
 
 test('onboarding uses the current navy and gold brand tokens', () => {
@@ -57,6 +62,8 @@ test('onboarding uses the current navy and gold brand tokens', () => {
   assert.match(onboarding, /shadowColor: colors\.shadow/);
   assert.match(onboarding, /statusIcon: 'briefcase'/);
   assert.doesNotMatch(onboarding, /chevron-right/);
+  assert.match(onboarding, /BrandMark compact focused=\{false\}/);
+  assert.match(onboarding, /markSize=\{29\} wordmarkWidth=\{155\}/);
   assert.equal((onboarding.match(/<NavyGradientPressable/g) ?? []).length, 3);
   assert.doesNotMatch(onboarding, /<Pressable\b/);
   assert.doesNotMatch(onboarding, /#[0-9a-fA-F]{3,8}\b/);
@@ -86,6 +93,17 @@ test('onboarding sizes to the safe-area viewport and keeps controls on the wave 
   assert.match(onboarding, /styles\.footer[\s\S]*?styles\.progressDots[\s\S]*?styles\.continueButton/);
   assert.match(onboarding, /styles\.artwork/);
   assert.match(onboarding, /styles\.copy/);
+  assert.match(onboarding, /top: pageHeight \* \(compact \? 0\.11 : 0\.115\)/);
+  assert.match(onboarding, /top: pageHeight \* \(compact \? 0\.48 : 0\.49\)/);
+  assert.match(onboarding, /width: '172%'/);
+  assert.match(onboarding, /left: '-34\.5%'/);
+  assert.match(onboarding, /top: '-1\.5%'/);
+  assert.match(onboarding, /bottom: pageHeight \* \(compact \? 0\.16 : 0\.17\)/);
+  assert.match(onboarding, /bottom: 0 \}/);
+  assert.match(onboarding, /left: 27,\s*right: 27/);
+  assert.match(onboarding, /minHeight: 60/);
+  assert.match(onboarding, /minHeight: 42/);
+  assert.match(onboarding, /fontSize: 13, lineHeight: 17/);
 });
 
 test('legacy onboarding controls still complete and route back to Home', () => {

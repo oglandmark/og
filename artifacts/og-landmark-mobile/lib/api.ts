@@ -447,6 +447,13 @@ export async function requestPasswordReset(email: string): Promise<{ success: bo
   }, false, AUTH_FETCH_TIMEOUT_MS);
 }
 
+export async function verifyPasswordResetCode(email: string, code: string): Promise<{ success: boolean }> {
+  return apiFetch('/api/auth/verify-reset-code', {
+    method: 'POST',
+    body: JSON.stringify({ email, code }),
+  }, false, AUTH_FETCH_TIMEOUT_MS);
+}
+
 export async function confirmPasswordReset(email: string, code: string, newPassword: string): Promise<{ success: boolean; message?: string }> {
   return apiFetch('/api/auth/reset-password', {
     method: 'POST',

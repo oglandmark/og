@@ -256,19 +256,38 @@ final class OgLandmarkApiTest extends TestCase
         $this->assertDatabaseHas('auth_challenges', [
             'email' => 'user@example.test',
             'purpose' => 'password-reset',
-            'code_hash' => hash('sha256', (string) $resetCode),
+            'code_hash' => hash_hmac('sha256', (string) $resetCode, (string) config('app.key')),
         ]);
 
         $incorrectCode = $resetCode === '000000' ? '000001' : '000000';
-        $this->postJson('/api/auth/reset-password', [
+        $this->postJson('/api/auth/verify-reset-code', [
             'email' => 'user@example.test',
             'code' => $incorrectCode,
-            'newPassword' => 'NewPassword123',
-        ])->assertStatus(422);
+        ])->assertStatus(422)->assertJsonPath('error', 'Invalid or expired reset code.');
         $this->assertDatabaseHas('auth_challenges', [
             'email' => 'user@example.test',
             'purpose' => 'password-reset',
             'attempts' => 1,
+        ]);
+
+        $this->postJson('/api/auth/verify-reset-code', [
+            'email' => 'user@example.test',
+            'code' => $resetCode,
+        ])->assertOk()->assertJsonPath('success', true);
+        $this->assertDatabaseHas('auth_challenges', [
+            'email' => 'user@example.test',
+            'purpose' => 'password-reset',
+        ]);
+
+        $this->postJson('/api/auth/reset-password', [
+            'email' => 'user@example.test',
+            'code' => $incorrectCode,
+            'newPassword' => 'NewPassword123',
+        ])->assertStatus(422)->assertJsonPath('error', 'Invalid or expired reset code.');
+        $this->assertDatabaseHas('auth_challenges', [
+            'email' => 'user@example.test',
+            'purpose' => 'password-reset',
+            'attempts' => 2,
         ]);
 
         $this->postJson('/api/auth/reset-password', [
@@ -281,6 +300,11 @@ final class OgLandmarkApiTest extends TestCase
             'email' => 'user@example.test',
             'purpose' => 'password-reset',
         ]);
+        $this->postJson('/api/auth/reset-password', [
+            'email' => 'user@example.test',
+            'code' => $resetCode,
+            'newPassword' => 'AnotherPassword456',
+        ])->assertStatus(422)->assertJsonPath('error', 'Invalid or expired reset code.');
         $this->assertDatabaseMissing('auth_sessions', ['user_id' => 42]);
         $this->withToken((string) $sessionToken)->getJson('/api/auth/me')->assertUnauthorized();
 
@@ -308,6 +332,72 @@ final class OgLandmarkApiTest extends TestCase
             ->assertJsonPath('success', true)
             ->assertJsonMissingPath('smtpOff');
         Mail::assertNothingSent();
+
+        DB::table('auth_challenges')->insert([
+            'email' => 'user@example.test',
+            'purpose' => 'password-reset',
+            'code_hash' => hash_hmac('sha256', '123456', (string) config('app.key')),
+            'attempts' => 0,
+            'expires_at' => now()->addMinutes(15),
+        ]);
+
+        $knownWrongCode = $this->postJson('/api/auth/verify-reset-code', [
+            'email' => 'user@example.test',
+            'code' => '000000',
+        ])->assertStatus(422);
+        $unknownEmail = $this->postJson('/api/auth/verify-reset-code', [
+            'email' => 'unknown@example.test',
+            'code' => '000000',
+        ])->assertStatus(422);
+        $this->assertSame($knownWrongCode->json('error'), $unknownEmail->json('error'));
+    }
+
+    public function test_mobile_password_reset_code_stops_after_five_incorrect_attempts(): void
+    {
+        DB::table('auth_challenges')->insert([
+            'email' => 'user@example.test',
+            'purpose' => 'password-reset',
+            'code_hash' => hash_hmac('sha256', '123456', (string) config('app.key')),
+            'attempts' => 0,
+            'expires_at' => now()->addMinutes(15),
+        ]);
+
+        for ($attempt = 0; $attempt < 5; $attempt++) {
+            $this->postJson('/api/auth/verify-reset-code', [
+                'email' => 'user@example.test',
+                'code' => '000000',
+            ])->assertStatus(422)->assertJsonPath('error', 'Invalid or expired reset code.');
+        }
+
+        $this->postJson('/api/auth/verify-reset-code', [
+            'email' => 'user@example.test',
+            'code' => '123456',
+        ])->assertStatus(422)->assertJsonPath('error', 'Invalid or expired reset code.');
+        $this->assertDatabaseHas('auth_challenges', [
+            'email' => 'user@example.test',
+            'purpose' => 'password-reset',
+            'attempts' => 5,
+        ]);
+    }
+
+    public function test_mobile_password_reset_code_expiration_is_enforced_before_password_step(): void
+    {
+        DB::table('auth_challenges')->insert([
+            'email' => 'user@example.test',
+            'purpose' => 'password-reset',
+            'code_hash' => hash_hmac('sha256', '123456', (string) config('app.key')),
+            'attempts' => 0,
+            'expires_at' => now()->subMinute(),
+        ]);
+
+        $this->postJson('/api/auth/verify-reset-code', [
+            'email' => 'user@example.test',
+            'code' => '123456',
+        ])->assertStatus(422)->assertJsonPath('error', 'Invalid or expired reset code.');
+        $this->assertDatabaseMissing('auth_challenges', [
+            'email' => 'user@example.test',
+            'purpose' => 'password-reset',
+        ]);
     }
 
     public function test_mobile_registration_creates_an_admin_visible_user_and_admin_delete_revokes_access(): void

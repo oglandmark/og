@@ -10,7 +10,7 @@ import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
-import { requestPasswordReset, confirmPasswordReset } from '@/lib/api';
+import { ApiRequestError, requestPasswordReset, verifyPasswordResetCode, confirmPasswordReset } from '@/lib/api';
 import { AuthPrimaryButton, AuthScreenFrame } from '@/components/AuthScreenUI';
 import { glassControlStyle } from '@/components/glassControls';
 
@@ -79,17 +79,31 @@ export default function ForgotPasswordScreen() {
 
   // ── Step 2: Verify code ────────────────────────────────────────────────────
 
-  const verifyCode = () => {
+  const verifyCode = async () => {
+    if (loading) return;
     const entered = code.join('');
-    if (entered.length < 6) { setError('Enter the complete 6-digit code.'); return; }
-    // OTP is verified by the backend in step 3; just advance here
+    if (!/^\d{6}$/.test(entered)) { setError('Enter the complete 6-digit code.'); return; }
     setError('');
-    setSentCode(entered); // store to pass to confirmPasswordReset
-    setStep(3);
+    setLoading(true);
+    try {
+      await verifyPasswordResetCode(email.trim().toLowerCase(), entered);
+      setSentCode(entered);
+      setStep(3);
+    } catch (err: unknown) {
+      setSentCode('');
+      const message = err instanceof ApiRequestError && (err.status === 404 || err.status === 405)
+        ? 'Secure code verification is not available on the server yet. Please try again later.'
+        : err instanceof Error
+          ? err.message
+          : 'Invalid or expired reset code.';
+      setError(message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const resendCode = async () => {
-    if (resendSecs > 0) return;
+    if (loading || resendSecs > 0) return;
     setLoading(true);
     try {
       const res = await requestPasswordReset(email.trim().toLowerCase());
@@ -173,7 +187,7 @@ export default function ForgotPasswordScreen() {
   const heroSubtitle = step === 1
     ? 'No worries. We will send a code to reset it.'
     : step === 2
-      ? `Enter the 6-digit code sent to ${email}.`
+      ? `If an account exists for ${email}, a 6-digit code was sent.`
       : 'Choose a strong password for your account.';
 
   return (
@@ -240,7 +254,7 @@ export default function ForgotPasswordScreen() {
           <View style={st.helperRow}>
             <Feather name="lock" size={14} color={colors.marketplaceGold} />
             <Text style={[st.helperText, { color: colors.marketplaceMuted }]}>
-              We’ll email a 6-digit code to reset your password.
+              If your email is registered, we’ll send a 6-digit reset code.
             </Text>
           </View>
 

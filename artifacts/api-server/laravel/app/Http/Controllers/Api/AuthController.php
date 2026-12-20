@@ -239,7 +239,7 @@ final class AuthController extends Controller
         $code = (string) random_int(100000, 999999);
         DB::table('auth_challenges')->updateOrInsert(
             ['email' => $email, 'purpose' => 'password-reset'],
-            ['code_hash' => hash('sha256', $code), 'attempts' => 0, 'expires_at' => now()->addMinutes(15)]
+            ['code_hash' => $this->passwordResetCodeHash($code), 'attempts' => 0, 'expires_at' => now()->addMinutes(15)]
         );
 
         try {
@@ -268,6 +268,47 @@ final class AuthController extends Controller
         ]);
     }
 
+    public function verifyPasswordResetCode(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'email' => ['required', 'email', 'max:320'],
+            'code' => ['required', 'digits:6'],
+        ]);
+        $email = mb_strtolower(trim($validated['email']));
+
+        $valid = DB::transaction(function () use ($email, $validated): bool {
+            $challenge = DB::table('auth_challenges')
+                ->where('email', $email)
+                ->where('purpose', 'password-reset')
+                ->lockForUpdate()
+                ->first();
+
+            if (! $challenge) {
+                return false;
+            }
+            if (now()->greaterThan($challenge->expires_at)) {
+                DB::table('auth_challenges')->where('email', $email)->where('purpose', 'password-reset')->delete();
+                return false;
+            }
+            if ((int) $challenge->attempts >= 5) {
+                return false;
+            }
+            if (! hash_equals((string) $challenge->code_hash, $this->passwordResetCodeHash($validated['code']))) {
+                DB::table('auth_challenges')->where('email', $email)->where('purpose', 'password-reset')
+                    ->update(['attempts' => (int) $challenge->attempts + 1]);
+                return false;
+            }
+
+            return true;
+        });
+
+        if (! $valid) {
+            return response()->json(['error' => 'Invalid or expired reset code.'], 422);
+        }
+
+        return response()->json(['success' => true]);
+    }
+
     public function resetPassword(Request $request, LegacyDataStore $store): JsonResponse
     {
         $validated = $request->validate([
@@ -288,15 +329,15 @@ final class AuthController extends Controller
             }
             if (now()->greaterThan($challenge->expires_at)) {
                 DB::table('auth_challenges')->where('email', $email)->where('purpose', 'password-reset')->delete();
-                return ['error' => 'Reset code has expired. Please request a new one.', 'status' => 422];
+                return ['error' => 'Invalid or expired reset code.', 'status' => 422];
             }
             if ((int) $challenge->attempts >= 5) {
-                return ['error' => 'Too many incorrect codes. Request a new one.', 'status' => 429];
+                return ['error' => 'Invalid or expired reset code.', 'status' => 422];
             }
-            if (! hash_equals((string) $challenge->code_hash, hash('sha256', $validated['code']))) {
+            if (! hash_equals((string) $challenge->code_hash, $this->passwordResetCodeHash($validated['code']))) {
                 DB::table('auth_challenges')->where('email', $email)->where('purpose', 'password-reset')
                     ->update(['attempts' => (int) $challenge->attempts + 1]);
-                return ['error' => 'Incorrect reset code. Please try again.', 'status' => 422];
+                return ['error' => 'Invalid or expired reset code.', 'status' => 422];
             }
 
             $userIndex = null;
@@ -330,6 +371,16 @@ final class AuthController extends Controller
         }
 
         return response()->json(['success' => true]);
+    }
+
+    private function passwordResetCodeHash(string $code): string
+    {
+        $key = (string) config('app.key');
+        if ($key === '') {
+            throw new RuntimeException('The application key is required to protect password reset codes.');
+        }
+
+        return hash_hmac('sha256', $code, $key);
     }
 
     private function smtpReady(): bool

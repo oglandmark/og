@@ -49,9 +49,12 @@ test('signup follows the reference field order and keeps the single public User 
 
 test('forgot password stays email-only and preserves API-backed reset actions', () => {
   assert.match(forgot, /requestPasswordReset\(email\.trim\(\)\.toLowerCase\(\)\)/);
+  assert.match(forgot, /await verifyPasswordResetCode\(email\.trim\(\)\.toLowerCase\(\), entered\)/);
+  assert.match(forgot, /await verifyPasswordResetCode[\s\S]*setSentCode\(entered\);[\s\S]*setStep\(3\)/);
+  assert.match(forgot, /If an account exists for \$\{email\}/);
   assert.match(forgot, /confirmPasswordReset\(email\.trim\(\)\.toLowerCase\(\), sentCode, newPass\)/);
   assert.match(forgot, /Phone reset is not supported/);
-  assert.match(forgot, /We’ll email a 6-digit code/);
+  assert.match(forgot, /If your email is registered, we’ll send a 6-digit reset code/);
   assert.match(forgot, /testID="forgot-password-email"/);
 });
 

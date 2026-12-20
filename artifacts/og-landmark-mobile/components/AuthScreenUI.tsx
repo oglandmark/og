@@ -239,8 +239,8 @@ export function AuthPrimaryButton({
   loading,
   onPress,
   variant = 'gold',
-  gradient = 'default',
-  buttonHeight = 56,
+  gradient = 'reference',
+  buttonHeight = 58,
   showArrow = false,
 }: {
   label: string;

@@ -66,6 +66,14 @@ test('login keeps the reference landscape while other auth screens use the clean
   assert.match(authUI, /fill=\{colors\.splashWhite\}/);
 });
 
+test('all auth primary actions use the same gradient and height as Log In', () => {
+  assert.match(authUI, /gradient = 'reference'/);
+  assert.match(authUI, /buttonHeight = 58/);
+  assert.equal((login.match(/<AuthPrimaryButton/g) ?? []).length, 1);
+  assert.equal((signup.match(/<AuthPrimaryButton/g) ?? []).length, 2);
+  assert.equal((forgot.match(/<AuthPrimaryButton/g) ?? []).length, 3);
+});
+
 test('password reset OTP keeps six-digit entry, resend timer, and change-email action', () => {
   assert.match(forgot, /keyboardType="number-pad"/);
   assert.match(forgot, /autoComplete=\{index === 0 \? 'one-time-code' : 'off'\}/);

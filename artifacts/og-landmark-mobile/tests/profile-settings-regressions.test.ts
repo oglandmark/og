@@ -78,6 +78,18 @@ test('login and signup use the branded navy-and-blue skyline hero', () => {
   assert.doesNotMatch(auth, /PALM_TREE|treeSway|treeAnimatedStyle|AnimatedImage/);
 });
 
+test('successful login opens Profile while the guest escape remains on Home', () => {
+  const login = read('app/(auth)/login.tsx');
+  assert.match(
+    login,
+    /if \(!result\.success\) \{[\s\S]*?return;\s*\}\s*void Haptics\.notificationAsync\(Haptics\.NotificationFeedbackType\.Success\);\s*router\.replace\('\/\(tabs\)\/profile'\);/,
+  );
+  assert.match(
+    login,
+    /Pressable onPress=\{\(\) => router\.replace\('\/\(tabs\)'\)\}[\s\S]*?testID="login-continue-as-guest"/,
+  );
+});
+
 test('login shows Google and Apple while social auth remains clearly unavailable', () => {
   const authUI = read('components/AuthScreenUI.tsx');
   const login = read('app/(auth)/login.tsx');

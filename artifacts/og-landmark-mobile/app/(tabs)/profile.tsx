@@ -1452,8 +1452,8 @@ export default function ProfileScreen() {
 
   return (
     <ScrollView
-      style={[styles.screen, { backgroundColor: colors.background }]}
-      contentContainerStyle={{ paddingTop: topInset + 16, paddingBottom: tabBarHeight, paddingHorizontal: 20 }}
+      style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]}
+      contentContainerStyle={{ paddingTop: topInset + 8, paddingBottom: tabBarHeight + 24, paddingHorizontal: 16 }}
       showsVerticalScrollIndicator={false}
       onScroll={onScroll}
       scrollEventThrottle={16}
@@ -1463,13 +1463,13 @@ export default function ProfileScreen() {
         <View style={styles.header}>
           <View>
             <BrandMark animateOnWeb focused={profileFocused} />
-            <Text style={[styles.profileSubtitle, { color: colors.mutedForeground }]}>{profileContent?.subtitle || 'Manage your account and preferences'}</Text>
+            <Text style={[styles.profileSubtitle, { color: colors.marketplaceMuted }]}>{profileContent?.subtitle || 'Your property account, in one place'}</Text>
           </View>
           <View style={styles.headerActions}>
             <NotificationBell compact />
             <Pressable testID="profile-settings" accessibilityLabel="Settings" onPress={() => router.push('/settings' as any)}
-              style={[styles.iconButton, glassControlStyle(colors, 'secondary')]}>
-              <Feather name="settings" size={18} color={colors.mutedForeground} />
+              style={({ pressed }) => [styles.iconButton, { backgroundColor: colors.marketplaceSurface, opacity: pressed ? 0.76 : 1 }]}>
+              <Feather name="settings" size={18} color={colors.marketplaceNavy} />
             </Pressable>
           </View>
         </View>
@@ -1477,45 +1477,64 @@ export default function ProfileScreen() {
 
       {/* ── Profile card ───────────────────────────────────────────────── */}
       <AnimatedReveal delay={50}>
-        <NavyGradientSurface style={[styles.profileCard, { backgroundColor: colors.actionDeep }]}>
-          {/* Avatar */}
-          <NavyGradientSurface style={styles.avatar}>
-            {photoUri
-              ? <Image source={{ uri: photoUri }} style={styles.avatarPhoto} />
-              : <Text style={styles.avatarText}>{initials}</Text>}
-          </NavyGradientSurface>
-          {/* Info */}
-          <View style={styles.profileCopy}>
-            <Text style={styles.pcGreeting}>{tr('profileHi')}</Text>
-            <Text style={styles.pcName} numberOfLines={1}>{displayName}</Text>
-            <View style={styles.pcMeta}>
-              <View style={[styles.rolePill, { backgroundColor: 'rgba(255, 253, 247, 0.18)' }]}>
-                <Feather name={role ? (roleIcons[role] ?? 'user') : 'user'} size={9} color="#FFFDF7" />
-                <Text style={styles.rolePillText}>{role ? (roleLabels(tr)[role] ?? 'User') : 'User'}</Text>
-              </View>
-              {isVerified && (
-                <NavyGradientSurface style={[styles.rolePill, { backgroundColor: '#001F3F30' }]}>
-                  <Feather name="check-circle" size={9} color="#001F3F" />
-                  <Text style={[styles.rolePillText, { color: '#001F3F' }]}>Verified</Text>
-                </NavyGradientSurface>
-              )}
-              {isPending && (
-                <NavyGradientSurface style={[styles.rolePill, { backgroundColor: '#001F3F28' }]}>
-                  <Feather name="clock" size={9} color="#001F3F" />
-                  <Text style={[styles.rolePillText, { color: '#001F3F' }]}>Pending</Text>
-                </NavyGradientSurface>
-              )}
+        <NavyGradientSurface style={[styles.profileCard, { backgroundColor: colors.marketplaceNavy, borderColor: `${colors.marketplaceGold}88` }]}>
+          <View style={styles.profileIdentity}>
+            <View style={styles.avatar}>
+              {photoUri
+                ? <Image source={{ uri: photoUri }} style={styles.avatarPhoto} />
+                : <Text style={styles.avatarText}>{initials}</Text>}
             </View>
-            {memberSince ? (
-              <Text style={styles.pcSince}>Member since {memberSince}</Text>
-            ) : null}
+            <View style={styles.profileCopy}>
+              <Text style={styles.pcGreeting}>{tr('profileHi')}</Text>
+              <Text style={styles.pcName} numberOfLines={2}>{displayName}</Text>
+              <View style={styles.pcMeta}>
+                <View style={styles.rolePill}>
+                  <Feather name={role ? (roleIcons[role] ?? 'user') : 'user'} size={11} color={colors.marketplaceSurface} />
+                  <Text style={styles.rolePillText}>{role ? (roleLabels(tr)[role] ?? 'User') : 'User'}</Text>
+                </View>
+                {isVerified && (
+                  <View style={[styles.rolePill, styles.verifiedPill]}>
+                    <Feather name="check-circle" size={11} color={colors.marketplaceNavy} />
+                    <Text style={[styles.rolePillText, styles.verifiedPillText]}>Verified</Text>
+                  </View>
+                )}
+                {isPending && (
+                  <View style={[styles.rolePill, styles.verifiedPill]}>
+                    <Feather name="clock" size={11} color={colors.marketplaceNavy} />
+                    <Text style={[styles.rolePillText, styles.verifiedPillText]}>Pending</Text>
+                  </View>
+                )}
+              </View>
+            </View>
+            <Pressable testID="profile-edit-account" accessibilityRole="button" accessibilityLabel="Edit profile"
+              onPress={() => router.push('/settings/account' as any)}
+              style={({ pressed }) => [styles.editBtn, { backgroundColor: colors.marketplaceGold, opacity: pressed ? 0.78 : 1 }]}>
+              <Feather name="edit-2" size={14} color={colors.marketplaceNavy} />
+              <Text style={[styles.editBtnText, { color: colors.marketplaceNavy }]}>Edit</Text>
+            </Pressable>
           </View>
-          {/* Edit */}
-          <Pressable onPress={() => router.push('/settings/account' as any)}
-             style={({ pressed }) => [styles.editBtn, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.8 : 1 }]}>
-            <Feather name="edit-2" size={13} color={colors.action} />
-            <Text style={[styles.editBtnText, { color: colors.action }]}>Edit</Text>
-          </Pressable>
+          {(userEmail || userPhone || memberSince) ? (
+            <View style={styles.profileDetails}>
+              {userEmail ? (
+                <View style={styles.profileDetail}>
+                  <Feather name="mail" size={13} color={colors.marketplaceGold} />
+                  <Text style={styles.profileDetailText} numberOfLines={1}>{userEmail}</Text>
+                </View>
+              ) : null}
+              {userPhone ? (
+                <View style={styles.profileDetail}>
+                  <Feather name="phone" size={13} color={colors.marketplaceGold} />
+                  <Text style={styles.profileDetailText} numberOfLines={1}>{userPhone}</Text>
+                </View>
+              ) : null}
+              {memberSince ? (
+                <View style={styles.memberSince}>
+                  <Feather name="calendar" size={12} color={colors.marketplaceGold} />
+                  <Text style={styles.pcSince}>Member since {memberSince}</Text>
+                </View>
+              ) : null}
+            </View>
+          ) : null}
         </NavyGradientSurface>
       </AnimatedReveal>
 
@@ -1760,34 +1779,41 @@ const gst = StyleSheet.create({
 
 const styles = StyleSheet.create({
   screen:        { flex: 1 },
-  header:        { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 },
+  header:        { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 17 },
   headerActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  profileSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 3 },
-  iconButton:    { width: 42, height: 42, borderRadius: 21, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  profileSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 4 },
+  iconButton:    { width: 46, height: 46, borderRadius: 15, borderWidth: 1, borderColor: brandColors.light.marketplaceBorder, alignItems: 'center', justifyContent: 'center', shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.1, shadowRadius: 9, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
   // Profile card
-  profileCard:   { borderRadius: 22, padding: 18, flexDirection: 'row', alignItems: 'flex-start', gap: 14, marginBottom: 10 },
-  avatar:        { width: 60, height: 60, borderRadius: 20, backgroundColor: brandColors.light.gold, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  avatarPhoto:   { width: 60, height: 60, borderRadius: 20 },
-  avatarText:    { fontFamily: 'Inter_700Bold', fontSize: 20, color: '#FFFDF7' },
+  profileCard:   { borderRadius: 26, borderWidth: 1, padding: 17, marginBottom: 13, overflow: 'hidden', shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.18, shadowRadius: 16, shadowOffset: { width: 0, height: 9 }, elevation: 7 },
+  profileIdentity: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  avatar:        { width: 68, height: 68, flexShrink: 0, borderRadius: 22, borderWidth: 2, borderColor: brandColors.light.marketplaceGold, backgroundColor: '#FFFFFF18', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  avatarPhoto:   { width: 64, height: 64, borderRadius: 20 },
+  avatarText:    { fontFamily: 'Inter_700Bold', fontSize: 22, color: '#FFFDF7' },
   profileCopy:   { flex: 1 },
-  pcGreeting:    { fontFamily: 'Inter_400Regular', fontSize: 11, color: 'rgba(255, 253, 247, 0.6)', marginBottom: 2 },
-  pcName:        { fontFamily: 'Inter_700Bold', fontSize: 19, color: '#FFFDF7', letterSpacing: -0.3, marginBottom: 6 },
+  pcGreeting:    { fontFamily: 'Inter_500Medium', fontSize: 11, color: 'rgba(255, 253, 247, 0.72)', marginBottom: 3 },
+  pcName:        { fontFamily: 'Inter_700Bold', fontSize: 19, lineHeight: 23, color: '#FFFDF7', letterSpacing: -0.35, marginBottom: 8 },
   pcMeta:        { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
-  rolePill:      { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
-  rolePillText:  { fontFamily: 'Inter_700Bold', fontSize: 9, color: '#FFFDF7', letterSpacing: 0.4 },
-  pcSince:       { fontFamily: 'Inter_400Regular', fontSize: 10, color: 'rgba(255, 253, 247, 0.5)', marginTop: 5 },
-  editBtn:       { flexDirection: 'column', alignItems: 'center', gap: 3, backgroundColor: 'rgba(255, 253, 247, 0.16)', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 8 },
-  editBtnText:   { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
+  rolePill:      { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 6, backgroundColor: 'rgba(255, 253, 247, 0.15)' },
+  rolePillText:  { fontFamily: 'Inter_600SemiBold', fontSize: 10, color: '#FFFDF7', letterSpacing: 0.15 },
+  verifiedPill:  { backgroundColor: brandColors.light.marketplaceGold },
+  verifiedPillText: { color: brandColors.light.marketplaceNavy },
+  editBtn:       { minWidth: 48, height: 46, borderRadius: 14, flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 3, paddingHorizontal: 8 },
+  editBtnText:   { fontFamily: 'Inter_700Bold', fontSize: 10 },
+  profileDetails: { borderTopWidth: 1, borderTopColor: 'rgba(255,253,247,0.17)', marginTop: 15, paddingTop: 12, gap: 8 },
+  profileDetail: { flexDirection: 'row', alignItems: 'center', gap: 9, minHeight: 18 },
+  profileDetailText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 12, color: '#FFFDF7' },
+  memberSince: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 1 },
+  pcSince:       { fontFamily: 'Inter_400Regular', fontSize: 11, color: 'rgba(255, 253, 247, 0.75)' },
   // Stats strip
-  statsStrip:    { borderRadius: 18, flexDirection: 'row', marginBottom: 4 },
-  stat:          { flex: 1, paddingVertical: 16, alignItems: 'center', gap: 2 },
-  statValue:     { fontFamily: 'Inter_700Bold', fontSize: 20, letterSpacing: -0.3 },
-  statLabel:     { fontFamily: 'Inter_400Regular', fontSize: 10 },
+  statsStrip:    { borderRadius: 19, borderWidth: 1, flexDirection: 'row', marginBottom: 4, overflow: 'hidden', shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.07, shadowRadius: 10, shadowOffset: { width: 0, height: 5 }, elevation: 3 },
+  stat:          { flex: 1, minHeight: 80, paddingVertical: 14, alignItems: 'center', justifyContent: 'center', gap: 3 },
+  statValue:     { fontFamily: 'Inter_700Bold', fontSize: 21, letterSpacing: -0.4 },
+  statLabel:     { fontFamily: 'Inter_500Medium', fontSize: 10 },
   statDiv:       { width: 1 },
   // Tiles
   tilesRow:      { flexDirection: 'row', gap: 9, marginBottom: 6 },
   // Section title
-  sectionTitle:  { fontFamily: 'Inter_700Bold', fontSize: 16, marginTop: 24, marginBottom: 12 },
+  sectionTitle:  { fontFamily: 'Inter_700Bold', fontSize: 17, marginTop: 23, marginBottom: 11, paddingLeft: 11, borderLeftWidth: 4, borderLeftColor: brandColors.light.marketplaceGold, lineHeight: 22 },
   // Menu group
   menuGroup:     { gap: 8, marginBottom: 4 },
   // Version

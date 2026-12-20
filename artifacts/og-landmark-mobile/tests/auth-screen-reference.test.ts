@@ -66,9 +66,12 @@ test('login keeps the reference landscape while other auth screens use the clean
   assert.match(authUI, /fill=\{colors\.splashWhite\}/);
 });
 
-test('all auth primary actions use the same gradient and height as Log In', () => {
+test('all auth primary actions use the Log In gradient, height, and visible shadow', () => {
   assert.match(authUI, /gradient = 'reference'/);
   assert.match(authUI, /buttonHeight = 58/);
+  assert.match(authUI, /styles\.primaryButtonShadow/);
+  assert.match(authUI, /boxShadow: `0px 8px 16px/);
+  assert.match(authUI, /primaryButtonShadow:\s*\{[\s\S]*?shadowOpacity/);
   assert.equal((login.match(/<AuthPrimaryButton/g) ?? []).length, 1);
   assert.equal((signup.match(/<AuthPrimaryButton/g) ?? []).length, 2);
   assert.equal((forgot.match(/<AuthPrimaryButton/g) ?? []).length, 3);

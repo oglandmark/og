@@ -260,48 +260,57 @@ export function AuthPrimaryButton({
   const overlayColor = gradient === 'reference' ? colors.actionGlassSoft : colors.actionGlass;
   const buttonForeground = isNavy ? colors.primaryForeground : colors.primaryActionForeground;
   return (
-    <NavyGradientPressable
-      onPress={onPress}
-      disabled={loading}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
-      style={({ pressed }) => [
-        styles.primaryButton,
-        { height: buttonHeight },
-        { shadowColor: colors.marketplaceNavy },
-        glassControlStyle(colors, 'action'),
-        {
-          backgroundColor: colors.actionGlass,
-          borderColor: isNavy ? colors.actionDeep : colors.primaryAction,
-        },
-        pressed && !loading && { opacity: 0.9 },
+    <View
+      style={[
+        styles.primaryButtonShadow,
+        { height: buttonHeight, shadowColor: colors.marketplaceNavy },
+        Platform.OS === 'web'
+          ? { boxShadow: `0px 8px 16px ${colors.marketplaceNavy}4D` }
+          : null,
       ]}
     >
-      <View style={styles.primaryButtonFill}>
-        <LinearGradient
-          colors={gradientColors}
-          locations={[0, 0.48, 1]}
-          start={{ x: 0, y: 0.5 }}
-          end={{ x: 1, y: 0.5 }}
-          style={StyleSheet.absoluteFill}
-        />
-        <NavyGradientSurface
-          pointerEvents="none"
-          style={[
-            StyleSheet.absoluteFill,
-            { backgroundColor: overlayColor, borderRadius: 18 },
-          ]}
-        />
-        {loading ? (
-          <ActivityIndicator color={buttonForeground} />
-        ) : (
-          <>
-            <Text style={[styles.primaryButtonText, { color: buttonForeground }]}>{label}</Text>
-            {showArrow && <Feather name="arrow-right" size={20} color={buttonForeground} />}
-          </>
-        )}
-      </View>
-    </NavyGradientPressable>
+      <NavyGradientPressable
+        onPress={onPress}
+        disabled={loading}
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel}
+        style={({ pressed }) => [
+          styles.primaryButton,
+          { height: buttonHeight },
+          glassControlStyle(colors, 'action'),
+          {
+            backgroundColor: colors.actionGlass,
+            borderColor: isNavy ? colors.actionDeep : colors.primaryAction,
+          },
+          pressed && !loading && { opacity: 0.9 },
+        ]}
+      >
+        <View style={styles.primaryButtonFill}>
+          <LinearGradient
+            colors={gradientColors}
+            locations={[0, 0.48, 1]}
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 1, y: 0.5 }}
+            style={StyleSheet.absoluteFill}
+          />
+          <NavyGradientSurface
+            pointerEvents="none"
+            style={[
+              StyleSheet.absoluteFill,
+              { backgroundColor: overlayColor, borderRadius: 18 },
+            ]}
+          />
+          {loading ? (
+            <ActivityIndicator color={buttonForeground} />
+          ) : (
+            <>
+              <Text style={[styles.primaryButtonText, { color: buttonForeground }]}>{label}</Text>
+              {showArrow && <Feather name="arrow-right" size={20} color={buttonForeground} />}
+            </>
+          )}
+        </View>
+      </NavyGradientPressable>
+    </View>
   );
 }
 
@@ -455,19 +464,24 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     gap: 9,
   },
+  primaryButtonShadow: {
+    width: '100%',
+    alignSelf: 'stretch',
+    borderRadius: 18,
+    marginTop: 2,
+    marginBottom: 4,
+    shadowOpacity: 0.26,
+    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 8,
+  },
   primaryButton: {
     height: 56,
     borderRadius: 18,
     overflow: 'hidden',
     borderWidth: 1,
-    marginTop: 2,
-    marginBottom: 4,
-    shadowOpacity: 0.18,
-    shadowRadius: 12,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 5,
   },
-  primaryButtonFill: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
+  primaryButtonFill: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, borderRadius: 18, overflow: 'hidden' },
   primaryButtonText: { fontFamily: 'Inter_700Bold', fontSize: 16 },
   dividerRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: -2 },
   dividerLine: { flex: 1, height: 1 },

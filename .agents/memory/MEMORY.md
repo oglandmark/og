@@ -38,7 +38,7 @@
 - [Location picker camera sync](location-picker-camera.md) — city/locality changes must drive the native map camera, while GPS recovery must persist the selected pin.
 - [Location flow testing](location-flow-testing.md) — keep native GPS recovery behind a provider seam so permission and fallback branches run in Node tests.
 - [Mobile Mapbox provider](mobile-mapbox-provider.md) — native map screens use Mapbox; the selected EAS build environment must provide its public token.
-- [Web map iframe mode switching](web-map-mode-switching.md) — update loaded same-origin map frames through their setter; use channel-scoped messages only before load.
+- [Web map iframe rendering and mode switching](web-map-mode-switching.md) — create iframe Blob URLs client-side and update loaded same-origin maps through their setter.
 - [Expo web image preview](expo-web-image-preview.md) — use an explicit expo-image layer for reliable full-bleed local media in the proxied Expo web preview.
 - [Notification delivery pipeline](notification-system.md) — preserve per-user delivery and normalize Laravel array responses alongside the older paginated client contract.
 - [Admin-only Agent cover access](agent-cover-access.md) — only explicitly admin-enabled Agent IDs can manage cover photos; enforce the allowlist in both mobile UI and API.

@@ -33,12 +33,16 @@ test('Explore map preview reuses the real map component and keeps full-map navig
   assert.match(nativeMapView, /compactPreview && styles\.compactPreview/);
   assert.match(nativeMapView, /showModeControl=\{!compactPreview\}/);
   assert.match(nativeMapView, /showZoomControls=\{!compactPreview\}/);
+  assert.match(nativeMapView, /showAreaRadius=\{!compactPreview\}/);
   assert.match(nativeMapView, /!fullScreen && !compactPreview/);
   assert.match(nativeMapFallback, /props\.showModeControl !== false/);
   assert.match(nativeMapFallback, /props\.showZoomControls !== false/);
+  assert.match(nativeMapFallback, /showAreaRadius = true/);
+  assert.match(nativeMapFallback, /showAreaRadius === false/);
   assert.match(mapView, /React\.useEffect\(\(\) => \{\s*if \(typeof URL\.createObjectURL/);
   assert.match(mapView, /src=\{blobUrl \?\? 'about:blank'\}/);
   assert.ok(mapView.includes('zoomControl:${!compactPreview}'));
+  assert.match(mapView, /compactPreview \? '\.leaflet-overlay-pane path\.leaflet-interactive\{display:none!important;\}'/);
   assert.match(mapView, /L\.circle\(map\.getCenter\(\)/);
 });
 

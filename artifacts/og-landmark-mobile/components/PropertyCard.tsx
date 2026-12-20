@@ -34,6 +34,7 @@ import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 type PropertyCardProps = {
   property: Property;
   compact?: boolean;
+  savedPresentation?: boolean;
   exploreCompact?: boolean;
   homeCompact?: boolean;
   imageTapAction?: 'gallery' | 'details';
@@ -45,6 +46,7 @@ type PropertyCardProps = {
 function PropertyCardInner({
   property,
   compact = false,
+  savedPresentation = false,
   exploreCompact = false,
   homeCompact = false,
   imageTapAction = 'gallery',
@@ -200,7 +202,7 @@ function PropertyCardInner({
               cachePolicy="memory-disk"
             />
           </Pressable>
-          {images.length > 1 && showGalleryArrows && (
+          {images.length > 1 && showGalleryArrows && !savedPresentation && (
             <>
               <NavyGradientPressable
                 onPress={(event) => {
@@ -226,7 +228,7 @@ function PropertyCardInner({
               </NavyGradientPressable>
             </>
           )}
-          {images.length > 1 && showImageCounter && (
+          {images.length > 1 && showImageCounter && !savedPresentation && (
             <NavyGradientSurface pointerEvents="none" style={[
               styles.imageCounter,
               videoVisitPlacement === 'featured-row' && styles.imageCounterAboveActions,
@@ -249,18 +251,42 @@ function PropertyCardInner({
             style={styles.imageShade}
           />
           {/* Status badge */}
-          <View style={[styles.status, compactControls && styles.compactStatus, exploreCompact && styles.exploreStatus, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-            <Text style={[styles.statusText, compactControls && styles.compactStatusText, { color: colors.foreground }]}>{exploreCompact ? property.type : property.status}</Text>
+          <View style={[
+            styles.status,
+            compactControls && styles.compactStatus,
+            exploreCompact && styles.exploreStatus,
+            savedPresentation && styles.savedTypeBadge,
+            {
+              backgroundColor: savedPresentation ? colors.marketplaceNavy : colors.glassCard,
+              borderColor: savedPresentation ? colors.marketplaceNavy : colors.glassBorder,
+            },
+          ]}>
+            <Text style={[
+              styles.statusText,
+              compactControls && styles.compactStatusText,
+              { color: savedPresentation ? colors.marketplaceSurface : colors.foreground },
+            ]}>{exploreCompact || savedPresentation ? property.type : property.status}</Text>
           </View>
           <PropertyDemoBadge visible={property.isDemo === true} style={styles.demoBadge} />
-          {exploreCompact && property.verified === true && (
-            <View style={[styles.exploreVerifiedBadge, { backgroundColor: colors.marketplaceGold }]}>
+          {(exploreCompact || savedPresentation) && property.verified === true && (
+            <View style={[
+              styles.exploreVerifiedBadge,
+              savedPresentation && styles.savedVerifiedBadge,
+              { backgroundColor: colors.marketplaceGold },
+            ]}>
               <Feather name="shield" size={9} color={colors.marketplaceGoldForeground} />
               <Text style={[styles.exploreVerifiedText, { color: colors.marketplaceGoldForeground }]}>Verified</Text>
             </View>
           )}
-          {exploreCompact && (
-            <View style={[styles.explorePriceOverlay, { backgroundColor: colors.marketplacePhotoOverlay, paddingRight: 104 }]}>
+          {(exploreCompact || savedPresentation) && (
+            <View style={[
+              styles.explorePriceOverlay,
+              savedPresentation && styles.savedPriceOverlay,
+              {
+                backgroundColor: colors.marketplacePhotoOverlay,
+                paddingRight: exploreCompact ? 104 : 12,
+              },
+            ]}>
               <Text numberOfLines={1} style={[styles.explorePriceText, { color: colors.marketplaceSurface }]}>{formatPrice(property.price, property.status)}</Text>
             </View>
           )}
@@ -269,8 +295,8 @@ function PropertyCardInner({
               {renderVideoVisitButton()}
             </View>
           )}
-          {!exploreCompact && videoVisitPlacement === 'top' && renderFeaturedBadge()}
-          {videoVisitPlacement === 'featured-row' && (property.featured || hasVideo) && (
+          {!exploreCompact && !savedPresentation && videoVisitPlacement === 'top' && renderFeaturedBadge()}
+          {!savedPresentation && videoVisitPlacement === 'featured-row' && (property.featured || hasVideo) && (
             <View pointerEvents="box-none" style={styles.featuredActionsOverlay}>
               {renderFeaturedBadge(true)}
               {renderVideoVisitButton(true)}
@@ -278,8 +304,8 @@ function PropertyCardInner({
           )}
           {/* Action buttons */}
           <View style={[styles.cardActions, compactControls && styles.compactCardActions]}>
-            {videoVisitPlacement === 'top' && !exploreCompact && renderVideoVisitButton()}
-            {!exploreCompact && (
+            {videoVisitPlacement === 'top' && !exploreCompact && !savedPresentation && renderVideoVisitButton()}
+            {!exploreCompact && !savedPresentation && (
               <NavyGradientPressable
                 onPress={handleShare}
                 style={({ pressed }) => [
@@ -338,7 +364,7 @@ function PropertyCardInner({
             pointerEvents="none"
             style={[styles.bodyHighlight, { backgroundColor: colors.card, opacity: 0.28 }]}
           />}
-          {!exploreCompact && <Text style={[styles.price, compactControls && styles.compactPrice, homeCompact && styles.homeCompactPrice, { color: colors.foreground }]}>{formatPrice(property.price, property.status)}</Text>}
+          {!exploreCompact && !savedPresentation && <Text style={[styles.price, compactControls && styles.compactPrice, homeCompact && styles.homeCompactPrice, { color: colors.foreground }]}>{formatPrice(property.price, property.status)}</Text>}
           <Text numberOfLines={1} style={[styles.title, compactControls && styles.compactTitle, exploreCompact && styles.exploreCompactTitle, homeCompact && styles.homeCompactTitle, { color: colors.foreground }]}>{property.title}</Text>
           {exploreCompact ? (
             <View style={styles.exploreDetails}>
@@ -395,7 +421,7 @@ function PropertyCardInner({
         </Pressable>
       </View>
 
-      {!exploreCompact && <View style={[ctaStyles.row, compactControls && ctaStyles.compactRow, { borderTopColor: colors.border, backgroundColor: colors.surfaceRaised }]}>
+      {!exploreCompact && !savedPresentation && <View style={[ctaStyles.row, compactControls && ctaStyles.compactRow, { borderTopColor: colors.border, backgroundColor: colors.surfaceRaised }]}>
         <Pressable
           onPress={(e) => { e.stopPropagation(); void Linking.openURL(`sms:${PUBLIC_CONTACT_PHONE}`); }}
           style={({ pressed }) => [ctaStyles.smsBtn, compactControls && ctaStyles.compactButton, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.75 : 1 }]}
@@ -489,8 +515,11 @@ const styles = StyleSheet.create({
   compactStatusText: { fontSize: 9 },
   exploreStatus: { top: 8, left: 8, paddingHorizontal: 7, paddingVertical: 4 },
   exploreVerifiedBadge: { position: 'absolute', top: 8, left: 78, flexDirection: 'row', alignItems: 'center', gap: 3, borderRadius: 7, paddingHorizontal: 7, paddingVertical: 4, zIndex: 3 },
+  savedTypeBadge: { top: 9, left: 10, paddingHorizontal: 8, paddingVertical: 5, borderRadius: 7 },
+  savedVerifiedBadge: { top: 36, left: 10 },
   exploreVerifiedText: { fontFamily: 'Inter_700Bold', fontSize: 8 },
   explorePriceOverlay: { position: 'absolute', bottom: 0, left: 0, right: 0, paddingHorizontal: 9, paddingVertical: 6, zIndex: 2 },
+  savedPriceOverlay: { paddingHorizontal: 11, paddingVertical: 8 },
   explorePriceText: { fontFamily: 'Inter_700Bold', fontSize: 14 },
   exploreVideoOverlay: { position: 'absolute', right: 7, bottom: 6, zIndex: 4 },
   featuredBadge: { position: 'absolute', bottom: 10, left: 12, flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1, borderRadius: 8, paddingHorizontal: 9, paddingVertical: 5, overflow: 'hidden' },

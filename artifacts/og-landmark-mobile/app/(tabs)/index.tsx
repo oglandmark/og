@@ -53,7 +53,6 @@ import { StatusNotice } from '@/components/PolishedUI';
 import { glassControlStyle } from '@/components/glassControls';
 import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
-import { PropertyCard } from '@/components/PropertyCard';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -1023,6 +1022,64 @@ const rc = StyleSheet.create({
   spec:         { fontFamily: 'Inter_400Regular', fontSize: 9 },
 });
 
+function formatLatestTime(createdAt?: string): string {
+  const timestamp = Date.parse(createdAt || '');
+  if (!Number.isFinite(timestamp)) return 'Recently';
+  const minutes = Math.floor(Math.max(0, Date.now() - timestamp) / 60_000);
+  if (minutes < 1) return 'Just now';
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  return `${Math.floor(hours / 24)}d ago`;
+}
+
+function HomeLatestCard({ property, colors, onPress }: { property: Property; colors: Colors; onPress: () => void }) {
+  const image = propertyImages(property)[0] ?? property.image;
+  const place = property.location?.locality || property.city;
+
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${property.title}. ${formatPrice(property.price, property.status)}. ${property.type}, ${place}. Open property details.`}
+      testID={`home-latest-card-${property.id}`}
+      style={[hl.card, { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy }]}
+    >
+      <View style={hl.imageWrap}>
+        <ExpoImage
+          source={toExpoImageSource(image)}
+          style={StyleSheet.absoluteFill}
+          contentFit="cover"
+          cachePolicy="memory-disk"
+        />
+        <View style={[hl.ageBadge, { backgroundColor: colors.marketplaceNavy }]}>
+          <Text style={[hl.ageText, { color: colors.marketplaceSurface }]} numberOfLines={1}>
+            {formatLatestTime(property.createdAt)}
+          </Text>
+        </View>
+      </View>
+      <View style={hl.body}>
+        <Text style={[hl.price, { color: colors.marketplaceNavy }]} numberOfLines={1}>
+          {formatPrice(property.price, property.status)}
+        </Text>
+        <Text style={[hl.meta, { color: colors.marketplaceMuted }]} numberOfLines={2}>
+          {property.type}{place ? ` · ${place}` : ''}
+        </Text>
+      </View>
+    </Pressable>
+  );
+}
+
+const hl = StyleSheet.create({
+  card: { width: '48%', borderRadius: 18, overflow: 'hidden', shadowOpacity: 0.1, shadowRadius: 13, shadowOffset: { width: 0, height: 7 }, elevation: 3 },
+  imageWrap: { height: 108, overflow: 'hidden', position: 'relative' },
+  ageBadge: { position: 'absolute', top: 8, left: 8, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 6 },
+  ageText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
+  body: { minHeight: 76, paddingHorizontal: 11, paddingTop: 9, paddingBottom: 11, gap: 4 },
+  price: { fontFamily: 'Inter_700Bold', fontSize: 14 },
+  meta: { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 15 },
+});
+
 // ─── Agricultural & Commercial Card ──────────────────────────────────────────
 
 function AgriCommCard({ property, colors, isAgri, onPress }: {
@@ -1940,24 +1997,22 @@ export default function HomeScreen() {
       {/* ─── LATEST PROPERTIES ───────────────────────────────────────────── */}
       <AnimatedReveal delay={170}>
         <SectionHeader eyebrow={homeSections.latestEyebrow || 'JUST LISTED'} title={homeSections.latestTitle || 'Latest properties'} onViewAll={() => router.push({ pathname: '/explore', params: { type: transaction } })} colors={colors} />
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} removeClippedSubviews contentContainerStyle={s.hRow}>
-          {latestProps.map((p) => (
-            <PropertyCard
+        <View style={s.latestGrid} testID="home-latest-grid">
+          {latestProps.slice(0, 2).map((p) => (
+            <HomeLatestCard
               key={`latest-${p.id}`}
               property={p}
-              homeCompact
-              showGalleryArrows={false}
-              showImageCounter={false}
-              videoVisitPlacement="featured-row"
+              colors={colors}
+              onPress={() => router.push(`/property/${p.id}`)}
             />
           ))}
-        </ScrollView>
+        </View>
       </AnimatedReveal>
 
       {/* ─── PREMIUM PROJECTS ────────────────────────────────────────────── */}
       {(homeProjectsLoading || homeProjects.length > 0 || showProjectComingSoonCard) && (
         <AnimatedReveal delay={200}>
-          <SectionHeader eyebrow={homeSections.projectsEyebrow || 'PREMIUM PROJECTS'} title={homeSections.projectsTitle || 'Exceptional developments'} onViewAll={() => router.push({ pathname: '/explore', params: { propertyType: 'House,Apartment' } })} colors={colors} />
+          <SectionHeader eyebrow={homeSections.projectsEyebrow || 'PREMIUM PROJECTS'} title={homeSections.projectsTitle || 'Exceptional developments'} onViewAll={() => router.push({ pathname: '/explore', params: { category: 'Projects' } })} colors={colors} />
           {homeProjectsLoading ? (
             <View style={[s.hRow, { paddingVertical: 28 }]}>
               <ActivityIndicator size="small" color={colors.splashGold} />
@@ -1984,7 +2039,10 @@ export default function HomeScreen() {
               <View style={[s.sectionAccent, { backgroundColor: colors.marketplaceGold }]} />
               <Text style={[s.agentTitle, { color: colors.marketplaceNavy }]}>{homeSections.agentsTitle || 'Verified agents'}</Text>
             </View>
-            <Text style={[s.agentSubtitle, { color: colors.marketplaceMuted }]}>Public agent profiles and contact details</Text>
+            <View style={s.agentSubtitleRow}>
+              <Feather name="check" size={13} color={colors.marketplaceMuted} />
+              <Text style={[s.agentSubtitle, { color: colors.marketplaceMuted }]}>Every agent is checked by OG Landmark</Text>
+            </View>
           </View>
           <Pressable onPress={() => router.push('/agent/find' as any)}
             style={({ pressed }) => [s.seeAllPill, { opacity: pressed ? 0.75 : 1 }]}>
@@ -1992,12 +2050,16 @@ export default function HomeScreen() {
           </Pressable>
         </View>
         {visibleAgents.length > 0 ? (
-          <AgentCarousel
-            agents={visibleAgents}
-            colors={colors}
-            isVisible={tabFocused}
-            onAgentPress={(agentId) => router.push(`/agent/${agentId}` as any)}
-          />
+          <View style={s.agentGrid} testID="home-verified-agents-grid">
+            {visibleAgents.slice(0, 2).map((agent) => (
+              <AgentCard
+                key={agent.id}
+                agent={agent}
+                colors={colors}
+                onPress={() => router.push(`/agent/${agent.id}` as any)}
+              />
+            ))}
+          </View>
         ) : managedAgentsLoading ? (
           <View style={{ alignItems: 'center', paddingHorizontal: 20, paddingVertical: 24 }}>
             <ActivityIndicator size="small" color={colors.action} />
@@ -2037,29 +2099,36 @@ export default function HomeScreen() {
         </View>
         <View style={s.toolsGrid} testID="home-tools-grid">
           {([
-            { icon: 'map-pin' as const, label: 'Search properties', sub: 'Browse live listings', kind: 'explore' },
-            { icon: 'trending-up' as const, label: 'Price estimator', sub: 'Estimate from your own details', kind: 'tool', toolKey: 'price' },
-            { icon: 'maximize-2' as const, label: 'Area converter', sub: 'Marla, Kanal, sq ft and more', kind: 'tool', toolKey: 'area' },
-            { icon: 'percent' as const, label: 'ROI calculator', sub: 'Model costs and returns', kind: 'tool', toolKey: 'roi' },
-            { icon: 'grid' as const, label: 'Land calculator', sub: 'Area, price and ROI', kind: 'tool', toolKey: 'land' },
-            { icon: 'bookmark' as const, label: 'Saved searches', sub: 'Open your saved filters', kind: 'profile' },
+            { icon: 'map-pin' as const, label: 'Search properties', sub: 'Browse live property listings', kind: 'explore', tone: 'blue' },
+            { icon: 'trending-up' as const, label: 'Price estimator', sub: 'Estimate using your own details', kind: 'tool', toolKey: 'price', tone: 'blue' },
+            { icon: 'maximize-2' as const, label: 'Area converter', sub: 'Marla, Kanal, sq ft and more', kind: 'tool', toolKey: 'area', tone: 'blue' },
+            { icon: 'percent' as const, label: 'ROI calculator', sub: 'Model costs and returns', kind: 'tool', toolKey: 'roi', tone: 'blue' },
+            { icon: 'calendar' as const, label: 'Payment plans', sub: 'Explore live developer projects', kind: 'projects', tone: 'gold' },
+            { icon: 'bookmark' as const, label: 'Saved searches', sub: 'Open your saved filters', kind: 'profile', tone: 'gold' },
           ]).map((tool) => (
             <Pressable
               key={tool.label}
               testID={`home-tool-${tool.label.toLowerCase().replaceAll(' ', '-')}`}
               onPress={() => {
                 if (tool.kind === 'explore') router.push('/explore' as any);
+                else if (tool.kind === 'projects') router.push({ pathname: '/explore', params: { category: 'Projects' } } as any);
                 else if (tool.kind === 'profile') router.push('/(tabs)/profile' as any);
                 else router.push({ pathname: '/tools', params: { tool: tool.toolKey } } as any);
               }}
               style={({ pressed }) => [
                 s.toolTile,
-                { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy, opacity: pressed ? 0.82 : 1 },
+                { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy, opacity: pressed ? 0.82 : 1 },
               ]}
             >
-              <View style={[s.toolTileIcon, { backgroundColor: colors.marketplaceGold, shadowColor: colors.marketplaceNavy }]}>
-                <Feather name={tool.icon} size={19} color={colors.marketplaceNavy} />
-              </View>
+              {tool.tone === 'blue' ? (
+                <NavyGradientSurface style={[s.toolTileIcon, { shadowColor: colors.marketplaceNavy }]}>
+                  <Feather name={tool.icon} size={22} color={colors.marketplaceSurface} />
+                </NavyGradientSurface>
+              ) : (
+                <View style={[s.toolTileIcon, { backgroundColor: colors.marketplaceGold, shadowColor: colors.marketplaceNavy }]}>
+                  <Feather name={tool.icon} size={22} color={colors.marketplaceNavy} />
+                </View>
+              )}
               <Text style={[s.toolTileLabel, { color: colors.marketplaceNavy }]} numberOfLines={2}>{tool.label}</Text>
               <Text style={[s.toolTileSub, { color: colors.marketplaceMuted }]} numberOfLines={2}>{tool.sub}</Text>
             </Pressable>
@@ -2179,6 +2248,8 @@ const s = StyleSheet.create({
   viewAllBtn:       { minHeight: 30, flexDirection: 'row', alignItems: 'center', gap: 4, paddingLeft: 8 },
   viewAllText:      { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   hRow:             { paddingHorizontal: 18, paddingBottom: 4 },
+  latestGrid:       { marginHorizontal: 18, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10, paddingBottom: 4 },
+  agentGrid:        { marginHorizontal: 18, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10, paddingBottom: 4 },
   agentCarouselViewport: { width: '100%', overflow: 'hidden' },
   agentTrack:       { flexDirection: 'row', paddingLeft: 18, paddingBottom: 4 },
 
@@ -2192,17 +2263,18 @@ const s = StyleSheet.create({
   agentHeading:     { flex: 1, minWidth: 0, paddingRight: 10 },
   agentTitleLine:   { flexDirection: 'row', alignItems: 'center', gap: 9 },
   agentTitle:       { fontFamily: 'Inter_700Bold', fontSize: 18, flexShrink: 1 },
-  agentSubtitle:    { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 5, marginLeft: 13 },
+  agentSubtitleRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 5, marginLeft: 13 },
+  agentSubtitle:    { fontFamily: 'Inter_400Regular', fontSize: 11 },
   seeAllPill:       { minHeight: 30, alignItems: 'center', justifyContent: 'center', paddingLeft: 8 },
   seeAllText:       { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
 
   // Tools utility section
   toolsSectionRow:  { paddingHorizontal: 18, paddingTop: 22, paddingBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   toolsGrid:        { marginHorizontal: 18, marginBottom: 4, flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  toolTile:         { width: '48%', minHeight: 142, borderRadius: 20, padding: 13, gap: 8, shadowOpacity: 0.09, shadowRadius: 13, shadowOffset: { width: 0, height: 7 }, elevation: 3 },
-  toolTileIcon:     { width: 44, height: 44, borderRadius: 13, alignItems: 'center', justifyContent: 'center', shadowOpacity: 0.12, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
-  toolTileLabel:    { fontFamily: 'Inter_700Bold', fontSize: 13, lineHeight: 17 },
-  toolTileSub:      { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14 },
+  toolTile:         { width: '48%', minHeight: 150, borderRadius: 22, borderWidth: 1, padding: 15, gap: 9, shadowOpacity: 0.1, shadowRadius: 13, shadowOffset: { width: 0, height: 7 }, elevation: 3 },
+  toolTileIcon:     { width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center', shadowOpacity: 0.12, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
+  toolTileLabel:    { fontFamily: 'Inter_700Bold', fontSize: 14, lineHeight: 18 },
+  toolTileSub:      { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 15 },
 
   homeCtaStack:     { marginHorizontal: 18, marginTop: 18, gap: 14 },
   homeValueCard:    { minHeight: 164, borderRadius: 22, borderWidth: 1, overflow: 'hidden', padding: 18, justifyContent: 'center', gap: 8, shadowOpacity: 0.16, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 4 },

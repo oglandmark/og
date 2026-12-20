@@ -130,16 +130,24 @@ test('Home keeps the live featured list bounded and separate from the new top se
   assert.doesNotMatch(home, /const \[query,\s*setQuery\] = useState/);
 });
 
-test('Home Agent cards use a smooth loop and retain horizontal drag support', () => {
-  const start = home.indexOf('function AgentCarousel');
-  const end = home.indexOf('function AgentCard', start);
-  assert.ok(start >= 0 && end > start);
-  const carousel = home.slice(start, end);
-  assert.match(carousel, /withRepeat/);
-  assert.match(carousel, /Easing\.linear/);
-  assert.match(carousel, /PanResponder\.create/);
-  assert.match(carousel, /\[\.\.\.visibleAgents, \.\.\.visibleAgents\]/);
-  assert.match(carousel, /if \(!isVisible \|\| visibleAgents\.length < 2\)/);
+test('Home Verified agents use the reference two-card layout and review copy', () => {
+  assert.match(home, /testID="home-verified-agents-grid"[\s\S]*?visibleAgents\.slice\(0,\s*2\)/);
+  assert.match(home, /Every agent is checked by OG Landmark/);
+  assert.match(home, /agentGrid:[\s\S]*?flexWrap: 'wrap'/);
+  const start = home.indexOf('function AgentCard');
+  const end = home.indexOf('const ac =', start);
+  const card = home.slice(start, end);
+  assert.match(card, />Call</);
+  assert.match(card, />Chat</);
+});
+
+test('Home project and tool actions remain connected to real app features', () => {
+  assert.match(home, /title=\{homeSections\.projectsTitle \|\| 'Exceptional developments'\} onViewAll=\{\(\) => router\.push\(\{ pathname: '\/explore', params: \{ category: 'Projects' \} \}\)/);
+  assert.match(home, /label: 'Payment plans'[\s\S]*?kind: 'projects'/);
+  assert.match(home, /tool\.kind === 'projects'[\s\S]*?category: 'Projects'/);
+  assert.doesNotMatch(home, /label: 'Compare'|label: 'Installment calculator'/);
+  assert.match(home, /tone: 'blue'/);
+  assert.match(home, /NavyGradientSurface style=\{\[s\.toolTileIcon/);
 });
 
 test('Home and Explore avoid duplicate loads and short public-feed polling', () => {

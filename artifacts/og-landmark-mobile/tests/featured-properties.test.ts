@@ -33,7 +33,7 @@ test('Home mode tabs filter the live property feed by purpose and property type'
   assert.doesNotMatch(home, /home-transaction-|switcher:|switchItem:|switchText:/);
 });
 
-test('Home top discovery matches the reference header, search, banner, and six categories', () => {
+test('Home top discovery matches the reference header, search, banner, and five categories', () => {
   assert.match(home, /testID="home-discovery-top"/);
   assert.match(home, /testID="home-menu-action"/);
   assert.match(home, /accessibilityLabel="Open navigation menu"/);
@@ -65,18 +65,18 @@ test('Home top discovery matches the reference header, search, banner, and six c
     home.indexOf('const HOME_DISCOVERY_CATEGORIES = ['),
     home.indexOf('] as const;', home.indexOf('const HOME_DISCOVERY_CATEGORIES = [')),
   );
-  for (const label of ['For you', 'Houses', 'Apartments', 'Plots', 'Shops', 'Offices']) {
-    assert.ok(categories.includes(`label: '${label}'`), `${label} chip should be present`);
-  }
-  assert.doesNotMatch(categories, /label: '(?:Agriculture Land|Farmhouses|Industrial|Projects)'|icon:/);
+  const categoryLabels = [...categories.matchAll(/label: '([^']+)'/g)].map((match) => match[1]);
+  assert.deepEqual(categoryLabels, ['Houses', 'Plots & Land', 'Agriculture Land', 'Commercial', 'Projects']);
   assert.match(home, /propertyType: 'House'/);
-  assert.match(home, /propertyType: 'Apartment'/);
-  assert.match(home, /propertyType: 'Plot,Agriculture Land'/);
-  assert.match(home, /propertyType: 'Shop'/);
-  assert.match(home, /propertyType: 'Office'/);
+  assert.match(home, /propertyType: 'Plot'/);
+  assert.match(home, /propertyType: 'Agriculture Land'/);
+  assert.match(home, /propertyType: 'Commercial'/);
+  assert.match(categories, /key: 'projects', label: 'Projects', propertyType: undefined, category: 'Projects'/);
+  assert.match(home, /\.\.\.\(category\.category \? \{ category: category\.category \} : \{\}\)/);
   assert.match(home, /accessibilityState=\{\{ selected \}\}/);
   assert.match(explore, /if \(t === 'House'\)\s+return \['House', 'Villa', 'Duplex', 'Townhouse', 'Studio'\]\.includes\(p\.type\)/);
   assert.match(explore, /if \(t === 'Agriculture Land'\)\s+return \['Agriculture Land', 'Farm', 'Farm Land'\]\.includes\(p\.type\) \|\| \/agricultur\|farm land\/i\.test\(p\.type\)/);
+  assert.match(explore, /if \(t === 'Commercial'\)\s+return \['Commercial', 'Shop', 'Office', 'Plaza', 'Building', 'Warehouse', 'Showroom', 'Hotel'\]/);
   assert.match(explore, /params\.category === 'Projects' \|\| params\.propertyType === 'Project'/);
   const top = home.slice(home.indexOf('testID="home-discovery-top"'), home.indexOf('testID="home-property-category-shortcuts"'));
   assert.ok(top.indexOf('home-menu-action') < top.indexOf('home-search-action'));
@@ -130,10 +130,13 @@ test('Home keeps the live featured list bounded and separate from the new top se
   assert.doesNotMatch(home, /const \[query,\s*setQuery\] = useState/);
 });
 
-test('Home Verified agents use the reference two-card layout and review copy', () => {
-  assert.match(home, /testID="home-verified-agents-grid"[\s\S]*?visibleAgents\.slice\(0,\s*2\)/);
+test('Home shows every public Admin-approved agent in the moving carousel', () => {
+  assert.match(home, /const publicAgents = managedAgents/);
+  assert.match(home, /<AgentCarousel[\s\S]*?agents=\{publicAgents\}[\s\S]*?isVisible=\{tabFocused\}/);
+  assert.doesNotMatch(home, /managedAgents\.filter\(\(agent\) => agent\.verified\)|publicAgents\.slice/);
+  assert.match(home, /function AgentCarousel/);
   assert.match(home, /Every agent is checked by OG Landmark/);
-  assert.match(home, /agentGrid:[\s\S]*?flexWrap: 'wrap'/);
+  assert.match(home, /agentTrack/);
   const start = home.indexOf('function AgentCard');
   const end = home.indexOf('const ac =', start);
   const card = home.slice(start, end);
@@ -147,7 +150,8 @@ test('Home project and tool actions remain connected to real app features', () =
   assert.match(home, /tool\.kind === 'projects'[\s\S]*?category: 'Projects'/);
   assert.doesNotMatch(home, /label: 'Compare'|label: 'Installment calculator'/);
   assert.match(home, /tone: 'blue'/);
-  assert.match(home, /NavyGradientSurface style=\{\[s\.toolTileIcon/);
+  assert.match(home, /NavyGradientSurface style=\{\[s\.toolTileIcon,\s*\{\s*backgroundColor: colors\.marketplaceNavy/);
+  assert.match(home, /<Feather name=\{tool\.icon\} size=\{22\} color=\{colors\.marketplaceSurface\} \/>/);
 });
 
 test('Home and Explore avoid duplicate loads and short public-feed polling', () => {

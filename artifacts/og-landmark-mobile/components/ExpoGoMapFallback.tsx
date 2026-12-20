@@ -30,6 +30,8 @@ type Props = {
   modeControlRight?: number;
   modeControlHorizontal?: boolean;
   modeControlButtonHeight?: number;
+  showModeControl?: boolean;
+  showZoomControls?: boolean;
   zoomControlsBottomRight?: boolean;
   onSelect?: (id: string | number) => void;
   onPress?: (latitude: number, longitude: number) => void;
@@ -446,7 +448,7 @@ export function ExpoGoMapFallback(props: Props) {
         startInLoadingState
         renderLoading={() => <View style={styles.loading} />}
       />
-      <MapViewModeControl
+       {props.showModeControl !== false && <MapViewModeControl
         mode={mapMode}
         onChange={changeMapMode}
         top={props.modeControlTop}
@@ -454,7 +456,8 @@ export function ExpoGoMapFallback(props: Props) {
         right={props.modeControlRight}
         horizontal={props.modeControlHorizontal}
         buttonHeight={props.modeControlButtonHeight}
-      />
+       />}
+       {props.showZoomControls !== false && (
          <View
            pointerEvents="box-none"
            style={[
@@ -484,6 +487,7 @@ export function ExpoGoMapFallback(props: Props) {
             <Feather name="minus" size={20} color={colors.foreground} />
          </Pressable>
          </View>
+       )}
     </View>
   );
 }

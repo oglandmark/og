@@ -34,6 +34,7 @@ import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 type PropertyCardProps = {
   property: Property;
   compact?: boolean;
+  exploreCompact?: boolean;
   homeCompact?: boolean;
   imageTapAction?: 'gallery' | 'details';
   showGalleryArrows?: boolean;
@@ -44,6 +45,7 @@ type PropertyCardProps = {
 function PropertyCardInner({
   property,
   compact = false,
+  exploreCompact = false,
   homeCompact = false,
   imageTapAction = 'gallery',
   showGalleryArrows = true,
@@ -155,19 +157,20 @@ function PropertyCardInner({
   ) : null;
 
   return (
-    <View
+      <View
       style={[
         styles.card,
-        { backgroundColor: colors.glassCard, shadowColor: colors.shadow },
+        { backgroundColor: exploreCompact ? colors.marketplaceSurface : colors.glassCard, shadowColor: colors.shadow, borderColor: exploreCompact ? colors.marketplaceBorder : 'transparent' },
         compact && styles.compactCard,
+        exploreCompact && styles.exploreCompactCard,
         homeCompact && styles.homeCompactCard,
       ]}
     >
       {/* Solid overlay replaces BlurView — same visual, zero GPU cost */}
-      <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
+      {!exploreCompact && <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />}
 
       <View style={styles.pressable}>
-        <View style={[styles.imageWrap, compact && styles.compactImageWrap, homeCompact && styles.homeCompactImageWrap]} {...swipeResponder.panHandlers}>
+        <View style={[styles.imageWrap, compact && styles.compactImageWrap, exploreCompact && styles.exploreCompactImageWrap, homeCompact && styles.homeCompactImageWrap]} {...swipeResponder.panHandlers}>
           <Pressable
             onPress={(event) => {
               event.stopPropagation();
@@ -244,11 +247,27 @@ function PropertyCardInner({
             style={styles.imageShade}
           />
           {/* Status badge */}
-          <View style={[styles.status, compactControls && styles.compactStatus, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-            <Text style={[styles.statusText, compactControls && styles.compactStatusText, { color: colors.foreground }]}>{property.status}</Text>
+          <View style={[styles.status, compactControls && styles.compactStatus, exploreCompact && styles.exploreStatus, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
+            <Text style={[styles.statusText, compactControls && styles.compactStatusText, { color: colors.foreground }]}>{exploreCompact ? property.type : property.status}</Text>
           </View>
           <PropertyDemoBadge visible={property.isDemo === true} style={styles.demoBadge} />
-          {videoVisitPlacement === 'top' && renderFeaturedBadge()}
+          {exploreCompact && property.verified === true && (
+            <View style={[styles.exploreVerifiedBadge, { backgroundColor: colors.marketplaceGold }]}>
+              <Feather name="shield" size={9} color={colors.marketplaceGoldForeground} />
+              <Text style={[styles.exploreVerifiedText, { color: colors.marketplaceGoldForeground }]}>Verified</Text>
+            </View>
+          )}
+          {exploreCompact && (
+            <View style={[styles.explorePriceOverlay, { backgroundColor: colors.marketplacePhotoOverlay, paddingRight: 104 }]}>
+              <Text numberOfLines={1} style={[styles.explorePriceText, { color: colors.marketplaceSurface }]}>{formatPrice(property.price, property.status)}</Text>
+            </View>
+          )}
+          {exploreCompact && videoVisitPlacement === 'top' && hasVideo && (
+            <View pointerEvents="box-none" style={styles.exploreVideoOverlay}>
+              {renderVideoVisitButton()}
+            </View>
+          )}
+          {!exploreCompact && videoVisitPlacement === 'top' && renderFeaturedBadge()}
           {videoVisitPlacement === 'featured-row' && (property.featured || hasVideo) && (
             <View pointerEvents="box-none" style={styles.featuredActionsOverlay}>
               {renderFeaturedBadge(true)}
@@ -257,21 +276,23 @@ function PropertyCardInner({
           )}
           {/* Action buttons */}
           <View style={[styles.cardActions, compactControls && styles.compactCardActions]}>
-            {videoVisitPlacement === 'top' && renderVideoVisitButton()}
-            <NavyGradientPressable
-              onPress={handleShare}
-              style={({ pressed }) => [
-                styles.circleAction,
-                compactControls && styles.compactCircleAction,
-                { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.78 : 1 },
-              ]}
-              hitSlop={10}
-              accessibilityRole="button"
-              accessibilityLabel={`Share ${property.title}`}
-              testID={`share-property-${property.id}`}
-            >
-              <Feather name="share-2" size={16} color={colors.actionForeground} />
-            </NavyGradientPressable>
+            {videoVisitPlacement === 'top' && !exploreCompact && renderVideoVisitButton()}
+            {!exploreCompact && (
+              <NavyGradientPressable
+                onPress={handleShare}
+                style={({ pressed }) => [
+                  styles.circleAction,
+                  compactControls && styles.compactCircleAction,
+                  { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.78 : 1 },
+                ]}
+                hitSlop={10}
+                accessibilityRole="button"
+                accessibilityLabel={`Share ${property.title}`}
+                testID={`share-property-${property.id}`}
+              >
+                <Feather name="share-2" size={16} color={colors.actionForeground} />
+              </NavyGradientPressable>
+            )}
             <NavyGradientPressable
               onPress={handleSave}
               style={({ pressed }) => [
@@ -301,6 +322,7 @@ function PropertyCardInner({
             style={({ pressed }) => [
               styles.body,
               compact && styles.compactBody,
+              exploreCompact && styles.exploreCompactBody,
               homeCompact && styles.homeCompactBody,
               { borderTopColor: colors.glassBorder, opacity: pressed ? 0.82 : 1 },
             ]}
@@ -309,53 +331,69 @@ function PropertyCardInner({
           accessibilityLabel={`${property.title}. ${formatPrice(property.price, property.status)}. ${property.city}. Open property details.`}
         >
           {/* Solid tint instead of BlurView */}
-          <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
-          <View
+          {!exploreCompact && <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />}
+          {!exploreCompact && <View
             pointerEvents="none"
             style={[styles.bodyHighlight, { backgroundColor: colors.card, opacity: 0.28 }]}
-          />
-          <Text style={[styles.price, compactControls && styles.compactPrice, homeCompact && styles.homeCompactPrice, { color: colors.foreground }]}>{formatPrice(property.price, property.status)}</Text>
-          <Text numberOfLines={1} style={[styles.title, compactControls && styles.compactTitle, homeCompact && styles.homeCompactTitle, { color: colors.foreground }]}>{property.title}</Text>
-          <View style={styles.metaRow}>
-            <Feather name="map-pin" size={13} color={colors.mutedForeground} />
-            <Text numberOfLines={1} style={[styles.location, styles.metaCity, compactControls && styles.compactLocation, homeCompact && styles.homeCompactLocation, { color: colors.mutedForeground }]}>
-              {homeCompact ? `${property.type} · ${property.city}` : property.city}
-            </Text>
-            {!homeCompact && (
-              <View style={[styles.metaMetric, compactControls && styles.compactMetaMetric]}>
-                <Feather name="home" size={12} color={colors.mutedForeground} />
-                <Text numberOfLines={1} style={[styles.metaMetricText, compactControls && styles.compactMetaMetricText, { color: colors.mutedForeground }]}>
-                  {property.bedrooms > 0 ? `${property.bedrooms} Beds` : '— Beds'}
+          />}
+          {!exploreCompact && <Text style={[styles.price, compactControls && styles.compactPrice, homeCompact && styles.homeCompactPrice, { color: colors.foreground }]}>{formatPrice(property.price, property.status)}</Text>}
+          <Text numberOfLines={1} style={[styles.title, compactControls && styles.compactTitle, exploreCompact && styles.exploreCompactTitle, homeCompact && styles.homeCompactTitle, { color: colors.foreground }]}>{property.title}</Text>
+          {exploreCompact ? (
+            <View style={styles.exploreDetails}>
+              <View style={styles.exploreLocation}>
+                <Feather name="map-pin" size={10} color={colors.mutedForeground} />
+                <Text numberOfLines={1} style={[styles.exploreLocationText, { color: colors.mutedForeground }]}>
+                  {property.address || property.city}
                 </Text>
               </View>
-            )}
-            {!homeCompact && (
-              <View style={[styles.metaMetric, compactControls && styles.compactMetaMetric]}>
-                <Feather name="droplet" size={12} color={colors.mutedForeground} />
-                <Text numberOfLines={1} style={[styles.metaMetricText, compactControls && styles.compactMetaMetricText, { color: colors.mutedForeground }]}>
-                  {property.bathrooms > 0 ? `${property.bathrooms} Baths` : '— Baths'}
-                </Text>
+              <View style={styles.exploreMetrics}>
+                {property.area > 0 && <Text style={[styles.exploreMetricChip, { color: colors.marketplaceNavy, backgroundColor: colors.marketplaceLightBlue }]}>{areaDisplay.value} {areaDisplay.label}</Text>}
+                {property.bedrooms > 0 && <Text style={[styles.exploreMetricChip, { color: colors.marketplaceNavy, backgroundColor: colors.marketplaceLightBlue }]}>{property.bedrooms} beds</Text>}
+                {property.bathrooms > 0 && <Text style={[styles.exploreMetricChip, { color: colors.marketplaceNavy, backgroundColor: colors.marketplaceLightBlue }]}>{property.bathrooms} baths</Text>}
               </View>
-            )}
-            <View style={[styles.metaMetric, compactControls && styles.compactMetaMetric]}>
-              <Feather name="maximize" size={12} color={colors.mutedForeground} />
-              <Text numberOfLines={1} style={[styles.metaMetricText, compactControls && styles.compactMetaMetricText, homeCompact && styles.homeCompactMetaMetricText, { color: colors.mutedForeground }]}>
-                {property.area > 0 ? `${areaDisplay.value} ${areaDisplay.label}` : '— Marla'}
-              </Text>
             </View>
-            {!homeCompact && (
-              <View style={[styles.metaMetric, compactControls && styles.compactMetaMetric]}>
-              <Feather name="tag" size={12} color={colors.mutedForeground} />
-              <Text numberOfLines={1} style={[styles.metaMetricText, compactControls && styles.compactMetaMetricText, { color: colors.mutedForeground }]}>
-                {property.type || '—'}
+          ) : (
+            <View style={styles.metaRow}>
+              <Feather name="map-pin" size={13} color={colors.mutedForeground} />
+              <Text numberOfLines={1} style={[styles.location, styles.metaCity, compactControls && styles.compactLocation, homeCompact && styles.homeCompactLocation, { color: colors.mutedForeground }]}>
+                {homeCompact ? `${property.type} · ${property.city}` : property.city}
               </Text>
+              {!homeCompact && (
+                <View style={[styles.metaMetric, compactControls && styles.compactMetaMetric]}>
+                  <Feather name="home" size={12} color={colors.mutedForeground} />
+                  <Text numberOfLines={1} style={[styles.metaMetricText, compactControls && styles.compactMetaMetricText, { color: colors.mutedForeground }]}>
+                    {property.bedrooms > 0 ? `${property.bedrooms} Beds` : '— Beds'}
+                  </Text>
+                </View>
+              )}
+              {!homeCompact && (
+                <View style={[styles.metaMetric, compactControls && styles.compactMetaMetric]}>
+                  <Feather name="droplet" size={12} color={colors.mutedForeground} />
+                  <Text numberOfLines={1} style={[styles.metaMetricText, compactControls && styles.compactMetaMetricText, { color: colors.mutedForeground }]}>
+                    {property.bathrooms > 0 ? `${property.bathrooms} Baths` : '— Baths'}
+                  </Text>
+                </View>
+              )}
+              <View style={[styles.metaMetric, compactControls && styles.compactMetaMetric]}>
+                <Feather name="maximize" size={12} color={colors.mutedForeground} />
+                <Text numberOfLines={1} style={[styles.metaMetricText, compactControls && styles.compactMetaMetricText, homeCompact && styles.homeCompactMetaMetricText, { color: colors.mutedForeground }]}>
+                  {property.area > 0 ? `${areaDisplay.value} ${areaDisplay.label}` : '— Marla'}
+                </Text>
               </View>
-            )}
-          </View>
+              {!homeCompact && (
+                <View style={[styles.metaMetric, compactControls && styles.compactMetaMetric]}>
+                  <Feather name="tag" size={12} color={colors.mutedForeground} />
+                  <Text numberOfLines={1} style={[styles.metaMetricText, compactControls && styles.compactMetaMetricText, { color: colors.mutedForeground }]}>
+                    {property.type || '—'}
+                  </Text>
+                </View>
+              )}
+            </View>
+          )}
         </Pressable>
       </View>
 
-      <View style={[ctaStyles.row, compactControls && ctaStyles.compactRow, { borderTopColor: colors.border, backgroundColor: colors.surfaceRaised }]}>
+      {!exploreCompact && <View style={[ctaStyles.row, compactControls && ctaStyles.compactRow, { borderTopColor: colors.border, backgroundColor: colors.surfaceRaised }]}>
         <Pressable
           onPress={(e) => { e.stopPropagation(); void Linking.openURL(`sms:${PUBLIC_CONTACT_PHONE}`); }}
           style={({ pressed }) => [ctaStyles.smsBtn, compactControls && ctaStyles.compactButton, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.75 : 1 }]}
@@ -387,7 +425,7 @@ function PropertyCardInner({
         >
           <WhatsAppLogo size={compact ? 30 : homeCompact ? 22 : 34} />
         </Pressable>
-      </View>
+      </View>}
 
       <PropertyGalleryModal
         property={property}
@@ -426,11 +464,13 @@ const ctaStyles = StyleSheet.create({
 const styles = StyleSheet.create({
   card:          { width: 268, borderRadius: 20, overflow: 'hidden', marginRight: 14, shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 2 },
   compactCard:   { width: '100%', marginRight: 0, marginBottom: 14 },
+  exploreCompactCard: { width: '100%', marginRight: 0, marginBottom: 10, borderRadius: 15, borderWidth: 1 },
   homeCompactCard: { width: 174, marginRight: 12, borderRadius: 18 },
   pressable:     { flex: 1 },
   imageTap:      { flex: 1 },
   imageWrap:     { height: 188, position: 'relative' },
   compactImageWrap: { height: 158 },
+  exploreCompactImageWrap: { height: 112 },
   homeCompactImageWrap: { height: 108 },
   image:         { width: '100%', height: '100%' },
   galleryArrow:  { position: 'absolute', top: '44%', width: 30, height: 30, borderRadius: 15, backgroundColor: '#001F3FCC', borderWidth: 1, borderColor: '#FFFDF755', alignItems: 'center', justifyContent: 'center', zIndex: 4 },
@@ -445,6 +485,12 @@ const styles = StyleSheet.create({
   statusText:    { fontFamily: 'Inter_600SemiBold', fontSize: 10, letterSpacing: 0.4 },
   compactStatus: { top: 9, left: 10, paddingHorizontal: 7, paddingVertical: 5 },
   compactStatusText: { fontSize: 9 },
+  exploreStatus: { top: 8, left: 8, paddingHorizontal: 7, paddingVertical: 4 },
+  exploreVerifiedBadge: { position: 'absolute', top: 8, left: 78, flexDirection: 'row', alignItems: 'center', gap: 3, borderRadius: 7, paddingHorizontal: 7, paddingVertical: 4, zIndex: 3 },
+  exploreVerifiedText: { fontFamily: 'Inter_700Bold', fontSize: 8 },
+  explorePriceOverlay: { position: 'absolute', bottom: 0, left: 0, right: 0, paddingHorizontal: 9, paddingVertical: 6, zIndex: 2 },
+  explorePriceText: { fontFamily: 'Inter_700Bold', fontSize: 14 },
+  exploreVideoOverlay: { position: 'absolute', right: 7, bottom: 6, zIndex: 4 },
   featuredBadge: { position: 'absolute', bottom: 10, left: 12, flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1, borderRadius: 8, paddingHorizontal: 9, paddingVertical: 5, overflow: 'hidden' },
   featuredBadgeInline: { position: 'relative', bottom: undefined, left: undefined },
   featuredText:  { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 0.8 },
@@ -462,6 +508,12 @@ const styles = StyleSheet.create({
   compactCircleAction: { width: 32, height: 32, borderRadius: 16 },
   body:          { padding: 16, overflow: 'hidden', borderTopWidth: 1 },
   compactBody: { padding: 13 },
+  exploreCompactBody: { paddingHorizontal: 9, paddingTop: 7, paddingBottom: 8, borderTopWidth: 0 },
+  exploreDetails: { gap: 5 },
+  exploreLocation: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  exploreLocationText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 9 },
+  exploreMetrics: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  exploreMetricChip: { borderRadius: 8, overflow: 'hidden', paddingHorizontal: 6, paddingVertical: 3, fontFamily: 'Inter_600SemiBold', fontSize: 8 },
   homeCompactBody: { padding: 9 },
   bodyHighlight: { position: 'absolute', top: 0, left: 0, right: 0, height: 36 },
   price:         { fontFamily: 'Inter_700Bold', fontSize: 18, letterSpacing: 0.1, marginBottom: 7 },
@@ -469,6 +521,7 @@ const styles = StyleSheet.create({
   homeCompactPrice: { fontSize: 13, marginBottom: 3 },
   title:         { fontFamily: 'PlayfairDisplay_500Medium', fontSize: 15, lineHeight: 20, marginBottom: 11 },
   compactTitle: { fontSize: 13, lineHeight: 17, marginBottom: 7 },
+  exploreCompactTitle: { fontFamily: 'Inter_700Bold', fontSize: 12, lineHeight: 15, marginBottom: 4 },
   homeCompactTitle: { fontSize: 11, lineHeight: 14, marginBottom: 4 },
   metaRow:       { flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap', gap: 5 },
   metaCity:      { flex: 1, minWidth: 0 },

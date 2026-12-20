@@ -235,12 +235,11 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
 
 // ─── Home discovery shortcuts ────────────────────────────────────────────────
 const HOME_DISCOVERY_CATEGORIES = [
-  { key: 'for-you', label: 'For you', propertyType: undefined },
-  { key: 'houses', label: 'Houses', propertyType: 'House' },
-  { key: 'apartments', label: 'Apartments', propertyType: 'Apartment' },
-  { key: 'plots', label: 'Plots', propertyType: 'Plot,Agriculture Land' },
-  { key: 'shops', label: 'Shops', propertyType: 'Shop' },
-  { key: 'offices', label: 'Offices', propertyType: 'Office' },
+  { key: 'houses', label: 'Houses', propertyType: 'House', category: undefined },
+  { key: 'plots-land', label: 'Plots & Land', propertyType: 'Plot', category: undefined },
+  { key: 'agriculture-land', label: 'Agriculture Land', propertyType: 'Agriculture Land', category: undefined },
+  { key: 'commercial', label: 'Commercial', propertyType: 'Commercial', category: undefined },
+  { key: 'projects', label: 'Projects', propertyType: undefined, category: 'Projects' },
 ] as const;
 
 // ─── Static placeholder images ────────────────────────────────────────────────
@@ -1712,10 +1711,9 @@ export default function HomeScreen() {
     () => selectRecommendedProperties(modeProps, transaction),
     [modeProps, transaction],
   );
-  const visibleAgents = useMemo(
-    () => managedAgents.filter((agent) => agent.verified),
-    [managedAgents],
-  );
+  // getAgents reads the public mobile directory, which already excludes
+  // hidden, inactive, and unapproved Admin records.
+  const publicAgents = managedAgents;
   const cityCount = useMemo(
     () => new Set(allProps.map((property) => property.city.trim()).filter(Boolean)).size,
     [allProps],
@@ -1901,6 +1899,7 @@ export default function HomeScreen() {
                     params: {
                       type: transaction,
                       ...(category.propertyType ? { propertyType: category.propertyType } : {}),
+                      ...(category.category ? { category: category.category } : {}),
                     },
                   })}
                   style={({ pressed }) => [
@@ -2049,17 +2048,13 @@ export default function HomeScreen() {
             <Text style={[s.seeAllText, { color: colors.marketplaceBlue }]}>See all</Text>
           </Pressable>
         </View>
-        {visibleAgents.length > 0 ? (
-          <View style={s.agentGrid} testID="home-verified-agents-grid">
-            {visibleAgents.slice(0, 2).map((agent) => (
-              <AgentCard
-                key={agent.id}
-                agent={agent}
-                colors={colors}
-                onPress={() => router.push(`/agent/${agent.id}` as any)}
-              />
-            ))}
-          </View>
+        {publicAgents.length > 0 ? (
+          <AgentCarousel
+            agents={publicAgents}
+            colors={colors}
+            isVisible={tabFocused}
+            onAgentPress={(agentId) => router.push(`/agent/${agentId}` as any)}
+          />
         ) : managedAgentsLoading ? (
           <View style={{ alignItems: 'center', paddingHorizontal: 20, paddingVertical: 24 }}>
             <ActivityIndicator size="small" color={colors.action} />
@@ -2121,7 +2116,7 @@ export default function HomeScreen() {
               ]}
             >
               {tool.tone === 'blue' ? (
-                <NavyGradientSurface style={[s.toolTileIcon, { shadowColor: colors.marketplaceNavy }]}>
+                <NavyGradientSurface style={[s.toolTileIcon, { backgroundColor: colors.marketplaceNavy, shadowColor: colors.marketplaceNavy }]}>
                   <Feather name={tool.icon} size={22} color={colors.marketplaceSurface} />
                 </NavyGradientSurface>
               ) : (
@@ -2185,7 +2180,7 @@ export default function HomeScreen() {
           <View style={[s.homeLiveStats, { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy }]} testID="home-live-stats">
             {[
               { value: apiLoading ? '—' : allProps.length.toLocaleString(), label: 'Listings' },
-              { value: managedAgentsLoading ? '—' : visibleAgents.length.toLocaleString(), label: 'Verified agents' },
+              { value: managedAgentsLoading ? '—' : publicAgents.length.toLocaleString(), label: 'Verified agents' },
               { value: apiLoading ? '—' : cityCount.toLocaleString(), label: 'Cities' },
             ].map((stat) => (
               <View key={stat.label} style={s.homeLiveStat}>
@@ -2249,7 +2244,6 @@ const s = StyleSheet.create({
   viewAllText:      { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   hRow:             { paddingHorizontal: 18, paddingBottom: 4 },
   latestGrid:       { marginHorizontal: 18, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10, paddingBottom: 4 },
-  agentGrid:        { marginHorizontal: 18, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10, paddingBottom: 4 },
   agentCarouselViewport: { width: '100%', overflow: 'hidden' },
   agentTrack:       { flexDirection: 'row', paddingLeft: 18, paddingBottom: 4 },
 

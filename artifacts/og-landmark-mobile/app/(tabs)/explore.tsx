@@ -148,6 +148,7 @@ type FilterState = {
   condition: string;
   sellerType: string;
   verifiedOnly: boolean;
+  videoOnly: boolean;
   listingAge: number;
   sortBy: SortOption;
 };
@@ -180,8 +181,9 @@ const emptyFilters: FilterState = {
   condition: 'Any',
   sellerType: 'Any',
   verifiedOnly: false,
+  videoOnly: false,
   listingAge: 0,
-  sortBy: 'recommended',
+  sortBy: 'newest',
 };
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -200,7 +202,12 @@ function toMarla(val: number, unit: string): number {
 function daysSince(iso?: string): number {
   if (!iso) return Number.POSITIVE_INFINITY;
   const d = new Date(iso).getTime();
-  return Number.isNaN(d) ? Number.POSITIVE_INFINITY : Math.max(0, Math.floor((Date.now() - d) / 86400000));
+  if (Number.isNaN(d)) return Number.POSITIVE_INFINITY;
+  const date = new Date(d);
+  const today = new Date();
+  const listingDay = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+  return Math.max(0, Math.floor((todayStart - listingDay) / 86400000));
 }
 
 function formatPKR(amount: number): string {
@@ -313,10 +320,11 @@ function matchesProperty(p: Property, f: FilterState, query: string): boolean {
   }
 
   // Verified only
-  if (f.verifiedOnly && !(p as any).verified) return false;
+  if (f.verifiedOnly && !p.verified) return false;
 
   // Listing age
-  if (f.listingAge > 0 && daysSince((p as any).listedDate) > f.listingAge) return false;
+  if (f.videoOnly && !p.videoUrl) return false;
+  if (f.listingAge > 0 && daysSince((p as any).listedDate ?? p.createdAt) >= f.listingAge) return false;
 
   return true;
 }
@@ -357,6 +365,7 @@ function buildChips(f: FilterState, query: string): Chip[] {
   f.amenities.forEach((a) => chips.push({ label: a, key: `am:${a}` }));
   if (f.sellerType !== 'Any') chips.push({ label: f.sellerType, key: 'seller' });
   if (f.verifiedOnly) chips.push({ label: 'Verified Only', key: 'verified' });
+  if (f.videoOnly) chips.push({ label: 'Video tour', key: 'video' });
   if (f.listingAge > 0) {
     const opt = LISTING_AGE_OPTS.find((o) => o.value === f.listingAge);
     if (opt) chips.push({ label: opt.label, key: 'listingAge' });
@@ -395,14 +404,19 @@ function uniqueProperties(items: Property[]): Property[] {
 
 // ── Quick filter definitions ───────────────────────────────────────────────────
 
-type QuickFilter = { label: string; icon: string; section: string };
-const QUICK_FILTERS: QuickFilter[] = [
-  { label: 'Price',    icon: 'tag',           section: 'price'    },
-  { label: 'Type',     icon: 'home',          section: 'type'     },
-  { label: 'Location', icon: 'map-pin',       section: 'location' },
-  { label: 'Beds',     icon: 'moon',          section: 'beds'     },
-  { label: 'Size',     icon: 'maximize-2',    section: 'size'     },
-  { label: 'Verified', icon: 'shield',        section: 'verified' },
+const EXPLORE_TYPES = [
+  { label: 'Houses', type: 'House', icon: 'home' },
+  { label: 'Apartments', type: 'Apartment', icon: 'grid' },
+  { label: 'Plots', type: 'Plot', icon: 'square' },
+  { label: 'Commercial', type: 'Commercial', icon: 'briefcase' },
+  { label: 'Farm houses', type: 'Farmhouse', icon: 'sun' },
+  { label: 'Shops', type: 'Shop', icon: 'shopping-bag' },
+  { label: 'Offices', type: 'Office', icon: 'columns' },
+  { label: 'More', type: '', icon: 'more-horizontal' },
+] as const;
+const TRENDING_SEARCHES = [
+  'DHA Lahore', 'Bahria Town', '1 Kanal house',
+  'Shops in Saddar', 'Gulshan apartments', 'Blue Area offices',
 ];
 
 const EXPLORE_PAGE_SIZE = 12;
@@ -911,6 +925,8 @@ export default function ExploreScreen() {
     if (filters.minBedrooms > 0 || filters.minBathrooms > 0) s.add('beds');
     if (filters.minArea || filters.maxArea) s.add('size');
     if (filters.verifiedOnly) s.add('verified');
+    if (filters.videoOnly) s.add('video');
+    if (filters.listingAge === 1) s.add('newToday');
     return s;
   }, [filters]);
 
@@ -951,6 +967,7 @@ export default function ExploreScreen() {
       if (key === 'comType') next.commercialType = '';
       if (key === 'seller') next.sellerType = 'Any';
       if (key === 'verified') next.verifiedOnly = false;
+      if (key === 'video') next.videoOnly = false;
       if (key === 'listingAge') next.listingAge = 0;
       if (key.startsWith('type:'))  next.propertyTypes = prev.propertyTypes.filter((t) => `type:${t}` !== key);
       if (key.startsWith('city:'))  next.cities = prev.cities.filter((c) => `city:${c}` !== key);
@@ -1101,8 +1118,19 @@ export default function ExploreScreen() {
       {/* ── Search and filter tools ── */}
       <View style={[ex.stickyHeader, { paddingTop: topInset + 10, backgroundColor: colors.marketplaceCanvas, borderBottomColor: colors.marketplaceBorder }]}>
         <View style={ex.exploreHeading}>
-          <Text style={[ex.exploreTitle, { color: colors.marketplaceNavy }]}>Explore properties</Text>
-          <Text style={[ex.exploreSubtitle, { color: colors.marketplaceMuted }]}>Search live homes, land and commercial listings.</Text>
+          <View style={ex.exploreHeadingCopy}>
+            <Text style={[ex.exploreTitle, { color: colors.marketplaceNavy }]}>Explore</Text>
+            <Text style={[ex.exploreSubtitle, { color: colors.marketplaceMuted }]}>Search live properties across Pakistan</Text>
+          </View>
+          <Pressable
+            onPress={() => router.push('/(tabs)/profile' as any)}
+            style={({ pressed }) => [ex.headerMenu, glassControlStyle(colors, 'secondary'), { opacity: pressed ? 0.76 : 1 }]}
+            accessibilityRole="button"
+            accessibilityLabel="Open navigation options"
+            testID="explore-menu"
+          >
+            <Feather name="menu" size={18} color={colors.marketplaceNavy} />
+          </Pressable>
         </View>
         {/* Buy, rent, plot, and commercial filters */}
         <View style={[ex.purposeRow, { backgroundColor: colors.marketplaceInput, borderColor: colors.marketplaceBorder }]}>
@@ -1111,8 +1139,10 @@ export default function ExploreScreen() {
             return (
             <Pressable
               key={mode}
-              accessibilityRole="button"
+               accessibilityRole="button"
               accessibilityState={{ selected }}
+               accessibilityLabel={`Browse ${mode.toLowerCase()} properties`}
+               testID={`explore-mode-${mode.toLowerCase()}`}
               onPress={() => {
                 setCurrentPage(1);
                 setFilters((prev) => ({
@@ -1154,7 +1184,7 @@ export default function ExploreScreen() {
               onBlur={() => setTimeout(() => setSearchFocused(false), 250)}
               onSubmitEditing={handleSearchSubmit}
               returnKeyType="search"
-              placeholder="Search city, area, society or property…"
+              placeholder="City, area or project..."
               placeholderTextColor={colors.marketplaceMuted}
               style={[ex.searchInput, { color: colors.foreground }]}
             />
@@ -1166,28 +1196,12 @@ export default function ExploreScreen() {
           </View>
 
           {/* Filter button */}
-           <Pressable onPress={() => openFilterSheet()} style={({ pressed }) => [ex.filterBtn, glassControlStyle(colors, hasActiveFilters ? 'selected' : 'secondary'), { borderWidth: hasActiveFilters ? 1.5 : 1, opacity: pressed ? 0.76 : 1 }]}>
+            <Pressable onPress={() => openFilterSheet()} style={({ pressed }) => [ex.filterBtn, glassControlStyle(colors, hasActiveFilters ? 'selected' : 'secondary'), { borderWidth: hasActiveFilters ? 1.5 : 1, opacity: pressed ? 0.76 : 1 }]} accessibilityRole="button" accessibilityLabel="Open all property filters" testID="explore-filter-open">
             <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.surfaceRaised + '18' }]} />
              <Feather name="sliders" size={17} color={hasActiveFilters ? colors.selectionForeground : colors.foreground} />
             {hasActiveFilters && <NavyGradientSurface style={[ex.filterDot, { backgroundColor: colors.gold }]}><Text style={[ex.filterDotText, { color: '#001F3F' }]}>{activeFilterCount}</Text></NavyGradientSurface>}
           </Pressable>
 
-           {/* Map action */}
-           <Pressable
-             onPress={() => {
-               setViewMode('map');
-               openMapScreen();
-             }}
-             style={({ pressed }) => [
-               ex.mapAction,
-                { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.8 : 1 },
-             ]}
-             accessibilityRole="button"
-             accessibilityLabel="Open map view"
-           >
-             <Text style={[ex.mapActionText, { color: colors.foreground }]}>Map</Text>
-              <FontAwesome5 name="map-marked-alt" size={14} color="#001F3F" />
-           </Pressable>
         </View>
 
         {/* Pakistan location autocomplete */}
@@ -1223,7 +1237,7 @@ export default function ExploreScreen() {
         )}
 
         {/* Recent + Saved searches dropdown */}
-        {searchFocused && !query && (recentSearches.length > 0 || savedSearchLabels.length > 0) && (
+        {searchFocused && !query && (
           <View style={[ex.recentDropdown, { backgroundColor: colors.card, borderColor: colors.border }]}>
             {recentSearches.length > 0 && (
               <>
@@ -1258,50 +1272,19 @@ export default function ExploreScreen() {
                 ))}
               </>
             )}
+            <Pressable
+              onPress={() => setSaveModalOpen(true)}
+              style={[ex.recentItem, glassControlStyle(colors, 'secondary')]}
+              accessibilityRole="button"
+              accessibilityLabel="Save this search"
+              testID="explore-save-search"
+            >
+              <Feather name="bookmark" size={13} color={colors.action} />
+              <Text style={[ex.recentItemText, { color: colors.foreground }]}>Save this search</Text>
+              <Feather name="chevron-right" size={13} color={colors.mutedForeground} />
+            </Pressable>
           </View>
         )}
-
-        {/* Quick filter row */}
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} removeClippedSubviews contentContainerStyle={ex.quickFilters}>
-          {searchedPlace && (
-            <Pressable
-              onPress={() => { setSearchedPlace(null); setQuery(''); }}
-                style={[ex.quickChip, glassControlStyle(colors, 'selected')]}
-            >
-               <Feather name="map-pin" size={12} color={colors.selectionForeground} />
-               <Text style={[ex.quickChipText, { color: colors.selectionForeground, fontWeight: '600' }]} numberOfLines={1}>
-                {searchedPlace.label} · 25 km
-              </Text>
-               <Feather name="x" size={11} color={colors.selectionForeground} />
-            </Pressable>
-          )}
-
-          {/* Projects pill */}
-          <Pressable
-            onPress={() => {
-              setIsProjectsMode((current) => !current);
-              setCurrentPage(1);
-              flatListRef.current?.scrollToOffset({ offset: 0, animated: false });
-            }}
-             style={[ex.quickChip, glassControlStyle(colors, isProjectsMode ? 'selected' : 'secondary')]}
-          >
-             <Text style={[ex.quickChipText, { color: isProjectsMode ? colors.selectionForeground : colors.foreground, fontWeight: isProjectsMode ? '600' : '400' }]}>Projects</Text>
-          </Pressable>
-          {QUICK_FILTERS.map((qf) => {
-            const isActive = activeFilterSections.has(qf.section);
-            return (
-              <Pressable
-                key={qf.label}
-                onPress={() => openFilterSheet(qf.section)}
-                 style={[ex.quickChip, glassControlStyle(colors, isActive ? 'selected' : 'secondary')]}
-              >
-                <Feather name={qf.icon as any} size={12} color={isActive ? colors.selectionForeground : colors.mutedForeground} />
-                <Text style={[ex.quickChipText, { color: isActive ? colors.selectionForeground : colors.foreground, fontFamily: isActive ? 'Inter_600SemiBold' : 'Inter_400Regular' }]}>{qf.label}</Text>
-                {isActive && <NavyGradientSurface style={[ex.quickChipDot, { backgroundColor: colors.selectionForeground }]} />}
-              </Pressable>
-            );
-          })}
-        </ScrollView>
 
         {/* Active filter chips */}
         {activeChips.length > 0 && (
@@ -1331,35 +1314,171 @@ export default function ExploreScreen() {
         refreshControl={Platform.OS === 'web' || Platform.OS === 'android' ? undefined : (
           <BrandedRefreshControl refreshing={refreshing} onRefresh={() => { void refreshExplore(); }} />
         )}
-        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: tabBarHeight, paddingTop: 14 }}
+        contentContainerStyle={{ paddingHorizontal: 10, paddingBottom: tabBarHeight + 12, paddingTop: 9 }}
         ListHeaderComponent={
           <>
-            {/* Result count + sort + save */}
+            {isProjectsMode && (
+              <Pressable
+                onPress={() => { setIsProjectsMode(false); setCurrentPage(1); }}
+                style={[ex.quickChip, ex.returnToProperties, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}
+                accessibilityRole="button"
+                accessibilityLabel="Return to property listings"
+                testID="explore-return-to-properties"
+              >
+                <Feather name="arrow-left" size={12} color={colors.marketplaceNavy} />
+                <Text style={[ex.quickChipText, { color: colors.marketplaceNavy }]}>Property listings</Text>
+              </Pressable>
+            )}
+            {!isProjectsMode && viewMode === 'list' && (
+              <>
+                <View style={[ex.previewMapWrap, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }]}>
+                  <ExploreMapView
+                    compactPreview
+                    properties={filteredProperties.map((p: any) => ({
+                      ...p,
+                      distance: p._distLabel,
+                      image: typeof p.image === 'string' ? p.image : undefined,
+                    }))}
+                    count={filteredProperties.length}
+                    colors={colors}
+                    onSelect={(id) => router.push(`/property/${id}` as any)}
+                    centerLat={searchedPlace?.lat}
+                    centerLng={searchedPlace?.lng}
+                  />
+                  <View pointerEvents="none" style={[ex.mapCountPill, { backgroundColor: colors.marketplaceSurface }]}>
+                    <Feather name="map-pin" size={11} color={colors.marketplaceNavy} />
+                    <Text style={[ex.mapCountText, { color: colors.marketplaceNavy }]}>
+                      {filteredProperties.filter((property) => Boolean(property.lat && property.lng)).length} listings nearby
+                    </Text>
+                  </View>
+                  <Pressable
+                    onPress={() => { setViewMode('map'); openMapScreen(); }}
+                    style={({ pressed }) => [ex.openFullMap, { backgroundColor: colors.marketplaceSurface, opacity: pressed ? 0.78 : 1 }]}
+                    accessibilityRole="button"
+                    accessibilityLabel="Open full map"
+                    testID="explore-open-full-map"
+                  >
+                    <Feather name="navigation" size={11} color={colors.marketplaceNavy} />
+                    <Text style={[ex.openFullMapText, { color: colors.marketplaceNavy }]}>Open full map</Text>
+                  </Pressable>
+                </View>
+
+                <View style={ex.sectionHeadingRow}>
+                  <View style={[ex.sectionAccent, { backgroundColor: colors.marketplaceGold }]} />
+                  <Text style={[ex.sectionHeading, { color: colors.marketplaceNavy }]}>Browse by type</Text>
+                </View>
+                <View style={ex.typeGrid}>
+                  {EXPLORE_TYPES.map((item) => {
+                    const selected = Boolean(item.type && filters.propertyTypes.includes(item.type));
+                    return (
+                      <Pressable
+                        key={item.label}
+                        onPress={() => {
+                          if (!item.type) {
+                            openFilterSheet('type');
+                            return;
+                          }
+                          setCurrentPage(1);
+                          setFilters((previous) => ({
+                            ...previous,
+                            propertyTypes: previous.propertyTypes.includes(item.type)
+                              ? previous.propertyTypes.filter((type) => type !== item.type)
+                              : [...previous.propertyTypes, item.type],
+                          }));
+                        }}
+                        style={({ pressed }) => [
+                          ex.typeTile,
+                          { backgroundColor: colors.marketplaceSurface, borderColor: selected ? colors.marketplaceBlue : colors.marketplaceBorder, shadowColor: colors.marketplaceNavy, opacity: pressed ? 0.78 : 1 },
+                        ]}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected }}
+                        accessibilityLabel={item.type ? `Filter by ${item.label}` : 'Open more property filters'}
+                        testID={`explore-type-${item.label.toLowerCase().replaceAll(' ', '-')}`}
+                      >
+                        <View style={[ex.typeIconWrap, { backgroundColor: selected ? colors.marketplaceBlue : colors.marketplaceLightBlue }]}>
+                          <Feather name={item.icon as any} size={16} color={selected ? colors.marketplaceSurface : colors.marketplaceNavy} />
+                        </View>
+                        <Text numberOfLines={1} style={[ex.typeTileText, { color: colors.marketplaceNavy }]}>{item.label}</Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={ex.quickFilters}>
+                  <Pressable
+                    onPress={resetAllFilters}
+                    style={[ex.quickChip, { backgroundColor: !hasActiveFilters ? colors.marketplaceNavy : colors.marketplaceSurface, borderColor: !hasActiveFilters ? colors.marketplaceNavy : colors.marketplaceBorder }]}
+                    accessibilityRole="button" accessibilityLabel="Clear filters" testID="explore-quick-all"
+                  >
+                    <Text style={[ex.quickChipText, { color: !hasActiveFilters ? colors.marketplaceSurface : colors.marketplaceNavy }]}>All</Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={() => setFilters((previous) => ({ ...previous, verifiedOnly: !previous.verifiedOnly }))}
+                    style={[ex.quickChip, { backgroundColor: filters.verifiedOnly ? colors.marketplaceGold : colors.marketplaceSurface, borderColor: filters.verifiedOnly ? colors.marketplaceGold : colors.marketplaceBorder }]}
+                    accessibilityRole="button" accessibilityState={{ selected: filters.verifiedOnly }} accessibilityLabel="Filter verified listings" testID="explore-quick-verified"
+                  >
+                    <Feather name="shield" size={12} color={colors.marketplaceGoldForeground} />
+                    <Text style={[ex.quickChipText, { color: colors.marketplaceGoldForeground }]}>Verified</Text>
+                  </Pressable>
+                  {[
+                    { label: 'Price', section: 'price', icon: 'tag' },
+                    { label: 'Beds', section: 'beds', icon: 'home' },
+                    { label: 'Area size', section: 'size', icon: 'maximize-2' },
+                  ].map((chip) => (
+                    <Pressable
+                      key={chip.label}
+                      onPress={() => openFilterSheet(chip.section)}
+                      style={[ex.quickChip, { backgroundColor: activeFilterSections.has(chip.section) ? colors.marketplaceLightBlue : colors.marketplaceSurface, borderColor: activeFilterSections.has(chip.section) ? colors.marketplaceBlue : colors.marketplaceBorder }]}
+                      accessibilityRole="button" accessibilityLabel={`Filter by ${chip.label}`} testID={`explore-quick-${chip.label.toLowerCase()}`}
+                    >
+                      <Feather name={chip.icon as any} size={12} color={colors.marketplaceNavy} />
+                      <Text style={[ex.quickChipText, { color: colors.marketplaceNavy }]}>{chip.label}</Text>
+                    </Pressable>
+                  ))}
+                  <Pressable
+                    onPress={() => setFilters((previous) => ({ ...previous, videoOnly: !previous.videoOnly }))}
+                    style={[ex.quickChip, { backgroundColor: filters.videoOnly ? colors.marketplaceLightBlue : colors.marketplaceSurface, borderColor: filters.videoOnly ? colors.marketplaceBlue : colors.marketplaceBorder }]}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: filters.videoOnly }}
+                    accessibilityLabel="Filter listings with video tours"
+                    testID="explore-quick-video-tour"
+                  >
+                    <Feather name="video" size={12} color={colors.marketplaceNavy} />
+                    <Text style={[ex.quickChipText, { color: colors.marketplaceNavy }]}>Video tour</Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={() => setFilters((previous) => ({ ...previous, listingAge: previous.listingAge === 1 ? 0 : 1 }))}
+                    style={[ex.quickChip, { backgroundColor: filters.listingAge === 1 ? colors.marketplaceLightBlue : colors.marketplaceSurface, borderColor: filters.listingAge === 1 ? colors.marketplaceBlue : colors.marketplaceBorder }]}
+                    accessibilityRole="button"
+                    accessibilityState={{ selected: filters.listingAge === 1 }}
+                    accessibilityLabel="Filter listings added today"
+                    testID="explore-quick-new-today"
+                  >
+                    <Feather name="clock" size={12} color={colors.marketplaceNavy} />
+                    <Text style={[ex.quickChipText, { color: colors.marketplaceNavy }]}>New today</Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={() => { setIsProjectsMode((current) => !current); setCurrentPage(1); flatListRef.current?.scrollToOffset({ offset: 0, animated: false }); }}
+                    style={[ex.quickChip, { backgroundColor: isProjectsMode ? colors.marketplaceNavy : colors.marketplaceSurface, borderColor: isProjectsMode ? colors.marketplaceNavy : colors.marketplaceBorder }]}
+                    accessibilityRole="button" accessibilityState={{ selected: isProjectsMode }} accessibilityLabel="Browse developer projects" testID="explore-projects-mode"
+                  >
+                    <Feather name="layers" size={12} color={isProjectsMode ? colors.marketplaceSurface : colors.marketplaceNavy} />
+                    <Text style={[ex.quickChipText, { color: isProjectsMode ? colors.marketplaceSurface : colors.marketplaceNavy }]}>Projects</Text>
+                  </Pressable>
+                </ScrollView>
+              </>
+            )}
+            {/* Result count and sort */}
             {!isProjectsMode && (
               <View style={ex.resultBar}>
                 <Text style={[ex.resultCount, { color: colors.foreground }]}>
-                  {viewMode === 'list' ? `${filteredProperties.length} properties` : `${filteredProperties.length} on map`}
+                  {viewMode === 'list' ? `${filteredProperties.length.toLocaleString()} properties` : `${filteredProperties.length.toLocaleString()} on map`}
                 </Text>
                   <View style={ex.resultBarRight}>
-                  {filteredProperties.length > 0 && (
-                    <>
-                      <Pressable
-                        onPress={() => Alert.alert('Search Alert Set', 'We\'ll notify you when new matching properties are listed.')}
-                        style={({ pressed }) => [ex.saveBtn, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.72 : 1 }]}
-                      >
-                        <Feather name="bell" size={13} color={colors.action} />
-                        <Text style={[ex.saveBtnText, { color: colors.action }]}>Alert</Text>
-                      </Pressable>
-                      <Pressable onPress={() => setSaveModalOpen(true)} style={({ pressed }) => [ex.saveBtn, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.72 : 1 }]}>
-                        <Feather name="bookmark" size={13} color={colors.action} />
-                        <Text style={[ex.saveBtnText, { color: colors.action }]}>Save</Text>
-                      </Pressable>
-                    </>
-                  )}
                   <Pressable onPress={() => openFilterSheet('sort')} style={[ex.sortBtn, glassControlStyle(colors, 'secondary')]}>
                     <Feather name="chevrons-down" size={13} color={colors.mutedForeground} />
                     <Text style={[ex.sortBtnText, { color: colors.mutedForeground }]}>
-                      {SORT_OPTIONS.find((s) => s.value === filters.sortBy)?.label ?? 'Sort'}
+                      Sort: {SORT_OPTIONS.find((s) => s.value === filters.sortBy)?.label ?? 'Newest'}
                     </Text>
                   </Pressable>
                 </View>
@@ -1410,22 +1529,47 @@ export default function ExploreScreen() {
           <PropertyCard
             property={p}
             compact
+            exploreCompact
             imageTapAction="details"
             showGalleryArrows={false}
           />
         )}
         ListFooterComponent={
-          !isProjectsMode && viewMode === 'list' && filteredProperties.length > EXPLORE_PAGE_SIZE ? (
-            <ExplorePagination
-              currentPage={currentPage}
-              totalPages={totalPages}
-              loading={remoteLoadingMore}
-              colors={colors}
-              onPageChange={handlePageChange}
-            />
-          ) : remoteLoadingMore ? (
-            <View style={{ paddingVertical: 18 }}>
-              <ActivityIndicator size="small" color={colors.action} />
+          !isProjectsMode && viewMode === 'list' ? (
+            <View>
+              {filteredProperties.length > EXPLORE_PAGE_SIZE ? (
+                <ExplorePagination
+                  currentPage={currentPage}
+                  totalPages={totalPages}
+                  loading={remoteLoadingMore}
+                  colors={colors}
+                  onPageChange={handlePageChange}
+                />
+              ) : remoteLoadingMore ? (
+                <View style={{ paddingVertical: 18 }}>
+                  <ActivityIndicator size="small" color={colors.action} />
+                </View>
+              ) : null}
+              <View style={ex.trendingSection}>
+              <View style={ex.sectionHeadingRow}>
+                <View style={[ex.sectionAccent, { backgroundColor: colors.marketplaceGold }]} />
+                <Text style={[ex.sectionHeading, { color: colors.marketplaceNavy }]}>Trending searches</Text>
+              </View>
+              <View style={ex.trendingChips}>
+                {TRENDING_SEARCHES.map((term) => (
+                  <Pressable
+                    key={term}
+                    onPress={() => { setQuery(term); setCurrentPage(1); flatListRef.current?.scrollToOffset({ offset: 0, animated: true }); }}
+                    style={({ pressed }) => [ex.trendingChip, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder, opacity: pressed ? 0.75 : 1 }]}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Search ${term}`}
+                    testID={`explore-trending-${term.toLowerCase().replaceAll(/[^a-z0-9]+/g, '-')}`}
+                  >
+                    <Text style={[ex.trendingText, { color: colors.marketplaceNavy }]}>{term}</Text>
+                  </Pressable>
+                ))}
+              </View>
+            </View>
             </View>
           ) : undefined
         }
@@ -2244,10 +2388,11 @@ function ExplorePagination({
 
 const ex = StyleSheet.create({
   screen:          { flex: 1 },
-  stickyHeader:    { borderBottomWidth: StyleSheet.hairlineWidth, paddingHorizontal: 20, paddingBottom: 10 },
-  exploreHeading:  { marginBottom: 14 },
-  exploreTitle:    { fontFamily: 'Inter_700Bold', fontSize: 25, lineHeight: 31, letterSpacing: -0.4 },
-  exploreSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, marginTop: 3 },
+  stickyHeader:    { borderBottomWidth: 0, paddingHorizontal: 10, paddingBottom: 3 },
+  exploreHeading:  { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 7 },
+  exploreHeadingCopy: { flex: 1 },
+  exploreTitle:    { fontFamily: 'Inter_700Bold', fontSize: 22, lineHeight: 26, letterSpacing: -0.3 },
+  exploreSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 15, marginTop: 1 },
   mapScreen:       { flex: 1 },
   mapScreenHeader:  { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 14, paddingBottom: 14, borderBottomWidth: StyleSheet.hairlineWidth },
   mapScreenBack:   { width: 92, flexDirection: 'row', alignItems: 'center', gap: 1 },
@@ -2275,19 +2420,19 @@ const ex = StyleSheet.create({
   headerEyebrow:   { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 2, marginBottom: 5 },
   headerTitle:     { fontFamily: 'PlayfairDisplay_600SemiBold', fontSize: 25, lineHeight: 30 },
   // Purpose toggle
-  purposeRow:      { flexDirection: 'row', gap: 4, borderRadius: 16, borderWidth: 1, marginBottom: 12, overflow: 'hidden', alignSelf: 'stretch', padding: 4 },
-  purposeTab:      { flex: 1, minWidth: 0, paddingHorizontal: 3, paddingVertical: 10, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 12 },
-  purposeTabText:  { fontFamily: 'Inter_700Bold', fontSize: 12, letterSpacing: 0.1 },
+  purposeRow:      { flexDirection: 'row', gap: 4, borderRadius: 14, borderWidth: 1, marginBottom: 7, overflow: 'hidden', alignSelf: 'stretch', padding: 3 },
+  purposeTab:      { flex: 1, minWidth: 0, paddingHorizontal: 3, paddingVertical: 6, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 11 },
+  purposeTabText:  { fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 0.1 },
   // Search row
-  searchRow:       { flexDirection: 'row', gap: 8, marginBottom: 10 },
-  searchBar:       { flex: 1, height: 50, borderRadius: 17, borderWidth: 1, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', paddingRight: 10 },
-  searchIcon:      { paddingHorizontal: 12, zIndex: 1 },
-  searchInput:     { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 12, zIndex: 1, paddingVertical: 0 },
-  filterBtn:       { width: 46, height: 46, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  searchRow:       { flexDirection: 'row', gap: 7, marginBottom: 3 },
+  searchBar:       { flex: 1, height: 38, borderRadius: 20, borderWidth: 1, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', paddingRight: 9 },
+  searchIcon:      { paddingHorizontal: 10, zIndex: 1 },
+  searchInput:     { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 11, zIndex: 1, paddingVertical: 0 },
+  filterBtn:       { width: 38, height: 38, borderRadius: 13, borderWidth: 1, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   filterDot:       { position: 'absolute', top: -4, right: -4, minWidth: 16, height: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   filterDotText:   { fontFamily: 'Inter_700Bold', fontSize: 8 },
-  mapAction:       { width: 72, height: 46, borderRadius: 17, borderWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
-  mapActionText:   { fontFamily: 'Inter_600SemiBold', fontSize: 12, letterSpacing: 0.2 },
+  mapAction:       { width: 38, height: 38, borderRadius: 13, borderWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 0 },
+  mapActionText:   { display: 'none', fontFamily: 'Inter_600SemiBold', fontSize: 12, letterSpacing: 0.2 },
   // Recent searches
   recentDropdown:  { borderRadius: 14, borderWidth: 1, marginBottom: 6, overflow: 'hidden' },
   recentHeader:    { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 14, paddingVertical: 10 },
@@ -2298,9 +2443,10 @@ const ex = StyleSheet.create({
   geoStatus:       { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 10, paddingHorizontal: 11, paddingVertical: 8, marginBottom: 10 },
   geoStatusText:   { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 11, lineHeight: 15 },
   // Quick filters
-  quickFilters:    { gap: 8, paddingVertical: 8, paddingRight: 4 },
-  quickChip:       { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 18, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 8 },
-  quickChipText:   { fontSize: 10 },
+  quickFilters:    { gap: 6, paddingTop: 7, paddingBottom: 9, paddingRight: 3 },
+  quickChip:       { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 15, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 6 },
+  returnToProperties: { alignSelf: 'flex-start', marginBottom: 10 },
+  quickChipText:   { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
   quickChipDot:    { width: 5, height: 5, borderRadius: 2.5, marginLeft: 1 },
   // Active filter chips
   chipRow:         { gap: 8, paddingVertical: 4, paddingBottom: 10 },
@@ -2309,13 +2455,29 @@ const ex = StyleSheet.create({
   clearAll:        { borderRadius: 18, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 6 },
   clearAllText:    { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
   // Result bar
-  resultBar:       { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', rowGap: 8, marginBottom: 12, minHeight: 34 },
-  resultCount:     { flexShrink: 1, marginRight: 8, fontFamily: 'Inter_700Bold', fontSize: 13, letterSpacing: 0.1 },
+  resultBar:       { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', rowGap: 6, marginBottom: 7, minHeight: 24 },
+  resultCount:     { flexShrink: 1, marginRight: 6, fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 0.1 },
   resultBarRight:  { flex: 1, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 6, alignItems: 'center' },
-  saveBtn:         { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 11, borderWidth: 1, paddingHorizontal: 9, paddingVertical: 6 },
-  saveBtnText:     { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
+  saveBtn:         { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 10, borderWidth: 1, paddingHorizontal: 7, paddingVertical: 4 },
+  saveBtnText:     { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
   sortBtn:         { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  sortBtnText:     { fontFamily: 'Inter_400Regular', fontSize: 11 },
+  sortBtnText:     { fontFamily: 'Inter_400Regular', fontSize: 9 },
+  previewMapWrap: { height: 124, borderRadius: 14, overflow: 'hidden', borderWidth: 1, marginBottom: 9, position: 'relative', shadowOpacity: 0.08, shadowRadius: 7, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
+  mapCountPill: { position: 'absolute', top: 8, left: 8, borderRadius: 11, paddingHorizontal: 8, paddingVertical: 5, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  mapCountText: { fontFamily: 'Inter_700Bold', fontSize: 8 },
+  openFullMap: { position: 'absolute', right: 8, bottom: 8, borderRadius: 12, paddingHorizontal: 9, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  openFullMapText: { fontFamily: 'Inter_600SemiBold', fontSize: 8 },
+  sectionHeadingRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 6 },
+  sectionAccent: { width: 3, height: 13, borderRadius: 2 },
+  sectionHeading: { fontFamily: 'Inter_700Bold', fontSize: 13, lineHeight: 17 },
+  typeGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 6, marginBottom: 0 },
+  typeTile: { width: '23.5%', height: 54, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 3, shadowOpacity: 0.05, shadowRadius: 5, shadowOffset: { width: 0, height: 2 }, elevation: 1 },
+  typeIconWrap: { width: 25, height: 25, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
+  typeTileText: { fontFamily: 'Inter_600SemiBold', fontSize: 8, maxWidth: '96%' },
+  trendingSection: { marginTop: 10, marginBottom: 14 },
+  trendingChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  trendingChip: { borderWidth: 1, borderRadius: 14, paddingHorizontal: 8, paddingVertical: 5 },
+  trendingText: { fontFamily: 'Inter_500Medium', fontSize: 9 },
   // Page navigation
   pagination:      { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingTop: 8, paddingBottom: 22 },
   paginationButton:{ width: 46, height: 46, borderRadius: 10, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },

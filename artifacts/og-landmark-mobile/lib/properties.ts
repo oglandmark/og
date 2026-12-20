@@ -34,6 +34,8 @@ export type Property = {
   gallery: ImageSourcePropType[];
   featured?: boolean;
   recommended?: boolean;
+  /** API verification flag or tag; absent values remain unverified. */
+  verified?: boolean;
   createdAt?: string;
   /** True only for the bundled sample listings shown when the API is unavailable. */
   isDemo?: boolean;
@@ -868,7 +870,7 @@ export function apiPropertyToProperty(ap: {
   city?: string | null; address?: string | null;
    description?: string | null; images?: string[] | null;
    coverImage?: string | null;
-   featured?: boolean | null; recommended?: boolean | null;
+    featured?: boolean | null; recommended?: boolean | null; verified?: boolean | null;
    sellerName?: string | null;
   sellerPhone?: string | null; amenities?: string[] | null;
    createdAt?: string | null; tags?: string[] | null;
@@ -945,6 +947,7 @@ export function apiPropertyToProperty(ap: {
     videoUrl: resolveMediaUrl(ap.videoUrl, API_BASE),
     featured:    ap.featured === true,
     recommended: ap.recommended === true,
+    verified:    ap.verified === true || (ap.tags ?? []).some((tag) => tag.trim().toLowerCase() === 'verified'),
     createdAt:   ap.createdAt || undefined,
     isDemo:      ap.isDemo === true,
     approvalStatus: ap.approvalStatus || undefined,

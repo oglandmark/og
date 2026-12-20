@@ -65,6 +65,7 @@ interface Props {
   fullScreen?: boolean;
   initialRadiusKm?: number;
   onApplyArea?: (area: { lat: number; lng: number; radiusKm: number }) => void;
+  compactPreview?: boolean;
 }
 
 const OKARA_DISTRICT_CENTER = { latitude: 30.8105, longitude: 73.4597 };
@@ -99,6 +100,7 @@ function buildExploreHtml(
   mapGlass = 'rgba(255, 253, 247, 0.92)',
   mapGlassBorder = 'rgba(0, 31, 63, 0.88)',
   palette = brandColors.light,
+  compactPreview = false,
 ) {
   const validProps = properties.filter(
     (p) => p.lat && p.lng && isFinite(p.lat!) && isFinite(p.lng!)
@@ -249,7 +251,7 @@ function buildExploreHtml(
 <script>if (!L.MarkerClusterGroup) document.write('<script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"><\/script>');</script>
 <script>
   var map = L.map('map',{
-    zoomControl:true,
+    zoomControl:!compactPreview,
     attributionControl:false,
     dragging:true,
     touchZoom:true,
@@ -392,6 +394,7 @@ export function ExploreMapView({
   fullScreen,
   initialRadiusKm,
   onApplyArea,
+  compactPreview = false,
 }: Props) {
   const [areaRadiusKm, setAreaRadiusKm] = useState(() =>
     normalizeMapAreaRange(initialRadiusKm ?? MAP_AREA_DEFAULT_KM),
@@ -407,8 +410,8 @@ export function ExploreMapView({
   const mapGlass = colors?.mapGlass ?? 'rgba(255, 253, 247, 0.92)';
   const mapGlassBorder = colors?.mapGlassBorder ?? 'rgba(0, 31, 63, 0.88)';
   const html = useMemo(
-    () => buildExploreHtml(properties, selectedId, userLat, userLng, centerLat, centerLng, channel, mapGlass, mapGlassBorder, colors ?? brandColors.light),
-    [properties, selectedId, userLat, userLng, centerLat, centerLng, channel, mapGlass, mapGlassBorder, colors],
+    () => buildExploreHtml(properties, selectedId, userLat, userLng, centerLat, centerLng, channel, mapGlass, mapGlassBorder, colors ?? brandColors.light, compactPreview),
+    [properties, selectedId, userLat, userLng, centerLat, centerLng, channel, mapGlass, mapGlassBorder, colors, compactPreview],
   );
 
   // Listen for postMessage from iframe on web
@@ -441,25 +444,12 @@ export function ExploreMapView({
     syncAreaRadius(areaRadiusKm, false);
   }, [areaRadiusKm, syncAreaRadius]);
 
-  const blobUrl = useMemo(() => {
-    if (typeof Blob === 'undefined') return null;
-    return URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-  }, [html]);
-
-  // Revoke the previous blob URL when it changes / unmounts to avoid leaks.
-  React.useEffect(() => {
-    return () => {
-      if (blobUrl) URL.revokeObjectURL(blobUrl);
-    };
-  }, [blobUrl]);
-
   return (
-    <View style={[s.container, fullScreen && s.fullScreenContainer, { borderColor: colors?.border ?? '#001F3F' }]}>
+    <View style={[s.container, compactPreview && s.compactPreview, fullScreen && s.fullScreenContainer, { borderColor: colors?.border ?? '#001F3F' }]}>
       {/* @ts-ignore */}
       <iframe
         ref={iframeRef}
-        src={blobUrl ?? undefined}
-        srcDoc={!blobUrl ? html : undefined}
+        srcDoc={html}
         style={{ width: '100%', height: '100%', border: 'none' } as any}
         title="Properties Map"
         sandbox="allow-scripts allow-same-origin"
@@ -468,7 +458,7 @@ export function ExploreMapView({
           sendMapMode(mapMode);
         }}
       />
-      <MapViewModeControl
+      {!compactPreview && <MapViewModeControl
         mode={mapMode}
         top={fullScreen ? 52 : 100}
         left={fullScreen ? 60 : 12}
@@ -478,8 +468,8 @@ export function ExploreMapView({
           setMapMode(mode);
           sendMapMode(mode);
         }}
-      />
-       <View style={s.rangeOverlay}>
+      />}
+       {!compactPreview && <View style={s.rangeOverlay}>
         <MapAreaRange
           value={areaRadiusKm}
           onChange={setAreaRadiusKm}
@@ -498,8 +488,8 @@ export function ExploreMapView({
            actionForeground: colors?.actionForeground ?? '#FFFDF7',
          }}
         />
-      </View>
-       {!fullScreen && (
+       </View>}
+        {!fullScreen && !compactPreview && (
         <View
           pointerEvents="none"
            style={[s.mapContextBadge, { backgroundColor: colors?.card ?? '#FFFDF7', borderColor: colors?.border ?? '#001F3F' }]}
@@ -511,7 +501,7 @@ export function ExploreMapView({
           </View>
         </View>
       )}
-       {!fullScreen && <View style={[s.countBadge, {
+        {!fullScreen && !compactPreview && <View style={[s.countBadge, {
         backgroundColor: colors?.card ?? '#FFFDF7',
         borderColor: colors?.border ?? '#001F3F',
       }]} pointerEvents="none">
@@ -539,6 +529,11 @@ const s = StyleSheet.create({
     borderRadius: 18,
     overflow: 'hidden',
     marginBottom: 20,
+  } as any,
+  compactPreview: {
+    height: 124,
+    marginBottom: 0,
+    borderRadius: 13,
   } as any,
   fullScreenContainer: {
     flex: 1,

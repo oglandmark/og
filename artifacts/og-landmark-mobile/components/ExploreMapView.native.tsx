@@ -46,6 +46,7 @@ interface Props {
   count?: number;
   colors?: any;
   fullScreen?: boolean;
+  compactPreview?: boolean;
   initialRadiusKm?: number;
   onApplyArea?: (area: { lat: number; lng: number; radiusKm: number }) => void;
 }
@@ -71,6 +72,7 @@ export function ExploreMapView({
   centerLng,
   colors,
   fullScreen,
+  compactPreview = false,
   initialRadiusKm,
   onApplyArea,
 }: Props) {
@@ -126,7 +128,7 @@ export function ExploreMapView({
   };
 
   return (
-    <View style={[styles.container, fullScreen && styles.fullScreenContainer]}>
+    <View style={[styles.container, compactPreview && styles.compactPreview, fullScreen && styles.fullScreenContainer]}>
       <ExpoGoMapFallback
         latitude={areaCenter.latitude}
         longitude={areaCenter.longitude}
@@ -134,6 +136,8 @@ export function ExploreMapView({
         points={points}
         radiusKm={areaRadiusKm}
         interactive
+        showModeControl={!compactPreview}
+        showZoomControls={!compactPreview}
         modeControlTop={fullScreen ? 60 : 100}
         modeControlLeft={fullScreen ? 60 : 12}
         modeControlRight={fullScreen ? 18 : undefined}
@@ -145,7 +149,7 @@ export function ExploreMapView({
         }}
       />
 
-      {!fullScreen && (
+      {!fullScreen && !compactPreview && (
         <View
           pointerEvents="none"
           style={[styles.mapContextBadge, {
@@ -161,7 +165,7 @@ export function ExploreMapView({
         </View>
       )}
 
-      {!fullScreen && <View
+      {!fullScreen && !compactPreview && <View
         pointerEvents="none"
         style={[styles.countBadge, {
           backgroundColor: colors?.card ?? '#FFFDF7',
@@ -191,7 +195,7 @@ export function ExploreMapView({
         </View>
       )}
 
-      <View style={styles.rangeOverlay}>
+      {!compactPreview && <View style={styles.rangeOverlay}>
         <MapAreaRange
           value={areaRadiusKm}
           onChange={setAreaRadiusKm}
@@ -212,13 +216,14 @@ export function ExploreMapView({
             actionForeground: colors?.actionForeground ?? '#FFFDF7',
           }}
         />
-      </View>
+      </View>}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { height: 420, overflow: 'hidden', borderRadius: 18, marginBottom: 20 },
+  compactPreview: { height: 124, borderRadius: 14, marginBottom: 0 },
   fullScreenContainer: { flex: 1, height: undefined, marginBottom: 0, borderRadius: 0 },
   mapContextBadge: {
     position: 'absolute', top: 12, left: 12, flexDirection: 'row',

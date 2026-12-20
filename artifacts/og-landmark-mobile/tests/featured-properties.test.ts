@@ -168,6 +168,7 @@ test('Home drawer matches the branded marketplace reference and keeps role and l
   const drawerEnd = home.indexOf('// ───', drawerStart + 1);
   const drawer = home.slice(drawerStart, drawerEnd);
   assert.ok(drawerStart >= 0 && drawerEnd > drawerStart, 'drawer component should be present');
+  assert.match(drawer, /width: Math\.min\(width \* 0\.76, 310\)/);
   assert.match(drawer, /testID="home-drawer-gradient-hero"/);
   assert.match(drawer, /<LinearGradient[\s\S]*?colors=\{\[colors\.marketplaceDrawerHeroTop,\s*colors\.marketplaceDrawerHeroMid,\s*colors\.marketplaceDrawerHeroBottom\]\}/);
   assert.match(drawer, /<BrandMark inverse \/>/);

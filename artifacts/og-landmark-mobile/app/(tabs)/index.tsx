@@ -127,7 +127,7 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
           <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.marketplaceDrawerScrim }]} />
           <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close menu" />
         </View>
-        <View style={[s.drawerPanel, { width: Math.min(width * 0.86, 360), paddingBottom: insets.bottom, backgroundColor: colors.marketplaceCanvas, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }]}>
+        <View style={[s.drawerPanel, { width: Math.min(width * 0.76, 310), paddingBottom: insets.bottom, backgroundColor: colors.marketplaceCanvas, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }]}>
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.drawerScrollContent} keyboardShouldPersistTaps="handled">
             <LinearGradient
               colors={[colors.marketplaceDrawerHeroTop, colors.marketplaceDrawerHeroMid, colors.marketplaceDrawerHeroBottom]}

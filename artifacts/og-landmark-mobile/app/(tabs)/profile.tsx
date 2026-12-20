@@ -927,6 +927,7 @@ function GuestScreen({
 }) {
   const onScroll = useTabBarScrollHandler();
   const insets = useSafeAreaInsets();
+  const { lang, setLang } = useLanguage();
   const [info, setInfo] = useState<ProfileInfo | null>(null);
   const LOCKED_ITEMS: { icon: keyof typeof Feather.glyphMap; label: string; sub: string }[] = [
     { icon: 'heart', label: 'Favorites', sub: 'Your shortlisted properties' },
@@ -947,8 +948,8 @@ function GuestScreen({
   return (
     <ScrollView
       ref={scrollRef}
-      style={[styles.screen, { backgroundColor: colors.surfaceTint }]}
-      contentContainerStyle={{ paddingTop: topInset + 18, paddingBottom: tabBarHeight + 24, paddingHorizontal: 20 }}
+      style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]}
+      contentContainerStyle={{ paddingTop: topInset + 8, paddingBottom: tabBarHeight + 24, paddingHorizontal: 16 }}
       showsVerticalScrollIndicator={false}
       onScroll={onScroll}
       scrollEventThrottle={16}
@@ -958,115 +959,201 @@ function GuestScreen({
         <View style={gst.brandHeader}>
           <BrandMark animateOnWeb focused={focused} />
           <Pressable testID="guest-settings" accessibilityLabel="Settings" onPress={() => router.push('/settings' as any)}
-            style={[gst.settingsButton, glassControlStyle(colors, 'secondary')]}>
-            <Feather name="settings" size={19} color={colors.foreground} />
+            style={({ pressed }) => [gst.settingsButton, { backgroundColor: colors.marketplaceSurface, opacity: pressed ? 0.75 : 1 }]}>
+            <Feather name="sliders" size={19} color={colors.marketplaceNavy} />
           </Pressable>
         </View>
       </AnimatedReveal>
 
       <AnimatedReveal delay={70}>
-        <View style={[gst.welcomeCard, { borderColor: colors.glassBorder }]}>
+        <View style={[gst.welcomeCard, { borderColor: colors.marketplaceBorder }]}>
           <LinearGradient
-            colors={[colors.splashNavy, colors.actionDeep, '#001F3F']}
-            start={{ x: 0, y: 0.15 }}
-            end={{ x: 1, y: 0.85 }}
+            colors={[colors.authHeroTop, colors.authHeroUpper, colors.authHeroLower, colors.authHeroBottom]}
+            locations={[0, 0.3, 0.72, 1]}
+            start={{ x: 0.05, y: 0 }}
+            end={{ x: 0.95, y: 1 }}
             style={StyleSheet.absoluteFill}
           />
+          <View pointerEvents="none" style={gst.heroGlowOuter} />
+          <View pointerEvents="none" style={gst.heroGlowInner} />
           <View style={gst.welcomeAvatar}>
-            <Feather name="user" size={31} color={colors.background} />
+            <Feather name="user" size={31} color={colors.marketplaceSurface} />
           </View>
-          <Text style={[gst.welcomeEyebrow, { color: colors.splashMint }]}>WELCOME</Text>
-          <Text style={[gst.welcomeName, { color: colors.splashWhite }]}>Guest</Text>
-          <Text style={[gst.welcomeCopy, { color: colors.splashMuted }]}>
+          <Text style={[gst.welcomeName, { color: colors.marketplaceSurface }]}>Welcome, Guest</Text>
+          <Text style={[gst.welcomeCopy, { color: colors.marketplaceSurface }]}>
             Sign in to unlock your profile, saved searches, visits and instant alerts.
           </Text>
+          <View style={gst.heroChips}>
+            {([
+              { icon: 'heart', label: 'Favorites' },
+              { icon: 'bell', label: 'Alerts' },
+              { icon: 'calendar', label: 'Visits' },
+            ] as const).map((item) => (
+              <View key={item.label} style={gst.heroChip}>
+                <Feather name={item.icon} size={13} color={colors.marketplaceGold} />
+                <Text style={gst.heroChipText}>{item.label}</Text>
+              </View>
+            ))}
+          </View>
           <NavyGradientPressable testID="guest-sign-in" onPress={() => router.push('/(auth)/login' as any)}
-            style={({ pressed }) => [gst.loginBtn, { ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.86 : 1 }]}>
-            <Text style={[gst.loginBtnText, { color: colors.goldForeground }]}>Sign In</Text>
-            <Feather name="arrow-right" size={17} color={colors.goldForeground} />
+            style={({ pressed }) => [gst.loginBtn, { backgroundColor: colors.marketplaceSurface, opacity: pressed ? 0.86 : 1 }]}>
+            <Text style={[gst.loginBtnText, { color: colors.marketplaceNavy }]}>Sign In</Text>
+            <Feather name="arrow-right" size={17} color={colors.marketplaceNavy} />
           </NavyGradientPressable>
           <NavyGradientPressable testID="guest-create-account" onPress={() => router.push('/(auth)/signup' as any)}
             accessibilityRole="button" accessibilityLabel="Create Account"
-            style={({ pressed }) => [gst.registerBtn, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.82 : 1 }]}>
-            <Text style={[gst.registerBtnText, { color: colors.splashWhite }]}>Create Account</Text>
+            style={({ pressed }) => [gst.registerBtn, { backgroundColor: colors.marketplaceGold, opacity: pressed ? 0.82 : 1 }]}>
+            <Text style={[gst.registerBtnText, { color: colors.marketplaceGoldForeground }]}>Create Account</Text>
           </NavyGradientPressable>
         </View>
       </AnimatedReveal>
 
       <AnimatedReveal delay={110}>
-        <Text style={[gst.settingsTitle, { color: colors.foreground, marginTop: 4 }]}>Explore OG Landmark</Text>
-        <View style={gst.activityList}>
+        <Text style={[gst.settingsTitle, { color: colors.marketplaceNavy, marginTop: 4 }]}>Explore OG Landmark</Text>
+        <View style={gst.exploreGrid}>
           {[
-            { icon: 'home' as const, label: 'Home', route: '/(tabs)' },
-            { icon: 'plus-circle' as const, label: 'Add Property', route: '/(auth)/login' },
-            { icon: 'search' as const, label: 'Search Properties', route: '/explore' },
-            { icon: 'trending-up' as const, label: 'OG Landmark News', info: PROFILE_INFO['OG Landmark News'] },
-            { icon: 'edit-3' as const, label: 'OG Landmark Blogs', info: PROFILE_INFO['OG Landmark Blogs'] },
-            { icon: 'phone' as const, label: 'Contact Us', info: PROFILE_INFO['Contact Us'] },
+            { icon: 'home' as const, label: 'Home', route: '/(tabs)', tone: 'blue' },
+            { icon: 'plus-circle' as const, label: 'Add Property', route: '/(auth)/login', tone: 'gold' },
+            { icon: 'search' as const, label: 'Search Properties', route: '/explore', displayLabel: 'Search', tone: 'blue' },
+            { icon: 'trending-up' as const, label: 'OG Landmark News', displayLabel: 'News', info: PROFILE_INFO['OG Landmark News'], tone: 'blue' },
+            { icon: 'edit-3' as const, label: 'OG Landmark Blogs', displayLabel: 'Blogs', info: PROFILE_INFO['OG Landmark Blogs'], tone: 'blue' },
+            { icon: 'phone' as const, label: 'Contact Us', info: PROFILE_INFO['Contact Us'], tone: 'gold' },
           ].map((item) => (
             <Pressable key={item.label} accessibilityRole="button" testID={`guest-menu-${item.label.toLowerCase().replaceAll(' ', '-')}`}
+              accessibilityLabel={item.label}
               onPress={() => item.info ? setInfo(item.info) : router.push((item.route ?? '/explore') as any)}
-              style={({ pressed }) => [gst.activityRow, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.83 : 1 }]}>
-              <View style={[gst.activityIcon, { backgroundColor: colors.muted }]}>
-                <Feather name={item.icon} size={21} color={colors.foreground} />
+              style={({ pressed }) => [gst.exploreTile, { backgroundColor: colors.marketplaceSurface, opacity: pressed ? 0.82 : 1 }]}>
+              <View style={[gst.exploreIcon, item.tone === 'gold'
+                ? { backgroundColor: colors.marketplaceGold }
+                : { backgroundColor: colors.marketplaceBlue }]}>
+                <Feather name={item.icon} size={20} color={item.tone === 'gold' ? colors.marketplaceGoldForeground : colors.marketplaceSurface} />
               </View>
-              <View style={gst.activityCopy}><Text style={[gst.activityLabel, { color: colors.foreground }]}>{item.label}</Text></View>
-              <Feather name="chevron-right" size={17} color={colors.mutedForeground} />
+              <Text style={[gst.exploreLabel, { color: colors.marketplaceNavy }]}>{item.displayLabel ?? item.label}</Text>
             </Pressable>
           ))}
         </View>
       </AnimatedReveal>
 
       <AnimatedReveal delay={140}>
-        <Text style={[gst.activityTitle, { color: colors.foreground }]}>Your Activity</Text>
-        <View style={gst.activityList}>
-          {LOCKED_ITEMS.map((item) => (
+        <View style={gst.activityHeading} accessibilityLabel="Your Activity">
+          <Text style={[gst.activityTitle, { color: colors.marketplaceNavy }]}>Your activity</Text>
+          <View style={gst.unlockBadge}>
+            <Feather name="lock" size={12} color={colors.marketplaceGoldForeground} />
+            <Text style={gst.unlockText}>Sign in to unlock</Text>
+          </View>
+        </View>
+        <View style={[gst.activityList, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
+          {LOCKED_ITEMS.map((item, index) => (
             <Pressable key={item.label} accessibilityRole="button" accessibilityLabel={`${item.label}, sign in required`}
               testID={`guest-shortcut-${item.label.toLowerCase().replaceAll(' ', '-')}`}
               onPress={() => router.push('/(auth)/login' as any)}
-              style={({ pressed }) => [gst.activityRow, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.83 : 1 }]}>
-              <View style={[gst.activityIcon, { backgroundColor: colors.muted }]}>
-                <Feather name={item.icon} size={22} color={colors.mutedForeground} />
+              style={({ pressed }) => [gst.activityRow, index < LOCKED_ITEMS.length - 1 && { borderBottomColor: colors.marketplaceBorder, borderBottomWidth: StyleSheet.hairlineWidth }, { opacity: pressed ? 0.78 : 1 }]}>
+              <View style={[gst.activityIcon, { backgroundColor: colors.marketplaceLightBlue }]}>
+                <Feather name={item.icon} size={21} color={colors.marketplaceBlue} />
               </View>
               <View style={gst.activityCopy}>
-                <Text style={[gst.activityLabel, { color: colors.foreground }]}>{item.label}</Text>
-                <Text style={[gst.activitySub, { color: colors.mutedForeground }]}>{item.sub}</Text>
+                <Text style={[gst.activityLabel, { color: colors.marketplaceNavy }]}>{item.label}</Text>
+                <Text style={[gst.activitySub, { color: colors.marketplaceMuted }]}>{item.sub}</Text>
               </View>
-              <View style={[gst.signInPill, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
-                <Feather name="lock" size={12} color={colors.foreground} />
-                <Text style={[gst.signInPillText, { color: colors.foreground }]}>Sign In</Text>
+              <View style={[gst.signInPill, { backgroundColor: colors.marketplaceInput, borderColor: colors.marketplaceBorder }]}>
+                <Feather name="lock" size={12} color={colors.marketplaceBlue} />
+                <Text style={[gst.signInPillText, { color: colors.marketplaceNavy }]}>Sign In</Text>
               </View>
             </Pressable>
           ))}
+        </View>
+      </AnimatedReveal>
+
+      <AnimatedReveal delay={180}>
+        <View style={gst.sellerCard}>
+          <LinearGradient
+            colors={[colors.authHeroTop, colors.authHeroUpper, colors.authHeroLower, colors.authHeroBottom]}
+            locations={[0, 0.34, 0.72, 1]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={StyleSheet.absoluteFill}
+          />
+          <View pointerEvents="none" style={gst.sellerGlow} />
+          <Text style={gst.sellerTitle}>Have a property to sell or rent?</Text>
+          <Text style={gst.sellerCopy}>Post an ad in minutes and reach verified buyers.</Text>
+          <NavyGradientPressable
+            onPress={() => router.push('/(auth)/login' as any)}
+            accessibilityRole="button"
+            accessibilityLabel="Add Property"
+            style={({ pressed }) => [gst.sellerButton, { backgroundColor: colors.marketplaceSurface, opacity: pressed ? 0.84 : 1 }]}
+          >
+            <Feather name="plus" size={16} color={colors.marketplaceNavy} />
+            <Text style={gst.sellerButtonText}>Add Property</Text>
+          </NavyGradientPressable>
         </View>
       </AnimatedReveal>
 
       <AnimatedReveal delay={220}>
-        <Text style={[gst.settingsTitle, { color: colors.foreground }]}>Settings</Text>
-        <View style={gst.activityList}>
+        <Text style={[gst.settingsTitle, { color: colors.marketplaceNavy }]}>Settings</Text>
+        <View style={[gst.activityList, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
           {SETTINGS_ITEMS.map((item) => (
-            <Pressable
-              key={item.label}
-              testID={`guest-setting-${item.label.toLowerCase().replaceAll(' ', '-')}`}
-              accessibilityRole="button"
-              accessibilityLabel={item.label}
-              onPress={() => router.push(item.route as any)}
-               style={({ pressed }) => [gst.activityRow, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.83 : 1 }]}
-            >
-              <View style={[gst.activityIcon, { backgroundColor: colors.muted }]}>
-                <Feather name={item.icon} size={21} color={colors.foreground} />
+            item.label === 'Language' ? (
+              <View key={item.label} style={[gst.languageRow, { borderBottomColor: colors.marketplaceBorder }]}>
+                <Pressable
+                  testID={`guest-setting-${item.label.toLowerCase().replaceAll(' ', '-')}`}
+                  accessibilityRole="button"
+                  accessibilityLabel={item.label}
+                  onPress={() => router.push(item.route as any)}
+                  style={({ pressed }) => [gst.languageMain, { opacity: pressed ? 0.76 : 1 }]}
+                >
+                  <View style={[gst.activityIcon, { backgroundColor: colors.marketplaceLightBlue }]}>
+                    <Feather name={item.icon} size={20} color={colors.marketplaceBlue} />
+                  </View>
+                  <View style={gst.activityCopy}>
+                    <Text style={[gst.activityLabel, { color: colors.marketplaceNavy }]}>{item.label}</Text>
+                    <Text style={[gst.activitySub, { color: colors.marketplaceMuted }]}>{item.sub}</Text>
+                  </View>
+                </Pressable>
+                <View style={[gst.languageControl, { backgroundColor: colors.marketplaceSegment }]}>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="English"
+                    accessibilityState={{ selected: lang === 'en' }}
+                    onPress={() => { void setLang('en'); }}
+                    style={[gst.languageOption, lang === 'en' && { backgroundColor: colors.marketplaceNavy }]}
+                  >
+                    <Text style={[gst.languageText, { color: lang === 'en' ? colors.marketplaceSurface : colors.marketplaceMuted }]}>English</Text>
+                  </Pressable>
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Urdu"
+                    accessibilityState={{ selected: lang === 'ur' }}
+                    onPress={() => { void setLang('ur'); }}
+                    style={[gst.languageOption, lang === 'ur' && { backgroundColor: colors.marketplaceNavy }]}
+                  >
+                    <Text style={[gst.languageText, { color: lang === 'ur' ? colors.marketplaceSurface : colors.marketplaceMuted }]}>اردو</Text>
+                  </Pressable>
+                </View>
               </View>
-              <View style={gst.activityCopy}>
-                <Text style={[gst.activityLabel, { color: colors.foreground }]}>{item.label}</Text>
-                <Text style={[gst.activitySub, { color: colors.mutedForeground }]}>{item.sub}</Text>
-              </View>
-              <Feather name="chevron-right" size={17} color={colors.mutedForeground} />
-            </Pressable>
+            ) : (
+              <Pressable
+                key={item.label}
+                testID={`guest-setting-${item.label.toLowerCase().replaceAll(' ', '-')}`}
+                accessibilityRole="button"
+                accessibilityLabel={item.label}
+                onPress={() => router.push(item.route as any)}
+                style={({ pressed }) => [gst.activityRow, { borderBottomColor: colors.marketplaceBorder, opacity: pressed ? 0.78 : 1 }]}
+              >
+                <View style={[gst.activityIcon, { backgroundColor: colors.marketplaceLightBlue }]}>
+                  <Feather name={item.icon} size={20} color={colors.marketplaceBlue} />
+                </View>
+                <View style={gst.activityCopy}>
+                  <Text style={[gst.activityLabel, { color: colors.marketplaceNavy }]}>{item.label}</Text>
+                  <Text style={[gst.activitySub, { color: colors.marketplaceMuted }]}>{item.sub}</Text>
+                </View>
+                <Feather name="chevron-right" size={17} color={colors.marketplaceMuted} />
+              </Pressable>
+            )
           ))}
         </View>
       </AnimatedReveal>
 
-      <Text style={[gst.footer, { color: colors.mutedForeground }]}>OG Landmark v1.0 · Guest Mode</Text>
+      <Text style={[gst.footer, { color: colors.marketplaceMuted }]}>OG Landmark v1.0 · Guest Mode</Text>
       <ProfileInfoSheet info={info} onClose={() => setInfo(null)} colors={colors} insets={insets} />
     </ScrollView>
   );
@@ -1625,28 +1712,50 @@ export default function ProfileScreen() {
 // ── Styles ────────────────────────────────────────────────────────────────────
 
 const gst = StyleSheet.create({
-  brandHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 },
-  settingsButton: { width: 46, height: 46, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  welcomeCard: { borderRadius: 28, paddingHorizontal: 23, paddingTop: 26, paddingBottom: 22, alignItems: 'center', overflow: 'hidden', marginBottom: 22 },
-  welcomeAvatar: { width: 78, height: 78, borderRadius: 25, borderWidth: 1, borderColor: '#FFFDF740', backgroundColor: '#FFFDF718', alignItems: 'center', justifyContent: 'center', marginBottom: 17 },
-  welcomeEyebrow: { fontFamily: 'Inter_500Medium', fontSize: 12, letterSpacing: 2.1, marginBottom: 6 },
-  welcomeName: { fontFamily: 'Inter_700Bold', fontSize: 34, lineHeight: 41, letterSpacing: -0.5 },
-  welcomeCopy: { fontFamily: 'Inter_400Regular', fontSize: 15, lineHeight: 22, textAlign: 'center', marginTop: 11, marginBottom: 21, maxWidth: 330 },
-  loginBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, minHeight: 46, width: 270, alignSelf: 'center', paddingHorizontal: 20, justifyContent: 'center' },
+  brandHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 },
+  settingsButton: { width: 46, height: 46, borderRadius: 15, alignItems: 'center', justifyContent: 'center', shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.1, shadowRadius: 9, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
+  welcomeCard: { borderRadius: 26, borderWidth: 1, paddingHorizontal: 20, paddingTop: 20, paddingBottom: 18, alignItems: 'center', overflow: 'hidden', marginBottom: 22, shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.2, shadowRadius: 16, shadowOffset: { width: 0, height: 10 }, elevation: 9 },
+  heroGlowOuter: { position: 'absolute', width: 115, height: 115, borderRadius: 58, right: 5, top: 10, backgroundColor: `${brandColors.light.marketplaceGold}1A` },
+  heroGlowInner: { position: 'absolute', width: 62, height: 62, borderRadius: 31, right: 31, top: 35, backgroundColor: `${brandColors.light.marketplaceGold}1F` },
+  welcomeAvatar: { width: 84, height: 84, borderRadius: 26, borderWidth: 2, borderColor: brandColors.light.marketplaceGold, backgroundColor: '#FFFFFF14', alignItems: 'center', justifyContent: 'center', marginBottom: 12, shadowColor: brandColors.light.marketplaceGold, shadowOpacity: 0.24, shadowRadius: 9, shadowOffset: { width: 0, height: 0 }, elevation: 4 },
+  welcomeName: { fontFamily: 'Inter_700Bold', fontSize: 27, lineHeight: 34, letterSpacing: -0.55, textAlign: 'center' },
+  welcomeCopy: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19, textAlign: 'center', marginTop: 6, marginBottom: 14, maxWidth: 300, opacity: 0.86 },
+  heroChips: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, marginBottom: 15 },
+  heroChip: { height: 32, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 11, borderRadius: 18, borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)', backgroundColor: 'rgba(255,255,255,0.10)' },
+  heroChipText: { fontFamily: 'Inter_500Medium', fontSize: 11, color: brandColors.light.marketplaceSurface },
+  loginBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 14, minHeight: 46, width: 270, alignSelf: 'center', paddingHorizontal: 20, justifyContent: 'center', shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.18, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 3 },
   loginBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 16 },
-  registerBtn: { borderWidth: 1, borderRadius: 14, minHeight: 46, width: 270, alignSelf: 'center', paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center', marginTop: 9, backgroundColor: '#FFFDF712' },
-  registerBtnText: { fontFamily: 'Inter_500Medium', fontSize: 15 },
-  activityTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 19, letterSpacing: -0.25, marginBottom: 12 },
-  settingsTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 19, letterSpacing: -0.25, marginTop: 27, marginBottom: 12 },
-  activityList: { gap: 9 },
-  activityRow: { minHeight: 78, borderRadius: 18, paddingHorizontal: 13, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  activityIcon: { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  registerBtn: { borderWidth: 1, borderColor: brandColors.light.marketplaceGold, borderRadius: 14, minHeight: 46, width: 270, alignSelf: 'center', paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center', marginTop: 9, shadowColor: brandColors.light.marketplaceGold, shadowOpacity: 0.16, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 3 },
+  registerBtnText: { fontFamily: 'Inter_600SemiBold', fontSize: 15 },
+  settingsTitle: { fontFamily: 'Inter_700Bold', fontSize: 19, letterSpacing: -0.3, marginTop: 25, marginBottom: 12, paddingLeft: 11, borderLeftWidth: 4, borderLeftColor: brandColors.light.marketplaceGold, lineHeight: 23 },
+  exploreGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 10, marginBottom: 7 },
+  exploreTile: { width: '31.7%', minHeight: 104, borderRadius: 21, alignItems: 'center', justifyContent: 'center', paddingVertical: 11, gap: 8, shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.08, shadowRadius: 9, shadowOffset: { width: 0, height: 5 }, elevation: 3 },
+  exploreIcon: { width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center', shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.17, shadowRadius: 7, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
+  exploreLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 11, textAlign: 'center', lineHeight: 15 },
+  activityHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 24, marginBottom: 10 },
+  activityTitle: { fontFamily: 'Inter_700Bold', fontSize: 19, letterSpacing: -0.3, paddingLeft: 11, borderLeftWidth: 4, borderLeftColor: brandColors.light.marketplaceGold, lineHeight: 23 },
+  unlockBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, height: 30, borderRadius: 11, borderWidth: 1, borderColor: `${brandColors.light.marketplaceGold}66`, backgroundColor: brandColors.light.muted },
+  unlockText: { fontFamily: 'Inter_600SemiBold', fontSize: 10, color: brandColors.light.marketplaceGoldForeground },
+  activityList: { borderRadius: 22, borderWidth: 1, overflow: 'hidden', shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.07, shadowRadius: 11, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
+  activityRow: { minHeight: 78, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  activityIcon: { width: 46, height: 46, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
   activityCopy: { flex: 1 },
-  activityLabel: { fontFamily: 'Inter_400Regular', fontSize: 14 },
-  activitySub: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17, marginTop: 4 },
-  signInPill: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 18, paddingHorizontal: 10, paddingVertical: 7 },
+  activityLabel: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 18 },
+  activitySub: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17, marginTop: 2 },
+  signInPill: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 13, paddingHorizontal: 10, paddingVertical: 8 },
   signInPillText: { fontFamily: 'Inter_400Regular', fontSize: 11 },
-  footer: { fontFamily: 'Inter_400Regular', fontSize: 11, textAlign: 'center', marginTop: 27, marginBottom: 8 },
+  sellerCard: { borderRadius: 22, borderWidth: 1, borderColor: brandColors.light.marketplaceGold, overflow: 'hidden', padding: 18, marginTop: 20, shadowColor: brandColors.light.marketplaceNavy, shadowOpacity: 0.18, shadowRadius: 13, shadowOffset: { width: 0, height: 7 }, elevation: 6 },
+  sellerGlow: { position: 'absolute', width: 105, height: 105, borderRadius: 53, right: 12, top: 4, backgroundColor: `${brandColors.light.marketplaceGold}1F` },
+  sellerTitle: { maxWidth: 270, color: brandColors.light.marketplaceSurface, fontFamily: 'Inter_700Bold', fontSize: 17, lineHeight: 22 },
+  sellerCopy: { maxWidth: 290, color: brandColors.light.authHeroSubtitle, fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, marginTop: 4, marginBottom: 12 },
+  sellerButton: { alignSelf: 'flex-start', minHeight: 40, borderRadius: 13, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  sellerButtonText: { color: brandColors.light.marketplaceNavy, fontFamily: 'Inter_600SemiBold', fontSize: 12 },
+  languageRow: { minHeight: 78, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 8, borderBottomWidth: StyleSheet.hairlineWidth },
+  languageMain: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  languageControl: { flexDirection: 'row', borderRadius: 12, padding: 3, gap: 2 },
+  languageOption: { minHeight: 38, minWidth: 55, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center', borderRadius: 9 },
+  languageText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
+  footer: { fontFamily: 'Inter_400Regular', fontSize: 11, textAlign: 'center', marginTop: 25, marginBottom: 8 },
 });
 
 const styles = StyleSheet.create({

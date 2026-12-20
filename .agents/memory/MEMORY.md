@@ -74,3 +74,4 @@
 - [Android tab refresh rendering](android-tab-refresh.md) — on the user's Android Expo Go preview, native pull-to-refresh blanked buyer tab content even with plain props.
 - [Static silent startup splash](splash-audio-autoplay.md) — keep the startup screen static and silent while preserving unrelated app audio.
 - [iPad orientation config](ipad-orientation-config.md) — enabling Expo tablet support adds the four iPad orientations without changing the app's root portrait setting for phones and Android.
+- [Temporary Python package installs](temporary-python-package-installs.md) — Python package setup can initialize a root uv project and change `.replit`; check side effects before one-off use.

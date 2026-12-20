@@ -27,8 +27,14 @@ test('guest profile keeps six activity rows and five Settings options on the pag
   ]) {
     assert.ok(profile.includes(text), `guest profile is missing ${text}`);
   }
-  assert.match(profile, /backgroundColor: colors\.surfaceTint/);
+  assert.match(profile, /backgroundColor: colors\.marketplaceCanvas/);
   assert.match(profile, /<LinearGradient/);
+  assert.match(profile, /Welcome, Guest/);
+  assert.match(profile, /Sign in to unlock/);
+  assert.match(profile, /Have a property to sell or rent\?/);
+  assert.match(profile, /Post an ad in minutes and reach verified buyers\./);
+  assert.match(profile, /setLang\('en'\)/);
+  assert.match(profile, /setLang\('ur'\)/);
   const activityItems = profile.match(/const LOCKED_ITEMS:[\s\S]*?\n  \];/)?.[0] ?? '';
   const settingsItems = profile.match(/const SETTINGS_ITEMS:[\s\S]*?\n  \];/)?.[0] ?? '';
   assert.equal((activityItems.match(/^\s+\{ icon:/gm) || []).length, 6);

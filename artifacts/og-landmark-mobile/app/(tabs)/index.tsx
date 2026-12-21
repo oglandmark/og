@@ -867,9 +867,10 @@ function ProjectComingSoonCard({ colors }: { colors: Colors }) {
 const pcs = StyleSheet.create({
   card: {
     width: 320,
-    height: 224,
+    minHeight: 252,
     marginRight: 14,
     padding: 17,
+    paddingBottom: 20,
     justifyContent: 'space-between',
     overflow: 'hidden',
     borderRadius: 22,
@@ -906,12 +907,12 @@ const pcs = StyleSheet.create({
   footer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 7,
+    gap: 8,
     borderTopWidth: 1,
-    paddingTop: 11,
+    paddingTop: 12,
   },
   footerDot: { width: 6, height: 6, borderRadius: 3 },
-  footerText: { fontFamily: 'Inter_500Medium', fontSize: 9, letterSpacing: 0.15 },
+  footerText: { flex: 1, flexShrink: 1, fontFamily: 'Inter_500Medium', fontSize: 9, lineHeight: 14, letterSpacing: 0.15 },
 });
 
 // ─── Dev Project Card ──────────────────────────────────────────────────────────

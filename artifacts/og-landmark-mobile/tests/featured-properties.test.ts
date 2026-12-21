@@ -180,6 +180,18 @@ test('Home project cards give long titles, locations, and prices room to fit', (
   assert.match(card, /completionBadge:\s*\{[^}]*maxWidth: '40%', flexShrink: 1/);
 });
 
+test('Home Coming Soon project card keeps its footer inside the card', () => {
+  const start = home.indexOf('function ProjectComingSoonCard');
+  const stylesStart = home.indexOf('const pcs = StyleSheet.create', start);
+  const end = home.indexOf('});', stylesStart);
+  const card = home.slice(start, end);
+  assert.ok(start >= 0 && end > start, 'Coming Soon project card should be present');
+  assert.match(card, /minHeight: 252/);
+  assert.doesNotMatch(card, /\bheight:\s*224/);
+  assert.match(card, /footerText: \{[^}]*flexShrink: 1[^}]*lineHeight: 14/);
+  assert.match(card, />A better way to discover property</);
+});
+
 test('Home and Explore avoid duplicate loads and short public-feed polling', () => {
   assert.match(home, /const HOME_REFRESH_INTERVAL_MS = 60_000/);
   assert.match(explore, /const LIVE_REFRESH_INTERVAL_MS = 60_000/);

@@ -42,7 +42,7 @@
 - [Expo web image preview](expo-web-image-preview.md) — use an explicit expo-image layer for reliable full-bleed local media in the proxied Expo web preview.
 - [Notification delivery pipeline](notification-system.md) — preserve per-user delivery and normalize Laravel array responses alongside the older paginated client contract.
 - [Admin-only Agent cover access](agent-cover-access.md) — only explicitly admin-enabled Agent IDs can manage cover photos; enforce the allowlist in both mobile UI and API.
-- [Official OG logo and mobile palette](mobile-polish-guardrails.md) — keep the approved house mark and apply Homepage blue, gold, navy, and white across legacy mobile screens.
+- [Mobile identity and inclusive listing copy](mobile-polish-guardrails.md) — keep the approved Homepage palette and write guest Post an Ad copy for all property listers, not sellers only.
 - [Listing edit media](listing-edit-media.md) — treat stored media URLs as remote and send explicit null when an editor removes optional media.
 - [Local auth test fixtures](local-auth-fixtures.md) — local JSON server fixtures must seed passwords in the server's PBKDF2 format before login tests.
 - [Post-merge setup](post-merge-setup.md) — this workspace needs a non-frozen pnpm install and the scoped @workspace/db filter.

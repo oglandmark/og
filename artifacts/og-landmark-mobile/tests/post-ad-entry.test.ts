@@ -33,17 +33,20 @@ test('does not navigate away while auth is still hydrating or the user is signed
   assert.equal(shouldOpenPostAdListing(false, false), false);
 });
 
-test('guest Post an Ad shows seller onboarding benefits and the three listing steps', () => {
+test('guest Post an Ad shows inclusive listing guidance and the three listing steps', () => {
   assert.match(screenSource, /testID="guest-post-ad-screen"/);
-  assert.match(screenSource, /Seller account required/);
+  assert.match(screenSource, /Sign in or create an account/);
   assert.match(screenSource, /testID="guest-post-ad-login"/);
   assert.match(screenSource, /testID="guest-post-ad-signup"/);
-  assert.match(screenSource, /Reach verified buyers/);
+  assert.match(screenSource, /Reach the right audience/);
   assert.match(screenSource, /Earn the OG Verified badge/);
   assert.match(screenSource, /Free to get started/);
+  assert.match(screenSource, /Why list with OG Landmark/);
   assert.match(screenSource, /How it works/);
-  assert.match(screenSource, /Add photos and details/);
-  assert.match(screenSource, /Your property appears for buyers and tenants/);
+  assert.match(screenSource, /Add property details/);
+  assert.match(screenSource, /Publish your listing/);
+  assert.match(screenSource, /publish your listing and connect with verified buyers and tenants/);
+  assert.doesNotMatch(screenSource, /Seller account required/);
   assert.match(screenSource, /paddingBottom: tabBarHeight \+ 24/);
 });
 

@@ -85,8 +85,8 @@ const GUEST_BENEFITS: {
 }[] = [
   {
     icon: 'users',
-    title: 'Reach verified buyers',
-    description: 'Your ad is seen by serious buyers and tenants.',
+    title: 'Reach the right audience',
+    description: 'Connect with people actively looking to buy or rent.',
     tone: 'blue',
   },
   {
@@ -98,15 +98,15 @@ const GUEST_BENEFITS: {
   {
     icon: 'gift',
     title: 'Free to get started',
-    description: 'Create an account and post your first ad at no cost.',
+    description: 'Create an account and publish your first listing at no cost.',
     tone: 'blue',
   },
 ];
 
 const GUEST_STEPS = [
-  { title: 'Create your free account', description: 'Sign up in under a minute' },
-  { title: 'Add photos and details', description: 'Price, size, location and documents' },
-  { title: 'Go live', description: 'Your property appears for buyers and tenants' },
+  { title: 'Create your free account', description: 'Set up your account in a few simple steps' },
+  { title: 'Add property details', description: 'Photos, price, size, location, and documents' },
+  { title: 'Publish your listing', description: 'Reach people looking to buy or rent' },
 ];
 
 // ─── Main Screen ───────────────────────────────────────────────────────────────
@@ -181,9 +181,9 @@ function NotLoggedInPrompt({ colors, topInset, router }: any) {
             <Feather name="lock" size={16} color={colors.marketplaceNavy} />
           </View>
         </View>
-        <Text style={[styles.guestSellerTitle, { color: colors.primaryForeground }]}>Seller account required</Text>
+        <Text style={[styles.guestSellerTitle, { color: colors.primaryForeground }]}>Sign in or create an account</Text>
         <Text style={[styles.guestSellerDescription, { color: colors.primaryForeground }]}>
-          Log in or create a free account to list your property and reach thousands of verified buyers.
+          Create a free account or log in to publish your listing and connect with verified buyers and tenants.
         </Text>
         <View style={styles.guestAuthActions}>
           <Pressable
@@ -219,7 +219,7 @@ function NotLoggedInPrompt({ colors, topInset, router }: any) {
       <View style={styles.guestSection}>
         <View style={styles.guestSectionHeading}>
           <View style={[styles.guestSectionMark, { backgroundColor: colors.marketplaceGold }]} />
-          <Text style={[styles.guestSectionTitle, { color: colors.marketplaceNavy }]}>Why list with us</Text>
+          <Text style={[styles.guestSectionTitle, { color: colors.marketplaceNavy }]}>Why list with OG Landmark</Text>
         </View>
         <View style={styles.guestBenefitList}>
           {GUEST_BENEFITS.map((benefit) => {

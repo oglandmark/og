@@ -5,6 +5,12 @@ description: Durable UI rules for extending the OG Landmark Expo app without cha
 
 Use shared semantic tokens and reusable controls for mobile UI. Legacy mobile pages should use the Homepage palette: pale blue-gray (#F3F5F9) canvases, white cards, navy text, bright-blue actions and selections, and gold accents. Keep a cream-backed navy app icon. Use the approved OG Landmark house-and-OG symbol and wordmark across the mobile app and website, with navy artwork on light surfaces and creamy-white artwork on dark/photo surfaces. Keep the former three-pillar mark out of the product. The Home header must show the full “OG LANDMARK” wordmark beside the mark; keep app icons symbol-only and use symbol-only marks in other compact headers unless requested otherwise. Interactive property cards must keep their image, favorite, share, and media controls outside the body detail press target; do not nest pressable controls inside another pressable.
 
+Guest Post an Ad copy should address anyone publishing a property, not label the user only as a seller.
+
+**Why:** The user clarified that the guest listing page is for users generally, not only sellers.
+
+**How to apply:** Use neutral language about accounts, publishing a property, and reaching buyers or tenants; avoid seller-only labels in guest-facing copy.
+
 For property-listing selection UI, use premium flat 2D Feather line icons rather than emoji glyphs, with navy treatments only.
 
 Render the branded native `RefreshControl` only on iOS and Android; omit it on web.

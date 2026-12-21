@@ -343,7 +343,8 @@ if (
   !gradientSurface.includes("colors.splashGradientTop") ||
   !gradientSurface.includes("colors.splashGradientMid") ||
   !gradientSurface.includes("colors.splashGradientBottom") ||
-  !gradientSurface.includes("locations={[0, 0.44, 1]}") ||
+  !gradientSurface.includes("locations={isPrimaryAction ? [0, 0.48, 1] : [0, 0.44, 1]}") ||
+  !gradientSurface.includes("colors.authActionStart") ||
   !gradientSurface.includes("expanded.length === 8") ||
   !gradientSurface.includes("alphaHex") ||
   !gradientPressable.includes("NavyGradientSurface") ||

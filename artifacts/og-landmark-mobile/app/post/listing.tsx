@@ -1863,7 +1863,7 @@ function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any)
                 {i === form.coverPhotoIndex && (
                   <NavyGradientSurface style={s.coverBadge}><Text style={s.coverText}>COVER</Text></NavyGradientSurface>
                 )}
-                <NavyGradientPressable onPress={() => update({ coverPhotoIndex: i })} style={[s.thumbStarBtn, glassControlStyle(colors, i === form.coverPhotoIndex ? 'gold' : 'secondary')]}>
+                <NavyGradientPressable onPress={() => update({ coverPhotoIndex: i })} style={[s.thumbStarBtn, glassControlStyle(colors, i === form.coverPhotoIndex ? 'utility' : 'secondary')]}>
                   <Feather name="star" size={9} color={i === form.coverPhotoIndex ? '#001F3F' : '#FFFDF788'} />
                 </NavyGradientPressable>
                 <NavyGradientPressable onPress={() => update({ photos: form.photos.filter((_: any, idx: number) => idx !== i) })} style={[s.thumbRemove, glassControlStyle(colors, 'destructive')]}>

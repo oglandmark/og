@@ -340,14 +340,14 @@ export default function ProjectDetailScreen() {
 
         {/* top controls — zIndex above gallery tap */}
         <View style={[styles.heroTopRow, { top: topInset + 8, zIndex: 10 }]}>
-          <NavyGradientPressable onPress={() => router.back()} style={[styles.heroRound, glassControlStyle(colors, 'action')]} hitSlop={10}>
+          <NavyGradientPressable onPress={() => router.back()} style={[styles.heroRound, glassControlStyle(colors, 'utility')]} hitSlop={10}>
             <Feather name="arrow-left" size={20} color="#FFFDF7" />
           </NavyGradientPressable>
           <View style={styles.heroTopRight}>
-            <NavyGradientPressable onPress={() => setSaved(!saved)} style={[styles.heroRound, glassControlStyle(colors, saved ? 'gold' : 'action')]} hitSlop={10}>
+            <NavyGradientPressable onPress={() => setSaved(!saved)} style={[styles.heroRound, glassControlStyle(colors, 'utility')]} hitSlop={10}>
               <Feather name="heart" size={19} color={saved ? '#001F3F' : '#FFFDF7'} />
             </NavyGradientPressable>
-            <NavyGradientPressable onPress={handleShare} style={[styles.heroRound, glassControlStyle(colors, 'action')]} hitSlop={10}>
+            <NavyGradientPressable onPress={handleShare} style={[styles.heroRound, glassControlStyle(colors, 'utility')]} hitSlop={10}>
               <Feather name="share-2" size={19} color="#FFFDF7" />
             </NavyGradientPressable>
           </View>
@@ -751,7 +751,7 @@ export default function ProjectDetailScreen() {
     {/* ── INLINE GALLERY MODAL ─────────────────────────────────────── */}
     <Modal visible={galleryOpen} transparent animationType="none" onRequestClose={() => setGalleryOpen(false)} statusBarTranslucent>
       <NavyGradientSurface style={{ flex: 1, backgroundColor: '#001F3FEE', justifyContent: 'center', alignItems: 'center' }}>
-        <NavyGradientPressable style={[{ position: 'absolute', top: (Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top) + 12, right: insets.right + 12, zIndex: 10, width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' }, glassControlStyle(colors, 'action')]} onPress={() => setGalleryOpen(false)}>
+        <NavyGradientPressable style={[{ position: 'absolute', top: (Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top) + 12, right: insets.right + 12, zIndex: 10, width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' }, glassControlStyle(colors, 'utility')]} onPress={() => setGalleryOpen(false)}>
           <Feather name="x" size={20} color="#FFFDF7" />
         </NavyGradientPressable>
         <Image
@@ -764,11 +764,11 @@ export default function ProjectDetailScreen() {
         />
         {photos.length > 1 && (
           <View style={{ flexDirection: 'row', gap: 12, marginTop: 16 }}>
-            <NavyGradientPressable onPress={() => setGalleryIndex(Math.max(0, galleryIndex - 1))} style={[{ padding: 10 }, glassControlStyle(colors, 'action')]}>
+            <NavyGradientPressable onPress={() => setGalleryIndex(Math.max(0, galleryIndex - 1))} style={[{ padding: 10 }, glassControlStyle(colors, 'utility')]}>
               <Feather name="chevron-left" size={24} color="#FFFDF7" />
             </NavyGradientPressable>
             <Text style={{ color: '#FFFDF7', fontFamily: 'Inter_400Regular', fontSize: 13, paddingTop: 12 }}>{galleryIndex + 1} / {photos.length}</Text>
-            <NavyGradientPressable onPress={() => setGalleryIndex(Math.min(photos.length - 1, galleryIndex + 1))} style={[{ padding: 10 }, glassControlStyle(colors, 'action')]}>
+            <NavyGradientPressable onPress={() => setGalleryIndex(Math.min(photos.length - 1, galleryIndex + 1))} style={[{ padding: 10 }, glassControlStyle(colors, 'utility')]}>
               <Feather name="chevron-right" size={24} color="#FFFDF7" />
             </NavyGradientPressable>
           </View>

@@ -315,7 +315,7 @@ export default function AdminUsers() {
       ) : error ? (
         <View style={s.errorCard}>
           <Text style={[s.errorText, { color: colors.foreground }]}>{error}</Text>
-          <NavyGradientPressable onPress={() => { void load(); }} style={[s.retryButton, glassControlStyle(colors, 'action')]}>
+          <NavyGradientPressable onPress={() => { void load(); }} style={[s.retryButton, glassControlStyle(colors, 'utility')]}>
             <Text style={{ color: colors.actionForeground, fontFamily: 'Inter_600SemiBold', fontSize: 12 }}>Retry</Text>
           </NavyGradientPressable>
         </View>

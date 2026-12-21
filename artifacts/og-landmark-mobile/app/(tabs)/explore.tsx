@@ -1291,7 +1291,7 @@ export default function ExploreScreen() {
         {activeChips.length > 0 && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} removeClippedSubviews contentContainerStyle={ex.chipRow}>
             {activeChips.map((chip) => (
-              <NavyGradientPressable key={chip.key} onPress={() => removeChip(chip.key)} style={[ex.chip, glassControlStyle(colors, 'gold')]}>
+              <NavyGradientPressable key={chip.key} onPress={() => removeChip(chip.key)} style={[ex.chip, glassControlStyle(colors, 'utility')]}>
                 <Text style={[ex.chipText, { color: colors.marketplaceGold }]}>{chip.label}</Text>
                 <Feather name="x" size={11} color={colors.marketplaceGold} />
               </NavyGradientPressable>
@@ -2194,7 +2194,7 @@ function ProjectsList({ staticProjects, devProjects, loading, loadError, onRetry
   if (all.length === 0 && loadError) return (
     <View style={{ alignItems: 'center', paddingHorizontal: 20, paddingVertical: 32 }}>
       <Text style={{ color: colors.mutedForeground, fontSize: 14, textAlign: 'center' }}>Projects could not be loaded right now.</Text>
-      <NavyGradientPressable onPress={onRetry} style={[{ padding: 8 }, glassControlStyle(colors, 'gold')]}>
+      <NavyGradientPressable onPress={onRetry} style={[{ padding: 8 }, glassControlStyle(colors, 'utility')]}>
         <Text style={{ color: colors.action, fontSize: 14 }}>Try again</Text>
       </NavyGradientPressable>
     </View>
@@ -2233,7 +2233,7 @@ function ProjectsList({ staticProjects, devProjects, loading, loadError, onRetry
       {loadError && devProjects.length === 0 && (
         <View style={{ alignItems: 'center', paddingVertical: 18 }}>
           <Text style={{ color: colors.mutedForeground, fontSize: 13, textAlign: 'center' }}>Approved projects could not be loaded.</Text>
-          <NavyGradientPressable onPress={onRetry} style={[{ padding: 8 }, glassControlStyle(colors, 'gold')]}>
+          <NavyGradientPressable onPress={onRetry} style={[{ padding: 8 }, glassControlStyle(colors, 'utility')]}>
             <Text style={{ color: colors.action, fontSize: 13 }}>Try again</Text>
           </NavyGradientPressable>
         </View>

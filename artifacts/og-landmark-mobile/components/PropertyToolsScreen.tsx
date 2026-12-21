@@ -953,7 +953,7 @@ export default function PropertyToolsScreen() {
           <NavyGradientPressable
             onPress={() => router.back()}
             accessibilityLabel="Go back"
-             style={({ pressed }) => [styles.backButton, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.72 : 1 }]}
+             style={({ pressed }) => [styles.backButton, { ...glassControlStyle(colors, 'utility'), opacity: pressed ? 0.72 : 1 }]}
           >
             <Feather name="arrow-left" size={20} color={colors.actionForeground} />
           </NavyGradientPressable>

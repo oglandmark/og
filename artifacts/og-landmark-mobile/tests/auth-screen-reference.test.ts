@@ -86,8 +86,9 @@ test('all auth primary actions use the Log In gradient, height, and visible shad
   assert.match(authUI, /gradient = 'reference'/);
   assert.match(authUI, /buttonHeight = 58/);
   assert.match(authUI, /styles\.primaryButtonShadow/);
-  assert.match(authUI, /boxShadow: `0px 8px 16px/);
-  assert.match(authUI, /primaryButtonShadow:\s*\{[\s\S]*?shadowOpacity/);
+  assert.match(authUI, /boxShadow: `0px 4px 10px/);
+  assert.match(authUI, /primaryCtaShadowStyle\(colors\)/);
+  assert.match(authUI, /primaryButtonShadow:\s*\{[\s\S]*?borderRadius: 18/);
   assert.equal((login.match(/<AuthPrimaryButton/g) ?? []).length, 1);
   assert.equal((signup.match(/<AuthPrimaryButton/g) ?? []).length, 2);
   assert.equal((forgot.match(/<AuthPrimaryButton/g) ?? []).length, 3);

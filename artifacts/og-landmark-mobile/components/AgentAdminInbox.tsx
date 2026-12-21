@@ -66,12 +66,12 @@ export function AgentAdminInbox({ admin = false }: { admin?: boolean }) {
     <KeyboardAvoidingView style={[s.root, { backgroundColor: colors.background }]} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <NavyGradientSurface style={[s.header, { backgroundColor: colors.actionDeep, paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
         <View style={s.headerRow}>
-          <NavyGradientPressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back" style={[s.backButton, glassControlStyle(colors, 'action')]}><Feather name="arrow-left" size={19} color="#FFFDF7" /></NavyGradientPressable>
+          <NavyGradientPressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back" style={[s.backButton, glassControlStyle(colors, 'utility')]}><Feather name="arrow-left" size={19} color="#FFFDF7" /></NavyGradientPressable>
           <View style={{ flex: 1 }}>
             <Text style={s.eyebrow}>{admin ? 'ADMIN SUPPORT' : 'AGENT PORTAL'}</Text>
             <Text style={s.title}>{admin ? 'Agent messages' : 'Message Admin'}</Text>
           </View>
-          <NavyGradientPressable onPress={() => void load()} accessibilityRole="button" accessibilityLabel="Refresh messages" style={[s.backButton, glassControlStyle(colors, 'action')]}><Feather name="refresh-cw" size={17} color="#FFFDF7" /></NavyGradientPressable>
+          <NavyGradientPressable onPress={() => void load()} accessibilityRole="button" accessibilityLabel="Refresh messages" style={[s.backButton, glassControlStyle(colors, 'utility')]}><Feather name="refresh-cw" size={17} color="#FFFDF7" /></NavyGradientPressable>
         </View>
         <Text style={s.subtitle}>{admin ? 'Reply to Agents and keep the conversation in one place.' : 'Contact the OG Landmark Admin team. Replies will appear here.'}</Text>
       </NavyGradientSurface>

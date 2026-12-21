@@ -238,7 +238,7 @@ export function PropertyMediaStrip({
               event.stopPropagation();
               moveStrip(-1);
             }}
-                style={[s.stripArrow, isDetailVariant && s.detailStripArrow, compact && s.compactStripArrow, s.stripArrowLeft, glassControlStyle(colors, 'action')]}
+                style={[s.stripArrow, isDetailVariant && s.detailStripArrow, compact && s.compactStripArrow, s.stripArrowLeft, glassControlStyle(colors, 'utility')]}
             hitSlop={4}
             accessibilityRole="button"
             accessibilityLabel="Scroll property images left"
@@ -252,7 +252,7 @@ export function PropertyMediaStrip({
               event.stopPropagation();
               moveStrip(1);
             }}
-                style={[s.stripArrow, isDetailVariant && s.detailStripArrow, compact && s.compactStripArrow, s.stripArrowRight, glassControlStyle(colors, 'action')]}
+                style={[s.stripArrow, isDetailVariant && s.detailStripArrow, compact && s.compactStripArrow, s.stripArrowRight, glassControlStyle(colors, 'utility')]}
             hitSlop={4}
             accessibilityRole="button"
             accessibilityLabel="Scroll property images right"
@@ -274,7 +274,7 @@ export function PropertyMediaStrip({
         <NavyGradientSurface style={fs.container}>
 
           {/* Close */}
-          <NavyGradientPressable style={[fs.closeBtn, glassControlStyle(colors, 'action')]} onPress={closeVideo} hitSlop={14}>
+          <NavyGradientPressable style={[fs.closeBtn, glassControlStyle(colors, 'utility')]} onPress={closeVideo} hitSlop={14}>
             <View style={fs.closeBtnInner}>
               <Feather name="x" size={20} color="#FFFDF7" />
             </View>
@@ -284,7 +284,7 @@ export function PropertyMediaStrip({
             <View style={fs.errorBox}>
               <Feather name="alert-circle" size={36} color={colors.splashWhite} />
               <Text style={fs.errorText}>Video load nahi ho saka</Text>
-              <NavyGradientPressable onPress={closeVideo} style={[fs.errorClose, glassControlStyle(colors, 'action')]}>
+              <NavyGradientPressable onPress={closeVideo} style={[fs.errorClose, glassControlStyle(colors, 'utility')]}>
                 <Text style={fs.errorCloseText}>Close</Text>
               </NavyGradientPressable>
             </View>
@@ -323,7 +323,7 @@ export function PropertyMediaStrip({
                 {/* Mute / Unmute button */}
                 <NavyGradientPressable
                   onPress={toggleMute}
-                  style={[fs.muteBtn, glassControlStyle(colors, 'action')]}
+                  style={[fs.muteBtn, glassControlStyle(colors, 'utility')]}
                   activeOpacity={0.8}
                   accessibilityLabel={isMuted ? 'Unmute video' : 'Mute video'}
                 >
@@ -386,7 +386,7 @@ export function PropertyVideoModal({
     >
       <StatusBar hidden />
       <NavyGradientSurface style={fs.container}>
-        <NavyGradientPressable style={[fs.closeBtn, glassControlStyle(colors, 'action')]} onPress={closeVideo} hitSlop={14}>
+        <NavyGradientPressable style={[fs.closeBtn, glassControlStyle(colors, 'utility')]} onPress={closeVideo} hitSlop={14}>
           <View style={fs.closeBtnInner}>
             <Feather name="x" size={20} color="#FFFDF7" />
           </View>
@@ -396,7 +396,7 @@ export function PropertyVideoModal({
           <View style={fs.errorBox}>
             <Feather name="alert-circle" size={36} color={brandColors.light.splashWhite} />
             <Text style={fs.errorText}>Video load nahi ho saka</Text>
-              <NavyGradientPressable onPress={closeVideo} style={[fs.errorClose, glassControlStyle(colors, 'action')]}>
+              <NavyGradientPressable onPress={closeVideo} style={[fs.errorClose, glassControlStyle(colors, 'utility')]}>
               <Text style={fs.errorCloseText}>Close</Text>
             </NavyGradientPressable>
           </View>
@@ -438,7 +438,7 @@ export function PropertyVideoModal({
                   setIsMuted(next);
                   if (videoPlayerRef.current) videoPlayerRef.current.muted = next;
                 }}
-                style={[fs.muteBtn, glassControlStyle(colors, 'action')]}
+                style={[fs.muteBtn, glassControlStyle(colors, 'utility')]}
                 activeOpacity={0.8}
                 accessibilityLabel={isMuted ? 'Unmute video' : 'Mute video'}
               >

@@ -215,7 +215,7 @@ function PropertyCardInner({
                   event.stopPropagation();
                   setActiveImage((current) => (current - 1 + images.length) % images.length);
                 }}
-                style={[styles.galleryArrow, styles.galleryArrowLeft, glassControlStyle(colors, 'action')]}
+                style={[styles.galleryArrow, styles.galleryArrowLeft, glassControlStyle(colors, 'utility')]}
                 hitSlop={6}
                 accessibilityLabel="Previous property image"
               >
@@ -226,7 +226,7 @@ function PropertyCardInner({
                   event.stopPropagation();
                   setActiveImage((current) => (current + 1) % images.length);
                 }}
-                style={[styles.galleryArrow, styles.galleryArrowRight, glassControlStyle(colors, 'action')]}
+                style={[styles.galleryArrow, styles.galleryArrowRight, glassControlStyle(colors, 'utility')]}
                 hitSlop={6}
                 accessibilityLabel="Next property image"
               >
@@ -317,7 +317,7 @@ function PropertyCardInner({
                 style={({ pressed }) => [
                   styles.circleAction,
                   compactControls && styles.compactCircleAction,
-                  { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.78 : 1 },
+                  { ...glassControlStyle(colors, 'utility'), opacity: pressed ? 0.78 : 1 },
                 ]}
                 hitSlop={10}
                 accessibilityRole="button"
@@ -333,7 +333,7 @@ function PropertyCardInner({
                 styles.circleAction,
                 compactControls && styles.compactCircleAction,
                 {
-                  ...glassControlStyle(colors, saved ? 'gold' : 'secondary'),
+                  ...glassControlStyle(colors, saved ? 'utility' : 'secondary'),
                   opacity: pressed ? 0.78 : 1,
                 },
               ]}

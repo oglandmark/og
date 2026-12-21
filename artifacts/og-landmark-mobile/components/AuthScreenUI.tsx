@@ -18,7 +18,7 @@ import { KeyboardAwareScrollViewCompat } from '@/components/KeyboardAwareScrollV
 import { useLanguage } from '@/context/LanguageContext';
 import { useColors } from '@/hooks/useColors';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
-import { glassControlStyle } from '@/components/glassControls';
+import { glassControlStyle, primaryCtaShadowStyle } from '@/components/glassControls';
 import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
@@ -263,9 +263,10 @@ export function AuthPrimaryButton({
     <View
       style={[
         styles.primaryButtonShadow,
-        { height: buttonHeight, shadowColor: colors.marketplaceNavy },
+        { height: buttonHeight },
+        primaryCtaShadowStyle(colors),
         Platform.OS === 'web'
-          ? { boxShadow: `0px 8px 16px ${colors.marketplaceNavy}4D` }
+          ? { boxShadow: `0px 4px 10px ${colors.marketplaceNavy}33` }
           : null,
       ]}
     >
@@ -281,6 +282,10 @@ export function AuthPrimaryButton({
           {
             backgroundColor: colors.actionGlass,
             borderColor: isNavy ? colors.actionDeep : colors.primaryAction,
+            shadowOpacity: 0,
+            shadowRadius: 0,
+            shadowOffset: { width: 0, height: 0 },
+            elevation: 0,
           },
           pressed && !loading && { opacity: 0.9 },
         ]}
@@ -395,7 +400,7 @@ export function AuthSocialButtons({
             <NavyGradientPressable
               onPress={closeComingSoon}
               accessibilityRole="button"
-              style={[styles.socialModalClose, glassControlStyle(colors, 'action')]}
+              style={[styles.socialModalClose, glassControlStyle(colors, 'utility')]}
             >
               <Text style={[styles.socialModalCloseText, { color: colors.actionForeground }]}>{tr('continueBtn')}</Text>
             </NavyGradientPressable>
@@ -470,10 +475,6 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     marginTop: 2,
     marginBottom: 4,
-    shadowOpacity: 0.26,
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 8,
   },
   primaryButton: {
     height: 56,

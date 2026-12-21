@@ -273,7 +273,7 @@ export default function AgentProfileScreen() {
       <View style={[styles.screen, { backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' }]}>
         <Feather name="user-x" size={36} color={colors.mutedForeground} style={{ marginBottom: 14 }} />
         <Text style={[styles.notFoundText, { color: colors.mutedForeground }]}>Agent profile not found.</Text>
-        <NavyGradientPressable onPress={() => router.back()} style={[styles.backBtn, glassControlStyle(colors, 'action')]}>
+        <NavyGradientPressable onPress={() => router.back()} style={[styles.backBtn, glassControlStyle(colors, 'utility')]}>
           <Text style={[styles.backBtnText, { color: colors.actionForeground }]}>Go Back</Text>
         </NavyGradientPressable>
       </View>
@@ -300,13 +300,13 @@ export default function AgentProfileScreen() {
         ) : null}
         <View style={styles.coverOverlay} />
         {/* back */}
-        <NavyGradientPressable onPress={() => router.back()} style={[styles.backCircle, { ...glassControlStyle(colors, 'action'), top: topInset + 10 }]}>
+        <NavyGradientPressable onPress={() => router.back()} style={[styles.backCircle, { ...glassControlStyle(colors, 'utility'), top: topInset + 10 }]}>
           <Feather name="arrow-left" size={20} color="#FFFDF7" />
         </NavyGradientPressable>
 
         {/* share */}
         <NavyGradientPressable onPress={() => Share.share({ message: `${agent.displayName} — ${agent.agency}\nVerified Agent on OG Landmark`, title: agent.displayName })}
-          style={[styles.shareCircle, { ...glassControlStyle(colors, 'action'), top: topInset + 10 }]}>
+          style={[styles.shareCircle, { ...glassControlStyle(colors, 'utility'), top: topInset + 10 }]}>
           <Feather name="share-2" size={18} color="#FFFDF7" />
         </NavyGradientPressable>
 

@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import colors from '../constants/colors';
+import { glassControlStyle, primaryCtaShadowStyle } from '../components/glassControls';
 
 function luminance(hex: string) {
   const channels = hex.replace('#', '').match(/.{2}/g)!.map((value) => parseInt(value, 16) / 255);
@@ -206,10 +207,10 @@ test('property detail WhatsApp actions use scoped brand colors', () => {
 
 test('navy-filled UI surfaces share the splash gradient and retain translucent alpha', () => {
   assert.match(gradientSurfaceSource, /colors\.splashGradientTop,\s*colors\.splashGradientMid,\s*colors\.splashGradientBottom/);
-  assert.match(gradientSurfaceSource, /locations=\{\[0,\s*0\.44,\s*1\]\}/);
+  assert.match(gradientSurfaceSource, /locations=\{isPrimaryAction \? \[0,\s*0\.48,\s*1\] : \[0,\s*0\.44,\s*1\]\}/);
   assert.match(gradientSurfaceSource, /expanded\.length === 8[\s\S]*?\/ 255/);
   assert.match(gradientSurfaceSource, /return Number\.isFinite\(a\) \? a! : 1/);
-  assert.match(gradientSurfaceSource, /if \(alpha === null\) return <View[\s\S]*?style=\{style\}/);
+  assert.match(gradientSurfaceSource, /if \(alpha === null && !isPrimaryAction\) return <View[\s\S]*?style=\{style\}/);
   assert.match(gradientPressableSource, /typeof style === 'function'[\s\S]*?style=\{\[rest/);
   assert.match(gradientPressableSource, /activeOpacity/);
   assert.match(polishedUiSource, /<NavyGradientSurface[\s\S]*?backgroundColor:\s*palette\.backgroundColor/);
@@ -341,7 +342,7 @@ test('Home discovery uses the reference blue palette and raised controls', () =>
   assert.match(topStyles, /homeModeTabSelected:[\s\S]*?shadowOpacity:[\s\S]*?elevation:/);
 });
 
-test('shared blue controls use translucent liquid-glass fills and highlights', () => {
+test('primary CTA buttons match the Log In gradient and share its shadow', () => {
   const glassSource = readFileSync(
     resolve(fileURLToPath(new URL('../components/glassControls.ts', import.meta.url))),
     'utf8',
@@ -352,16 +353,61 @@ test('shared blue controls use translucent liquid-glass fills and highlights', (
   );
   assert.match(glassSource, /primaryAction/);
   assert.match(glassSource, /colors\.action/);
-  assert.match(glassSource, /backgroundColor: colors\.actionGlass/);
+  assert.match(glassSource, /backgroundColor: primaryActionColor/);
   assert.match(glassSource, /borderColor: colors\.actionGlassBorder/);
   assert.match(glassSource, /colors\.selectionBackground/);
-  assert.doesNotMatch(glassSource, /shadowOpacity|shadowRadius|elevation/);
+  assert.match(glassSource, /primaryCtaShadowStyle/);
+  assert.match(gradientSurfaceSource, /flattened\.backgroundColor === colors\.authActionStart/);
+  assert.match(gradientSurfaceSource, /colors\.authActionStart,\s*colors\.authActionMid,\s*colors\.authActionEnd/);
   assert.match(gradientSurfaceSource, /alpha >= 0\.5 && alpha < 1/);
   assert.match(gradientSurfaceSource, /colors\.actionGlassHighlight/);
   assert.doesNotMatch(polishedUiSource, /glassHighlightStyle|actionGlassHighlight/);
   assert.match(authSource, /backgroundColor:\s*colors\.actionGlass/);
   assert.match(authSource, /isNavy\s*\?\s*colors\.primaryForeground\s*:\s*colors\.primaryActionForeground/);
   assert.match(authSource, /colors\.primaryAction/);
+  const actionButton = glassControlStyle(colors.light, 'action');
+  const legacyGoldButton = glassControlStyle(colors.light, 'gold');
+  const sharedShadow = primaryCtaShadowStyle(colors.light);
+  const utilityControl = glassControlStyle(colors.light, 'utility');
+  for (const button of [actionButton, legacyGoldButton]) {
+    assert.equal(button.backgroundColor, colors.light.authActionStart);
+    assert.equal(button.borderColor, colors.light.authActionStart);
+    assert.deepEqual(
+      {
+        shadowColor: button.shadowColor,
+        shadowOpacity: button.shadowOpacity,
+        shadowRadius: button.shadowRadius,
+        shadowOffset: button.shadowOffset,
+        elevation: button.elevation,
+      },
+      sharedShadow,
+    );
+  }
+  assert.equal(colors.light.authActionStart, '#0060C0');
+  assert.equal(colors.light.authActionMid, '#00377F');
+  assert.equal(colors.light.authActionEnd, '#00254B');
+  assert.equal(utilityControl.backgroundColor, colors.light.actionGlass);
+  assert.equal(utilityControl.shadowOpacity, undefined);
+  const mapModeSource = readFileSync(
+    resolve(fileURLToPath(new URL('../components/MapViewModeControl.tsx', import.meta.url))),
+    'utf8',
+  );
+  const exploreSource = readFileSync(
+    resolve(fileURLToPath(new URL('../app/(tabs)/explore.tsx', import.meta.url))),
+    'utf8',
+  );
+  const adminPropertiesSource = readFileSync(
+    resolve(fileURLToPath(new URL('../app/admin/properties.tsx', import.meta.url))),
+    'utf8',
+  );
+  const postAdSource = readFileSync(
+    resolve(fileURLToPath(new URL('../app/(tabs)/post-ad.tsx', import.meta.url))),
+    'utf8',
+  );
+  assert.match(mapModeSource, /glassControlStyle\(colors,\s*'utility'\)/);
+  assert.match(exploreSource, /removeChip\(chip\.key\)[\s\S]*?glassControlStyle\(colors,\s*'utility'\)/);
+  assert.match(adminPropertiesSource, /s\.locBtn,\s*glassControlStyle\(colors,\s*'utility'\)[\s\S]*?openInMaps\(item\)/);
+  assert.doesNotMatch(postAdSource, /glassControlStyle\(colors,\s*'gold'\),\s*backgroundColor:\s*INDUSTRIAL_COLOR/);
   assert.match(homeBannerSource, /NavyGradientSurface/);
   assert.match(homeBannerSource, /styles\.dot/);
   assert.doesNotMatch(homeBannerSource, /glassControlStyle|NavyGradientPressable/);

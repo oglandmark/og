@@ -946,7 +946,7 @@ function AgentForm({ colors, topInset, user, router }: any) {
             {/* Submit */}
             <AnimatedReveal delay={210}>
               <AnimatedPressable onPress={submit}
-                style={[styles.submit, { ...glassControlStyle(colors, 'gold'), backgroundColor: INDUSTRIAL_COLOR, opacity: submitting ? 0.7 : 1 }]}>
+                style={[styles.submit, { ...glassControlStyle(colors, 'gold'), opacity: submitting ? 0.7 : 1 }]}>
                 <Text style={[styles.submitText, { color: colors.primaryActionForeground }]}>{submitting ? 'Posting…' : 'Post Industrial Listing'}</Text>
                 <Feather name="arrow-up-right" size={18} color={colors.primaryActionForeground} />
               </AnimatedPressable>

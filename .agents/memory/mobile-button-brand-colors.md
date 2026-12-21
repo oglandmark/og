@@ -15,6 +15,12 @@ Blue-filled buttons and blue accents on property cards should use a premium liqu
 
 **How to apply:** Apply the treatment consistently through shared mobile controls and property-card components. Prefer translucent brand-blue gradients and restrained highlights over GPU-heavy blur so Android remains responsive.
 
+Primary CTA buttons should use the Log In gradient (#0060C0 → #00377F → #00254B) with a shared restrained shadow. Keep navigation tabs, map icons, and selected filters unchanged.
+
+**Why:** The user chose all primary CTAs for this treatment and explicitly excluded navigation tabs, map icons, and selected filters.
+
+**How to apply:** Use the shared CTA control style for primary actions; retain the existing utility treatment for map and selection controls.
+
 Third-party sign-in marks may keep their official provider colors, but only inside the mark; surrounding buttons and surfaces must stay within the OG Landmark palette.
 
 **Why:** The user asked to reproduce the Login reference, which uses Google's red G and a navy Apple option with a white A.

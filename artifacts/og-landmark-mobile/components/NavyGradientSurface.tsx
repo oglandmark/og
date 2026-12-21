@@ -39,25 +39,35 @@ export function NavyGradientSurface({
   const colors = useColors();
   const flattened = StyleSheet.flatten(style) ?? {};
   const alpha = navyAlpha(flattened.backgroundColor);
+  const isPrimaryAction = flattened.backgroundColor === colors.authActionStart;
   const { backgroundColor: _backgroundColor, ...surfaceStyle } = flattened;
-  if (alpha === null) return <View {...props} style={style}>{children}</View>;
-  const showGlassSheen = alpha >= 0.5 && alpha < 1;
+  if (alpha === null && !isPrimaryAction) return <View {...props} style={style}>{children}</View>;
+  const showGlassSheen = !isPrimaryAction && alpha !== null && alpha >= 0.5 && alpha < 1;
 
-  const stops = [colors.splashGradientTop, colors.splashGradientMid, colors.splashGradientBottom]
+  const gradientStops = isPrimaryAction
+    ? [colors.authActionStart, colors.authActionMid, colors.authActionEnd]
+    : [colors.splashGradientTop, colors.splashGradientMid, colors.splashGradientBottom];
+  const stops = gradientStops
     .map((color) => {
       const rgb = color.match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
-      const alphaHex = Math.round(alpha * 255).toString(16).padStart(2, '0');
+      const alphaHex = Math.round((alpha ?? 1) * 255).toString(16).padStart(2, '0');
       return rgb ? `#${rgb[1]}${rgb[2]}${rgb[3]}${alphaHex}` : color;
     });
+  const gradientStart = isPrimaryAction
+    ? { x: 0, y: 0.5 }
+    : gradientDirection === 'horizontal' ? { x: 0, y: 0.5 } : undefined;
+  const gradientEnd = isPrimaryAction
+    ? { x: 1, y: 0.5 }
+    : gradientDirection === 'horizontal' ? { x: 1, y: 0.5 } : undefined;
 
   return (
     <View {...props} style={surfaceStyle}>
       <LinearGradient
         pointerEvents="none"
         colors={stops as [string, string, ...string[]]}
-        locations={[0, 0.44, 1]}
-        start={gradientDirection === 'horizontal' ? { x: 0, y: 0.5 } : undefined}
-        end={gradientDirection === 'horizontal' ? { x: 1, y: 0.5 } : undefined}
+        locations={isPrimaryAction ? [0, 0.48, 1] : [0, 0.44, 1]}
+        start={gradientStart}
+        end={gradientEnd}
         style={[StyleSheet.absoluteFill, { borderRadius: flattened.borderRadius }]}
       />
       {showGlassSheen && (

@@ -285,7 +285,7 @@ export default function FindAgentScreen() {
             <Text style={[st.emptyText, { color: colors.mutedForeground }]}>
               Try a different specialty, location, or experience level.
             </Text>
-            <NavyGradientPressable onPress={resetFilters} style={[st.emptyBtn, glassControlStyle(colors, 'action')]}>
+            <NavyGradientPressable onPress={resetFilters} style={[st.emptyBtn, glassControlStyle(colors, 'utility')]}>
               <Text style={[st.emptyBtnText, { color: colors.actionForeground }]}>Clear all filters</Text>
             </NavyGradientPressable>
           </GlassCard>

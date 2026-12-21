@@ -528,7 +528,7 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
           <View style={fp.fsError}>
             <Feather name="alert-circle" size={36} color={colors.splashWhite} />
             <Text style={fp.fsErrorText}>Video load nahi ho saka</Text>
-            <NavyGradientPressable onPress={closeVideo} style={[fp.fsErrorBtn, glassControlStyle(colors, 'action')]}>
+            <NavyGradientPressable onPress={closeVideo} style={[fp.fsErrorBtn, glassControlStyle(colors, 'utility')]}>
               <Text style={fp.fsErrorBtnText}>Close</Text>
             </NavyGradientPressable>
           </View>
@@ -1885,7 +1885,7 @@ export default function HomeScreen() {
                   <Feather name="alert-circle" size={20} color={colors.action} />
                   <Text style={{ color: colors.foreground }}>Categories could not load.</Text>
                   <NavyGradientPressable onPress={() => { void refreshHomeBanners(); }}
-                    style={[s.homeBannerRetry, { ...glassControlStyle(colors, 'action') }]}>
+                    style={[s.homeBannerRetry, { ...glassControlStyle(colors, 'utility') }]}>
                     <Text style={{ color: colors.actionForeground, fontFamily: 'Inter_600SemiBold', fontSize: 12 }}>Try again</Text>
                   </NavyGradientPressable>
                 </View>

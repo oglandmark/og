@@ -213,7 +213,7 @@ export default function MessagesScreen() {
             ) : messagesError ? (
               <View style={styles.inlineState}>
                 <Text style={[styles.emptyDesc, { color: colors.mutedForeground }]}>{messagesError}</Text>
-                <NavyGradientPressable onPress={() => void openConversation(activeConv)} style={[styles.retryButton, glassControlStyle(colors, 'action')]}>
+                <NavyGradientPressable onPress={() => void openConversation(activeConv)} style={[styles.retryButton, glassControlStyle(colors, 'utility')]}>
                   <Text style={[styles.retryText, { color: colors.actionForeground }]}>Try again</Text>
                 </NavyGradientPressable>
               </View>
@@ -291,7 +291,7 @@ export default function MessagesScreen() {
             <Feather name="alert-circle" size={48} color={colors.border} />
             <Text style={[styles.emptyTitle, { color: colors.foreground }]}>Unable to load conversations</Text>
             <Text style={[styles.emptyDesc, { color: colors.mutedForeground }]}>{error}</Text>
-            <NavyGradientPressable onPress={() => void loadConversations()} style={[styles.retryButton, glassControlStyle(colors, 'action')]}>
+            <NavyGradientPressable onPress={() => void loadConversations()} style={[styles.retryButton, glassControlStyle(colors, 'utility')]}>
               <Text style={[styles.retryText, { color: colors.actionForeground }]}>Try again</Text>
             </NavyGradientPressable>
           </View>

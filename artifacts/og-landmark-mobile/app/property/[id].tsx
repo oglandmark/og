@@ -815,13 +815,13 @@ function PropertyDetailScreen() {
 
         {/* Back + Share + Save */}
         <View style={[styles.backRow, { top: topInset + 8 }]}>
-          <NavyGradientPressable onPress={() => router.back()} style={[styles.roundButton, glassControlStyle(colors, 'action')]} hitSlop={8}>
+          <NavyGradientPressable onPress={() => router.back()} style={[styles.roundButton, glassControlStyle(colors, 'utility')]} hitSlop={8}>
             <Feather name="arrow-left" size={20} color={colors.actionForeground} />
           </NavyGradientPressable>
           <View style={styles.topActions}>
             <NavyGradientPressable
               onPress={() => void shareProperty(property)}
-              style={[styles.roundButton, glassControlStyle(colors, 'action')]}
+              style={[styles.roundButton, glassControlStyle(colors, 'utility')]}
               hitSlop={10}
               accessibilityRole="button"
               accessibilityLabel={`Share ${property.title}`}
@@ -831,7 +831,7 @@ function PropertyDetailScreen() {
             </NavyGradientPressable>
             <Pressable
               onPress={() => toggleSaved(property.id)}
-              style={[styles.roundButton, glassControlStyle(colors, isSaved(property.id) ? 'gold' : 'action')]}
+              style={[styles.roundButton, glassControlStyle(colors, 'utility')]}
               hitSlop={10}
               accessibilityRole="button"
               accessibilityLabel={`${isSaved(property.id) ? 'Remove from' : 'Add to'} favorites: ${property.title}`}
@@ -952,7 +952,7 @@ function PropertyDetailScreen() {
         <View style={styles.actionRow}>
           <NavyGradientPressable
             onPress={openBooking}
-            style={({ pressed }) => [styles.cta, styles.primaryCta, { ...glassControlStyle(colors, 'action'), backgroundColor: colors.marketplaceBlue, opacity: pressed ? 0.85 : 1 }]}
+            style={({ pressed }) => [styles.cta, styles.primaryCta, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.85 : 1 }]}
           >
             <Feather name="calendar" size={16} color="#FFFDF7" />
             <Text style={[styles.ctaText, { color: '#FFFDF7' }]}>Schedule a Visit</Text>
@@ -1178,7 +1178,10 @@ function PropertyDetailScreen() {
             <Pressable onPress={() => Linking.openURL(waUrl)} style={[styles.callButton, { backgroundColor: colors.marketplaceWhatsAppSoft }]}>
               <WhatsAppIconOnly size={20} color={colors.marketplaceWhatsApp} />
             </Pressable>
-            <NavyGradientPressable onPress={() => Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`)} style={[styles.callButton, { backgroundColor: colors.marketplaceBlue }]}>
+            <NavyGradientPressable
+              onPress={() => Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`)}
+              style={[styles.callButton, glassControlStyle(colors, 'action')]}
+            >
               <Feather name="phone" size={17} color={colors.actionForeground} />
             </NavyGradientPressable>
           </View>
@@ -1211,7 +1214,7 @@ function PropertyDetailScreen() {
       {/* Schedule Visit — primary navy CTA */}
       <NavyGradientPressable
         onPress={openBooking}
-        style={({ pressed }) => [styles.fixedCallBtn, { backgroundColor: colors.marketplaceBlue, opacity: pressed ? 0.85 : 1 }]}
+        style={({ pressed }) => [styles.fixedCallBtn, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.85 : 1 }]}
         accessibilityRole="button" accessibilityLabel="Schedule a site visit"
       >
         <Feather name="calendar" size={17} color="#FFFDF7" />
@@ -1334,16 +1337,16 @@ function PropertyDetailMap({
             <Feather name="map-pin" size={13} color={colors.marketplaceNavy} />
             <Text style={[styles.detailMapActionText, { color: colors.marketplaceNavy }]}>Open in Maps</Text>
           </Pressable>
-          <Pressable
+          <NavyGradientPressable
             onPress={() => openDirections(latitude, longitude)}
             style={({ pressed }) => [
               styles.detailMapAction,
-              { backgroundColor: colors.marketplaceBlue, flex: 1, opacity: pressed ? 0.72 : 1 },
+              { ...glassControlStyle(colors, 'action'), flex: 1, opacity: pressed ? 0.72 : 1 },
             ]}
           >
             <Feather name="navigation" size={13} color={colors.marketplaceSurface} />
             <Text style={[styles.detailMapActionText, { color: colors.marketplaceSurface }]}>Get Directions</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       )}
     </View>

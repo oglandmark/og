@@ -394,7 +394,7 @@ export default function AdminProperties() {
               : 'No GPS coordinates — using address'}
           </Text>
           <View style={s.locActions}>
-            <NavyGradientPressable style={[s.locBtn, glassControlStyle(colors, 'gold')]} onPress={() => openInMaps(item)}>
+            <NavyGradientPressable style={[s.locBtn, glassControlStyle(colors, 'utility')]} onPress={() => openInMaps(item)}>
               <Feather name="map" size={13} color={colors.primaryActionForeground} />
               <Text style={[s.locBtnText, { color: colors.primaryActionForeground }]}>Open in Maps</Text>
             </NavyGradientPressable>
@@ -448,7 +448,7 @@ export default function AdminProperties() {
     <View style={[s.root, { backgroundColor: colors.background }]}>
       {/* Header */}
       <View style={[s.header, { backgroundColor: NAVY, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
-        <NavyGradientPressable onPress={() => router.back()} hitSlop={8} style={[s.headerBack, glassControlStyle(colors, 'action')]}>
+        <NavyGradientPressable onPress={() => router.back()} hitSlop={8} style={[s.headerBack, glassControlStyle(colors, 'utility')]}>
           <Feather name="arrow-left" size={20} color="#FFFDF7" />
         </NavyGradientPressable>
         <Text style={s.headerTitle}>Properties</Text>
@@ -688,7 +688,7 @@ export default function AdminProperties() {
                 </View>
                 {getPropertyCoordinates(reviewData.property) ? (
                   <NavyGradientPressable
-                    style={[s.locBtn, glassControlStyle(colors, 'gold'), { alignSelf: 'flex-start', marginTop: 12 }]}
+                    style={[s.locBtn, glassControlStyle(colors, 'utility'), { alignSelf: 'flex-start', marginTop: 12 }]}
                     onPress={() => openInMaps(reviewData.property)}
                   >
                     <Feather name="map" size={13} color={GOLD_TEXT} />

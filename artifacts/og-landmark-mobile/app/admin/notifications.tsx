@@ -86,7 +86,7 @@ export default function AdminNotifications() {
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <View style={[styles.header, { backgroundColor: NAVY, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
-        <NavyGradientPressable onPress={() => router.back()} hitSlop={8} style={glassControlStyle(colors, 'action')}><Feather name="arrow-left" size={20} color="#FFFDF7" /></NavyGradientPressable>
+        <NavyGradientPressable onPress={() => router.back()} hitSlop={8} style={glassControlStyle(colors, 'utility')}><Feather name="arrow-left" size={20} color="#FFFDF7" /></NavyGradientPressable>
         <View style={{ flex: 1, marginLeft: 14 }}>
           <Text style={styles.eyebrow}>ADMIN TOOLS</Text>
           <Text style={styles.headerTitle}>Notifications & Announcements</Text>
@@ -150,7 +150,7 @@ export default function AdminNotifications() {
         {loading ? <ActivityIndicator color={colors.action} /> : loadError ? (
           <View style={[styles.loadError, { borderColor: colors.border, backgroundColor: colors.card }]}>
             <Text style={[styles.empty, { color: colors.foreground }]}>{loadError}</Text>
-            <NavyGradientPressable onPress={load} style={[styles.retryButton, glassControlStyle(colors, 'gold')]}>
+            <NavyGradientPressable onPress={load} style={[styles.retryButton, glassControlStyle(colors, 'utility')]}>
               <Text style={[styles.primaryText, { color: colors.primaryActionForeground }]}>Retry</Text>
             </NavyGradientPressable>
           </View>

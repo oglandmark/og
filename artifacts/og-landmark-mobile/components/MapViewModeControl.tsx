@@ -71,7 +71,7 @@ export function MapViewModeControl({
               selected
                 ? isMapSearch
                   ? { backgroundColor: colors.marketplaceNavy ?? colors.primaryAction, borderColor: colors.marketplaceNavy ?? colors.primaryAction }
-                  : glassControlStyle(colors, 'gold')
+                  : glassControlStyle(colors, 'utility')
                 : isMapSearch
                   ? { backgroundColor: colors.marketplaceSurface ?? colors.glassCard, borderColor: 'transparent' }
                   : { backgroundColor: colors.actionGlassSoft, borderColor: 'transparent' },

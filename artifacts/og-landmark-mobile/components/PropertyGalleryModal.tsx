@@ -84,7 +84,7 @@ export function PropertyGalleryModal({
           </Text>
           <NavyGradientPressable
             onPress={onClose}
-            style={[styles.closeButton, glassControlStyle(colors, 'action')]}
+            style={[styles.closeButton, glassControlStyle(colors, 'utility')]}
             accessibilityLabel="Close full screen gallery"
             hitSlop={8}
           >
@@ -95,7 +95,7 @@ export function PropertyGalleryModal({
         {currentIndex > 0 && (
           <NavyGradientPressable
             onPress={() => moveTo(currentIndex - 1)}
-            style={[styles.arrowButton, styles.leftArrow, glassControlStyle(colors, 'action')]}
+            style={[styles.arrowButton, styles.leftArrow, glassControlStyle(colors, 'utility')]}
             accessibilityLabel="View previous property image"
             hitSlop={8}
           >
@@ -105,7 +105,7 @@ export function PropertyGalleryModal({
         {currentIndex < images.length - 1 && (
           <NavyGradientPressable
             onPress={() => moveTo(currentIndex + 1)}
-            style={[styles.arrowButton, styles.rightArrow, glassControlStyle(colors, 'action')]}
+            style={[styles.arrowButton, styles.rightArrow, glassControlStyle(colors, 'utility')]}
             accessibilityLabel="View next property image"
             hitSlop={8}
           >

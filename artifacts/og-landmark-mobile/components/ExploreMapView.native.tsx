@@ -13,6 +13,7 @@ import {
   normalizeMapAreaRange,
 } from '@/components/mapRadius';
 import { ExpoGoMapFallback, type ExpoGoMapPoint } from '@/components/ExpoGoMapFallback';
+import { DEFAULT_EXPLORE_MAP_CENTER } from '@/lib/exploreMapRegion';
 
 export interface MapBounds {
   north: number;
@@ -52,8 +53,6 @@ interface Props {
   onApplyArea?: (area: { lat: number; lng: number; radiusKm: number }) => void;
 }
 
-const OKARA_DISTRICT_CENTER = { latitude: 30.8105, longitude: 73.4597 };
-
 function formatPrice(price?: string | number): string {
   const n = typeof price === 'string'
     ? Number(price.replace(/[^0-9.]/g, ''))
@@ -77,8 +76,8 @@ export function ExploreMapView({
   initialRadiusKm,
   onApplyArea,
 }: Props) {
-  const initialLat = centerLat ?? userLat ?? OKARA_DISTRICT_CENTER.latitude;
-  const initialLng = centerLng ?? userLng ?? OKARA_DISTRICT_CENTER.longitude;
+  const initialLat = centerLat ?? userLat ?? DEFAULT_EXPLORE_MAP_CENTER.latitude;
+  const initialLng = centerLng ?? userLng ?? DEFAULT_EXPLORE_MAP_CENTER.longitude;
   const [areaRadiusKm, setAreaRadiusKm] = useState(() =>
     normalizeMapAreaRange(initialRadiusKm ?? (fullScreen ? MAP_AREA_MAX_KM : MAP_AREA_DEFAULT_KM)),
   );

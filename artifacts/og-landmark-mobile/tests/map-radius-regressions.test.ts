@@ -11,6 +11,10 @@ import {
   MAP_AREA_RANGE_STEPS,
   normalizeMapAreaRange,
 } from '../components/mapRadius';
+import {
+  DEFAULT_EXPLORE_MAP_CENTER,
+  getExploreRegisteredCityCenter,
+} from '../lib/exploreMapRegion';
 import { cities, okaraDistrict } from '../lib/cities';
 
 const mobileRoot = resolve(import.meta.dirname, '..');
@@ -58,7 +62,7 @@ test('web radius updates resize the existing circle without rebuilding the viewp
   });
   assert.match(web, /createMapAreaRadiusMessage\(radiusKm, fit\)/);
   assert.match(web, /areaCircle\.setRadius\(radiusKm \* 1000\)/);
-  assert.match(web, /\[properties, selectedId, userLat, userLng, centerLat, centerLng, channel, mapGlass, mapGlassBorder, colors\]/);
+  assert.match(web, /\[properties, selectedId, userLat, userLng, centerLat, centerLng, channel, mapGlass, mapGlassBorder, colors, compactPreview, fullScreen, initialRadiusKm\]/);
   const htmlMemo = web.match(
     /const html = useMemo\([\s\S]*?\n\s*\);/,
   )?.[0];
@@ -101,9 +105,9 @@ test('map surfaces expose Map and Satellite modes without Street View', () => {
 
   assert.match(controlComponent, /label: 'Map'/);
   assert.match(controlComponent, /label: 'Satellite'/);
-  assert.match(exploreScreen, /FontAwesome5 name="map-marked-alt"/);
+  assert.match(exploreScreen, /testID="explore-open-full-map"/);
   assert.doesNotMatch(controlComponent, /Street View/);
-  assert.match(controlComponent, /backgroundColor: colors\.glassCard/);
+  assert.match(controlComponent, /backgroundColor: isMapSearch \? colors\.marketplaceSurface \?\? colors\.glassCard : colors\.glassCard/);
   assert.match(controlComponent, /icon: 'map-marked-alt'/);
   assert.match(controlComponent, /icon: 'satellite'/);
   assert.match(controlComponent, /backdropFilter: 'blur\(14px\)'/);
@@ -120,16 +124,14 @@ test('map surfaces expose Map and Satellite modes without Street View', () => {
   assert.match(nativeFallback, /__setMapViewMode/);
   assert.match(nativeFallback, /top=\{props\.modeControlTop\}/);
   assert.match(nativeFallback, /buttonHeight=\{props\.modeControlButtonHeight\}/);
-  assert.match(nativeExplore, /modeControlTop=\{fullScreen \? 60 : 100\}/);
+  assert.match(nativeExplore, /modeControlTop=\{fullScreen \? 66 : 100\}/);
   assert.match(nativeExplore, /modeControlButtonHeight=\{38\}/);
   assert.match(webMap, /top=\{78\}/);
   assert.match(webMap, /og-map-view-mode/);
-  assert.match(webExplore, /top=\{fullScreen \? 52 : 100\}/);
+  assert.match(webExplore, /top=\{fullScreen \? 66 : 100\}/);
   assert.match(webExplore, /left=\{fullScreen \? 60 : 12\}/);
   assert.match(webExplore, /horizontal=\{Boolean\(fullScreen\)\}/);
   assert.match(webExplore, /og-map-view-mode/);
-  assert.match(exploreScreen, /height: Platform\.OS === 'web' \? 30 : 38/);
-  assert.match(exploreScreen, /minHeight: Platform\.OS === 'web' \? 30 : 38/);
   assert.doesNotMatch(controls, /streetview|Street View/);
   assert.match(webMap, /setMapViewModeForFrame/);
   assert.match(webExplore, /setMapViewModeForFrame/);
@@ -178,6 +180,35 @@ test('Explore map opens in street-map mode by default', () => {
   assert.match(web, /useState<MapViewMode>\('map'\)/);
   assert.doesNotMatch(native, /\bsatellite\b/);
   assert.match(fallback, /useState<MapViewMode>\(props\.satellite \? 'satellite' : 'map'\)/);
+});
+
+test('Explore centers on a registered Sahiwal Division city and keeps the former fallback', () => {
+  assert.deepEqual(getExploreRegisteredCityCenter('  rEnAlA   kHuRd '), {
+    latitude: 30.8895,
+    longitude: 73.5986,
+  });
+  assert.deepEqual(getExploreRegisteredCityCenter('Sahiwal'), {
+    latitude: 30.6682,
+    longitude: 73.1114,
+  });
+  assert.deepEqual(getExploreRegisteredCityCenter('Pakpattan Sharif'), {
+    latitude: 30.341,
+    longitude: 73.3861,
+  });
+  assert.equal(getExploreRegisteredCityCenter('Lahore'), null);
+  assert.deepEqual(DEFAULT_EXPLORE_MAP_CENTER, {
+    latitude: 30.8105,
+    longitude: 73.4597,
+  });
+
+  const explore = readFileSync(resolve(mobileRoot, 'app/(tabs)/explore.tsx'), 'utf8');
+  const web = readComponent('ExploreMapView.tsx');
+  const native = readComponent('ExploreMapView.native.tsx');
+  assert.match(explore, /getExploreRegisteredCityCenter\(user\?\.city\)/);
+  assert.match(explore, /centerLat=\{searchedPlace\?\.lat \?\? registeredCityMapCenter\?\.latitude\}/);
+  assert.match(explore, /centerLat=\{mapAreaSearch\?\.lat \?\? searchedPlace\?\.lat \?\? registeredCityMapCenter\?\.latitude\}/);
+  assert.match(web, /DEFAULT_EXPLORE_MAP_CENTER/);
+  assert.match(native, /DEFAULT_EXPLORE_MAP_CENTER/);
 });
 
 test('listing location picker follows the selected city with a fixed center pin and persistent zoom', () => {

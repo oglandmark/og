@@ -38,6 +38,7 @@ import { saveSearch, getSavedSearches } from '@/lib/savedSearchesStore';
 import { addRecentSearch, getRecentSearches, clearRecentSearches, removeRecentSearch } from '@/lib/recentSearchesStore';
 import { getVisitHistory, type VisitRecord } from '@/lib/visitHistoryStore';
 import { useAuth } from '@/context/AuthContext';
+import { getExploreRegisteredCityCenter } from '@/lib/exploreMapRegion';
 import { useDemoPropertyVisibility } from '@/context/DemoPropertyVisibilityContext';
 import { useTabBarScrollHandler } from '@/context/TabBarScrollContext';
 import { ExploreMapView, type MapBounds } from '@/components/ExploreMapView';
@@ -443,7 +444,8 @@ export default function ExploreScreen() {
   const tabBarHeight = useTabBarHeight();
   const router     = useRouter();
   const navigation = useNavigation();
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, user } = useAuth();
+  const registeredCityMapCenter = getExploreRegisteredCityCenter(user?.city);
   const tabBarScrollHandler = useTabBarScrollHandler();
 
   // Scroll-to-top when user taps the Explore tab icon while already on this screen
@@ -1335,8 +1337,8 @@ export default function ExploreScreen() {
                     count={filteredProperties.length}
                     colors={colors}
                     onSelect={(id) => router.push(`/property/${id}` as any)}
-                    centerLat={searchedPlace?.lat}
-                    centerLng={searchedPlace?.lng}
+                    centerLat={searchedPlace?.lat ?? registeredCityMapCenter?.latitude}
+                    centerLng={searchedPlace?.lng ?? registeredCityMapCenter?.longitude}
                   />
                   <View pointerEvents="none" style={[ex.mapCountPill, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }]}>
                     <Feather name="map-pin" size={11} color={colors.marketplaceNavy} />
@@ -1491,8 +1493,8 @@ export default function ExploreScreen() {
                 count={filteredProperties.length}
                 colors={colors}
                 onSelect={(id) => router.push(`/property/${id}` as any)}
-                centerLat={searchedPlace?.lat}
-                centerLng={searchedPlace?.lng}
+                centerLat={searchedPlace?.lat ?? registeredCityMapCenter?.latitude}
+                centerLng={searchedPlace?.lng ?? registeredCityMapCenter?.longitude}
               />
             )}
 
@@ -1635,8 +1637,8 @@ export default function ExploreScreen() {
                 closeMapScreen();
                 router.push(`/property/${id}` as any);
               }}
-              centerLat={mapAreaSearch?.lat ?? searchedPlace?.lat}
-              centerLng={mapAreaSearch?.lng ?? searchedPlace?.lng}
+              centerLat={mapAreaSearch?.lat ?? searchedPlace?.lat ?? registeredCityMapCenter?.latitude}
+              centerLng={mapAreaSearch?.lng ?? searchedPlace?.lng ?? registeredCityMapCenter?.longitude}
               onApplyArea={applyMapAreaSearch}
             />
 

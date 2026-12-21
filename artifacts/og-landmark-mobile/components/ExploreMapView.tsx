@@ -29,6 +29,7 @@ import {
 } from '@/components/MapViewModes';
 import { MapViewModeControl, type MapViewMode } from '@/components/MapViewModeControl';
 import brandColors from '@/constants/colors';
+import { DEFAULT_EXPLORE_MAP_CENTER } from '@/lib/exploreMapRegion';
 
 const MAPBOX_ACCESS_TOKEN = process.env.EXPO_PUBLIC_MAPBOX_ACCESS_TOKEN?.trim() ?? '';
 
@@ -70,8 +71,6 @@ interface Props {
   compactPreview?: boolean;
 }
 
-const OKARA_DISTRICT_CENTER = { latitude: 30.8105, longitude: 73.4597 };
-
 // ─── Price formatter (mirrors native) ────────────────────────────────────────
 function fmtPrice(price?: number): string {
   const n = Number(price ?? 0);
@@ -111,13 +110,12 @@ function buildExploreHtml(
   );
 
   const hasUser = userLat != null && userLng != null && isFinite(Number(userLat)) && isFinite(Number(userLng));
-
   const mapCenterLat = centerLat != null
     ? Number(centerLat)
-    : hasUser ? Number(userLat) : OKARA_DISTRICT_CENTER.latitude;
+    : hasUser ? Number(userLat) : DEFAULT_EXPLORE_MAP_CENTER.latitude;
   const mapCenterLng = centerLng != null
     ? Number(centerLng)
-    : hasUser ? Number(userLng) : OKARA_DISTRICT_CENTER.longitude;
+    : hasUser ? Number(userLng) : DEFAULT_EXPLORE_MAP_CENTER.longitude;
   const selectedRadiusKm = normalizeMapAreaRange(
     initialRadiusKm ?? (mapSearchStyle ? MAP_AREA_MAX_KM : MAP_AREA_DEFAULT_KM),
   );
@@ -429,8 +427,8 @@ export function ExploreMapView({
   );
   const [areaPropertyCount, setAreaPropertyCount] = useState(0);
   const [areaCenter, setAreaCenter] = useState(() => ({
-    latitude: centerLat ?? userLat ?? OKARA_DISTRICT_CENTER.latitude,
-    longitude: centerLng ?? userLng ?? OKARA_DISTRICT_CENTER.longitude,
+    latitude: centerLat ?? userLat ?? DEFAULT_EXPLORE_MAP_CENTER.latitude,
+    longitude: centerLng ?? userLng ?? DEFAULT_EXPLORE_MAP_CENTER.longitude,
   }));
   const [mapMode, setMapMode] = useState<MapViewMode>('map');
   const channel = useMemo(() => `og-explore-map-${Math.random().toString(36).slice(2)}`, []);

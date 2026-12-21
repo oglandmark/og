@@ -929,7 +929,7 @@ function DevProjectCard({ project, colors, onPress }: { project: DeveloperProjec
       <LinearGradient colors={['transparent', colors.marketplaceHeroBottom]} locations={[0.25, 1]} style={dpc.gradient} />
       <View style={dpc.badgeRow}>
         <View style={[dpc.statusBadge, { backgroundColor: project.paymentPlanAvailable ? colors.marketplaceGold : colors.marketplaceNavy }]}>
-          <Text style={[dpc.statusText, { color: project.paymentPlanAvailable ? colors.marketplaceGoldForeground : colors.marketplaceSurface }]}>
+          <Text numberOfLines={1} ellipsizeMode="tail" style={[dpc.statusText, { color: project.paymentPlanAvailable ? colors.marketplaceGoldForeground : colors.marketplaceSurface }]}>
             {project.paymentPlanAvailable ? 'Easy installments' : project.status}
           </Text>
         </View>
@@ -941,13 +941,13 @@ function DevProjectCard({ project, colors, onPress }: { project: DeveloperProjec
       </View>
       <View style={dpc.info}>
         <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`View ${project.name}`} style={dpc.infoText}>
-          <Text style={[dpc.name, { color: colors.marketplaceSurface }]} numberOfLines={1}>{project.name}</Text>
-          <Text style={[dpc.type, { color: colors.marketplaceSurface }]} numberOfLines={1}>{project.area ? `${project.area}, ` : ''}{project.city}</Text>
+          <Text style={[dpc.name, { color: colors.marketplaceSurface }]} numberOfLines={2} ellipsizeMode="tail">{project.name}</Text>
+          <Text style={[dpc.type, { color: colors.marketplaceSurface }]} numberOfLines={2} ellipsizeMode="tail">{project.area ? `${project.area}, ` : ''}{project.city}</Text>
         </Pressable>
         <View style={dpc.footer}>
           <View style={dpc.priceWrap}>
             <Text style={[dpc.priceLabel, { color: `${colors.marketplaceSurface}C9` }]}>Starting price</Text>
-            <Text style={[dpc.price, { color: colors.marketplaceGold }]}>{formatPrice(project.startingPrice, 'For Sale')}</Text>
+            <Text style={[dpc.price, { color: colors.marketplaceGold }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>{formatPrice(project.startingPrice, 'For Sale')}</Text>
           </View>
           <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`Explore ${project.name}`} style={[dpc.exploreButton, { backgroundColor: colors.marketplaceSurface }]}>
             <Text style={[dpc.exploreText, { color: colors.marketplaceNavy }]}>Explore</Text>
@@ -959,19 +959,19 @@ function DevProjectCard({ project, colors, onPress }: { project: DeveloperProjec
 }
 
 const dpc = StyleSheet.create({
-  card:             { width: 320, height: 224, borderRadius: 22, overflow: 'hidden', marginRight: 14, position: 'relative', shadowOpacity: 0.14, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 4 },
+  card:             { width: 320, height: 244, borderRadius: 22, overflow: 'hidden', marginRight: 14, position: 'relative', shadowOpacity: 0.14, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 4 },
   image:            { ...StyleSheet.absoluteFill },
   imagePlaceholder: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   gradient:         { ...StyleSheet.absoluteFill },
   badgeRow:         { position: 'absolute', top: 12, left: 12, right: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
-  statusBadge:      { borderRadius: 9, paddingHorizontal: 10, paddingVertical: 6 },
+  statusBadge:      { maxWidth: '56%', flexShrink: 1, borderRadius: 9, paddingHorizontal: 10, paddingVertical: 6 },
   statusText:       { fontFamily: 'Inter_700Bold', fontSize: 9 },
-  completionBadge:  { maxWidth: '55%', borderRadius: 9, paddingHorizontal: 10, paddingVertical: 6 },
+  completionBadge:  { maxWidth: '40%', flexShrink: 1, borderRadius: 9, paddingHorizontal: 10, paddingVertical: 6 },
   completionText:   { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
   info:             { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 14 },
   infoText:         { marginBottom: 9 },
-  name:             { fontFamily: 'Inter_700Bold', fontSize: 16, marginBottom: 2 },
-  type:             { fontFamily: 'Inter_400Regular', fontSize: 10, marginBottom: 9 },
+  name:             { fontFamily: 'Inter_700Bold', fontSize: 16, lineHeight: 19, marginBottom: 2 },
+  type:             { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14, marginBottom: 9 },
   footer:           { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12 },
   priceWrap:        { flex: 1 },
   priceLabel:       { fontFamily: 'Inter_500Medium', fontSize: 9, marginBottom: 2 },

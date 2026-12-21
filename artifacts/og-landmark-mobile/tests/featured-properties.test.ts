@@ -167,6 +167,19 @@ test('Home project and tool actions remain connected to real app features', () =
   assert.match(home, /<Feather name=\{tool\.icon\} size=\{22\} color=\{colors\.marketplaceSurface\} \/>/);
 });
 
+test('Home project cards give long titles, locations, and prices room to fit', () => {
+  const start = home.indexOf('function DevProjectCard');
+  const end = home.indexOf('// ─── Recommended For You', start);
+  const card = home.slice(start, end);
+  assert.ok(start >= 0 && end > start, 'developer project card should be present');
+  assert.match(card, /numberOfLines=\{2\} ellipsizeMode="tail">\{project\.name\}/);
+  assert.match(card, /numberOfLines=\{2\} ellipsizeMode="tail">\{project\.area[\s\S]*?project\.city\}/);
+  assert.match(card, /adjustsFontSizeToFit minimumFontScale=\{0\.8\}/);
+  assert.match(card, /card:\s*\{[^}]*height: 244/);
+  assert.match(card, /statusBadge:\s*\{[^}]*maxWidth: '56%', flexShrink: 1/);
+  assert.match(card, /completionBadge:\s*\{[^}]*maxWidth: '40%', flexShrink: 1/);
+});
+
 test('Home and Explore avoid duplicate loads and short public-feed polling', () => {
   assert.match(home, /const HOME_REFRESH_INTERVAL_MS = 60_000/);
   assert.match(explore, /const LIVE_REFRESH_INTERVAL_MS = 60_000/);

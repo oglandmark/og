@@ -29,6 +29,8 @@ test('login keeps the reference hero, remembered state, social buttons, and gues
   assert.match(login, /testID="login-forgot-password"/);
   assert.match(login, /providers=\{\['Google', 'Apple'\]\}/);
   assert.match(login, /authLoginSubmit/);
+  assert.match(login, /Haptics\.notificationAsync\(Haptics\.NotificationFeedbackType\.Success\);\s*router\.replace\('\/\(tabs\)'\);/);
+  assert.doesNotMatch(login, /router\.replace\('\/\(tabs\)\/profile'\)/);
   assert.match(login, /StatusBar style="light"/);
   assert.match(login, /testID="login-continue-as-guest"/);
   assert.match(login, /guestPressable: \{ minHeight: 26/);

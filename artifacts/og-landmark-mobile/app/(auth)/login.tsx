@@ -52,7 +52,7 @@ export default function LoginScreen() {
       return;
     }
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    router.replace('/(tabs)/profile');
+    router.replace('/(tabs)');
   };
 
   return (

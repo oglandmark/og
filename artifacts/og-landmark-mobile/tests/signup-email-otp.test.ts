@@ -13,7 +13,8 @@ test('signup OTP screen keeps six-digit autofill and existing verification navig
   assert.ok(signup.includes('textContentType="oneTimeCode"'));
   assert.ok(signup.includes("if (!/^\\d{6}$/.test(codeToVerify))"));
   assert.ok(signup.includes('verifySignupEmail(verificationEmail, codeToVerify)'));
-  assert.ok(signup.includes("router.replace('/(tabs)')"));
+  assert.equal((signup.match(/router\.replace\('\/\(tabs\)'\)/g) ?? []).length, 3);
+  assert.doesNotMatch(signup, /router\.replace\('\/\(tabs\)\/profile'\)/);
 });
 
 test('signup verifies automatically after six digits and prevents duplicate requests', () => {

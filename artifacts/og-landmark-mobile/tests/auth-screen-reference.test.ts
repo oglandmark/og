@@ -20,6 +20,7 @@ test('login keeps the reference hero, remembered state, social buttons, and gues
   assert.match(login, /brandTop=\{54\}/);
   assert.match(login, /buttonHeight=\{58\}/);
   assert.match(login, /placeholder="ahmed@email\.com"/);
+  assert.match(login, /placeholder="ahmed@email\.com"[\s\S]*placeholderTextColor=\{colors\.marketplaceMuted\}/);
   assert.match(login, /placeholder="••••••••••"/);
   assert.match(login, /socialSpacing: \{ marginTop: 12 \}/);
   assert.match(login, /marginTop: 6/);

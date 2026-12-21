@@ -104,7 +104,7 @@ export default function LoginScreen() {
               autoCapitalize="none"
               autoComplete="email"
               placeholder="ahmed@email.com"
-              placeholderTextColor={colors.marketplaceNavy}
+              placeholderTextColor={colors.marketplaceMuted}
               textAlign={rtl}
               style={[styles.input, { color: colors.foreground }]}
             />

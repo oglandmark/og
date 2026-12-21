@@ -140,3 +140,17 @@ mtime_ms = 1797787246673
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/4c9b2225-c609-45d3-ab25-5f5a74f8763e/ff99950d-c750-42e2-b6ef-35a83eb3da26"
 storage_version_token = "1797787366117119"
 content_type = "image/png"
+
+[[outputs]]
+id = "T_FkSe6ezFuk8u3W13K2W"
+uri = "file://generated-artifacts/onboarding-preview/login-email-placeholder.png"
+type = "image"
+title = "Login email placeholder, softened"
+description = "The example email is now muted while remaining readable."
+logical_id = "e7ef1003-fa3f-44dc-b8c4-7d7b7e533a1c"
+content_hash = "sha256:2947c05e59910470f7c61edba69f608f43754d73c510f337278c2ffb418ca2f4"
+size = 121583
+mtime_ms = 1797840654978
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/e7ef1003-fa3f-44dc-b8c4-7d7b7e533a1c/9cde9f73-6efc-456f-b218-06362699cc47"
+storage_version_token = "1797840672403880"
+content_type = "image/png"

@@ -117,8 +117,8 @@ function PropertyCardInner({
         end={{ x: 1, y: 1 }}
         style={StyleSheet.absoluteFill}
       />
-      <Feather name="star" size={8} color={colors.goldForeground} />
-      <Text style={[styles.featuredText, { color: colors.goldForeground }]}>FEATURED</Text>
+      <Feather name="star" size={8} color={colors.marketplaceGold} />
+      <Text style={[styles.featuredText, { color: colors.marketplaceGold }]}>FEATURED</Text>
     </NavyGradientSurface>
   ) : null;
 
@@ -158,7 +158,7 @@ function PropertyCardInner({
           { backgroundColor: colors.actionGlass, borderColor: colors.actionGlassBorder },
         ]}
       >
-        <Feather name="play" size={compactControls ? 9 : 10} color={colors.goldForeground} />
+        <Feather name="play" size={compactControls ? 9 : 10} color={colors.marketplaceGold} />
       </NavyGradientSurface>
       <Text style={[styles.videoTourText, compactControls && styles.compactVideoTourText, { color: colors.actionForeground }]}>
         {exploreCompact ? 'Video tour' : 'Video visit'}
@@ -345,7 +345,7 @@ function PropertyCardInner({
               <Feather
                 name="heart"
                 size={17}
-                color={saved ? colors.goldForeground : colors.splashGold}
+                color={saved ? colors.marketplaceGold : colors.splashGold}
               />
             </NavyGradientPressable>
           </View>

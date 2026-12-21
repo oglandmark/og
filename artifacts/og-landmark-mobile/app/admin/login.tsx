@@ -142,7 +142,7 @@ export default function AdminLoginScreen() {
                 disabled={loading}
               >
                 {loading
-                  ? <ActivityIndicator color={colors.goldForeground} />
+                  ? <ActivityIndicator color={colors.primaryActionForeground} />
                   : <><Text style={[s.btnText, { color: colors.primaryActionForeground }]}>Send OTP</Text><Feather name="arrow-right" size={18} color={colors.primaryActionForeground} /></>
                 }
               </NavyGradientPressable>
@@ -152,7 +152,7 @@ export default function AdminLoginScreen() {
               <Text style={s.title}>Enter OTP</Text>
               <Text style={s.hint}>
                 A 6-digit code was sent to{'\n'}
-                <Text style={{ color: colors.gold }}>{email}</Text>
+                <Text style={{ color: colors.action }}>{email}</Text>
               </Text>
 
               <Text style={s.label}>One-Time Password</Text>
@@ -178,7 +178,7 @@ export default function AdminLoginScreen() {
                 disabled={loading}
               >
                 {loading
-                  ? <ActivityIndicator color={colors.goldForeground} />
+                  ? <ActivityIndicator color={colors.primaryActionForeground} />
                   : <><Text style={[s.btnText, { color: colors.primaryActionForeground }]}>Verify &amp; Sign In</Text><Feather name="check" size={18} color={colors.primaryActionForeground} /></>
                 }
               </NavyGradientPressable>

@@ -157,10 +157,10 @@ function hasNavyBackground(source: string, styleExpression: string): boolean {
   return false;
 }
 
-test('mobile primary actions use navy with accessible creamy-white text', () => {
-  assert.equal(colors.light.primaryAction, '#001F3F');
-  assert.equal(colors.light.primaryActionForeground, '#FFFDF7');
-  assert.equal(colors.light.goldForeground, '#FFFDF7');
+test('mobile primary actions use Homepage blue with accessible white text', () => {
+  assert.equal(colors.light.primaryAction, '#0047AB');
+  assert.equal(colors.light.primaryActionForeground, '#FFFFFF');
+  assert.equal(colors.light.goldForeground, '#3B2A05');
   assert.ok(contrastRatio(colors.light.primaryActionForeground, colors.light.primaryAction) >= 4.5);
   assert.ok(contrastRatio(colors.light.actionForeground, colors.light.action) >= 4.5);
   assert.match(polishedUiSource, /glassControlStyle\(colors,\s*'gold'\)/);
@@ -168,10 +168,10 @@ test('mobile primary actions use navy with accessible creamy-white text', () => 
 });
 
 test('mobile pages and splash use distinct background colors', () => {
-  assert.equal(colors.light.background, '#F8F9FB');
-  assert.equal(colors.light.surfaceTint, '#F8F9FB');
-  assert.equal(colors.light.card, '#FFFDF7');
-  assert.equal(colors.light.secondary, '#FFFDF7');
+  assert.equal(colors.light.background, '#F3F5F9');
+  assert.equal(colors.light.surfaceTint, '#F3F5F9');
+  assert.equal(colors.light.card, '#FFFFFF');
+  assert.equal(colors.light.secondary, '#FFFFFF');
   assert.equal(colors.light.splashBackground, '#004D91');
   assert.equal(colors.light.splashGradientMid, '#013D7C');
   assert.equal(colors.light.splashGradientBottom, '#011748');
@@ -184,8 +184,19 @@ test('mobile pages and splash use distinct background colors', () => {
       colors.light.primaryActionForeground,
       colors.light.gold,
     ],
-    ['#001F3F', '#001F3F', '#001F3F', '#001F3F', '#FFFDF7', '#001F3F'],
+    ['#001F3F', '#0047AB', '#0047AB', '#0047AB', '#FFFFFF', '#F2B84B'],
   );
+});
+
+test('legacy mobile screens inherit accessible Homepage semantic colors', () => {
+  assert.equal(colors.light.background, colors.light.marketplaceCanvas);
+  assert.equal(colors.light.card, colors.light.marketplaceSurface);
+  assert.equal(colors.light.primary, colors.light.marketplaceBlue);
+  assert.equal(colors.light.action, colors.light.marketplaceBlue);
+  assert.equal(colors.light.gold, colors.light.marketplaceGold);
+  assert.equal(colors.light.border, colors.light.marketplaceBorder);
+  assert.equal(colors.light.selectionBackground, colors.light.marketplaceLightBlue);
+  assert.ok(contrastRatio(colors.light.mutedForeground, colors.light.secondary) >= 4.5);
 });
 
 test('property detail WhatsApp actions use scoped brand colors', () => {
@@ -392,21 +403,21 @@ test('all mobile UI files with Pressable actions use the shared glass helper', (
 });
 
 test('accent and status roles stay within the three-color palette', () => {
-  assert.equal(colors.light.action, '#001F3F');
-  assert.equal(colors.light.teal, '#001F3F');
-  assert.equal(colors.light.selectionBorder, '#001F3F');
+  assert.equal(colors.light.action, '#0047AB');
+  assert.equal(colors.light.teal, '#0047AB');
+  assert.equal(colors.light.selectionBorder, '#0047AB');
   assert.equal(colors.light.destructive, '#001F3F');
-  assert.equal(colors.light.success, '#001F3F');
-  assert.equal(colors.light.warning, '#001F3F');
-  assert.equal(colors.light.primaryAction, '#001F3F');
-  assert.equal(colors.light.primaryActionForeground, '#FFFDF7');
+  assert.equal(colors.light.success, '#0047AB');
+  assert.equal(colors.light.warning, '#3B2A05');
+  assert.equal(colors.light.primaryAction, '#0047AB');
+  assert.equal(colors.light.primaryActionForeground, '#FFFFFF');
   assert.match(tabLayoutSource, /tabBarActiveTintColor:\s*colors\.marketplaceBlue/);
   assert.match(tabLayoutSource, /tabBarInactiveTintColor:\s*colors\.marketplaceMuted/);
 });
 
-test('legacy gold aliases resolve to navy and creamy white', () => {
-  assert.equal(colors.light.gold, '#001F3F');
-  assert.equal(colors.light.goldForeground, '#FFFDF7');
+test('shared gold aliases use the Homepage gold and readable foreground', () => {
+  assert.equal(colors.light.gold, '#F2B84B');
+  assert.equal(colors.light.goldForeground, '#3B2A05');
   assert.equal(colors.light.splashGold, '#001F3F');
 });
 

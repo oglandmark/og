@@ -235,11 +235,11 @@ function AboutContent({ colors }: { colors: ReturnType<typeof useColors> }) {
           <View style={[styles.aboutMark, { backgroundColor: colors.accent }]}>
             <Feather name="home" size={23} color={colors.accentForeground} />
           </View>
-          <Text style={styles.aboutHeroTitle}>Property, with perspective.</Text>
-          <Text style={styles.aboutHeroBody}>A clearer way to discover, list, and move forward with property in Pakistan.</Text>
-          <View style={styles.aboutMeta}>
-            <Text style={styles.aboutMetaText}>OG LANDMARK</Text>
-            <Text style={styles.aboutMetaText}>REAL ESTATE IN PAKISTAN</Text>
+          <Text style={[styles.aboutHeroTitle, { color: colors.marketplaceSurface }]}>Property, with perspective.</Text>
+          <Text style={[styles.aboutHeroBody, { color: colors.marketplaceSurface, opacity: 0.82 }]}>A clearer way to discover, list, and move forward with property in Pakistan.</Text>
+          <View style={[styles.aboutMeta, { borderTopColor: colors.marketplaceDrawerHeroGlass }]}>
+            <Text style={[styles.aboutMetaText, { color: colors.marketplaceSurface, opacity: 0.72 }]}>OG LANDMARK</Text>
+            <Text style={[styles.aboutMetaText, { color: colors.marketplaceSurface, opacity: 0.72 }]}>REAL ESTATE IN PAKISTAN</Text>
           </View>
         </NavyGradientSurface>
       </AnimatedReveal>
@@ -305,8 +305,8 @@ function SecurityContent({ colors, router }: { colors: ReturnType<typeof useColo
             <Feather name="shield" size={24} color={colors.accentForeground} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.securityTitle}>Your account, protected</Text>
-            <Text style={styles.securityBody}>Practical controls and clear guidance for your OG Landmark account.</Text>
+            <Text style={[styles.securityTitle, { color: colors.marketplaceSurface }]}>Your account, protected</Text>
+            <Text style={[styles.securityBody, { color: colors.marketplaceSurface, opacity: 0.82 }]}>Practical controls and clear guidance for your OG Landmark account.</Text>
           </View>
         </NavyGradientSurface>
       </AnimatedReveal>
@@ -429,10 +429,10 @@ const styles = StyleSheet.create({
   headerMark: { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   aboutHero: { borderRadius: 22, padding: 20, marginBottom: 14 },
   aboutMark: { width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center', marginBottom: 17 },
-  aboutHeroTitle: { color: '#FFFDF7', fontFamily: 'Inter_700Bold', fontSize: 22, letterSpacing: -0.3 },
-  aboutHeroBody: { color: '#FFFDF7B8', fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 20, marginTop: 7, maxWidth: 300 },
-  aboutMeta: { flexDirection: 'row', gap: 18, marginTop: 24, paddingTop: 12, borderTopWidth: 1, borderTopColor: '#FFFDF728' },
-  aboutMetaText: { color: '#FFFDF7A8', fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.2 },
+  aboutHeroTitle: { fontFamily: 'Inter_700Bold', fontSize: 22, letterSpacing: -0.3 },
+  aboutHeroBody: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 20, marginTop: 7, maxWidth: 300 },
+  aboutMeta: { flexDirection: 'row', gap: 18, marginTop: 24, paddingTop: 12, borderTopWidth: 1 },
+  aboutMetaText: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.2 },
   card: { borderRadius: 18, padding: 16, marginBottom: 14 },
   cardHeader: { flexDirection: 'row', alignItems: 'center', gap: 11, marginBottom: 13 },
   cardIcon: { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
@@ -458,8 +458,8 @@ const styles = StyleSheet.create({
   disclaimerText: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 11, lineHeight: 17 },
   securityHero: { flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 20, padding: 17, marginBottom: 14 },
   securityIcon: { width: 48, height: 48, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
-  securityTitle: { color: '#FFFDF7', fontFamily: 'Inter_700Bold', fontSize: 17 },
-  securityBody: { color: '#FFFDF7B8', fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 17, marginTop: 4 },
+  securityTitle: { fontFamily: 'Inter_700Bold', fontSize: 17 },
+  securityBody: { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 17, marginTop: 4 },
   controlRows: { marginTop: 3 },
   controlRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, borderTopWidth: 1, paddingVertical: 11 },
   controlTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },

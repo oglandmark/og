@@ -83,7 +83,7 @@ test('Home defaults to Buy and exposes live listing modes', () => {
   assert.match(home, /useState<'Buy' \| 'Rent' \| 'Plots' \| 'Commercial'>\('Buy'\)/);
   assert.match(home, /testID=\{`home-mode-\$\{mode\.toLowerCase\(\)\}`\}/);
   assert.match(home, /const modeProps = useMemo\(\(\) => allProps\.filter/);
-  assert.equal(colors.light.selectionBackground, '#FFFDF7');
+  assert.equal(colors.light.selectionBackground, '#E9F0F9');
   assert.ok(contrastRatio(colors.light.selectionForeground, colors.light.selectionBackground) >= 4.5);
   assert.ok(contrastRatio(colors.light.mutedForeground, colors.light.secondary) >= 4.5);
 });

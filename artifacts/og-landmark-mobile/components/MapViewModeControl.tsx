@@ -83,13 +83,13 @@ export function MapViewModeControl({
                 name={option.icon}
                 size={14}
                 color={selected
-                  ? isMapSearch ? colors.marketplaceSurface ?? colors.goldForeground : colors.goldForeground
+                  ? isMapSearch ? colors.marketplaceSurface ?? colors.primaryActionForeground : colors.marketplaceGold
                   : isMapSearch ? colors.marketplaceMuted ?? colors.action : colors.action}
               />
               <Text style={[
                 styles.label,
                 { color: selected
-                  ? isMapSearch ? colors.marketplaceSurface ?? colors.goldForeground : colors.goldForeground
+                  ? isMapSearch ? colors.marketplaceSurface ?? colors.primaryActionForeground : colors.marketplaceGold
                   : isMapSearch ? colors.marketplaceMuted ?? colors.action : colors.action },
               ]}>
                 {option.label}

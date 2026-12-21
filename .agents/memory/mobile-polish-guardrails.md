@@ -3,7 +3,7 @@ name: Mobile polish guardrails
 description: Durable UI rules for extending the OG Landmark Expo app without changing its product identity or creating invalid web markup.
 ---
 
-Use shared semantic tokens and reusable controls for new mobile UI. Use #F8F9FB page canvases, creamy-white (#FFFDF7) cards, Navy Blue (#001F3F) accents, and a cream-backed navy app icon. Use the newly approved OG Landmark house-and-OG symbol and wordmark across the mobile app and website, with navy artwork on light surfaces and creamy-white artwork on dark/photo surfaces. Keep the former three-pillar mark out of the product. The Home header must show the full “OG LANDMARK” wordmark beside the mark; keep app icons symbol-only and use symbol-only marks in other compact headers unless requested otherwise. Interactive property cards must keep their image, favorite, share, and media controls outside the body detail press target; do not nest pressable controls inside another pressable.
+Use shared semantic tokens and reusable controls for mobile UI. Legacy mobile pages should use the Homepage palette: pale blue-gray (#F3F5F9) canvases, white cards, navy text, bright-blue actions and selections, and gold accents. Keep a cream-backed navy app icon. Use the approved OG Landmark house-and-OG symbol and wordmark across the mobile app and website, with navy artwork on light surfaces and creamy-white artwork on dark/photo surfaces. Keep the former three-pillar mark out of the product. The Home header must show the full “OG LANDMARK” wordmark beside the mark; keep app icons symbol-only and use symbol-only marks in other compact headers unless requested otherwise. Interactive property cards must keep their image, favorite, share, and media controls outside the body detail press target; do not nest pressable controls inside another pressable.
 
 For property-listing selection UI, use premium flat 2D Feather line icons rather than emoji glyphs, with navy treatments only.
 
@@ -39,11 +39,11 @@ The newly uploaded house-and-OG symbol and “OG LANDMARK” wordmark are the of
 
 **How to apply:** Keep both transparent contrast variants available, preserve the official wordmark in visible brand lockups, and leave unrelated page layouts unchanged.
 
-Mobile page canvases use #F8F9FB; the static startup splash uses the reference blue gradient across the full screen with a white logo. Keep the cream app-icon background and creamy-white cards unchanged.
+Mobile page canvases use #F3F5F9 with white cards, blue actions, and restrained gold accents; the static startup splash keeps the reference blue gradient and white logo. Keep the cream app-icon background unchanged.
 
-**Why:** The user asked for #F8F9FB on app pages, removed splash motion, then asked for the blue splash color to fill the screen.
+**Why:** On December 21, 2026, the user asked for all older mobile app pages, including Privacy Policy and similar screens, to match the Homepage theme.
 
-**How to apply:** Keep the startup splash static and use the sampled blue gradient edge to edge. Preserve other app logo animations, cards, and the app icon.
+**How to apply:** Use the Homepage semantic palette on legacy routes while keeping the startup splash static and edge-to-edge. Preserve other app logo animations and the app icon.
 
 **Why:** The user requested a looping animation on the OG-and-roof mark in the mobile app, starting ten seconds after each page opens.
 

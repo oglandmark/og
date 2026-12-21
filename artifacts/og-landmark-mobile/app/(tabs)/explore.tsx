@@ -1292,8 +1292,8 @@ export default function ExploreScreen() {
           <ScrollView horizontal showsHorizontalScrollIndicator={false} removeClippedSubviews contentContainerStyle={ex.chipRow}>
             {activeChips.map((chip) => (
               <NavyGradientPressable key={chip.key} onPress={() => removeChip(chip.key)} style={[ex.chip, glassControlStyle(colors, 'gold')]}>
-                <Text style={[ex.chipText, { color: colors.goldForeground }]}>{chip.label}</Text>
-                <Feather name="x" size={11} color={colors.goldForeground} />
+                <Text style={[ex.chipText, { color: colors.marketplaceGold }]}>{chip.label}</Text>
+                <Feather name="x" size={11} color={colors.marketplaceGold} />
               </NavyGradientPressable>
             ))}
             <Pressable onPress={resetAllFilters} style={[ex.clearAll, glassControlStyle(colors, 'secondary')]}>

@@ -18,46 +18,46 @@ const colors = {
     text: '#001F3F',
     tint: '#001F3F',
 
-    // Core surfaces
-    background: '#F8F9FB',
+    // Shared app surfaces now mirror the Homepage marketplace palette.
+    background: '#F3F5F9',
     foreground: '#001F3F',
 
     // Cards / elevated surfaces
-    card: '#FFFDF7',
+    card: '#FFFFFF',
     cardForeground: '#001F3F',
-    glassCard: '#FFFDF7F5',
-    glassBorder: '#001F3F33',
-    glassOverlay: '#FFFDF780',
-    mapGlass: 'rgba(255, 253, 247, 0.92)',
-    mapGlassBorder: 'rgba(0, 31, 63, 0.18)',
-    mapGlassPanel: 'rgba(255, 253, 247, 0.94)',
-    mapGlassPanelBorder: 'rgba(0, 31, 63, 0.20)',
+    glassCard: '#FFFFFFF5',
+    glassBorder: '#E5ECF4',
+    glassOverlay: '#FFFFFF80',
+    mapGlass: 'rgba(255, 255, 255, 0.92)',
+    mapGlassBorder: 'rgba(229, 236, 244, 0.9)',
+    mapGlassPanel: 'rgba(255, 255, 255, 0.96)',
+    mapGlassPanelBorder: 'rgba(229, 236, 244, 1)',
 
-    // Neutral page canvases, creamy-white cards, and navy UI.
-    primary: '#001F3F',
-    primaryForeground: '#FFFDF7',
+    // Blue is the shared action color, with navy reserved for brand depth.
+    primary: '#0047AB',
+    primaryForeground: '#FFFFFF',
 
-    action: '#001F3F',
-    actionDeep: '#001F3F',
-    actionSoft: '#001F3F',
-    actionForeground: '#FFFDF7',
-    actionPressed: '#001F3F',
-    primaryAction: '#001F3F',
-    primaryActionForeground: '#FFFDF7',
-    gold: '#001F3F',
-    goldForeground: '#FFFDF7',
-    goldGlass: '#001F3F',
-    goldGlassBorder: '#001F3F66',
-    teal: '#001F3F',
-    tealForeground: '#FFFDF7',
-    tealSoft: '#FFFDF7',
-    actionGlass: '#001F3FCC',
-    actionGlassStrong: '#001F3FE6',
+    action: '#0047AB',
+    actionDeep: '#00377F',
+    actionSoft: '#E9F0F9',
+    actionForeground: '#FFFFFF',
+    actionPressed: '#003881',
+    primaryAction: '#0047AB',
+    primaryActionForeground: '#FFFFFF',
+    gold: '#F2B84B',
+    goldForeground: '#3B2A05',
+    goldGlass: '#F2B84B22',
+    goldGlassBorder: '#F2B84B66',
+    teal: '#0047AB',
+    tealForeground: '#FFFFFF',
+    tealSoft: '#E9F0F9',
+    actionGlass: '#0047ABCC',
+    actionGlassStrong: '#0047ABF0',
     popupScrim: '#001F3FB8',
-    actionGlassSoft: '#001F3F18',
-    actionGlassBorder: '#001F3F66',
-    actionGlassHighlight: '#FFFDF73D',
-    actionGlow: '#001F3F',
+    actionGlassSoft: '#0047AB18',
+    actionGlassBorder: '#0047AB66',
+    actionGlassHighlight: '#FFFFFF3D',
+    actionGlow: '#E3EDFA',
     splashBackground: '#004D91',
     splashGradientTop: '#004D91',
     splashGradientMid: '#013D7C',
@@ -69,53 +69,52 @@ const colors = {
     splashGold: '#001F3F',
     splashWhite: '#FFFDF7',
     splashMuted: '#F7F2E5',
-    authFieldSurface: '#FFFDF7',
-    authBorder: '#001F3F66',
-    authMuted: '#001F3F',
+    authFieldSurface: '#F7F9FC',
+    authBorder: '#E5ECF4',
+    authMuted: '#65788F',
     authGoldText: '#001F3F',
     authGoldHighlight: '#001F3F',
     authGoldShadow: '#001F3F',
 
-    // Neutral and creamy-white surfaces retain hierarchy around the canvas.
-    surfaceRaised: '#FFFDF7',
-    surfaceTint: '#F8F9FB',
+    // Light neutral surfaces and blue accents keep content easy to scan.
+    surfaceRaised: '#FFFFFF',
+    surfaceTint: '#F3F5F9',
     surfaceDeep: '#001F3F',
     shadow: '#001F3F',
-    focusRing: '#001F3F',
+    focusRing: '#0047AB',
 
-    // Navy selection uses the creamy-white surface with navy outlines and text.
-    selectionBackground: '#FFFDF7',
-    selectionTint: '#FFFDF7',
-    selectionBorder: '#001F3F',
+    // Selected states use a pale blue surface with navy text and blue outlines.
+    selectionBackground: '#E9F0F9',
+    selectionTint: '#E9F0F9',
+    selectionBorder: '#0047AB',
     selectionForeground: '#001F3F',
 
     // Secondary / less-emphasis interactive surfaces
-    secondary: '#FFFDF7',
+    secondary: '#FFFFFF',
     secondaryForeground: '#001F3F',
 
-    // Muted elements keep their established cream surface.
-    muted: '#F7F2E5',
-    mutedForeground: '#001F3F',
+    // Muted elements use the cool blue-gray Homepage neutrals.
+    muted: '#E8EEF6',
+    mutedForeground: '#65788F',
 
-    // Accent highlights stay within the cream surfaces.
-    accent: '#FFFDF7',
-    accentForeground: '#001F3F',
+    // Accent highlights use pale blue and clear blue iconography.
+    accent: '#E9F0F9',
+    accentForeground: '#0047AB',
 
     // Statuses remain distinguishable by labels and icons, not extra hues.
     destructive: '#001F3F',
-    destructiveForeground: '#FFFDF7',
-    success: '#001F3F',
-    successForeground: '#FFFDF7',
-    warning: '#001F3F',
-    warningForeground: '#FFFDF7',
+    destructiveForeground: '#FFFFFF',
+    success: '#0047AB',
+    successForeground: '#FFFFFF',
+    warning: '#3B2A05',
+    warningForeground: '#F2B84B',
 
-    // Borders and input outlines use navy without adding new hues.
-    border: '#001F3F66',
-    input: '#001F3F',
+    // Borders and inputs use the Homepage's quiet blue-gray outline.
+    border: '#E5ECF4',
+    input: '#E5ECF4',
 
-    // The supplied marketplace screen references use a brighter blue and
-    // warm gold alongside OG Landmark navy. Keep these tokens scoped to the
-    // redesigned Home, Explore, listing, and authentication screens.
+    // Shared Homepage palette tokens for screens that need direct palette
+    // access, such as marketplace cards, maps, and promotional surfaces.
     marketplaceNavy: '#001F3F',
     marketplaceBlue: '#0047AB',
     marketplaceGold: '#F2B84B',

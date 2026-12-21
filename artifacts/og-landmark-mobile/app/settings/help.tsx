@@ -65,8 +65,8 @@ export default function HelpScreen() {
       icon: 'message-circle' as const,
       label: 'WhatsApp Support',
       sub: 'Chat with us · Usually responds in 1–2 hours',
-      color: '#001F3F',
-      bg: '#001F3F18',
+      color: colors.marketplaceBlue,
+      bg: colors.marketplaceLightBlue,
       onPress: () => Linking.openURL('https://wa.me/923272569000?text=Hi%2C%20I%20need%20help%20with%20OG%20Landmark.'),
     },
     {
@@ -81,8 +81,8 @@ export default function HelpScreen() {
       icon: 'mail' as const,
       label: 'Email Support',
       sub: 'support@oglandmark.com · Reply within 24hrs',
-      color: colors.action,
-      bg: colors.gold + '18',
+      color: colors.marketplaceGoldForeground,
+      bg: colors.marketplaceGold + '22',
       onPress: () => Linking.openURL('mailto:support@oglandmark.com?subject=Support%20Request&body=Hi%20OG%20Landmark%2C%0A%0A'),
     },
   ];
@@ -113,12 +113,12 @@ export default function HelpScreen() {
       {/* Hero */}
       <AnimatedReveal delay={50}>
         <NavyGradientSurface style={[styles.heroCard, { backgroundColor: colors.action }]}>
-          <View style={[styles.heroIcon, { backgroundColor: '#FFFDF722' }]}>
-            <Feather name="help-circle" size={26} color="#FFFDF7" />
+          <View style={[styles.heroIcon, { backgroundColor: `${colors.marketplaceSurface}22` }]}>
+            <Feather name="help-circle" size={26} color={colors.marketplaceSurface} />
           </View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.heroTitle}>{content?.heroTitle || "We're here to help"}</Text>
-            <Text style={styles.heroSub}>{content?.heroSubtitle || 'OG Landmark support team is available 6 days a week'}</Text>
+            <Text style={[styles.heroTitle, { color: colors.marketplaceSurface }]}>{content?.heroTitle || "We're here to help"}</Text>
+            <Text style={[styles.heroSub, { color: colors.marketplaceSurface, opacity: 0.82 }]}>{content?.heroSubtitle || 'OG Landmark support team is available 6 days a week'}</Text>
           </View>
         </NavyGradientSurface>
       </AnimatedReveal>
@@ -202,8 +202,8 @@ const styles = StyleSheet.create({
   title: { fontFamily: 'Inter_700Bold', fontSize: 22, letterSpacing: -0.3 },
   heroCard: { borderRadius: 20, padding: 18, flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 28 },
   heroIcon: { width: 52, height: 52, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
-  heroTitle: { fontFamily: 'Inter_700Bold', fontSize: 16, color: '#FFFDF7', marginBottom: 4 },
-  heroSub: { fontFamily: 'Inter_400Regular', fontSize: 12, color: '#FFFDF7CC', lineHeight: 18 },
+  heroTitle: { fontFamily: 'Inter_700Bold', fontSize: 16, marginBottom: 4 },
+  heroSub: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18 },
   sectionLabel: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5, marginBottom: 10 },
   contactList: { gap: 10, marginBottom: 28 },
   contactCard: { flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 18, padding: 16 },

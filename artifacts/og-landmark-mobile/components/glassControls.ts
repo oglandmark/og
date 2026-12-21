@@ -42,7 +42,7 @@ export type GlassControlTone =
   | 'marketplaceGold'
   | 'marketplaceSecondary';
 
-/** Shared translucent navy-glass surface for branded interactive controls. */
+/** Shared semantic control styles; the legacy `gold` tone is the blue primary action. */
 export function glassControlStyle(
   colors: GlassColors,
   tone: GlassControlTone = 'secondary',

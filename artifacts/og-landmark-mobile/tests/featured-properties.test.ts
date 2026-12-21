@@ -105,6 +105,17 @@ test('Home discovery uses the reference palette and raised controls without plac
   assert.doesNotMatch(home, /HOME_CATEGORY_ASSETS|shouldUseBundledHomeBanner/);
 });
 
+test('Home sections keep a consistent, spacious vertical rhythm', () => {
+  assert.match(home, /sectionHeader:\s*\{[^}]*paddingTop: 28, paddingBottom: 12/);
+  assert.match(home, /agentSectionRow:\s*\{[^}]*paddingTop: 28, paddingBottom: 12/);
+  assert.match(home, /toolsSectionRow:\s*\{[^}]*paddingTop: 28, paddingBottom: 12/);
+  assert.match(home, /hRow:\s*\{[^}]*paddingHorizontal: 18, paddingBottom: 8/);
+  assert.match(home, /latestGrid:\s*\{[^}]*paddingBottom: 8/);
+  assert.match(home, /agentTrack:\s*\{[^}]*paddingBottom: 8/);
+  assert.match(home, /recommendedList:\s*\{[^}]*paddingBottom: 8/);
+  assert.match(home, /homeCtaStack:\s*\{[^}]*marginTop: 28, gap: 16/);
+});
+
 test('Profile keeps the complete former Home menu available without leaking admin destinations', () => {
   const profile = readFileSync(new URL('../app/(tabs)/profile.tsx', import.meta.url), 'utf8');
   for (const name of ['Home', 'Add Property', 'Search Properties', 'Favorites', 'Saved Searches',

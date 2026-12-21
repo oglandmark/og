@@ -2252,24 +2252,24 @@ const s = StyleSheet.create({
   homeCategoryLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 13.5 },
 
   // Section headers
-  sectionHeader:    { paddingHorizontal: 18, paddingTop: 18, paddingBottom: 10, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  sectionHeader:    { paddingHorizontal: 18, paddingTop: 28, paddingBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   sectionHeaderContent: { flex: 1, minWidth: 0, paddingRight: 12, flexDirection: 'row', alignItems: 'center', gap: 9 },
   sectionAccent:    { width: 4, height: 19, borderRadius: 4, flexShrink: 0 },
   sectionTitle:     { fontFamily: 'Inter_700Bold', fontSize: 18, flexShrink: 1 },
   viewAllBtn:       { minHeight: 30, flexDirection: 'row', alignItems: 'center', gap: 4, paddingLeft: 8 },
   viewAllText:      { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  hRow:             { paddingHorizontal: 18, paddingBottom: 4 },
-  latestGrid:       { marginHorizontal: 18, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10, paddingBottom: 4 },
+  hRow:             { paddingHorizontal: 18, paddingBottom: 8 },
+  latestGrid:       { marginHorizontal: 18, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 10, paddingBottom: 8 },
   agentCarouselViewport: { width: '100%', overflow: 'hidden' },
-  agentTrack:       { flexDirection: 'row', paddingLeft: 18, paddingBottom: 4 },
+  agentTrack:       { flexDirection: 'row', paddingLeft: 18, paddingBottom: 8 },
 
   // Recommended property rows
-  recommendedList:  { marginHorizontal: 18, gap: 9, paddingBottom: 4 },
+  recommendedList:  { marginHorizontal: 18, gap: 9, paddingBottom: 8 },
   recommendedEmpty: { marginHorizontal: 18, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: 10 },
   recommendedEmptyText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19 },
 
   // Agents section header
-  agentSectionRow:  { paddingHorizontal: 18, paddingTop: 20, paddingBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  agentSectionRow:  { paddingHorizontal: 18, paddingTop: 28, paddingBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   agentHeading:     { flex: 1, minWidth: 0, paddingRight: 10 },
   agentTitleLine:   { flexDirection: 'row', alignItems: 'center', gap: 9 },
   agentTitle:       { fontFamily: 'Inter_700Bold', fontSize: 18, flexShrink: 1 },
@@ -2279,14 +2279,14 @@ const s = StyleSheet.create({
   seeAllText:       { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
 
   // Tools utility section
-  toolsSectionRow:  { paddingHorizontal: 18, paddingTop: 22, paddingBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  toolsGrid:        { marginHorizontal: 18, marginBottom: 4, flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  toolsSectionRow:  { paddingHorizontal: 18, paddingTop: 28, paddingBottom: 12, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  toolsGrid:        { marginHorizontal: 18, marginBottom: 8, flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   toolTile:         { width: '48%', minHeight: 150, borderRadius: 22, borderWidth: 1, padding: 15, gap: 9, shadowOpacity: 0.1, shadowRadius: 13, shadowOffset: { width: 0, height: 7 }, elevation: 3 },
   toolTileIcon:     { width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center', shadowOpacity: 0.12, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
   toolTileLabel:    { fontFamily: 'Inter_700Bold', fontSize: 14, lineHeight: 18 },
   toolTileSub:      { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 15 },
 
-  homeCtaStack:     { marginHorizontal: 18, marginTop: 18, gap: 14 },
+  homeCtaStack:     { marginHorizontal: 18, marginTop: 28, gap: 16 },
   homeValueCard:    { minHeight: 164, borderRadius: 22, borderWidth: 1, overflow: 'hidden', padding: 18, justifyContent: 'center', gap: 8, shadowOpacity: 0.16, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 4 },
   homeValueGlow:    { position: 'absolute', width: 150, height: 150, borderRadius: 75, top: -42, right: -28 },
   homeCtaTitle:     { fontFamily: 'Inter_700Bold', fontSize: 18, lineHeight: 23 },

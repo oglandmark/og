@@ -20,7 +20,8 @@ test('Explore type shortcuts filter live property types and More opens the exist
   assert.match(explore, /testID="explore-quick-video-tour"/);
   assert.match(explore, /testID="explore-quick-new-today"/);
   assert.match(explore, /sortBy: 'newest'/);
-  assert.match(explore, /testID="explore-menu"/);
+  assert.doesNotMatch(explore, /testID="explore-menu"/);
+  assert.doesNotMatch(explore, /<Feather name="menu"/);
   assert.match(explore, /testID="explore-save-search"/);
   assert.doesNotMatch(explore, /testID="explore-map-open"/);
 });

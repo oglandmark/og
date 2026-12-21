@@ -1122,15 +1122,6 @@ export default function ExploreScreen() {
             <Text style={[ex.exploreTitle, { color: colors.marketplaceNavy }]}>Explore</Text>
             <Text style={[ex.exploreSubtitle, { color: colors.marketplaceMuted }]}>Search live properties across Pakistan</Text>
           </View>
-          <Pressable
-            onPress={() => router.push('/(tabs)/profile' as any)}
-            style={({ pressed }) => [ex.headerMenu, glassControlStyle(colors, 'secondary'), { opacity: pressed ? 0.76 : 1 }]}
-            accessibilityRole="button"
-            accessibilityLabel="Open navigation options"
-            testID="explore-menu"
-          >
-            <Feather name="menu" size={18} color={colors.marketplaceNavy} />
-          </Pressable>
         </View>
         {/* Buy, rent, plot, and commercial filters */}
         <View style={[ex.purposeRow, { backgroundColor: 'transparent', borderColor: 'transparent' }]}>
@@ -2481,7 +2472,6 @@ const ex = StyleSheet.create({
   stickyHeader:    { borderBottomWidth: 0, paddingHorizontal: 10, paddingBottom: 3 },
   exploreHeading:  { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 7 },
   exploreHeadingCopy: { flex: 1 },
-  headerMenu:      { width: 34, height: 34, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   exploreTitle:    { fontFamily: 'Inter_700Bold', fontSize: 22, lineHeight: 26, letterSpacing: -0.3 },
   exploreSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 15, marginTop: 1 },
   mapScreen:       { flex: 1 },

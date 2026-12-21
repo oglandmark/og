@@ -1659,7 +1659,7 @@ export default function ExploreScreen() {
                 WebkitBackdropFilter: 'blur(14px)',
               } as any]}>
                 <View style={ex.mapSearchIconWrap}>
-                  <Feather name="search" size={17} color={colors.marketplaceMuted ?? colors.mutedForeground} />
+              <Feather name="search" size={17} color={colors.marketplaceNavy ?? colors.mutedForeground} />
                 </View>
                 <TextInput
                   value={query}
@@ -2412,7 +2412,7 @@ const ex = StyleSheet.create({
   exploreSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 15, marginTop: 1 },
   mapScreen:       { flex: 1 },
   mapScreenHeader:  { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 14, paddingBottom: 8, borderBottomWidth: StyleSheet.hairlineWidth },
-  mapScreenBack:   { width: 86, height: 36, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 1, borderRadius: 13, borderWidth: 1 },
+  mapScreenBack:   { width: 86, height: 36, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 1, borderRadius: 13, borderWidth: 1, shadowColor: '#001F3F', shadowOpacity: 0.1, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
   mapScreenBackText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   mapScreenHeading: { position: 'absolute', left: 100, right: 100, alignItems: 'center', justifyContent: 'center' },
   mapScreenTitle:   { fontFamily: 'Inter_700Bold', fontSize: 17, lineHeight: 21, letterSpacing: -0.35 },

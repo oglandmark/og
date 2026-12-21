@@ -35,6 +35,7 @@ type Props = {
   showZoomControls?: boolean;
   showAreaRadius?: boolean;
   darkPriceMarkers?: boolean;
+  mapSearchStyle?: boolean;
   zoomControlsBottomRight?: boolean;
   onSelect?: (id: string | number) => void;
   onPress?: (latitude: number, longitude: number) => void;
@@ -63,13 +64,15 @@ function buildMapHtml({
   satellite,
   showAreaRadius = true,
   darkPriceMarkers = false,
+  mapSearchStyle = false,
 }: Required<Pick<Props, 'latitude' | 'longitude'>> & Omit<Props, 'latitude' | 'longitude'>) {
   const palette = brandColors.light;
-  const mapAreaColor = palette.teal;
+  const mapAreaColor = mapSearchStyle ? palette.marketplaceBlue : palette.teal;
   const pointsJson = toSafeJson(points ?? []);
   const radius = Math.min(10, Math.max(0.4, Math.round(Number(radiusKm ?? 0) * 10) / 10));
   const mapboxToken = toSafeJson(MAPBOX_ACCESS_TOKEN);
-  const mapboxStyle = satellite ? 'satellite-streets-v12' : 'streets-v12';
+  const defaultMapStyle = mapSearchStyle ? 'light-v11' : 'streets-v12';
+  const mapboxStyle = satellite ? 'satellite-streets-v12' : defaultMapStyle;
 
   return `<!doctype html>
 <html>
@@ -78,7 +81,7 @@ function buildMapHtml({
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
     * { box-sizing: border-box; }
-    html, body, #map { width: 100%; height: 100%; margin: 0; background: #FFFDF7; overflow: hidden; }
+    html, body, #map { width: 100%; height: 100%; margin: 0; background: ${mapSearchStyle ? palette.marketplaceCanvas : '#FFFDF7'}; overflow: hidden; }
     .leaflet-container { touch-action: none; }
     .leaflet-control-attribution { font-size: 8px; opacity: .72; }
     .pin, .user-pin {
@@ -109,6 +112,15 @@ function buildMapHtml({
       border-left: 5.5px solid transparent; border-right: 5.5px solid transparent;
        border-top: 6px solid ${darkPriceMarkers ? palette.marketplaceNavy : '#FFFDF7'};
     }
+    .price-pill-search-navy { color: ${palette.marketplaceSurface}; background: ${palette.marketplaceNavy}; border-color: ${palette.marketplaceNavy}; }
+    .price-pill-search-gold { color: ${palette.marketplaceGoldForeground}; background: ${palette.marketplaceGold}; border-color: ${palette.marketplaceGold}; }
+    .price-pill-search-light { color: ${palette.marketplaceNavy}; background: ${palette.marketplaceSurface}; border-color: ${palette.marketplaceBlue}; }
+    .price-pill-search-navy .price-pill-tip { border-top-color: ${palette.marketplaceNavy}; }
+    .price-pill-search-navy .price-pill-tip::after { border-top-color: ${palette.marketplaceNavy}; }
+    .price-pill-search-gold .price-pill-tip { border-top-color: ${palette.marketplaceGold}; }
+    .price-pill-search-gold .price-pill-tip::after { border-top-color: ${palette.marketplaceGold}; }
+    .price-pill-search-light .price-pill-tip { border-top-color: ${palette.marketplaceBlue}; }
+    .price-pill-search-light .price-pill-tip::after { border-top-color: ${palette.marketplaceSurface}; }
   </style>
 </head>
 <body>
@@ -118,8 +130,9 @@ function buildMapHtml({
     (function () {
        var points = ${pointsJson};
        var mapboxToken = ${mapboxToken};
-        var currentMapMode = '${satellite ? 'satellite' : 'map'}';
-        var mapboxStyle = '${mapboxStyle}';
+       var currentMapMode = '${satellite ? 'satellite' : 'map'}';
+       var defaultMapStyle = '${defaultMapStyle}';
+       var mapboxStyle = '${mapboxStyle}';
       var interactive = ${Boolean(interactive)};
       var map = L.map('map', {
         zoomControl: false,
@@ -150,12 +163,15 @@ function buildMapHtml({
           return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[c];
         });
       }
-      function pointIcon(point) {
+      function pointIcon(point, index) {
         var priceWidth = point.label
           ? Math.max(70, Math.min(190, String(point.label).length * 7 + 20))
           : 28;
+        var searchToneClass = ${mapSearchStyle} && point.label
+          ? ' price-pill-search-' + ['navy', 'gold', 'light'][index % 3]
+          : '';
         var html = point.label
-          ? '<div class="price-pill">' + escapeHtml(point.label) + '<span class="price-pill-tip"></span></div>'
+          ? '<div class="price-pill' + searchToneClass + '">' + escapeHtml(point.label) + '<span class="price-pill-tip"></span></div>'
           : '<div class="pin"></div>';
         return L.divIcon({
            html: html, className: '',
@@ -167,10 +183,10 @@ function buildMapHtml({
       var areaCircle = null;
       function renderPoints(nextPoints) {
         markerLayer.clearLayers();
-        (nextPoints || []).forEach(function (point) {
+        (nextPoints || []).forEach(function (point, index) {
           if (point.latitude == null || point.longitude == null) return;
           var marker = L.marker([point.latitude, point.longitude], {
-            icon: pointIcon(point), draggable: interactive && !point.label
+            icon: pointIcon(point, index), draggable: interactive && !point.label
           }).addTo(markerLayer);
           if (point.id != null) marker.on('click', function () { send('select', { id: point.id }); });
           if (interactive) marker.on('dragend', function (event) {
@@ -185,8 +201,8 @@ function buildMapHtml({
         var nextRadius = nextRadiusKmSafe * 1000;
         if (!areaCircle) {
           areaCircle = L.circle([nextLatitude, nextLongitude], {
-            radius: nextRadius, color: '${mapAreaColor}', weight: 2, opacity: .82,
-            dashArray: '6 8', fillColor: '${mapAreaColor}', fillOpacity: .10,
+            radius: nextRadius, color: '${mapAreaColor}', weight: 2, opacity: .9,
+            dashArray: '6 8', fillColor: '${mapAreaColor}', fillOpacity: ${mapSearchStyle ? 0.14 : 0.10},
             interactive: false
           }).addTo(map);
         } else {
@@ -338,6 +354,7 @@ export function ExpoGoMapFallback(props: Props) {
        satellite: props.satellite,
        showAreaRadius: props.showAreaRadius,
        darkPriceMarkers: props.darkPriceMarkers,
+        mapSearchStyle: props.mapSearchStyle,
     });
   }
 
@@ -442,7 +459,10 @@ export function ExpoGoMapFallback(props: Props) {
          ref={webViewRef}
         originWhitelist={['*']}
          source={{ html: initialHtmlRef.current }}
-        style={styles.webview}
+         style={[
+           styles.webview,
+           props.mapSearchStyle && { backgroundColor: colors.marketplaceCanvas },
+         ]}
         javaScriptEnabled
         domStorageEnabled
          // Leaflet owns all pan and pinch gestures. Prevent the native
@@ -455,7 +475,12 @@ export function ExpoGoMapFallback(props: Props) {
          cacheEnabled
         onMessage={onMessage}
         startInLoadingState
-        renderLoading={() => <View style={styles.loading} />}
+         renderLoading={() => (
+           <View style={[
+             styles.loading,
+             props.mapSearchStyle && { backgroundColor: colors.marketplaceCanvas },
+           ]} />
+         )}
       />
        {props.showModeControl !== false && <MapViewModeControl
         mode={mapMode}
@@ -483,18 +508,34 @@ export function ExpoGoMapFallback(props: Props) {
          <Pressable
            accessibilityRole="button"
            accessibilityLabel="Zoom in map"
-             style={[styles.zoomButton, glassControlStyle(colors, 'secondary')]}
+              style={[
+                styles.zoomButton,
+                glassControlStyle(colors, 'secondary'),
+                props.mapSearchStyle && styles.mapSearchZoomButton,
+                props.mapSearchStyle && {
+                  backgroundColor: colors.marketplaceSurface,
+                  borderColor: colors.marketplaceBorder,
+                },
+              ]}
            onPress={() => zoomBy(1)}
          >
-            <Feather name="plus" size={20} color={colors.foreground} />
+             <Feather name="plus" size={20} color={props.mapSearchStyle ? colors.marketplaceNavy : colors.foreground} />
          </Pressable>
          <Pressable
            accessibilityRole="button"
            accessibilityLabel="Zoom out map"
-             style={[styles.zoomButton, glassControlStyle(colors, 'secondary')]}
+              style={[
+                styles.zoomButton,
+                glassControlStyle(colors, 'secondary'),
+                props.mapSearchStyle && styles.mapSearchZoomButton,
+                props.mapSearchStyle && {
+                  backgroundColor: colors.marketplaceSurface,
+                  borderColor: colors.marketplaceBorder,
+                },
+              ]}
            onPress={() => zoomBy(-1)}
          >
-            <Feather name="minus" size={20} color={colors.foreground} />
+             <Feather name="minus" size={20} color={props.mapSearchStyle ? colors.marketplaceNavy : colors.foreground} />
          </Pressable>
          </View>
        )}
@@ -525,4 +566,5 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     elevation: 4,
   },
+  mapSearchZoomButton: { width: 40, height: 40, borderRadius: 14 },
 });

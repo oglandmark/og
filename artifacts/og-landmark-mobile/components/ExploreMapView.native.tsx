@@ -8,6 +8,7 @@ import brandColors from '@/constants/colors';
 import {
   countPointsWithinRadius,
   MAP_AREA_DEFAULT_KM,
+  MAP_AREA_MAX_KM,
   mapAreaZoomForRadius,
   normalizeMapAreaRange,
 } from '@/components/mapRadius';
@@ -79,10 +80,10 @@ export function ExploreMapView({
   const initialLat = centerLat ?? userLat ?? OKARA_DISTRICT_CENTER.latitude;
   const initialLng = centerLng ?? userLng ?? OKARA_DISTRICT_CENTER.longitude;
   const [areaRadiusKm, setAreaRadiusKm] = useState(() =>
-    normalizeMapAreaRange(initialRadiusKm ?? MAP_AREA_DEFAULT_KM),
+    normalizeMapAreaRange(initialRadiusKm ?? (fullScreen ? MAP_AREA_MAX_KM : MAP_AREA_DEFAULT_KM)),
   );
   const [committedZoom, setCommittedZoom] = useState(() =>
-    mapAreaZoomForRadius(initialRadiusKm ?? MAP_AREA_DEFAULT_KM),
+    mapAreaZoomForRadius(initialRadiusKm ?? (fullScreen ? MAP_AREA_MAX_KM : MAP_AREA_DEFAULT_KM)),
   );
   const [areaCenter, setAreaCenter] = useState({ latitude: initialLat, longitude: initialLng });
 
@@ -135,6 +136,7 @@ export function ExploreMapView({
         zoom={committedZoom}
         points={points}
          darkPriceMarkers={compactPreview}
+        mapSearchStyle={Boolean(fullScreen)}
         radiusKm={areaRadiusKm}
         interactive
         showAreaRadius={!compactPreview}

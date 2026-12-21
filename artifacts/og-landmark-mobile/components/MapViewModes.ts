@@ -23,7 +23,7 @@ export function setMapViewModeForFrame(
 export const MAP_VIEW_MODE_SWITCH_SCRIPT = `
   window.__setMapViewMode = function(mode) {
     if (mode !== 'map' && mode !== 'satellite') return;
-    var style = mode === 'satellite' ? 'satellite-streets-v12' : 'streets-v12';
+    var style = mode === 'satellite' ? 'satellite-streets-v12' : (defaultMapStyle || 'streets-v12');
     mapboxTiles.setUrl(
       'https://api.mapbox.com/styles/v1/mapbox/' + style +
       '/tiles/256/{z}/{x}/{y}@2x?access_token=' + encodeURIComponent(mapboxToken)

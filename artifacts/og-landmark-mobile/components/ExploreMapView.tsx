@@ -17,7 +17,9 @@ import { MapAreaRange } from '@/components/MapAreaRange';
 import {
   createMapAreaRadiusMessage,
   MAP_AREA_DEFAULT_KM,
+  MAP_AREA_MAX_KM,
   MAP_AREA_COLOR,
+  mapAreaZoomForRadius,
   mapAreaRadiusMeters,
   normalizeMapAreaRange,
 } from '@/components/mapRadius';
@@ -101,6 +103,8 @@ function buildExploreHtml(
   mapGlassBorder = 'rgba(0, 31, 63, 0.88)',
   palette = brandColors.light,
   compactPreview = false,
+  mapSearchStyle = false,
+  initialRadiusKm?: number,
 ) {
   const validProps = properties.filter(
     (p) => p.lat && p.lng && isFinite(p.lat!) && isFinite(p.lng!)
@@ -114,7 +118,13 @@ function buildExploreHtml(
   const mapCenterLng = centerLng != null
     ? Number(centerLng)
     : hasUser ? Number(userLng) : OKARA_DISTRICT_CENTER.longitude;
-  const zoom = hasUser ? 13 : 10;
+  const selectedRadiusKm = normalizeMapAreaRange(
+    initialRadiusKm ?? (mapSearchStyle ? MAP_AREA_MAX_KM : MAP_AREA_DEFAULT_KM),
+  );
+  const mapAreaColor = mapSearchStyle ? palette.marketplaceBlue : MAP_AREA_COLOR;
+  const zoom = mapSearchStyle
+    ? mapAreaZoomForRadius(selectedRadiusKm)
+    : hasUser ? 13 : 10;
   const areaPoints = JSON.stringify(validProps.map((property) => ({
     latitude: property.lat,
     longitude: property.lng,
@@ -123,9 +133,10 @@ function buildExploreHtml(
   const selectedKey = selectedId != null ? String(selectedId) : '';
 
   const markersJs = validProps
-    .map((p) => {
+    .map((p, index) => {
       const label = fmtPrice(p.price);
       const selected = String(p.id) === selectedKey;
+      const markerTone = ['navy', 'gold', 'light'][index % 3];
       const areaText = `${p.area ?? ''}${p.areaUnit ? ' ' + p.areaUnit : ''}`.trim();
       const location = p.address || p.city || '';
       const title = p.title || p.type || 'Property';
@@ -146,7 +157,7 @@ function buildExploreHtml(
       return `
   (function() {
     var icon = L.divIcon({
-      html: '<div class="og-pin${selected ? ' og-pin-sel' : ''}">${compactPreview ? '' : 'PKR '}${esc(label)}<span class="og-pin-tip"></span></div>',
+       html: '<div class="og-pin${mapSearchStyle ? ' og-pin-map-' + markerTone : ''}${selected ? ' og-pin-sel' : ''}">${compactPreview || mapSearchStyle ? '' : 'PKR '}${esc(label)}<span class="og-pin-tip"></span></div>',
       iconSize: [${markerWidth}, 32], iconAnchor: [${markerWidth / 2}, 32], className: ''
     });
     var m = L.marker([${p.lat}, ${p.lng}], {icon: icon, zIndexOffset: ${selected ? 1000 : 0}});
@@ -180,31 +191,40 @@ function buildExploreHtml(
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
   <style>
     *{margin:0;padding:0;box-sizing:border-box;}
-    html,body{width:100%;height:100%;background:#FFFDF7;}
-    #map{width:100%;height:100%;position:absolute;top:0;left:0;background:#FFFDF7;}
-    .leaflet-container{background:#FFFDF7;font-family:Inter,system-ui,sans-serif;}
+    html,body{width:100%;height:100%;background:${mapSearchStyle ? palette.marketplaceCanvas : '#FFFDF7'};}
+    #map{width:100%;height:100%;position:absolute;top:0;left:0;background:${mapSearchStyle ? palette.marketplaceCanvas : '#FFFDF7'};}
+    .leaflet-container{background:${mapSearchStyle ? palette.marketplaceCanvas : '#FFFDF7'};font-family:Inter,system-ui,sans-serif;}
     .og-pin{
       position:absolute;left:50%;bottom:7px;transform:translateX(-50%);
-       background:${compactPreview ? palette.marketplaceNavy : '#FFFDF7'};color:${compactPreview ? palette.marketplaceSurface : '#001F3F'};font-size:11px;font-weight:700;
+       background:${compactPreview || mapSearchStyle ? palette.marketplaceNavy : '#FFFDF7'};color:${compactPreview || mapSearchStyle ? palette.marketplaceSurface : '#001F3F'};font-size:11px;font-weight:700;
       padding:4px 8px;border-radius:10px;white-space:nowrap;
-       box-shadow:0 2px 6px rgba(0, 31, 63, 0.4);border:1.5px solid ${compactPreview ? palette.marketplaceGold : palette.gold};cursor:pointer;
+       box-shadow:0 2px 6px rgba(0, 31, 63, 0.4);border:1.5px solid ${compactPreview || mapSearchStyle ? palette.marketplaceGold : palette.gold};cursor:pointer;
     }
     .og-pin-tip{
       position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);
       width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;
-       border-top:8px solid ${compactPreview ? palette.marketplaceGold : palette.gold};
+        border-top:8px solid ${compactPreview || mapSearchStyle ? palette.marketplaceGold : palette.gold};
     }
     .og-pin-tip:after{
       content:'';position:absolute;left:-5.5px;top:-8px;width:0;height:0;
       border-left:5.5px solid transparent;border-right:5.5px solid transparent;
-       border-top:6px solid ${compactPreview ? palette.marketplaceNavy : '#FFFDF7'};
-    }
+        border-top:6px solid ${compactPreview || mapSearchStyle ? palette.marketplaceNavy : '#FFFDF7'};
+     }
+     .og-pin-map-navy{background:${palette.marketplaceNavy};color:${palette.marketplaceSurface};border-color:${palette.marketplaceNavy};}
+     .og-pin-map-gold{background:${palette.marketplaceGold};color:${palette.marketplaceGoldForeground};border-color:${palette.marketplaceGold};}
+     .og-pin-map-light{background:${palette.marketplaceSurface};color:${palette.marketplaceNavy};border-color:${palette.marketplaceBlue};}
+     .og-pin-map-navy .og-pin-tip{border-top-color:${palette.marketplaceNavy};}
+     .og-pin-map-navy .og-pin-tip:after{border-top-color:${palette.marketplaceNavy};}
+     .og-pin-map-gold .og-pin-tip{border-top-color:${palette.marketplaceGold};}
+     .og-pin-map-gold .og-pin-tip:after{border-top-color:${palette.marketplaceGold};}
+     .og-pin-map-light .og-pin-tip{border-top-color:${palette.marketplaceBlue};}
+     .og-pin-map-light .og-pin-tip:after{border-top-color:${palette.marketplaceSurface};}
     .og-pin-sel{
-       background:${compactPreview ? palette.marketplaceGold : palette.gold};color:${compactPreview ? palette.marketplaceGoldForeground : palette.goldForeground};border-color:${compactPreview ? palette.marketplaceGold : palette.goldGlassBorder};
-       box-shadow:0 3px 10px ${compactPreview ? palette.marketplaceGold : palette.gold}80;
+        background:${compactPreview || mapSearchStyle ? palette.marketplaceGold : palette.gold};color:${compactPreview || mapSearchStyle ? palette.marketplaceGoldForeground : palette.goldForeground};border-color:${compactPreview || mapSearchStyle ? palette.marketplaceGold : palette.goldGlassBorder};
+        box-shadow:0 3px 10px ${compactPreview || mapSearchStyle ? palette.marketplaceGold : palette.gold}80;
     }
-    .og-pin-sel .og-pin-tip{border-top-color:${palette.goldGlassBorder};}
-    .og-pin-sel .og-pin-tip:after{border-top-color:${palette.gold};}
+     .og-pin-sel .og-pin-tip{border-top-color:${compactPreview || mapSearchStyle ? palette.marketplaceGold : palette.goldGlassBorder};}
+     .og-pin-sel .og-pin-tip:after{border-top-color:${compactPreview || mapSearchStyle ? palette.marketplaceGold : palette.gold};}
     .og-user{
       width:18px;height:18px;border-radius:9px;background:rgba(0, 31, 63, 0.3);
       display:flex;align-items:center;justify-content:center;
@@ -214,7 +234,7 @@ function buildExploreHtml(
     }
     .og-cluster{
       width:42px;height:42px;border-radius:21px;display:flex;align-items:center;justify-content:center;
-      background:${palette.gold};color:${palette.goldForeground};border:3px solid ${palette.goldGlassBorder};
+       background:${mapSearchStyle ? palette.marketplaceNavy : palette.gold};color:${mapSearchStyle ? palette.marketplaceSurface : palette.goldForeground};border:3px solid ${mapSearchStyle ? palette.marketplaceBlue : palette.goldGlassBorder};
       font-size:12px;font-weight:900;box-shadow:0 7px 18px rgba(0, 31, 63, 0.45);
     }
     .og-popup .leaflet-popup-content-wrapper{
@@ -242,6 +262,11 @@ function buildExploreHtml(
        .leaflet-bar{background:${mapGlass}!important;border:1px solid ${mapGlassBorder}!important;border-radius:12px!important;overflow:hidden;box-shadow:0 8px 20px rgba(0, 31, 63, 0.2)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);}
        .leaflet-bar a{width:30px;height:30px;line-height:30px;background:transparent;color:#001F3F;border-bottom-color:${mapGlassBorder};}
        .leaflet-bar a:hover{background:rgba(255, 253, 247, 0.32);}
+        ${mapSearchStyle ? `
+          .leaflet-control-zoom.leaflet-bar{background:transparent!important;border:0!important;border-radius:0!important;overflow:visible!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;}
+          .leaflet-control-zoom a{width:40px!important;height:40px!important;line-height:38px!important;margin-bottom:7px;border:1px solid ${palette.marketplaceBorder}!important;border-radius:14px!important;background:${palette.marketplaceSurface}!important;color:${palette.marketplaceNavy}!important;box-shadow:0 5px 14px rgba(0,31,63,.15);}
+          .leaflet-control-zoom a:last-child{border-bottom:1px solid ${palette.marketplaceBorder}!important;}
+        ` : ''}
   </style>
 </head>
 <body>
@@ -264,8 +289,9 @@ function buildExploreHtml(
   }).setView([${mapCenterLat},${mapCenterLng}],${zoom});
    var mapboxToken = ${JSON.stringify(MAPBOX_ACCESS_TOKEN)};
    var currentMapMode = 'map';
+    var defaultMapStyle = '${mapSearchStyle ? 'light-v11' : 'streets-v12'}';
    var mapboxTiles = L.tileLayer(
-     'https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/256/{z}/{x}/{y}@2x?access_token=' + encodeURIComponent(mapboxToken),
+      'https://api.mapbox.com/styles/v1/mapbox/' + defaultMapStyle + '/tiles/256/{z}/{x}/{y}@2x?access_token=' + encodeURIComponent(mapboxToken),
      {
        maxZoom: 22, maxNativeZoom: 22, keepBuffer: 3,
        updateWhenIdle: false, updateWhenZooming: true,
@@ -274,7 +300,7 @@ function buildExploreHtml(
    );
    mapboxTiles.addTo(map);
    ${MAP_VIEW_MODE_SWITCH_SCRIPT}
-  var clusterGroup = L.markerClusterGroup && ${validProps.length} > 1
+   var clusterGroup = L.markerClusterGroup && ${validProps.length} > ${mapSearchStyle ? 8 : 1}
     ? L.markerClusterGroup({
         showCoverageOnHover:false,
         spiderfyOnMaxZoom:true,
@@ -293,13 +319,13 @@ function buildExploreHtml(
   if (clusterGroup && clusterGroup.getLayers().length) clusterGroup.addTo(map);
   ${userJs}
    var areaCircle = L.circle(map.getCenter(), {
-     radius: ${mapAreaRadiusMeters(MAP_AREA_DEFAULT_KM)},
-    color: '${MAP_AREA_COLOR}',
+      radius: ${mapAreaRadiusMeters(selectedRadiusKm)},
+     color: '${mapAreaColor}',
      weight: 2,
      opacity: 0.82,
      dashArray: '6 8',
-    fillColor: '${MAP_AREA_COLOR}',
-     fillOpacity: 0.10,
+     fillColor: '${mapAreaColor}',
+      fillOpacity: ${mapSearchStyle ? 0.14 : 0.10},
      interactive: false
   }).addTo(map);
 
@@ -398,7 +424,7 @@ export function ExploreMapView({
   compactPreview = false,
 }: Props) {
   const [areaRadiusKm, setAreaRadiusKm] = useState(() =>
-    normalizeMapAreaRange(initialRadiusKm ?? MAP_AREA_DEFAULT_KM),
+    normalizeMapAreaRange(initialRadiusKm ?? (fullScreen ? MAP_AREA_MAX_KM : MAP_AREA_DEFAULT_KM)),
   );
   const [areaPropertyCount, setAreaPropertyCount] = useState(0);
   const [areaCenter, setAreaCenter] = useState(() => ({
@@ -411,8 +437,22 @@ export function ExploreMapView({
   const mapGlass = colors?.mapGlass ?? 'rgba(255, 253, 247, 0.92)';
   const mapGlassBorder = colors?.mapGlassBorder ?? 'rgba(0, 31, 63, 0.88)';
   const html = useMemo(
-    () => buildExploreHtml(properties, selectedId, userLat, userLng, centerLat, centerLng, channel, mapGlass, mapGlassBorder, colors ?? brandColors.light, compactPreview),
-    [properties, selectedId, userLat, userLng, centerLat, centerLng, channel, mapGlass, mapGlassBorder, colors, compactPreview],
+    () => buildExploreHtml(
+      properties,
+      selectedId,
+      userLat,
+      userLng,
+      centerLat,
+      centerLng,
+      channel,
+      mapGlass,
+      mapGlassBorder,
+      colors ?? brandColors.light,
+      compactPreview,
+      Boolean(fullScreen),
+      initialRadiusKm,
+    ),
+    [properties, selectedId, userLat, userLng, centerLat, centerLng, channel, mapGlass, mapGlassBorder, colors, compactPreview, fullScreen, initialRadiusKm],
   );
   const [blobUrl, setBlobUrl] = React.useState<string | null>(null);
 

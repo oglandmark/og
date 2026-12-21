@@ -5,6 +5,7 @@ import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { glassControlStyle } from '@/components/glassControls';
 import { NavyGradientPressable } from '@/components/NavyGradientPressable';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import {
   formatMapAreaRange,
   MAP_AREA_COLOR,
@@ -78,20 +79,24 @@ export function MapAreaRange({ value, onChange, onChangeEnd, onApply, resultCoun
       glassBlur,
       { backgroundColor: colors.card, borderColor: colors.border },
     ]}>
-        {fullScreen && <View style={[styles.grabber, { backgroundColor: `${MAP_AREA_COLOR}28` }]} />}
+        {fullScreen && <View style={[styles.grabber, { backgroundColor: `${colors.marketplaceBlue ?? MAP_AREA_COLOR}30` }]} />}
         <View style={styles.header}>
         <View style={styles.labelWrap}>
-            <View style={[styles.iconWrap, {
-              backgroundColor: fullScreen
-                ? colors.marketplaceLightBlue ?? `${MAP_AREA_COLOR}16`
-                : `${MAP_AREA_COLOR}16`,
-            }]}>
-              <Feather
-                name="map-pin"
-                size={15}
-                color={fullScreen ? colors.marketplaceBlue ?? MAP_AREA_COLOR : MAP_AREA_COLOR}
-              />
-            </View>
+            {fullScreen ? (
+              <NavyGradientSurface
+                style={[
+                  styles.iconWrap,
+                  styles.fullScreenIconWrap,
+                  { backgroundColor: colors.marketplaceNavy ?? MAP_AREA_COLOR },
+                ]}
+              >
+                <Feather name="map-pin" size={18} color={colors.marketplaceSurface ?? colors.actionForeground} />
+              </NavyGradientSurface>
+            ) : (
+              <View style={[styles.iconWrap, { backgroundColor: `${MAP_AREA_COLOR}16` }]}>
+                <Feather name="map-pin" size={15} color={MAP_AREA_COLOR} />
+              </View>
+            )}
             <View>
               <Text style={[styles.label, fullScreen && styles.fullScreenLabel, { color: colors.foreground }]}>Area range</Text>
               <Text style={[styles.helper, fullScreen && styles.fullScreenHelper, { color: colors.mutedForeground }]}>Drag to expand the search area</Text>
@@ -205,14 +210,13 @@ export function MapAreaRange({ value, onChange, onChangeEnd, onApply, resultCoun
               styles.applyButton,
               fullScreen && styles.fullScreenApplyButton,
               glassControlStyle({
-                action: colors.marketplaceBlue ?? MAP_AREA_COLOR,
-                actionGlass: colors.marketplaceBlue ?? MAP_AREA_COLOR,
-                actionGlassBorder: colors.marketplaceBlue ?? MAP_AREA_COLOR,
+                action: colors.marketplaceNavy ?? MAP_AREA_COLOR,
+                actionGlass: colors.marketplaceNavy ?? MAP_AREA_COLOR,
+                actionGlassBorder: colors.marketplaceNavy ?? MAP_AREA_COLOR,
               }, 'action'),
               { opacity: pressed ? 0.82 : 1 },
             ]}
           >
-            <Feather name="list" size={14} color={fullScreen ? colors.marketplaceSurface ?? colors.actionForeground : colors.actionForeground} />
             <Text style={[styles.applyText, fullScreen && styles.fullScreenApplyText, { color: fullScreen ? colors.marketplaceSurface ?? colors.actionForeground : colors.actionForeground }]}>
               Show {resultCount} properties in Explore
             </Text>
@@ -256,6 +260,16 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
   labelWrap: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 9 },
   iconWrap: { width: 28, height: 28, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
+  fullScreenIconWrap: {
+    width: 40,
+    height: 44,
+    borderRadius: 13,
+    shadowColor: '#001F3F',
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 4,
+  },
   label: { fontFamily: 'Inter_700Bold', fontSize: 12 },
   fullScreenLabel: { fontSize: 14 },
   helper: { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 2 },

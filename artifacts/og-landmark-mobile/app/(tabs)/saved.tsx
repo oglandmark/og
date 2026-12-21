@@ -18,9 +18,11 @@ import { useSaved } from '@/context/SavedContext';
 import { useColors } from '@/hooks/useColors';
 import { useTabBarScrollHandler } from '@/context/TabBarScrollContext';
 import { useFocusEffect, useRouter } from 'expo-router';
+import { useAuth } from '@/context/AuthContext';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
-import { glassControlStyle } from '@/components/glassControls';
+import { glassControlStyle, primaryCtaShadowStyle } from '@/components/glassControls';
 import { popupOptionStyle } from '@/components/PopupGlassSurface';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import {
   filterAndSortSavedProperties, formatSavedPrice, toggleComparisonSelection,
   type SavedCategory, type SavedSort,
@@ -37,6 +39,7 @@ const SORTS: { value: SavedSort; label: string }[] = [
 export default function SavedScreen() {
   const colors = useColors();
   const router = useRouter();
+  const { isLoggedIn } = useAuth();
   const { hiddenDemoPropertyIds } = useDemoPropertyVisibility();
   const insets = useSafeAreaInsets();
   const tabBarHeight = useTabBarHeight();
@@ -117,6 +120,12 @@ export default function SavedScreen() {
   const openExploreCategory = (propertyType: string) => {
     router.push({ pathname: '/explore', params: { propertyType } });
   };
+  const exploreEmptyContent = (
+    <>
+      <Text style={[styles.exploreText, { color: colors.marketplaceSurface }]}>Explore properties</Text>
+      <Feather name="arrow-right" size={16} color={colors.marketplaceSurface} />
+    </>
+  );
 
   return (
     <View style={[styles.root, { backgroundColor: colors.marketplaceCanvas }]}>
@@ -324,26 +333,52 @@ export default function SavedScreen() {
         ) : (
           <View>
             <View style={[styles.emptyPanel, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
-              <View style={[styles.emptyIcon, { backgroundColor: colors.marketplaceNavy }]}>
-                <Feather name="heart" size={24} color={colors.marketplaceSurface} />
-              </View>
+              {isLoggedIn ? (
+                <View style={[styles.emptyIcon, { backgroundColor: colors.marketplaceNavy }]}>
+                  <Feather name="heart" size={24} color={colors.marketplaceSurface} />
+                </View>
+              ) : (
+                <NavyGradientSurface
+                  style={[
+                    styles.emptyIcon,
+                    { backgroundColor: colors.authActionStart },
+                    primaryCtaShadowStyle(colors),
+                  ]}
+                >
+                  <Feather name="heart" size={24} color={colors.marketplaceSurface} />
+                </NavyGradientSurface>
+              )}
               <Text style={[styles.emptyTitle, { color: colors.marketplaceNavy }]}>Your shortlist is empty</Text>
               <Text style={[styles.emptyText, { color: colors.marketplaceMuted }]}>
                 Tap the heart on a property to keep it here.
               </Text>
-              <Pressable
-                onPress={() => router.push('/explore')}
-                accessibilityRole="button"
-                accessibilityLabel="Explore properties"
-                testID="saved-empty-explore-all"
-                style={({ pressed }) => [
-                  styles.exploreButton,
-                  { backgroundColor: colors.marketplaceNavy, opacity: pressed ? 0.85 : 1 },
-                ]}
-              >
-                <Text style={[styles.exploreText, { color: colors.marketplaceSurface }]}>Explore properties</Text>
-                <Feather name="arrow-right" size={16} color={colors.marketplaceSurface} />
-              </Pressable>
+              {isLoggedIn ? (
+                <Pressable
+                  onPress={() => router.push('/explore')}
+                  accessibilityRole="button"
+                  accessibilityLabel="Explore properties"
+                  testID="saved-empty-explore-all"
+                  style={({ pressed }) => [
+                    styles.exploreButton,
+                    { backgroundColor: colors.marketplaceNavy, opacity: pressed ? 0.85 : 1 },
+                  ]}
+                >
+                  {exploreEmptyContent}
+                </Pressable>
+              ) : (
+                <NavyGradientPressable
+                  onPress={() => router.push('/explore')}
+                  accessibilityRole="button"
+                  accessibilityLabel="Explore properties"
+                  testID="saved-empty-explore-all"
+                  style={({ pressed }) => [
+                    styles.exploreButton,
+                    { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.85 : 1 },
+                  ]}
+                >
+                  {exploreEmptyContent}
+                </NavyGradientPressable>
+              )}
             </View>
 
             <View style={styles.howSection}>

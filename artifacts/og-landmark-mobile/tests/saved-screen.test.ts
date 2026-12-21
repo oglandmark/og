@@ -97,3 +97,11 @@ test('empty-state Explore actions use the supported propertyType route params', 
   assert.match(screen, /testID=\{`saved-empty-explore-\$\{label\.toLowerCase\(\)\}`\}/);
   assert.match(screen, /testID="saved-empty-explore-all"/);
 });
+
+test('guest empty Favorites uses the Log In blue gradient and CTA shadow', () => {
+  assert.match(screen, /const \{ isLoggedIn \} = useAuth\(\)/);
+  assert.match(screen, /isLoggedIn \? \([\s\S]*?NavyGradientSurface/);
+  assert.match(screen, /primaryCtaShadowStyle\(colors\)/);
+  assert.match(screen, /isLoggedIn \? \([\s\S]*?glassControlStyle\(colors,\s*'action'\)/);
+  assert.match(screen, /isLoggedIn \? \([\s\S]*?backgroundColor: colors\.marketplaceNavy/);
+});

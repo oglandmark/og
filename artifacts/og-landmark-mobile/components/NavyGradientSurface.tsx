@@ -6,6 +6,7 @@ import { useColors } from '@/hooks/useColors';
 type Props = Omit<ViewProps, 'style'> & {
   children?: React.ReactNode;
   style?: StyleProp<ViewStyle>;
+  gradientDirection?: 'vertical' | 'horizontal';
 };
 
 function navyAlpha(color: unknown): number | null {
@@ -29,7 +30,12 @@ function navyAlpha(color: unknown): number | null {
 }
 
 /** Uses the splash's semantic stops only when the supplied fill is navy. */
-export function NavyGradientSurface({ children, style, ...props }: Props) {
+export function NavyGradientSurface({
+  children,
+  style,
+  gradientDirection = 'vertical',
+  ...props
+}: Props) {
   const colors = useColors();
   const flattened = StyleSheet.flatten(style) ?? {};
   const alpha = navyAlpha(flattened.backgroundColor);
@@ -50,6 +56,8 @@ export function NavyGradientSurface({ children, style, ...props }: Props) {
         pointerEvents="none"
         colors={stops as [string, string, ...string[]]}
         locations={[0, 0.44, 1]}
+        start={gradientDirection === 'horizontal' ? { x: 0, y: 0.5 } : undefined}
+        end={gradientDirection === 'horizontal' ? { x: 1, y: 0.5 } : undefined}
         style={[StyleSheet.absoluteFill, { borderRadius: flattened.borderRadius }]}
       />
       {showGlassSheen && (

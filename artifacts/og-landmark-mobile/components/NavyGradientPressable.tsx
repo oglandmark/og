@@ -12,10 +12,19 @@ type Props = Omit<PressableProps, 'style' | 'children'> & {
   children?: React.ReactNode;
   style?: StyleProp<ViewStyle> | ((state: { pressed: boolean }) => StyleProp<ViewStyle>);
   activeOpacity?: number;
+  gradientDirection?: 'vertical' | 'horizontal';
 };
 
 /** Pressable equivalent that paints navy fills with the shared splash gradient. */
-export function NavyGradientPressable({ children, style, activeOpacity, onPressIn, onPressOut, ...props }: Props) {
+export function NavyGradientPressable({
+  children,
+  style,
+  activeOpacity,
+  gradientDirection = 'vertical',
+  onPressIn,
+  onPressOut,
+  ...props
+}: Props) {
   const [pressed, setPressed] = useState(false);
   const resolved = typeof style === 'function' ? style({ pressed }) : style;
   const flattened = StyleSheet.flatten(resolved) ?? {};
@@ -40,6 +49,7 @@ export function NavyGradientPressable({ children, style, activeOpacity, onPressI
       {!!backgroundColor && (
         <NavyGradientSurface
           pointerEvents="none"
+          gradientDirection={gradientDirection}
           style={[
             StyleSheet.absoluteFill,
             {

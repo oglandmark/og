@@ -1747,10 +1747,22 @@ export default function ExploreScreen() {
           </View>
 
           <View style={[ex.mapActions, { backgroundColor: colors.marketplaceSurface ?? colors.card, borderTopColor: colors.marketplaceBorder ?? colors.border, paddingBottom: Math.max(insets.bottom, 14) }]}>
-            <Pressable onPress={closeMapScreen} style={[ex.mapActionBack, glassControlStyle(colors, 'secondary')]} accessibilityRole="button">
-              <Text style={[ex.mapActionBackText, { color: colors.mutedForeground }]}>Back</Text>
+            <Pressable
+              onPress={closeMapScreen}
+              style={[ex.mapActionBack, {
+                backgroundColor: colors.marketplaceSurface ?? colors.card,
+                borderColor: colors.marketplaceBorder ?? colors.border,
+              }]}
+              accessibilityRole="button"
+            >
+              <Text style={[ex.mapActionBackText, { color: colors.marketplaceNavy ?? colors.foreground }]}>Back</Text>
             </Pressable>
-            <NavyGradientPressable onPress={closeMapScreen} style={[ex.mapActionDone, glassControlStyle(colors, 'gold')]} accessibilityRole="button">
+            <NavyGradientPressable
+              onPress={closeMapScreen}
+              gradientDirection="horizontal"
+              style={[ex.mapActionDone, { backgroundColor: colors.marketplaceNavy ?? colors.action }]}
+              accessibilityRole="button"
+            >
               <Text style={[ex.mapActionDoneText, { color: colors.primaryActionForeground }]}>Done</Text>
             </NavyGradientPressable>
           </View>
@@ -2432,10 +2444,10 @@ const ex = StyleSheet.create({
   mapSuggestionIcon: { width: 30, height: 30, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   mapSuggestionText: { fontFamily: 'Inter_500Medium', fontSize: 13 },
   mapSuggestionSub: { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 2 },
-  mapActions:      { flexDirection: 'row', gap: 10, paddingHorizontal: 18, paddingTop: 10, borderTopWidth: StyleSheet.hairlineWidth },
-  mapActionBack:   { flex: 1, height: 46, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  mapActions:      { flexDirection: 'row', gap: 12, paddingHorizontal: 18, paddingTop: 10, borderTopWidth: StyleSheet.hairlineWidth },
+  mapActionBack:   { flex: 1, height: 50, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center', shadowColor: '#001F3F', shadowOpacity: 0.08, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
   mapActionBackText: { fontFamily: 'Inter_700Bold', fontSize: 14 },
-  mapActionDone:   { flex: 1, height: 46, borderRadius: 16, alignItems: 'center', justifyContent: 'center', shadowColor: '#001F3F', shadowOpacity: 0.18, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 4 },
+  mapActionDone:   { flex: 1, height: 50, borderRadius: 16, alignItems: 'center', justifyContent: 'center', shadowColor: '#001F3F', shadowOpacity: 0.22, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 5 },
   mapActionDoneText: { fontFamily: 'Inter_700Bold', fontSize: 14 },
   headerIntro:     { paddingTop: 2, paddingBottom: 15 },
   headerEyebrow:   { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 2, marginBottom: 5 },

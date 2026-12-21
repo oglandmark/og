@@ -298,8 +298,11 @@ export default function AgentProfileScreen() {
   );
   const profileSectionStyle = {
     backgroundColor: colors.marketplaceSurface,
-    borderColor: colors.marketplaceBorder,
     shadowColor: colors.marketplaceNavy,
+    shadowOpacity: 0.035,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 1,
   };
 
   return (
@@ -320,13 +323,15 @@ export default function AgentProfileScreen() {
           pointerEvents="none"
         />
         <View style={[styles.heroTopBar, { top: topInset + 10 }]}>
-          <NavyGradientPressable onPress={() => router.back()} style={[styles.heroIconButton, glassControlStyle(colors, 'utility')]} accessibilityRole="button" accessibilityLabel="Go back">
+          <NavyGradientPressable testID="agent-profile-back" onPress={() => router.back()} style={({ pressed }) => [styles.heroIconButton, { opacity: pressed ? 0.65 : 1 }]} hitSlop={8} accessibilityRole="button" accessibilityLabel="Go back">
             <Feather name="arrow-left" size={19} color={colors.marketplaceSurface} />
           </NavyGradientPressable>
-          <BrandMark inverse compact markSize={26} wordmarkWidth={104} wordmarkHeight={12} gap={6} />
+          <BrandMark inverse compact showName={false} markSize={26} />
           <NavyGradientPressable
+            testID="agent-profile-share"
             onPress={() => Share.share({ message: `${agent.displayName} — ${agent.agency}\nVerified Agent on OG Landmark`, title: agent.displayName })}
-            style={[styles.heroIconButton, glassControlStyle(colors, 'utility')]}
+            style={({ pressed }) => [styles.heroIconButton, { opacity: pressed ? 0.65 : 1 }]}
+            hitSlop={8}
             accessibilityRole="button"
             accessibilityLabel={`Share ${agent.displayName}'s profile`}
           >
@@ -365,7 +370,7 @@ export default function AgentProfileScreen() {
         <View style={styles.identityBadges}>
           {agent.verified ? (
             <View style={[styles.verifiedBadge, { backgroundColor: colors.marketplaceLightBlue }]}>
-            <Feather name="shield" size={13} color={colors.marketplaceBlue} />
+              <Feather name="shield" size={13} color={colors.marketplaceBlue} />
               <Text style={[styles.verifiedText, { color: colors.marketplaceNavy }]}>Verified Agent</Text>
             </View>
           ) : null}
@@ -423,12 +428,13 @@ export default function AgentProfileScreen() {
         ].map((a) => (
           <Pressable
             key={a.label}
+            testID={`agent-profile-action-${a.label.toLowerCase()}`}
             onPress={a.onPress}
             accessibilityRole="button"
             accessibilityLabel={`${a.label} ${agent.displayName}`}
             style={({ pressed }) => [styles.actionBtn, { opacity: pressed ? 0.74 : 1 }]}
           >
-            <View style={[styles.actionIcon, { backgroundColor: a.color + '18', borderColor: a.color + '44' }]}>
+            <View style={[styles.actionIcon, { backgroundColor: a.color + '18' }]}>
               <Feather name={a.icon as any} size={18} color={a.color} />
             </View>
             <Text style={[styles.actionLabel, { color: colors.marketplaceMuted }]}>{a.label}</Text>
@@ -465,7 +471,7 @@ export default function AgentProfileScreen() {
           <ProfileSectionHeading title="Specialties" colors={colors} />
           <View style={styles.tagRow}>
             {agent.specialties.map((s) => (
-              <View key={s} style={[styles.tag, { backgroundColor: colors.marketplaceLightBlue, borderColor: colors.marketplaceBorder }]}>
+              <View key={s} style={[styles.tag, { backgroundColor: colors.marketplaceLightBlue }]}>
                 <Feather name="tag" size={10} color={colors.marketplaceBlue} />
                 <Text style={[styles.tagText, { color: colors.marketplaceNavy }]}>{s}</Text>
               </View>
@@ -485,7 +491,7 @@ export default function AgentProfileScreen() {
           </View>
           <View style={styles.tagRow}>
             {agent.areas.map((a) => (
-              <View key={a} style={[styles.areaChip, { backgroundColor: colors.marketplaceInput, borderColor: colors.marketplaceBorder }]}>
+              <View key={a} style={[styles.areaChip, { backgroundColor: colors.marketplaceInput }]}>
                 <Text style={[styles.areaChipText, { color: colors.marketplaceNavy }]}>{a}</Text>
               </View>
             ))}
@@ -495,7 +501,7 @@ export default function AgentProfileScreen() {
 
       {/* ── VERIFICATION INFO ─────────────────────────────────────────── */}
       {agent.verified && (
-        <NavyGradientSurface style={[styles.verCard, { borderColor: colors.marketplaceGold + '80' }]}>
+        <NavyGradientSurface style={[styles.verCard, { backgroundColor: colors.marketplaceNavy }]}>
           <View style={styles.verHeader}>
             <View style={[styles.verIcon, { backgroundColor: `${colors.marketplaceGold}24` }]}>
               <Feather name="shield" size={16} color={colors.marketplaceGold} />
@@ -519,7 +525,7 @@ export default function AgentProfileScreen() {
           { name: 'Amna Siddiqui', rating: 5, date: 'Jan 2025', text: 'Very knowledgeable about local property prices. Handled all the paperwork smoothly. Highly recommended.' },
           { name: 'Zulfiqar Bhatti', rating: 4, date: 'Nov 2024', text: 'Good experience overall. Arranged multiple viewings and was patient with our requirements.' },
         ].map((rev, i) => (
-          <View key={i} style={[styles.reviewCard, { backgroundColor: colors.marketplaceInput, borderColor: colors.marketplaceBorder }]}>
+          <View key={i} style={[styles.reviewCard, { backgroundColor: colors.marketplaceInput }]}>
             <View style={styles.reviewHeader}>
               <View style={[styles.reviewAvatar, { backgroundColor: colors.marketplaceLightBlue }]}>
                 <Text style={[styles.reviewInitial, { color: colors.marketplaceBlue }]}>{rev.name[0]}</Text>
@@ -537,7 +543,7 @@ export default function AgentProfileScreen() {
             <Text style={[styles.reviewText, { color: colors.marketplaceMuted }]}>{rev.text}</Text>
           </View>
         ))}
-        <View style={[styles.reviewSample, { borderColor: colors.marketplaceBorder }]}>
+        <View style={styles.reviewSample}>
           <Feather name="info" size={12} color={colors.marketplaceBlue} />
           <Text style={[styles.reviewSampleText, { color: colors.marketplaceMuted }]}>Sample reviews — live reviews will appear as verified clients submit feedback.</Text>
         </View>
@@ -550,7 +556,7 @@ export default function AgentProfileScreen() {
         {/* tab bar */}
         <View style={[styles.tabBar, { backgroundColor: colors.marketplaceSegment, borderColor: colors.marketplaceBorder }]}>
           {(['For Sale', 'For Rent', 'Featured'] as const).map((t) => (
-            <Pressable key={t} onPress={() => setActiveTab(t)}
+            <Pressable key={t} testID={`agent-listings-tab-${t.toLowerCase().replaceAll(' ', '-')}`} onPress={() => setActiveTab(t)}
               style={[styles.tabItem, glassControlStyle(colors, activeTab === t ? 'selected' : 'secondary')]}>
               <Text style={[styles.tabText, { color: activeTab === t ? colors.selectionForeground : colors.mutedForeground }]}>{t}</Text>
             </Pressable>
@@ -567,7 +573,7 @@ export default function AgentProfileScreen() {
             })
             .map((p) => <PropertyCard key={p.id} property={p} />)
         ) : (
-          <View style={[styles.emptyListings, { backgroundColor: colors.marketplaceInput, borderColor: colors.marketplaceBorder }]}>
+          <View style={[styles.emptyListings, { backgroundColor: colors.marketplaceInput }]}>
             <Feather name="home" size={28} color={colors.marketplaceMuted} style={{ marginBottom: 10 }} />
             <Text style={[styles.emptyTitle, { color: colors.marketplaceNavy }]}>No listings yet</Text>
             <Text style={[styles.emptyDesc, { color: colors.marketplaceMuted }]}>
@@ -578,13 +584,13 @@ export default function AgentProfileScreen() {
       </View>
 
       {/* ── CONTACT CTA ───────────────────────────────────────────────── */}
-      <View style={[styles.footerCTA, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
-        <Pressable onPress={() => Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`)}
+        <View style={[styles.footerCTA, { backgroundColor: colors.marketplaceSurface }]}>
+        <Pressable testID="agent-profile-call-cta" onPress={() => Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`)}
           style={({ pressed }) => [{ ...styles.callBtn, ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.8 : 1 }]}>
           <Feather name="phone" size={16} color={colors.action} />
           <Text style={[styles.callBtnText, { color: colors.action }]}>Call Agent</Text>
         </Pressable>
-        <NavyGradientPressable onPress={() => setContactOpen(true)}
+        <NavyGradientPressable testID="agent-profile-inquiry-cta" onPress={() => setContactOpen(true)}
           style={({ pressed }) => [{ ...styles.enquireBtn, ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.85 : 1 }]}>
           <Text style={[styles.enquireBtnText, { color: colors.primaryActionForeground }]}>Send Inquiry</Text>
           <Feather name="arrow-up-right" size={16} color={colors.primaryActionForeground} />
@@ -624,13 +630,13 @@ const styles = StyleSheet.create({
   header:         { height: 286, paddingHorizontal: 18, paddingBottom: 28, justifyContent: 'flex-end', overflow: 'hidden', borderBottomLeftRadius: 30, borderBottomRightRadius: 30 },
   coverImage:     { ...StyleSheet.absoluteFill },
   heroTopBar:     { position: 'absolute', left: 18, right: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  heroIconButton: { width: 42, height: 42, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+  heroIconButton: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center' },
   heroCopy:       { gap: 9 },
   heroKicker:     { flexDirection: 'row', alignItems: 'center', gap: 8 },
   heroKickerDot:  { width: 7, height: 7, borderRadius: 4 },
   heroKickerText: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.35 },
   heroSubcopy:    { fontFamily: 'Inter_500Medium', fontSize: 14, opacity: 0.9 },
-  profileCard:    { position: 'relative', marginHorizontal: 18, marginTop: -36, borderWidth: 1, borderRadius: 24, paddingHorizontal: 18, paddingTop: 56, paddingBottom: 18, shadowOpacity: 0.08, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 3 },
+  profileCard:    { position: 'relative', marginHorizontal: 18, marginTop: -36, borderRadius: 24, paddingHorizontal: 18, paddingTop: 56, paddingBottom: 18, shadowOpacity: 0.08, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 3 },
   avatarWrap:     { position: 'absolute', top: -48, left: 18, width: 96, height: 96, borderRadius: 31, borderWidth: 4, padding: 3 },
   avatar:         { flex: 1, borderRadius: 25, alignItems: 'center', justifyContent: 'center', borderWidth: 2 },
   avatarImage:    { width: '100%', height: '100%', borderRadius: 22 },
@@ -646,7 +652,7 @@ const styles = StyleSheet.create({
   sampleBadge:    { borderRadius: 10, paddingHorizontal: 9, paddingVertical: 6 },
   sampleText:     { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 0.8 },
   // Profile details
-  detailsCard:    { marginHorizontal: 18, marginTop: 14, borderWidth: 1, borderRadius: 20, padding: 16, gap: 13 },
+  detailsCard:    { marginHorizontal: 18, marginTop: 14, borderRadius: 20, padding: 16, gap: 13 },
   sectionHeading: { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 14 },
   sectionAccent:  { width: 4, height: 19, borderRadius: 2 },
   sectionTitle:   { fontFamily: 'Inter_700Bold', fontSize: 17, letterSpacing: -0.25 },
@@ -656,31 +662,31 @@ const styles = StyleSheet.create({
   detailLabel:    { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1 },
   detailValue:    { fontFamily: 'Inter_600SemiBold', fontSize: 13, lineHeight: 18 },
   // Actions
-  actionsCard:    { flexDirection: 'row', marginHorizontal: 18, marginTop: 14, paddingHorizontal: 8, paddingVertical: 14, borderWidth: 1, borderRadius: 20, justifyContent: 'space-between' },
+  actionsCard:    { flexDirection: 'row', marginHorizontal: 18, marginTop: 14, paddingHorizontal: 8, paddingVertical: 14, borderRadius: 20, justifyContent: 'space-between' },
   actionBtn:      { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 7 },
-  actionIcon:     { width: 48, height: 48, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  actionIcon:     { width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   actionLabel:    { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
   // Stats
-  statsCard:      { flexDirection: 'row', marginHorizontal: 18, marginTop: 14, borderWidth: 1, borderRadius: 20, overflow: 'hidden' },
+  statsCard:      { flexDirection: 'row', marginHorizontal: 18, marginTop: 14, borderRadius: 20, overflow: 'hidden' },
   statItem:       { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'center', paddingVertical: 16, paddingHorizontal: 3 },
   statVal:        { fontFamily: 'Inter_700Bold', fontSize: 20 },
   statLabel:      { fontFamily: 'Inter_500Medium', fontSize: 9, textAlign: 'center', marginTop: 4, lineHeight: 13 },
   // Sections
-  section:        { marginHorizontal: 18, marginTop: 14, borderWidth: 1, borderRadius: 20, padding: 16 },
+  section:        { marginHorizontal: 18, marginTop: 14, borderRadius: 20, padding: 16 },
   aboutText:      { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 20 },
   // Specialties
   tagRow:         { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  tag:            { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1, borderRadius: 12, paddingHorizontal: 11, paddingVertical: 8 },
+  tag:            { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 12, paddingHorizontal: 11, paddingVertical: 8 },
   tagText:        { fontFamily: 'Inter_400Regular', fontSize: 12 },
   // Areas
-  areaCard:       { marginHorizontal: 18, marginTop: 14, borderWidth: 1, borderRadius: 20, padding: 16 },
+  areaCard:       { marginHorizontal: 18, marginTop: 14, borderRadius: 20, padding: 16 },
   areaHeader:     { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 },
   areaIcon:       { width: 34, height: 34, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   areaTitle:      { fontFamily: 'Inter_700Bold', fontSize: 16 },
-  areaChip:       { borderWidth: 1, borderRadius: 12, paddingHorizontal: 11, paddingVertical: 8 },
+  areaChip:       { borderRadius: 12, paddingHorizontal: 11, paddingVertical: 8 },
   areaChipText:   { fontFamily: 'Inter_400Regular', fontSize: 12 },
   // Verification
-  verCard:        { marginHorizontal: 18, marginTop: 14, borderRadius: 20, padding: 18, borderWidth: 1, overflow: 'hidden' },
+  verCard:        { marginHorizontal: 18, marginTop: 14, borderRadius: 20, padding: 18, overflow: 'hidden' },
   verIcon:        { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   verHeader:      { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 15 },
   verTitle:       { flex: 1, fontFamily: 'Inter_700Bold', fontSize: 15, lineHeight: 20 },
@@ -690,11 +696,11 @@ const styles = StyleSheet.create({
   tabBar:         { flexDirection: 'row', borderWidth: 1, borderRadius: 14, padding: 4, marginBottom: 14 },
   tabItem:        { flex: 1, minHeight: 38, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
   tabText:        { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
-  emptyListings:  { borderWidth: 1, borderRadius: 16, padding: 24, alignItems: 'center', marginTop: 4 },
+  emptyListings:  { borderRadius: 16, padding: 24, alignItems: 'center', marginTop: 4 },
   emptyTitle:     { fontFamily: 'Inter_700Bold', fontSize: 14, marginBottom: 6 },
   emptyDesc:      { fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', lineHeight: 18 },
   // Reviews
-  reviewCard:     { borderWidth: 1, borderRadius: 16, padding: 14, marginBottom: 10 },
+  reviewCard:     { borderRadius: 16, padding: 14, marginBottom: 10 },
   reviewHeader:   { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 8 },
   reviewAvatar:   { width: 38, height: 38, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   reviewInitial:  { fontFamily: 'Inter_700Bold', fontSize: 14 },
@@ -705,7 +711,7 @@ const styles = StyleSheet.create({
   reviewSample:   { flexDirection: 'row', gap: 8, alignItems: 'flex-start', borderTopWidth: 1, paddingTop: 12, marginTop: 4 },
   reviewSampleText:{ fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 15, flex: 1 },
   // Footer
-  footerCTA:      { flexDirection: 'row', gap: 10, marginHorizontal: 18, marginTop: 14, padding: 10, borderWidth: 1, borderRadius: 20 },
+  footerCTA:      { flexDirection: 'row', gap: 10, marginHorizontal: 18, marginTop: 14, padding: 10, borderRadius: 20 },
   callBtn:        { flex: 0.8, minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderWidth: 1, borderRadius: 14, paddingHorizontal: 8 },
   callBtnText:    { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   enquireBtn:     { flex: 1, minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 14, paddingHorizontal: 8 },

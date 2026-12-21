@@ -35,6 +35,7 @@ import {
 } from '@/lib/propertyTools';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { NavyGradientPressable } from '@/components/NavyGradientPressable';
+import { PlotMeasurementCalculator } from '@/components/PlotMeasurementCalculator';
 
 type Colors = ReturnType<typeof useColors>;
 type IconName = keyof typeof Feather.glyphMap;
@@ -303,70 +304,6 @@ function AreaUnitOptions({
       onSelect={(key) => onSelect(key as AreaUnit)}
       colors={colors}
     />
-  );
-}
-
-function AreaConverter({ colors }: { colors: Colors }) {
-  const [value, setValue] = useState('');
-  const [fromUnit, setFromUnit] = useState<AreaUnit>('marla');
-  const [toUnit, setToUnit] = useState<AreaUnit>('kanal');
-
-  const parsed = parseInputNumber(value);
-  const error = value.trim() ? validateNumber(value, 'Area') ?? '' : '';
-  const converted = !error && Number.isFinite(parsed) ? convertArea(parsed, fromUnit, toUnit) : null;
-  const fromLabel = AREA_UNITS.find((unit) => unit.key === fromUnit)?.label ?? fromUnit;
-  const toLabel = AREA_UNITS.find((unit) => unit.key === toUnit)?.label ?? toUnit;
-
-  const reset = () => {
-    setValue('');
-    setFromUnit('marla');
-    setToUnit('kanal');
-  };
-
-  return (
-    <Card
-      title="Area Converter"
-      description="Instant Pakistan-standard land conversions."
-      icon="refresh-cw"
-      colors={colors}
-    >
-      <Text style={[styles.label, { color: colors.mutedForeground }]}>FROM UNIT</Text>
-      <AreaUnitOptions selected={fromUnit} onSelect={setFromUnit} colors={colors} />
-      <Field label={`AREA (${fromLabel.toUpperCase()})`} value={value} onChange={setValue} colors={colors} placeholder={`Enter ${fromLabel}`} />
-
-      <Text style={[styles.label, { color: colors.mutedForeground }]}>TO UNIT</Text>
-      <AreaUnitOptions selected={toUnit} onSelect={setToUnit} colors={colors} />
-
-      <ErrorMessage message={error} colors={colors} />
-      {converted !== null ? (
-        <NavyGradientSurface style={[styles.heroResult, { backgroundColor: `${colors.action}0D`, borderColor: `${colors.action}33` }]}>
-          <Text style={[styles.heroResultLabel, { color: colors.action }]}>CONVERTED AREA</Text>
-          <Text style={[styles.heroResultValue, { color: colors.foreground }]}>
-            {formatNumber(converted, 2)} {toLabel}
-          </Text>
-          <Text style={[styles.resultHint, { color: colors.mutedForeground }]}>
-            {formatNumber(parsed, 2)} {fromLabel} = {formatNumber(converted, 2)} {toLabel}
-          </Text>
-        </NavyGradientSurface>
-      ) : null}
-
-      <View style={styles.actionRow}>
-        <ActionButton
-          label="Swap units"
-          icon="repeat"
-          colors={colors}
-          secondary
-          onPress={() => {
-            setFromUnit(toUnit);
-            setToUnit(fromUnit);
-          }}
-        />
-        <ActionButton label="Reset" icon="rotate-ccw" colors={colors} secondary onPress={reset} />
-      </View>
-      <Text style={[styles.note, { color: colors.mutedForeground }]}>
-        1 Marla = 272.25 sq.ft · 1 Kanal = 20 Marla = 5,445 sq.ft · 1 Acre = 8 Kanal
-      </Text>
-    </Card>
   );
 }
 
@@ -976,7 +913,7 @@ const TOOL_ALIASES: Record<string, 'area' | 'price' | 'roi' | 'agri' | 'land'> =
 };
 
 const TOOL_META = {
-  area: { title: 'Area Converter', description: 'Convert Marla, Kanal, square feet, square yard, square meter, Acre and Hectare.' },
+  area: { title: 'Land Plot Calculator', description: 'Calculate irregular plot area from measured sides and diagonals.' },
   price: { title: 'Price Estimator', description: 'Estimate a property price from your own area and price-per-unit inputs.' },
   roi: { title: 'ROI Calculator', description: 'Model rental income, capital gain, expenses and investment return.' },
   agri: { title: 'Agri Land Tools', description: 'Calculate crop yield and farm income, convert area and review irrigation terms.' },
@@ -1033,7 +970,9 @@ export default function PropertyToolsScreen() {
         </NavyGradientSurface>
 
         <View style={styles.content}>
-          {!selectedTool || selectedTool === 'area' ? <AreaConverter colors={colors} /> : null}
+          {!selectedTool || selectedTool === 'area' ? (
+            <PlotMeasurementCalculator colors={colors} compact={!selectedTool} />
+          ) : null}
           {!selectedTool || selectedTool === 'price' ? <PriceEstimator colors={colors} /> : null}
           {!selectedTool || selectedTool === 'roi' ? <ROICalculator colors={colors} /> : null}
           {!selectedTool || selectedTool === 'agri' ? <AgriLandTools colors={colors} /> : null}

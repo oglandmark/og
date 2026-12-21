@@ -2112,7 +2112,7 @@ export default function HomeScreen() {
           {([
             { icon: 'map-pin' as const, label: 'Search properties', sub: 'Browse live property listings', kind: 'explore', tone: 'blue' },
             { icon: 'trending-up' as const, label: 'Price estimator', sub: 'Estimate using your own details', kind: 'tool', toolKey: 'price', tone: 'blue' },
-            { icon: 'maximize-2' as const, label: 'Area converter', sub: 'Marla, Kanal, sq ft and more', kind: 'tool', toolKey: 'area', tone: 'blue' },
+            { icon: 'maximize-2' as const, label: 'Land calculator', sub: 'Measure plot sides & diagonals', kind: 'tool', toolKey: 'area', tone: 'blue' },
             { icon: 'percent' as const, label: 'ROI calculator', sub: 'Model costs and returns', kind: 'tool', toolKey: 'roi', tone: 'blue' },
             { icon: 'calendar' as const, label: 'Payment plans', sub: 'Explore live developer projects', kind: 'projects', tone: 'gold' },
             { icon: 'bookmark' as const, label: 'Saved searches', sub: 'Open your saved filters', kind: 'profile', tone: 'gold' },

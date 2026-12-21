@@ -763,7 +763,7 @@ function AgentCard({ agent, colors, isDuplicate = false, onPress }: { agent: Sam
 
   return (
     <View
-      style={[ac.card, { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy }]}
+      style={[ac.card, { backgroundColor: colors.marketplaceCanvas, shadowColor: colors.marketplaceNavy }]}
       accessibilityElementsHidden={isDuplicate}
       importantForAccessibility={isDuplicate ? 'no-hide-descendants' : 'auto'}
     >

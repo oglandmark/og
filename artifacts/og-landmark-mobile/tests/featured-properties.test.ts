@@ -140,6 +140,7 @@ test('Home shows every public Admin-approved agent in the moving carousel', () =
   const start = home.indexOf('function AgentCard');
   const end = home.indexOf('const ac =', start);
   const card = home.slice(start, end);
+  assert.match(card, /backgroundColor: colors\.marketplaceCanvas/);
   assert.match(card, />Call</);
   assert.match(card, />Chat</);
 });

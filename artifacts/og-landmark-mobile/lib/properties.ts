@@ -18,6 +18,8 @@ export type Property = {
   address: string;
   lat: number;
   lng: number;
+  /** True only when the live API supplied a valid coordinate pair. */
+  coordinatesProvided?: boolean;
   /** Structured backend location; lat/lng remain compatibility fields. */
   location?: {
     latitude?: number;
@@ -917,6 +919,12 @@ export function apiPropertyToProperty(ap: {
   const lng = isFinite(structuredLng) && structuredLng !== 0
     ? structuredLng
     : isFinite(rawLng) && rawLng !== 0 ? rawLng : 73.4537;
+  const sourceLat = isFinite(structuredLat) && structuredLat !== 0 ? structuredLat : rawLat;
+  const sourceLng = isFinite(structuredLng) && structuredLng !== 0 ? structuredLng : rawLng;
+  const coordinatesProvided = isFinite(sourceLat) && isFinite(sourceLng)
+    && sourceLat >= -90 && sourceLat <= 90
+    && sourceLng >= -180 && sourceLng <= 180
+    && !(sourceLat === 0 && sourceLng === 0);
   const detailMetadata = getPropertyDetailMetadata(ap);
 
   return {
@@ -933,6 +941,7 @@ export function apiPropertyToProperty(ap: {
     address:     ap.address?.trim() || ap.location?.streetAddress?.trim() || '',
     lat,
     lng,
+    coordinatesProvided,
     location: {
       latitude: lat,
       longitude: lng,
@@ -949,7 +958,7 @@ export function apiPropertyToProperty(ap: {
       district: ap.location?.district?.trim() || '',
       tehsil: ap.location?.tehsil?.trim() || '',
       village: ap.location?.locality?.trim() || '',
-      gps: `${lat}, ${lng}`,
+      gps: coordinatesProvided ? `${lat}, ${lng}` : '',
     },
     description: ap.description?.trim() || '',
     image,

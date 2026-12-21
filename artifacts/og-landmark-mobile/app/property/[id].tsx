@@ -26,7 +26,7 @@ import { AnimatedReveal } from '@/components/AnimatedReveal';
 // BlurView removed — crashes Android
 import { PropertyGalleryModal } from '@/components/PropertyGalleryModal';
 import { shareProperty } from '@/lib/share';
-import { WhatsAppLogo } from '@/components/WhatsAppIcon';
+import { WhatsAppIconOnly } from '@/components/WhatsAppIcon';
 import { recordVisit } from '@/lib/visitHistoryStore';
 import { addInquiry } from '@/lib/inquiriesStore';
 import { toApiAppointmentTime } from '@/lib/appointmentTime';
@@ -713,7 +713,7 @@ function PropertyDetailScreen() {
   const agentPhone = PUBLIC_CONTACT_PHONE_E164;
   const waUrl = publicWhatsAppUrl(`I am interested in ${property.title}`);
   const smsUrl = `sms:${PUBLIC_CONTACT_PHONE}`;
-  const bottomBarH = insets.bottom + 70;
+  const bottomBarH = insets.bottom + 82;
   const displayDescription = getPropertyDescriptionForDisplay(property.description);
 
   const requireSignIn = (action: 'inquiry' | 'visit') => {
@@ -786,9 +786,9 @@ function PropertyDetailScreen() {
 
   return (
     <>
-    <ScrollView style={[styles.screen, { backgroundColor: colors.background }]} contentContainerStyle={{ paddingBottom: bottomBarH + 16 }} showsVerticalScrollIndicator={false}>
+      <ScrollView style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]} contentContainerStyle={{ paddingBottom: bottomBarH + 20 }} showsVerticalScrollIndicator={false}>
       {/* ── Hero Gallery: swipeable images with pagination dots ── */}
-      <View style={[styles.imageWrap, { overflow: 'hidden' }]}>
+      <View style={[styles.imageWrap, { overflow: 'hidden', borderBottomLeftRadius: 26, borderBottomRightRadius: 26 }]}>
         <ScrollView
           ref={galleryScrollRef}
           horizontal
@@ -805,7 +805,7 @@ function PropertyDetailScreen() {
         >
           {images.map((img, i) => (
             <Pressable key={i} onPress={() => setGalleryVisible(true)} accessibilityLabel="Open full-screen gallery">
-              <Image source={img} style={{ width: screenWidth, height: 352 }} resizeMode="cover" />
+            <Image source={img} style={{ width: screenWidth, height: 330 }} resizeMode="cover" />
             </Pressable>
           ))}
         </ScrollView>
@@ -845,13 +845,13 @@ function PropertyDetailScreen() {
         {/* Bottom: status badge + image count */}
         <View style={styles.imageBottomRow} pointerEvents="none">
           <View style={styles.imageBadgeGroup}>
-            <NavyGradientSurface style={styles.imageStatusBadge}>
+            <NavyGradientSurface style={[styles.imageStatusBadge, { backgroundColor: colors.marketplaceBlue }]}>
               <Text style={styles.imageLabelText}>{property.status}</Text>
             </NavyGradientSurface>
             {property.isNegotiable && (
-              <View style={[styles.imageNegotiableBadge, { backgroundColor: colors.accent }]}>
-                <Feather name="tag" size={10} color={colors.accentForeground} />
-                <Text style={[styles.imageNegotiableText, { color: colors.accentForeground }]}>Negotiable</Text>
+              <View style={[styles.imageNegotiableBadge, { backgroundColor: colors.marketplaceGold }]}>
+                <Feather name="tag" size={10} color={colors.marketplaceGoldForeground} />
+                <Text style={[styles.imageNegotiableText, { color: colors.marketplaceGoldForeground }]}>Negotiable</Text>
               </View>
             )}
           </View>
@@ -883,6 +883,7 @@ function PropertyDetailScreen() {
       <PropertyMediaStrip
         property={property}
         activeIndex={activeImage}
+        variant="detail"
         onSelect={(i) => {
           setActiveImage(i);
           galleryScrollRef.current?.scrollTo({ x: i * screenWidth, animated: true });
@@ -897,24 +898,31 @@ function PropertyDetailScreen() {
       />
 
       <AnimatedReveal distance={18}>
-      <View style={styles.content}>
+        <View style={[styles.content, { backgroundColor: colors.marketplaceCanvas }]}>
         <View style={styles.detailTop}>
           <View style={styles.detailTitleWrap}>
-            <Text style={[styles.type, { color: colors.primary }]}>{property.type.toUpperCase()}</Text>
-            <Text style={[styles.title, { color: colors.foreground }]}>{property.title}</Text>
-            <View style={styles.location}><Feather name="map-pin" size={14} color={colors.mutedForeground} /><Text style={[styles.locationText, { color: colors.mutedForeground }]}>{getCompletePropertyAddress(property)}</Text></View>
+            <View style={styles.eyebrow}><View style={[styles.goldMarker, { backgroundColor: colors.marketplaceGold }]} /><Text style={[styles.type, { color: colors.marketplaceMuted }]}>{property.type.toUpperCase()}</Text></View>
+            <Text style={[styles.title, { color: colors.marketplaceNavy }]}>{property.title}</Text>
+            <View style={styles.location}>
+              <Feather name="map-pin" size={14} color={colors.marketplaceBlue} />
+              <Text style={[styles.locationText, { color: colors.marketplaceMuted }]}>
+                {property.coordinatesProvided
+                  ? `Pinned location · ${property.lat.toFixed(5)}, ${property.lng.toFixed(5)}`
+                  : getCompletePropertyAddress(property)}
+              </Text>
+            </View>
             <View style={styles.priceRow}>
-              <Text style={[styles.price, { color: colors.foreground }]}>{formatPrice(property.price, property.status)}</Text>
+              <Text style={[styles.price, { color: colors.marketplaceBlue }]}>{formatPrice(property.price, property.status)}</Text>
               {property.isNegotiable && (
-                <View style={[styles.priceNegotiablePill, { backgroundColor: colors.accent + '30', borderColor: colors.accent + '70' }]}>
-                  <Text style={[styles.priceNegotiableText, { color: colors.accentForeground }]}>Price negotiable</Text>
+                <View style={[styles.priceNegotiablePill, { backgroundColor: colors.marketplaceGold + '35', borderColor: colors.marketplaceGold + '90' }]}>
+                  <Text style={[styles.priceNegotiableText, { color: colors.marketplaceGoldForeground }]}>Price negotiable</Text>
                 </View>
               )}
             </View>
           </View>
         </View>
 
-        <View style={[styles.features, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={[styles.features, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }]}>
           <Feature icon="home" value={property.bedrooms > 0 ? `${property.bedrooms}` : '—'} label="Beds" colors={colors} divider />
           <Feature icon="droplet" value={property.bathrooms > 0 ? `${property.bathrooms}` : '—'} label="Baths" colors={colors} divider />
           <Feature icon="maximize"
@@ -927,15 +935,15 @@ function PropertyDetailScreen() {
         {/* Verified badge + listing freshness */}
         <View style={styles.verifiedRow}>
           {property.verified === true && (
-            <View style={[styles.verifiedBadge, { backgroundColor: colors.accent, borderColor: colors.accent }]}>
-              <Feather name="shield" size={11} color={colors.accentForeground} />
-              <Text style={[styles.verifiedBadgeText, { color: colors.accentForeground }]}>OG VERIFIED</Text>
+            <View style={[styles.verifiedBadge, { backgroundColor: colors.marketplaceGold, borderColor: colors.marketplaceGold }]}>
+              <Feather name="shield" size={11} color={colors.marketplaceGoldForeground} />
+              <Text style={[styles.verifiedBadgeText, { color: colors.marketplaceGoldForeground }]}>OG VERIFIED</Text>
             </View>
           )}
           {property.listedDate ? (
-            <View style={[styles.listedPill, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
-              <Feather name="clock" size={9} color={colors.mutedForeground} />
-              <Text style={[styles.listedPillText, { color: colors.mutedForeground }]}>Listed {property.listedDate}</Text>
+            <View style={[styles.listedPill, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
+              <Feather name="clock" size={9} color={colors.marketplaceBlue} />
+              <Text style={[styles.listedPillText, { color: colors.marketplaceNavy }]}>Listed {property.listedDate}</Text>
             </View>
           ) : null}
         </View>
@@ -944,7 +952,7 @@ function PropertyDetailScreen() {
         <View style={styles.actionRow}>
           <NavyGradientPressable
             onPress={openBooking}
-             style={({ pressed }) => [styles.cta, styles.primaryCta, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.85 : 1 }]}
+            style={({ pressed }) => [styles.cta, styles.primaryCta, { ...glassControlStyle(colors, 'action'), backgroundColor: colors.marketplaceBlue, opacity: pressed ? 0.85 : 1 }]}
           >
             <Feather name="calendar" size={16} color="#FFFDF7" />
             <Text style={[styles.ctaText, { color: '#FFFDF7' }]}>Schedule a Visit</Text>
@@ -960,15 +968,15 @@ function PropertyDetailScreen() {
 
         {property.verified === true && (
           <>
-            <View style={styles.sectionSpacer} />
-            <NavyGradientSurface style={[styles.docCard, { backgroundColor: colors.primary, borderColor: colors.accent + '77' }]}>
+            <View style={styles.sectionHeading}><View style={[styles.goldMarker, { backgroundColor: colors.marketplaceGold }]} /><Text style={[styles.sectionTitle, { color: colors.marketplaceNavy }]}>Property verification</Text></View>
+            <NavyGradientSurface style={[styles.docCard, { backgroundColor: colors.marketplaceBlue, borderColor: colors.marketplaceGold + '99' }]}>
               <View style={styles.docHeader}>
-                <Feather name="shield" size={14} color={colors.accent} />
-                <Text style={[styles.docTitle, { color: colors.actionForeground }]}>Property verification</Text>
+                <Feather name="shield" size={14} color={colors.marketplaceGold} />
+                <Text style={[styles.docTitle, { color: colors.actionForeground }]}>Verified listing</Text>
               </View>
               <View style={styles.docVerifiedHeading}>
-                <View style={[styles.docVerifiedIcon, { backgroundColor: colors.accent }]}>
-                  <Feather name="shield" size={18} color={colors.accentForeground} />
+                <View style={[styles.docVerifiedIcon, { backgroundColor: colors.marketplaceGold }]}>
+                  <Feather name="shield" size={18} color={colors.marketplaceGoldForeground} />
                 </View>
                 <Text style={[styles.docVerifiedHeadingText, { color: colors.actionForeground }]}>Verified by OG Landmark</Text>
               </View>
@@ -976,9 +984,9 @@ function PropertyDetailScreen() {
           </>
         )}
 
-        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>About this property</Text>
+        <View style={styles.sectionHeading}><View style={[styles.goldMarker, { backgroundColor: colors.marketplaceGold }]} /><Text style={[styles.sectionTitle, { color: colors.marketplaceNavy }]}>About this property</Text></View>
         {(displayDescription || property.ownershipStatus || property.isNegotiable || (property.documents?.length ?? 0) > 0) && (
-          <View style={[styles.aboutCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <View style={[styles.aboutCard, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
             {displayDescription ? (
               <Text style={[styles.description, { color: colors.mutedForeground }]}>{displayDescription}</Text>
             ) : null}
@@ -990,9 +998,9 @@ function PropertyDetailScreen() {
                 </View>
               ) : null}
               {property.isNegotiable ? (
-                <View style={[styles.aboutPill, { backgroundColor: colors.accent + '35' }]}>
-                  <Feather name="tag" size={11} color={colors.accentForeground} />
-                  <Text style={[styles.aboutPillText, { color: colors.accentForeground }]}>Price is negotiable</Text>
+                  <View style={[styles.aboutPill, { backgroundColor: colors.marketplaceGold + '35' }]}>
+                    <Feather name="tag" size={11} color={colors.marketplaceGoldForeground} />
+                    <Text style={[styles.aboutPillText, { color: colors.marketplaceGoldForeground }]}>Price is negotiable</Text>
                 </View>
               ) : null}
             </View>
@@ -1014,16 +1022,16 @@ function PropertyDetailScreen() {
 
         {property.amenities && property.amenities.length > 0 && (
           <>
-            <View style={styles.sectionHeadingRow}>
-              <Text style={[styles.sectionTitle, styles.sectionTitleInRow, { color: colors.foreground }]}>Amenities</Text>
-              {property.verified === true ? <Text style={[styles.verifiedLabel, { color: colors.primary }]}>VERIFIED</Text> : null}
+            <View style={[styles.sectionHeadingRow, styles.sectionHeading]}>
+              <View style={styles.sectionHeadingLeft}><View style={[styles.goldMarker, { backgroundColor: colors.marketplaceGold }]} /><Text style={[styles.sectionTitle, styles.sectionTitleInRow, { color: colors.marketplaceNavy }]}>Amenities</Text></View>
+              {property.verified === true ? <Text style={[styles.verifiedLabel, { color: colors.marketplaceGoldForeground, backgroundColor: colors.marketplaceGold + '35' }]}>VERIFIED</Text> : null}
             </View>
-            <View style={[styles.amenityPanel, { backgroundColor: colors.card, borderColor: colors.border }]}>
+            <View style={[styles.amenityPanel, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
               <View style={styles.amenityGrid}>
                 {property.amenities.map((amenity) => (
-                  <View key={amenity} style={[styles.amenity, { backgroundColor: colors.background, borderColor: colors.border }]}>
-                    <Feather name="check" size={13} color={colors.accentForeground} />
-                    <Text style={[styles.amenityText, { color: colors.foreground }]}>{amenity}</Text>
+                <View key={amenity} style={[styles.amenity, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
+                    <Feather name="check" size={13} color={colors.marketplaceGoldForeground} />
+                    <Text style={[styles.amenityText, { color: colors.marketplaceNavy }]}>{amenity}</Text>
                   </View>
                 ))}
               </View>
@@ -1122,8 +1130,8 @@ function PropertyDetailScreen() {
           </NavyGradientSurface>
         )}
 
-        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Location</Text>
-        <View style={[styles.listingMeta, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={styles.sectionHeading}><View style={[styles.goldMarker, { backgroundColor: colors.marketplaceGold }]} /><Text style={[styles.sectionTitle, { color: colors.marketplaceNavy }]}>Location</Text></View>
+        <View style={[styles.listingMeta, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
           <View style={styles.locationMetaItem}>
             <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>PROPERTY TYPE</Text>
             <Text style={[styles.metaValue, { color: colors.foreground }]}>{property.type}</Text>
@@ -1149,7 +1157,9 @@ function PropertyDetailScreen() {
             <LocationLine label="District" value={property.locationDetails.district} colors={colors} />
             <LocationLine label="Tehsil" value={property.locationDetails.tehsil} colors={colors} />
             <LocationLine label="Village / Mauza" value={property.locationDetails.village} colors={colors} />
-            <LocationLine label="GPS Coordinates" value={property.locationDetails.gps} colors={colors} />
+            {(property.coordinatesProvided || property.isDemo) && property.locationDetails.gps ? (
+              <LocationLine label="GPS Coordinates" value={property.locationDetails.gps} colors={colors} />
+            ) : null}
           </View>
         )}
 
@@ -1167,8 +1177,8 @@ function PropertyDetailScreen() {
             <Text style={[styles.agentTitle, { color: colors.mutedForeground }]}>{property.agentTitle}</Text>
           </View>
           <View style={{ flexDirection: 'row', gap: 8 }}>
-            <Pressable onPress={() => Linking.openURL(waUrl)} style={[styles.callButton, glassControlStyle(colors, 'secondary')]}>
-              <WhatsAppLogo size={20} />
+          <Pressable onPress={() => Linking.openURL(waUrl)} style={[styles.callButton, glassControlStyle(colors, 'secondary')]}>
+              <WhatsAppIconOnly size={20} color={colors.marketplaceBlue} />
             </Pressable>
             <NavyGradientPressable onPress={() => Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`)} style={[styles.callButton, glassControlStyle(colors, 'action')]}>
               <Feather name="phone" size={17} color={colors.actionForeground} />
@@ -1181,11 +1191,11 @@ function PropertyDetailScreen() {
     </ScrollView>
 
     {/* ── Fixed bottom contact bar ─────────────────────────────────────── */}
-    <View style={[styles.fixedBar, { backgroundColor: colors.card, borderTopColor: colors.border, paddingBottom: insets.bottom + 10 }]}>
+    <View style={[styles.fixedBar, { backgroundColor: colors.marketplaceSurface, bottom: insets.bottom + 10, shadowColor: colors.marketplaceNavy }]}>
       {/* Call icon */}
       <Pressable
         onPress={() => Linking.openURL(`tel:${agentPhone}`)}
-        style={({ pressed }) => [styles.fixedIconBtn, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.75 : 1 }]}
+        style={({ pressed }) => [styles.fixedIconBtn, { ...glassControlStyle(colors, 'secondary'), borderColor: colors.marketplaceBorder, backgroundColor: colors.marketplaceSurface, opacity: pressed ? 0.75 : 1 }]}
         accessibilityRole="button" accessibilityLabel="Call agent"
       >
         <Feather name="phone" size={20} color={colors.action} />
@@ -1194,7 +1204,7 @@ function PropertyDetailScreen() {
       {/* Inquiry — always reachable above the Android home indicator */}
       <Pressable
         onPress={openInquiry}
-        style={({ pressed }) => [styles.fixedInquiryBtn, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.75 : 1 }]}
+        style={({ pressed }) => [styles.fixedInquiryBtn, { ...glassControlStyle(colors, 'secondary'), borderColor: colors.marketplaceBorder, backgroundColor: colors.marketplaceSurface, opacity: pressed ? 0.75 : 1 }]}
         accessibilityRole="button" accessibilityLabel="Send an inquiry"
       >
         <Feather name="message-circle" size={19} color={colors.action} />
@@ -1213,10 +1223,10 @@ function PropertyDetailScreen() {
       {/* WhatsApp */}
       <Pressable
         onPress={() => Linking.openURL(waUrl)}
-        style={({ pressed }) => [styles.fixedWaBtn, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.75 : 1 }]}
+        style={({ pressed }) => [styles.fixedWaBtn, { backgroundColor: colors.marketplaceBlue, opacity: pressed ? 0.75 : 1 }]}
         accessibilityRole="button" accessibilityLabel="WhatsApp"
       >
-        <WhatsAppLogo size={42} />
+        <WhatsAppIconOnly size={23} color={colors.marketplaceSurface} />
       </Pressable>
     </View>
 
@@ -1271,6 +1281,7 @@ function PropertyDetailMap({
     : property.lng;
 
   const hasCoords =
+    (property.coordinatesProvided === true || property.isDemo === true) &&
     isFinite(latitude) &&
     isFinite(longitude) &&
     !(latitude === 0 && longitude === 0) &&
@@ -1278,10 +1289,10 @@ function PropertyDetailMap({
     longitude >= -180 && longitude <= 180;
 
   return (
-    <View style={[styles.detailMapCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
+      <View style={[styles.detailMapCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder, shadowColor: colors.marketplaceNavy }]}>
       <View style={styles.detailMapSurface}>
         {!hasCoords ? (
-          <View style={[styles.detailMapNoCoords, { backgroundColor: colors.secondary }]}>
+          <View style={[styles.detailMapNoCoords, { backgroundColor: colors.marketplaceSurface }]}>
             <Feather name="x-circle" size={28} color={colors.mutedForeground} />
             <Text style={[styles.detailMapNoCoordsText, { color: colors.mutedForeground }]}>
               Location not available
@@ -1291,6 +1302,7 @@ function PropertyDetailMap({
           <StaticMap
             latitude={latitude}
             longitude={longitude}
+            satellite={false}
             interactive
           />
         )}
@@ -1373,10 +1385,10 @@ function AgriRow({ icon, label, value, colors, accent, isLast }: {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  imageWrap: { height: 352, position: 'relative' },
+  imageWrap: { height: 330, position: 'relative' },
   image: { width: '100%', height: '100%' },
   imageTap: { flex: 1 },
-  imageShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0, 31, 63, 0.28)' },
+  imageShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0, 31, 63, 0.23)' },
   backRow: { position: 'absolute', left: 20, right: 20, flexDirection: 'row', justifyContent: 'space-between' },
   topActions: { flexDirection: 'row', gap: 8 },
   roundButton: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
@@ -1389,29 +1401,33 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: 20, paddingTop: 20 },
   detailTop: { gap: 13 },
   detailTitleWrap: { flex: 1 },
-  type: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.4, marginBottom: 9 },
-  title: { fontFamily: 'PlayfairDisplay_600SemiBold', fontSize: 25, lineHeight: 33, letterSpacing: 0 },
+  eyebrow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
+  goldMarker: { width: 4, height: 16, borderRadius: 2 },
+  type: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5 },
+  title: { fontFamily: 'Inter_700Bold', fontSize: 25, lineHeight: 31, letterSpacing: -0.5 },
   location: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10 },
   locationText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16 },
   priceRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 9, marginTop: 15 },
-  price: { fontFamily: 'Inter_700Bold', fontSize: 24 },
+  price: { fontFamily: 'Inter_700Bold', fontSize: 25, letterSpacing: -0.3 },
   priceNegotiablePill: { borderWidth: 1, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 6 },
   priceNegotiableText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
-  features: { borderWidth: 1, borderRadius: 20, marginTop: 20, paddingVertical: 14, flexDirection: 'row', justifyContent: 'space-around', shadowColor: '#001F3F', shadowOpacity: 0.07, shadowRadius: 13, shadowOffset: { width: 0, height: 5 }, elevation: 2 },
+  features: { borderWidth: 1, borderRadius: 22, marginTop: 22, paddingVertical: 15, flexDirection: 'row', justifyContent: 'space-around', shadowOpacity: 0.08, shadowRadius: 13, shadowOffset: { width: 0, height: 5 }, elevation: 2 },
   feature: { flex: 1, alignItems: 'center', gap: 4, paddingHorizontal: 3 },
   featureDivider: { borderRightWidth: 1 },
-  featureIconBox: { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', marginBottom: 1 },
+  featureIconBox: { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginBottom: 1 },
   featureValue: { fontFamily: 'Inter_700Bold', fontSize: 13, lineHeight: 17, marginTop: 1, textAlign: 'center' },
   featureLabel: { fontFamily: 'Inter_400Regular', fontSize: 9, letterSpacing: 0.2, textAlign: 'center' },
-  sectionTitle: { fontFamily: 'PlayfairDisplay_600SemiBold', fontSize: 18, marginTop: 25, marginBottom: 9 },
+  sectionHeading: { flexDirection: 'row', alignItems: 'center', gap: 9, marginTop: 25, marginBottom: 10 },
+  sectionHeadingLeft: { flexDirection: 'row', alignItems: 'center', gap: 9 },
+  sectionTitle: { fontFamily: 'Inter_700Bold', fontSize: 17, letterSpacing: -0.2 },
   sectionHeadingRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: 4 },
-  sectionTitleInRow: { marginBottom: 9 },
-  verifiedLabel: { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, marginBottom: 11 },
+  sectionTitleInRow: { marginBottom: 0 },
+  verifiedLabel: { overflow: 'hidden', fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, marginBottom: 0, borderRadius: 9, paddingHorizontal: 10, paddingVertical: 6 },
   description: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 21 },
-  amenityPanel: { borderRadius: 18, borderWidth: 1, padding: 14 },
+  amenityPanel: { borderRadius: 21, borderWidth: 1, padding: 15 },
   amenityGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  amenity: { width: '48%', minHeight: 40, borderRadius: 12, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', gap: 7 },
-  amenityText: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 10, lineHeight: 14 },
+  amenity: { width: '48%', minHeight: 42, borderRadius: 13, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', gap: 7 },
+  amenityText: { flex: 1, fontFamily: 'Inter_600SemiBold', fontSize: 11, lineHeight: 15 },
   intelligenceCard: { borderRadius: 18, padding: 16, marginTop: 24 },
   intelligenceTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   intelligenceEyebrow: { color: brandColors.light.splashWhite, fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, marginBottom: 7 },
@@ -1421,10 +1437,10 @@ const styles = StyleSheet.create({
   scoreOutOf: { fontFamily: 'Inter_500Medium', fontSize: 9, marginTop: -2 },
   intelligenceCopy: { color: '#FFFDF7CC', fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 15, marginTop: 13 },
   landSize: { color: brandColors.light.splashWhite, fontFamily: 'Inter_600SemiBold', fontSize: 10, lineHeight: 16, marginTop: 12 },
-  listingMeta: { borderWidth: 1, borderRadius: 17, paddingHorizontal: 13, paddingVertical: 14, flexDirection: 'row', justifyContent: 'space-between', gap: 8 },
+  listingMeta: { borderWidth: 1, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 16, flexDirection: 'row', justifyContent: 'space-between', gap: 8 },
   locationMetaItem: { flex: 1, minWidth: 0 },
-  metaLabel: { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 0.9, marginBottom: 6 },
-  metaValue: { fontFamily: 'Inter_600SemiBold', fontSize: 10, maxWidth: 100, lineHeight: 15 },
+  metaLabel: { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1.1, marginBottom: 7 },
+  metaValue: { fontFamily: 'Inter_600SemiBold', fontSize: 11, maxWidth: 100, lineHeight: 16 },
   mapCard: { borderRadius: 20, overflow: 'hidden', marginTop: 1, shadowColor: '#001F3F', shadowOpacity: 0.06, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 2 },
   mapSurface: { height: 188, overflow: 'hidden', position: 'relative' },
   mapRoad: { position: 'absolute', height: 18, borderRadius: 10, transform: [{ rotate: '28deg' }] },
@@ -1454,19 +1470,19 @@ const styles = StyleSheet.create({
   agentTitle: { fontFamily: 'Inter_400Regular', fontSize: 10 },
   callButton: { width: 38, height: 38, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   // Document verification card
-  docCard:      { borderRadius: 20, borderWidth: 1, padding: 16, marginBottom: 20, overflow: 'hidden' },
+  docCard:      { borderRadius: 22, borderWidth: 1, padding: 17, marginBottom: 20, overflow: 'hidden' },
   docHeader:    { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 14 },
   docTitle:     { fontFamily: 'Inter_700Bold', fontSize: 13, letterSpacing: 0.2 },
   docVerifiedHeading: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 16 },
   docVerifiedIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   docVerifiedHeadingText: { fontFamily: 'Inter_700Bold', fontSize: 16 },
   aboutCard: { borderWidth: 1, borderRadius: 18, padding: 15, gap: 12 },
-  aboutBadges: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
+  aboutBadges: { flexDirection: 'column', alignItems: 'flex-start', gap: 8 },
   aboutPill: { minHeight: 30, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 5 },
   aboutPillText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
   documentsSection: { borderTopWidth: 1, paddingTop: 12, gap: 9 },
   documentsHeading: { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1.2 },
-  documentsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
+  documentsGrid: { flexDirection: 'column', alignItems: 'flex-start', gap: 8 },
   documentChip: { minHeight: 30, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 5 },
   documentChipText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
   actionRow:     { flexDirection: 'row', gap: 9, marginTop: 20 },
@@ -1504,15 +1520,15 @@ const styles = StyleSheet.create({
   listedPill:      { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 5 },
   listedPillText:  { fontFamily: 'Inter_400Regular', fontSize: 9 },
   // ── Fixed bottom contact bar ────────────────────────────────────────────────
-  fixedBar:     { position: 'absolute', bottom: 0, left: 0, right: 0, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingTop: 12, borderTopWidth: 1, shadowColor: '#001F3F', shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: -3 }, elevation: 8 },
-  fixedIconBtn: { width: 46, height: 46, borderRadius: 13, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
-  fixedInquiryBtn: { width: 46, height: 46, borderRadius: 13, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
-  fixedCallBtn: { flex: 1, height: 46, borderRadius: 13, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7 },
-  fixedCallTxt: { fontFamily: 'Inter_700Bold', fontSize: 15 },
-  fixedWaBtn:   { width: 46, height: 46, alignItems: 'center', justifyContent: 'center' },
+  fixedBar:     { position: 'absolute', left: 14, right: 14, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 9, paddingTop: 9, paddingBottom: 9, borderRadius: 22, shadowOpacity: 0.15, shadowRadius: 18, shadowOffset: { width: 0, height: 5 }, elevation: 10 },
+  fixedIconBtn: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+  fixedInquiryBtn: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+  fixedCallBtn: { flex: 1, height: 46, borderRadius: 15, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7 },
+  fixedCallTxt: { fontFamily: 'Inter_700Bold', fontSize: 13 },
+  fixedWaBtn:   { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   // ── Property detail Mapbox location card ────────────────────────────────────
-  detailMapCard:         { borderRadius: 20, overflow: 'hidden', marginBottom: 12, elevation: 2, shadowColor: '#001F3F', shadowOpacity: 0.06, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
-  detailMapSurface:      { height: 200, overflow: 'hidden', position: 'relative' },
+  detailMapCard:         { borderRadius: 22, overflow: 'hidden', marginBottom: 12, elevation: 2, shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
+  detailMapSurface:      { height: 250, overflow: 'hidden', position: 'relative' },
   detailMapNoCoords:     { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', gap: 10 },
   detailMapNoCoordsText: { fontFamily: 'Inter_400Regular', fontSize: 13 },
   detailMapLocRow:       { flexDirection: 'row', alignItems: 'flex-start', gap: 7, paddingHorizontal: 14, paddingVertical: 10, borderTopWidth: 1 },

@@ -79,13 +79,17 @@ export function PropertyMediaStrip({
   activeIndex,
   onSelect,
   compact = false,
+  variant = 'default',
 }: {
   property: Property;
   activeIndex: number;
   onSelect: (index: number) => void;
   compact?: boolean;
+  variant?: 'default' | 'detail';
 }) {
   const colors = useColors();
+  const isDetailVariant = variant === 'detail' && !compact;
+  const thumbSize = compact ? 42 : isDetailVariant ? 66 : THUMB_SIZE;
   const [videoVisible,  setVideoVisible]  = useState(false);
   const [isBuffering,   setIsBuffering]   = useState(true);
   const [hasError,      setHasError]      = useState(false);
@@ -112,7 +116,7 @@ export function PropertyMediaStrip({
   const canScrollRight = stripOffset < stripContentWidth - stripWidth - 4;
 
   function moveStrip(direction: -1 | 1) {
-    const step = (THUMB_SIZE + 8) * 2;
+    const step = (thumbSize + 8) * 2;
     const nextOffset = Math.max(
       0,
       Math.min(stripOffset + direction * step, Math.max(0, stripContentWidth - stripWidth)),
@@ -158,14 +162,19 @@ export function PropertyMediaStrip({
   return (
     <>
       {/* ── Thumbnail Strip ─────────────────────────────────────────── */}
-      <NavyGradientSurface style={[s.strip, compact && s.compactStrip, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
+      <NavyGradientSurface style={[
+        s.strip,
+        isDetailVariant && s.detailStrip,
+        compact && s.compactStrip,
+        { backgroundColor: isDetailVariant ? colors.marketplaceCanvas : colors.card, borderBottomColor: isDetailVariant ? colors.marketplaceCanvas : colors.border },
+      ]}>
         <ScrollView
           ref={stripRef}
           horizontal
           nestedScrollEnabled
           directionalLockEnabled
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={[s.row, compact && s.compactRow]}
+          contentContainerStyle={[s.row, isDetailVariant && s.detailRow, compact && s.compactRow]}
           scrollEventThrottle={16}
           onLayout={(event) => setStripWidth(event.nativeEvent.layout.width)}
           onContentSizeChange={(width) => setStripContentWidth(width)}
@@ -177,7 +186,13 @@ export function PropertyMediaStrip({
               <Pressable
                 key={i}
                 onPress={() => onSelect(i)}
-                 style={[s.thumb, compact && s.compactThumb, glassControlStyle(colors, selected ? 'selected' : 'secondary'), selected && s.thumbSelected]}
+                style={[
+                  s.thumb,
+                  isDetailVariant && s.detailThumb,
+                  compact && s.compactThumb,
+                  isDetailVariant ? { borderColor: selected ? colors.marketplaceGold : 'transparent' } : null,
+                  selected && (isDetailVariant ? [s.detailThumbSelected, { shadowColor: colors.marketplaceNavy }] : s.thumbSelected),
+                ]}
                 accessibilityLabel={`Property image ${i + 1}`}
               >
                 <Image source={src} style={s.thumbImg} resizeMode="cover" />
@@ -190,7 +205,13 @@ export function PropertyMediaStrip({
           {/* Video tile */}
           <NavyGradientPressable
             onPress={hasVideo ? openVideo : undefined}
-            style={[s.videoTile, compact && s.compactVideoTile, !hasVideo && s.videoTileDim]}
+            style={[
+              s.videoTile,
+              isDetailVariant && s.detailVideoTile,
+              compact && s.compactVideoTile,
+              isDetailVariant ? { borderColor: colors.marketplaceBlue, backgroundColor: colors.marketplaceBlue } : null,
+              !hasVideo && s.videoTileDim,
+            ]}
             accessibilityLabel="Play property video tour"
           >
             {/* Blurred background from first image */}
@@ -217,7 +238,7 @@ export function PropertyMediaStrip({
               event.stopPropagation();
               moveStrip(-1);
             }}
-                style={[s.stripArrow, compact && s.compactStripArrow, s.stripArrowLeft, glassControlStyle(colors, 'action')]}
+                style={[s.stripArrow, isDetailVariant && s.detailStripArrow, compact && s.compactStripArrow, s.stripArrowLeft, glassControlStyle(colors, 'action')]}
             hitSlop={4}
             accessibilityRole="button"
             accessibilityLabel="Scroll property images left"
@@ -231,7 +252,7 @@ export function PropertyMediaStrip({
               event.stopPropagation();
               moveStrip(1);
             }}
-                style={[s.stripArrow, compact && s.compactStripArrow, s.stripArrowRight, glassControlStyle(colors, 'action')]}
+                style={[s.stripArrow, isDetailVariant && s.detailStripArrow, compact && s.compactStripArrow, s.stripArrowRight, glassControlStyle(colors, 'action')]}
             hitSlop={4}
             accessibilityRole="button"
             accessibilityLabel="Scroll property images right"
@@ -442,12 +463,11 @@ export function PropertyVideoModal({
 const s = StyleSheet.create({
   strip: {
     height: STRIP_H,
-    backgroundColor: '#001F3F',
     borderBottomWidth: 1,
-    borderBottomColor: brandColors.light.splashWhite + '26',
     position: 'relative',
   },
-  compactStrip: { height: 58 },
+  detailStrip: { height: STRIP_H + 24, borderBottomWidth: 0 },
+  compactStrip: { height: 70 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -455,6 +475,7 @@ const s = StyleSheet.create({
     paddingVertical: 10,
     gap: 8,
   },
+  detailRow: { paddingHorizontal: 20 },
   compactRow: { paddingHorizontal: 10, paddingVertical: 7, gap: 6 },
   stripArrow: {
     position: 'absolute',
@@ -472,6 +493,7 @@ const s = StyleSheet.create({
   stripArrowLeft: { left: 4 },
   stripArrowRight: { right: 4 },
   compactStripArrow: { top: 15, width: 24, height: 24, borderRadius: 12 },
+  detailStripArrow: { top: 33 },
 
   /* Image thumbnails */
   thumb: {
@@ -484,6 +506,13 @@ const s = StyleSheet.create({
   },
   thumbSelected: {
     borderColor: brandColors.light.splashWhite,
+  },
+  detailThumb: { width: 66, height: 66, borderRadius: 11 },
+  detailThumbSelected: {
+    shadowOpacity: 0.12,
+    shadowRadius: 5,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
   },
   compactThumb: { width: 42, height: 42, borderRadius: 7 },
   thumbImg: {
@@ -502,12 +531,13 @@ const s = StyleSheet.create({
     borderRadius: THUMB_RADIUS,
     overflow: 'hidden',
     borderWidth: 2,
-    borderColor: '#001F3F',
+    borderColor: brandColors.light.splashNavy,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#001F3F',
+    backgroundColor: brandColors.light.splashNavy,
     gap: 4,
   },
+  detailVideoTile: { width: 66, height: 66, borderRadius: 11 },
   compactVideoTile: { width: 42, height: 42, borderRadius: 7 },
   videoTileDim: {
     opacity: 0.5,

@@ -15,6 +15,7 @@ import { useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { PopupGlassSurface, popupOptionStyle, popupScrimColor } from '@/components/PopupGlassSurface';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
 import { AnimatedReveal } from '@/components/AnimatedReveal';
 import {
@@ -74,8 +75,8 @@ function AddBlockModal({
   };
 
   return (
-    <NavyGradientSurface style={[modal.overlay]}>
-      <View style={[modal.box, { backgroundColor: colors.card, borderColor: colors.border }]}>
+    <View style={[modal.overlay, { backgroundColor: popupScrimColor(colors) }]}>
+      <PopupGlassSurface colors={colors} style={modal.box} radius={20}>
         <Text style={[modal.title, { color: colors.foreground }]}>Add Block / Phase</Text>
         <Text style={[modal.sub, { color: colors.mutedForeground }]}>e.g. "Block A", "Phase 1", "Tower 1"</Text>
 
@@ -90,7 +91,7 @@ function AddBlockModal({
             const active = status === ds;
             return (
               <Pressable key={ds} onPress={() => setStatus(ds)}
-                style={[modal.chip, glassControlStyle(colors, active ? 'selected' : 'secondary')]}>
+                style={[modal.chip, popupOptionStyle(colors, active)]}>
                 <Text style={[modal.chipText, { color: active ? colors.action : colors.mutedForeground }]}>{ds}</Text>
               </Pressable>
             );
@@ -106,8 +107,8 @@ function AddBlockModal({
             <Text style={[modal.saveText, { color: colors.primaryActionForeground }]}>{saving ? 'Saving...' : 'Add Block'}</Text>
           </NavyGradientPressable>
         </View>
-      </View>
-    </NavyGradientSurface>
+      </PopupGlassSurface>
+    </View>
   );
 }
 
@@ -126,7 +127,7 @@ function ModalField({
         placeholder={placeholder}
         placeholderTextColor={colors.mutedForeground + '88'}
         keyboardType={keyboardType}
-        style={[modal.inputField, { borderColor: colors.border, backgroundColor: colors.secondary, color: colors.foreground }]}
+        style={[modal.inputField, { borderColor: colors.marketplaceBorder, backgroundColor: colors.marketplaceInput, color: colors.marketplaceNavy }]}
       />
     </View>
   );
@@ -464,8 +465,8 @@ const chip = StyleSheet.create({
 
 // ── Modal styles ──────────────────────────────────────────────────────────────
 const modal = StyleSheet.create({
-  overlay:    { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: '#001F3F66', alignItems: 'center', justifyContent: 'center', zIndex: 100 },
-  box:        { width: '90%', borderRadius: 20, padding: 22, gap: 6 },
+  overlay:    { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', zIndex: 100, paddingHorizontal: 18 },
+  box:        { width: '100%', maxWidth: 440, padding: 22, gap: 6 },
   title:      { fontFamily: 'Inter_700Bold', fontSize: 18, marginBottom: 2 },
   sub:        { fontFamily: 'Inter_400Regular', fontSize: 12, marginBottom: 10 },
   label:      { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginBottom: 6 },

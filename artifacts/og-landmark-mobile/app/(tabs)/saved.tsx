@@ -20,6 +20,7 @@ import { useTabBarScrollHandler } from '@/context/TabBarScrollContext';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
 import { glassControlStyle } from '@/components/glassControls';
+import { popupOptionStyle } from '@/components/PopupGlassSurface';
 import {
   filterAndSortSavedProperties, formatSavedPrice, toggleComparisonSelection,
   type SavedCategory, type SavedSort,
@@ -437,7 +438,7 @@ export default function SavedScreen() {
         <Pressable style={[styles.modalScrim, { backgroundColor: colors.marketplacePhotoOverlay }]} onPress={() => setSortVisible(false)}>
           <Pressable
             onPress={() => undefined}
-            style={[styles.sortSheet, { backgroundColor: colors.marketplaceSurface, paddingBottom: Math.max(insets.bottom, 18) + 14 }]}
+            style={[styles.sortSheet, popupOptionStyle(colors), { paddingBottom: Math.max(insets.bottom, 18) + 14, shadowColor: colors.marketplaceNavy }]}
             accessibilityViewIsModal
           >
             <View style={[styles.sheetHandle, { backgroundColor: colors.marketplaceBorder }]} />
@@ -449,10 +450,10 @@ export default function SavedScreen() {
                 accessibilityRole="button"
                 accessibilityState={{ selected: sort === item.value }}
                 testID={`saved-sort-${item.value}`}
-                style={[styles.sortOption, { borderBottomColor: colors.marketplaceBorder }]}
+                style={[styles.sortOption, popupOptionStyle(colors, sort === item.value), { borderBottomColor: colors.marketplaceBorder }]}
               >
-                <Text style={[styles.sortOptionText, { color: colors.marketplaceNavy }]}>{item.label}</Text>
-                {sort === item.value && <Feather name="check" size={18} color={colors.marketplaceBlue} />}
+                <Text style={[styles.sortOptionText, { color: sort === item.value ? colors.marketplaceBlue : colors.marketplaceNavy }]}>{item.label}</Text>
+                {sort === item.value && <Feather name="check" size={18} color={colors.marketplaceGold} />}
               </Pressable>
             ))}
           </Pressable>
@@ -600,10 +601,10 @@ const styles = StyleSheet.create({
   dockButtonText: { fontFamily: 'Inter_700Bold', fontSize: 11 },
   limitMessage: { fontFamily: 'Inter_500Medium', fontSize: 10, textAlign: 'center', paddingTop: 4 },
   modalScrim: { flex: 1, justifyContent: 'flex-end' },
-  sortSheet: { borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingHorizontal: 20, paddingTop: 11 },
+  sortSheet: { borderTopLeftRadius: 24, borderTopRightRadius: 24, borderWidth: 1, borderBottomWidth: 0, paddingHorizontal: 20, paddingTop: 11, shadowOpacity: 0.16, shadowRadius: 22, shadowOffset: { width: 0, height: -6 }, elevation: 14 },
   sheetHandle: { width: 38, height: 4, borderRadius: 2, alignSelf: 'center', marginBottom: 16 },
   sheetTitle: { fontFamily: 'PlayfairDisplay_500Medium', fontSize: 21, marginBottom: 7 },
-  sortOption: { minHeight: 49, borderBottomWidth: StyleSheet.hairlineWidth, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  sortOption: { minHeight: 49, borderBottomWidth: StyleSheet.hairlineWidth, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 10, borderRadius: 11 },
   sortOptionText: { fontFamily: 'Inter_500Medium', fontSize: 12 },
   compareModal: { flex: 1, paddingHorizontal: 18 },
   compareHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 14 },

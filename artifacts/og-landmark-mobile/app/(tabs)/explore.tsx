@@ -19,7 +19,7 @@ import { PropertyCard } from '@/components/PropertyCard';
 import { AnimatedReveal } from '@/components/AnimatedReveal';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
 import { glassControlStyle } from '@/components/glassControls';
-import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
+import { PopupGlassSurface, popupOptionStyle, popupScrimColor } from '@/components/PopupGlassSurface';
 import { properties, apiPropertyToProperty } from '@/lib/properties';
 import {
   filterDeletedDemoProjects,
@@ -1207,7 +1207,7 @@ export default function ExploreScreen() {
 
         {/* Pakistan location autocomplete */}
         {searchFocused && query.trim().length >= 2 && (placeSuggestionsLoading || placeSuggestions.length > 0) && (
-          <View style={[ex.recentDropdown, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <PopupGlassSurface colors={colors} style={ex.recentDropdown} radius={14}>
             <View style={ex.recentHeader}>
               <Text style={[ex.recentLabel, { color: colors.mutedForeground }]}>Locations in Pakistan</Text>
             </View>
@@ -1219,7 +1219,7 @@ export default function ExploreScreen() {
             ) : placeSuggestions.map((suggestion) => (
               <Pressable
                 key={suggestion.placeId}
-                style={[ex.recentItem, glassControlStyle(colors, 'secondary')]}
+                style={[ex.recentItem, popupOptionStyle(colors)]}
                 onPress={() => handlePlaceSuggestion(suggestion)}
               >
                 <Feather name="map-pin" size={13} color={colors.action} />
@@ -1234,12 +1234,12 @@ export default function ExploreScreen() {
                 <Feather name="arrow-up-left" size={13} color={colors.mutedForeground} />
               </Pressable>
             ))}
-          </View>
+          </PopupGlassSurface>
         )}
 
         {/* Recent + Saved searches dropdown */}
         {searchFocused && !query && (
-          <View style={[ex.recentDropdown, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <PopupGlassSurface colors={colors} style={ex.recentDropdown} radius={14}>
             {recentSearches.length > 0 && (
               <>
                 <View style={ex.recentHeader}>
@@ -1249,7 +1249,7 @@ export default function ExploreScreen() {
                   </Pressable>
                 </View>
                 {recentSearches.slice(0, 4).map((s) => (
-                  <Pressable key={s} style={[ex.recentItem, glassControlStyle(colors, 'secondary')]} onPress={() => { setQuery(s); setSearchFocused(false); }}>
+                  <Pressable key={s} style={[ex.recentItem, popupOptionStyle(colors)]} onPress={() => { setQuery(s); setSearchFocused(false); }}>
                     <Feather name="clock" size={13} color={colors.mutedForeground} />
                     <Text style={[ex.recentItemText, { color: colors.foreground }]}>{s}</Text>
                     <NavyGradientPressable onPress={() => removeRecentSearch(s).then(() => getRecentSearches().then(setRecentSearches))} hitSlop={8} style={glassControlStyle(colors, 'destructive')}>
@@ -1265,7 +1265,7 @@ export default function ExploreScreen() {
                   <Text style={[ex.recentLabel, { color: colors.mutedForeground }]}>Saved Searches</Text>
                 </View>
                 {savedSearchLabels.map((label) => (
-                  <Pressable key={label} style={[ex.recentItem, glassControlStyle(colors, 'secondary')]} onPress={() => { setQuery(label); setSearchFocused(false); }}>
+                  <Pressable key={label} style={[ex.recentItem, popupOptionStyle(colors)]} onPress={() => { setQuery(label); setSearchFocused(false); }}>
                     <Feather name="bookmark" size={13} color={colors.primary} />
                     <Text style={[ex.recentItemText, { color: colors.foreground }]}>{label}</Text>
                     <Feather name="arrow-up-left" size={13} color={colors.mutedForeground} />
@@ -1275,7 +1275,7 @@ export default function ExploreScreen() {
             )}
             <Pressable
               onPress={() => setSaveModalOpen(true)}
-              style={[ex.recentItem, glassControlStyle(colors, 'secondary')]}
+              style={[ex.recentItem, popupOptionStyle(colors)]}
               accessibilityRole="button"
               accessibilityLabel="Save this search"
               testID="explore-save-search"
@@ -1284,7 +1284,7 @@ export default function ExploreScreen() {
               <Text style={[ex.recentItemText, { color: colors.foreground }]}>Save this search</Text>
               <Feather name="chevron-right" size={13} color={colors.mutedForeground} />
             </Pressable>
-          </View>
+          </PopupGlassSurface>
         )}
 
         {/* Active filter chips */}
@@ -1852,11 +1852,11 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
           {/* Header */}
           <View style={fs.header}>
             <View>
-              <Text style={[fs.eyebrow, { color: colors.primary }]}>ADVANCED FILTERS</Text>
+              <Text style={[fs.eyebrow, { color: colors.marketplaceBlue }]}>ADVANCED FILTERS</Text>
               <Text style={[fs.title, { color: colors.foreground }]}>Refine Search</Text>
             </View>
-            <Pressable onPress={onReset} hitSlop={10} style={glassControlStyle(colors, 'secondary')}>
-              <Text style={[fs.reset, { color: colors.action }]}>Reset All</Text>
+            <Pressable onPress={onReset} hitSlop={10} style={[fs.resetButton, popupOptionStyle(colors)]}>
+              <Text style={[fs.reset, { color: colors.marketplaceBlue }]}>Reset All</Text>
             </Pressable>
           </View>
 
@@ -1877,9 +1877,9 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
                     <Pressable key={t} onPress={() => {
                       const next = sel ? draft.propertyTypes.filter((x) => x !== t) : [...draft.propertyTypes, t];
                       set({ propertyTypes: next });
-                    }} style={[fs.typeChip, glassControlStyle(colors, sel ? 'selected' : 'secondary'), { borderWidth: sel ? 1.5 : 1 }]}>
-                      <Text style={[fs.typeChipText, { color: sel ? colors.selectionForeground : colors.foreground, fontWeight: sel ? '600' : '400' }]}>{t}</Text>
-                      {sel && <Feather name="check" size={11} color={colors.selectionForeground} />}
+                    }} style={[fs.typeChip, popupOptionStyle(colors, sel)]}>
+                      <Text style={[fs.typeChipText, { color: sel ? colors.marketplaceBlue : colors.foreground, fontWeight: sel ? '600' : '400' }]}>{t}</Text>
+                      {sel && <Feather name="check" size={11} color={colors.marketplaceGold} />}
                     </Pressable>
                   );
                 })}
@@ -1896,9 +1896,9 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
                     <Pressable key={c} onPress={() => {
                       const next = sel ? draft.cities.filter((x) => x !== c) : [...draft.cities, c];
                       set({ cities: next });
-                     }} style={[fs.cityChip, glassControlStyle(colors, sel ? 'selected' : 'secondary'), { borderWidth: sel ? 1.5 : 1 }]}>
-                       <Feather name="map-pin" size={11} color={sel ? colors.selectionForeground : colors.mutedForeground} />
-                       <Text style={[fs.cityChipText, { color: sel ? colors.selectionForeground : colors.foreground, fontWeight: sel ? '600' : '400' }]}>{c}</Text>
+                    }} style={[fs.cityChip, popupOptionStyle(colors, sel)]}>
+                       <Feather name="map-pin" size={11} color={sel ? colors.marketplaceBlue : colors.mutedForeground} />
+                       <Text style={[fs.cityChipText, { color: sel ? colors.marketplaceBlue : colors.foreground, fontWeight: sel ? '600' : '400' }]}>{c}</Text>
                     </Pressable>
                   );
                 })}
@@ -1912,8 +1912,8 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
                   const active = Number(draft.minPrice) === p.min && Number(draft.maxPrice) === p.max;
                   return (
                     <Pressable key={p.label} onPress={() => set({ minPrice: p.min ? String(p.min) : '', maxPrice: p.max ? String(p.max) : '' })}
-                       style={[fs.presetChip, glassControlStyle(colors, active ? 'selected' : 'secondary'), { borderWidth: active ? 1.5 : 1 }]}>
-                       <Text style={[fs.presetChipText, { color: active ? colors.selectionForeground : colors.foreground, fontWeight: active ? '600' : '400' }]}>{p.label}</Text>
+                       style={[fs.presetChip, popupOptionStyle(colors, active)]}>
+                        <Text style={[fs.presetChipText, { color: active ? colors.marketplaceBlue : colors.foreground, fontWeight: active ? '600' : '400' }]}>{p.label}</Text>
                     </Pressable>
                   );
                 })}
@@ -2008,35 +2008,35 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
                 <View style={fs.checkGrid}>
                   {AGRI_WATER.map((w) => (
                     <CheckChip key={w} label={w} selected={draft.agriWater.includes(w)}
-                      onToggle={() => toggleArr('agriWater', w)} colors={colors} accentColor={colors.teal} />
+                      onToggle={() => toggleArr('agriWater', w)} colors={colors} />
                   ))}
                 </View>
                 <Text style={[fs.subLabel, { color: colors.mutedForeground, marginTop: 10 }]}>Electricity</Text>
                 <View style={fs.checkGrid}>
                   {AGRI_ELECTRICITY.map((e) => (
                     <CheckChip key={e} label={e} selected={draft.agriElectricity.includes(e)}
-                      onToggle={() => toggleArr('agriElectricity', e)} colors={colors} accentColor={colors.teal} />
+                      onToggle={() => toggleArr('agriElectricity', e)} colors={colors} />
                   ))}
                 </View>
                 <Text style={[fs.subLabel, { color: colors.mutedForeground, marginTop: 10 }]}>Road Access</Text>
                 <View style={fs.checkGrid}>
                   {AGRI_ROAD.map((r) => (
                     <CheckChip key={r} label={r} selected={draft.agriRoad.includes(r)}
-                      onToggle={() => toggleArr('agriRoad', r)} colors={colors} accentColor={colors.teal} />
+                      onToggle={() => toggleArr('agriRoad', r)} colors={colors} />
                   ))}
                 </View>
                 <Text style={[fs.subLabel, { color: colors.mutedForeground, marginTop: 10 }]}>Land Features</Text>
                 <View style={fs.checkGrid}>
                   {AGRI_LAND_FEATS.map((feat) => (
                     <CheckChip key={feat} label={feat} selected={draft.agriLandFeatures.includes(feat)}
-                      onToggle={() => toggleArr('agriLandFeatures', feat)} colors={colors} accentColor={colors.teal} />
+                      onToggle={() => toggleArr('agriLandFeatures', feat)} colors={colors} />
                   ))}
                 </View>
                 <Text style={[fs.subLabel, { color: colors.mutedForeground, marginTop: 10 }]}>Crop Type</Text>
                 <View style={fs.checkGrid}>
                   {AGRI_CROPS.map((c) => (
                     <CheckChip key={c} label={c} selected={draft.agriCrop.includes(c)}
-                      onToggle={() => toggleArr('agriCrop', c)} colors={colors} accentColor={colors.teal} />
+                      onToggle={() => toggleArr('agriCrop', c)} colors={colors} />
                   ))}
                 </View>
               </Section>
@@ -2061,13 +2061,13 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
               <PillRow options={SELLER_TYPES} selected={draft.sellerType || 'Any'}
                 onSelect={(v) => set({ sellerType: v })} colors={colors} />
               <NavyGradientPressable onPress={() => set({ verifiedOnly: !draft.verifiedOnly })}
-                 style={[fs.toggleRow, glassControlStyle(colors, draft.verifiedOnly ? 'gold' : 'secondary'), { backgroundColor: draft.verifiedOnly ? colors.action : colors.glassCard, borderColor: draft.verifiedOnly ? colors.action : colors.glassBorder, marginTop: 12 }]}>
-                <Feather name="shield" size={16} color={draft.verifiedOnly ? colors.goldForeground : colors.mutedForeground} />
+                 style={[fs.toggleRow, popupOptionStyle(colors, draft.verifiedOnly), { marginTop: 12 }]}>
+                <Feather name="shield" size={16} color={draft.verifiedOnly ? colors.marketplaceBlue : colors.mutedForeground} />
                 <View style={{ flex: 1 }}>
-                  <Text style={[fs.toggleLabel, { color: draft.verifiedOnly ? colors.goldForeground : colors.foreground }]}>Verified Listings Only</Text>
+                  <Text style={[fs.toggleLabel, { color: draft.verifiedOnly ? colors.marketplaceBlue : colors.foreground }]}>Verified Listings Only</Text>
                   <Text style={[fs.toggleSub, { color: colors.mutedForeground }]}>Show only OG-verified properties</Text>
                 </View>
-                <Feather name={draft.verifiedOnly ? 'check-circle' : 'circle'} size={18} color={draft.verifiedOnly ? colors.goldForeground : colors.mutedForeground} />
+                <Feather name={draft.verifiedOnly ? 'check-circle' : 'circle'} size={18} color={draft.verifiedOnly ? colors.marketplaceGold : colors.mutedForeground} />
               </NavyGradientPressable>
             </Section>
 
@@ -2086,9 +2086,9 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
               <View style={fs.sortGrid}>
                 {SORT_OPTIONS.map((s) => (
                   <Pressable key={s.value} onPress={() => set({ sortBy: s.value })}
-                     style={[fs.sortChip, glassControlStyle(colors, draft.sortBy === s.value ? 'selected' : 'secondary'), { borderWidth: draft.sortBy === s.value ? 1.5 : 1 }]}>
-                     <Feather name={s.icon as any} size={13} color={draft.sortBy === s.value ? colors.selectionForeground : colors.mutedForeground} />
-                     <Text style={[fs.sortChipText, { color: draft.sortBy === s.value ? colors.selectionForeground : colors.foreground, fontWeight: draft.sortBy === s.value ? '600' : '400' }]}>{s.label}</Text>
+                      style={[fs.sortChip, popupOptionStyle(colors, draft.sortBy === s.value)]}>
+                      <Feather name={s.icon as any} size={13} color={draft.sortBy === s.value ? colors.marketplaceBlue : colors.mutedForeground} />
+                      <Text style={[fs.sortChipText, { color: draft.sortBy === s.value ? colors.marketplaceBlue : colors.foreground, fontWeight: draft.sortBy === s.value ? '600' : '400' }]}>{s.label}</Text>
                   </Pressable>
                 ))}
               </View>
@@ -2120,8 +2120,8 @@ function Section({ label, icon, expanded, onToggle, children }: {
   const colors = useColors();
   return (
     <View style={fs.section}>
-      <Pressable onPress={onToggle} style={[fs.sectionHeader, glassControlStyle(colors, 'secondary')]}>
-        <Feather name={icon as any} size={15} color={colors.mutedForeground} />
+      <Pressable onPress={onToggle} style={[fs.sectionHeader, popupOptionStyle(colors)]}>
+        <Feather name={icon as any} size={15} color={colors.marketplaceBlue} />
         <Text style={[fs.sectionLabel, { color: colors.foreground }]}>{label}</Text>
         <Feather name={expanded ? 'chevron-up' : 'chevron-down'} size={15} color={colors.mutedForeground} />
       </Pressable>
@@ -2137,8 +2137,8 @@ function PillRow({ options, selected, onSelect, colors }: { options: string[]; s
     <ScrollView horizontal showsHorizontalScrollIndicator={false} removeClippedSubviews contentContainerStyle={{ gap: 8, paddingBottom: 4 }}>
       {options.map((o) => (
         <Pressable key={o} onPress={() => onSelect(o)}
-           style={[fs.pill, glassControlStyle(colors, selected === o ? 'selected' : 'secondary'), { borderWidth: selected === o ? 1.5 : 1 }]}>
-           <Text style={[fs.pillText, { color: selected === o ? colors.selectionForeground : colors.foreground, fontWeight: selected === o ? '600' : '400' }]}>{o}</Text>
+           style={[fs.pill, popupOptionStyle(colors, selected === o)]}>
+           <Text style={[fs.pillText, { color: selected === o ? colors.marketplaceBlue : colors.foreground, fontWeight: selected === o ? '600' : '400' }]}>{o}</Text>
         </Pressable>
       ))}
     </ScrollView>
@@ -2147,15 +2147,11 @@ function PillRow({ options, selected, onSelect, colors }: { options: string[]; s
 
 // ── Check chip ─────────────────────────────────────────────────────────────────
 
-function CheckChip({ label, selected, onToggle, colors, accentColor }: { label: string; selected: boolean; onToggle: () => void; colors: any; accentColor?: string }) {
-  const accent = accentColor ?? colors.goldForeground;
+function CheckChip({ label, selected, onToggle, colors }: { label: string; selected: boolean; onToggle: () => void; colors: any }) {
   return (
-    <NavyGradientPressable onPress={onToggle} style={[fs.checkChip, glassControlStyle(colors, selected ? accentColor ? 'selected' : 'gold' : 'secondary'), {
-      backgroundColor: selected ? (accentColor ? accentColor + '18' : colors.action) : colors.glassCard,
-      borderColor: selected ? (accentColor ?? colors.action) : colors.glassBorder,
-    }]}>
-      <Feather name={selected ? 'check-circle' : 'circle'} size={12} color={selected ? accent : colors.mutedForeground} />
-      <Text style={[fs.checkChipText, { color: selected ? accent : colors.foreground }]}>{label}</Text>
+    <NavyGradientPressable onPress={onToggle} style={[fs.checkChip, popupOptionStyle(colors, selected)]}>
+      <Feather name={selected ? 'check-circle' : 'circle'} size={12} color={selected ? colors.marketplaceGold : colors.mutedForeground} />
+      <Text style={[fs.checkChipText, { color: selected ? colors.marketplaceBlue : colors.foreground }]}>{label}</Text>
     </NavyGradientPressable>
   );
 }
@@ -2164,8 +2160,8 @@ function CheckChip({ label, selected, onToggle, colors, accentColor }: { label: 
 
 function RangeInput({ label, value, placeholder, onChangeText, colors }: { label: string; value: string; placeholder: string; onChangeText: (v: string) => void; colors: any }) {
   return (
-    <View style={[fs.rangeInput, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-      <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.102)' }]} />
+    <View style={[fs.rangeInput, { backgroundColor: colors.marketplaceInput, borderColor: colors.marketplaceBorder }]}>
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: `${colors.marketplaceBlue}05` }]} />
       <Text style={[fs.rangeLabel, { color: colors.mutedForeground }]}>{label}</Text>
       <TextInput value={value} onChangeText={(v) => onChangeText(v.replace(/[^0-9]/g, ''))}
         placeholder={placeholder} placeholderTextColor={colors.mutedForeground}
@@ -2542,6 +2538,7 @@ const fs = StyleSheet.create({
   header:        { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 6 },
   eyebrow:       { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.6, marginBottom: 4 },
   title:         { fontFamily: 'Inter_700Bold', fontSize: 22 },
+  resetButton:   { minHeight: 34, borderRadius: 10, paddingHorizontal: 10, justifyContent: 'center' },
   reset:         { fontFamily: 'Inter_600SemiBold', fontSize: 12, paddingTop: 2 },
   // Section
   section:       { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#001F3F' },

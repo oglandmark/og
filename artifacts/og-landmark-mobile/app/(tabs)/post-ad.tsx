@@ -18,6 +18,7 @@ import { useTabBarHeight } from '@/hooks/useTabBarHeight';
 // BlurView removed — crashes Android GPU
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { PopupGlassSurface, popupOptionStyle } from '@/components/PopupGlassSurface';
 import brandColors from '@/constants/colors';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useLanguage } from '@/context/LanguageContext';
@@ -585,15 +586,15 @@ function AgentForm({ colors, topInset, user, router }: any) {
                 <Feather name={showVillages ? 'chevron-up' : 'chevron-down'} size={16} color={colors.mutedForeground} />
               </Pressable>
               {showVillages && (
-                <View style={[styles.dropdownList, { backgroundColor: colors.card, borderColor: colors.border }]}>
+                <PopupGlassSurface colors={colors} style={styles.dropdownList} radius={13}>
                   {okaraDistrict.villages.map((v) => (
                     <Pressable key={v} onPress={() => { setVillage(v); setShowVillages(false); }}
-                      style={[styles.dropdownItem, glassControlStyle(colors, village === v ? 'selected' : 'secondary'), { borderBottomColor: colors.border }]}>
+                      style={[styles.dropdownItem, popupOptionStyle(colors, village === v), { borderBottomColor: colors.marketplaceBorder }]}>
                       <Text style={[styles.dropdownItemText, { color: colors.foreground }]}>{v}</Text>
-                      {village === v && <Feather name="check" size={13} color={colors.teal} />}
+                      {village === v && <Feather name="check" size={13} color={colors.marketplaceGold} />}
                     </Pressable>
                   ))}
-                </View>
+                </PopupGlassSurface>
               )}
 
               <GlassField label="Union Council (Optional)" placeholder="e.g. UC Depalpur-1" value={unionCouncil} onChangeText={setUnionCouncil} colors={colors} rtl={isRTL} />

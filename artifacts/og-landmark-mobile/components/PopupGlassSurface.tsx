@@ -5,6 +5,18 @@ import { useColors } from '@/hooks/useColors';
 
 type PopupColors = ReturnType<typeof useColors>;
 
+export function popupOptionStyle(colors: PopupColors, selected = false): ViewStyle {
+  return {
+    backgroundColor: selected
+      ? `${colors.marketplaceBlue}12`
+      : colors.marketplaceSurface,
+    borderColor: selected
+      ? `${colors.marketplaceBlue}66`
+      : colors.marketplaceBorder,
+    borderWidth: 1,
+  };
+}
+
 type PopupGlassSurfaceProps = Omit<ViewProps, 'style'> & {
   children: React.ReactNode;
   colors?: PopupColors;
@@ -25,6 +37,7 @@ export function PopupGlassSurface({
 }: PopupGlassSurfaceProps) {
   const hookColors = useColors();
   const colors = suppliedColors ?? hookColors;
+  const surfaceColor = colors.marketplaceSurface;
   return (
     <View
       {...props}
@@ -32,9 +45,9 @@ export function PopupGlassSurface({
         styles.surface,
         {
           backgroundColor: 'transparent',
-          borderColor: colors.glassBorder,
+          borderColor: colors.marketplaceBorder,
           borderRadius: radius,
-          shadowColor: colors.shadow,
+          shadowColor: colors.marketplaceNavy,
         },
         style,
       ]}
@@ -44,12 +57,12 @@ export function PopupGlassSurface({
         style={[
           StyleSheet.absoluteFill,
           styles.glassLayer,
-          { backgroundColor: colors.glassCard, borderRadius: radius },
+          { backgroundColor: surfaceColor, borderRadius: radius },
         ]}
       >
         <LinearGradient
-          colors={[colors.glassOverlay, 'transparent']}
-          locations={[0, 0.64]}
+          colors={[`${colors.marketplaceBlue}12`, `${colors.marketplaceGold}08`, 'transparent']}
+          locations={[0, 0.42, 1]}
           style={[styles.highlight, { borderTopLeftRadius: radius, borderTopRightRadius: radius }]}
         />
       </View>
@@ -63,10 +76,10 @@ export const popupScrimColor = (colors: PopupColors) => colors.popupScrim;
 const styles = StyleSheet.create({
   surface: {
     borderWidth: 1,
-    shadowOpacity: 0.18,
-    shadowRadius: 22,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 12,
+    shadowOpacity: 0.14,
+    shadowRadius: 20,
+    shadowOffset: { width: 0, height: 9 },
+    elevation: 10,
   },
   glassLayer: {
     overflow: 'hidden',

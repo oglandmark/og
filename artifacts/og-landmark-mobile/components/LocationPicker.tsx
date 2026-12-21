@@ -25,6 +25,7 @@ import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/compon
 import { Feather } from '@expo/vector-icons';
 import type { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { PopupGlassSurface, popupOptionStyle } from '@/components/PopupGlassSurface';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import brandColors from '@/constants/colors';
 import { InteractiveMap, StaticMap } from '@/components/MapViewComponent';
@@ -641,8 +642,8 @@ export function LocationPicker({
             statusBarTranslucent
             onRequestClose={closeMap}
           >
-          <View style={[lp.fullScreen, { backgroundColor: colors.background }]}>
-            <View style={[lp.fullHeader, { backgroundColor: colors.background, borderBottomColor: colors.border, paddingTop: (Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top) + 8 }]}>
+          <View style={[lp.fullScreen, { backgroundColor: colors.marketplaceCanvas }]}>
+            <View style={[lp.fullHeader, { backgroundColor: colors.marketplaceCanvas, borderBottomColor: colors.marketplaceBorder, paddingTop: (Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top) + 8 }]}>
               <Pressable
                 testID="close-fullscreen-location-map"
                 onPress={closeMap}
@@ -677,7 +678,7 @@ export function LocationPicker({
                 </NavyGradientSurface>
               </View>
 
-              <View style={[lp.selectedCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
+              <PopupGlassSurface colors={colors} style={lp.selectedCard} radius={14}>
                 <View style={{ flex: 1 }}>
                   <Text style={[lp.selectedCardEyebrow, { color: colors.mutedForeground }]}>Selected Location</Text>
                   <Text style={[lp.selectedCardTitle, { color: colors.foreground }]} numberOfLines={1}>
@@ -716,7 +717,7 @@ export function LocationPicker({
                     {fmtCoord(mapLatitude!, true)} · {fmtCoord(mapLongitude!, false)}
                   </Text>
                 )}
-              </View>
+              </PopupGlassSurface>
 
               <View pointerEvents="none" style={lp.fullMapHint}>
                 <View style={lp.fullMapHintPill}>
@@ -726,7 +727,7 @@ export function LocationPicker({
               </View>
             </View>
 
-            <View style={[lp.fullFooter, { backgroundColor: colors.card, borderTopColor: colors.border, paddingBottom: insets.bottom + 12 }]}>
+            <View style={[lp.fullFooter, { backgroundColor: colors.marketplaceSurface, borderTopColor: colors.marketplaceBorder, paddingBottom: insets.bottom + 12 }]}>
               <Pressable onPress={closeMap} hitSlop={10} style={[lp.skipButton, glassControlStyle(colors, 'secondary')]}>
                 <Text style={[lp.skipButtonText, { color: colors.mutedForeground }]}>Skip</Text>
               </Pressable>
@@ -799,7 +800,7 @@ export function LocationPicker({
       </View>
 
       {/* Places Autocomplete Search Bar */}
-      <View style={[lp.searchWrap, { backgroundColor: colors.card, borderColor: colors.border }]}>
+      <View style={[lp.searchWrap, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
         <Feather name="search" size={15} color={colors.mutedForeground} style={{ marginLeft: 12 }} />
         <TextInput
           value={query}
@@ -824,7 +825,7 @@ export function LocationPicker({
 
       {/* Suggestions dropdown */}
       {showSuggestions && suggestions.length > 0 && (
-        <View style={[lp.dropdown, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <PopupGlassSurface colors={colors} style={lp.dropdown} radius={13}>
           <FlatList
             data={suggestions}
             keyExtractor={(item) => item.placeId}
@@ -835,9 +836,9 @@ export function LocationPicker({
                 onPress={() => onSelectSuggestion(item)}
                 style={({ pressed }) => [
                   lp.suggItem,
-                  glassControlStyle(colors, 'secondary'),
-                  index < suggestions.length - 1 && { borderBottomWidth: 1, borderBottomColor: colors.border },
-                  pressed && { backgroundColor: accent + '15' },
+                  popupOptionStyle(colors),
+                  index < suggestions.length - 1 && { borderBottomWidth: 1, borderBottomColor: colors.marketplaceBorder },
+                  pressed && { backgroundColor: `${colors.marketplaceBlue}18` },
                 ]}
               >
                 <View style={[lp.suggIcon, { backgroundColor: accent + '18' }]}>
@@ -856,7 +857,7 @@ export function LocationPicker({
               </Pressable>
             )}
           />
-        </View>
+        </PopupGlassSurface>
       )}
 
       {/* GPS accuracy indicator */}

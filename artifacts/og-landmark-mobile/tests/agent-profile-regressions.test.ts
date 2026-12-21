@@ -97,3 +97,15 @@ test('Mobile profiles retain Admin-edited profile details without changing offic
   assert.match(agentProfileScreen, /agent\.profilePhone/);
   assert.match(agentProfileScreen, /agent\.email/);
 });
+
+test('Agent profile keeps the premium OG Landmark theme and working contact actions', () => {
+  assert.match(agentProfileScreen, /backgroundColor: colors\.marketplaceCanvas/);
+  assert.match(agentProfileScreen, /<BrandMark inverse compact/);
+  assert.match(agentProfileScreen, /styles\.profileCard/);
+  assert.match(agentProfileScreen, /<ProfileSectionHeading title="Client Reviews"/);
+  assert.match(agentProfileScreen, /colors\.marketplaceNavy/);
+  assert.match(agentProfileScreen, /PUBLIC_CONTACT_PHONE_E164/);
+  assert.match(agentProfileScreen, /publicWhatsAppUrl\(/);
+  assert.match(agentProfileScreen, /onPress=\{\(\) => setVisitOpen\(true\)\}/);
+  assert.match(agentProfileScreen, /onPress=\{\(\) => setContactOpen\(true\)\}/);
+});

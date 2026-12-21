@@ -25,6 +25,18 @@ test('Explore type shortcuts filter live property types and More opens the exist
   assert.doesNotMatch(explore, /testID="explore-map-open"/);
 });
 
+test('Explore filter sheet uses a premium accessible layout and preserves filter actions', () => {
+  assert.match(explore, /<Modal visible=\{open\} animationType="slide" transparent onRequestClose=\{onClose\}/);
+  assert.match(explore, /testID="explore-filter-close"/);
+  assert.match(explore, /testID="explore-filter-reset"/);
+  assert.match(explore, /testID="explore-filter-apply"/);
+  assert.match(explore, /Math\.max\(insets\.bottom \+ 10, 24\)/);
+  assert.match(explore, /draftResultCount\} matching/);
+  assert.match(explore, /accessibilityState=\{\{ expanded: Boolean\(expanded\) \}\}/);
+  assert.match(explore, /sectionIcon/);
+  assert.match(explore, /glassControlStyle\(colors, draftResultCount > 0 \? 'gold' : 'secondary'\)/);
+});
+
 test('Explore map preview reuses the real map component and keeps full-map navigation', () => {
   assert.match(explore, /<ExploreMapView\s+compactPreview/);
   assert.match(explore, /testID="explore-open-full-map"/);

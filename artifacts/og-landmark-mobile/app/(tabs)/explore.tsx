@@ -1844,23 +1844,67 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
   };
 
   return (
-    <Modal visible={open} animationType="none" transparent onRequestClose={onClose}>
+    <Modal visible={open} animationType="slide" transparent onRequestClose={onClose}>
       <View style={[fs.root, { backgroundColor: popupScrimColor(colors) }]}>
         <Pressable style={fs.backdrop} onPress={onClose} />
-        <PopupGlassSurface colors={colors} style={fs.sheet} radius={28}>
-          <NavyGradientSurface style={fs.handle} />
+        <PopupGlassSurface
+          colors={colors}
+          style={[fs.sheet, { paddingBottom: Math.max(insets.bottom + 10, 24) }]}
+          radius={28}
+        >
+          <View style={[fs.handle, { backgroundColor: colors.marketplaceBorder }]} />
           {/* Header */}
           <View style={fs.header}>
-            <View>
-              <Text style={[fs.eyebrow, { color: colors.marketplaceBlue }]}>ADVANCED FILTERS</Text>
-              <Text style={[fs.title, { color: colors.foreground }]}>Refine Search</Text>
+            <View style={fs.headerMain}>
+              <NavyGradientSurface
+                style={[
+                  fs.headerIcon,
+                  {
+                    backgroundColor: colors.authActionStart,
+                    shadowColor: colors.marketplaceNavy,
+                  },
+                ]}
+              >
+                <Feather name="sliders" size={18} color={colors.marketplaceSurface} />
+              </NavyGradientSurface>
+              <View style={fs.headerCopy}>
+                <Text style={[fs.eyebrow, { color: colors.marketplaceBlue }]}>ADVANCED FILTERS</Text>
+                <Text style={[fs.title, { color: colors.marketplaceNavy }]}>Refine your search</Text>
+                <Text style={[fs.subtitle, { color: colors.marketplaceMuted }]}>
+                  {draftResultCount} matching {draftResultCount === 1 ? 'property' : 'properties'}
+                </Text>
+              </View>
             </View>
-            <Pressable onPress={onReset} hitSlop={10} style={[fs.resetButton, popupOptionStyle(colors)]}>
-              <Text style={[fs.reset, { color: colors.marketplaceBlue }]}>Reset All</Text>
-            </Pressable>
+            <View style={fs.headerActions}>
+              <Pressable
+                onPress={onReset}
+                accessibilityRole="button"
+                accessibilityLabel="Reset all filters"
+                testID="explore-filter-reset"
+                hitSlop={8}
+                style={fs.resetButton}
+              >
+                <Feather name="rotate-ccw" size={13} color={colors.marketplaceBlue} />
+                <Text style={[fs.reset, { color: colors.marketplaceBlue }]}>Reset all</Text>
+              </Pressable>
+              <Pressable
+                onPress={onClose}
+                accessibilityRole="button"
+                accessibilityLabel="Close filters"
+                testID="explore-filter-close"
+                hitSlop={8}
+                style={fs.closeButton}
+              >
+                <Feather name="x" size={20} color={colors.marketplaceNavy} />
+              </Pressable>
+            </View>
           </View>
 
-          <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 16 }}>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={{ paddingBottom: 14 }}
+          >
 
             {/* ── Purpose ── */}
             <Section label="Purpose" icon="refresh-cw" expanded={expanded.purpose} onToggle={() => toggle('purpose')}>
@@ -2097,15 +2141,26 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
           </ScrollView>
 
           {/* Sticky apply button */}
-          <NavyGradientPressable
-            onPress={onApply}
-            style={[fs.applyBtn, glassControlStyle(colors, draftResultCount > 0 ? 'gold' : 'secondary'), draftResultCount <= 0 && { opacity: 0.7 }]}
-          >
-            <Text style={[fs.applyBtnText, { color: draftResultCount > 0 ? colors.primaryActionForeground : colors.mutedForeground }]}>
-              {draftResultCount > 0 ? `Show ${draftResultCount} Properties` : '0 Properties Found'}
-            </Text>
-            <Feather name="arrow-right" size={16} color={draftResultCount > 0 ? colors.primaryActionForeground : colors.mutedForeground} />
-          </NavyGradientPressable>
+          <View style={[fs.footer, { borderTopColor: colors.marketplaceBorder }]}>
+            <NavyGradientPressable
+              onPress={onApply}
+              accessibilityRole="button"
+              accessibilityLabel={draftResultCount > 0
+                ? `Show ${draftResultCount} ${draftResultCount === 1 ? 'property' : 'properties'}`
+                : 'Apply filters with no matching properties'}
+              testID="explore-filter-apply"
+              style={[
+                fs.applyBtn,
+                glassControlStyle(colors, draftResultCount > 0 ? 'gold' : 'secondary'),
+                draftResultCount <= 0 && { opacity: 0.7 },
+              ]}
+            >
+              <Text style={[fs.applyBtnText, { color: draftResultCount > 0 ? colors.primaryActionForeground : colors.mutedForeground }]}>
+                {draftResultCount > 0 ? `Show ${draftResultCount} Properties` : '0 Properties Found'}
+              </Text>
+              <Feather name="arrow-right" size={16} color={draftResultCount > 0 ? colors.primaryActionForeground : colors.mutedForeground} />
+            </NavyGradientPressable>
+          </View>
         </PopupGlassSurface>
       </View>
     </Modal>
@@ -2119,13 +2174,24 @@ function Section({ label, icon, expanded, onToggle, children }: {
 }) {
   const colors = useColors();
   return (
-    <View style={fs.section}>
-      <Pressable onPress={onToggle} style={[fs.sectionHeader, popupOptionStyle(colors)]}>
-        <Feather name={icon as any} size={15} color={colors.marketplaceBlue} />
+    <View style={[fs.section, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
+      <Pressable
+        onPress={onToggle}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: Boolean(expanded) }}
+        style={({ pressed }) => [fs.sectionHeader, { opacity: pressed ? 0.78 : 1 }]}
+      >
+        <View style={[fs.sectionIcon, { backgroundColor: colors.marketplaceLightBlue }]}>
+          <Feather name={icon as any} size={15} color={colors.marketplaceBlue} />
+        </View>
         <Text style={[fs.sectionLabel, { color: colors.foreground }]}>{label}</Text>
         <Feather name={expanded ? 'chevron-up' : 'chevron-down'} size={15} color={colors.mutedForeground} />
       </Pressable>
-      {expanded && <View style={fs.sectionBody}>{children}</View>}
+      {expanded && (
+        <View style={[fs.sectionBody, { borderTopColor: colors.marketplaceBorder }]}>
+          {children}
+        </View>
+      )}
     </View>
   );
 }
@@ -2533,19 +2599,26 @@ const ex = StyleSheet.create({
 const fs = StyleSheet.create({
   root:          { flex: 1, justifyContent: 'flex-end' },
   backdrop:      { ...StyleSheet.absoluteFill },
-  sheet:         { maxHeight: '92%', borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 20, paddingTop: 10, paddingBottom: 24 },
-  handle:        { alignSelf: 'center', width: 42, height: 4, borderRadius: 2, backgroundColor: brandColors.light.gold, opacity: 0.7, marginBottom: 18 },
-  header:        { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 6 },
-  eyebrow:       { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.6, marginBottom: 4 },
-  title:         { fontFamily: 'Inter_700Bold', fontSize: 22 },
-  resetButton:   { minHeight: 34, borderRadius: 10, paddingHorizontal: 10, justifyContent: 'center' },
-  reset:         { fontFamily: 'Inter_600SemiBold', fontSize: 12, paddingTop: 2 },
+  sheet:         { maxHeight: '92%', borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 18, paddingTop: 10, paddingBottom: 24 },
+  handle:        { alignSelf: 'center', width: 38, height: 4, borderRadius: 2, marginTop: 2, marginBottom: 16 },
+  header:        { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 14 },
+  headerMain:    { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 11 },
+  headerIcon:    { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center', shadowOpacity: 0.18, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
+  headerCopy:    { flex: 1, minWidth: 0 },
+  eyebrow:       { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1.5, marginBottom: 2 },
+  title:         { fontFamily: 'PlayfairDisplay_600SemiBold', fontSize: 22, lineHeight: 27 },
+  subtitle:      { fontFamily: 'Inter_500Medium', fontSize: 10, marginTop: 1 },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  resetButton:   { minHeight: 36, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingHorizontal: 4 },
+  reset:         { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
+  closeButton:   { width: 34, height: 38, alignItems: 'center', justifyContent: 'center' },
   // Section
-  section:       { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: '#001F3F' },
-  sectionHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 14 },
-  sectionLabel:  { flex: 1, fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  sectionBody:   { paddingBottom: 18 },
-  subLabel:      { fontFamily: 'Inter_600SemiBold', fontSize: 10, letterSpacing: 0.5, marginBottom: 8 },
+  section:       { borderWidth: 1, borderRadius: 15, marginBottom: 8, overflow: 'hidden' },
+  sectionHeader: { minHeight: 54, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 11, paddingVertical: 8 },
+  sectionIcon:   { width: 31, height: 31, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  sectionLabel:  { flex: 1, fontFamily: 'Inter_600SemiBold', fontSize: 12 },
+  sectionBody:   { paddingHorizontal: 12, paddingTop: 12, paddingBottom: 15, borderTopWidth: StyleSheet.hairlineWidth },
+  subLabel:      { fontFamily: 'Inter_600SemiBold', fontSize: 10, letterSpacing: 0.4, marginBottom: 8 },
   // Type grid
   typeGrid:      { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   typeChip:      { borderRadius: 12, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', gap: 6 },
@@ -2579,7 +2652,8 @@ const fs = StyleSheet.create({
   sortChip:      { width: '48%', borderRadius: 13, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 7 },
   sortChipText:  { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 10 },
   // Apply button
-  applyBtn:      { height: 44, borderRadius: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 10 },
+  footer:        { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: 12, marginTop: 4 },
+  applyBtn:      { minHeight: 50, borderRadius: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   applyBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
 });
 

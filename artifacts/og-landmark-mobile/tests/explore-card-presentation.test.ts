@@ -5,21 +5,39 @@ import {
   getExplorePropertyFacts,
 } from '../lib/exploreCardPresentation';
 
-test('Explore addresses combine full address and structured location without duplicates', () => {
+test('Explore cards show the full address and avoid repeating known location parts', () => {
   const address = getCompletePropertyAddress({
-    address: 'Street 4, Bahria Town Phase 7',
-    city: 'Rawalpindi',
+    address: 'House 4, Street 8, DHA Phase 6, Lahore',
+    city: 'Lahore',
     location: {
-      locality: 'Bahria Town Phase 7',
-      tehsil: 'Rawalpindi',
-      district: 'Rawalpindi',
-      city: 'Rawalpindi',
+      address: 'House 4, Street 8, DHA Phase 6, Lahore',
+      streetAddress: 'House 4, Street 8',
+      locality: 'DHA Phase 6',
+      district: 'Lahore',
+      tehsil: 'Lahore',
+      city: 'Lahore',
       province: 'Punjab',
       country: 'Pakistan',
     },
   });
 
-  assert.equal(address, 'Street 4, Bahria Town Phase 7, Rawalpindi, Punjab, Pakistan');
+  assert.equal(address, 'House 4, Street 8, DHA Phase 6, Lahore, Punjab, Pakistan');
+});
+
+test('Explore cards build a useful address from structured location when street is missing', () => {
+  const address = getCompletePropertyAddress({
+    city: 'Okara',
+    location: {
+      locality: 'Renala Khurd',
+      tehsil: 'Renala Khurd',
+      district: 'Okara',
+      city: 'Okara',
+      province: 'Punjab',
+      country: 'Pakistan',
+    },
+  });
+
+  assert.equal(address, 'Renala Khurd, Okara, Punjab, Pakistan');
 });
 
 test('Explore cards surface four available residential facts', () => {

@@ -69,7 +69,7 @@ function PropertyCardInner({
       : null;
   const hasVideo = videoSource != null;
   const areaDisplay = formatAreaDisplay(property.area, property.areaUnit);
-  const fullAddress = getCompletePropertyAddress(property);
+  const completeAddress = getCompletePropertyAddress(property);
   const exploreFacts = getExplorePropertyFacts(
     property,
     property.area > 0 ? `${areaDisplay.value} ${areaDisplay.label}` : property.landSize ?? '',
@@ -362,7 +362,7 @@ function PropertyCardInner({
             ]}
           testID={`property-card-${property.id}`}
           accessibilityRole="button"
-          accessibilityLabel={`${property.title}. ${formatPrice(property.price, property.status)}. ${exploreCompact ? `${fullAddress}. ${exploreFacts.map((fact) => fact.label).join(', ')}` : property.city}. Open property details.`}
+          accessibilityLabel={`${property.title}. ${formatPrice(property.price, property.status)}. ${exploreCompact ? `${completeAddress}. ${exploreFacts.map((fact) => fact.label).join(', ')}` : property.city}. Open property details.`}
         >
           {/* Solid tint instead of BlurView */}
           {!exploreCompact && <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />}
@@ -375,9 +375,8 @@ function PropertyCardInner({
           {exploreCompact ? (
             <View style={styles.exploreDetails}>
               <View style={styles.exploreLocation}>
-                <Feather name="map-pin" size={10} color={colors.mutedForeground} />
                 <Text style={[styles.exploreLocationText, { color: colors.mutedForeground }]}>
-                  {fullAddress}
+                  {completeAddress}
                 </Text>
               </View>
               <View style={styles.exploreMetrics}>

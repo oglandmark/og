@@ -10,6 +10,7 @@ export type ExploreCardPropertyData = {
   amenities?: string[] | null;
   location?: {
     address?: string;
+    streetAddress?: string;
     city?: string;
     district?: string;
     tehsil?: string;
@@ -46,11 +47,10 @@ function normalizeAddressPart(value: string): string {
 }
 
 export function getCompletePropertyAddress(property: ExploreCardPropertyData): string {
-  const baseAddress = [property.location?.address, property.address]
+  const baseAddress = [property.location?.address, property.location?.streetAddress, property.address]
     .map((part) => part?.trim() ?? '')
     .filter(Boolean)
     .sort((left, right) => right.length - left.length)[0] ?? '';
-
   const candidates = [
     ...baseAddress.split(','),
     property.location?.locality,
@@ -76,7 +76,7 @@ export function getCompletePropertyAddress(property: ExploreCardPropertyData): s
     normalizedParts.push(normalized);
   }
 
-  return parts.join(', ') || property.city?.trim() || property.location?.city?.trim() || 'Location not provided';
+  return parts.join(', ') || property.city?.trim() || 'Location not provided';
 }
 
 export function getExplorePropertyFacts(

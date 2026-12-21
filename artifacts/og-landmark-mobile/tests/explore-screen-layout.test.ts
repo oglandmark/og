@@ -74,6 +74,8 @@ test('Explore-only cards retain real listing actions and render only supplied ve
   assert.match(explore, /showImageCounter=\{false\}/);
   assert.match(propertyCard, /exploreCompactImageWrap: \{ height: 176 \}/);
   assert.match(propertyCard, /getCompletePropertyAddress\(property\)/);
+  assert.match(propertyCard, /\{completeAddress\}/);
+  assert.doesNotMatch(propertyCard, /<View style=\{styles\.exploreLocation\}>\s*<Feather name="map-pin"/);
   assert.match(propertyCard, /getExplorePropertyFacts\(/);
   assert.match(propertyCard, /\{exploreFacts\.map\(\(fact\) =>/);
   assert.match(propertyModel, /ap\.address\?\.trim\(\) \|\| ap\.location\?\.streetAddress\?\.trim\(\)/);

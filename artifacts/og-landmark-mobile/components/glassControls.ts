@@ -22,11 +22,25 @@ type GlassColors = object & Partial<Record<
   | 'successForeground'
   | 'warning'
   | 'warningForeground'
-  | 'shadow',
+  | 'shadow'
+  | 'marketplaceBlue'
+  | 'marketplaceGold'
+  | 'marketplaceSurface'
+  | 'marketplaceBorder',
   string
 >>;
 
-export type GlassControlTone = 'gold' | 'secondary' | 'action' | 'selected' | 'destructive' | 'success' | 'warning';
+export type GlassControlTone =
+  | 'gold'
+  | 'secondary'
+  | 'action'
+  | 'selected'
+  | 'destructive'
+  | 'success'
+  | 'warning'
+  | 'marketplacePrimary'
+  | 'marketplaceGold'
+  | 'marketplaceSecondary';
 
 /** Shared translucent navy-glass surface for branded interactive controls. */
 export function glassControlStyle(
@@ -45,6 +59,18 @@ export function glassControlStyle(
     destructive: navyGlass,
     success: navyGlass,
     warning: navyGlass,
+    marketplacePrimary: {
+      backgroundColor: colors.marketplaceBlue,
+      borderColor: colors.marketplaceBlue,
+    },
+    marketplaceGold: {
+      backgroundColor: colors.marketplaceGold,
+      borderColor: colors.marketplaceGold,
+    },
+    marketplaceSecondary: {
+      backgroundColor: colors.marketplaceSurface,
+      borderColor: colors.marketplaceBorder,
+    },
   }[tone];
   return {
     ...surface,

@@ -74,3 +74,14 @@ test('popup scrims use the dedicated deep-blue scrim token', () => {
   assert.match(popup, /colors\.popupScrim/);
   assert.match(popup, /shadowColor:\s*colors\.marketplaceNavy/);
 });
+
+test('native alerts and text prompts render through the branded app dialog host', () => {
+  const host = source('../components/BrandedAlertHost.tsx');
+  const layout = source('../app/_layout.tsx');
+  assert.match(host, /NativeAlert\.alert\s*=/);
+  assert.match(host, /NativeAlert\.prompt\s*=/);
+  assert.match(host, /pendingRequests/);
+  assert.match(host, /<Modal/);
+  assert.match(host, /PopupGlassSurface/);
+  assert.match(layout, /<BrandedAlertHost\s*\/>/);
+});

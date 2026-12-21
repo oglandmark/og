@@ -7,6 +7,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-context';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { BrandedAlertHost } from '@/components/BrandedAlertHost';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
 import { PlayfairDisplay_500Medium, PlayfairDisplay_600SemiBold } from '@expo-google-fonts/playfair-display';
 import { useFonts, type FontSource } from 'expo-font';
@@ -258,6 +259,7 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
           onSplashReady={handleSplashReady}
         />
       )}
+      <BrandedAlertHost />
     </View>
   );
 }

@@ -56,3 +56,9 @@ Native status-bar icons do not support an arbitrary brand tint on iOS or Android
 **Why:** The user requested navy system icons, but native status-bar APIs expose dark/light treatments rather than an exact custom icon color. Dark icons need a light area behind them to remain legible.
 
 **How to apply:** Set the shared Expo status bar to dark content and Android's native status-bar style to `dark-content`. Do not draw substitute battery, signal, or time icons.
+
+User-facing mobile alerts and text prompts should use the Homepage blue, gold, white, and navy palette instead of OS-styled alert cards. Keep true operating-system permission dialogs native.
+
+**Why:** The user explicitly included native app alerts and prompts in the mobile popup restyle so every app-owned overlay feels consistent.
+
+**How to apply:** Route app-owned confirmation, validation, and text-entry alerts through the shared branded dialog while preserving their callbacks and input values. Do not replace camera, location, or notification permission prompts owned by iOS or Android.

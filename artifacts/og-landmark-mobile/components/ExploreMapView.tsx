@@ -540,7 +540,7 @@ const s = StyleSheet.create({
     marginBottom: 20,
   } as any,
   compactPreview: {
-    height: 118,
+    height: 154,
     marginBottom: 0,
     borderRadius: 14,
   } as any,

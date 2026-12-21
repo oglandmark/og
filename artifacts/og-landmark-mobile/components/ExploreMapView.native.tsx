@@ -225,7 +225,7 @@ export function ExploreMapView({
 
 const styles = StyleSheet.create({
   container: { height: 420, overflow: 'hidden', borderRadius: 18, marginBottom: 20 },
-  compactPreview: { height: 118, borderRadius: 14, marginBottom: 0 },
+  compactPreview: { height: 154, borderRadius: 14, marginBottom: 0 },
   fullScreenContainer: { flex: 1, height: undefined, marginBottom: 0, borderRadius: 0 },
   mapContextBadge: {
     position: 'absolute', top: 12, left: 12, flexDirection: 'row',

@@ -1133,7 +1133,7 @@ export default function ExploreScreen() {
           </Pressable>
         </View>
         {/* Buy, rent, plot, and commercial filters */}
-        <View style={[ex.purposeRow, { backgroundColor: colors.marketplaceInput, borderColor: colors.marketplaceBorder }]}>
+        <View style={[ex.purposeRow, { backgroundColor: 'transparent', borderColor: 'transparent' }]}>
           {(['Buy', 'Rent', 'Plots', 'Commercial'] as const).map((mode) => {
             const selected = selectedExploreMode === mode;
             return (
@@ -1154,8 +1154,8 @@ export default function ExploreScreen() {
               style={({ pressed }) => [
                 ex.purposeTab,
                 {
-                  backgroundColor: selected ? colors.marketplaceBlue : colors.marketplaceSurface,
-                  borderColor: selected ? colors.marketplaceBlue : colors.marketplaceBorder,
+                  backgroundColor: selected ? colors.marketplaceBlue : 'transparent',
+                  borderColor: 'transparent',
                   opacity: pressed ? 0.74 : 1,
                 },
               ]}
@@ -1332,7 +1332,8 @@ export default function ExploreScreen() {
             )}
             {!isProjectsMode && viewMode === 'list' && (
               <>
-                <View style={[ex.previewMapWrap, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }]}>
+                <View style={[ex.previewMapShadow, { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy }]}>
+                  <View style={[ex.previewMapWrap, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
                   <ExploreMapView
                     compactPreview
                     properties={filteredProperties.map((p: any) => ({
@@ -1362,6 +1363,7 @@ export default function ExploreScreen() {
                     <Feather name="navigation" size={11} color={colors.marketplaceNavy} />
                     <Text style={[ex.openFullMapText, { color: colors.marketplaceNavy }]}>Open full map</Text>
                   </Pressable>
+                  </View>
                 </View>
 
                 <View style={ex.sectionHeadingRow}>
@@ -2424,8 +2426,8 @@ const ex = StyleSheet.create({
   headerEyebrow:   { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 2, marginBottom: 5 },
   headerTitle:     { fontFamily: 'PlayfairDisplay_600SemiBold', fontSize: 25, lineHeight: 30 },
   // Purpose toggle
-  purposeRow:      { flexDirection: 'row', gap: 4, borderRadius: 14, borderWidth: 1, marginBottom: 7, overflow: 'hidden', alignSelf: 'stretch', padding: 3 },
-  purposeTab:      { flex: 1, minWidth: 0, minHeight: 30, paddingHorizontal: 3, paddingVertical: 5, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 11 },
+  purposeRow:      { flexDirection: 'row', gap: 4, marginBottom: 7, alignSelf: 'stretch', alignItems: 'center' },
+  purposeTab:      { flex: 1, minWidth: 0, minHeight: 30, paddingHorizontal: 4, paddingVertical: 5, alignItems: 'center', justifyContent: 'center', borderWidth: 0, borderRadius: 16 },
   purposeTabText:  { fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 0.1 },
   // Search row
   searchRow:       { flexDirection: 'row', gap: 7, marginBottom: 3 },
@@ -2465,7 +2467,8 @@ const ex = StyleSheet.create({
   saveBtnText:     { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
   sortBtn:         { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderRadius: 13, paddingHorizontal: 8, paddingVertical: 5, shadowOpacity: 0.06, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 1 },
   sortBtnText:     { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
-  previewMapWrap: { height: 118, borderRadius: 15, overflow: 'hidden', borderWidth: 1, marginBottom: 9, position: 'relative', shadowOpacity: 0.1, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
+  previewMapShadow: { borderRadius: 15, marginBottom: 10, shadowOpacity: 0.16, shadowRadius: 10, shadowOffset: { width: 0, height: 5 }, elevation: 4 },
+  previewMapWrap: { height: 154, borderRadius: 15, overflow: 'hidden', borderWidth: 1, position: 'relative' },
   mapCountPill: { position: 'absolute', top: 8, left: 8, borderRadius: 11, borderWidth: 1, paddingHorizontal: 8, paddingVertical: 5, flexDirection: 'row', alignItems: 'center', gap: 4, shadowOpacity: 0.08, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 1 },
   mapCountText: { fontFamily: 'Inter_700Bold', fontSize: 8 },
   openFullMap: { position: 'absolute', right: 8, bottom: 8, borderWidth: 1, borderRadius: 12, paddingHorizontal: 9, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 4, shadowOpacity: 0.1, shadowRadius: 5, shadowOffset: { width: 0, height: 2 }, elevation: 2 },

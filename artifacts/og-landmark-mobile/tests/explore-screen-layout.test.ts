@@ -38,9 +38,10 @@ test('Explore map preview reuses the real map component and keeps full-map navig
   assert.match(nativeMapView, /showAreaRadius=\{!compactPreview\}/);
   assert.match(nativeMapView, /!fullScreen && !compactPreview/);
   assert.match(nativeMapView, /darkPriceMarkers=\{compactPreview\}/);
-  assert.match(explore, /previewMapWrap: \{ height: 118, borderRadius: 15/);
-  assert.match(mapView, /compactPreview: \{\s*height: 118/);
-  assert.match(nativeMapView, /compactPreview: \{ height: 118, borderRadius: 14/);
+  assert.match(explore, /previewMapWrap: \{ height: 154, borderRadius: 15/);
+  assert.match(explore, /previewMapShadow:/);
+  assert.match(mapView, /compactPreview: \{\s*height: 154/);
+  assert.match(nativeMapView, /compactPreview: \{ height: 154, borderRadius: 14/);
   assert.match(mapView, /compactPreview \? palette\.marketplaceNavy/);
   assert.match(mapView, /\$\{compactPreview \? '' : 'PKR '\}/);
   assert.match(nativeMapFallback, /darkPriceMarkers\?: boolean/);
@@ -76,4 +77,6 @@ test('Explore-only cards retain real listing actions and render only supplied ve
   assert.match(explore, /filterStatusDot:/);
   assert.match(explore, /sortBtn:\s*\{ flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1/);
   assert.match(explore, /const highlighted = selected \|\| \(item\.type === 'House'/);
+  assert.match(explore, /purposeRow:\s*\{ flexDirection: 'row', gap: 4, marginBottom: 7/);
+  assert.match(explore, /backgroundColor: selected \? colors\.marketplaceBlue : 'transparent'/);
 });

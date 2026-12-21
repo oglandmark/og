@@ -15,9 +15,9 @@ import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();
-  const { height } = useWindowDimensions();
+  const { height, width } = useWindowDimensions();
   const compactLogin = height < 760;
-  const loginSheetTop = height < 680 ? 188 : compactLogin ? 208 : 270;
+  const loginSheetTop = compactLogin ? 184 : 270;
   const colors = useColors();
   const { loginAPI } = useAuth();
   const { tr, isRTL } = useLanguage();
@@ -63,13 +63,13 @@ export default function LoginScreen() {
         bottomInset={insets.bottom + (Platform.OS === 'web' ? 34 : 0)}
         sheetTop={loginSheetTop}
         sheetRadius={30}
-        sheetPaddingTop={compactLogin ? 18 : 27}
+        sheetPaddingTop={compactLogin ? 14 : 27}
         brandTop={54}
         contentGap={compactLogin ? 5 : 11}
         heroTitle={tr('authLoginHeading')}
         heroSubtitle={tr('authLoginSubtitle')}
         heroCopyTop={compactLogin ? 96 : 121}
-        heroSubtitleWidth={196}
+        heroSubtitleWidth={compactLogin ? Math.max(width - 56, 240) : 196}
         heroArt="landscape"
       >
       {!!error && (
@@ -79,8 +79,8 @@ export default function LoginScreen() {
         </NavyGradientSurface>
       )}
 
-      <View style={styles.inputStack}>
-        <View style={styles.fieldGroup}>
+      <View style={[styles.inputStack, compactLogin && styles.compactInputStack]}>
+        <View style={[styles.fieldGroup, compactLogin && styles.compactFieldGroup]}>
           <Text style={[styles.inputLabel, { color: colors.marketplaceNavy }]}>{tr('authEmailOrPhoneLabel')}</Text>
           <View
             style={[
@@ -111,7 +111,7 @@ export default function LoginScreen() {
           </View>
         </View>
 
-        <View style={styles.fieldGroup}>
+        <View style={[styles.fieldGroup, compactLogin && styles.compactFieldGroup]}>
           <Text style={[styles.inputLabel, { color: colors.marketplaceNavy }]}>{tr('passwordLabel')}</Text>
           <View
             style={[
@@ -170,7 +170,7 @@ export default function LoginScreen() {
           onPress={() => { void handleLogin(); }}
           variant="navy"
           gradient="reference"
-          buttonHeight={58}
+          buttonHeight={compactLogin ? 54 : 58}
         />
       </View>
       <AuthDivider label={tr('authLoginDivider')} />
@@ -195,7 +195,9 @@ const styles = StyleSheet.create({
   errorBox: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 12, padding: 11 },
   errorText: { fontFamily: 'Inter_500Medium', fontSize: 12, flex: 1 },
   inputStack: { gap: 16 },
+  compactInputStack: { gap: 12 },
   fieldGroup: { gap: 7 },
+  compactFieldGroup: { gap: 5 },
   inputLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginLeft: 4 },
   inputField: { height: 58, borderRadius: 20, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 16, paddingHorizontal: 16, paddingStart: 24 },
   inputFieldFocused: { borderWidth: 1.5, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 6, elevation: 2 },
@@ -224,6 +226,6 @@ const styles = StyleSheet.create({
   compactFooterRow: { marginTop: 2, marginBottom: Platform.OS === 'android' ? 8 : 0 },
   footerText: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19 },
   footerLink: { fontFamily: 'Inter_700Bold', fontSize: 13, lineHeight: 19 },
-  guestPressable: { minHeight: 26, alignSelf: 'center', justifyContent: 'center' },
-  guestLink: { alignSelf: 'center', fontFamily: 'Inter_600SemiBold', fontSize: 13, lineHeight: 19 },
+  guestPressable: { minHeight: 32, alignSelf: 'center', justifyContent: 'center', paddingVertical: 4 },
+  guestLink: { alignSelf: 'center', fontFamily: 'Inter_600SemiBold', fontSize: 13, lineHeight: 22 },
 });

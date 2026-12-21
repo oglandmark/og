@@ -12,13 +12,13 @@ test('login keeps the reference hero, remembered state, social buttons, and gues
   assert.match(login, /heroTitle=\{tr\('authLoginHeading'\)\}/);
   assert.match(login, /heroArt="landscape"/);
   assert.match(login, /const compactLogin = height < 760/);
-  assert.match(login, /const loginSheetTop = height < 680 \? 188 : compactLogin \? 208 : 270/);
+  assert.match(login, /const loginSheetTop = compactLogin \? 184 : 270/);
   assert.match(login, /heroCopyTop=\{compactLogin \? 96 : 121\}/);
-  assert.match(login, /sheetPaddingTop=\{compactLogin \? 18 : 27\}/);
-  assert.match(login, /heroSubtitleWidth=\{196\}/);
+  assert.match(login, /sheetPaddingTop=\{compactLogin \? 14 : 27\}/);
+  assert.match(login, /heroSubtitleWidth=\{compactLogin \? Math\.max\(width - 56, 240\) : 196\}/);
   assert.match(login, /sheetRadius=\{30\}/);
   assert.match(login, /brandTop=\{54\}/);
-  assert.match(login, /buttonHeight=\{58\}/);
+  assert.match(login, /buttonHeight=\{compactLogin \? 54 : 58\}/);
   assert.match(login, /placeholder="ahmed@email\.com"/);
   assert.match(login, /placeholder="ahmed@email\.com"[\s\S]*placeholderTextColor=\{colors\.marketplaceMuted\}/);
   assert.match(login, /placeholder="••••••••••"/);
@@ -33,7 +33,7 @@ test('login keeps the reference hero, remembered state, social buttons, and gues
   assert.doesNotMatch(login, /router\.replace\('\/\(tabs\)\/profile'\)/);
   assert.match(login, /StatusBar style="light"/);
   assert.match(login, /testID="login-continue-as-guest"/);
-  assert.match(login, /guestPressable: \{ minHeight: 26/);
+  assert.match(login, /guestPressable: \{ minHeight: 32/);
   assert.match(login, /footerText: \{[^}]*lineHeight: 19/);
   assert.match(authUI, /primaryButtonText: \{[^}]*lineHeight: 22/);
   assert.match(authUI, /socialLabel: \{[^}]*lineHeight: 20/);

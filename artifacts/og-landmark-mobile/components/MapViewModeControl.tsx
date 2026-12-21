@@ -20,6 +20,7 @@ interface Props {
   right?: number;
   horizontal?: boolean;
   buttonHeight?: number;
+  variant?: 'default' | 'mapSearch';
 }
 
 export function MapViewModeControl({
@@ -30,8 +31,10 @@ export function MapViewModeControl({
   right,
   horizontal = false,
   buttonHeight = 30,
+  variant = 'default',
 }: Props) {
   const colors = useColors();
+  const isMapSearch = variant === 'mapSearch';
   const glassBlur = Platform.OS === 'web'
     ? { backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)' } as any
     : undefined;
@@ -41,8 +44,8 @@ export function MapViewModeControl({
       styles.container,
       horizontal && styles.horizontalContainer,
       {
-        backgroundColor: colors.glassCard,
-        borderColor: colors.glassBorder,
+        backgroundColor: isMapSearch ? colors.marketplaceSurface ?? colors.glassCard : colors.glassCard,
+        borderColor: isMapSearch ? colors.marketplaceBorder ?? colors.glassBorder : colors.glassBorder,
       },
       glassBlur,
       { top, left, right },
@@ -63,21 +66,31 @@ export function MapViewModeControl({
               horizontal && { height: buttonHeight, minHeight: buttonHeight },
               horizontal && option.value === 'map' && [
                 styles.firstHorizontalButton,
-                 { borderRightColor: colors.glassBorder },
+                { borderRightColor: isMapSearch ? colors.marketplaceBorder ?? colors.glassBorder : colors.glassBorder },
               ],
-              selected ? glassControlStyle(colors, 'gold') : { backgroundColor: colors.actionGlassSoft, borderColor: 'transparent' },
-              { borderBottomColor: selected ? colors.primaryAction : 'transparent' },
+              selected
+                ? isMapSearch
+                  ? { backgroundColor: colors.marketplaceBlue ?? colors.primaryAction, borderColor: colors.marketplaceBlue ?? colors.primaryAction }
+                  : glassControlStyle(colors, 'gold')
+                : isMapSearch
+                  ? { backgroundColor: colors.marketplaceSurface ?? colors.glassCard, borderColor: 'transparent' }
+                  : { backgroundColor: colors.actionGlassSoft, borderColor: 'transparent' },
+              { borderBottomColor: isMapSearch ? 'transparent' : selected ? colors.primaryAction : 'transparent' },
             ]}
           >
             <View style={styles.optionContent}>
               <FontAwesome5
                 name={option.icon}
                 size={14}
-                color={selected ? colors.goldForeground : colors.action}
+                color={selected
+                  ? isMapSearch ? colors.marketplaceSurface ?? colors.goldForeground : colors.goldForeground
+                  : isMapSearch ? colors.marketplaceMuted ?? colors.action : colors.action}
               />
               <Text style={[
                 styles.label,
-                { color: selected ? colors.goldForeground : colors.action },
+                { color: selected
+                  ? isMapSearch ? colors.marketplaceSurface ?? colors.goldForeground : colors.goldForeground
+                  : isMapSearch ? colors.marketplaceMuted ?? colors.action : colors.action },
               ]}>
                 {option.label}
               </Text>
@@ -112,6 +125,7 @@ const styles = StyleSheet.create({
     padding: 0,
     borderWidth: 1,
     overflow: 'hidden',
+    borderRadius: 15,
   },
   button: {
     width: 84,

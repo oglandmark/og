@@ -958,7 +958,7 @@ export function apiPropertyToProperty(ap: {
       district: ap.location?.district?.trim() || '',
       tehsil: ap.location?.tehsil?.trim() || '',
       village: ap.location?.locality?.trim() || '',
-      gps: coordinatesProvided ? `${lat}, ${lng}` : '',
+      gps: coordinatesProvided ? `${lat.toFixed(5)}, ${lng.toFixed(5)}` : '',
     },
     description: ap.description?.trim() || '',
     image,

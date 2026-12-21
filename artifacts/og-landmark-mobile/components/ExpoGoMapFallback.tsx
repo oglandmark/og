@@ -30,6 +30,7 @@ type Props = {
   modeControlRight?: number;
   modeControlHorizontal?: boolean;
   modeControlButtonHeight?: number;
+  modeControlVariant?: 'default' | 'mapSearch';
   showModeControl?: boolean;
   showZoomControls?: boolean;
   showAreaRadius?: boolean;
@@ -464,6 +465,7 @@ export function ExpoGoMapFallback(props: Props) {
         right={props.modeControlRight}
         horizontal={props.modeControlHorizontal}
         buttonHeight={props.modeControlButtonHeight}
+        variant={props.modeControlVariant}
        />}
        {props.showZoomControls !== false && (
          <View

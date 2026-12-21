@@ -788,7 +788,7 @@ function PropertyDetailScreen() {
     <>
       <ScrollView style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]} contentContainerStyle={{ paddingBottom: bottomBarH + 20 }} showsVerticalScrollIndicator={false}>
       {/* ── Hero Gallery: swipeable images with pagination dots ── */}
-      <View style={[styles.imageWrap, { overflow: 'hidden', borderBottomLeftRadius: 26, borderBottomRightRadius: 26 }]}>
+      <View style={[styles.imageWrap, { overflow: 'hidden', borderRadius: 26 }]}>
         <ScrollView
           ref={galleryScrollRef}
           horizontal
@@ -901,7 +901,7 @@ function PropertyDetailScreen() {
         <View style={[styles.content, { backgroundColor: colors.marketplaceCanvas }]}>
         <View style={styles.detailTop}>
           <View style={styles.detailTitleWrap}>
-            <View style={styles.eyebrow}><View style={[styles.goldMarker, { backgroundColor: colors.marketplaceGold }]} /><Text style={[styles.type, { color: colors.marketplaceMuted }]}>{property.type.toUpperCase()}</Text></View>
+            <View style={styles.eyebrow}><View style={[styles.eyebrowMarker, { backgroundColor: colors.marketplaceGold }]} /><Text style={[styles.type, { color: colors.marketplaceMuted }]}>{property.type.toUpperCase()}</Text></View>
             <Text style={[styles.title, { color: colors.marketplaceNavy }]}>{property.title}</Text>
             <View style={styles.location}>
               <Feather name="map-pin" size={14} color={colors.marketplaceBlue} />
@@ -943,7 +943,7 @@ function PropertyDetailScreen() {
           {property.listedDate ? (
             <View style={[styles.listedPill, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
               <Feather name="clock" size={9} color={colors.marketplaceBlue} />
-              <Text style={[styles.listedPillText, { color: colors.marketplaceNavy }]}>Listed {property.listedDate}</Text>
+              <Text style={[styles.listedPillText, { color: colors.marketplaceNavy }]}>Listed {shortListedDate(property.listedDate)}</Text>
             </View>
           ) : null}
         </View>
@@ -1143,7 +1143,7 @@ function PropertyDetailScreen() {
           {property.listedDate ? (
             <View style={styles.locationMetaItem}>
               <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>LISTED</Text>
-              <Text style={[styles.metaValue, { color: colors.foreground }]}>{property.listedDate}</Text>
+              <Text style={[styles.metaValue, { color: colors.foreground }]}>{shortListedDate(property.listedDate)}</Text>
             </View>
           ) : null}
         </View>
@@ -1152,35 +1152,33 @@ function PropertyDetailScreen() {
         <PropertyDetailMap property={property} colors={colors} />
 
         {property.locationDetails && (
-          <View style={[styles.locationDetails, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-            <LocationLine label="Province" value={property.locationDetails.province} colors={colors} />
-            <LocationLine label="District" value={property.locationDetails.district} colors={colors} />
-            <LocationLine label="Tehsil" value={property.locationDetails.tehsil} colors={colors} />
-            <LocationLine label="Village / Mauza" value={property.locationDetails.village} colors={colors} />
+          <View style={[styles.locationDetails, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
+            <LocationLine label="Province" value={property.locationDetails.province || '—'} colors={colors} />
+            <LocationLine label="District" value={property.locationDetails.district || '—'} colors={colors} />
+            <LocationLine label="Tehsil" value={property.locationDetails.tehsil || '—'} colors={colors} />
+            <LocationLine label="Village / Mauza" value={property.locationDetails.village || '—'} colors={colors} />
             {(property.coordinatesProvided || property.isDemo) && property.locationDetails.gps ? (
               <LocationLine label="GPS Coordinates" value={property.locationDetails.gps} colors={colors} />
             ) : null}
           </View>
         )}
 
-        <View style={[styles.agent, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-          <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.18)' }]} />
-          <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
-          <View style={[styles.agentAvatar, { backgroundColor: colors.accent }]}>
-            <Text style={[styles.agentInitials, { color: colors.accentForeground }]}>{safeInitials(property.agent)}</Text>
+        <View style={[styles.agent, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
+          <View style={[styles.agentAvatar, { backgroundColor: colors.marketplaceBlue, borderColor: colors.marketplaceGold }]}>
+            <Text style={[styles.agentInitials, { color: colors.marketplaceSurface }]}>{safeInitials(property.agent)}</Text>
           </View>
           <View style={styles.agentCopy}>
-            <Text style={[styles.agentLabel, { color: colors.mutedForeground }]}>LISTED BY</Text>
+            <Text style={[styles.agentLabel, { color: colors.marketplaceMuted }]}>LISTED BY</Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
-              <Text style={[styles.agentName, { color: colors.foreground }]}>{property.agent}</Text>
+              <Text style={[styles.agentName, { color: colors.marketplaceNavy }]}>{property.agent}</Text>
             </View>
-            <Text style={[styles.agentTitle, { color: colors.mutedForeground }]}>{property.agentTitle}</Text>
+            <Text style={[styles.agentTitle, { color: colors.marketplaceMuted }]}>{property.agentTitle}</Text>
           </View>
           <View style={{ flexDirection: 'row', gap: 8 }}>
-          <Pressable onPress={() => Linking.openURL(waUrl)} style={[styles.callButton, glassControlStyle(colors, 'secondary')]}>
-              <WhatsAppIconOnly size={20} color={colors.marketplaceBlue} />
+            <Pressable onPress={() => Linking.openURL(waUrl)} style={[styles.callButton, { backgroundColor: colors.marketplaceWhatsAppSoft }]}>
+              <WhatsAppIconOnly size={20} color={colors.marketplaceWhatsApp} />
             </Pressable>
-            <NavyGradientPressable onPress={() => Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`)} style={[styles.callButton, glassControlStyle(colors, 'action')]}>
+            <NavyGradientPressable onPress={() => Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`)} style={[styles.callButton, { backgroundColor: colors.marketplaceBlue }]}>
               <Feather name="phone" size={17} color={colors.actionForeground} />
             </NavyGradientPressable>
           </View>
@@ -1213,7 +1211,7 @@ function PropertyDetailScreen() {
       {/* Schedule Visit — primary navy CTA */}
       <NavyGradientPressable
         onPress={openBooking}
-        style={({ pressed }) => [styles.fixedCallBtn, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.85 : 1 }]}
+        style={({ pressed }) => [styles.fixedCallBtn, { backgroundColor: colors.marketplaceBlue, opacity: pressed ? 0.85 : 1 }]}
         accessibilityRole="button" accessibilityLabel="Schedule a site visit"
       >
         <Feather name="calendar" size={17} color="#FFFDF7" />
@@ -1223,7 +1221,7 @@ function PropertyDetailScreen() {
       {/* WhatsApp */}
       <Pressable
         onPress={() => Linking.openURL(waUrl)}
-        style={({ pressed }) => [styles.fixedWaBtn, { backgroundColor: colors.marketplaceBlue, opacity: pressed ? 0.75 : 1 }]}
+        style={({ pressed }) => [styles.fixedWaBtn, { backgroundColor: colors.marketplaceWhatsApp, opacity: pressed ? 0.75 : 1 }]}
         accessibilityRole="button" accessibilityLabel="WhatsApp"
       >
         <WhatsAppIconOnly size={23} color={colors.marketplaceSurface} />
@@ -1289,7 +1287,7 @@ function PropertyDetailMap({
     longitude >= -180 && longitude <= 180;
 
   return (
-      <View style={[styles.detailMapCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder, shadowColor: colors.marketplaceNavy }]}>
+    <View style={[styles.detailMapCard, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }]}>
       <View style={styles.detailMapSurface}>
         {!hasCoords ? (
           <View style={[styles.detailMapNoCoords, { backgroundColor: colors.marketplaceSurface }]}>
@@ -1311,9 +1309,9 @@ function PropertyDetailMap({
 
       {/* Location details below map */}
       {hasCoords && (property.city || property.address) && (
-        <View style={[styles.detailMapLocRow, { borderTopColor: colors.border }]}>
+        <View style={[styles.detailMapLocRow, { borderTopColor: colors.marketplaceBorder }]}>
           <Feather name="map-pin" size={13} color={colors.action} style={{ marginTop: 1 }} />
-          <Text style={[styles.detailMapLocText, { color: colors.mutedForeground }]} numberOfLines={3}>
+          <Text style={[styles.detailMapLocText, { color: colors.marketplaceMuted }]} numberOfLines={3}>
             {getCompletePropertyAddress(property)}
           </Text>
         </View>
@@ -1321,7 +1319,7 @@ function PropertyDetailMap({
 
       {/* Action buttons */}
       {hasCoords && (
-        <View style={[styles.detailMapActions, { borderTopColor: colors.border }]}>
+        <View style={[styles.detailMapActions, { borderTopColor: colors.marketplaceBorder }]}>
           <Pressable
             onPress={() =>
               Linking.openURL(
@@ -1330,21 +1328,21 @@ function PropertyDetailMap({
             }
             style={({ pressed }) => [
               styles.detailMapAction,
-              { ...glassControlStyle(colors, 'secondary'), flex: 1, opacity: pressed ? 0.72 : 1 },
+              { backgroundColor: colors.marketplaceSurface, flex: 1, opacity: pressed ? 0.72 : 1 },
             ]}
           >
-            <Feather name="map-pin" size={13} color={colors.action} />
-            <Text style={[styles.detailMapActionText, { color: colors.action }]}>Open in Maps</Text>
+            <Feather name="map-pin" size={13} color={colors.marketplaceNavy} />
+            <Text style={[styles.detailMapActionText, { color: colors.marketplaceNavy }]}>Open in Maps</Text>
           </Pressable>
           <Pressable
             onPress={() => openDirections(latitude, longitude)}
             style={({ pressed }) => [
               styles.detailMapAction,
-              { ...glassControlStyle(colors, 'selected'), flex: 1, opacity: pressed ? 0.72 : 1 },
+              { backgroundColor: colors.marketplaceBlue, flex: 1, opacity: pressed ? 0.72 : 1 },
             ]}
           >
-            <Feather name="navigation" size={13} color={colors.selectionForeground} />
-            <Text style={[styles.detailMapActionText, { color: colors.selectionForeground }]}>Get Directions</Text>
+            <Feather name="navigation" size={13} color={colors.marketplaceSurface} />
+            <Text style={[styles.detailMapActionText, { color: colors.marketplaceSurface }]}>Get Directions</Text>
           </Pressable>
         </View>
       )}
@@ -1364,8 +1362,12 @@ function Feature({ icon, value, label, colors, divider }: { icon: 'home' | 'drop
   );
 }
 
+function shortListedDate(value: string): string {
+  return value.replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/g, (month) => month.slice(0, 3));
+}
+
 function LocationLine({ label, value, colors }: { label: string; value: string; colors: ReturnType<typeof useColors> }) {
-  return <View style={styles.locationLine}><Text style={[styles.locationLineLabel, { color: colors.mutedForeground }]}>{label}</Text><Text style={[styles.locationLineValue, { color: colors.foreground }]}>{value}</Text></View>;
+  return <View style={[styles.locationLine, { borderBottomColor: colors.marketplaceBorder }]}><Text style={[styles.locationLineLabel, { color: colors.marketplaceMuted }]}>{label}</Text><Text style={[styles.locationLineValue, { color: colors.marketplaceNavy }]}>{value}</Text></View>;
 }
 
 function AgriRow({ icon, label, value, colors, accent, isLast }: {
@@ -1402,6 +1404,7 @@ const styles = StyleSheet.create({
   detailTop: { gap: 13 },
   detailTitleWrap: { flex: 1 },
   eyebrow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
+  eyebrowMarker: { width: 12, height: 3, borderRadius: 2 },
   goldMarker: { width: 4, height: 16, borderRadius: 2 },
   type: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5 },
   title: { fontFamily: 'Inter_700Bold', fontSize: 25, lineHeight: 31, letterSpacing: -0.5 },
@@ -1462,7 +1465,7 @@ const styles = StyleSheet.create({
   locationLineLabel: { fontFamily: 'Inter_500Medium', fontSize: 10 },
   locationLineValue: { flex: 1, textAlign: 'right', fontFamily: 'Inter_600SemiBold', fontSize: 10 },
   agent: { marginTop: 23, borderWidth: 1, borderRadius: 18, padding: 13, flexDirection: 'row', alignItems: 'center', gap: 11 },
-  agentAvatar: { width: 44, height: 44, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+  agentAvatar: { width: 44, height: 44, borderRadius: 15, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
   agentInitials: { fontFamily: 'Inter_700Bold', fontSize: 13 },
   agentCopy: { flex: 1 },
   agentLabel: { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1.3, marginBottom: 3 },

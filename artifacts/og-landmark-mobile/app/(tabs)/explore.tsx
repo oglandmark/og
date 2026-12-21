@@ -1610,20 +1610,21 @@ export default function ExploreScreen() {
       {/* ── Full-screen map search ── */}
       <Modal visible={mapScreenOpen} animationType="slide" onRequestClose={closeMapScreen}>
         <View style={[ex.mapScreen, { backgroundColor: colors.background }]}>
-          <View style={[ex.mapScreenHeader, { paddingTop: topInset + 8, backgroundColor: colors.card, borderBottomColor: colors.border }]}>
+          <View style={[ex.mapScreenHeader, { paddingTop: topInset + 7, backgroundColor: colors.marketplaceSurface ?? colors.card, borderBottomColor: colors.marketplaceBorder ?? colors.border }]}>
             <Pressable
               onPress={closeMapScreen}
-              style={[ex.mapScreenBack, glassControlStyle(colors, 'secondary')]}
+              style={[ex.mapScreenBack, { backgroundColor: colors.marketplaceSurface ?? colors.card, borderColor: colors.marketplaceBorder ?? colors.border }]}
               hitSlop={8}
               accessibilityRole="button"
               accessibilityLabel="Back to filters"
             >
-              <Feather name="chevron-left" size={24} color={colors.mutedForeground} />
-              <Text style={[ex.mapScreenBackText, { color: colors.mutedForeground }]}>Filters</Text>
+              <Feather name="chevron-left" size={18} color={colors.marketplaceNavy ?? colors.foreground} />
+              <Text style={[ex.mapScreenBackText, { color: colors.marketplaceNavy ?? colors.foreground }]}>Filters</Text>
             </Pressable>
-            <Text style={[ex.mapScreenTitle, { color: colors.foreground }]}>
-              Map Search
-            </Text>
+            <View style={ex.mapScreenHeading}>
+              <Text style={[ex.mapScreenTitle, { color: colors.marketplaceNavy ?? colors.foreground }]}>Map Search</Text>
+              <Text style={[ex.mapScreenSubtitle, { color: colors.marketplaceMuted ?? colors.mutedForeground }]}>Find properties around you</Text>
+            </View>
             <View style={ex.mapScreenHeaderSide} />
           </View>
 
@@ -1650,16 +1651,16 @@ export default function ExploreScreen() {
 
             <View style={ex.mapSearchOverlay}>
               <View style={[ex.mapSearchBar, {
-                backgroundColor: colors.mapGlass,
-                borderColor: mapSearchFocused ? colors.action : colors.mapGlassBorder,
+                backgroundColor: colors.marketplaceSurface ?? colors.mapGlass,
+                borderColor: mapSearchFocused ? (colors.marketplaceBlue ?? colors.action) : (colors.marketplaceBorder ?? colors.mapGlassBorder),
                 borderWidth: mapSearchFocused ? 1.5 : 1,
               }, Platform.OS === 'web' && {
                 backdropFilter: 'blur(14px)',
                 WebkitBackdropFilter: 'blur(14px)',
               } as any]}>
-                <NavyGradientSurface style={[ex.mapSearchIconWrap, { backgroundColor: colors.selectionBackground }]}>
-                  <Feather name="search" size={16} color={colors.action} />
-                </NavyGradientSurface>
+                <View style={ex.mapSearchIconWrap}>
+                  <Feather name="search" size={17} color={colors.marketplaceMuted ?? colors.mutedForeground} />
+                </View>
                 <TextInput
                   value={query}
                   onChangeText={setQuery}
@@ -1683,13 +1684,23 @@ export default function ExploreScreen() {
                       setPlaceSuggestions([]);
                     }}
                     hitSlop={10}
-                    style={glassControlStyle(colors, 'secondary')}
+                    style={ex.mapSearchClear}
                     accessibilityRole="button"
                     accessibilityLabel="Clear place search"
                   >
                     <Feather name="x-circle" size={17} color={colors.mutedForeground} />
                   </Pressable>
                 )}
+                <NavyGradientPressable
+                  onPress={() => openFilterSheet()}
+                  hitSlop={8}
+                  style={[ex.mapFilterButton, { backgroundColor: colors.marketplaceNavy ?? colors.action }]}
+                  accessibilityRole="button"
+                  accessibilityLabel="Open property filters"
+                  testID="map-search-open-filters"
+                >
+                  <Feather name="sliders" size={16} color={colors.marketplaceSurface ?? colors.primaryActionForeground} />
+                </NavyGradientPressable>
               </View>
 
               {mapSearchFocused && query.trim().length >= 2 && (placeSuggestionsLoading || placeSuggestions.length > 0) && (
@@ -1735,7 +1746,7 @@ export default function ExploreScreen() {
             </View>
           </View>
 
-          <View style={[ex.mapActions, { backgroundColor: colors.card, borderTopColor: colors.border, paddingBottom: Math.max(insets.bottom, 14) }]}>
+          <View style={[ex.mapActions, { backgroundColor: colors.marketplaceSurface ?? colors.card, borderTopColor: colors.marketplaceBorder ?? colors.border, paddingBottom: Math.max(insets.bottom, 14) }]}>
             <Pressable onPress={closeMapScreen} style={[ex.mapActionBack, glassControlStyle(colors, 'secondary')]} accessibilityRole="button">
               <Text style={[ex.mapActionBackText, { color: colors.mutedForeground }]}>Back</Text>
             </Pressable>
@@ -2400,16 +2411,20 @@ const ex = StyleSheet.create({
   exploreTitle:    { fontFamily: 'Inter_700Bold', fontSize: 22, lineHeight: 26, letterSpacing: -0.3 },
   exploreSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 15, marginTop: 1 },
   mapScreen:       { flex: 1 },
-  mapScreenHeader:  { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 14, paddingBottom: 14, borderBottomWidth: StyleSheet.hairlineWidth },
-  mapScreenBack:   { width: 92, flexDirection: 'row', alignItems: 'center', gap: 1 },
-  mapScreenBackText: { fontFamily: 'Inter_400Regular', fontSize: 15 },
-  mapScreenTitle:   { fontFamily: 'Inter_700Bold', fontSize: 17 },
-  mapScreenHeaderSide: { width: 92 },
+  mapScreenHeader:  { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 14, paddingBottom: 8, borderBottomWidth: StyleSheet.hairlineWidth },
+  mapScreenBack:   { width: 86, height: 36, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 1, borderRadius: 13, borderWidth: 1 },
+  mapScreenBackText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
+  mapScreenHeading: { position: 'absolute', left: 100, right: 100, alignItems: 'center', justifyContent: 'center' },
+  mapScreenTitle:   { fontFamily: 'Inter_700Bold', fontSize: 17, lineHeight: 21, letterSpacing: -0.35 },
+  mapScreenSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14, marginTop: 1 },
+  mapScreenHeaderSide: { width: 86 },
   mapStage:        { flex: 1, position: 'relative' },
   mapSearchOverlay: { position: 'absolute', top: 14, left: 60, right: 18, zIndex: 10 },
-  mapSearchBar:    { height: Platform.OS === 'web' ? 30 : 38, minHeight: Platform.OS === 'web' ? 30 : 38, borderRadius: Platform.OS === 'web' ? 10 : 12, borderWidth: 1, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 9, gap: 7, shadowColor: '#001F3F', shadowOpacity: 0.16, shadowRadius: 9, shadowOffset: { width: 0, height: 4 }, elevation: 5 },
-  mapSearchIconWrap: { width: Platform.OS === 'web' ? 20 : 28, height: Platform.OS === 'web' ? 20 : 28, borderRadius: Platform.OS === 'web' ? 7 : 9, alignItems: 'center', justifyContent: 'center' },
-  mapSearchInput:  { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 13, paddingVertical: 0 },
+  mapSearchBar:    { height: 46, minHeight: 46, borderRadius: 17, borderWidth: 1, flexDirection: 'row', alignItems: 'center', paddingLeft: 13, paddingRight: 7, gap: 8, shadowColor: '#001F3F', shadowOpacity: 0.12, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 5 },
+  mapSearchIconWrap: { width: 20, height: 28, alignItems: 'center', justifyContent: 'center' },
+  mapSearchInput:  { flex: 1, minWidth: 0, fontFamily: 'Inter_400Regular', fontSize: 13, paddingVertical: 0 },
+  mapSearchClear: { width: 28, height: 32, alignItems: 'center', justifyContent: 'center' },
+  mapFilterButton: { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   mapSuggestions:  { marginTop: 8, borderRadius: 16, borderWidth: 1, overflow: 'hidden', shadowColor: '#001F3F', shadowOpacity: 0.18, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 6 },
   mapSuggestionsHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 15, paddingTop: 12, paddingBottom: 8 },
   mapSuggestionsLabel: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.2 },
@@ -2417,11 +2432,11 @@ const ex = StyleSheet.create({
   mapSuggestionIcon: { width: 30, height: 30, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   mapSuggestionText: { fontFamily: 'Inter_500Medium', fontSize: 13 },
   mapSuggestionSub: { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 2 },
-  mapActions:      { flexDirection: 'row', gap: 10, paddingHorizontal: 18, paddingTop: 8, borderTopWidth: StyleSheet.hairlineWidth },
-  mapActionBack:   { flex: 1, height: 38, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  mapActionBackText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  mapActionDone:   { flex: 1, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center', shadowColor: '#001F3F', shadowOpacity: 0.14, shadowRadius: 5, shadowOffset: { width: 0, height: 2 }, elevation: 3 },
-  mapActionDoneText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
+  mapActions:      { flexDirection: 'row', gap: 10, paddingHorizontal: 18, paddingTop: 10, borderTopWidth: StyleSheet.hairlineWidth },
+  mapActionBack:   { flex: 1, height: 46, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  mapActionBackText: { fontFamily: 'Inter_700Bold', fontSize: 14 },
+  mapActionDone:   { flex: 1, height: 46, borderRadius: 16, alignItems: 'center', justifyContent: 'center', shadowColor: '#001F3F', shadowOpacity: 0.18, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 4 },
+  mapActionDoneText: { fontFamily: 'Inter_700Bold', fontSize: 14 },
   headerIntro:     { paddingTop: 2, paddingBottom: 15 },
   headerEyebrow:   { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 2, marginBottom: 5 },
   headerTitle:     { fontFamily: 'PlayfairDisplay_600SemiBold', fontSize: 25, lineHeight: 30 },

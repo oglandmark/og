@@ -469,10 +469,11 @@ export function ExploreMapView({
       />
       {!compactPreview && <MapViewModeControl
         mode={mapMode}
-        top={fullScreen ? 52 : 100}
+        top={fullScreen ? 66 : 100}
         left={fullScreen ? 60 : 12}
         right={fullScreen ? 18 : undefined}
         horizontal={Boolean(fullScreen)}
+        variant={fullScreen ? 'mapSearch' : 'default'}
         onChange={(mode) => {
           setMapMode(mode);
           sendMapMode(mode);
@@ -481,6 +482,7 @@ export function ExploreMapView({
        {!compactPreview && <View style={s.rangeOverlay}>
         <MapAreaRange
           value={areaRadiusKm}
+          fullScreen={Boolean(fullScreen)}
           onChange={setAreaRadiusKm}
           onChangeEnd={(value) => syncAreaRadius(value, true)}
           onApply={fullScreen && onApplyArea ? () => onApplyArea({
@@ -490,11 +492,26 @@ export function ExploreMapView({
           }) : undefined}
           resultCount={areaPropertyCount}
           colors={{
-           card: colors?.mapGlass ?? 'rgba(255, 253, 247, 0.92)',
-           border: colors?.mapGlassBorder ?? 'rgba(0, 31, 63, 0.88)',
-          foreground: colors?.foreground ?? '#001F3F',
-          mutedForeground: colors?.mutedForeground ?? '#001F3F',
-           actionForeground: colors?.actionForeground ?? '#FFFDF7',
+            card: fullScreen
+              ? colors?.marketplaceSurface ?? colors?.mapGlass ?? 'rgba(255, 253, 247, 0.92)'
+              : colors?.mapGlass ?? 'rgba(255, 253, 247, 0.92)',
+            border: fullScreen
+              ? colors?.marketplaceBorder ?? colors?.mapGlassBorder ?? 'rgba(0, 31, 63, 0.18)'
+              : colors?.mapGlassBorder ?? 'rgba(0, 31, 63, 0.18)',
+            foreground: fullScreen
+              ? colors?.marketplaceNavy ?? colors?.foreground ?? '#001F3F'
+              : colors?.foreground ?? '#001F3F',
+            mutedForeground: fullScreen
+              ? colors?.marketplaceMuted ?? colors?.mutedForeground ?? '#65788F'
+              : colors?.mutedForeground ?? '#001F3F',
+            actionForeground: fullScreen
+              ? colors?.marketplaceSurface ?? colors?.actionForeground ?? '#FFFDF7'
+              : colors?.actionForeground ?? '#FFFDF7',
+            marketplaceBlue: colors?.marketplaceBlue,
+            marketplaceGold: colors?.marketplaceGold,
+            marketplaceLightBlue: colors?.marketplaceLightBlue,
+            marketplaceNavy: colors?.marketplaceNavy,
+            marketplaceSurface: colors?.marketplaceSurface,
          }}
         />
        </View>}

@@ -75,3 +75,4 @@
 - [Static silent startup splash](splash-audio-autoplay.md) — keep the startup screen static and silent while preserving unrelated app audio.
 - [iPad orientation config](ipad-orientation-config.md) — enabling Expo tablet support adds the four iPad orientations without changing the app's root portrait setting for phones and Android.
 - [Temporary Python package installs](temporary-python-package-installs.md) — Python package setup can initialize a root uv project and change `.replit`; check side effects before one-off use.
+- [Mobile property detail reference](mobile-property-detail-reference.md) — match the supplied PDF closely while showing only listing-backed ownership, documents, verification, and coordinates.

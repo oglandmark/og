@@ -188,6 +188,11 @@ test('mobile pages and splash use distinct background colors', () => {
   );
 });
 
+test('property detail WhatsApp actions use scoped brand colors', () => {
+  assert.equal(colors.light.marketplaceWhatsApp, '#20C875');
+  assert.equal(colors.light.marketplaceWhatsAppSoft, '#E7F8EF');
+});
+
 test('navy-filled UI surfaces share the splash gradient and retain translucent alpha', () => {
   assert.match(gradientSurfaceSource, /colors\.splashGradientTop,\s*colors\.splashGradientMid,\s*colors\.splashGradientBottom/);
   assert.match(gradientSurfaceSource, /locations=\{\[0,\s*0\.44,\s*1\]\}/);
@@ -270,6 +275,8 @@ test('mobile UI source uses only approved canvas, card, splash, and brand colors
     '00254B',
     'EA4537',
     'F2B84B',
+    '20C875',
+    'E7F8EF',
     '5D6F87',
     '65788F',
     'F4F7FB',
@@ -417,6 +424,6 @@ test('selected mobile choices keep dark labels on light surfaces and clear switc
   assert.match(developerProjectSource, /glassControlStyle\(colors,\s*value \? 'action' : 'secondary'\)/);
   assert.match(
     propertyDetailSource,
-    /<Text style=\{\[styles\.detailMapActionText,\s*\{\s*color:\s*colors\.selectionForeground\s*\}\]\}>Get Directions<\/Text>/,
+    /<Text style=\{\[styles\.detailMapActionText,\s*\{\s*color:\s*colors\.marketplaceSurface\s*\}\]\}>Get Directions<\/Text>/,
   );
 });

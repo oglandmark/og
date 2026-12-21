@@ -128,6 +128,8 @@ const colors = {
     marketplaceGlow: '#E3EDFA',
     marketplaceLightBlue: '#E9F0F9',
     marketplaceGoldForeground: '#3B2A05',
+    marketplaceWhatsApp: '#20C875',
+    marketplaceWhatsAppSoft: '#E7F8EF',
     marketplaceHeroMid: 'rgba(0, 71, 171, 0.55)',
     marketplaceHeroBottom: 'rgba(0, 31, 63, 0.92)',
     marketplacePhotoOverlay: 'rgba(0, 31, 63, 0.72)',

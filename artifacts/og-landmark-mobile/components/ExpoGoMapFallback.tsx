@@ -71,7 +71,7 @@ function buildMapHtml({
   const pointsJson = toSafeJson(points ?? []);
   const radius = Math.min(10, Math.max(0.4, Math.round(Number(radiusKm ?? 0) * 10) / 10));
   const mapboxToken = toSafeJson(MAPBOX_ACCESS_TOKEN);
-  const defaultMapStyle = mapSearchStyle ? 'light-v11' : 'streets-v12';
+  const defaultMapStyle = 'streets-v12';
   const mapboxStyle = satellite ? 'satellite-streets-v12' : defaultMapStyle;
 
   return `<!doctype html>
@@ -83,6 +83,7 @@ function buildMapHtml({
     * { box-sizing: border-box; }
     html, body, #map { width: 100%; height: 100%; margin: 0; background: ${mapSearchStyle ? palette.marketplaceCanvas : '#FFFDF7'}; overflow: hidden; }
     .leaflet-container { touch-action: none; }
+    ${mapSearchStyle ? 'html:not([data-map-mode="satellite"]) .leaflet-tile-pane img { filter: saturate(.42) brightness(1.07) contrast(1.02); }' : ''}
     .leaflet-control-attribution { font-size: 8px; opacity: .72; }
     .pin, .user-pin {
       position: relative;

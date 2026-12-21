@@ -28,6 +28,7 @@ export const MAP_VIEW_MODE_SWITCH_SCRIPT = `
       'https://api.mapbox.com/styles/v1/mapbox/' + style +
       '/tiles/256/{z}/{x}/{y}@2x?access_token=' + encodeURIComponent(mapboxToken)
     );
+    document.documentElement.dataset.mapMode = mode;
     window.requestAnimationFrame(function() { map.invalidateSize(); });
     currentMapMode = mode;
     if (typeof window.__syncMapViewModeButtons === 'function') {
@@ -40,4 +41,5 @@ export const MAP_VIEW_MODE_SWITCH_SCRIPT = `
   if (typeof window.__syncMapViewModeButtons === 'function') {
     window.__syncMapViewModeButtons(currentMapMode);
   }
+  document.documentElement.dataset.mapMode = currentMapMode;
 `;

@@ -263,6 +263,7 @@ function buildExploreHtml(
        .leaflet-bar a{width:30px;height:30px;line-height:30px;background:transparent;color:#001F3F;border-bottom-color:${mapGlassBorder};}
        .leaflet-bar a:hover{background:rgba(255, 253, 247, 0.32);}
         ${mapSearchStyle ? `
+          html:not([data-map-mode="satellite"]) .leaflet-tile-pane img{filter:saturate(.42) brightness(1.07) contrast(1.02);}
           .leaflet-control-zoom.leaflet-bar{background:transparent!important;border:0!important;border-radius:0!important;overflow:visible!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;}
           .leaflet-control-zoom a{width:40px!important;height:40px!important;line-height:38px!important;margin-bottom:7px;border:1px solid ${palette.marketplaceBorder}!important;border-radius:14px!important;background:${palette.marketplaceSurface}!important;color:${palette.marketplaceNavy}!important;box-shadow:0 5px 14px rgba(0,31,63,.15);}
           .leaflet-control-zoom a:last-child{border-bottom:1px solid ${palette.marketplaceBorder}!important;}
@@ -289,7 +290,7 @@ function buildExploreHtml(
   }).setView([${mapCenterLat},${mapCenterLng}],${zoom});
    var mapboxToken = ${JSON.stringify(MAPBOX_ACCESS_TOKEN)};
    var currentMapMode = 'map';
-    var defaultMapStyle = '${mapSearchStyle ? 'light-v11' : 'streets-v12'}';
+    var defaultMapStyle = 'streets-v12';
    var mapboxTiles = L.tileLayer(
       'https://api.mapbox.com/styles/v1/mapbox/' + defaultMapStyle + '/tiles/256/{z}/{x}/{y}@2x?access_token=' + encodeURIComponent(mapboxToken),
      {

@@ -33,6 +33,20 @@ test('does not navigate away while auth is still hydrating or the user is signed
   assert.equal(shouldOpenPostAdListing(false, false), false);
 });
 
+test('guest Post an Ad shows seller onboarding benefits and the three listing steps', () => {
+  assert.match(screenSource, /testID="guest-post-ad-screen"/);
+  assert.match(screenSource, /Seller account required/);
+  assert.match(screenSource, /testID="guest-post-ad-login"/);
+  assert.match(screenSource, /testID="guest-post-ad-signup"/);
+  assert.match(screenSource, /Reach verified buyers/);
+  assert.match(screenSource, /Earn the OG Verified badge/);
+  assert.match(screenSource, /Free to get started/);
+  assert.match(screenSource, /How it works/);
+  assert.match(screenSource, /Add photos and details/);
+  assert.match(screenSource, /Your property appears for buyers and tenants/);
+  assert.match(screenSource, /paddingBottom: tabBarHeight \+ 24/);
+});
+
 test('Post an Ad uses focus-based direct navigation instead of rendering a Redirect in the tab', () => {
   assert.match(screenSource, /useFocusEffect/);
   assert.match(screenSource, /router\.replace\(POST_AD_LISTING_ROUTE\)/);

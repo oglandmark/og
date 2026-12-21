@@ -77,6 +77,38 @@ const AREA_UNITS = ['Marla', 'Kanal', 'Acre', 'Sq. Ft.'] as const;
 const BUYER_TYPES = ['House', 'Apartment', 'Plot', 'Commercial', 'Agriculture Land'] as const;
 const CITIES = okaraDistrict.cities;
 
+const GUEST_BENEFITS: {
+  icon: keyof typeof Feather.glyphMap;
+  title: string;
+  description: string;
+  tone: 'blue' | 'gold';
+}[] = [
+  {
+    icon: 'users',
+    title: 'Reach verified buyers',
+    description: 'Your ad is seen by serious buyers and tenants.',
+    tone: 'blue',
+  },
+  {
+    icon: 'shield',
+    title: 'Earn the OG Verified badge',
+    description: 'Verified listings build trust and get noticed first.',
+    tone: 'gold',
+  },
+  {
+    icon: 'gift',
+    title: 'Free to get started',
+    description: 'Create an account and post your first ad at no cost.',
+    tone: 'blue',
+  },
+];
+
+const GUEST_STEPS = [
+  { title: 'Create your free account', description: 'Sign up in under a minute' },
+  { title: 'Add photos and details', description: 'Price, size, location and documents' },
+  { title: 'Go live', description: 'Your property appears for buyers and tenants' },
+];
+
 // ─── Main Screen ───────────────────────────────────────────────────────────────
 
 export default function PostAdScreen() {
@@ -102,55 +134,157 @@ export default function PostAdScreen() {
     );
   }
 
-  return <NotLoggedInPrompt colors={colors} topInset={topInset} insets={insets} router={router} />;
+  return <NotLoggedInPrompt colors={colors} topInset={topInset} router={router} />;
 }
 
 // ─── Not logged in ─────────────────────────────────────────────────────────────
 
-function NotLoggedInPrompt({ colors, topInset, insets, router }: any) {
-  return (
-    <View style={[styles.screen, { backgroundColor: colors.background, paddingTop: topInset + 16, paddingBottom: insets.bottom + 100 }]}>
-      <Text style={[styles.eyebrow, { color: colors.primary }]}>SELL OR RENT</Text>
-      <Text style={[styles.pageTitle, { color: colors.foreground }]}>Post an Ad</Text>
-      <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
-        Reach verified buyers and tenants looking for their next place.
-      </Text>
+function NotLoggedInPrompt({ colors, topInset, router }: any) {
+  const tabBarHeight = useTabBarHeight();
 
-      <View style={[styles.loginCard, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-        <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(255, 253, 247, 0.12)' }]} />
-        <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />
-        <NavyGradientSurface style={[styles.loginIconWrap, { backgroundColor: colors.goldGlass, borderColor: colors.goldGlassBorder }]}>
-          <Feather name="user" size={22} color={colors.goldForeground} />
-        </NavyGradientSurface>
-        <Text style={[styles.loginCardTitle, { color: colors.foreground }]}>Seller account required</Text>
-        <Text style={[styles.loginCardBody, { color: colors.mutedForeground }]}>
+  return (
+    <ScrollView
+      testID="guest-post-ad-screen"
+      style={[styles.screen, { backgroundColor: colors.background }]}
+      contentContainerStyle={{
+        paddingTop: topInset + 16,
+        paddingBottom: tabBarHeight + 24,
+        paddingHorizontal: 20,
+      }}
+      showsVerticalScrollIndicator={false}
+    >
+      <View style={styles.guestHeader}>
+        <View style={styles.guestEyebrowRow}>
+          <View style={[styles.guestEyebrowMark, { backgroundColor: colors.marketplaceGold }]} />
+          <Text style={[styles.eyebrow, styles.guestEyebrow, { color: colors.marketplaceMuted }]}>SELL OR RENT</Text>
+        </View>
+        <Text style={[styles.pageTitle, styles.guestPageTitle, { color: colors.marketplaceNavy }]}>Post an Ad</Text>
+        <Text style={[styles.subtitle, styles.guestSubtitle, { color: colors.marketplaceMuted }]}>
+          Reach verified buyers and tenants looking for their next place.
+        </Text>
+      </View>
+
+      <NavyGradientSurface
+        style={[
+          styles.guestSellerCard,
+          {
+            backgroundColor: colors.marketplaceNavy,
+            borderColor: colors.marketplaceNavy,
+            shadowColor: colors.marketplaceNavy,
+          },
+        ]}
+      >
+        <View pointerEvents="none" style={[styles.guestHeroGlow, { backgroundColor: colors.marketplaceGold }]} />
+        <View style={[styles.guestAccountIconFrame, { borderColor: colors.marketplaceGold }]}>
+          <Feather name="user" size={42} color={colors.primaryForeground} />
+          <View style={[styles.guestLockBadge, { backgroundColor: colors.marketplaceGold, borderColor: colors.marketplaceNavy }]}>
+            <Feather name="lock" size={16} color={colors.marketplaceNavy} />
+          </View>
+        </View>
+        <Text style={[styles.guestSellerTitle, { color: colors.primaryForeground }]}>Seller account required</Text>
+        <Text style={[styles.guestSellerDescription, { color: colors.primaryForeground }]}>
           Log in or create a free account to list your property and reach thousands of verified buyers.
         </Text>
-        <View style={styles.authActionRow}>
-          <AnimatedPressable
+        <View style={styles.guestAuthActions}>
+          <Pressable
+            testID="guest-post-ad-login"
             onPress={() => router.push({ pathname: '/(auth)/login', params: { from: 'post-ad' } })}
-            style={[styles.authPrimaryButton, glassControlStyle(colors, 'action')]}
+            style={({ pressed }) => [
+              styles.guestAuthButton,
+              styles.guestLoginButton,
+              { backgroundColor: colors.card, opacity: pressed ? 0.82 : 1, borderColor: colors.card },
+            ]}
             accessibilityRole="button"
             accessibilityLabel="Log in to post an ad"
           >
-            <Feather name="log-in" size={16} color={colors.actionForeground} />
-            <Text style={[styles.authPrimaryText, { color: colors.actionForeground }]}>Log In</Text>
-          </AnimatedPressable>
+            <Feather name="log-in" size={18} color={colors.marketplaceNavy} />
+            <Text style={[styles.guestAuthButtonText, { color: colors.marketplaceNavy }]}>Log In</Text>
+          </Pressable>
           <Pressable
+            testID="guest-post-ad-signup"
             onPress={() => router.push('/(auth)/signup')}
             style={({ pressed }) => [
-              styles.authSecondaryButton,
-              { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.72 : 1 },
+              styles.guestAuthButton,
+              { backgroundColor: colors.marketplaceGold, borderColor: colors.marketplaceGold, opacity: pressed ? 0.82 : 1 },
             ]}
             accessibilityRole="button"
             accessibilityLabel="Sign up to post an ad"
           >
-            <Feather name="user-plus" size={16} color={colors.action} />
-            <Text style={[styles.authSecondaryText, { color: colors.action }]}>Sign Up</Text>
+            <Feather name="user-plus" size={18} color={colors.marketplaceNavy} />
+            <Text style={[styles.guestAuthButtonText, { color: colors.marketplaceNavy }]}>Sign Up</Text>
           </Pressable>
         </View>
+      </NavyGradientSurface>
+
+      <View style={styles.guestSection}>
+        <View style={styles.guestSectionHeading}>
+          <View style={[styles.guestSectionMark, { backgroundColor: colors.marketplaceGold }]} />
+          <Text style={[styles.guestSectionTitle, { color: colors.marketplaceNavy }]}>Why list with us</Text>
+        </View>
+        <View style={styles.guestBenefitList}>
+          {GUEST_BENEFITS.map((benefit) => {
+            const isGold = benefit.tone === 'gold';
+            const iconBackground = isGold ? colors.marketplaceGold : colors.marketplaceBlue;
+            const iconForeground = isGold ? colors.marketplaceNavy : colors.primaryForeground;
+            return (
+              <View
+                key={benefit.title}
+                style={[
+                  styles.guestBenefitCard,
+                  { backgroundColor: colors.card, borderColor: colors.glassBorder, shadowColor: colors.marketplaceNavy },
+                ]}
+              >
+                <View style={[styles.guestBenefitIcon, { backgroundColor: iconBackground }]}>
+                  <Feather name={benefit.icon} size={22} color={iconForeground} />
+                </View>
+                <View style={styles.guestBenefitCopy}>
+                  <Text style={[styles.guestBenefitTitle, { color: colors.marketplaceNavy }]}>{benefit.title}</Text>
+                  <Text style={[styles.guestBenefitDescription, { color: colors.marketplaceMuted }]}>{benefit.description}</Text>
+                </View>
+              </View>
+            );
+          })}
+        </View>
       </View>
-    </View>
+
+      <View style={styles.guestSection}>
+        <View style={styles.guestSectionHeading}>
+          <View style={[styles.guestSectionMark, { backgroundColor: colors.marketplaceGold }]} />
+          <Text style={[styles.guestSectionTitle, { color: colors.marketplaceNavy }]}>How it works</Text>
+        </View>
+        <View
+          style={[
+            styles.guestStepsCard,
+            { backgroundColor: colors.card, borderColor: colors.glassBorder, shadowColor: colors.marketplaceNavy },
+          ]}
+        >
+          {GUEST_STEPS.map((step, index) => (
+            <View
+              key={step.title}
+              style={[
+                styles.guestStepRow,
+                index > 0 && { borderTopColor: colors.glassBorder, borderTopWidth: StyleSheet.hairlineWidth },
+              ]}
+            >
+              <View style={[styles.guestStepNumber, { backgroundColor: colors.marketplaceGold }]}>
+                <Text style={[styles.guestStepNumberText, { color: colors.marketplaceNavy }]}>{index + 1}</Text>
+              </View>
+              <View style={styles.guestStepCopy}>
+                <Text style={[styles.guestStepTitle, { color: colors.marketplaceNavy }]}>{step.title}</Text>
+                <Text style={[styles.guestStepDescription, { color: colors.marketplaceMuted }]}>{step.description}</Text>
+              </View>
+            </View>
+          ))}
+        </View>
+      </View>
+
+      <View style={styles.guestAccountNote}>
+        <Feather name="info" size={16} color={colors.marketplaceGoldForeground} />
+        <Text style={[styles.guestAccountNoteText, { color: colors.marketplaceMuted }]}>
+          Already have an account? Log in to continue.
+        </Text>
+      </View>
+    </ScrollView>
   );
 }
 
@@ -1451,16 +1585,107 @@ const styles = StyleSheet.create({
   errorText: { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 4, marginBottom: 6 },
   // row layout
   rowFields: { flexDirection: 'row', gap: 10 },
-  // not-logged-in card
-  loginCard: { borderRadius: 20, overflow: 'hidden', padding: 24, marginTop: 10, alignItems: 'center', gap: 12 },
-  loginIconWrap: { width: 56, height: 56, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
-  loginCardTitle: { fontFamily: 'Inter_700Bold', fontSize: 17 },
-  loginCardBody: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 20, textAlign: 'center' },
-  authActionRow: { width: '100%', flexDirection: 'row', gap: 10, marginTop: 4 },
-  authPrimaryButton: { flex: 1, height: 44, borderRadius: 13, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7 },
-  authPrimaryText: { fontFamily: 'Inter_700Bold', fontSize: 13 },
-  authSecondaryButton: { flex: 1, height: 44, borderRadius: 13, borderWidth: 1.5, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7 },
-  authSecondaryText: { fontFamily: 'Inter_700Bold', fontSize: 13 },
+  // Guest seller onboarding
+  guestHeader: { marginBottom: 10 },
+  guestEyebrowRow: { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 7 },
+  guestEyebrowMark: { width: 16, height: 3, borderRadius: 2 },
+  guestEyebrow: { marginBottom: 0, letterSpacing: 2 },
+  guestPageTitle: { fontSize: 34, letterSpacing: -1.1 },
+  guestSubtitle: { fontSize: 15, lineHeight: 22, marginTop: 12, marginBottom: 20 },
+  guestSellerCard: {
+    borderWidth: 1,
+    borderRadius: 26,
+    overflow: 'hidden',
+    paddingHorizontal: 22,
+    paddingTop: 24,
+    paddingBottom: 22,
+    alignItems: 'center',
+    shadowOpacity: 0.2,
+    shadowRadius: 18,
+    shadowOffset: { width: 0, height: 12 },
+    elevation: 8,
+  },
+  guestHeroGlow: { position: 'absolute', top: 24, right: -26, width: 150, height: 150, borderRadius: 75, opacity: 0.1 },
+  guestAccountIconFrame: {
+    width: 96,
+    height: 96,
+    borderWidth: 2.5,
+    borderRadius: 27,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 20,
+  },
+  guestLockBadge: {
+    position: 'absolute',
+    right: -10,
+    bottom: -8,
+    width: 36,
+    height: 36,
+    borderRadius: 12,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  guestSellerTitle: { fontFamily: 'Inter_700Bold', fontSize: 21, textAlign: 'center', marginBottom: 10 },
+  guestSellerDescription: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 22, textAlign: 'center', opacity: 0.88, marginBottom: 24 },
+  guestAuthActions: { width: '100%', flexDirection: 'row', gap: 10 },
+  guestAuthButton: {
+    flex: 1,
+    minHeight: 54,
+    borderWidth: 1,
+    borderRadius: 17,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  guestLoginButton: {},
+  guestAuthButtonText: { fontFamily: 'Inter_700Bold', fontSize: 15 },
+  guestSection: { marginTop: 28 },
+  guestSectionHeading: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 16 },
+  guestSectionMark: { width: 4, height: 24, borderRadius: 3 },
+  guestSectionTitle: { fontFamily: 'Inter_700Bold', fontSize: 21, letterSpacing: -0.3 },
+  guestBenefitList: { gap: 12 },
+  guestBenefitCard: {
+    minHeight: 102,
+    borderWidth: 1,
+    borderRadius: 22,
+    padding: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 15,
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 7 },
+    elevation: 3,
+  },
+  guestBenefitIcon: {
+    width: 56,
+    height: 56,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  guestBenefitCopy: { flex: 1 },
+  guestBenefitTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 15, marginBottom: 3 },
+  guestBenefitDescription: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19 },
+  guestStepsCard: {
+    borderWidth: 1,
+    borderRadius: 22,
+    overflow: 'hidden',
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 7 },
+    elevation: 3,
+  },
+  guestStepRow: { minHeight: 82, paddingHorizontal: 20, paddingVertical: 14, flexDirection: 'row', alignItems: 'center', gap: 15 },
+  guestStepNumber: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  guestStepNumberText: { fontFamily: 'Inter_700Bold', fontSize: 17 },
+  guestStepCopy: { flex: 1 },
+  guestStepTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 15, marginBottom: 3 },
+  guestStepDescription: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19 },
+  guestAccountNote: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, marginTop: 24, marginBottom: 2 },
+  guestAccountNoteText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 20 },
   // selection screen
   postCard:          { flexDirection: 'row', alignItems: 'center', gap: 16, borderRadius: 18, padding: 20, marginBottom: 14 },
   postIconWrap:      { width: 56, height: 56, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },

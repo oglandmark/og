@@ -763,7 +763,7 @@ function AgentCard({ agent, colors, isDuplicate = false, onPress }: { agent: Sam
 
   return (
     <View
-      style={[ac.card, { backgroundColor: colors.marketplaceCanvas, shadowColor: colors.marketplaceNavy }]}
+      style={[ac.card, { backgroundColor: 'transparent' }]}
       accessibilityElementsHidden={isDuplicate}
       importantForAccessibility={isDuplicate ? 'no-hide-descendants' : 'auto'}
     >
@@ -811,7 +811,7 @@ function AgentCard({ agent, colors, isDuplicate = false, onPress }: { agent: Sam
 }
 
 const ac = StyleSheet.create({
-  card: { width: 174, minHeight: 206, marginRight: 12, borderRadius: 20, padding: 12, alignItems: 'center', shadowOpacity: 0.11, shadowRadius: 13, shadowOffset: { width: 0, height: 7 }, elevation: 3 },
+  card: { width: 174, minHeight: 206, marginRight: 12, borderRadius: 20, padding: 12, alignItems: 'center' },
   avatarWrap: { width: 68, height: 68, borderWidth: 2, borderRadius: 34, padding: 3, marginBottom: 8, position: 'relative' },
   avatarImage: { width: '100%', height: '100%', borderRadius: 30 },
   avatar: { flex: 1, borderRadius: 30, alignItems: 'center', justifyContent: 'center' },

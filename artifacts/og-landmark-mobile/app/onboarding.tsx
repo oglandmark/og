@@ -263,8 +263,8 @@ const styles = StyleSheet.create({
   page: { position: 'relative', overflow: 'hidden' },
   artwork: {
     position: 'absolute',
-    width: '172%',
-    left: '-38%',
+    width: '154%',
+    left: '-27%',
     top: '-1.5%',
   },
   header: {

@@ -879,7 +879,7 @@ export function apiPropertyToProperty(ap: {
    location?: {
      latitude?: number | null; longitude?: number | null;
      city?: string | null; district?: string | null; tehsil?: string | null;
-     locality?: string | null; address?: string | null; province?: string | null;
+      locality?: string | null; address?: string | null; streetAddress?: string | null; province?: string | null;
      country?: string | null;
    } | null;
   agentId?: number | null; sellerId?: number | null;
@@ -920,7 +920,7 @@ export function apiPropertyToProperty(ap: {
     bedrooms:    typeof ap.bedrooms === 'number' ? Math.max(0, ap.bedrooms)  : 0,
     bathrooms:   typeof ap.bathrooms === 'number' ? Math.max(0, ap.bathrooms) : 0,
     city:        ap.city?.trim()    || 'Okara',
-    address:     ap.address?.trim() || '',
+    address:     ap.address?.trim() || ap.location?.streetAddress?.trim() || '',
     lat,
     lng,
     location: {
@@ -930,7 +930,7 @@ export function apiPropertyToProperty(ap: {
       district: ap.location?.district?.trim() || undefined,
       tehsil: ap.location?.tehsil?.trim() || undefined,
       locality: ap.location?.locality?.trim() || undefined,
-      address: ap.location?.address?.trim() || ap.address?.trim() || undefined,
+      address: ap.location?.address?.trim() || ap.location?.streetAddress?.trim() || ap.address?.trim() || undefined,
       province: ap.location?.province?.trim() || undefined,
       country: ap.location?.country?.trim() || undefined,
     },

@@ -72,7 +72,12 @@ test('Explore-only cards retain real listing actions and render only supplied ve
   assert.doesNotMatch(explore, /numColumns=\{2\}/);
   assert.doesNotMatch(explore, /columnWrapperStyle/);
   assert.match(explore, /showImageCounter=\{false\}/);
-  assert.match(propertyCard, /exploreCompactImageWrap: \{ height: 82 \}/);
+  assert.match(propertyCard, /exploreCompactImageWrap: \{ height: 176 \}/);
+  assert.match(propertyCard, /getCompletePropertyAddress\(property\)/);
+  assert.match(propertyCard, /getExplorePropertyFacts\(/);
+  assert.match(propertyCard, /\{exploreFacts\.map\(\(fact\) =>/);
+  assert.match(propertyModel, /ap\.address\?\.trim\(\) \|\| ap\.location\?\.streetAddress\?\.trim\(\)/);
+  assert.match(propertyModel, /ap\.location\?\.address\?\.trim\(\) \|\| ap\.location\?\.streetAddress/);
   assert.match(explore, /typeTile: \{ width: '23\.5%', height: 42/);
   assert.match(explore, /filterStatusDot:/);
   assert.match(explore, /sortBtn:\s*\{ flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1/);

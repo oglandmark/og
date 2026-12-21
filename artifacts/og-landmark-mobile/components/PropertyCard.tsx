@@ -16,6 +16,7 @@ import { useRouter } from 'expo-router';
 import { useColors } from '@/hooks/useColors';
 import { toExpoImageSource } from '@/lib/expoImageSource';
 import { formatAreaDisplay, formatPrice, Property } from '@/lib/properties';
+import { getCompletePropertyAddress, getExplorePropertyFacts } from '@/lib/exploreCardPresentation';
 import { useSaved } from '@/context/SavedContext';
 import { PropertyVideoModal } from '@/components/PropertyMediaStrip';
 import { PropertyGalleryModal } from '@/components/PropertyGalleryModal';
@@ -68,6 +69,11 @@ function PropertyCardInner({
       : null;
   const hasVideo = videoSource != null;
   const areaDisplay = formatAreaDisplay(property.area, property.areaUnit);
+  const fullAddress = getCompletePropertyAddress(property);
+  const exploreFacts = getExplorePropertyFacts(
+    property,
+    property.area > 0 ? `${areaDisplay.value} ${areaDisplay.label}` : property.landSize ?? '',
+  );
   const saved = isSaved(property.id);
   const compactControls = compact || homeCompact;
   const swipeResponder = useMemo(() => PanResponder.create({
@@ -356,7 +362,7 @@ function PropertyCardInner({
             ]}
           testID={`property-card-${property.id}`}
           accessibilityRole="button"
-          accessibilityLabel={`${property.title}. ${formatPrice(property.price, property.status)}. ${property.city}. Open property details.`}
+          accessibilityLabel={`${property.title}. ${formatPrice(property.price, property.status)}. ${exploreCompact ? `${fullAddress}. ${exploreFacts.map((fact) => fact.label).join(', ')}` : property.city}. Open property details.`}
         >
           {/* Solid tint instead of BlurView */}
           {!exploreCompact && <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />}
@@ -370,14 +376,21 @@ function PropertyCardInner({
             <View style={styles.exploreDetails}>
               <View style={styles.exploreLocation}>
                 <Feather name="map-pin" size={10} color={colors.mutedForeground} />
-                <Text numberOfLines={1} style={[styles.exploreLocationText, { color: colors.mutedForeground }]}>
-                  {property.address || property.city}
+                <Text style={[styles.exploreLocationText, { color: colors.mutedForeground }]}>
+                  {fullAddress}
                 </Text>
               </View>
               <View style={styles.exploreMetrics}>
-                {property.area > 0 && <Text style={[styles.exploreMetricChip, { color: colors.marketplaceNavy, backgroundColor: colors.marketplaceLightBlue }]}>{areaDisplay.value} {areaDisplay.label}</Text>}
-                {property.bedrooms > 0 && <Text style={[styles.exploreMetricChip, { color: colors.marketplaceNavy, backgroundColor: colors.marketplaceLightBlue }]}>{property.bedrooms} beds</Text>}
-                {property.bathrooms > 0 && <Text style={[styles.exploreMetricChip, { color: colors.marketplaceNavy, backgroundColor: colors.marketplaceLightBlue }]}>{property.bathrooms} baths</Text>}
+                {exploreFacts.map((fact) => (
+                  <View
+                    key={fact.key}
+                    style={[styles.exploreMetricChip, { backgroundColor: colors.marketplaceLightBlue, borderColor: colors.marketplaceBorder }]}
+                    accessibilityLabel={fact.label}
+                  >
+                    <Feather name={fact.icon as any} size={10} color={colors.marketplaceNavy} />
+                    <Text style={[styles.exploreMetricText, { color: colors.marketplaceNavy }]}>{fact.label}</Text>
+                  </View>
+                ))}
               </View>
             </View>
           ) : (
@@ -498,7 +511,7 @@ const styles = StyleSheet.create({
   imageTap:      { flex: 1 },
   imageWrap:     { height: 188, position: 'relative' },
   compactImageWrap: { height: 158 },
-  exploreCompactImageWrap: { height: 82 },
+  exploreCompactImageWrap: { height: 176 },
   homeCompactImageWrap: { height: 108 },
   image:         { width: '100%', height: '100%' },
   galleryArrow:  { position: 'absolute', top: '44%', width: 30, height: 30, borderRadius: 15, backgroundColor: '#001F3FCC', borderWidth: 1, borderColor: '#FFFDF755', alignItems: 'center', justifyContent: 'center', zIndex: 4 },
@@ -541,10 +554,11 @@ const styles = StyleSheet.create({
   compactBody: { padding: 13 },
   exploreCompactBody: { paddingHorizontal: 8, paddingTop: 6, paddingBottom: 7, borderTopWidth: 0 },
   exploreDetails: { gap: 4 },
-  exploreLocation: { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  exploreLocationText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 8 },
-  exploreMetrics: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 4 },
-  exploreMetricChip: { borderRadius: 7, overflow: 'hidden', paddingHorizontal: 5, paddingVertical: 3, fontFamily: 'Inter_600SemiBold', fontSize: 7.5 },
+  exploreLocation: { flexDirection: 'row', alignItems: 'flex-start', gap: 5 },
+  exploreLocationText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14 },
+  exploreMetrics: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 5 },
+  exploreMetricChip: { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 8, borderWidth: 1, paddingHorizontal: 7, paddingVertical: 4 },
+  exploreMetricText: { fontFamily: 'Inter_600SemiBold', fontSize: 9, lineHeight: 12 },
   homeCompactBody: { padding: 9 },
   bodyHighlight: { position: 'absolute', top: 0, left: 0, right: 0, height: 36 },
   price:         { fontFamily: 'Inter_700Bold', fontSize: 18, letterSpacing: 0.1, marginBottom: 7 },
@@ -552,7 +566,7 @@ const styles = StyleSheet.create({
   homeCompactPrice: { fontSize: 13, marginBottom: 3 },
   title:         { fontFamily: 'PlayfairDisplay_500Medium', fontSize: 15, lineHeight: 20, marginBottom: 11 },
   compactTitle: { fontSize: 13, lineHeight: 17, marginBottom: 7 },
-  exploreCompactTitle: { fontFamily: 'Inter_700Bold', fontSize: 10, lineHeight: 13, marginBottom: 3 },
+  exploreCompactTitle: { fontFamily: 'Inter_700Bold', fontSize: 12, lineHeight: 16, marginBottom: 5 },
   homeCompactTitle: { fontSize: 11, lineHeight: 14, marginBottom: 4 },
   metaRow:       { flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap', gap: 5 },
   metaCity:      { flex: 1, minWidth: 0 },

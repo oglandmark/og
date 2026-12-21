@@ -1196,10 +1196,11 @@ export default function ExploreScreen() {
           </View>
 
           {/* Filter button */}
-            <Pressable onPress={() => openFilterSheet()} style={({ pressed }) => [ex.filterBtn, glassControlStyle(colors, hasActiveFilters ? 'selected' : 'secondary'), { borderWidth: hasActiveFilters ? 1.5 : 1, opacity: pressed ? 0.76 : 1 }]} accessibilityRole="button" accessibilityLabel="Open all property filters" testID="explore-filter-open">
+            <Pressable onPress={() => openFilterSheet()} style={({ pressed }) => [ex.filterBtn, { backgroundColor: colors.marketplaceBlue, borderColor: colors.marketplaceBlue, shadowColor: colors.marketplaceNavy, opacity: pressed ? 0.76 : 1 }]} accessibilityRole="button" accessibilityLabel="Open all property filters" testID="explore-filter-open">
             <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.surfaceRaised + '18' }]} />
-             <Feather name="sliders" size={17} color={hasActiveFilters ? colors.selectionForeground : colors.foreground} />
+              <Feather name="sliders" size={17} color={colors.marketplaceSurface} />
             {hasActiveFilters && <NavyGradientSurface style={[ex.filterDot, { backgroundColor: colors.gold }]}><Text style={[ex.filterDotText, { color: '#001F3F' }]}>{activeFilterCount}</Text></NavyGradientSurface>}
+              {!hasActiveFilters && <View style={[ex.filterStatusDot, { backgroundColor: colors.marketplaceGold, borderColor: colors.marketplaceSurface }]} />}
           </Pressable>
 
         </View>
@@ -1345,15 +1346,15 @@ export default function ExploreScreen() {
                     centerLat={searchedPlace?.lat}
                     centerLng={searchedPlace?.lng}
                   />
-                  <View pointerEvents="none" style={[ex.mapCountPill, { backgroundColor: colors.marketplaceSurface }]}>
+                  <View pointerEvents="none" style={[ex.mapCountPill, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }]}>
                     <Feather name="map-pin" size={11} color={colors.marketplaceNavy} />
                     <Text style={[ex.mapCountText, { color: colors.marketplaceNavy }]}>
-                      {filteredProperties.filter((property) => Boolean(property.lat && property.lng)).length} listings nearby
+                      {filteredProperties.filter((property) => property.verified === true && Boolean(property.lat && property.lng)).length} verified nearby
                     </Text>
                   </View>
                   <Pressable
                     onPress={() => { setViewMode('map'); openMapScreen(); }}
-                    style={({ pressed }) => [ex.openFullMap, { backgroundColor: colors.marketplaceSurface, opacity: pressed ? 0.78 : 1 }]}
+                    style={({ pressed }) => [ex.openFullMap, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy, opacity: pressed ? 0.78 : 1 }]}
                     accessibilityRole="button"
                     accessibilityLabel="Open full map"
                     testID="explore-open-full-map"
@@ -1370,6 +1371,7 @@ export default function ExploreScreen() {
                 <View style={ex.typeGrid}>
                   {EXPLORE_TYPES.map((item) => {
                     const selected = Boolean(item.type && filters.propertyTypes.includes(item.type));
+                    const highlighted = selected || (item.type === 'House' && !filters.propertyTypes.length && filters.purpose === 'Buy');
                     return (
                       <Pressable
                         key={item.label}
@@ -1388,17 +1390,17 @@ export default function ExploreScreen() {
                         }}
                         style={({ pressed }) => [
                           ex.typeTile,
-                          { backgroundColor: colors.marketplaceSurface, borderColor: selected ? colors.marketplaceBlue : colors.marketplaceBorder, shadowColor: colors.marketplaceNavy, opacity: pressed ? 0.78 : 1 },
+                          { backgroundColor: highlighted ? colors.marketplaceBlue : colors.marketplaceSurface, borderColor: highlighted ? colors.marketplaceBlue : colors.marketplaceBorder, shadowColor: colors.marketplaceNavy, shadowOpacity: highlighted ? 0.15 : 0.07, opacity: pressed ? 0.78 : 1 },
                         ]}
                         accessibilityRole="button"
                         accessibilityState={{ selected }}
                         accessibilityLabel={item.type ? `Filter by ${item.label}` : 'Open more property filters'}
                         testID={`explore-type-${item.label.toLowerCase().replaceAll(' ', '-')}`}
                       >
-                        <View style={[ex.typeIconWrap, { backgroundColor: selected ? colors.marketplaceBlue : colors.marketplaceLightBlue }]}>
-                          <Feather name={item.icon as any} size={16} color={selected ? colors.marketplaceSurface : colors.marketplaceNavy} />
+                        <View style={[ex.typeIconWrap, { backgroundColor: highlighted ? colors.marketplaceBlue : 'transparent' }]}>
+                          <Feather name={item.icon as any} size={16} color={highlighted ? colors.marketplaceSurface : colors.marketplaceNavy} />
                         </View>
-                        <Text numberOfLines={1} style={[ex.typeTileText, { color: colors.marketplaceNavy }]}>{item.label}</Text>
+                        <Text numberOfLines={1} style={[ex.typeTileText, { color: highlighted ? colors.marketplaceSurface : colors.marketplaceNavy }]}>{item.label}</Text>
                       </Pressable>
                     );
                   })}
@@ -1414,7 +1416,7 @@ export default function ExploreScreen() {
                   </Pressable>
                   <Pressable
                     onPress={() => setFilters((previous) => ({ ...previous, verifiedOnly: !previous.verifiedOnly }))}
-                    style={[ex.quickChip, { backgroundColor: filters.verifiedOnly ? colors.marketplaceGold : colors.marketplaceSurface, borderColor: filters.verifiedOnly ? colors.marketplaceGold : colors.marketplaceBorder }]}
+                    style={[ex.quickChip, { backgroundColor: filters.verifiedOnly ? colors.marketplaceGold : `${colors.marketplaceGold}55`, borderColor: colors.marketplaceGold }]}
                     accessibilityRole="button" accessibilityState={{ selected: filters.verifiedOnly }} accessibilityLabel="Filter verified listings" testID="explore-quick-verified"
                   >
                     <Feather name="shield" size={12} color={colors.marketplaceGoldForeground} />
@@ -1475,7 +1477,7 @@ export default function ExploreScreen() {
                   {viewMode === 'list' ? `${filteredProperties.length.toLocaleString()} properties` : `${filteredProperties.length.toLocaleString()} on map`}
                 </Text>
                   <View style={ex.resultBarRight}>
-                  <Pressable onPress={() => openFilterSheet('sort')} style={[ex.sortBtn, glassControlStyle(colors, 'secondary')]}>
+                  <Pressable onPress={() => openFilterSheet('sort')} style={[ex.sortBtn, glassControlStyle(colors, 'secondary'), { borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }]}>
                     <Feather name="chevrons-down" size={13} color={colors.mutedForeground} />
                     <Text style={[ex.sortBtnText, { color: colors.mutedForeground }]}>
                       Sort: {SORT_OPTIONS.find((s) => s.value === filters.sortBy)?.label ?? 'Newest'}
@@ -1532,6 +1534,7 @@ export default function ExploreScreen() {
             exploreCompact
             imageTapAction="details"
             showGalleryArrows={false}
+            showImageCounter={false}
           />
         )}
         ListFooterComponent={
@@ -2391,7 +2394,7 @@ const ex = StyleSheet.create({
   stickyHeader:    { borderBottomWidth: 0, paddingHorizontal: 10, paddingBottom: 3 },
   exploreHeading:  { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 7 },
   exploreHeadingCopy: { flex: 1 },
-  headerMenu:      { width: 36, height: 36, borderRadius: 13, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  headerMenu:      { width: 34, height: 34, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   exploreTitle:    { fontFamily: 'Inter_700Bold', fontSize: 22, lineHeight: 26, letterSpacing: -0.3 },
   exploreSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 15, marginTop: 1 },
   mapScreen:       { flex: 1 },
@@ -2422,15 +2425,16 @@ const ex = StyleSheet.create({
   headerTitle:     { fontFamily: 'PlayfairDisplay_600SemiBold', fontSize: 25, lineHeight: 30 },
   // Purpose toggle
   purposeRow:      { flexDirection: 'row', gap: 4, borderRadius: 14, borderWidth: 1, marginBottom: 7, overflow: 'hidden', alignSelf: 'stretch', padding: 3 },
-  purposeTab:      { flex: 1, minWidth: 0, paddingHorizontal: 3, paddingVertical: 6, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 11 },
+  purposeTab:      { flex: 1, minWidth: 0, minHeight: 30, paddingHorizontal: 3, paddingVertical: 5, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 11 },
   purposeTabText:  { fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 0.1 },
   // Search row
   searchRow:       { flexDirection: 'row', gap: 7, marginBottom: 3 },
-  searchBar:       { flex: 1, height: 38, borderRadius: 20, borderWidth: 1, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', paddingRight: 9 },
+  searchBar:       { flex: 1, height: 34, borderRadius: 18, borderWidth: 1, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', paddingRight: 9 },
   searchIcon:      { paddingHorizontal: 10, zIndex: 1 },
   searchInput:     { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 11, zIndex: 1, paddingVertical: 0 },
-  filterBtn:       { width: 38, height: 38, borderRadius: 13, borderWidth: 1, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  filterBtn:       { width: 34, height: 34, borderRadius: 11, borderWidth: 1, alignItems: 'center', justifyContent: 'center', overflow: 'hidden', shadowOpacity: 0.12, shadowRadius: 5, shadowOffset: { width: 0, height: 2 }, elevation: 2 },
   filterDot:       { position: 'absolute', top: -4, right: -4, minWidth: 16, height: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
+  filterStatusDot: { position: 'absolute', top: 4, right: 4, width: 8, height: 8, borderRadius: 4, borderWidth: 1 },
   filterDotText:   { fontFamily: 'Inter_700Bold', fontSize: 8 },
   // Recent searches
   recentDropdown:  { borderRadius: 14, borderWidth: 1, marginBottom: 6, overflow: 'hidden' },
@@ -2442,8 +2446,8 @@ const ex = StyleSheet.create({
   geoStatus:       { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 10, paddingHorizontal: 11, paddingVertical: 8, marginBottom: 10 },
   geoStatusText:   { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 11, lineHeight: 15 },
   // Quick filters
-  quickFilters:    { gap: 6, paddingTop: 7, paddingBottom: 9, paddingRight: 3 },
-  quickChip:       { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 15, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 6 },
+  quickFilters:    { gap: 6, paddingTop: 5, paddingBottom: 7, paddingRight: 3 },
+  quickChip:       { minHeight: 23, flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 13, borderWidth: 1, paddingHorizontal: 9, paddingVertical: 3 },
   returnToProperties: { alignSelf: 'flex-start', marginBottom: 10 },
   quickChipText:   { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
   quickChipDot:    { width: 5, height: 5, borderRadius: 2.5, marginLeft: 1 },
@@ -2459,19 +2463,19 @@ const ex = StyleSheet.create({
   resultBarRight:  { flex: 1, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 6, alignItems: 'center' },
   saveBtn:         { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 10, borderWidth: 1, paddingHorizontal: 7, paddingVertical: 4 },
   saveBtnText:     { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
-  sortBtn:         { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  sortBtnText:     { fontFamily: 'Inter_400Regular', fontSize: 9 },
-  previewMapWrap: { height: 164, borderRadius: 16, overflow: 'hidden', borderWidth: 1, marginBottom: 9, position: 'relative', shadowOpacity: 0.08, shadowRadius: 7, shadowOffset: { width: 0, height: 3 }, elevation: 2 },
-  mapCountPill: { position: 'absolute', top: 8, left: 8, borderRadius: 11, paddingHorizontal: 8, paddingVertical: 5, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  sortBtn:         { flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderRadius: 13, paddingHorizontal: 8, paddingVertical: 5, shadowOpacity: 0.06, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 1 },
+  sortBtnText:     { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
+  previewMapWrap: { height: 118, borderRadius: 15, overflow: 'hidden', borderWidth: 1, marginBottom: 9, position: 'relative', shadowOpacity: 0.1, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 3 },
+  mapCountPill: { position: 'absolute', top: 8, left: 8, borderRadius: 11, borderWidth: 1, paddingHorizontal: 8, paddingVertical: 5, flexDirection: 'row', alignItems: 'center', gap: 4, shadowOpacity: 0.08, shadowRadius: 4, shadowOffset: { width: 0, height: 2 }, elevation: 1 },
   mapCountText: { fontFamily: 'Inter_700Bold', fontSize: 8 },
-  openFullMap: { position: 'absolute', right: 8, bottom: 8, borderRadius: 12, paddingHorizontal: 9, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  openFullMap: { position: 'absolute', right: 8, bottom: 8, borderWidth: 1, borderRadius: 12, paddingHorizontal: 9, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 4, shadowOpacity: 0.1, shadowRadius: 5, shadowOffset: { width: 0, height: 2 }, elevation: 2 },
   openFullMapText: { fontFamily: 'Inter_600SemiBold', fontSize: 8 },
   sectionHeadingRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 6 },
   sectionAccent: { width: 3, height: 13, borderRadius: 2 },
   sectionHeading: { fontFamily: 'Inter_700Bold', fontSize: 13, lineHeight: 17 },
-  typeGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 6, marginBottom: 0 },
-  typeTile: { width: '23.5%', height: 54, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 3, shadowOpacity: 0.05, shadowRadius: 5, shadowOffset: { width: 0, height: 2 }, elevation: 1 },
-  typeIconWrap: { width: 25, height: 25, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
+  typeGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 6, marginBottom: 1 },
+  typeTile: { width: '23.5%', height: 42, borderRadius: 11, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 1, shadowOpacity: 0.07, shadowRadius: 5, shadowOffset: { width: 0, height: 2 }, elevation: 2 },
+  typeIconWrap: { width: 24, height: 23, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
   typeTileText: { fontFamily: 'Inter_600SemiBold', fontSize: 8, maxWidth: '96%' },
   trendingSection: { marginTop: 10, marginBottom: 14 },
   trendingChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },

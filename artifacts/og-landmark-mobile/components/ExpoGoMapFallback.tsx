@@ -33,6 +33,7 @@ type Props = {
   showModeControl?: boolean;
   showZoomControls?: boolean;
   showAreaRadius?: boolean;
+  darkPriceMarkers?: boolean;
   zoomControlsBottomRight?: boolean;
   onSelect?: (id: string | number) => void;
   onPress?: (latitude: number, longitude: number) => void;
@@ -60,6 +61,7 @@ function buildMapHtml({
   interactive,
   satellite,
   showAreaRadius = true,
+  darkPriceMarkers = false,
 }: Required<Pick<Props, 'latitude' | 'longitude'>> & Omit<Props, 'latitude' | 'longitude'>) {
   const palette = brandColors.light;
   const mapAreaColor = palette.teal;
@@ -90,19 +92,21 @@ function buildMapHtml({
     .price-pill {
       position: absolute; left: 50%; bottom: 7px; transform: translateX(-50%);
       display: inline-block; padding: 5px 8px; border-radius: 9px;
-      color: #001F3F; background: #FFFDF7; border: 1.5px solid ${palette.gold};
+       color: ${darkPriceMarkers ? palette.marketplaceSurface : '#001F3F'};
+       background: ${darkPriceMarkers ? palette.marketplaceNavy : '#FFFDF7'};
+       border: 1.5px solid ${darkPriceMarkers ? palette.marketplaceGold : palette.gold};
       box-shadow: 0 2px 7px rgba(0, 31, 63, 0.28); font: 700 11px Arial, sans-serif;
       white-space: nowrap;
     }
     .price-pill-tip {
       position: absolute; top: calc(100% - 1px); left: 50%; transform: translateX(-50%);
-      width: 0; height: 0; border-left: 7px solid transparent;
-      border-right: 7px solid transparent; border-top: 8px solid ${palette.gold};
+       width: 0; height: 0; border-left: 7px solid transparent;
+       border-right: 7px solid transparent; border-top: 8px solid ${darkPriceMarkers ? palette.marketplaceGold : palette.gold};
     }
     .price-pill-tip::after {
       content: ''; position: absolute; left: -5.5px; top: -8px; width: 0; height: 0;
       border-left: 5.5px solid transparent; border-right: 5.5px solid transparent;
-      border-top: 6px solid #FFFDF7;
+       border-top: 6px solid ${darkPriceMarkers ? palette.marketplaceNavy : '#FFFDF7'};
     }
   </style>
 </head>
@@ -332,6 +336,7 @@ export function ExpoGoMapFallback(props: Props) {
       interactive: props.interactive,
        satellite: props.satellite,
        showAreaRadius: props.showAreaRadius,
+       darkPriceMarkers: props.darkPriceMarkers,
     });
   }
 

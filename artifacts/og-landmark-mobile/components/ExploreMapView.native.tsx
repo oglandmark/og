@@ -59,7 +59,7 @@ function formatPrice(price?: string | number): string {
     : Number(price ?? 0);
   if (!n || !Number.isFinite(n)) return '';
   if (n >= 10_000_000) return `${(n / 10_000_000).toFixed(n % 10_000_000 === 0 ? 0 : 1)} Cr`;
-  if (n >= 100_000) return `${(n / 100_000).toFixed(n % 100_000 === 0 ? 0 : 1)} L`;
+  if (n >= 100_000) return `${(n / 100_000).toFixed(n % 100_000 === 0 ? 0 : 1)} Lac`;
   return n.toLocaleString();
 }
 
@@ -134,6 +134,7 @@ export function ExploreMapView({
         longitude={areaCenter.longitude}
         zoom={committedZoom}
         points={points}
+         darkPriceMarkers={compactPreview}
         radiusKm={areaRadiusKm}
         interactive
         showAreaRadius={!compactPreview}
@@ -224,7 +225,7 @@ export function ExploreMapView({
 
 const styles = StyleSheet.create({
   container: { height: 420, overflow: 'hidden', borderRadius: 18, marginBottom: 20 },
-  compactPreview: { height: 164, borderRadius: 16, marginBottom: 0 },
+  compactPreview: { height: 118, borderRadius: 14, marginBottom: 0 },
   fullScreenContainer: { flex: 1, height: undefined, marginBottom: 0, borderRadius: 0 },
   mapContextBadge: {
     position: 'absolute', top: 12, left: 12, flexDirection: 'row',

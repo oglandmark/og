@@ -75,7 +75,7 @@ function fmtPrice(price?: number): string {
   const n = Number(price ?? 0);
   if (!n || !isFinite(n)) return '';
   if (n >= 10_000_000) return (n / 10_000_000).toFixed(n % 10_000_000 === 0 ? 0 : 1) + ' Cr';
-  if (n >= 100_000) return (n / 100_000).toFixed(n % 100_000 === 0 ? 0 : 1) + ' L';
+  if (n >= 100_000) return (n / 100_000).toFixed(n % 100_000 === 0 ? 0 : 1) + ' Lac';
   return n.toLocaleString();
 }
 
@@ -146,7 +146,7 @@ function buildExploreHtml(
       return `
   (function() {
     var icon = L.divIcon({
-      html: '<div class="og-pin${selected ? ' og-pin-sel' : ''}">PKR ${esc(label)}<span class="og-pin-tip"></span></div>',
+      html: '<div class="og-pin${selected ? ' og-pin-sel' : ''}">${compactPreview ? '' : 'PKR '}${esc(label)}<span class="og-pin-tip"></span></div>',
       iconSize: [${markerWidth}, 32], iconAnchor: [${markerWidth / 2}, 32], className: ''
     });
     var m = L.marker([${p.lat}, ${p.lng}], {icon: icon, zIndexOffset: ${selected ? 1000 : 0}});
@@ -185,23 +185,23 @@ function buildExploreHtml(
     .leaflet-container{background:#FFFDF7;font-family:Inter,system-ui,sans-serif;}
     .og-pin{
       position:absolute;left:50%;bottom:7px;transform:translateX(-50%);
-      background:#FFFDF7;color:#001F3F;font-size:11px;font-weight:700;
+       background:${compactPreview ? palette.marketplaceNavy : '#FFFDF7'};color:${compactPreview ? palette.marketplaceSurface : '#001F3F'};font-size:11px;font-weight:700;
       padding:4px 8px;border-radius:10px;white-space:nowrap;
-      box-shadow:0 2px 6px rgba(0, 31, 63, 0.4);border:1.5px solid ${palette.gold};cursor:pointer;
+       box-shadow:0 2px 6px rgba(0, 31, 63, 0.4);border:1.5px solid ${compactPreview ? palette.marketplaceGold : palette.gold};cursor:pointer;
     }
     .og-pin-tip{
       position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);
       width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;
-      border-top:8px solid ${palette.gold};
+       border-top:8px solid ${compactPreview ? palette.marketplaceGold : palette.gold};
     }
     .og-pin-tip:after{
       content:'';position:absolute;left:-5.5px;top:-8px;width:0;height:0;
       border-left:5.5px solid transparent;border-right:5.5px solid transparent;
-      border-top:6px solid #FFFDF7;
+       border-top:6px solid ${compactPreview ? palette.marketplaceNavy : '#FFFDF7'};
     }
     .og-pin-sel{
-      background:${palette.gold};color:${palette.goldForeground};border-color:${palette.goldGlassBorder};
-      box-shadow:0 3px 10px ${palette.gold}80;
+       background:${compactPreview ? palette.marketplaceGold : palette.gold};color:${compactPreview ? palette.marketplaceGoldForeground : palette.goldForeground};border-color:${compactPreview ? palette.marketplaceGold : palette.goldGlassBorder};
+       box-shadow:0 3px 10px ${compactPreview ? palette.marketplaceGold : palette.gold}80;
     }
     .og-pin-sel .og-pin-tip{border-top-color:${palette.goldGlassBorder};}
     .og-pin-sel .og-pin-tip:after{border-top-color:${palette.gold};}
@@ -540,9 +540,9 @@ const s = StyleSheet.create({
     marginBottom: 20,
   } as any,
   compactPreview: {
-    height: 164,
+    height: 118,
     marginBottom: 0,
-    borderRadius: 16,
+    borderRadius: 14,
   } as any,
   fullScreenContainer: {
     flex: 1,

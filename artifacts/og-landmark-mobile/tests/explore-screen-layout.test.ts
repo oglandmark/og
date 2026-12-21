@@ -10,9 +10,11 @@ const nativeMapFallback = readFileSync(new URL('../components/ExpoGoMapFallback.
 const propertyModel = readFileSync(new URL('../lib/properties.ts', import.meta.url), 'utf8');
 
 test('Explore type shortcuts filter live property types and More opens the existing filter sheet', () => {
-  for (const type of ['House', 'Apartment', 'Plot', 'Commercial', 'Farmhouse', 'Shop', 'Office']) {
+  for (const type of ['House', 'Apartment', 'Plot', 'Commercial', 'Agriculture Land', 'Shop', 'Office']) {
     assert.ok(explore.includes(`type: '${type}'`), `missing live type shortcut: ${type}`);
   }
+  assert.match(explore, /label: 'Agriculture Land', type: 'Agriculture Land'/);
+  assert.doesNotMatch(explore, /label: 'Farm houses'/);
   assert.match(explore, /if \(!item\.type\) \{\s*openFilterSheet\('type'\)/);
   assert.match(explore, /propertyTypes: previous\.propertyTypes\.includes\(item\.type\)/);
   assert.match(explore, /testID="explore-quick-video-tour"/);
@@ -35,6 +37,9 @@ test('Explore map preview reuses the real map component and keeps full-map navig
   assert.match(nativeMapView, /showZoomControls=\{!compactPreview\}/);
   assert.match(nativeMapView, /showAreaRadius=\{!compactPreview\}/);
   assert.match(nativeMapView, /!fullScreen && !compactPreview/);
+  assert.match(explore, /previewMapWrap: \{ height: 164, borderRadius: 16/);
+  assert.match(mapView, /compactPreview: \{\s*height: 164/);
+  assert.match(nativeMapView, /compactPreview: \{ height: 164, borderRadius: 16/);
   assert.match(nativeMapFallback, /props\.showModeControl !== false/);
   assert.match(nativeMapFallback, /props\.showZoomControls !== false/);
   assert.match(nativeMapFallback, /showAreaRadius = true/);

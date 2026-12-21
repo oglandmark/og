@@ -540,9 +540,9 @@ const s = StyleSheet.create({
     marginBottom: 20,
   } as any,
   compactPreview: {
-    height: 124,
+    height: 164,
     marginBottom: 0,
-    borderRadius: 13,
+    borderRadius: 16,
   } as any,
   fullScreenContainer: {
     flex: 1,

@@ -11,6 +11,8 @@ import { StaticMap } from '@/components/MapViewComponent';
 import { openDirections } from '@/lib/locationService';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { formatAreaDisplay, formatPrice, properties, propertyImages, apiPropertyToProperty } from '@/lib/properties';
+import { getCompletePropertyAddress } from '@/lib/exploreCardPresentation';
+import { getPropertyDescriptionForDisplay } from '@/lib/propertyDetailPresentation';
 import { isDemoPropertyHidden } from '@/lib/demoPropertyVisibility';
 import { useDemoPropertyVisibility } from '@/context/DemoPropertyVisibilityContext';
 import { getProperty, incrementView, submitInquiry, bookAppointment, type ApiProperty } from '@/lib/api';
@@ -712,6 +714,7 @@ function PropertyDetailScreen() {
   const waUrl = publicWhatsAppUrl(`I am interested in ${property.title}`);
   const smsUrl = `sms:${PUBLIC_CONTACT_PHONE}`;
   const bottomBarH = insets.bottom + 70;
+  const displayDescription = getPropertyDescriptionForDisplay(property.description);
 
   const requireSignIn = (action: 'inquiry' | 'visit') => {
     if (isLoggedIn) return true;
@@ -841,9 +844,17 @@ function PropertyDetailScreen() {
 
         {/* Bottom: status badge + image count */}
         <View style={styles.imageBottomRow} pointerEvents="none">
-          <NavyGradientSurface style={styles.imageStatusBadge}>
-            <Text style={styles.imageLabelText}>{property.status}</Text>
-          </NavyGradientSurface>
+          <View style={styles.imageBadgeGroup}>
+            <NavyGradientSurface style={styles.imageStatusBadge}>
+              <Text style={styles.imageLabelText}>{property.status}</Text>
+            </NavyGradientSurface>
+            {property.isNegotiable && (
+              <View style={[styles.imageNegotiableBadge, { backgroundColor: colors.accent }]}>
+                <Feather name="tag" size={10} color={colors.accentForeground} />
+                <Text style={[styles.imageNegotiableText, { color: colors.accentForeground }]}>Negotiable</Text>
+              </View>
+            )}
+          </View>
           {images.length > 1 && (
             <View style={styles.imageCountBadge}>
               <Feather name="image" size={10} color="rgba(255, 253, 247, 0.85)" />
@@ -891,27 +902,36 @@ function PropertyDetailScreen() {
           <View style={styles.detailTitleWrap}>
             <Text style={[styles.type, { color: colors.primary }]}>{property.type.toUpperCase()}</Text>
             <Text style={[styles.title, { color: colors.foreground }]}>{property.title}</Text>
-            <View style={styles.location}><Feather name="map-pin" size={14} color={colors.mutedForeground} /><Text style={[styles.locationText, { color: colors.mutedForeground }]}>{property.address}</Text></View>
+            <View style={styles.location}><Feather name="map-pin" size={14} color={colors.mutedForeground} /><Text style={[styles.locationText, { color: colors.mutedForeground }]}>{getCompletePropertyAddress(property)}</Text></View>
+            <View style={styles.priceRow}>
+              <Text style={[styles.price, { color: colors.foreground }]}>{formatPrice(property.price, property.status)}</Text>
+              {property.isNegotiable && (
+                <View style={[styles.priceNegotiablePill, { backgroundColor: colors.accent + '30', borderColor: colors.accent + '70' }]}>
+                  <Text style={[styles.priceNegotiableText, { color: colors.accentForeground }]}>Price negotiable</Text>
+                </View>
+              )}
+            </View>
           </View>
-            <Text style={[styles.price, { color: colors.foreground }]}>{formatPrice(property.price, property.status)}</Text>
         </View>
 
-        <View style={[styles.features, { borderColor: colors.border }]}>
-          <Feature icon="home" value={property.bedrooms > 0 ? `${property.bedrooms}` : '—'} label="Beds" colors={colors} />
-          <Feature icon="droplet" value={property.bathrooms > 0 ? `${property.bathrooms}` : '—'} label="Baths" colors={colors} />
+        <View style={[styles.features, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <Feature icon="home" value={property.bedrooms > 0 ? `${property.bedrooms}` : '—'} label="Beds" colors={colors} divider />
+          <Feature icon="droplet" value={property.bathrooms > 0 ? `${property.bathrooms}` : '—'} label="Baths" colors={colors} divider />
           <Feature icon="maximize"
             value={(() => { const d = formatAreaDisplay(property.area, property.areaUnit); return d.value; })()}
             label={(() => { const d = formatAreaDisplay(property.area, property.areaUnit); return d.label; })()}
-            colors={colors} />
+            colors={colors} divider />
           <Feature icon="tag" value={property.type} label="Type" colors={colors} />
         </View>
 
         {/* Verified badge + listing freshness */}
         <View style={styles.verifiedRow}>
-          <NavyGradientSurface style={[styles.verifiedBadge, { backgroundColor: colors.primary + '1a', borderColor: colors.primary + '44' }]}>
-            <Feather name="shield" size={11} color={colors.primary} />
-            <Text style={[styles.verifiedBadgeText, { color: colors.primary }]}>OG VERIFIED</Text>
-          </NavyGradientSurface>
+          {property.verified === true && (
+            <View style={[styles.verifiedBadge, { backgroundColor: colors.accent, borderColor: colors.accent }]}>
+              <Feather name="shield" size={11} color={colors.accentForeground} />
+              <Text style={[styles.verifiedBadgeText, { color: colors.accentForeground }]}>OG VERIFIED</Text>
+            </View>
+          )}
           {property.listedDate ? (
             <View style={[styles.listedPill, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
               <Feather name="clock" size={9} color={colors.mutedForeground} />
@@ -938,50 +958,75 @@ function PropertyDetailScreen() {
           </Pressable>
         </View>
 
-        {/* Spacer between actions and verification card */}
-        <View style={styles.sectionSpacer} />
-
-        {/* Document & verification status */}
-        <View style={[styles.docCard, { backgroundColor: colors.secondary, borderColor: colors.teal + '33' }]}>
-          <View style={styles.docHeader}>
-            <Feather name="shield" size={14} color={colors.teal} />
-            <Text style={[styles.docTitle, { color: colors.teal }]}>Property Verification</Text>
-          </View>
-          {[
-            'Listing reviewed by OG Landmark',
-            'Agent identity verified',
-            'Property details cross-checked',
-            'Contact information confirmed',
-          ].map((doc) => (
-            <View key={doc} style={styles.docItem}>
-              <Feather name="check-circle" size={11} color={colors.teal} />
-              <Text style={[styles.docItemText, { color: colors.foreground }]}>{doc}</Text>
-            </View>
-          ))}
-          <View style={[styles.docNote, { borderTopColor: colors.teal + '22' }]}>
-            <Feather name="info" size={10} color={colors.mutedForeground} />
-            <Text style={[styles.docNoteText, { color: colors.mutedForeground }]}>
-              Title deed verification and full legal due diligence available on request. Contact agent.
-            </Text>
-          </View>
-        </View>
+        {property.verified === true && (
+          <>
+            <View style={styles.sectionSpacer} />
+            <NavyGradientSurface style={[styles.docCard, { backgroundColor: colors.primary, borderColor: colors.accent + '77' }]}>
+              <View style={styles.docHeader}>
+                <Feather name="shield" size={14} color={colors.accent} />
+                <Text style={[styles.docTitle, { color: colors.actionForeground }]}>Property verification</Text>
+              </View>
+              <View style={styles.docVerifiedHeading}>
+                <View style={[styles.docVerifiedIcon, { backgroundColor: colors.accent }]}>
+                  <Feather name="shield" size={18} color={colors.accentForeground} />
+                </View>
+                <Text style={[styles.docVerifiedHeadingText, { color: colors.actionForeground }]}>Verified by OG Landmark</Text>
+              </View>
+            </NavyGradientSurface>
+          </>
+        )}
 
         <Text style={[styles.sectionTitle, { color: colors.foreground }]}>About this property</Text>
-        <Text style={[styles.description, { color: colors.mutedForeground }]}>{property.description}</Text>
+        {(displayDescription || property.ownershipStatus || property.isNegotiable || (property.documents?.length ?? 0) > 0) && (
+          <View style={[styles.aboutCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+            {displayDescription ? (
+              <Text style={[styles.description, { color: colors.mutedForeground }]}>{displayDescription}</Text>
+            ) : null}
+            <View style={styles.aboutBadges}>
+              {property.ownershipStatus ? (
+                <View style={[styles.aboutPill, { backgroundColor: colors.marketplaceLightBlue }]}>
+                  <Feather name="check" size={11} color={colors.marketplaceNavy} />
+                  <Text style={[styles.aboutPillText, { color: colors.marketplaceNavy }]}>Ownership: {property.ownershipStatus}</Text>
+                </View>
+              ) : null}
+              {property.isNegotiable ? (
+                <View style={[styles.aboutPill, { backgroundColor: colors.accent + '35' }]}>
+                  <Feather name="tag" size={11} color={colors.accentForeground} />
+                  <Text style={[styles.aboutPillText, { color: colors.accentForeground }]}>Price is negotiable</Text>
+                </View>
+              ) : null}
+            </View>
+            {property.documents && property.documents.length > 0 ? (
+              <View style={[styles.documentsSection, { borderTopColor: colors.border }]}>
+                <Text style={[styles.documentsHeading, { color: colors.mutedForeground }]}>DOCUMENTS</Text>
+                <View style={styles.documentsGrid}>
+                  {property.documents.map((document, index) => (
+                    <View key={`${document}-${index}`} style={[styles.documentChip, { backgroundColor: colors.marketplaceLightBlue }]}>
+                      <Feather name="check" size={11} color={colors.marketplaceNavy} />
+                      <Text style={[styles.documentChipText, { color: colors.marketplaceNavy }]}>{document}</Text>
+                    </View>
+                  ))}
+                </View>
+              </View>
+            ) : null}
+          </View>
+        )}
 
-        {property.amenities && (
+        {property.amenities && property.amenities.length > 0 && (
           <>
             <View style={styles.sectionHeadingRow}>
               <Text style={[styles.sectionTitle, styles.sectionTitleInRow, { color: colors.foreground }]}>Amenities</Text>
-              <Text style={[styles.verifiedLabel, { color: colors.primary }]}>VERIFIED</Text>
+              {property.verified === true ? <Text style={[styles.verifiedLabel, { color: colors.primary }]}>VERIFIED</Text> : null}
             </View>
-            <View style={styles.amenityGrid}>
-              {property.amenities.map((amenity) => (
-                <View key={amenity} style={[styles.amenity, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
-                  <Feather name="check-circle" size={14} color={colors.primary} />
-                  <Text style={[styles.amenityText, { color: colors.foreground }]}>{amenity}</Text>
-                </View>
-              ))}
+            <View style={[styles.amenityPanel, { backgroundColor: colors.card, borderColor: colors.border }]}>
+              <View style={styles.amenityGrid}>
+                {property.amenities.map((amenity) => (
+                  <View key={amenity} style={[styles.amenity, { backgroundColor: colors.background, borderColor: colors.border }]}>
+                    <Feather name="check" size={13} color={colors.accentForeground} />
+                    <Text style={[styles.amenityText, { color: colors.foreground }]}>{amenity}</Text>
+                  </View>
+                ))}
+              </View>
             </View>
           </>
         )}
@@ -1077,13 +1122,23 @@ function PropertyDetailScreen() {
           </NavyGradientSurface>
         )}
 
-        {property.listedDate && (
-          <View style={[styles.listingMeta, { borderColor: colors.border }]}>
-            <View><Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>PROPERTY TYPE</Text><Text style={[styles.metaValue, { color: colors.foreground }]}>{property.type}</Text></View>
-            <View><Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>STATUS</Text><Text style={[styles.metaValue, { color: colors.foreground }]}>{property.status}</Text></View>
-            <View><Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>LISTED</Text><Text style={[styles.metaValue, { color: colors.foreground }]}>{property.listedDate}</Text></View>
+        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Location</Text>
+        <View style={[styles.listingMeta, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <View style={styles.locationMetaItem}>
+            <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>PROPERTY TYPE</Text>
+            <Text style={[styles.metaValue, { color: colors.foreground }]}>{property.type}</Text>
           </View>
-        )}
+          <View style={styles.locationMetaItem}>
+            <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>STATUS</Text>
+            <Text style={[styles.metaValue, { color: colors.foreground }]}>{property.status}</Text>
+          </View>
+          {property.listedDate ? (
+            <View style={styles.locationMetaItem}>
+              <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>LISTED</Text>
+              <Text style={[styles.metaValue, { color: colors.foreground }]}>{property.listedDate}</Text>
+            </View>
+          ) : null}
+        </View>
 
         {/* ── Mapbox location card ───────────────────────────────── */}
         <PropertyDetailMap property={property} colors={colors} />
@@ -1205,20 +1260,7 @@ function PropertyDetailMap({
   property,
   colors,
 }: {
-  property: {
-    lat: number;
-    lng: number;
-    address: string;
-    location?: {
-      latitude?: number;
-      longitude?: number;
-      address?: string;
-      city?: string;
-      district?: string;
-      tehsil?: string;
-      locality?: string;
-    };
-  };
+  property: (typeof properties)[number];
   colors: ReturnType<typeof useColors>;
 }) {
   const latitude = Number.isFinite(property.location?.latitude)
@@ -1256,16 +1298,11 @@ function PropertyDetailMap({
       </View>
 
       {/* Location details below map */}
-      {hasCoords && ((property as any).city || (property as any).address) && (
+      {hasCoords && (property.city || property.address) && (
         <View style={[styles.detailMapLocRow, { borderTopColor: colors.border }]}>
           <Feather name="map-pin" size={13} color={colors.action} style={{ marginTop: 1 }} />
-          <Text style={[styles.detailMapLocText, { color: colors.mutedForeground }]} numberOfLines={2}>
-            {[
-              property.location?.locality,
-              property.location?.city,
-              property.location?.district,
-              property.location?.tehsil,
-            ].filter(Boolean).join(' · ') || property.location?.address || property.address}
+          <Text style={[styles.detailMapLocText, { color: colors.mutedForeground }]} numberOfLines={3}>
+            {getCompletePropertyAddress(property)}
           </Text>
         </View>
       )}
@@ -1303,8 +1340,16 @@ function PropertyDetailMap({
   );
 }
 
-function Feature({ icon, value, label, colors }: { icon: 'home' | 'droplet' | 'maximize' | 'tag'; value: string; label: string; colors: ReturnType<typeof useColors> }) {
-  return <View style={styles.feature}><Feather name={icon} size={16} color={colors.primary} /><Text style={[styles.featureValue, { color: colors.foreground }]}>{value}</Text><Text style={[styles.featureLabel, { color: colors.mutedForeground }]}>{label}</Text></View>;
+function Feature({ icon, value, label, colors, divider }: { icon: 'home' | 'droplet' | 'maximize' | 'tag'; value: string; label: string; colors: ReturnType<typeof useColors>; divider?: boolean }) {
+  return (
+    <View style={[styles.feature, divider && [styles.featureDivider, { borderRightColor: colors.border }]]}>
+      <View style={[styles.featureIconBox, { backgroundColor: colors.marketplaceLightBlue }]}>
+        <Feather name={icon} size={15} color={colors.primary} />
+      </View>
+      <Text style={[styles.featureValue, { color: colors.foreground }]}>{value}</Text>
+      <Text style={[styles.featureLabel, { color: colors.mutedForeground }]}>{label}</Text>
+    </View>
+  );
 }
 
 function LocationLine({ label, value, colors }: { label: string; value: string; colors: ReturnType<typeof useColors> }) {
@@ -1341,25 +1386,31 @@ const styles = StyleSheet.create({
   imageLabel: { position: 'absolute', bottom: 18, left: 20, backgroundColor: brandColors.light.gold, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7 },
   imageStatusBadge: { backgroundColor: brandColors.light.gold, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7 },
   imageLabelText: { color: '#FFFDF7', fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 0.5 },
-  content: { paddingHorizontal: 20, paddingTop: 23 },
+  content: { paddingHorizontal: 20, paddingTop: 20 },
   detailTop: { gap: 13 },
   detailTitleWrap: { flex: 1 },
   type: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.4, marginBottom: 9 },
   title: { fontFamily: 'PlayfairDisplay_600SemiBold', fontSize: 25, lineHeight: 33, letterSpacing: 0 },
   location: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 10 },
-  locationText: { fontFamily: 'Inter_400Regular', fontSize: 12 },
-  price: { fontFamily: 'Inter_700Bold', fontSize: 20 },
-  features: { borderTopWidth: 1, borderBottomWidth: 1, marginTop: 22, paddingVertical: 17, flexDirection: 'row', justifyContent: 'space-around' },
-  feature: { alignItems: 'center', gap: 4 },
-  featureValue: { fontFamily: 'Inter_700Bold', fontSize: 15, marginTop: 2 },
-  featureLabel: { fontFamily: 'Inter_400Regular', fontSize: 10 },
+  locationText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16 },
+  priceRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 9, marginTop: 15 },
+  price: { fontFamily: 'Inter_700Bold', fontSize: 24 },
+  priceNegotiablePill: { borderWidth: 1, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 6 },
+  priceNegotiableText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
+  features: { borderWidth: 1, borderRadius: 20, marginTop: 20, paddingVertical: 14, flexDirection: 'row', justifyContent: 'space-around', shadowColor: '#001F3F', shadowOpacity: 0.07, shadowRadius: 13, shadowOffset: { width: 0, height: 5 }, elevation: 2 },
+  feature: { flex: 1, alignItems: 'center', gap: 4, paddingHorizontal: 3 },
+  featureDivider: { borderRightWidth: 1 },
+  featureIconBox: { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', marginBottom: 1 },
+  featureValue: { fontFamily: 'Inter_700Bold', fontSize: 13, lineHeight: 17, marginTop: 1, textAlign: 'center' },
+  featureLabel: { fontFamily: 'Inter_400Regular', fontSize: 9, letterSpacing: 0.2, textAlign: 'center' },
   sectionTitle: { fontFamily: 'PlayfairDisplay_600SemiBold', fontSize: 18, marginTop: 25, marginBottom: 9 },
   sectionHeadingRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: 4 },
   sectionTitleInRow: { marginBottom: 9 },
   verifiedLabel: { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, marginBottom: 11 },
   description: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 21 },
+  amenityPanel: { borderRadius: 18, borderWidth: 1, padding: 14 },
   amenityGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  amenity: { width: '48%', minHeight: 42, borderRadius: 12, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', gap: 7 },
+  amenity: { width: '48%', minHeight: 40, borderRadius: 12, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', gap: 7 },
   amenityText: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 10, lineHeight: 14 },
   intelligenceCard: { borderRadius: 18, padding: 16, marginTop: 24 },
   intelligenceTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
@@ -1370,9 +1421,10 @@ const styles = StyleSheet.create({
   scoreOutOf: { fontFamily: 'Inter_500Medium', fontSize: 9, marginTop: -2 },
   intelligenceCopy: { color: '#FFFDF7CC', fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 15, marginTop: 13 },
   landSize: { color: brandColors.light.splashWhite, fontFamily: 'Inter_600SemiBold', fontSize: 10, lineHeight: 16, marginTop: 12 },
-  listingMeta: { borderTopWidth: 1, borderBottomWidth: 1, paddingVertical: 14, marginTop: 23, flexDirection: 'row', justifyContent: 'space-between', gap: 9 },
-  metaLabel: { fontFamily: 'Inter_700Bold', fontSize: 7, letterSpacing: 0.9, marginBottom: 5 },
-  metaValue: { fontFamily: 'Inter_600SemiBold', fontSize: 10, maxWidth: 100 },
+  listingMeta: { borderWidth: 1, borderRadius: 17, paddingHorizontal: 13, paddingVertical: 14, flexDirection: 'row', justifyContent: 'space-between', gap: 8 },
+  locationMetaItem: { flex: 1, minWidth: 0 },
+  metaLabel: { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 0.9, marginBottom: 6 },
+  metaValue: { fontFamily: 'Inter_600SemiBold', fontSize: 10, maxWidth: 100, lineHeight: 15 },
   mapCard: { borderRadius: 20, overflow: 'hidden', marginTop: 1, shadowColor: '#001F3F', shadowOpacity: 0.06, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 2 },
   mapSurface: { height: 188, overflow: 'hidden', position: 'relative' },
   mapRoad: { position: 'absolute', height: 18, borderRadius: 10, transform: [{ rotate: '28deg' }] },
@@ -1402,13 +1454,21 @@ const styles = StyleSheet.create({
   agentTitle: { fontFamily: 'Inter_400Regular', fontSize: 10 },
   callButton: { width: 38, height: 38, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   // Document verification card
-  docCard:      { borderRadius: 16, padding: 14, marginBottom: 20 },
-  docHeader:    { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10 },
-  docTitle:     { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  docItem:      { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 7 },
-  docItemText:  { fontFamily: 'Inter_400Regular', fontSize: 12, flex: 1 },
-  docNote:      { flexDirection: 'row', gap: 6, alignItems: 'flex-start', marginTop: 8, paddingTop: 8, borderTopWidth: 1 },
-  docNoteText:  { fontFamily: 'Inter_400Regular', fontSize: 9, flex: 1, lineHeight: 14 },
+  docCard:      { borderRadius: 20, borderWidth: 1, padding: 16, marginBottom: 20, overflow: 'hidden' },
+  docHeader:    { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 14 },
+  docTitle:     { fontFamily: 'Inter_700Bold', fontSize: 13, letterSpacing: 0.2 },
+  docVerifiedHeading: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 16 },
+  docVerifiedIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  docVerifiedHeadingText: { fontFamily: 'Inter_700Bold', fontSize: 16 },
+  aboutCard: { borderWidth: 1, borderRadius: 18, padding: 15, gap: 12 },
+  aboutBadges: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
+  aboutPill: { minHeight: 30, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 5 },
+  aboutPillText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
+  documentsSection: { borderTopWidth: 1, paddingTop: 12, gap: 9 },
+  documentsHeading: { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1.2 },
+  documentsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
+  documentChip: { minHeight: 30, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 5 },
+  documentChipText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
   actionRow:     { flexDirection: 'row', gap: 9, marginTop: 20 },
   sectionSpacer: { height: 20 },
   cta: { minHeight: 40, borderRadius: 17, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
@@ -1430,6 +1490,9 @@ const styles = StyleSheet.create({
   agriRowValue: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   // ── Gallery (swipeable hero) ────────────────────────────────────────────────
   imageBottomRow:  { position: 'absolute', bottom: 16, left: 16, right: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  imageBadgeGroup:  { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  imageNegotiableBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 8, paddingHorizontal: 9, paddingVertical: 7 },
+  imageNegotiableText: { fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 0.2 },
   imageCountBadge: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(0, 31, 63, 0.65)', borderRadius: 10, paddingHorizontal: 9, paddingVertical: 5 },
   imageCountText:  { fontFamily: 'Inter_600SemiBold', fontSize: 11, color: 'rgba(255, 253, 247, 0.9)' },
   paginationRow:   { position: 'absolute', bottom: 60, left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', gap: 5 },

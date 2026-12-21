@@ -525,6 +525,8 @@ export type ApiProperty = {
   tags?: string[];
   features?: string[];
   documents?: string[];
+  ownershipStatus?: string;
+  isNegotiable?: boolean;
   propertyDetails?: Record<string, unknown>;
   location?: {
     latitude?: number | null;

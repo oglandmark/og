@@ -2,6 +2,7 @@ import type { ImageSourcePropType } from 'react-native';
 import { API_BASE } from '@/lib/api';
 import { resolveMediaUrl } from '@/lib/propertyMedia';
 import { buildPropertyImageGallery } from '@/lib/propertyGallery';
+import { getPropertyDetailMetadata } from '@/lib/propertyDetailPresentation';
 
 export type Property = {
   id: number;
@@ -50,6 +51,10 @@ export type Property = {
   agentEmail?: string;
   listedDate?: string;
   amenities?: string[];
+  features?: string[];
+  documents?: string[];
+  ownershipStatus?: string;
+  isNegotiable?: boolean;
   investmentScore?: number;
   landSize?: string;
   locationDetails?: {
@@ -875,6 +880,10 @@ export function apiPropertyToProperty(ap: {
   sellerPhone?: string | null; amenities?: string[] | null;
    createdAt?: string | null; tags?: string[] | null;
   propertyScore?: { overall?: number | null } | null;
+     features?: string[] | null; documents?: string[] | null;
+     ownershipStatus?: string | null; isNegotiable?: boolean | null;
+    propertyDetails?: Record<string, unknown> | null;
+    media?: { documents?: Array<{ name?: string | null; type?: string | null }> } | null;
   lat?: number | null; lng?: number | null;
    location?: {
      latitude?: number | null; longitude?: number | null;
@@ -908,6 +917,7 @@ export function apiPropertyToProperty(ap: {
   const lng = isFinite(structuredLng) && structuredLng !== 0
     ? structuredLng
     : isFinite(rawLng) && rawLng !== 0 ? rawLng : 73.4537;
+  const detailMetadata = getPropertyDetailMetadata(ap);
 
   return {
     id:          safeId,
@@ -958,7 +968,13 @@ export function apiPropertyToProperty(ap: {
     score:       (typeof ap.propertyScore?.overall === 'number' && isFinite(ap.propertyScore.overall))
                    ? ap.propertyScore.overall
                    : 4.5,
-    amenities:   Array.isArray(ap.amenities) ? ap.amenities.filter((a): a is string => typeof a === 'string') : [],
+    amenities:   Array.isArray(ap.amenities) && ap.amenities.some((amenity) => typeof amenity === 'string' && amenity.trim())
+      ? ap.amenities.filter((a): a is string => typeof a === 'string')
+      : detailMetadata.features,
+    features: detailMetadata.features,
+    documents: detailMetadata.documents,
+    ownershipStatus: detailMetadata.ownershipStatus,
+    isNegotiable: detailMetadata.isNegotiable,
     listedDate:  ap.createdAt
       ? (() => {
           try { return new Date(ap.createdAt!).toLocaleDateString('en-PK', { day: 'numeric', month: 'long', year: 'numeric' }); }

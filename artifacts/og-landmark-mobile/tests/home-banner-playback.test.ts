@@ -88,7 +88,8 @@ test('banner matches the reference rounded photo card and overlay copy', () => {
   assert.match(bannerCarousel, /styles\.categoryBadge[\s\S]*?slide\.eyebrow/);
   assert.doesNotMatch(bannerCarousel, /textShadowRadius:\s*(?:[3-9]|\d{2,})/);
   assert.match(bannerCarousel, /styles\.cardShadow[\s\S]*?shadowColor:\s*colors\.shadow/);
-  assert.match(bannerCarousel, /cardShadow:\s*\{[\s\S]*?shadowOpacity:\s*0\.24,[\s\S]*?shadowRadius:\s*18,[\s\S]*?elevation:\s*5/);
+  assert.match(bannerCarousel, /backgroundColor:\s*colors\.marketplaceSurface/);
+  assert.match(bannerCarousel, /cardShadow:\s*\{[\s\S]*?shadowOffset:\s*\{ width: 0, height: 5 \},[\s\S]*?shadowOpacity:\s*0\.12,[\s\S]*?shadowRadius:\s*8,[\s\S]*?elevation:\s*3/);
   assert.match(bannerCarousel, /slide:\s*\{[\s\S]*?overflow:\s*'hidden'/);
   assert.match(bannerCarousel, /fontFamily:\s*'Inter_700Bold'/);
   assert.doesNotMatch(bannerCarousel, /WaveEdgeMask|bottomWave|Svg|Path/);

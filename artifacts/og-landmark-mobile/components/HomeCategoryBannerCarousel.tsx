@@ -303,7 +303,7 @@ export default function HomeCategoryBannerCarousel({
                 width: carouselWidth,
                 height: slideHeight,
                 borderRadius: 26,
-                backgroundColor: colors.background,
+                backgroundColor: colors.marketplaceSurface,
                 shadowColor: colors.shadow,
               },
             ]}
@@ -457,10 +457,10 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
   },
   cardShadow: {
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.24,
-    shadowRadius: 18,
-    elevation: 5,
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.12,
+    shadowRadius: 8,
+    elevation: 3,
   },
   videoLoadingOverlay: {
     ...StyleSheet.absoluteFill,

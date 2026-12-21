@@ -393,7 +393,8 @@ test('accent and status roles stay within the three-color palette', () => {
   assert.equal(colors.light.warning, '#001F3F');
   assert.equal(colors.light.primaryAction, '#001F3F');
   assert.equal(colors.light.primaryActionForeground, '#FFFDF7');
-  assert.match(tabLayoutSource, /tabBarActiveTintColor:\s*colors\.teal/);
+  assert.match(tabLayoutSource, /tabBarActiveTintColor:\s*colors\.marketplaceBlue/);
+  assert.match(tabLayoutSource, /tabBarInactiveTintColor:\s*colors\.marketplaceMuted/);
 });
 
 test('legacy gold aliases resolve to navy and creamy white', () => {

@@ -57,8 +57,11 @@ test('Android tab background uses the premium glass blur treatment', () => {
   assert.ok(androidBackground, 'Android must have a dedicated tab background');
   assert.match(androidBackground[1], /<BlurView/);
   assert.match(androidBackground[1], /blurMethod="dimezisBlurView"/);
-  assert.match(androidBackground[1], /backgroundColor: `\$\{colors\.surfaceRaised\}F2`/);
+  assert.match(androidBackground[1], /backgroundColor: `\$\{colors\.background\}D9`/);
   assert.match(androidBackground[1], /colors\.actionGlassHighlight/);
+  assert.match(tabLayoutSource, /borderColor: colors\.glassBorder/);
+  assert.match(tabLayoutSource, /backdropFilter: 'blur\(18px\)'/);
+  assert.match(tabLayoutSource, /backgroundColor: `\$\{colors\.background\}D6`/);
 });
 
 test('the listing form does not mount its native map until the user opens the location picker', () => {

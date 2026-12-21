@@ -119,8 +119,16 @@ export default function TabLayout() {
       left: 12,
       right: 12,
       bottom: isWeb ? 8 : isIOS ? insets.bottom : insets.bottom + 6,
-          borderColor: colors.border,
+      borderColor: colors.glassBorder,
     },
+    isWeb
+      ? ({
+          backgroundColor: `${colors.background}D6`,
+          backdropFilter: 'blur(18px)',
+          WebkitBackdropFilter: 'blur(18px)',
+          boxShadow: `0 8px 28px ${colors.shadow}1A`,
+        } as any)
+      : null,
     Platform.OS === 'ios'
       ? {
           shadowColor: colors.shadow,
@@ -156,8 +164,8 @@ export default function TabLayout() {
           headerShown: false,
           animation: Platform.OS === 'ios' ? 'fade' : 'none',
           tabBarHideOnKeyboard: true,
-          tabBarActiveTintColor:   colors.teal,
-          tabBarInactiveTintColor: colors.mutedForeground,
+          tabBarActiveTintColor:   colors.marketplaceBlue,
+          tabBarInactiveTintColor: colors.marketplaceMuted,
           tabBarItemStyle: { paddingTop: 3, minWidth: 0 },
           tabBarStyle: {
             position: 'absolute',
@@ -178,7 +186,7 @@ export default function TabLayout() {
                   blurMethod="dimezisBlurView"
                   style={tabDockStyle}
                 >
-                   <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: `${colors.surfaceRaised}F2` }]} />
+                   <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: `${colors.background}D9` }]} />
                   <LinearGradient
                     colors={[colors.actionGlassHighlight, 'transparent']}
                     style={[styles.tabGlassHighlight, { pointerEvents: 'none' } as any]}
@@ -189,7 +197,7 @@ export default function TabLayout() {
             if (Platform.OS === 'web') {
               return (
                 <View style={tabDockStyle}>
-                  <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.surfaceRaised }]} />
+                  <View style={[StyleSheet.absoluteFill, { backgroundColor: `${colors.background}D6` }]} />
                   <LinearGradient
                     colors={[colors.actionGlassHighlight, 'transparent']}
                     style={[styles.tabGlassHighlight, { pointerEvents: 'none' } as any]}
@@ -203,7 +211,7 @@ export default function TabLayout() {
                 tint="light"
                 style={tabDockStyle}
               >
-                <View style={[StyleSheet.absoluteFill, { backgroundColor: `${colors.surfaceRaised}F2` }]} />
+                <View style={[StyleSheet.absoluteFill, { backgroundColor: `${colors.background}D9` }]} />
                 <LinearGradient
                   colors={[colors.actionGlassHighlight, 'transparent']}
                   style={[styles.tabGlassHighlight, { pointerEvents: 'none' } as any]}
@@ -218,13 +226,13 @@ export default function TabLayout() {
         title: navLabels.home || tr('tabHome'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.home || tr('tabHome')} color={color} focused={focused} />,
         href: isVisible('home', isBuyer) ? undefined : null,
-        tabBarIcon: ({ size, focused }) => <TabIcon name="home" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="home" color={focused ? colors.marketplaceBlue : colors.marketplaceMuted} size={size} focused={focused} />,
       }} />
       <Tabs.Screen name="explore" options={{
         title: navLabels.explore || tr('tabExplore'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.explore || tr('tabExplore')} color={color} focused={focused} />,
         href: isVisible('explore', isBuyer) ? undefined : null,
-        tabBarIcon: ({ size, focused }) => <TabIcon name="search" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="search" color={focused ? colors.marketplaceBlue : colors.marketplaceMuted} size={size} focused={focused} />,
       }} />
       <Tabs.Screen name="post-ad" options={{
         title: navLabels.postAd || tr('tabPostAd'),
@@ -243,7 +251,7 @@ export default function TabLayout() {
         title: navLabels.saved || tr('tabSaved'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.saved || tr('tabSaved')} color={color} focused={focused} />,
         href: isVisible('saved', isBuyer) ? undefined : null,
-        tabBarIcon: ({ size, focused }) => <TabIcon name="heart" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="heart" color={focused ? colors.marketplaceBlue : colors.marketplaceMuted} size={size} focused={focused} />,
       }} />
 
       {/* ── PROFESSIONAL TABS ───────────── */}
@@ -251,31 +259,31 @@ export default function TabLayout() {
         title: navLabels.dashboard || tr('tabDashboard'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.dashboard || tr('tabDashboard')} color={color} focused={focused} />,
         href: isVisible('agentPortal', isProfessional) ? undefined : null,
-        tabBarIcon: ({ size, focused }) => <TabIcon name="bar-chart-2" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="bar-chart-2" color={focused ? colors.marketplaceBlue : colors.marketplaceMuted} size={size} focused={focused} />,
       }} />
       <Tabs.Screen name="listings" options={{
         title: navLabels.listings || tr('tabListings'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.listings || tr('tabListings')} color={color} focused={focused} />,
         href: isVisible('agentPortal', isAgent) ? undefined : null,
-        tabBarIcon: ({ size, focused }) => <TabIcon name="home" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="home" color={focused ? colors.marketplaceBlue : colors.marketplaceMuted} size={size} focused={focused} />,
       }} />
       <Tabs.Screen name="projects" options={{
         title: navLabels.projects || tr('tabProjects'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.projects || tr('tabProjects')} color={color} focused={focused} />,
         href: isVisible('developerPortal', isDeveloper) ? undefined : null,
-        tabBarIcon: ({ size, focused }) => <TabIcon name="layers" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="layers" color={focused ? colors.marketplaceBlue : colors.marketplaceMuted} size={size} focused={focused} />,
       }} />
       <Tabs.Screen name="leads" options={{
         title: navLabels.leads || tr('tabLeads'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.leads || tr('tabLeads')} color={color} focused={focused} />,
         href: isVisible('agentPortal', isProfessional) ? undefined : null,
-        tabBarIcon: ({ size, focused }) => <TabIcon name="users" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="users" color={focused ? colors.marketplaceBlue : colors.marketplaceMuted} size={size} focused={focused} />,
       }} />
       <Tabs.Screen name="messages" options={{
         title: navLabels.messages || tr('tabMessages'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.messages || tr('tabMessages')} color={color} focused={focused} />,
         href: isVisible('agentPortal', isProfessional) ? undefined : null,
-        tabBarIcon: ({ size, focused }) => <TabIcon name="message-circle" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="message-circle" color={focused ? colors.marketplaceBlue : colors.marketplaceMuted} size={size} focused={focused} />,
       }} />
 
       {/* ── ALWAYS VISIBLE ──────────────── */}
@@ -285,7 +293,7 @@ export default function TabLayout() {
         title: navLabels.profile || tr('tabProfile'),
         tabBarLabel: ({ color, focused }) => <FullTabLabel label={navLabels.profile || tr('tabProfile')} color={color} focused={focused} />,
         href: visibility.profile === false ? null : undefined,
-        tabBarIcon: ({ size, focused }) => <TabIcon name="user" color={focused ? colors.teal : colors.mutedForeground} size={size} focused={focused} />,
+        tabBarIcon: ({ size, focused }) => <TabIcon name="user" color={focused ? colors.marketplaceBlue : colors.marketplaceMuted} size={size} focused={focused} />,
       }} />
       </Tabs>
       </ErrorBoundary>

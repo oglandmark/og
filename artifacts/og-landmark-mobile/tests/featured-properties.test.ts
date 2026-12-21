@@ -172,10 +172,10 @@ test('Home project cards give long titles, locations, and prices room to fit', (
   const end = home.indexOf('// ─── Recommended For You', start);
   const card = home.slice(start, end);
   assert.ok(start >= 0 && end > start, 'developer project card should be present');
-  assert.match(card, /numberOfLines=\{2\} ellipsizeMode="tail">\{project\.name\}/);
-  assert.match(card, /numberOfLines=\{2\} ellipsizeMode="tail">\{project\.area[\s\S]*?project\.city\}/);
-  assert.match(card, /adjustsFontSizeToFit minimumFontScale=\{0\.8\}/);
-  assert.match(card, /card:\s*\{[^}]*height: 244/);
+  assert.doesNotMatch(card, /numberOfLines=\{\d+\}|ellipsizeMode=/);
+  assert.match(card, /card:\s*\{[^}]*minHeight: 244/);
+  assert.doesNotMatch(card, /width: 320, height:/);
+  assert.match(card, /info:\s*\{ zIndex: 1 \}/);
   assert.match(card, /statusBadge:\s*\{[^}]*maxWidth: '56%', flexShrink: 1/);
   assert.match(card, /completionBadge:\s*\{[^}]*maxWidth: '40%', flexShrink: 1/);
 });

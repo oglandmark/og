@@ -87,6 +87,22 @@ test('the listing form does not mount its native map until the user opens the lo
   assert.match(guardedMapModal[0], /<InteractiveMap/);
 });
 
+test('full-screen listing map provides branded search, GPS, pin summary, and explicit confirmation', () => {
+  const fullScreenMap = locationPickerSource.match(/if \(fullScreen\) \{[\s\S]*?<\/Modal>/)?.[0] ?? '';
+  assert.match(fullScreenMap, /animationType="slide"/);
+  assert.match(fullScreenMap, /testID="fullscreen-location-search"/);
+  assert.match(fullScreenMap, /onSelectSuggestion\(item\)/);
+  assert.match(fullScreenMap, /testID="fullscreen-location-gps"/);
+  assert.match(fullScreenMap, /onPress=\{\(\) => void getGPS\(\)\}/);
+  assert.match(fullScreenMap, /testID="reset-fullscreen-location-pin"/);
+  assert.match(fullScreenMap, /testID="cancel-fullscreen-location-map"/);
+  assert.match(fullScreenMap, /accessibilityLabel="Confirm location"/);
+  assert.match(fullScreenMap, /onChange\(locationToSave\.latitude, locationToSave\.longitude, locationToSave\.fullAddress\)/);
+  assert.match(fullScreenMap, /if \(onDone\) onDone\(\);\s*else closeMap\(\);/);
+  assert.match(fullScreenMap, /colors\.marketplaceGold/);
+  assert.match(fullScreenMap, /glassControlStyle\(colors, 'action'\)/);
+});
+
 test('all navigation tabs render full labels with wrapping instead of truncating', () => {
   assert.match(tabLayoutSource, /numberOfLines=\{2\}/);
   assert.equal(

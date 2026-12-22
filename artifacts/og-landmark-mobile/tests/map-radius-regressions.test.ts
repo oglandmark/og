@@ -233,7 +233,7 @@ test('listing location picker follows the selected city with a fixed center pin 
   assert.match(picker, /centerPin/);
   assert.match(picker, /zoomControlsBottomRight/);
   assert.match(picker, /satellite=\{false\}/);
-  assert.match(picker, /Move the map under the pin/);
+  assert.match(picker, /Pan the map to position the pin/);
   assert.match(nativeMap, /region\?\.latitude/);
   assert.match(nativeMap, /zoom=\{region\?\.zoom \?\? 14\}/);
   assert.match(nativeMap, /points=\{centerPin \? \[\] : \[/);

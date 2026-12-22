@@ -23,6 +23,7 @@ import {
 } from 'react-native';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
 import { Feather } from '@expo/vector-icons';
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import type { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
 import { PopupGlassSurface, popupOptionStyle } from '@/components/PopupGlassSurface';
@@ -637,128 +638,254 @@ export function LocationPicker({
         {mapVisible && (
           <Modal
             visible
-            animationType="none"
+            animationType="slide"
             presentationStyle="fullScreen"
             statusBarTranslucent
             onRequestClose={closeMap}
           >
-          <View style={[lp.fullScreen, { backgroundColor: colors.marketplaceCanvas }]}>
-            <View style={[lp.fullHeader, { backgroundColor: colors.marketplaceCanvas, borderBottomColor: colors.marketplaceBorder, paddingTop: (Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top) + 8 }]}>
-              <Pressable
-                testID="close-fullscreen-location-map"
-                onPress={closeMap}
-                hitSlop={10}
-                style={[lp.fullHeaderButton, glassControlStyle(colors, 'secondary')]}
-              >
-                <Feather name="arrow-left" size={18} color={colors.foreground} />
-              </Pressable>
-              <View style={{ flex: 1, alignItems: 'center' }}>
-                <Text style={[lp.fullHeaderTitle, { color: colors.foreground }]}>Mark Location on Map</Text>
-              </View>
-              <View style={{ width: 38 }} />
-            </View>
-
-            <View style={lp.fullMap}>
-              <InteractiveMap
-                key={selectedCityKey || 'default'}
-                region={displayedMapRegion}
-                onRegionChange={handleMapRegionChange}
-                onPress={undefined}
-                pinLat={hasPin ? mapLatitude! : undefined}
-                pinLng={hasPin ? mapLongitude! : undefined}
-                onDragEnd={handleDragEnd}
-                showMyLocation={false}
-                centerPin
-                zoomControlsBottomRight
-                satellite={false}
-              />
-              <View pointerEvents="none" style={lp.brandCenterPin}>
-                <NavyGradientSurface style={lp.brandPinBody}>
-                  <View style={lp.brandPinDot} />
-                </NavyGradientSurface>
-              </View>
-
-              <PopupGlassSurface colors={colors} style={lp.selectedCard} radius={14}>
-                <View style={{ flex: 1 }}>
-                  <Text style={[lp.selectedCardEyebrow, { color: colors.mutedForeground }]}>Selected Location</Text>
-                  <Text style={[lp.selectedCardTitle, { color: colors.foreground }]} numberOfLines={1}>
-                    {hasPin ? selectedLocationLabel : city || 'Choose a location'}
-                  </Text>
-                  {!hasPin && (
-                    <Text style={[lp.selectedCardSub, { color: colors.mutedForeground }]} numberOfLines={1}>
-                      Move the map under the pin to choose the exact point
-                    </Text>
-                  )}
-                  {addressLoading && (
-                    <View style={lp.addressLoadingRow}>
-                      <ActivityIndicator size="small" color={accent} />
-                      <Text style={[lp.selectedCardSub, { color: accent }]}>Updating address…</Text>
-                    </View>
-                  )}
-                </View>
-                <Pressable
-                  onPress={() => {
-                    if (!fullScreen) onClear();
-                    setDraftLocation(null);
-                    setRegion(getCityRegion(city));
-                    setRegionCityKey(selectedCityKey);
-                    setPinnedAddr('');
-                    setLocationData({});
-                    setConfirmed(false);
-                  }}
-                  hitSlop={8}
-                  style={[lp.changeLocationButton, glassControlStyle(colors, 'secondary')]}
+            <KeyboardAvoidingView style={lp.keyboardFill} behavior="padding" keyboardVerticalOffset={0}>
+              <View style={[lp.fullScreen, { backgroundColor: colors.marketplaceCanvas }]}>
+                <View
+                  style={[
+                    lp.fullHeader,
+                    {
+                      backgroundColor: colors.marketplaceSurface,
+                      borderBottomColor: colors.marketplaceBorder,
+                      paddingTop: (Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top) + 8,
+                    },
+                  ]}
                 >
-                  <Feather name="map-pin" size={14} color={brandColors.light.action} />
-                  <Text style={lp.changeLocationText}>Change</Text>
-                </Pressable>
-                {hasPin && !addressLoading && (
-                  <Text style={[lp.selectedCardCoordinates, { color: colors.mutedForeground }]} numberOfLines={1}>
-                    {fmtCoord(mapLatitude!, true)} · {fmtCoord(mapLongitude!, false)}
-                  </Text>
-                )}
-              </PopupGlassSurface>
+                  <Pressable
+                    testID="close-fullscreen-location-map"
+                    accessibilityRole="button"
+                    accessibilityLabel="Close location map"
+                    onPress={closeMap}
+                    hitSlop={10}
+                    style={[lp.fullHeaderButton, glassControlStyle(colors, 'secondary')]}
+                  >
+                    <Feather name="arrow-left" size={18} color={colors.foreground} />
+                  </Pressable>
+                  <View style={lp.fullHeaderCopy}>
+                    <Text style={[lp.fullHeaderEyebrow, { color: colors.marketplaceGold }]}>PROPERTY LOCATION</Text>
+                    <Text style={[lp.fullHeaderTitle, { color: colors.foreground }]}>Set exact location</Text>
+                    <Text style={[lp.fullHeaderSub, { color: colors.mutedForeground }]} numberOfLines={1}>
+                      {[locality, city].filter(Boolean).join(' · ') || 'Move the map to place your pin'}
+                    </Text>
+                  </View>
+                  <View style={[lp.fullHeaderBadge, { backgroundColor: colors.marketplaceGold + '18', borderColor: colors.marketplaceGold + '44' }]}>
+                    <Feather name="map-pin" size={17} color={colors.marketplaceGold} />
+                  </View>
+                </View>
 
-              <View pointerEvents="none" style={lp.fullMapHint}>
-                <View style={lp.fullMapHintPill}>
-                  <Feather name="move" size={12} color="#FFFDF7" />
-                  <Text style={lp.fullMapHintText}>Move the map to adjust the pin</Text>
+                <View style={[lp.fullSearchArea, { backgroundColor: colors.marketplaceCanvas }]}>
+                  <View style={lp.fullSearchRow}>
+                    <View style={[lp.fullSearchWrap, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
+                      <Feather name="search" size={16} color={colors.mutedForeground} />
+                      <TextInput
+                        testID="fullscreen-location-search"
+                        accessibilityLabel="Search for a property address or place"
+                        value={query}
+                        onChangeText={onQueryChange}
+                        placeholder="Search address or place…"
+                        placeholderTextColor={colors.mutedForeground + '88'}
+                        style={[lp.searchInput, { color: colors.foreground }]}
+                        returnKeyType="search"
+                        onFocus={() => { if (suggestions.length > 0) setShowSuggestions(true); }}
+                        onSubmitEditing={() => { if (suggestions.length > 0) onSelectSuggestion(suggestions[0]); }}
+                      />
+                      {acLoading ? (
+                        <ActivityIndicator size="small" color={accent} />
+                      ) : query.length > 0 ? (
+                        <Pressable
+                          accessibilityRole="button"
+                          accessibilityLabel="Clear address search"
+                          onPress={() => { setQuery(''); setSuggestions([]); setShowSuggestions(false); }}
+                          hitSlop={8}
+                        >
+                          <Feather name="x-circle" size={17} color={colors.mutedForeground} />
+                        </Pressable>
+                      ) : null}
+                    </View>
+                    <Pressable
+                      testID="fullscreen-location-gps"
+                      accessibilityRole="button"
+                      accessibilityLabel="Use my current location"
+                      onPress={() => void getGPS()}
+                      disabled={gpsLoading}
+                      style={[
+                        lp.fullLocateButton,
+                        glassControlStyle(colors, 'secondary'),
+                        { borderColor: colors.marketplaceBorder, opacity: gpsLoading ? 0.65 : 1 },
+                      ]}
+                    >
+                      {gpsLoading
+                        ? <ActivityIndicator size="small" color={colors.marketplaceNavy} />
+                        : <Feather name="crosshair" size={19} color={colors.marketplaceNavy} />}
+                    </Pressable>
+                  </View>
+
+                  {showSuggestions && suggestions.length > 0 && (
+                    <PopupGlassSurface colors={colors} style={[lp.dropdown, lp.fullSearchDropdown]} radius={14}>
+                      <FlatList
+                        data={suggestions}
+                        keyExtractor={(item) => item.placeId}
+                        keyboardShouldPersistTaps="always"
+                        scrollEnabled={suggestions.length > 4}
+                        renderItem={({ item, index }) => (
+                          <Pressable
+                            accessibilityRole="button"
+                            onPress={() => onSelectSuggestion(item)}
+                            style={({ pressed }) => [
+                              lp.suggItem,
+                              popupOptionStyle(colors),
+                              index < suggestions.length - 1 && { borderBottomWidth: 1, borderBottomColor: colors.marketplaceBorder },
+                              pressed && { backgroundColor: `${colors.marketplaceBlue}18` },
+                            ]}
+                          >
+                            <View style={[lp.suggIcon, { backgroundColor: `${colors.marketplaceBlue}18` }]}>
+                              <Feather name="map-pin" size={12} color={colors.marketplaceBlue} />
+                            </View>
+                            <View style={{ flex: 1 }}>
+                              <Text style={[lp.suggMain, { color: colors.foreground }]} numberOfLines={1}>{item.mainText}</Text>
+                              {item.secondaryText ? (
+                                <Text style={[lp.suggSub, { color: colors.mutedForeground }]} numberOfLines={1}>{item.secondaryText}</Text>
+                              ) : null}
+                            </View>
+                          </Pressable>
+                        )}
+                      />
+                    </PopupGlassSurface>
+                  )}
+                  {locationError ? (
+                    <View style={[lp.fullSearchError, { backgroundColor: colors.destructive + '12', borderColor: colors.destructive + '30' }]}>
+                      <Feather name="alert-circle" size={14} color={colors.destructive} />
+                      <Text style={[lp.locationErrorText, { color: colors.destructive }]}>{locationError}</Text>
+                    </View>
+                  ) : null}
+                </View>
+
+                <View style={lp.fullMap}>
+                  <InteractiveMap
+                    key={selectedCityKey || 'default'}
+                    region={displayedMapRegion}
+                    onRegionChange={handleMapRegionChange}
+                    onPress={undefined}
+                    pinLat={hasPin ? mapLatitude! : undefined}
+                    pinLng={hasPin ? mapLongitude! : undefined}
+                    onDragEnd={handleDragEnd}
+                    showMyLocation={false}
+                    centerPin
+                    zoomControlsBottomRight
+                    satellite={false}
+                  />
+                  <View pointerEvents="none" style={lp.brandCenterPin}>
+                    <NavyGradientSurface style={lp.brandPinBody}>
+                      <View style={lp.brandPinDot} />
+                    </NavyGradientSurface>
+                  </View>
+                  <View pointerEvents="none" style={lp.fullMapHint}>
+                    <View style={[lp.fullMapHintPill, { backgroundColor: colors.marketplaceNavy + 'E8' }]}>
+                      <Feather name="move" size={13} color={colors.marketplaceSurface} />
+                      <Text style={lp.fullMapHintText}>Pan the map to position the pin</Text>
+                    </View>
+                  </View>
+                </View>
+
+                <View
+                  style={[
+                    lp.fullFooter,
+                    {
+                      backgroundColor: colors.marketplaceSurface,
+                      borderTopColor: colors.marketplaceBorder,
+                      paddingBottom: insets.bottom + 12,
+                    },
+                  ]}
+                >
+                  <View style={[lp.fullLocationSummary, { backgroundColor: colors.marketplaceCanvas, borderColor: colors.marketplaceBorder }]}>
+                    <View style={[lp.fullLocationIcon, { backgroundColor: `${colors.marketplaceBlue}18` }]}>
+                      <Feather name={hasPin ? 'check' : 'map-pin'} size={17} color={colors.marketplaceBlue} />
+                    </View>
+                    <View style={lp.fullLocationCopy}>
+                      <Text style={[lp.fullLocationLabel, { color: colors.marketplaceGold }]}>
+                        {hasPin ? 'PIN SELECTED' : 'CHOOSE A PIN'}
+                      </Text>
+                      <Text style={[lp.fullLocationAddress, { color: colors.foreground }]} numberOfLines={1}>
+                        {hasPin ? selectedLocationLabel : city || 'Choose the property point'}
+                      </Text>
+                      <Text style={[lp.fullLocationCoordinates, { color: colors.mutedForeground }]} numberOfLines={1}>
+                        {hasPin && !addressLoading
+                          ? `${fmtCoord(mapLatitude!, true)}  ·  ${fmtCoord(mapLongitude!, false)}`
+                          : addressLoading ? 'Finding the address…' : 'Pan the map until the pin marks the property'}
+                      </Text>
+                    </View>
+                    {addressLoading && <ActivityIndicator size="small" color={colors.marketplaceBlue} />}
+                    {hasPin && (
+                      <Pressable
+                        testID="reset-fullscreen-location-pin"
+                        accessibilityRole="button"
+                        accessibilityLabel="Reset selected pin"
+                        onPress={() => {
+                          setDraftLocation(null);
+                          setRegion(getCityRegion(city));
+                          setRegionCityKey(selectedCityKey);
+                          setPinnedAddr('');
+                          setLocationData({});
+                          setLatInput('');
+                          setLngInput('');
+                          setQuery('');
+                          setSuggestions([]);
+                          setShowSuggestions(false);
+                          setConfirmed(false);
+                        }}
+                        hitSlop={8}
+                        style={[lp.fullResetButton, glassControlStyle(colors, 'secondary')]}
+                      >
+                        <Feather name="rotate-ccw" size={15} color={colors.marketplaceNavy} />
+                      </Pressable>
+                    )}
+                  </View>
+
+                  <View style={lp.fullFooterActions}>
+                    <Pressable
+                      testID="cancel-fullscreen-location-map"
+                      accessibilityRole="button"
+                      onPress={closeMap}
+                      style={[lp.cancelMapButton, glassControlStyle(colors, 'secondary'), { borderColor: colors.marketplaceBorder }]}
+                    >
+                      <Text style={[lp.cancelMapButtonText, { color: colors.marketplaceNavy }]}>Cancel</Text>
+                    </Pressable>
+                    <NavyGradientPressable
+                      testID="done-fullscreen-location-map"
+                      accessibilityRole="button"
+                      accessibilityLabel="Confirm location"
+                      onPress={() => {
+                        const locationToSave: LocationData = draftLocation ?? {
+                          latitude: region.latitude,
+                          longitude: region.longitude,
+                          fullAddress: pinnedAddr || `Pinned location · ${region.latitude.toFixed(5)}, ${region.longitude.toFixed(5)}`,
+                          locationSource: 'manual',
+                        };
+                        setDraftLocation(locationToSave);
+                        setPinnedAddr(locationToSave.fullAddress);
+                        setLocationData(locationToSave);
+                        onChange(locationToSave.latitude, locationToSave.longitude, locationToSave.fullAddress);
+                        onLocationChange?.(locationToSave);
+                        setConfirmed(true);
+                        if (onDone) onDone();
+                        else closeMap();
+                      }}
+                      style={({ pressed }) => [
+                        lp.doneButton,
+                        { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.82 : 1 },
+                      ]}
+                    >
+                      <Feather name="check" size={17} color={colors.primaryActionForeground} />
+                      <Text style={[lp.doneButtonText, { color: colors.primaryActionForeground }]}>Confirm location</Text>
+                    </NavyGradientPressable>
+                  </View>
                 </View>
               </View>
-            </View>
-
-            <View style={[lp.fullFooter, { backgroundColor: colors.marketplaceSurface, borderTopColor: colors.marketplaceBorder, paddingBottom: insets.bottom + 12 }]}>
-              <Pressable onPress={closeMap} hitSlop={10} style={[lp.skipButton, glassControlStyle(colors, 'secondary')]}>
-                <Text style={[lp.skipButtonText, { color: colors.mutedForeground }]}>Skip</Text>
-              </Pressable>
-              <NavyGradientPressable
-                testID="done-fullscreen-location-map"
-                onPress={() => {
-                  const locationToSave: LocationData = draftLocation ?? {
-                    latitude: region.latitude,
-                    longitude: region.longitude,
-                    fullAddress: pinnedAddr || `Pinned location · ${region.latitude.toFixed(5)}, ${region.longitude.toFixed(5)}`,
-                    locationSource: 'manual',
-                  };
-                  setDraftLocation(locationToSave);
-                  setPinnedAddr(locationToSave.fullAddress);
-                  setLocationData(locationToSave);
-                  onChange(locationToSave.latitude, locationToSave.longitude, locationToSave.fullAddress);
-                  onLocationChange?.(locationToSave);
-                  setConfirmed(true);
-                  if (onDone) onDone();
-                  else closeMap();
-                }}
-                style={({ pressed }) => [
-                  lp.doneButton,
-                  { ...glassControlStyle(colors, 'success'), opacity: pressed ? 0.82 : 1 },
-                ]}
-              >
-                <Feather name="check" size={16} color="#FFFDF7" />
-                <Text style={lp.doneButtonText}>Done</Text>
-              </NavyGradientPressable>
-            </View>
-          </View>
+            </KeyboardAvoidingView>
           </Modal>
         )}
       </>
@@ -1048,17 +1175,27 @@ const lp = StyleSheet.create({
   fullScreenTriggerSub: { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16, marginTop: 2 },
 
   fullScreen: { flex: 1 },
+  keyboardFill: { flex: 1 },
   fullHeader: {
-    flexDirection: 'row', alignItems: 'center', gap: 10,
-    borderBottomWidth: 1, paddingHorizontal: 16, paddingBottom: 12,
+    flexDirection: 'row', alignItems: 'center', gap: 12,
+    borderBottomWidth: 1, paddingHorizontal: 18, paddingBottom: 14,
   },
   fullHeaderButton: {
-    width: 38, height: 38, borderRadius: 12, borderWidth: 1,
+    width: 42, height: 42, borderRadius: 14, borderWidth: 1,
     alignItems: 'center', justifyContent: 'center',
   },
-  fullHeaderTitle: { fontFamily: 'Inter_700Bold', fontSize: 16 },
-  fullHeaderSub: { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 2 },
-  fullMap: { flex: 1, position: 'relative' },
+  fullHeaderCopy: { flex: 1, alignItems: 'flex-start', minWidth: 0 },
+  fullHeaderEyebrow: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.9, marginBottom: 2 },
+  fullHeaderTitle: { fontFamily: 'Inter_700Bold', fontSize: 16, lineHeight: 20 },
+  fullHeaderSub: { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 15, marginTop: 1 },
+  fullHeaderBadge: { width: 40, height: 40, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  fullSearchArea: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 10, zIndex: 10, elevation: 10 },
+  fullSearchRow: { flexDirection: 'row', alignItems: 'center', gap: 9 },
+  fullSearchWrap: { flex: 1, minHeight: 48, borderWidth: 1, borderRadius: 15, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 13, gap: 9 },
+  fullLocateButton: { width: 48, height: 48, borderWidth: 1, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+  fullSearchDropdown: { position: 'absolute', top: 62, left: 16, right: 72, maxHeight: 250, zIndex: 30, elevation: 15 },
+  fullSearchError: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, borderWidth: 1, borderRadius: 12, padding: 10, marginTop: 8 },
+  fullMap: { flex: 1, position: 'relative', minHeight: 180, zIndex: 1 },
   brandCenterPin: {
     position: 'absolute', top: '50%', left: '50%', width: 28, height: 28,
     zIndex: 5, elevation: 5,
@@ -1076,38 +1213,30 @@ const lp = StyleSheet.create({
     position: 'absolute', left: 7, top: 7, width: 8, height: 8,
     borderRadius: 4, backgroundColor: '#FFFDF7',
   },
-  selectedCard: {
-    position: 'absolute', top: 18, left: 16, right: 16,
-    borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12,
-    flexDirection: 'row', alignItems: 'center', gap: 10,
-    shadowColor: '#001F3F', shadowOpacity: 0.14, shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 }, elevation: 4,
-  },
-  selectedCardEyebrow: { fontFamily: 'Inter_400Regular', fontSize: 12, marginBottom: 3 },
-  selectedCardTitle: { fontFamily: 'Inter_500Medium', fontSize: 16 },
-  selectedCardSub: { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 4 },
-  addressLoadingRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
-  changeLocationButton: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 6 },
-  changeLocationText: { fontFamily: 'Inter_600SemiBold', fontSize: 13, color: brandColors.light.action },
-  selectedCardCoordinates: { position: 'absolute', left: 14, bottom: 5, fontFamily: 'Inter_400Regular', fontSize: 8 },
-  fullMapHint: { position: 'absolute', left: 0, right: 0, bottom: 16, alignItems: 'center' },
+  fullMapHint: { position: 'absolute', left: 0, right: 0, bottom: 14, alignItems: 'center' },
   fullMapHintPill: {
     flexDirection: 'row', alignItems: 'center', gap: 6,
-    backgroundColor: 'rgba(0, 31, 63, 0.78)', borderRadius: 20,
-    paddingHorizontal: 13, paddingVertical: 8,
+    borderRadius: 20, paddingHorizontal: 13, paddingVertical: 9,
   },
   fullMapHintText: { fontFamily: 'Inter_500Medium', fontSize: 11, color: '#FFFDF7' },
   fullFooter: {
-    flexDirection: 'row', alignItems: 'center', gap: 14,
-    borderTopWidth: 1, paddingHorizontal: 16, paddingTop: 12,
+    gap: 11, borderTopWidth: 1, paddingHorizontal: 16, paddingTop: 12,
   },
-  skipButton: { paddingHorizontal: 12, paddingVertical: 10 },
-  skipButtonText: { fontFamily: 'Inter_500Medium', fontSize: 14 },
+  fullLocationSummary: { flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 1, borderRadius: 16, paddingHorizontal: 11, paddingVertical: 10 },
+  fullLocationIcon: { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  fullLocationCopy: { flex: 1, minWidth: 0 },
+  fullLocationLabel: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.7, marginBottom: 2 },
+  fullLocationAddress: { fontFamily: 'Inter_600SemiBold', fontSize: 12, lineHeight: 16 },
+  fullLocationCoordinates: { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14, marginTop: 1 },
+  fullResetButton: { width: 36, height: 36, borderWidth: 1, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  fullFooterActions: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  cancelMapButton: { minWidth: 96, minHeight: 50, borderWidth: 1, borderRadius: 14, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
+  cancelMapButtonText: { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   doneButton: {
     flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    gap: 7, borderRadius: 12, minHeight: 40, paddingVertical: 7, paddingHorizontal: 14,
+    gap: 8, borderRadius: 14, minHeight: 50, paddingVertical: 9, paddingHorizontal: 16,
   },
-  doneButtonText: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20, color: '#FFFDF7' },
+  doneButtonText: { fontFamily: 'Inter_700Bold', fontSize: 14, lineHeight: 20 },
 
   searchWrap:  { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 13, height: 46, gap: 8 },
   searchInput: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 13, height: '100%', paddingHorizontal: 8 },

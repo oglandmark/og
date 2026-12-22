@@ -51,9 +51,9 @@ test('Save draft skips required-field validation but uses the real listing store
   assert.match(storeSource, /entry\.listingStatus === 'Draft'[\s\S]*submissionState: 'draft'/);
 });
 
-test('primary action is explicitly for review and featured billing is unavailable', () => {
+test('primary action submits for review and promotion cards are removed', () => {
   assert.match(screenSource, /Submit for review/);
-  assert.match(screenSource, /Coming soon/);
+  assert.doesNotMatch(screenSource, /Get more views|Standard|Featured|PKR 2,500|Recommended|Coming soon/i);
   assert.doesNotMatch(screenSource, /checkout|charge card|payment successful/i);
 });
 
@@ -91,12 +91,11 @@ test('the form follows the reference hierarchy with a compact header, five live 
   assert.ok(locationIndex < documentsIndex && documentsIndex < previewIndex);
 });
 
-test('media, ownership and promotion UI does not invent photos, distances, document upload or billing', () => {
+test('media and ownership UI does not invent photos, distances or document upload', () => {
   assert.match(screenSource, /testID="add-listing-photos"/);
   assert.match(screenSource, /Choose the documents you can provide for admin verification/);
   assert.match(screenSource, /Document files cannot be uploaded here/);
   assert.match(screenSource, /NEARBY_PLACE_OPTIONS/);
-  assert.match(screenSource, /Recommended/);
-  assert.match(screenSource, /Coming soon/);
+  assert.doesNotMatch(screenSource, /Get more views|Standard|Featured|PKR 2,500|Recommended|Coming soon/i);
   assert.doesNotMatch(screenSource, /Upload document|0\.5 km|1\.2 km|checkout|payment successful/i);
 });

@@ -908,34 +908,6 @@ export default function ListingWizard() {
         <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <StepDocs form={form} update={update} colors={colors} user={user} category={category} />
         </View>
-        <View style={[s.promoPanel, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <View style={s.promoHeading}>
-            <View style={[s.promoIcon, { backgroundColor: colors.accent }]}>
-              <Feather name="trending-up" size={16} color={colors.action} />
-            </View>
-            <View style={{ flex: 1 }}>
-              <Text style={[s.promoTitle, { color: colors.foreground }]}>Get more views</Text>
-              <Text style={[s.promoCaption, { color: colors.mutedForeground }]}>Choose how your ad appears.</Text>
-            </View>
-          </View>
-          <View style={s.planRow}>
-            <View style={[s.planCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
-              <Text style={[s.featuredTitle, { color: colors.foreground }]}>Standard</Text>
-              <Text style={[s.planPrice, { color: colors.action }]}>Free</Text>
-              <Text style={[s.promoCaption, { color: colors.mutedForeground }]}>Submitted for review</Text>
-            </View>
-            <View style={[s.planCard, s.featuredPlanCard, { backgroundColor: colors.goldGlass, borderColor: colors.goldGlassBorder }]}>
-              <View style={[s.recommendedTag, { backgroundColor: colors.gold }]}>
-                <Text style={[s.comingSoonText, { color: colors.goldForeground }]}>Recommended</Text>
-              </View>
-              <Text style={[s.featuredTitle, { color: colors.foreground }]}>Featured</Text>
-              <Text style={[s.planPrice, { color: colors.action }]}>PKR 2,500</Text>
-              <View style={[s.comingSoon, { backgroundColor: colors.card }]}>
-                <Text style={[s.comingSoonText, { color: colors.mutedForeground }]}>Coming soon</Text>
-              </View>
-            </View>
-          </View>
-        </View>
 
         <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <StepPreview form={form} colors={colors} category={category} />
@@ -2474,19 +2446,6 @@ const s = StyleSheet.create({
   qualityFill:          { height: 8, borderRadius: 8 },
   qualityHint:          { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 15 },
   formSection:          { borderRadius: 20, borderWidth: 1, padding: 16, marginBottom: 14, overflow: 'hidden', elevation: 1 },
-  promoPanel:           { borderRadius: 20, borderWidth: 1, padding: 15, marginBottom: 14, gap: 13, elevation: 2 },
-  promoHeading:         { flexDirection: 'row', alignItems: 'center', gap: 11 },
-  promoIcon:            { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
-  promoTitle:           { fontFamily: 'Inter_700Bold', fontSize: 14, marginBottom: 3 },
-  promoCaption:         { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 15 },
-  planRow:              { flexDirection: 'row', gap: 10 },
-  planCard:             { minHeight: 126, flex: 1, borderRadius: 17, borderWidth: 1, padding: 13, justifyContent: 'center', gap: 3 },
-  featuredPlanCard:     { paddingTop: 22, position: 'relative' },
-  recommendedTag:       { position: 'absolute', top: -8, right: 9, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
-  planPrice:            { fontFamily: 'Inter_700Bold', fontSize: 17, marginVertical: 3 },
-  featuredTitle:        { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginBottom: 2 },
-  comingSoon:           { alignSelf: 'flex-start', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 5, marginTop: 3 },
-  comingSoonText:       { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.2 },
   validationBanner:     { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 14, padding: 13, marginBottom: 14 },
   validationText:        { fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 17, flex: 1 },
   transactionToggle:    { borderRadius: 18, padding: 14, marginBottom: 14 },

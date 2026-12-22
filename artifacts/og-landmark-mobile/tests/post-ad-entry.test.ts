@@ -75,6 +75,16 @@ test('property listing wizard uses solid surfaces without glass overlays', () =>
   assert.doesNotMatch(listingSource, /OptionGlassSurface|colors\.glassBorder|colors\.glassOverlay|expo-linear-gradient/);
 });
 
+test('Post an Ad form uses a more breathable spacing rhythm', () => {
+  assert.match(listingSource, /contentContainerStyle=\{\{ paddingHorizontal: 16, paddingTop: 16,/);
+  assert.match(listingSource, /formSection:\s*\{ marginBottom: 16 \}/);
+  assert.match(listingSource, /listingHeroCard:\s*\{[^}]*padding: 16, marginBottom: 14, gap: 7/);
+  assert.match(listingSource, /qualityCard:\s*\{[^}]*padding: 14, marginBottom: 16, gap: 7/);
+  assert.match(listingSource, /sectionHeading:\s*\{[^}]*marginBottom: 10/);
+  assert.match(listingSource, /stepSub:\s*\{[^}]*marginBottom: 12/);
+  assert.match(listingSource, /function WizField[\s\S]*?<View style=\{\{ marginBottom: 12 \}\}>/);
+});
+
 test('Android tab background uses the premium glass blur treatment', () => {
   const androidBackground = tabLayoutSource.match(
     /if \(Platform\.OS === 'android'\) \{([\s\S]*?)\n            \}/,

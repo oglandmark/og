@@ -889,7 +889,7 @@ export default function ListingWizard() {
       <KeyboardAwareScrollViewCompat
         ref={scrollRef}
         style={{ flex: 1, backgroundColor: 'transparent' }}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: insets.bottom + 112 }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: insets.bottom + 112 }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         bottomOffset={28}
@@ -2564,12 +2564,12 @@ function Label({ children, colors }: { children: React.ReactNode; colors: any })
 }
 
 function Row2({ children }: { children: React.ReactNode }) {
-  return <View style={{ flexDirection: 'row', gap: 10 }}>{React.Children.map(children, (c) => <View style={{ flex: 1 }}>{c}</View>)}</View>;
+  return <View style={{ flexDirection: 'row', gap: 12 }}>{React.Children.map(children, (c) => <View style={{ flex: 1 }}>{c}</View>)}</View>;
 }
 
 function WizField({ label, placeholder, value, onChangeText, keyboardType, colors, error, multiline, optional }: any) {
   return (
-    <View style={{ marginBottom: 9 }}>
+    <View style={{ marginBottom: 12 }}>
       {label ? (
         <Text style={[s.label, { color: colors.foreground }]}>
           {label}{optional ? <Text style={{ color: colors.mutedForeground, fontFamily: 'Inter_400Regular' }}> (optional)</Text> : null}
@@ -2683,37 +2683,37 @@ const s = StyleSheet.create({
   helpBtn:              { width: 42, height: 42, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   topGlow:              { position: 'absolute', top: 0, left: '-28%', width: '156%', height: 270, borderBottomLeftRadius: 180, borderBottomRightRadius: 180, opacity: 0.34 },
   // Single-page sections
-  listingHeroCard:      { borderRadius: 19, borderWidth: 1, padding: 13, marginBottom: 10, gap: 5, overflow: 'hidden', elevation: 3 },
+  listingHeroCard:      { borderRadius: 19, borderWidth: 1, padding: 16, marginBottom: 14, gap: 7, overflow: 'hidden', elevation: 3 },
   listingHeroTitle:     { fontFamily: 'Inter_700Bold', fontSize: 17, lineHeight: 21, letterSpacing: -0.2 },
   listingHeroSubtitle:  { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14, opacity: 0.84 },
   heroSegments:         { flexDirection: 'row', gap: 5, marginTop: 3 },
   heroSegment:          { height: 4, borderRadius: 5, flex: 1 },
   listingHeroFootnote:  { fontFamily: 'Inter_600SemiBold', fontSize: 9, opacity: 0.9, marginTop: 0 },
-  qualityCard:          { borderRadius: 16, borderWidth: 1, padding: 11, marginBottom: 12, gap: 5, elevation: 1 },
+  qualityCard:          { borderRadius: 16, borderWidth: 1, padding: 14, marginBottom: 16, gap: 7, elevation: 1 },
   qualityHeader:        { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   qualityTitle:         { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   qualityValue:         { fontFamily: 'Inter_700Bold', fontSize: 16 },
   qualityTrack:         { height: 6, borderRadius: 8, overflow: 'hidden' },
   qualityFill:          { height: 6, borderRadius: 8 },
   qualityHint:          { fontFamily: 'Inter_400Regular', fontSize: 9, lineHeight: 13 },
-  formSection:          { marginBottom: 10 },
-  validationBanner:     { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 14, padding: 13, marginBottom: 14 },
+  formSection:          { marginBottom: 16 },
+  validationBanner:     { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 14, padding: 14, marginBottom: 16 },
   validationText:        { fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 17, flex: 1 },
-  transactionToggle:    { marginBottom: 12 },
+  transactionToggle:    { marginBottom: 16 },
   transactionToggleTrack:{ flexDirection: 'row', gap: 2, borderRadius: 16, padding: 4 },
   transactionToggleOption:{ flex: 1, minHeight: 42, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 13 },
   transactionToggleText:{ fontFamily: 'Inter_600SemiBold', fontSize: 14 },
-  sectionHeading:       { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 },
+  sectionHeading:       { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 10 },
   sectionMarker:        { width: 3, height: 16, borderRadius: 3 },
   stepTitle:            { fontFamily: 'Inter_700Bold', fontSize: 15, lineHeight: 20, marginBottom: 0 },
-  stepSub:              { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16, marginBottom: 9 },
-  label:                { fontFamily: 'Inter_600SemiBold', fontSize: 10, marginBottom: 5, marginTop: 1 },
-  priceAreaRow:         { flexDirection: 'row', gap: 9, alignItems: 'flex-start' },
+  stepSub:              { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 17, marginBottom: 12 },
+  label:                { fontFamily: 'Inter_600SemiBold', fontSize: 10, marginBottom: 7, marginTop: 1 },
+  priceAreaRow:         { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
   areaUnitField:        { width: '38%', marginBottom: 8 },
   fieldCaption:         { fontFamily: 'Inter_600SemiBold', fontSize: 10, marginBottom: 5, marginTop: 1 },
   areaUnitSelect:       { minHeight: 43, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 13, padding: 3 },
   areaUnitOption:       { flex: 1, height: 34, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
-  choiceSection:        { marginTop: 2, marginBottom: 7 },
+  choiceSection:        { marginTop: 4, marginBottom: 10 },
   choiceChips:          { flexDirection: 'row', gap: 8 },
   choiceChip:           { flex: 1, minHeight: 37, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 5 },
   choiceChipText:       { fontFamily: 'Inter_600SemiBold', fontSize: 10, textAlign: 'center' },
@@ -2740,12 +2740,12 @@ const s = StyleSheet.create({
   typeSelectedMark:     { position: 'absolute', top: 7, right: 7, width: 16, height: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   typeLabel:            { fontFamily: 'Inter_600SemiBold', fontSize: 9, textAlign: 'center', lineHeight: 12 },
   // Purpose
-  purposeRow:           { flexDirection: 'row', gap: 10, marginBottom: 18 },
+  purposeRow:           { flexDirection: 'row', gap: 12, marginBottom: 20 },
   purposeBtn:           { borderWidth: 1, borderRadius: 12, paddingVertical: 9, alignItems: 'center' },
   purposeBtnText:       { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   // Inputs
   inputWrap:            { borderRadius: 13, borderWidth: 1, overflow: 'hidden', marginBottom: 2 },
-  input:                { fontFamily: 'Inter_400Regular', fontSize: 12, paddingHorizontal: 12, paddingVertical: 10 },
+  input:                { fontFamily: 'Inter_400Regular', fontSize: 12, paddingHorizontal: 13, paddingVertical: 12 },
   unitSeg:              { flexDirection: 'row', gap: 5 },
   unitBtn:              { flex: 1, height: 38, borderRadius: 8, borderWidth: 1, alignItems: 'stretch', justifyContent: 'center' },
   unitText:             { fontFamily: 'Inter_600SemiBold', fontSize: 11, textAlign: 'center' },
@@ -2758,11 +2758,11 @@ const s = StyleSheet.create({
   featureText:          { fontFamily: 'Inter_500Medium', fontSize: 11 },
   featureChipRow:       { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8 },
   // Toggle
-  toggleRow:            { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 13, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 12, marginBottom: 8 },
+  toggleRow:            { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 13, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 13, marginBottom: 10 },
   toggleLabel:          { fontFamily: 'Inter_500Medium', fontSize: 13, flex: 1 },
   togglePill:           { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
   togglePillText:       { fontFamily: 'Inter_700Bold', fontSize: 11 },
-  switchChoice:         { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 15, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 9, marginBottom: 8, elevation: 1 },
+  switchChoice:         { minHeight: 60, flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 15, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 12, marginBottom: 12, elevation: 1 },
   switchChoiceCopy:     { flex: 1, gap: 2 },
   switchChoiceTitle:    { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
   switchChoiceHint:     { fontFamily: 'Inter_400Regular', fontSize: 9, lineHeight: 13 },
@@ -2853,7 +2853,7 @@ const s = StyleSheet.create({
   draftButtonText:      { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   stickySubmit:         { minHeight: 52, flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 15, paddingHorizontal: 12, elevation: 3 },
   stickySubmitText:     { fontFamily: 'Inter_700Bold', fontSize: 12, textAlign: 'center' },
-  consentRow:           { flexDirection: 'row', alignItems: 'flex-start', gap: 10, borderRadius: 14, borderWidth: 1, padding: 12, marginBottom: 14 },
+  consentRow:           { flexDirection: 'row', alignItems: 'flex-start', gap: 12, borderRadius: 14, borderWidth: 1, padding: 14, marginBottom: 18 },
   consentCheck:         { width: 19, height: 19, borderRadius: 5, borderWidth: 1, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
   consentText:          { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 15, flex: 1 },
   // Hint

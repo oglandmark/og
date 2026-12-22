@@ -196,3 +196,17 @@ mtime_ms = 1797939850931
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/85650200-1228-4177-9d1c-95eda4375025/d7221e2c-355c-4316-a984-57d8bfff78f9"
 storage_version_token = "1797939870891683"
 content_type = "image/png"
+
+[[outputs]]
+id = "bBNZJ8d8UOtKSADkC4W5d"
+uri = "file://generated-artifacts/og-landmark-android-6.1.4-build-1.aab"
+type = "unspecified"
+title = "OG Landmark Android AAB 6.1.4"
+description = "Verified Android Play Store app bundle. Package: com.oglandmark.realestate; versionCode 1. Archive integrity passed. This bundle has not been submitted to Google Play."
+logical_id = "4f277900-df04-4099-a7bd-334cef3a289b"
+content_hash = "sha256:6ed0cd00e4e1b105b6b6c032cff8ddb660c12baaa283b4221243169d3d9b7927"
+size = 92419780
+mtime_ms = 1797963891485
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/4f277900-df04-4099-a7bd-334cef3a289b/ef459dfa-9599-4724-a9b0-b09b70388fe6"
+storage_version_token = "1797963926123899"
+content_type = "application/octet-stream"

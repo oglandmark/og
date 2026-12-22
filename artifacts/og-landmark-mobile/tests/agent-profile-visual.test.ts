@@ -45,6 +45,18 @@ test('Agent profile uses the branded, borderless marketplace presentation', () =
   assert.doesNotMatch(screen, /section:\s*\{[^}]*borderWidth:/);
 });
 
+test('Agent listing filters use accessible branded segmented buttons', () => {
+  assert.match(screen, /accessibilityRole="tab"/);
+  assert.match(screen, /accessibilityState=\{\{ selected: activeTab === t \}\}/);
+  assert.match(screen, /accessibilityLabel=\{`\$\{t\} listings`\}/);
+  assert.match(screen, /name=\{t === 'For Sale' \? 'tag' : t === 'For Rent' \? 'key' : 'star'\}/);
+  assert.match(screen, /backgroundColor: colors\.authActionStart/);
+  assert.match(screen, /tabBar:\s*\{[^}]*gap: 5[^}]*padding: 5/);
+  assert.match(screen, /if \(activeTab === 'For Sale'\)\s+return p\.status === 'For Sale'/);
+  assert.match(screen, /if \(activeTab === 'For Rent'\)\s+return p\.status === 'For Rent'/);
+  assert.match(screen, /return p\.featured/);
+});
+
 test('Agent profile keeps every public contact and inquiry action', () => {
   assert.match(screen, /PUBLIC_CONTACT_PHONE_E164/);
   assert.match(screen, /publicWhatsAppUrl\(/);

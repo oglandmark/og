@@ -556,9 +556,43 @@ export default function AgentProfileScreen() {
         {/* tab bar */}
         <View style={[styles.tabBar, { backgroundColor: colors.marketplaceSegment, borderColor: colors.marketplaceBorder }]}>
           {(['For Sale', 'For Rent', 'Featured'] as const).map((t) => (
-            <Pressable key={t} testID={`agent-listings-tab-${t.toLowerCase().replaceAll(' ', '-')}`} onPress={() => setActiveTab(t)}
-              style={[styles.tabItem, glassControlStyle(colors, activeTab === t ? 'selected' : 'secondary')]}>
-              <Text style={[styles.tabText, { color: activeTab === t ? colors.selectionForeground : colors.mutedForeground }]}>{t}</Text>
+            <Pressable
+              key={t}
+              testID={`agent-listings-tab-${t.toLowerCase().replaceAll(' ', '-')}`}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: activeTab === t }}
+              accessibilityLabel={`${t} listings`}
+              onPress={() => setActiveTab(t)}
+              style={({ pressed }) => [styles.tabItem, { opacity: pressed ? 0.84 : 1 }]}
+            >
+              {activeTab === t ? (
+                <NavyGradientSurface
+                  style={[
+                    styles.tabContent,
+                    { backgroundColor: colors.authActionStart },
+                  ]}
+                >
+                  <Feather
+                    name={t === 'For Sale' ? 'tag' : t === 'For Rent' ? 'key' : 'star'}
+                    size={13}
+                    color={colors.primaryActionForeground}
+                  />
+                  <Text style={[styles.tabText, { color: colors.primaryActionForeground }]} numberOfLines={1}>
+                    {t}
+                  </Text>
+                </NavyGradientSurface>
+              ) : (
+                <View style={styles.tabContent}>
+                  <Feather
+                    name={t === 'For Sale' ? 'tag' : t === 'For Rent' ? 'key' : 'star'}
+                    size={13}
+                    color={colors.marketplaceMuted}
+                  />
+                  <Text style={[styles.tabText, { color: colors.marketplaceMuted }]} numberOfLines={1}>
+                    {t}
+                  </Text>
+                </View>
+              )}
             </Pressable>
           ))}
         </View>
@@ -693,9 +727,10 @@ const styles = StyleSheet.create({
   verItem:        { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 10 },
   verItemText:    { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 18 },
   // Listings
-  tabBar:         { flexDirection: 'row', borderWidth: 1, borderRadius: 14, padding: 4, marginBottom: 14 },
-  tabItem:        { flex: 1, minHeight: 38, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
-  tabText:        { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
+  tabBar:         { flexDirection: 'row', gap: 5, borderWidth: 1, borderRadius: 17, padding: 5, marginBottom: 16 },
+  tabItem:        { flex: 1, minWidth: 0, minHeight: 44, alignItems: 'stretch', justifyContent: 'center', borderRadius: 12, overflow: 'hidden' },
+  tabContent:     { flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, borderRadius: 12, paddingHorizontal: 5 },
+  tabText:        { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
   emptyListings:  { borderRadius: 16, padding: 24, alignItems: 'center', marginTop: 4 },
   emptyTitle:     { fontFamily: 'Inter_700Bold', fontSize: 14, marginBottom: 6 },
   emptyDesc:      { fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', lineHeight: 18 },

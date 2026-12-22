@@ -3,11 +3,11 @@
  * Single-page flow: Type → Location → Basic → Type-Specific → Features → Media → Docs → Preview
  * 20 property types with per-type dynamic fields.
  */
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import * as ImagePicker from 'expo-image-picker';
 import {
   ActivityIndicator, Alert, Image, Linking, Platform,
-  Pressable, ScrollView, StyleSheet, View,
+  Pressable, ScrollView, StyleSheet, View, type LayoutChangeEvent,
 } from 'react-native';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
 import { Feather } from '@expo/vector-icons';
@@ -422,6 +422,15 @@ function purposesFor(type: string): string[] {
   return PROPERTY_TYPES.find((t) => t.key === type)?.purposes ?? ['Sale', 'Rent'];
 }
 
+const SUBMISSION_FIELD_DETAILS = [
+  { key: 'photos', label: 'Property photos', section: 'Photos', target: 'media' },
+  { key: 'description', label: 'Description', section: 'Basic information', target: 'basic' },
+  { key: 'price', label: 'Price or monthly rent', section: 'Price and size', target: 'price' },
+  { key: 'area', label: 'Property area', section: 'Price and size', target: 'price' },
+  { key: 'city', label: 'City', section: 'Location', target: 'location' },
+  { key: 'location', label: 'Exact property pin', section: 'Location', target: 'location' },
+] as const;
+
 // ── Main Component ─────────────────────────────────────────────────────────────
 
 export default function ListingWizard() {
@@ -449,6 +458,8 @@ export default function ListingWizard() {
   const [locationConfirmed, setLocationConfirmed] = useState(false);
   const [editLoading, setEditLoading] = useState(Boolean(editId));
   const [editingListing, setEditingListing] = useState<UserListing | null>(null);
+  const scrollRef = useRef<any>(null);
+  const sectionOffsets = useRef<Record<string, number>>({});
 
   useEffect(() => {
     if (!editId) return;
@@ -510,10 +521,17 @@ export default function ListingWizard() {
   const qualityScore = qualityChecks.reduce((score, check) => score + (check.complete ? check.points : 0), 0);
   const qualityTip = qualityChecks.find((check) => !check.complete)?.label;
   const update = (patch: Partial<Form>) => setForm((f) => ({ ...f, ...patch }));
+  const rememberSectionLayout = (section: string) => (event: LayoutChangeEvent) => {
+    sectionOffsets.current[section] = event.nativeEvent.layout.y;
+  };
+  const scrollToSection = (section: string) => {
+    const y = sectionOffsets.current[section] ?? 0;
+    scrollRef.current?.scrollTo?.({ y: Math.max(0, y - 16), animated: true });
+  };
 
   // ── Validation ──────────────────────────────────────────────────────────────
 
-  const validate = (): boolean => {
+  const validate = (): Record<string, string> => {
     const e: Record<string, string> = {};
     if (!form.city) e.city = 'Select a city';
     if (form.latitude == null || form.longitude == null) {
@@ -526,7 +544,7 @@ export default function ListingWizard() {
     if (form.photos.length === 0) e.photos = 'Add at least one photo';
     if (form.description.trim().length < 20) e.description = 'Description must be at least 20 characters';
     setErrors(e);
-    return Object.keys(e).length === 0;
+    return e;
   };
 
   // ── Media pickers ──────────────────────────────────────────────────────────
@@ -601,18 +619,41 @@ export default function ListingWizard() {
   // ── Submit ─────────────────────────────────────────────────────────────────
 
   const submit = async (saveDraft = false) => {
-    if (!saveDraft && !reviewConsent) {
-      Alert.alert('Please confirm your listing', 'Confirm that the information is accurate and that your listing may be reviewed by OG Landmark.');
-      return;
-    }
-    if (!saveDraft && !validate()) {
-      Alert.alert('Complete your listing', 'Please fill in the highlighted required details before submitting.');
-      return;
-    }
-    if (!saveDraft && (form.latitude == null || form.longitude == null || !locationConfirmed)) {
-      setErrors((prev) => ({ ...prev, location: 'Confirm the exact property pin before submitting' }));
-      Alert.alert('Confirm Property Location', 'Please set and confirm the exact property pin before submitting this listing.');
-      return;
+    if (!saveDraft) {
+      const validationErrors = validate();
+      const issues: Array<{
+        key: string;
+        label: string;
+        section: string;
+        target: string;
+        reason: string;
+      }> = SUBMISSION_FIELD_DETAILS.flatMap((field) => {
+        const reason = validationErrors[field.key];
+        return reason ? [{ ...field, reason }] : [];
+      });
+      if (!reviewConsent) {
+        issues.push({
+          key: 'consent',
+          label: 'Accuracy confirmation',
+          section: 'Review',
+          target: 'consent',
+          reason: 'Confirm the details are accurate before submitting.',
+        });
+      }
+      if (issues.length > 0) {
+        const message = [
+          'Complete these required details before submitting:',
+          '',
+          ...issues.map((issue) => `• ${issue.label} — ${issue.section}\n  ${issue.reason}`),
+          '',
+          'Optional details such as features, nearby places, and a video tour can be added later.',
+        ].join('\n');
+        Alert.alert('Complete your listing', message, [
+          { text: 'Review details', onPress: () => scrollToSection(issues[0].target) },
+          { text: 'Not now', style: 'cancel' },
+        ]);
+        return;
+      }
     }
     setSubmitting(true);
     try {
@@ -831,6 +872,7 @@ export default function ListingWizard() {
 
       {/* ── Single-page form ──────────────────────────────────────────────── */}
       <KeyboardAwareScrollViewCompat
+        ref={scrollRef}
         style={{ flex: 1, backgroundColor: 'transparent' }}
         contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: insets.bottom + 112 }}
         keyboardShouldPersistTaps="handled"
@@ -885,13 +927,13 @@ export default function ListingWizard() {
         <View style={s.formSection}>
           <StepType form={form} update={update} colors={colors} />
         </View>
-        <View style={s.formSection}>
+        <View style={s.formSection} onLayout={rememberSectionLayout('media')}>
           <StepMedia form={form} update={update} colors={colors} errors={errors} pickPhotos={pickPhotos} pickVideo={pickVideo} />
         </View>
-        <View style={s.formSection}>
+        <View style={s.formSection} onLayout={rememberSectionLayout('basic')}>
           <StepBasic form={form} update={update} colors={colors} errors={errors} />
         </View>
-        <View style={s.formSection}>
+        <View style={s.formSection} onLayout={rememberSectionLayout('price')}>
           <StepPriceSize form={form} update={update} colors={colors} errors={errors} category={category} />
         </View>
         <View style={s.formSection}>
@@ -917,7 +959,7 @@ export default function ListingWizard() {
         <View style={s.formSection}>
           <StepSpecific form={form} update={update} colors={colors} category={category} />
         </View>
-        <View style={s.formSection}>
+        <View style={s.formSection} onLayout={rememberSectionLayout('location')}>
           <StepLocation
             form={form}
             update={update}
@@ -935,6 +977,7 @@ export default function ListingWizard() {
         </View>
         <Pressable
           testID="listing-review-consent"
+          onLayout={rememberSectionLayout('consent')}
           accessibilityRole="checkbox"
           accessibilityState={{ checked: reviewConsent }}
           onPress={() => setReviewConsent((value) => !value)}
@@ -990,28 +1033,42 @@ function TransactionToggle({ form, update, colors }: { form: Form; update: (p: P
   return (
     <View style={s.transactionToggle}>
       <SectionHeading title="I want to" colors={colors} />
-      <View style={[s.transactionToggleTrack, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
+      <View style={[s.transactionToggleTrack, { backgroundColor: colors.selectionBackground }]}>
         {([
-          { value: 'Sale' as const, label: 'Sell', icon: 'home' as const },
-          { value: 'Rent' as const, label: 'Rent', icon: 'key' as const },
+          { value: 'Sale' as const, label: 'Sell' },
+          { value: 'Rent' as const, label: 'Rent' },
         ]).map((option) => {
           const active = form.purpose === option.value;
-          return (
-            <Pressable
+          const optionStyle = [
+            s.transactionToggleOption,
+            active
+              ? { backgroundColor: colors.marketplaceNavy, borderColor: colors.marketplaceNavy }
+              : { backgroundColor: 'transparent', borderColor: 'transparent' },
+          ];
+          const label = (
+            <Text style={[s.transactionToggleText, { color: active ? colors.actionForeground : colors.mutedForeground }]}>
+              {option.label}
+            </Text>
+          );
+          const accessibilityProps = {
+            accessibilityRole: 'button' as const,
+            accessibilityState: { selected: active },
+            accessibilityLabel: `List property for ${option.label}`,
+            onPress: () => setPurpose(option.value),
+          };
+          return active ? (
+            <NavyGradientPressable
               key={option.value}
-              onPress={() => setPurpose(option.value)}
-              style={[
-                s.transactionToggleOption,
-                 glassControlStyle(colors, active ? 'selected' : 'secondary'),
-              ]}
-              accessibilityRole="button"
-              accessibilityState={{ selected: active }}
-              accessibilityLabel={`List property for ${option.label}`}
+              {...accessibilityProps}
+              style={optionStyle}
+              gradientDirection="horizontal"
+              activeOpacity={0.86}
             >
-              <Feather name={option.icon} size={16} color={active ? colors.action : colors.mutedForeground} />
-              <Text style={[s.transactionToggleText, { color: active ? colors.action : colors.foreground }]}>
-                {option.label}
-              </Text>
+              {label}
+            </NavyGradientPressable>
+          ) : (
+            <Pressable key={option.value} {...accessibilityProps} style={optionStyle}>
+              {label}
             </Pressable>
           );
         })}
@@ -2628,9 +2685,9 @@ const s = StyleSheet.create({
   validationBanner:     { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 14, padding: 13, marginBottom: 14 },
   validationText:        { fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 17, flex: 1 },
   transactionToggle:    { marginBottom: 12 },
-  transactionToggleTrack:{ flexDirection: 'row', gap: 5, borderWidth: 1, borderRadius: 13, padding: 4 },
-  transactionToggleOption:{ flex: 1, minHeight: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderWidth: 1, borderRadius: 10 },
-  transactionToggleText:{ fontFamily: 'Inter_600SemiBold', fontSize: 13 },
+  transactionToggleTrack:{ flexDirection: 'row', gap: 2, borderRadius: 16, padding: 4 },
+  transactionToggleOption:{ flex: 1, minHeight: 42, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 13 },
+  transactionToggleText:{ fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   sectionHeading:       { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 },
   sectionMarker:        { width: 3, height: 16, borderRadius: 3 },
   stepTitle:            { fontFamily: 'Inter_700Bold', fontSize: 15, lineHeight: 20, marginBottom: 0 },

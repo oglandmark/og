@@ -45,10 +45,37 @@ test('normal listing submission remains queued for admin review', () => {
 test('Save draft skips required-field validation but uses the real listing store create flow', () => {
   assert.match(screenSource, /testID="save-listing-draft"/);
   assert.match(screenSource, /onPress=\{\(\) => editingListing \? submit\(false\) : submit\(true\)\}/);
-  assert.match(screenSource, /if \(!saveDraft && !validate\(\)\)/);
+  assert.match(screenSource, /if \(!saveDraft\) \{\s+const validationErrors = validate\(\);/);
   assert.match(screenSource, /addUserListing\(listing, saveDraft \? 'draft' : 'submitted'\)/);
   assert.match(storeSource, /buildCreatePropertyPayload\(newEntry, submissionState\)/);
   assert.match(storeSource, /entry\.listingStatus === 'Draft'[\s\S]*submissionState: 'draft'/);
+});
+
+test('submit popup lists missing required details and opens the matching form section', () => {
+  assert.match(screenSource, /const SUBMISSION_FIELD_DETAILS = \[/);
+  assert.match(screenSource, /label: 'Property photos', section: 'Photos', target: 'media'/);
+  assert.match(screenSource, /label: 'Description', section: 'Basic information', target: 'basic'/);
+  assert.match(screenSource, /label: 'Price or monthly rent', section: 'Price and size', target: 'price'/);
+  assert.match(screenSource, /label: 'Exact property pin', section: 'Location', target: 'location'/);
+  assert.match(screenSource, /label: 'Accuracy confirmation'/);
+  assert.match(screenSource, /Alert\.alert\('Complete your listing', message, \[/);
+  assert.match(screenSource, /text: 'Review details', onPress: \(\) => scrollToSection\(issues\[0\]\.target\)/);
+  assert.match(screenSource, /Optional details such as features, nearby places, and a video tour can be added later/);
+  assert.match(screenSource, /onLayout=\{rememberSectionLayout\('media'\)\}/);
+  assert.match(screenSource, /onLayout=\{rememberSectionLayout\('consent'\)\}/);
+});
+
+test('Sell/Rent selector matches the reference pill treatment', () => {
+  const toggle = screenSource.match(/function TransactionToggle[\s\S]*?\n}\n\nfunction PropertyTypeIcon/)?.[0] ?? '';
+  assert.match(toggle, /label: 'Sell'/);
+  assert.match(toggle, /label: 'Rent'/);
+  assert.match(toggle, /NavyGradientPressable/);
+  assert.match(toggle, /gradientDirection="horizontal"/);
+  assert.match(toggle, /backgroundColor: colors\.marketplaceNavy/);
+  assert.match(toggle, /backgroundColor: colors\.selectionBackground/);
+  assert.match(toggle, /colors\.mutedForeground/);
+  assert.doesNotMatch(toggle, /Feather/);
+  assert.match(screenSource, /transactionToggleTrack:\s*\{[^}]*borderRadius:\s*16/);
 });
 
 test('primary action submits for review and promotion cards are removed', () => {

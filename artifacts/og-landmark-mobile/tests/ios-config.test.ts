@@ -16,7 +16,7 @@ test('iOS keeps the production bundle ID and enables iPad support', () => {
   assert.equal(appConfig.ios.bundleIdentifier, 'com.oglandmark.app');
   assert.equal(appConfig.ios.supportsTablet, true);
   assert.equal(appConfig.version, '6.1.4');
-  assert.equal(appConfig.ios.buildNumber, '71');
+  assert.equal(appConfig.ios.buildNumber, '72');
 });
 
 test('production iOS uses the supported Xcode image configured for preview', () => {

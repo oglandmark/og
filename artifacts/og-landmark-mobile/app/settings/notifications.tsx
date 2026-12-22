@@ -13,6 +13,8 @@ import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 const options: Array<{ key: keyof NotificationPreferences; title: string; description: string }> = [
   { key: 'properties', title: 'Property alerts', description: 'New listings and saved-search matches' },
   { key: 'projects', title: 'New projects', description: 'Residential and commercial project updates' },
+  { key: 'visits', title: 'Scheduled visits', description: 'New visit requests and booking updates' },
+  { key: 'messages', title: 'Messages', description: 'Direct messages and Admin announcements' },
   { key: 'announcements', title: 'Announcements', description: 'Important OG Landmark news and updates' },
   { key: 'promotional', title: 'Promotional', description: 'Offers, campaigns and market opportunities' },
   { key: 'account', title: 'Account & security', description: 'Listing approvals and security activity' },
@@ -28,7 +30,8 @@ export default function NotificationPreferencesScreen() {
 
   useEffect(() => {
     getNotificationPreferences().then(setPreferences).catch(() => setPreferences({
-      properties: true, projects: true, announcements: true, promotional: true, account: true, system: true, frequency: 'immediate',
+      properties: true, projects: true, announcements: true, promotional: true, account: true, system: true,
+      visits: true, messages: true, frequency: 'immediate',
     }));
   }, []);
 
@@ -61,7 +64,7 @@ export default function NotificationPreferencesScreen() {
             {options.map((option, index) => (
               <View key={option.key} style={[styles.row, index < options.length - 1 && { borderBottomColor: colors.border, borderBottomWidth: 1 }]}>
                 <NavyGradientSurface style={[styles.rowIcon, { backgroundColor: colors.action + '15' }]}>
-                  <Feather name={option.key === 'properties' ? 'home' : option.key === 'projects' ? 'layers' : option.key === 'account' ? 'shield' : option.key === 'system' ? 'settings' : 'bell'} size={16} color={colors.action} />
+                  <Feather name={option.key === 'properties' ? 'home' : option.key === 'projects' ? 'layers' : option.key === 'visits' ? 'calendar' : option.key === 'messages' ? 'message-square' : option.key === 'account' ? 'shield' : option.key === 'system' ? 'settings' : 'bell'} size={16} color={colors.action} />
                 </NavyGradientSurface>
                 <View style={styles.copy}>
                   <Text style={[styles.rowTitle, { color: colors.foreground }]}>{option.title}</Text>
@@ -69,6 +72,7 @@ export default function NotificationPreferencesScreen() {
                 </View>
                 {saving === option.key ? <ActivityIndicator size="small" color={colors.action} /> : (
                   <Switch
+                    testID={`notification-preference-${option.key}`}
                     value={Boolean(preferences[option.key])}
                     onValueChange={(value) => { void toggle(option.key, value); }}
                     trackColor={{ false: colors.border, true: colors.action + '88' }}

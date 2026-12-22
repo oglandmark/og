@@ -57,9 +57,14 @@ $registerRoutes = static function (): void {
         Route::get('/inquiries', [UserDashboardController::class, 'inquiries']);
         Route::post('/inquiries', [UserDashboardController::class, 'submitInquiry']);
         Route::get('/notifications', [UserDashboardController::class, 'notifications']);
+        Route::get('/notifications/unread-count', [UserDashboardController::class, 'unreadNotificationCount']);
         Route::patch('/notifications/{id}/read', [UserDashboardController::class, 'markNotificationRead'])->whereNumber('id');
+        Route::patch('/notifications/mark-all-read', [UserDashboardController::class, 'markAllNotificationsRead']);
+        Route::delete('/notifications/{id}', [UserDashboardController::class, 'deleteNotification'])->whereNumber('id');
         Route::get('/notification-preferences', [UserDashboardController::class, 'notificationPreferences']);
         Route::put('/notification-preferences', [UserDashboardController::class, 'updateNotificationPreferences']);
+        Route::patch('/users/{userId}/push-token', [UserDashboardController::class, 'updatePushToken'])
+            ->whereNumber('userId')->middleware('throttle:30,1');
         Route::get('/saved-searches', [UserDashboardController::class, 'savedSearches']);
         Route::post('/saved-searches', [UserDashboardController::class, 'createSavedSearch']);
         Route::delete('/saved-searches/{id}', [UserDashboardController::class, 'deleteSavedSearch']);
@@ -112,6 +117,7 @@ $registerRoutes = static function (): void {
             Route::post('/admin/mobile-agent-preview-hidden', [AdminController::class, 'hideMobileAgentPreview']);
             Route::get('/admin/city-agents', [AdminController::class, 'cityAgents']);
             Route::get('/admin/developer-projects', [AdminController::class, 'developerProjects']);
+            Route::post('/mobile/push', [AdminController::class, 'broadcastPush'])->middleware('throttle:10,1');
             Route::get('/admin/mobile/banners', [AdminController::class, 'mobileBanners']);
             Route::get('/mobile/banners/all', [AdminController::class, 'mobileBanners']);
             Route::post('/admin/mobile/banners', [AdminController::class, 'createMobileBanner']);

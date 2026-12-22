@@ -1677,7 +1677,20 @@ final class OgLandmarkApiTest extends TestCase
         $this->withToken($token)->deleteJson('/api/saved-searches/'.$alert['id'])->assertNoContent();
 
         $this->withToken($token)->getJson('/api/notifications')->assertOk()->assertJsonCount(1);
+        $this->withToken($token)->getJson('/api/notifications/unread-count')->assertOk()
+            ->assertJsonPath('unreadCount', 1);
         $this->withToken($token)->patchJson('/api/notifications/801/read')->assertOk()->assertJsonPath('read', true);
+        $this->withToken($token)->getJson('/api/notifications/unread-count')->assertOk()
+            ->assertJsonPath('unreadCount', 0);
+        $this->withToken($token)->patchJson('/api/notifications/mark-all-read', ['category' => 'all'])
+            ->assertOk()->assertJsonPath('success', true);
+        $this->withToken($token)->deleteJson('/api/notifications/801')->assertNoContent();
+        $this->withToken($token)->getJson('/api/notifications')->assertOk()->assertJsonCount(0);
+        $savedAfterDelete = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true);
+        $this->assertNotEmpty(array_filter(
+            $savedAfterDelete['notifications'],
+            fn (array $item): bool => (int) ($item['userId'] ?? 0) === 7 && empty($item['userDeletedAt']),
+        ));
         $this->withToken($token)->getJson('/api/conversations')->assertOk()->assertJsonCount(1);
         $this->withToken($token)->getJson('/api/conversations/901/messages')->assertOk()->assertJsonCount(1);
         $this->withToken($token)->postJson('/api/conversations/901/messages', [
@@ -1686,8 +1699,9 @@ final class OgLandmarkApiTest extends TestCase
 
         $this->withToken($token)->getJson('/api/visit-history')->assertOk()->assertJsonCount(1);
         $this->withToken($token)->putJson('/api/notification-preferences', [
-            'properties' => false, 'frequency' => 'weekly',
-        ])->assertOk()->assertJsonPath('properties', false)->assertJsonPath('frequency', 'weekly');
+            'properties' => false, 'messages' => false, 'visits' => false, 'frequency' => 'weekly',
+        ])->assertOk()->assertJsonPath('properties', false)->assertJsonPath('messages', false)
+            ->assertJsonPath('visits', false)->assertJsonPath('frequency', 'weekly');
 
         $this->withToken($token)->postJson('/api/appointments', [
             'propertyId' => 101, 'date' => now()->addDays(2)->toDateString(),
@@ -1711,6 +1725,146 @@ final class OgLandmarkApiTest extends TestCase
             ->assertJsonPath('buyerId', 42)
             ->assertJsonPath('sellerId', 42)
             ->assertJsonPath('status', 'Pending');
+    }
+
+    public function test_visit_requests_direct_messages_and_admin_broadcasts_create_scoped_pushes(): void
+    {
+        Http::fake();
+        $data = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $data['properties'][0]['sellerId'] = 7;
+        $data['conversations'] = [[
+            'id' => 901,
+            'participants' => [42, 7],
+            'propertyTitle' => 'Approved house',
+            'messages' => [],
+        ]];
+        DB::table('app_data')->where('id', 1)->update(['data' => json_encode($data, JSON_THROW_ON_ERROR)]);
+
+        $adminToken = $this->adminToken();
+        $this->withToken($adminToken)->patchJson('/api/users/7/push-token', [
+            'pushToken' => 'ExpoPushToken[admin-device]',
+            'deviceId' => 'admin-test-device',
+            'platform' => 'android',
+            'appVersion' => '1.0.0',
+        ])->assertOk()->assertJsonPath('active', true);
+
+        $userToken = $this->postJson('/api/auth/login', [
+            'identifier' => 'testuser',
+            'password' => self::PASSWORD,
+        ])->assertOk()->json('token');
+
+        $this->withToken($userToken)->postJson('/api/appointments', [
+            'propertyId' => 101,
+            'date' => now()->addDays(2)->toDateString(),
+            'time' => '10:30',
+            'type' => 'Site Visit',
+        ])->assertCreated();
+
+        $this->withToken($userToken)->postJson('/api/conversations/901/messages', [
+            'text' => 'Can I confirm the viewing time?',
+        ])->assertCreated()->assertJsonPath('senderId', 42);
+
+        $this->withToken($adminToken)->postJson('/api/mobile/push', [
+            'title' => 'Office update',
+            'body' => 'The support team has shared an update.',
+        ])->assertOk()->assertJsonPath('success', true);
+
+        Http::assertSentCount(3);
+        Http::assertSent(fn ($request): bool =>
+            $request->url() === 'https://exp.host/--/api/v2/push/send'
+            && ($request->data()['data']['category'] ?? null) === 'visits'
+        );
+        Http::assertSent(fn ($request): bool =>
+            $request->url() === 'https://exp.host/--/api/v2/push/send'
+            && ($request->data()['data']['category'] ?? null) === 'messages'
+        );
+
+        $saved = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $adminNotifications = array_values(array_filter(
+            $saved['notifications'] ?? [],
+            fn (array $item): bool => (int) ($item['userId'] ?? 0) === 7,
+        ));
+        $this->assertContains('VISIT_REQUESTED', array_column($adminNotifications, 'type'));
+        $this->assertContains('NEW_MESSAGE', array_column($adminNotifications, 'type'));
+        $this->assertContains('ADMIN_MESSAGE', array_column($adminNotifications, 'type'));
+    }
+
+    public function test_push_registration_is_scoped_and_logout_deactivates_only_its_device(): void
+    {
+        $userToken = $this->postJson('/api/auth/login', [
+            'identifier' => 'testuser',
+            'password' => self::PASSWORD,
+        ])->assertOk()->json('token');
+
+        $this->withToken($userToken)->patchJson('/api/users/42/push-token', [
+            'pushToken' => 'ExpoPushToken[account-device]',
+            'deviceId' => 'account-device-id',
+            'platform' => 'ios',
+        ])->assertOk()->assertJsonPath('active', true);
+
+        $this->withToken($userToken)->patchJson('/api/users/7/push-token', [
+            'pushToken' => 'ExpoPushToken[other-account-device]',
+            'deviceId' => 'other-device-id',
+            'platform' => 'ios',
+        ])->assertForbidden();
+
+        $this->withToken($userToken)->patchJson('/api/users/42/push-token', [
+            'enabled' => false,
+            'deviceId' => 'account-device-id',
+        ])->assertOk()->assertJsonPath('active', false);
+
+        $saved = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $device = collect($saved['pushDevices'] ?? [])->firstWhere('deviceId', 'account-device-id');
+        $this->assertFalse($device['isActive']);
+        $this->assertArrayNotHasKey('pushToken', $saved['users'][0]);
+    }
+
+    public function test_property_approval_notifies_the_owner_and_matching_listing_audience(): void
+    {
+        Http::fake();
+        $data = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $data['properties'][] = [
+            'id' => 103,
+            'title' => 'New Okara home',
+            'city' => 'Okara',
+            'type' => 'House',
+            'sellerId' => 42,
+            'approvalStatus' => 'Pending',
+            'listingStatus' => 'Pending',
+            'images' => [],
+        ];
+        DB::table('app_data')->where('id', 1)->update(['data' => json_encode($data, JSON_THROW_ON_ERROR)]);
+
+        $userToken = $this->postJson('/api/auth/login', [
+            'identifier' => 'testuser',
+            'password' => self::PASSWORD,
+        ])->assertOk()->json('token');
+        $this->withToken($userToken)->patchJson('/api/users/42/push-token', [
+            'pushToken' => 'ExpoPushToken[seller-device]',
+            'deviceId' => 'seller-test-device',
+            'platform' => 'ios',
+            'appVersion' => '1.0.0',
+        ])->assertOk()->assertJsonPath('active', true);
+
+        $this->withToken($this->adminToken())->patchJson('/api/properties/103/approve')
+            ->assertOk()->assertJsonPath('property.approvalStatus', 'Active');
+
+        Http::assertSentCount(1);
+        Http::assertSent(fn ($request): bool =>
+            $request->url() === 'https://exp.host/--/api/v2/push/send'
+            && ($request->data()['data']['type'] ?? null) === 'PROPERTY_APPROVED'
+            && ($request->data()['data']['propertyId'] ?? null) === 103
+        );
+
+        $saved = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $types = array_column($saved['notifications'] ?? [], 'type');
+        $this->assertContains('PROPERTY_APPROVED', $types);
+        $this->assertContains('NEW_PROPERTY', $types);
+        $listingNotifications = array_values(array_filter(
+            $saved['notifications'] ?? [],
+            fn (array $item): bool => ($item['type'] ?? null) === 'NEW_PROPERTY',
+        ));
+        $this->assertSame(7, (int) ($listingNotifications[0]['userId'] ?? 0));
     }
 
     private function adminToken(): string

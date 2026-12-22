@@ -14,6 +14,8 @@ tags:
     description: Public authentication operations
   - name: admin
     description: Administrator operations
+  - name: notifications
+    description: User-scoped mobile notification settings and history
 paths:
   /auth/forgot-password:
     post:
@@ -350,6 +352,202 @@ paths:
           description: Administrator authentication required
         "422":
           description: Invalid role
+  /notifications:
+    get:
+      operationId: listNotifications
+      tags: [notifications]
+      summary: List the signed-in user's notifications
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        "200":
+          description: Notifications belonging to the signed-in account
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NotificationRecord"
+        "401":
+          description: Authentication required
+  /notifications/unread-count:
+    get:
+      operationId: getNotificationUnreadCount
+      tags: [notifications]
+      summary: Count unread notifications for the signed-in user
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Current unread notification count
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationUnreadCount"
+  /notifications/{id}/read:
+    patch:
+      operationId: markNotificationRead
+      tags: [notifications]
+      summary: Mark one notification as read
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Updated notification
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationRecord"
+        "404":
+          description: Notification not found for this account
+  /notifications/mark-all-read:
+    patch:
+      operationId: markAllNotificationsRead
+      tags: [notifications]
+      summary: Mark all or one category of notifications as read
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MarkAllNotificationsReadRequest"
+      responses:
+        "200":
+          description: Updated count
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MarkAllNotificationsReadResult"
+  /notifications/{id}:
+    delete:
+      operationId: deleteNotification
+      tags: [notifications]
+      summary: Hide a notification from the signed-in user's history
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Notification hidden
+        "404":
+          description: Notification not found for this account
+  /notification-preferences:
+    get:
+      operationId: getNotificationPreferences
+      tags: [notifications]
+      summary: Get notification preferences
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Current notification preferences
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationPreferences"
+    put:
+      operationId: updateNotificationPreferences
+      tags: [notifications]
+      summary: Update notification preferences
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NotificationPreferencesUpdate"
+      responses:
+        "200":
+          description: Saved notification preferences
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NotificationPreferences"
+  /users/{userId}/push-token:
+    patch:
+      operationId: updateUserPushToken
+      tags: [notifications]
+      summary: Register or deactivate a device push token
+      description: The signed-in account may manage its own device; an administrator may manage another account.
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PushTokenUpdate"
+      responses:
+        "200":
+          description: Device push registration updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PushTokenResult"
+        "403":
+          description: Account access denied
+        "422":
+          description: Invalid push token or device details
+  /mobile/push:
+    post:
+      operationId: broadcastMobilePush
+      tags: [admin]
+      summary: Send a mobile message to eligible accounts
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MobilePushBroadcastRequest"
+      responses:
+        "200":
+          description: Broadcast notification created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MobilePushBroadcastResponse"
+        "403":
+          description: Administrator authentication required
+        "422":
+          description: Invalid broadcast content
 components:
   securitySchemes:
     BearerAuth:
@@ -588,4 +786,150 @@ components:
               type: string
               format: date-time
           required: [id, agentUserId, agentName, status, submittedAt]
+    NotificationRecord:
+      type: object
+      additionalProperties: true
+      properties:
+        id:
+          oneOf:
+            - type: integer
+            - type: string
+        notificationId:
+          type: string
+        recipientUserId:
+          type: integer
+        userId:
+          type: integer
+        type:
+          type: string
+        category:
+          type: string
+          enum: [properties, projects, announcements, promotional, account, system, visits, messages]
+        title:
+          type: string
+        body:
+          type: string
+        message:
+          type: string
+        propertyId:
+          type: integer
+        projectId:
+          type: integer
+        announcementId:
+          type: integer
+        deepLink:
+          type: string
+        isRead:
+          type: boolean
+        read:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+    NotificationUnreadCount:
+      type: object
+      properties:
+        unreadCount:
+          type: integer
+      required: [unreadCount]
+    MarkAllNotificationsReadRequest:
+      type: object
+      properties:
+        category:
+          type: string
+          default: all
+    MarkAllNotificationsReadResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        updated:
+          type: integer
+      required: [success, updated]
+    NotificationPreferences:
+      type: object
+      properties:
+        properties:
+          type: boolean
+        projects:
+          type: boolean
+        announcements:
+          type: boolean
+        promotional:
+          type: boolean
+        account:
+          type: boolean
+        system:
+          type: boolean
+        visits:
+          type: boolean
+        messages:
+          type: boolean
+        frequency:
+          type: string
+          enum: [immediate, daily, weekly]
+        cities:
+          type: array
+          items:
+            type: string
+        propertyTypes:
+          type: array
+          items:
+            type: string
+    NotificationPreferencesUpdate:
+      allOf:
+        - $ref: "#/components/schemas/NotificationPreferences"
+    PushTokenUpdate:
+      type: object
+      properties:
+        pushToken:
+          type: string
+          maxLength: 512
+        enabled:
+          type: boolean
+        deviceId:
+          type: string
+          maxLength: 160
+        platform:
+          type: string
+          enum: [ios, android]
+        appVersion:
+          type: string
+          maxLength: 40
+      required: [deviceId]
+    PushTokenResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        active:
+          type: boolean
+        device:
+          type: object
+          additionalProperties: true
+      required: [success, active]
+    MobilePushBroadcastRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          maxLength: 120
+        body:
+          type: string
+          maxLength: 2000
+        data:
+          type: object
+          additionalProperties: true
+      required: [title, body]
+    MobilePushBroadcastResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        sent:
+          type: integer
+        sentAt:
+          type: string
+          format: date-time
+      required: [success, sent, sentAt]
 

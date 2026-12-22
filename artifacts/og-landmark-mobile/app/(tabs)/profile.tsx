@@ -799,7 +799,7 @@ function NotificationSettingsPanel({
         <View style={{ flex: 1 }}>
           <Text style={[notificationPanel.title, { color: colors.foreground }]}>Notification access</Text>
           <Text style={[notificationPanel.description, { color: colors.mutedForeground }]}>
-            Get property approvals and OG Landmark announcements.
+            Get listing updates, visit requests, messages and OG Landmark announcements.
           </Text>
         </View>
         <NavyGradientSurface style={[notificationPanel.statusPill, { backgroundColor: permission?.granted ? colors.action + '18' : colors.muted }]}>
@@ -810,13 +810,14 @@ function NotificationSettingsPanel({
       </View>
 
       {message ? (
-        <Text style={[notificationPanel.message, { color: message.startsWith('Notifications enabled') ? colors.action : colors.destructive }]}>
+        <Text testID="profile-notification-status" style={[notificationPanel.message, { color: message.startsWith('Notifications enabled') ? colors.action : colors.destructive }]}>
           {message}
         </Text>
       ) : null}
 
       {!isUnsupported && permission?.status !== 'granted' ? (
         <NavyGradientPressable
+          testID="profile-enable-notifications"
           onPress={onAction}
           disabled={busy}
           style={({ pressed }) => [
@@ -830,7 +831,7 @@ function NotificationSettingsPanel({
           </Text>
         </NavyGradientPressable>
       ) : null}
-      <Pressable onPress={onManage} style={[notificationPanel.manageAction, glassControlStyle(colors, 'secondary')]}>
+      <Pressable testID="profile-manage-notification-preferences" onPress={onManage} style={[notificationPanel.manageAction, glassControlStyle(colors, 'secondary')]}>
         <Feather name="sliders" size={13} color={colors.action} />
         <Text style={[notificationPanel.manageText, { color: colors.action }]}>Manage alert preferences</Text>
       </Pressable>
@@ -1294,7 +1295,6 @@ export default function ProfileScreen() {
   const [profileContent, setProfileContent] = useState<any>(null);
   const [profileInfo, setProfileInfo] = useState<ProfileInfo | null>(null);
   const [notificationPermission, setNotificationPermission] = useState<NotificationPermissionState | null>(null);
-  const [notificationSettingsOpen, setNotificationSettingsOpen] = useState(false);
   const [notificationBusy, setNotificationBusy] = useState(false);
   const [notificationMessage, setNotificationMessage] = useState<string | null>(null);
   useEffect(() => {
@@ -1488,7 +1488,7 @@ export default function ProfileScreen() {
   const notificationSummary = notificationPermission === null
     ? 'Checking notification access…'
     : notificationPermission.status === 'granted'
-      ? 'Enabled for approvals and announcements'
+      ? 'Enabled for listings, visits, messages and announcements'
       : notificationPermission.status === 'unsupported'
         ? 'Unavailable in this build'
         : notificationPermission.status === 'denied' && !notificationPermission.canAskAgain
@@ -1516,7 +1516,7 @@ export default function ProfileScreen() {
     try {
       const result = await registerPushTokenForUser(String(user.id));
       if (result.status === 'registered') {
-        setNotificationMessage('Notifications enabled for approvals and announcements.');
+        setNotificationMessage('Notifications enabled for listings, visits, messages and announcements.');
       } else if (result.status === 'denied') {
         setNotificationMessage(
           result.canAskAgain
@@ -1683,6 +1683,16 @@ export default function ProfileScreen() {
 
       {/* ── Profile completion ─────────────────────────────────────────── */}
       <ProfileCompletionCard user={user} photoUri={photoUri} colors={colors} router={router} />
+      <AnimatedReveal delay={80}>
+        <NotificationSettingsPanel
+          colors={colors}
+          permission={notificationPermission}
+          busy={notificationBusy}
+          message={notificationMessage}
+          onAction={() => { void handleNotificationAction(); }}
+          onManage={() => router.push('/settings/notifications' as any)}
+        />
+      </AnimatedReveal>
 
       {/* ── BUYER ──────────────────────────────────────────────────────── */}
       {(role === 'user' || role === 'buyer') && (

@@ -479,11 +479,23 @@ export async function deleteMyAccount(userId: string): Promise<void> {
 export async function updatePushToken(
   userId: number,
   pushToken: string,
-  device?: { deviceId?: string; platform?: string; appVersion?: string },
+  device?: { deviceId?: string; platform?: 'ios' | 'android'; appVersion?: string },
 ): Promise<void> {
   await apiFetch(`/api/users/${userId}/push-token`, {
     method: 'PATCH',
-    body: JSON.stringify({ pushToken, ...device }),
+    body: JSON.stringify({
+      pushToken,
+      deviceId: device?.deviceId ?? 'unknown-device',
+      platform: device?.platform,
+      appVersion: device?.appVersion,
+    }),
+  });
+}
+
+export async function deactivatePushToken(userId: number, deviceId: string): Promise<void> {
+  await apiFetch(`/api/users/${userId}/push-token`, {
+    method: 'PATCH',
+    body: JSON.stringify({ enabled: false, deviceId }),
   });
 }
 

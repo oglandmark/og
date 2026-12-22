@@ -388,3 +388,201 @@ export const UpdateAdminManagedUserRoleResponse = zod.object({
 })
 
 
+/**
+ * @summary List the signed-in user's notifications
+ */
+
+export const listNotificationsQueryLimitMax = 100;
+
+
+
+export const ListNotificationsQueryParams = zod.object({
+  "category": zod.coerce.string().optional(),
+  "page": zod.coerce.number().int().min(1).optional(),
+  "limit": zod.coerce.number().int().min(1).max(listNotificationsQueryLimitMax).optional()
+})
+
+export const ListNotificationsResponseItem = zod.object({
+  "id": zod.union([zod.int(),zod.string()]).optional(),
+  "notificationId": zod.string().optional(),
+  "recipientUserId": zod.int().optional(),
+  "userId": zod.int().optional(),
+  "type": zod.string().optional(),
+  "category": zod.enum(['properties', 'projects', 'announcements', 'promotional', 'account', 'system', 'visits', 'messages']).optional(),
+  "title": zod.string().optional(),
+  "body": zod.string().optional(),
+  "message": zod.string().optional(),
+  "propertyId": zod.int().optional(),
+  "projectId": zod.int().optional(),
+  "announcementId": zod.int().optional(),
+  "deepLink": zod.string().optional(),
+  "isRead": zod.boolean().optional(),
+  "read": zod.boolean().optional(),
+  "createdAt": zod.coerce.date().optional()
+})
+export const ListNotificationsResponse = zod.array(ListNotificationsResponseItem)
+
+
+/**
+ * @summary Count unread notifications for the signed-in user
+ */
+export const GetNotificationUnreadCountResponse = zod.object({
+  "unreadCount": zod.int()
+})
+
+
+/**
+ * @summary Mark one notification as read
+ */
+export const MarkNotificationReadParams = zod.object({
+  "id": zod.coerce.number().int()
+})
+
+export const MarkNotificationReadResponse = zod.object({
+  "id": zod.union([zod.int(),zod.string()]).optional(),
+  "notificationId": zod.string().optional(),
+  "recipientUserId": zod.int().optional(),
+  "userId": zod.int().optional(),
+  "type": zod.string().optional(),
+  "category": zod.enum(['properties', 'projects', 'announcements', 'promotional', 'account', 'system', 'visits', 'messages']).optional(),
+  "title": zod.string().optional(),
+  "body": zod.string().optional(),
+  "message": zod.string().optional(),
+  "propertyId": zod.int().optional(),
+  "projectId": zod.int().optional(),
+  "announcementId": zod.int().optional(),
+  "deepLink": zod.string().optional(),
+  "isRead": zod.boolean().optional(),
+  "read": zod.boolean().optional(),
+  "createdAt": zod.coerce.date().optional()
+})
+
+
+/**
+ * @summary Mark all or one category of notifications as read
+ */
+export const markAllNotificationsReadBodyCategoryDefault = `all`;
+
+export const MarkAllNotificationsReadBody = zod.object({
+  "category": zod.string().default(markAllNotificationsReadBodyCategoryDefault)
+})
+
+export const MarkAllNotificationsReadResponse = zod.object({
+  "success": zod.boolean(),
+  "updated": zod.int()
+})
+
+
+/**
+ * @summary Hide a notification from the signed-in user's history
+ */
+export const DeleteNotificationParams = zod.object({
+  "id": zod.coerce.number().int()
+})
+
+export const DeleteNotificationResponse = zod.void()
+
+
+/**
+ * @summary Get notification preferences
+ */
+export const GetNotificationPreferencesResponse = zod.object({
+  "properties": zod.boolean().optional(),
+  "projects": zod.boolean().optional(),
+  "announcements": zod.boolean().optional(),
+  "promotional": zod.boolean().optional(),
+  "account": zod.boolean().optional(),
+  "system": zod.boolean().optional(),
+  "visits": zod.boolean().optional(),
+  "messages": zod.boolean().optional(),
+  "frequency": zod.enum(['immediate', 'daily', 'weekly']).optional(),
+  "cities": zod.array(zod.string()).optional(),
+  "propertyTypes": zod.array(zod.string()).optional()
+})
+
+
+/**
+ * @summary Update notification preferences
+ */
+export const UpdateNotificationPreferencesBody = zod.object({
+  "properties": zod.boolean().optional(),
+  "projects": zod.boolean().optional(),
+  "announcements": zod.boolean().optional(),
+  "promotional": zod.boolean().optional(),
+  "account": zod.boolean().optional(),
+  "system": zod.boolean().optional(),
+  "visits": zod.boolean().optional(),
+  "messages": zod.boolean().optional(),
+  "frequency": zod.enum(['immediate', 'daily', 'weekly']).optional(),
+  "cities": zod.array(zod.string()).optional(),
+  "propertyTypes": zod.array(zod.string()).optional()
+})
+
+export const UpdateNotificationPreferencesResponse = zod.object({
+  "properties": zod.boolean().optional(),
+  "projects": zod.boolean().optional(),
+  "announcements": zod.boolean().optional(),
+  "promotional": zod.boolean().optional(),
+  "account": zod.boolean().optional(),
+  "system": zod.boolean().optional(),
+  "visits": zod.boolean().optional(),
+  "messages": zod.boolean().optional(),
+  "frequency": zod.enum(['immediate', 'daily', 'weekly']).optional(),
+  "cities": zod.array(zod.string()).optional(),
+  "propertyTypes": zod.array(zod.string()).optional()
+})
+
+
+/**
+ * The signed-in account may manage its own device; an administrator may manage another account.
+ * @summary Register or deactivate a device push token
+ */
+export const UpdateUserPushTokenParams = zod.object({
+  "userId": zod.coerce.number().int()
+})
+
+export const updateUserPushTokenBodyPushTokenMax = 512;
+
+export const updateUserPushTokenBodyDeviceIdMax = 160;
+
+export const updateUserPushTokenBodyAppVersionMax = 40;
+
+
+
+export const UpdateUserPushTokenBody = zod.object({
+  "pushToken": zod.string().max(updateUserPushTokenBodyPushTokenMax).optional(),
+  "enabled": zod.boolean().optional(),
+  "deviceId": zod.string().max(updateUserPushTokenBodyDeviceIdMax),
+  "platform": zod.enum(['ios', 'android']).optional(),
+  "appVersion": zod.string().max(updateUserPushTokenBodyAppVersionMax).optional()
+})
+
+export const UpdateUserPushTokenResponse = zod.object({
+  "success": zod.boolean(),
+  "active": zod.boolean(),
+  "device": zod.record(zod.string(), zod.unknown()).optional()
+})
+
+
+/**
+ * @summary Send a mobile message to eligible accounts
+ */
+export const broadcastMobilePushBodyTitleMax = 120;
+
+export const broadcastMobilePushBodyBodyMax = 2000;
+
+
+
+export const BroadcastMobilePushBody = zod.object({
+  "title": zod.string().max(broadcastMobilePushBodyTitleMax),
+  "body": zod.string().max(broadcastMobilePushBodyBodyMax),
+  "data": zod.record(zod.string(), zod.unknown()).optional()
+})
+
+export const BroadcastMobilePushResponse = zod.object({
+  "success": zod.boolean(),
+  "sent": zod.int(),
+  "sentAt": zod.coerce.date()
+})
+
+

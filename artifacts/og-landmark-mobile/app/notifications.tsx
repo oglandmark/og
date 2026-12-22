@@ -25,6 +25,8 @@ const filters: Array<{ key: NotificationCategory | 'all'; label: string }> = [
   { key: 'all', label: 'All' },
   { key: 'properties', label: 'Properties' },
   { key: 'projects', label: 'Projects' },
+  { key: 'visits', label: 'Visits' },
+  { key: 'messages', label: 'Messages' },
   { key: 'announcements', label: 'Announcements' },
   { key: 'account', label: 'Account' },
   { key: 'system', label: 'System' },
@@ -44,6 +46,8 @@ function relativeTime(value: string) {
 function notificationIcon(item: AppNotification): keyof typeof Feather.glyphMap {
   if (item.category === 'properties') return 'home';
   if (item.category === 'projects') return 'layers';
+  if (item.category === 'visits') return 'calendar';
+  if (item.category === 'messages') return 'message-square';
   if (item.category === 'announcements' || item.category === 'promotional') return 'speaker';
   if (item.category === 'account') return 'shield';
   return 'bell';

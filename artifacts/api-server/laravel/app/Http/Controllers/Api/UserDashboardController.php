@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Services\LegacyDataStore;
+use App\Services\NotificationDeliveryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -125,7 +126,11 @@ final class UserDashboardController extends Controller
         return response()->json($items);
     }
 
-    public function requestAppointment(Request $request, LegacyDataStore $store): JsonResponse
+    public function requestAppointment(
+        Request $request,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         $values = $request->validate([
             'propertyId' => ['required', 'integer', 'min:1'],
@@ -134,7 +139,7 @@ final class UserDashboardController extends Controller
             'type' => ['nullable', 'string', 'max:40'],
         ]);
         $user = $this->user($request);
-        $item = $store->mutate(function (array &$data) use ($values, $user): ?array {
+        $result = $store->mutate(function (array &$data) use ($values, $user, $notifications): ?array {
             $property = collect($data['properties'] ?? [])->first(fn (array $row): bool =>
                 (int) ($row['id'] ?? 0) === (int) $values['propertyId']
                 && ($row['approvalStatus'] ?? '') === 'Active'
@@ -151,10 +156,27 @@ final class UserDashboardController extends Controller
                 'agentId' => $property['agentId'] ?? null, 'createdAt' => now()->toIso8601String(),
             ];
             $data['appointments'][] = $appointment;
-            return $appointment;
+            $recipients = array_values(array_unique(array_filter(
+                [(int) ($property['sellerId'] ?? 0), (int) ($property['agentId'] ?? 0)],
+                fn (int $id): bool => $id > 0 && $id !== (int) ($user['id'] ?? 0),
+            )));
+            $delivery = $notifications->createForRecipients($data, $recipients, [
+                'type' => 'VISIT_REQUESTED',
+                'category' => 'visits',
+                'title' => 'New property visit request',
+                'body' => 'A buyer requested a visit for '.$appointment['propertyTitle'].' on '.$appointment['date'].' at '.$appointment['time'].'.',
+                'entityType' => 'property',
+                'entityId' => $appointment['propertyId'],
+                'propertyId' => $appointment['propertyId'],
+                'deepLink' => '/property/'.$appointment['propertyId'],
+                'alwaysImmediate' => true,
+                'eventKey' => 'appointment:'.$appointment['id'].':requested',
+            ]);
+            return ['appointment' => $appointment, 'deliveries' => $delivery['deliveries']];
         });
-        abort_unless($item, 404, 'This property is no longer available.');
-        return response()->json($item, 201);
+        abort_unless($result, 404, 'This property is no longer available.');
+        $notifications->deliver($result['deliveries'] ?? []);
+        return response()->json($result['appointment'], 201);
     }
 
     public function cancelAppointment(Request $request, string $id, LegacyDataStore $store): JsonResponse
@@ -244,9 +266,26 @@ final class UserDashboardController extends Controller
     public function notifications(Request $request, LegacyDataStore $store): JsonResponse
     {
         $userId = $this->userId($request);
-        return response()->json(array_values(array_filter($store->read()['notifications'] ?? [], fn (array $item): bool =>
-            (string) ($item['userId'] ?? $item['recipientId'] ?? '') === $userId
-        )));
+        $items = array_values(array_filter($store->read()['notifications'] ?? [], fn (array $item): bool =>
+            (string) ($item['userId'] ?? $item['recipientUserId'] ?? $item['recipientId'] ?? '') === $userId
+            && empty($item['userDeletedAt'])
+        ));
+        usort($items, fn (array $a, array $b): int => strcmp(
+            (string) ($b['createdAt'] ?? $b['timestamp'] ?? ''),
+            (string) ($a['createdAt'] ?? $a['timestamp'] ?? '')
+        ));
+        return response()->json($items);
+    }
+
+    public function unreadNotificationCount(Request $request, LegacyDataStore $store): JsonResponse
+    {
+        $userId = $this->userId($request);
+        $count = count(array_filter($store->read()['notifications'] ?? [], fn (array $item): bool =>
+            (string) ($item['userId'] ?? $item['recipientUserId'] ?? $item['recipientId'] ?? '') === $userId
+            && empty($item['userDeletedAt'])
+            && ! ($item['isRead'] ?? $item['read'] ?? false)
+        ));
+        return response()->json(['unreadCount' => $count]);
     }
 
     public function markNotificationRead(Request $request, string $id, LegacyDataStore $store): JsonResponse
@@ -255,7 +294,7 @@ final class UserDashboardController extends Controller
         $item = $store->mutate(function (array &$data) use ($id, $userId): ?array {
             foreach ($data['notifications'] ?? [] as $index => $notification) {
                 if ((string) ($notification['id'] ?? '') !== $id) continue;
-                if ((string) ($notification['userId'] ?? $notification['recipientId'] ?? '') !== $userId) return null;
+                if ((string) ($notification['userId'] ?? $notification['recipientUserId'] ?? $notification['recipientId'] ?? '') !== $userId) return null;
                 $notification['read'] = true;
                 $notification['isRead'] = true;
                 $notification['readAt'] = now()->toIso8601String();
@@ -268,13 +307,51 @@ final class UserDashboardController extends Controller
         return response()->json($item);
     }
 
+    public function markAllNotificationsRead(Request $request, LegacyDataStore $store): JsonResponse
+    {
+        $values = $request->validate(['category' => ['nullable', 'string', 'max:32']]);
+        $userId = $this->userId($request);
+        $updated = $store->mutate(function (array &$data) use ($userId, $values): int {
+            $count = 0;
+            foreach ($data['notifications'] ?? [] as $index => $item) {
+                $recipient = (string) ($item['userId'] ?? $item['recipientUserId'] ?? $item['recipientId'] ?? '');
+                if ($recipient !== $userId || ! empty($item['userDeletedAt'])) continue;
+                if (($values['category'] ?? 'all') !== 'all' && ($item['category'] ?? 'system') !== $values['category']) continue;
+                $data['notifications'][$index]['isRead'] = true;
+                $data['notifications'][$index]['read'] = true;
+                $data['notifications'][$index]['readAt'] = now()->toIso8601String();
+                $count++;
+            }
+            return $count;
+        });
+        return response()->json(['success' => true, 'updated' => $updated]);
+    }
+
+    public function deleteNotification(Request $request, string $id, LegacyDataStore $store): JsonResponse
+    {
+        $userId = $this->userId($request);
+        $deleted = $store->mutate(function (array &$data) use ($id, $userId): bool {
+            foreach ($data['notifications'] ?? [] as $index => $item) {
+                if ((string) ($item['id'] ?? $item['notificationId'] ?? '') !== $id) continue;
+                $recipient = (string) ($item['userId'] ?? $item['recipientUserId'] ?? $item['recipientId'] ?? '');
+                if ($recipient !== $userId) return false;
+                $data['notifications'][$index]['userDeletedAt'] = now()->toIso8601String();
+                return true;
+            }
+            return false;
+        });
+        abort_unless($deleted, 404, 'Notification not found.');
+        return response()->json(null, 204);
+    }
+
     public function notificationPreferences(Request $request, LegacyDataStore $store): JsonResponse
     {
         $data = $store->read();
         $preferences = $data['notificationPreferences'][$this->userId($request)] ?? [];
         return response()->json(array_merge([
             'properties' => true, 'projects' => true, 'announcements' => true,
-            'promotional' => true, 'account' => true, 'system' => true, 'frequency' => 'immediate',
+            'promotional' => true, 'account' => true, 'system' => true,
+            'visits' => true, 'messages' => true, 'frequency' => 'immediate',
         ], is_array($preferences) ? $preferences : []));
     }
 
@@ -284,6 +361,7 @@ final class UserDashboardController extends Controller
             'properties' => ['sometimes', 'boolean'], 'projects' => ['sometimes', 'boolean'],
             'announcements' => ['sometimes', 'boolean'], 'promotional' => ['sometimes', 'boolean'],
             'account' => ['sometimes', 'boolean'], 'system' => ['sometimes', 'boolean'],
+            'visits' => ['sometimes', 'boolean'], 'messages' => ['sometimes', 'boolean'],
             'propertyAlerts' => ['sometimes', 'boolean'], 'newProjects' => ['sometimes', 'boolean'],
             'frequency' => ['sometimes', 'in:immediate,daily,weekly'],
             'cities' => ['sometimes', 'array', 'max:30'], 'cities.*' => ['string', 'max:100'],
@@ -380,11 +458,16 @@ final class UserDashboardController extends Controller
         return response()->json($messages);
     }
 
-    public function sendMessage(Request $request, string $id, LegacyDataStore $store): JsonResponse
+    public function sendMessage(
+        Request $request,
+        string $id,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         $values = $request->validate(['text' => ['required', 'string', 'max:2000']]);
         $user = $this->user($request);
-        $result = $store->mutate(function (array &$data) use ($id, $values, $user): array {
+        $result = $store->mutate(function (array &$data) use ($id, $values, $user, $notifications): array {
             foreach ($data['conversations'] ?? [] as $index => $conversation) {
                 if ((string) ($conversation['id'] ?? '') !== $id) continue;
                 if (! $this->isParticipant($conversation, (string) $user['id'])) return ['status' => 403];
@@ -402,12 +485,127 @@ final class UserDashboardController extends Controller
                 $conversation['lastMessageAt'] = $message['createdAt'];
                 $conversation['lastUpdated'] = $message['createdAt'];
                 $data['conversations'][$index] = $conversation;
-                return ['status' => 201, 'message' => $message];
+                $recipients = array_values(array_unique(array_filter(
+                    array_map('intval', $conversation['participants'] ?? []),
+                    fn (int $participantId): bool => $participantId > 0 && $participantId !== (int) ($user['id'] ?? 0),
+                )));
+                $delivery = $notifications->createForRecipients($data, $recipients, [
+                    'type' => 'NEW_MESSAGE',
+                    'category' => 'messages',
+                    'title' => 'New message from '.($message['senderName'] ?? 'OG Landmark'),
+                    'body' => 'You have a new message about '.($conversation['propertyTitle'] ?? 'your conversation').'.',
+                    'entityType' => 'conversation',
+                    'entityId' => $conversation['id'],
+                    'deepLink' => '/(tabs)/messages',
+                    'alwaysImmediate' => true,
+                    'eventKey' => 'conversation:'.$conversation['id'].':message:'.$message['id'],
+                ]);
+                return ['status' => 201, 'message' => $message, 'deliveries' => $delivery['deliveries']];
             }
             return ['status' => 404];
         });
         if ($result['status'] !== 201) return response()->json(['error' => 'Conversation not found or access denied.'], $result['status']);
+        $notifications->deliver($result['deliveries'] ?? []);
         return response()->json($result['message'], 201);
+    }
+
+    public function updatePushToken(Request $request, string $userId, LegacyDataStore $store): JsonResponse
+    {
+        $values = $request->validate([
+            'pushToken' => ['nullable', 'string', 'max:512'],
+            'enabled' => ['sometimes', 'boolean'],
+            'deviceId' => ['required', 'string', 'max:160'],
+            'platform' => ['nullable', 'in:ios,android'],
+            'appVersion' => ['nullable', 'string', 'max:40'],
+        ]);
+        $currentUser = $this->user($request);
+        $permissions = $currentUser['permissions'] ?? [];
+        $isAdmin = ($currentUser['role'] ?? '') === 'Admin'
+            || (is_array($permissions) && (($permissions['admin'] ?? false) === true || in_array('admin', $permissions, true)));
+        abort_unless((string) ($currentUser['id'] ?? '') === $userId || $isAdmin, 403, 'Forbidden.');
+
+        $enabled = ($values['enabled'] ?? true) !== false;
+        $token = trim((string) ($values['pushToken'] ?? ''));
+        if ($enabled && preg_match('/^Expo(nent)?PushToken\[[^\]]+\]$/', $token) !== 1) {
+            return response()->json(['error' => 'A valid Expo push token is required.'], 422);
+        }
+
+        $result = $store->mutate(function (array &$data) use ($values, $userId, $token, $enabled): ?array {
+            $userIndex = null;
+            foreach ($data['users'] ?? [] as $index => $candidate) {
+                if ((string) ($candidate['id'] ?? '') === $userId) {
+                    $userIndex = $index;
+                    break;
+                }
+            }
+            if ($userIndex === null) return null;
+
+            $data['pushDevices'] = is_array($data['pushDevices'] ?? null) ? $data['pushDevices'] : [];
+            $deviceId = trim((string) $values['deviceId']);
+            $existingIndex = null;
+            foreach ($data['pushDevices'] as $index => $device) {
+                if ((string) ($device['deviceId'] ?? '') === $deviceId) {
+                    $existingIndex = $index;
+                    break;
+                }
+            }
+            if (! $enabled) {
+                $previousToken = null;
+                $belongsToUser = $existingIndex !== null
+                    && (string) ($data['pushDevices'][$existingIndex]['userId'] ?? '') === $userId;
+                if ($belongsToUser) {
+                    $previousToken = $data['pushDevices'][$existingIndex]['pushToken'] ?? null;
+                    $data['pushDevices'][$existingIndex]['isActive'] = false;
+                    $data['pushDevices'][$existingIndex]['updatedAt'] = now()->toIso8601String();
+                }
+                if ($previousToken !== null && (string) ($data['users'][$userIndex]['pushToken'] ?? '') === (string) $previousToken) {
+                    unset($data['users'][$userIndex]['pushToken']);
+                }
+                return ['success' => true, 'active' => false];
+            }
+
+            if ($existingIndex !== null) {
+                $oldDevice = $data['pushDevices'][$existingIndex];
+                $oldUserId = (string) ($oldDevice['userId'] ?? '');
+                $oldToken = (string) ($oldDevice['pushToken'] ?? '');
+                if ($oldUserId !== '' && $oldUserId !== $userId && $oldToken !== '') {
+                    foreach ($data['users'] as $oldUserIndex => $oldUser) {
+                        if ((string) ($oldUser['id'] ?? '') === $oldUserId
+                            && (string) ($oldUser['pushToken'] ?? '') === $oldToken) {
+                            unset($data['users'][$oldUserIndex]['pushToken']);
+                            break;
+                        }
+                    }
+                }
+            }
+
+            $device = [
+                'id' => $existingIndex !== null
+                    ? ($data['pushDevices'][$existingIndex]['id'] ?? $this->nextId($data))
+                    : $this->nextId($data),
+                'userId' => (int) $userId,
+                'deviceId' => $deviceId,
+                'pushToken' => $token,
+                'platform' => $values['platform'] ?? 'ios',
+                'appVersion' => $values['appVersion'] ?? '',
+                'isActive' => true,
+                'updatedAt' => now()->toIso8601String(),
+                'createdAt' => $existingIndex !== null
+                    ? ($data['pushDevices'][$existingIndex]['createdAt'] ?? now()->toIso8601String())
+                    : now()->toIso8601String(),
+            ];
+            if ($existingIndex !== null) $data['pushDevices'][$existingIndex] = $device;
+            else $data['pushDevices'][] = $device;
+            $data['users'][$userIndex]['pushToken'] = $token;
+
+            return ['success' => true, 'active' => true, 'device' => [
+                'deviceId' => $deviceId,
+                'platform' => $device['platform'],
+                'appVersion' => $device['appVersion'],
+            ]];
+        });
+        abort_unless($result, 404, 'Account not found.');
+        return response()->json($result);
     }
 
     private function isParticipant(array $conversation, string $userId): bool

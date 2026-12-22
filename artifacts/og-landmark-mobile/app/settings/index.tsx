@@ -58,7 +58,7 @@ export default function SettingsHomeScreen() {
     setBusy(true);
     try {
       const result = await registerPushTokenForUser(String(user.id));
-      setNotice(result.status === 'registered' ? 'Notifications enabled for approvals and announcements.'
+      setNotice(result.status === 'registered' ? 'Notifications enabled for listings, visits, messages and announcements.'
         : result.status === 'denied' ? 'Notifications remain off. You can try again here.'
           : result.status === 'unsupported' ? 'Push notifications are unavailable in this build.'
             : 'Could not register notifications for this account.');
@@ -158,7 +158,7 @@ export default function SettingsHomeScreen() {
               <NavyGradientSurface style={[styles.notificationPanel, { backgroundColor: colors.selectionBackground, borderColor: colors.border }]}>
                 <View style={{ flex: 1 }}>
                   <Text style={[styles.rowTitle, { color: colors.foreground }]}>Notification access</Text>
-                  <Text style={[styles.detail, { color: colors.mutedForeground }]}>{permissionLabel}. Get property approvals and OG Landmark announcements.</Text>
+                  <Text style={[styles.detail, { color: colors.mutedForeground }]}>{permissionLabel}. Get listing updates, visit requests, messages and OG Landmark announcements.</Text>
                 </View>
                 {notice ? <Text style={[styles.notice, { color: colors.action }]}>{notice}</Text> : null}
                 {permission?.status !== 'granted' ? (

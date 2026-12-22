@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Services\LegacyDataStore;
+use App\Services\NotificationDeliveryService;
 use App\Services\PreviewPropertyMirror;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -845,7 +846,13 @@ final class AdminController extends Controller
         }
     }
 
-    public function moderateProperty(string $id, string $action, Request $request, LegacyDataStore $store): JsonResponse
+    public function moderateProperty(
+        string $id,
+        string $action,
+        Request $request,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         $reasonRule = in_array($action, ['reject', 'request-changes'], true) ? 'required' : 'nullable';
         $validated = $request->validate(['reason' => [$reasonRule, 'string', 'max:2000']]);
@@ -853,7 +860,7 @@ final class AdminController extends Controller
             return response()->json(['error' => 'Unsupported moderation action.'], 404);
         }
         $admin = $request->attributes->get('legacyUser');
-        $result = $store->mutate(function (array &$data) use ($id, $action, $validated, $admin): ?array {
+        $result = $store->mutate(function (array &$data) use ($id, $action, $validated, $admin, $notifications): ?array {
             foreach ($data['properties'] ?? [] as $index => $property) {
                 if ((string) ($property['id'] ?? '') !== $id) continue;
                 $previous = $property['approvalStatus'] ?? 'Pending';
@@ -879,12 +886,122 @@ final class AdminController extends Controller
                     'action' => 'property_'.$action, 'entityId' => $property['id'],
                     'actorId' => $admin['id'], 'createdAt' => now()->toISOString(),
                 ];
-                return $property;
+                $owners = array_values(array_unique(array_filter([
+                    (int) ($property['sellerId'] ?? 0),
+                    (int) ($property['agentId'] ?? 0),
+                ], fn (int $ownerId): bool => $ownerId > 0)));
+                $reviewSequence = count($property['reviewHistory']);
+                $statusType = match ($action) {
+                    'approve' => 'PROPERTY_APPROVED',
+                    'reject' => 'PROPERTY_REJECTED',
+                    default => 'PROPERTY_CHANGES_REQUESTED',
+                };
+                $ownerNotification = $notifications->createForRecipients($data, $owners, [
+                    'type' => $statusType,
+                    'category' => 'account',
+                    'mandatory' => true,
+                    'title' => match ($action) {
+                        'approve' => 'Property approved',
+                        'reject' => 'Property not approved',
+                        default => 'Changes requested for your property',
+                    },
+                    'body' => match ($action) {
+                        'approve' => 'Your property "'.($property['title'] ?? 'listing').'" is now live.',
+                        'reject' => 'Your property "'.($property['title'] ?? 'listing').'" was not approved. '.(string) ($validated['reason'] ?? ''),
+                        default => 'Please update "'.($property['title'] ?? 'listing').'". '.(string) ($validated['reason'] ?? ''),
+                    },
+                    'entityType' => 'property',
+                    'entityId' => $property['id'],
+                    'propertyId' => $property['id'],
+                    'deepLink' => '/property/'.$property['id'],
+                    'eventKey' => 'property:'.$property['id'].':review:'.$reviewSequence.':'.$action,
+                ]);
+                $deliveries = $ownerNotification['deliveries'];
+
+                if ($action === 'approve') {
+                    $city = mb_strtolower(trim((string) ($property['city'] ?? $property['location']['city'] ?? '')));
+                    $propertyType = mb_strtolower(trim((string) ($property['type'] ?? '')));
+                    $audience = array_values(array_filter($data['users'] ?? [], function (array $candidate) use ($data, $city, $propertyType, $owners): bool {
+                        if (in_array((int) ($candidate['id'] ?? 0), $owners, true)) return false;
+                        if (in_array((string) ($candidate['status'] ?? 'Active'), ['Inactive', 'Suspended'], true)) return false;
+                        if (! in_array(mb_strtolower((string) ($candidate['role'] ?? '')), ['user', 'buyer', 'agent', 'admin'], true)) return false;
+                        $preferences = $data['notificationPreferences'][(string) ($candidate['id'] ?? '')] ?? [];
+                        if (($preferences['properties'] ?? true) === false) return false;
+                        $cities = $preferences['cities'] ?? [];
+                        if ($city !== '' && is_array($cities) && $cities !== []
+                            && ! in_array($city, array_map(fn ($item) => mb_strtolower((string) $item), $cities), true)) return false;
+                        $types = $preferences['propertyTypes'] ?? [];
+                        if ($propertyType !== '' && is_array($types) && $types !== []
+                            && ! in_array($propertyType, array_map(fn ($item) => mb_strtolower((string) $item), $types), true)) return false;
+                        return true;
+                    }));
+                    $newListing = $notifications->createForRecipients($data, array_map(
+                        fn (array $candidate): int => (int) ($candidate['id'] ?? 0),
+                        $audience,
+                    ), [
+                        'type' => 'NEW_PROPERTY',
+                        'category' => 'properties',
+                        'title' => 'New property in '.($property['city'] ?? 'your area'),
+                        'body' => ($property['title'] ?? 'A new property').' is now available.',
+                        'entityType' => 'property',
+                        'entityId' => $property['id'],
+                        'propertyId' => $property['id'],
+                        'imageUrl' => $property['images'][0] ?? null,
+                        'deepLink' => '/property/'.$property['id'],
+                        'eventKey' => 'property:'.$property['id'].':published:'.$reviewSequence,
+                    ]);
+                    $deliveries = [...$deliveries, ...$newListing['deliveries']];
+                }
+
+                return ['property' => $property, 'deliveries' => $deliveries];
             }
             return null;
         });
         if (! $result) return response()->json(['error' => 'Property not found.'], 404);
-        return response()->json(['success' => true, 'property' => $result]);
+        $notifications->deliver($result['deliveries'] ?? []);
+        return response()->json(['success' => true, 'property' => $result['property']]);
+    }
+
+    public function broadcastPush(
+        Request $request,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse {
+        $values = $request->validate([
+            'title' => ['required', 'string', 'max:120'],
+            'body' => ['required', 'string', 'max:2000'],
+            'data' => ['nullable', 'array'],
+        ]);
+        $payloadData = $values['data'] ?? [];
+        $result = $store->mutate(function (array &$data) use ($values, $payloadData, $notifications): array {
+            $recipients = array_values(array_filter($data['users'] ?? [], fn (array $user): bool =>
+                ! in_array((string) ($user['status'] ?? 'Active'), ['Inactive', 'Suspended'], true)
+            ));
+            $notification = $notifications->createForRecipients($data, array_map(
+                fn (array $user): int => (int) ($user['id'] ?? 0),
+                $recipients,
+            ), [
+                'type' => 'ADMIN_MESSAGE',
+                'category' => 'messages',
+                'title' => trim($values['title']),
+                'body' => trim($values['body']),
+                'entityType' => $payloadData['entityType'] ?? null,
+                'entityId' => $payloadData['entityId'] ?? null,
+                'propertyId' => $payloadData['propertyId'] ?? null,
+                'projectId' => $payloadData['projectId'] ?? null,
+                'deepLink' => $payloadData['deepLink'] ?? '/notifications',
+                'priority' => $payloadData['priority'] ?? 'NORMAL',
+                'alwaysImmediate' => true,
+                'eventKey' => 'admin-broadcast:'.bin2hex(random_bytes(12)),
+            ]);
+            return ['sent' => count($notification['created']), 'deliveries' => $notification['deliveries']];
+        });
+        $notifications->deliver($result['deliveries']);
+        return response()->json([
+            'success' => true,
+            'sent' => $result['sent'],
+            'sentAt' => now()->toIso8601String(),
+        ]);
     }
 
     public function bulkReviewProperties(Request $request, LegacyDataStore $store): JsonResponse

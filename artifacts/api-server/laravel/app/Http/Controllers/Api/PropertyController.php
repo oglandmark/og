@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Services\LegacyDataStore;
+use App\Services\NotificationDeliveryService;
 use App\Services\PreviewPropertyMirror;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -142,7 +143,11 @@ final class PropertyController extends Controller
         return response()->json($properties);
     }
 
-    public function store(Request $request, LegacyDataStore $store): JsonResponse
+    public function store(
+        Request $request,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         $user = $request->attributes->get('legacyUser');
         if (! in_array($user['role'] ?? '', ['User', 'Buyer', 'Seller', 'Agent', 'Admin'], true)) {
@@ -161,7 +166,7 @@ final class PropertyController extends Controller
             'adminHiddenBy', 'isDemo', 'isProject', 'reviewHistory', 'rejectionReason',
             'changeRequest', 'views', 'inquiryCount', 'createdAt', 'updatedAt',
         ];
-        $property = $store->mutate(function (array &$data) use ($request, $user, $validated, $draft, $serverOwnedFields): array {
+        $result = $store->mutate(function (array &$data) use ($request, $user, $validated, $draft, $serverOwnedFields, $notifications): array {
             $id = (int) ($data['nextId'] ?? 1000) + 1;
             $data['nextId'] = $id;
             $payload = array_replace($validated, $request->except($serverOwnedFields));
@@ -190,10 +195,23 @@ final class PropertyController extends Controller
             ]];
             $data['properties'] ??= [];
             $data['properties'][] = $payload;
-            return $payload;
+            $delivery = $draft ? ['deliveries' => []] : $notifications->createForRecipients($data, [(int) $user['id']], [
+                'type' => 'PROPERTY_SUBMITTED',
+                'category' => 'account',
+                'mandatory' => true,
+                'title' => 'Listing submitted for review',
+                'body' => 'Your property "'.($payload['title'] ?? 'New listing').'" has been submitted and is awaiting review.',
+                'entityType' => 'property',
+                'entityId' => $payload['id'],
+                'propertyId' => $payload['id'],
+                'deepLink' => '/property/'.$payload['id'],
+                'eventKey' => 'property:'.$payload['id'].':submitted',
+            ]);
+            return ['property' => $payload, 'deliveries' => $delivery['deliveries']];
         });
 
-        return response()->json($property, 201);
+        $notifications->deliver($result['deliveries'] ?? []);
+        return response()->json($result['property'], 201);
     }
 
     public function update(string $id, Request $request, LegacyDataStore $store): JsonResponse

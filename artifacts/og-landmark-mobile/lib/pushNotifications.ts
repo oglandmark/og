@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 import Constants from 'expo-constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type * as Notifications from 'expo-notifications';
-import { updatePushToken } from '@/lib/api';
+import { deactivatePushToken, updatePushToken } from '@/lib/api';
 import brandColors from '@/constants/colors';
 
 export type PushNotificationData = {
@@ -57,12 +57,12 @@ export async function configurePushNotifications(): Promise<PushConfigurationRes
 
   Notifications.setNotificationHandler({
     handleNotification: async () => ({
-      // The notification center is the source of truth while the app is open.
-      // Background/closed delivery remains a native push notification.
-      shouldShowAlert: false,
-      shouldShowBanner: false,
-      shouldShowList: false,
-      shouldPlaySound: false,
+      // Show a native banner while the app is open; notification history is
+      // still persisted by Laravel for users to review later.
+      shouldShowAlert: true,
+      shouldShowBanner: true,
+      shouldShowList: true,
+      shouldPlaySound: true,
       shouldSetBadge: false,
     }),
   });
@@ -136,6 +136,8 @@ export async function getExpoPushToken(): Promise<string | null> {
     const channels = [
       ['properties', 'OG Landmark — Properties', Notifications.AndroidImportance.DEFAULT],
       ['projects', 'OG Landmark — Projects', Notifications.AndroidImportance.DEFAULT],
+      ['visits', 'OG Landmark — Visits', Notifications.AndroidImportance.HIGH],
+      ['messages', 'OG Landmark — Messages', Notifications.AndroidImportance.HIGH],
       ['announcements', 'OG Landmark — Announcements', Notifications.AndroidImportance.HIGH],
       ['account', 'OG Landmark — Account', Notifications.AndroidImportance.HIGH],
       ['system', 'OG Landmark — System', Notifications.AndroidImportance.MAX],
@@ -197,10 +199,18 @@ export async function registerPushTokenForUser(userId: string): Promise<PushRegi
   }
   await updatePushToken(numericUserId, token, {
     deviceId,
-    platform: Platform.OS,
+    platform: Platform.OS === 'android' ? 'android' : 'ios',
     appVersion: String(Constants.expoConfig?.version || ''),
   });
   return { status: 'registered' };
+}
+
+export async function deactivatePushTokenForUser(userId: string): Promise<void> {
+  const numericUserId = Number(userId);
+  if (Platform.OS === 'web' || !Number.isInteger(numericUserId) || numericUserId <= 0) return;
+  const deviceId = await AsyncStorage.getItem('@og-landmark/notification-device-id').catch(() => null);
+  if (!deviceId) return;
+  await deactivatePushToken(numericUserId, deviceId);
 }
 
 export function getNotificationData(

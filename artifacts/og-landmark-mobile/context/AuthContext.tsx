@@ -17,6 +17,7 @@ import {
   setToken,
 } from '@/lib/api';
 import { clearLocalAccountData } from '@/lib/accountCleanup';
+import { deactivatePushTokenForUser } from '@/lib/pushNotifications';
 
 // `buyer` remains accepted only for cached sessions from older app versions.
 export type Role = 'user' | 'buyer' | 'agent' | 'developer' | 'admin';
@@ -341,13 +342,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const logout = useCallback(async () => {
+    if (user?.id) {
+      await deactivatePushTokenForUser(user.id).catch((error: unknown) => {
+        console.warn('[push] Could not deactivate this device token before logout.', error);
+      });
+    }
     setUser(null);
     await Promise.all([
       AsyncStorage.removeItem(STORAGE_KEY).catch(() => undefined),
       logoutAPI().catch(() => clearToken()),
       clearLocalAccountData(),
     ]);
-  }, []);
+  }, [user?.id]);
 
   const value = useMemo(
     () => ({

@@ -197,6 +197,121 @@ export type AgentProgressReport = AgentProgressInput & {
   submittedAt: string;
 };
 
+export type NotificationRecordCategory = typeof NotificationRecordCategory[keyof typeof NotificationRecordCategory];
+
+
+export const NotificationRecordCategory = {
+  properties: 'properties',
+  projects: 'projects',
+  announcements: 'announcements',
+  promotional: 'promotional',
+  account: 'account',
+  system: 'system',
+  visits: 'visits',
+  messages: 'messages',
+} as const;
+
+export interface NotificationRecord {
+  id?: number | string;
+  notificationId?: string;
+  recipientUserId?: number;
+  userId?: number;
+  type?: string;
+  category?: NotificationRecordCategory;
+  title?: string;
+  body?: string;
+  message?: string;
+  propertyId?: number;
+  projectId?: number;
+  announcementId?: number;
+  deepLink?: string;
+  isRead?: boolean;
+  read?: boolean;
+  createdAt?: string;
+  [key: string]: unknown;
+ }
+
+export interface NotificationUnreadCount {
+  unreadCount: number;
+}
+
+export interface MarkAllNotificationsReadRequest {
+  category?: string;
+}
+
+export interface MarkAllNotificationsReadResult {
+  success: boolean;
+  updated: number;
+}
+
+export type NotificationPreferencesFrequency = typeof NotificationPreferencesFrequency[keyof typeof NotificationPreferencesFrequency];
+
+
+export const NotificationPreferencesFrequency = {
+  immediate: 'immediate',
+  daily: 'daily',
+  weekly: 'weekly',
+} as const;
+
+export interface NotificationPreferences {
+  properties?: boolean;
+  projects?: boolean;
+  announcements?: boolean;
+  promotional?: boolean;
+  account?: boolean;
+  system?: boolean;
+  visits?: boolean;
+  messages?: boolean;
+  frequency?: NotificationPreferencesFrequency;
+  cities?: string[];
+  propertyTypes?: string[];
+}
+
+export type NotificationPreferencesUpdate = NotificationPreferences;
+
+export type PushTokenUpdatePlatform = typeof PushTokenUpdatePlatform[keyof typeof PushTokenUpdatePlatform];
+
+
+export const PushTokenUpdatePlatform = {
+  ios: 'ios',
+  android: 'android',
+} as const;
+
+export interface PushTokenUpdate {
+  /** @maxLength 512 */
+  pushToken?: string;
+  enabled?: boolean;
+  /** @maxLength 160 */
+  deviceId: string;
+  platform?: PushTokenUpdatePlatform;
+  /** @maxLength 40 */
+  appVersion?: string;
+}
+
+export type PushTokenResultDevice = { [key: string]: unknown };
+
+export interface PushTokenResult {
+  success: boolean;
+  active: boolean;
+  device?: PushTokenResultDevice;
+}
+
+export type MobilePushBroadcastRequestData = { [key: string]: unknown };
+
+export interface MobilePushBroadcastRequest {
+  /** @maxLength 120 */
+  title: string;
+  /** @maxLength 2000 */
+  body: string;
+  data?: MobilePushBroadcastRequestData;
+}
+
+export interface MobilePushBroadcastResponse {
+  success: boolean;
+  sent: number;
+  sentAt: string;
+}
+
 export type ConfirmPasswordReset200 = {
   success: boolean;
 };
@@ -213,5 +328,18 @@ export const UpdateAdminManagedUserRoleBodyRole = {
 
 export type UpdateAdminManagedUserRoleBody = {
   role: UpdateAdminManagedUserRoleBodyRole;
+};
+
+export type ListNotificationsParams = {
+category?: string;
+/**
+ * @minimum 1
+ */
+page?: number;
+/**
+ * @minimum 1
+ * @maximum 100
+ */
+limit?: number;
 };
 

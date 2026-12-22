@@ -9,6 +9,11 @@ const center = readFileSync(new URL('../app/notifications.tsx', import.meta.url)
 const home = readFileSync(new URL('../app/(tabs)/index.tsx', import.meta.url), 'utf8');
 const bell = readFileSync(new URL('../components/NotificationBell.tsx', import.meta.url), 'utf8');
 const push = readFileSync(new URL('../lib/pushNotifications.ts', import.meta.url), 'utf8');
+const profile = readFileSync(new URL('../app/(tabs)/profile.tsx', import.meta.url), 'utf8');
+const preferences = readFileSync(new URL('../app/settings/notifications.tsx', import.meta.url), 'utf8');
+const laravelUser = readFileSync(new URL('../../api-server/laravel/app/Http/Controllers/Api/UserDashboardController.php', import.meta.url), 'utf8');
+const laravelAdmin = readFileSync(new URL('../../api-server/laravel/app/Http/Controllers/Api/AdminController.php', import.meta.url), 'utf8');
+const laravelRoutes = readFileSync(new URL('../../api-server/laravel/routes/api.php', import.meta.url), 'utf8');
 
 test('notification APIs are user scoped and support durable read/delete state', () => {
   assert.ok(server.includes("app.get('/api/notifications', requireAuth"));
@@ -79,9 +84,30 @@ test('home notification bell and notification center remain accessible to guests
   assert.match(center, /notification-sign-in/);
 });
 
-test('foreground pushes defer to the in-app notification center', () => {
-  assert.match(push, /shouldShowAlert: false/);
-  assert.match(push, /shouldShowBanner: false/);
+test('foreground pushes show native banners and create visit/message channels', () => {
+  assert.match(push, /shouldShowAlert: true/);
+  assert.match(push, /shouldShowBanner: true/);
+  assert.match(push, /\['visits', 'OG Landmark — Visits'/);
+  assert.match(push, /\['messages', 'OG Landmark — Messages'/);
   assert.match(push, /Properties/);
   assert.match(push, /Announcements/);
+});
+
+test('Profile exposes notification controls for visits and messages', () => {
+  assert.match(profile, /<NotificationSettingsPanel/);
+  assert.match(profile, /profile-enable-notifications/);
+  assert.match(profile, /profile-manage-notification-preferences/);
+  assert.match(profile, /listing updates, visit requests, messages/);
+  assert.match(preferences, /key: 'visits'/);
+  assert.match(preferences, /key: 'messages'/);
+});
+
+test('Laravel registers tokens and sends scoped listing, visit, and message notifications', () => {
+  assert.match(laravelRoutes, /\/users\/\{userId\}\/push-token/);
+  assert.match(laravelRoutes, /\/mobile\/push/);
+  assert.match(laravelUser, /VISIT_REQUESTED/);
+  assert.match(laravelUser, /NEW_MESSAGE/);
+  assert.match(laravelUser, /notificationPreferences/);
+  assert.match(laravelAdmin, /NEW_PROPERTY/);
+  assert.match(laravelAdmin, /PROPERTY_APPROVED/);
 });

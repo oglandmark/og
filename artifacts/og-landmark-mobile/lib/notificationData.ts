@@ -4,7 +4,9 @@ export type NotificationCategory =
   | 'announcements'
   | 'promotional'
   | 'account'
-  | 'system';
+  | 'system'
+  | 'visits'
+  | 'messages';
 
 export type AppNotification = {
   id: number | string;
@@ -47,13 +49,15 @@ export type NotificationPreferences = {
   promotional: boolean;
   account: boolean;
   system: boolean;
+  visits: boolean;
+  messages: boolean;
   frequency: 'immediate' | 'daily' | 'weekly';
   cities?: string[];
   propertyTypes?: string[];
 };
 
 const notificationCategories = new Set<NotificationCategory>([
-  'properties', 'projects', 'announcements', 'promotional', 'account', 'system',
+  'properties', 'projects', 'announcements', 'promotional', 'account', 'system', 'visits', 'messages',
 ]);
 
 function normalizeNotification(value: unknown): AppNotification {

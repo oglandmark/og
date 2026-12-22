@@ -22,3 +22,9 @@ Do not ask the user to manually enter a certificate Team ID; the Expo credential
 **Why:** The certificate UI had no manual Team ID field, and the linked EAS project's Store build history did not contain a successful production build despite a live app being reported.
 
 **How to apply:** Check the exact Expo project's build history and signing logs before advising credential replacement. If a live App Store build is cited but is absent from that project's history, ask whether it came from this EAS project or another build flow.
+
+The user confirms that the existing live App Store app was built from this same Expo project.
+
+**Why:** The user explicitly confirmed the project identity after the EAS build history showed no successful Store build.
+
+**How to apply:** Treat the project identity as confirmed. If build history still lacks the successful Store build, investigate how that build was uploaded or whether EAS history is incomplete rather than assuming a different Expo project.

@@ -68,12 +68,12 @@ export function AgentAdminInbox({ admin = false }: { admin?: boolean }) {
         <View style={s.headerRow}>
           <NavyGradientPressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back" style={[s.backButton, glassControlStyle(colors, 'utility')]}><Feather name="arrow-left" size={19} color="#FFFDF7" /></NavyGradientPressable>
           <View style={{ flex: 1 }}>
-            <Text style={s.eyebrow}>{admin ? 'ADMIN SUPPORT' : 'AGENT PORTAL'}</Text>
-            <Text style={s.title}>{admin ? 'Agent messages' : 'Message Admin'}</Text>
+            <Text style={s.eyebrow}>{admin ? 'ADMIN SUPPORT' : 'BUSINESS ASSOCIATE PORTAL'}</Text>
+            <Text style={s.title}>{admin ? 'Business Associate messages' : 'Message Admin'}</Text>
           </View>
           <NavyGradientPressable onPress={() => void load()} accessibilityRole="button" accessibilityLabel="Refresh messages" style={[s.backButton, glassControlStyle(colors, 'utility')]}><Feather name="refresh-cw" size={17} color="#FFFDF7" /></NavyGradientPressable>
         </View>
-        <Text style={s.subtitle}>{admin ? 'Reply to Agents and keep the conversation in one place.' : 'Contact the OG Landmark Admin team. Replies will appear here.'}</Text>
+        <Text style={s.subtitle}>{admin ? 'Reply to Business Associates and keep the conversation in one place.' : 'Contact the OG Landmark Admin team. Replies will appear here.'}</Text>
       </NavyGradientSurface>
       {admin && (
         <ScrollView horizontal style={[s.threadStrip, { borderBottomColor: colors.border }]} contentContainerStyle={s.threadStripContent}>
@@ -85,7 +85,7 @@ export function AgentAdminInbox({ admin = false }: { admin?: boolean }) {
           ))}
         </ScrollView>
       )}
-      {active ? <Text style={[s.agentLabel, { color: colors.mutedForeground }]}>{admin ? `${active.agentName} · ${active.agentEmail}` : `Signed in as ${user?.name ?? 'Agent'}`}</Text> : null}
+      {active ? <Text style={[s.agentLabel, { color: colors.mutedForeground }]}>{admin ? `${active.agentName} · ${active.agentEmail}` : `Signed in as ${user?.name ?? 'Business Associate'}`}</Text> : null}
       <ScrollView style={s.messages} contentContainerStyle={s.messageList}>
         {loading ? <ActivityIndicator color={colors.action} /> : !active ? (
           <View style={s.empty}><Feather name="message-circle" size={26} color={colors.action} /><Text style={{ color: colors.foreground, fontWeight: '700', marginTop: 10 }}>Start a message to Admin</Text><Text style={{ color: colors.mutedForeground, textAlign: 'center', marginTop: 5 }}>Send a question or update; the Admin team will reply in this thread.</Text></View>

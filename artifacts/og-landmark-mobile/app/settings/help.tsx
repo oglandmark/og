@@ -14,8 +14,8 @@ type FAQ = { q: string; a: string };
 
 const FAQS: FAQ[] = [
   {
-    q: 'How long does agent approval take?',
-    a: 'Agent applications are usually reviewed within 24–48 hours after registration. Our team reviews applications during business hours (9am–6pm, Mon–Sat).',
+    q: 'How long does Business Associate account approval take?',
+    a: 'Business Associate applications are usually reviewed within 24–48 hours after registration. Our team reviews applications during business hours (9am–6pm, Mon–Sat).',
   },
   {
     q: 'How do I post a property listing?',
@@ -38,11 +38,11 @@ const FAQS: FAQ[] = [
     a: 'Go to your Profile tab and tap Language, or go to Profile → Language. You can switch between English and Urdu at any time.',
   },
   {
-    q: 'My agent application is still pending. What should I do?',
+    q: 'My Business Associate application is still pending. What should I do?',
     a: 'If 48 hours have passed since registration, contact us via WhatsApp or call our support number.',
   },
   {
-    q: 'Is OG Landmark free for agents?',
+    q: 'Is OG Landmark free for Business Associates?',
     a: 'Basic listings are free. Premium promotion packages to boost your listings to the top of search results are available at competitive rates. Contact us for pricing.',
   },
 ];

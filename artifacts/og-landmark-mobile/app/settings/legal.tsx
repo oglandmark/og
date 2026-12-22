@@ -117,7 +117,7 @@ function LegalDocument({
         <>
           <SectionCard icon="briefcase" eyebrow="01" title="Using OG Landmark" colors={colors}>
             <Paragraph colors={colors}>
-              OG Landmark is a digital real-estate platform for discovering properties, publishing listings, connecting with agents and developers, and arranging property visits. The platform supports buyers, sellers, agents, developers, and administrators.
+              OG Landmark is a digital real-estate platform for discovering properties, publishing listings, connecting with Business Associates and developers, and arranging property visits. The platform supports buyers, sellers, Business Associates, developers, and administrators.
             </Paragraph>
             <Paragraph colors={colors}>
               Property information is provided by listing owners or authorised representatives. OG Landmark helps facilitate discovery and communication; it is not a party to a property sale, lease, payment, or transfer.
@@ -139,7 +139,7 @@ function LegalDocument({
               Buyers should personally inspect a property and independently verify ownership, title, approvals, taxes, utilities, and other documents before making an offer or payment.
             </Paragraph>
             <Paragraph colors={colors}>
-              Sellers and agents are responsible for the accuracy of their listings and for responding professionally to enquiries. Never transfer money solely because information appears on the platform.
+              Sellers and Business Associates are responsible for the accuracy of their listings and for responding professionally to enquiries. Never transfer money solely because information appears on the platform.
             </Paragraph>
           </SectionCard>
 
@@ -179,7 +179,7 @@ function LegalDocument({
 
           <SectionCard icon="share-2" eyebrow="03" title="When information is shared" colors={colors}>
             <Paragraph colors={colors}>
-              Approved listings may show the property pin and address to other users. An enquiry may include your name and contact details with the relevant seller, agent, or developer. Map or address-lookup providers may process coordinates when you use those features. We also use service providers for hosting, email delivery, notifications, and security.
+              Approved listings may show the property pin and address to other users. An enquiry may include your name and contact details with the relevant seller, Business Associate, or developer. Map or address-lookup providers may process coordinates when you use those features. We also use service providers for hosting, email delivery, notifications, and security.
             </Paragraph>
             <Paragraph colors={colors}>
               We do not sell personal information for advertising. We may disclose information when required by law, to protect users, or as part of a genuine business transfer.
@@ -246,7 +246,7 @@ function AboutContent({ colors }: { colors: ReturnType<typeof useColors> }) {
 
       <SectionCard icon="compass" eyebrow="OUR PERSPECTIVE" title="A more considered property platform" colors={colors}>
         <Paragraph colors={colors}>
-          OG Landmark brings buyers, property owners, agents, and developers together on one digital platform. It provides property listings, communication tools, and options for arranging visits.
+          OG Landmark brings buyers, property owners, Business Associates, and developers together on one digital platform. It provides property listings, communication tools, and options for arranging visits.
         </Paragraph>
         <Paragraph colors={colors}>
           Our roots are in Okara District and the wider Punjab region, with a platform built to support homes, land, commercial spaces, and development projects.

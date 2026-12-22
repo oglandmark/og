@@ -109,7 +109,7 @@ export default function AccountSettingsScreen() {
 
   const handleCoverPress = () => {
     if (!canManageAgentCover) return;
-    Alert.alert('Agent Cover Photo', 'Choose an option:', [
+    Alert.alert('Business Associate Cover Photo', 'Choose an option:', [
       { text: 'Take Photo', onPress: () => void pickImage('camera', 'cover') },
       { text: 'Choose from Gallery', onPress: () => void pickImage('gallery', 'cover') },
       coverUri
@@ -269,9 +269,9 @@ export default function AccountSettingsScreen() {
             <View style={{ flex: 1 }}>
               <Text style={[styles.avatarName, { color: colors.foreground }]}>{form.name || 'Your Name'}</Text>
               <Text style={[styles.avatarSub, { color: colors.mutedForeground }]}>
-                {user?.verificationStatus === 'verified' ? '✓ Verified Agent' :
+                {user?.verificationStatus === 'verified' ? '✓ Verified Business Associate' :
                  user?.verificationStatus === 'pending'  ? '⏳ Verification Pending' :
-                 'OG Landmark Agent'}
+                 'OG Landmark Business Associate'}
               </Text>
               <Pressable onPress={handlePhotoPress} style={[styles.changePhotoLink, glassControlStyle(colors, 'secondary')]}>
                 <Text style={[styles.changePhotoText, { color: colors.action }]}>
@@ -282,7 +282,7 @@ export default function AccountSettingsScreen() {
           </View>
         </AnimatedReveal>
 
-        {/* Only admin-enabled Agent IDs can manage an agent cover photo. */}
+        {/* Only admin-enabled accounts can manage a Business Associate cover photo. */}
         {canManageAgentCover ? (
           <AnimatedReveal delay={35}>
             <Pressable
@@ -300,9 +300,9 @@ export default function AccountSettingsScreen() {
               <View style={styles.coverShade} />
               <View style={styles.coverContent}>
                 <View style={styles.coverCopy}>
-                  <Text style={styles.coverTitle}>Agent Cover Photo</Text>
+                  <Text style={styles.coverTitle}>Business Associate Cover Photo</Text>
                   <Text style={styles.coverSub}>
-                    {coverLoading ? 'Uploading…' : coverUri ? 'Shown on your public agent profile' : 'Add a banner for your public profile'}
+                    {coverLoading ? 'Uploading…' : coverUri ? 'Shown on your public Business Associate profile' : 'Add a banner for your public profile'}
                   </Text>
                 </View>
                 <NavyGradientSurface style={[styles.coverAction, { backgroundColor: colors.action }]}>

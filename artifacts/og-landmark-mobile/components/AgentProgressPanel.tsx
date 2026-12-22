@@ -67,13 +67,13 @@ export function AgentProgressPanel({ admin = false }: { admin?: boolean }) {
   const review = async (report: AgentProgressReport, status: 'reviewed' | 'needs_follow_up') => {
     const note = reviewNotes[report.id]?.trim() ?? '';
     if (status === 'needs_follow_up' && !note) {
-      setError('Add a short note so the Agent knows what follow-up is needed.');
+      setError('Add a short note so the Business Associate knows what follow-up is needed.');
       return;
     }
     try {
       const updated = await reviewAgentProgressReport(report.id, status, note);
       setReports((current) => current.map((item) => item.id === updated.id ? updated : item));
-      setSuccess(`Report marked ${status === 'reviewed' ? 'reviewed' : 'for follow-up'}. Agent has been notified.`);
+      setSuccess(`Report marked ${status === 'reviewed' ? 'reviewed' : 'for follow-up'}. The Business Associate has been notified.`);
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not update the report.'); }
   };
 
@@ -87,9 +87,9 @@ export function AgentProgressPanel({ admin = false }: { admin?: boolean }) {
   return (
     <ScrollView style={[s.root, { backgroundColor: colors.background }]} contentContainerStyle={[s.content, { paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 0) + 16, paddingBottom: insets.bottom + 32 }]} keyboardShouldPersistTaps="handled">
       <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back" style={[s.back, glassControlStyle(colors, 'secondary')]}><Feather name="arrow-left" size={19} color={colors.foreground} /><Text style={{ color: colors.foreground, fontWeight: '700' }}>Back</Text></Pressable>
-      <Text style={[s.eyebrow, { color: colors.action }]}>{admin ? 'TEAM OPERATIONS' : 'AGENT PORTAL'}</Text>
-      <Text style={[s.title, { color: colors.foreground }]}>{admin ? 'Daily Agent Progress' : 'Daily Progress'}</Text>
-      <Text style={[s.subtitle, { color: colors.mutedForeground }]}>{admin ? 'Review submitted activity and send a status back to each Agent.' : `Submit today’s activity (${today}) for Admin review.`}</Text>
+      <Text style={[s.eyebrow, { color: colors.action }]}>{admin ? 'TEAM OPERATIONS' : 'BUSINESS ASSOCIATE PORTAL'}</Text>
+      <Text style={[s.title, { color: colors.foreground }]}>{admin ? 'Daily Business Associate Progress' : 'Daily Progress'}</Text>
+      <Text style={[s.subtitle, { color: colors.mutedForeground }]}>{admin ? 'Review submitted activity and send a status update to each Business Associate.' : `Submit today’s activity (${today}) for Admin review.`}</Text>
 
       {!admin && !reports.some((report) => report.date === today) && (
         <View style={[s.card, { backgroundColor: colors.card, borderColor: colors.border }]}>

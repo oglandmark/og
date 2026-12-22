@@ -539,7 +539,7 @@ function AgentForm({ colors, topInset, user, router }: any) {
             <BrandMark />
           </View>
           <Text style={[styles.eyebrow, { color: isAgri ? colors.teal : isIndustrial ? INDUSTRIAL_COLOR : colors.primary, textAlign: rtl }]}>
-            {isAgri ? 'AGRICULTURAL LISTING' : isIndustrial ? 'INDUSTRIAL LISTING' : 'AGENT PORTAL'}
+            {isAgri ? 'AGRICULTURAL LISTING' : isIndustrial ? 'INDUSTRIAL LISTING' : 'BUSINESS ASSOCIATE PORTAL'}
           </Text>
           <Text style={[styles.pageTitle, { color: colors.foreground, textAlign: rtl }]}>
             {isAgri ? 'Post Agricultural\nLand' : isIndustrial ? 'Post Industrial\nProperty' : 'Post a\nProperty'}
@@ -1328,7 +1328,7 @@ function BuyerForm({ colors, topInset, user, router }: any) {
         views: 0, saves: 0, leadsCount: 0,
         requirements,
       });
-      Alert.alert('Request Sent!', 'Agents will contact you with matching properties.', [
+      Alert.alert('Request Sent!', 'Business Associates will contact you with matching properties.', [
         { text: 'OK', onPress: () => router.back() },
       ]);
     } catch {
@@ -1349,7 +1349,7 @@ function BuyerForm({ colors, topInset, user, router }: any) {
       <Text style={[styles.eyebrow, { color: colors.primary }]}>BUYER REQUEST</Text>
       <Text style={[styles.pageTitle, { color: colors.foreground }]}>What are you{'\n'}looking for?</Text>
       <Text style={[styles.subtitle, { color: colors.mutedForeground }]}>
-        Describe your ideal property and agents will reach out with matching listings.
+        Describe your ideal property and Business Associates will reach out with matching listings.
       </Text>
 
       <Text style={[styles.label, { color: colors.foreground }]}>Property type</Text>

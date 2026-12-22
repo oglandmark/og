@@ -22,7 +22,7 @@ import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 const promisePoints = [
   { label: 'Verified Listings', icon: 'check-circle' as const },
-  { label: 'Verified Agents', icon: 'award' as const },
+  { label: 'Verified Business Associates', icon: 'award' as const },
   { label: 'Verified Developers', icon: 'layers' as const },
   { label: 'Transparent Info', icon: 'eye' as const },
   { label: 'Secure Inquiries', icon: 'lock' as const },

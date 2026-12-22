@@ -53,7 +53,7 @@ function ContactModal({
     try {
       await addInquiry({
         propertyId:    0,
-        propertyTitle: `Agent Inquiry — ${agent.displayName}`,
+        propertyTitle: `Business Associate Inquiry — ${agent.displayName}`,
         propertyType:  inquiryType,
         propertyCity:  agent.areas[0] ?? 'Okara',
         propertyPrice: 0,
@@ -93,7 +93,7 @@ function ContactModal({
           ) : (
             <>
               <View style={cm.header}>
-                <Text style={[cm.title, { color: colors.foreground }]}>Contact Agent</Text>
+                <Text style={[cm.title, { color: colors.foreground }]}>Contact Business Associate</Text>
                 <Pressable onPress={handleClose} style={[cm.closeBtn, glassControlStyle(colors, 'secondary')]}>
                   <Feather name="x" size={16} color={colors.mutedForeground} />
                 </Pressable>
@@ -109,7 +109,7 @@ function ContactModal({
               </ScrollView>
               <Text style={[cm.label, { color: colors.mutedForeground }]}>MESSAGE</Text>
               <TextInput value={message} onChangeText={setMessage} multiline numberOfLines={4}
-                placeholder="Tell the agent what you're looking for…"
+                placeholder="Tell the Business Associate what you're looking for…"
                 placeholderTextColor={colors.mutedForeground}
                 style={[cm.input, { backgroundColor: colors.secondary, borderColor: colors.border, color: colors.foreground }]} />
               <View style={cm.actions}>
@@ -245,7 +245,7 @@ export default function AgentProfileScreen() {
     : user?.role === 'agent'
     ? {
         id: user.id,
-        displayName: user.name ?? 'Agent',
+        displayName: user.name ?? 'Business Associate',
         initials: (user.name ?? 'A').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase(),
          coverPhoto: user.coverPhoto ?? undefined,
         agency: user.agencyName ?? 'Agency',
@@ -273,7 +273,7 @@ export default function AgentProfileScreen() {
   if (agentLoading) {
     return (
       <View style={[styles.screen, { backgroundColor: colors.marketplaceCanvas, alignItems: 'center', justifyContent: 'center' }]}>
-        <Text style={[styles.notFoundText, { color: colors.marketplaceMuted }]}>Loading agent profile…</Text>
+        <Text style={[styles.notFoundText, { color: colors.marketplaceMuted }]}>Loading Business Associate profile…</Text>
       </View>
     );
   }
@@ -282,7 +282,7 @@ export default function AgentProfileScreen() {
     return (
       <View style={[styles.screen, { backgroundColor: colors.marketplaceCanvas, alignItems: 'center', justifyContent: 'center' }]}>
         <Feather name="user-x" size={36} color={colors.marketplaceMuted} style={{ marginBottom: 14 }} />
-        <Text style={[styles.notFoundText, { color: colors.marketplaceMuted }]}>Agent profile not found.</Text>
+        <Text style={[styles.notFoundText, { color: colors.marketplaceMuted }]}>Business Associate profile not found.</Text>
         <NavyGradientPressable onPress={() => router.back()} style={[styles.backBtn, glassControlStyle(colors, 'utility')]}>
           <Text style={[styles.backBtnText, { color: colors.actionForeground }]}>Go Back</Text>
         </NavyGradientPressable>
@@ -329,7 +329,7 @@ export default function AgentProfileScreen() {
           <BrandMark inverse compact showName={false} markSize={26} />
           <NavyGradientPressable
             testID="agent-profile-share"
-            onPress={() => Share.share({ message: `${agent.displayName} — ${agent.agency}\nVerified Agent on OG Landmark`, title: agent.displayName })}
+            onPress={() => Share.share({ message: `${agent.displayName} — ${agent.agency}\nVerified Business Associate on OG Landmark`, title: agent.displayName })}
             style={({ pressed }) => [styles.heroIconButton, { opacity: pressed ? 0.65 : 1 }]}
             hitSlop={8}
             accessibilityRole="button"
@@ -341,7 +341,7 @@ export default function AgentProfileScreen() {
         <View style={styles.heroCopy}>
           <View style={styles.heroKicker}>
             <View style={[styles.heroKickerDot, { backgroundColor: colors.marketplaceGold }]} />
-            <Text style={[styles.heroKickerText, { color: colors.marketplaceSurface }]}>OG LANDMARK · AGENT PROFILE</Text>
+            <Text style={[styles.heroKickerText, { color: colors.marketplaceSurface }]}>OG LANDMARK · BUSINESS ASSOCIATE PROFILE</Text>
           </View>
           <Text style={[styles.heroSubcopy, { color: colors.marketplaceSurface }]}>Local property expertise, connected.</Text>
         </View>
@@ -371,7 +371,7 @@ export default function AgentProfileScreen() {
           {agent.verified ? (
             <View style={[styles.verifiedBadge, { backgroundColor: colors.marketplaceLightBlue }]}>
               <Feather name="shield" size={13} color={colors.marketplaceBlue} />
-              <Text style={[styles.verifiedText, { color: colors.marketplaceNavy }]}>Verified Agent</Text>
+              <Text style={[styles.verifiedText, { color: colors.marketplaceNavy }]}>Verified Business Associate</Text>
             </View>
           ) : null}
           {agent.isSample ? (
@@ -506,7 +506,7 @@ export default function AgentProfileScreen() {
             <View style={[styles.verIcon, { backgroundColor: `${colors.marketplaceGold}24` }]}>
               <Feather name="shield" size={16} color={colors.marketplaceGold} />
             </View>
-            <Text style={[styles.verTitle, { color: colors.marketplaceSurface }]}>Why is this agent verified?</Text>
+            <Text style={[styles.verTitle, { color: colors.marketplaceSurface }]}>Why is this Business Associate verified?</Text>
           </View>
           {['Identity verified', 'Contact information verified', 'Agency information reviewed', 'Professional credentials reviewed', 'Listings quality checked'].map((c) => (
             <View key={c} style={styles.verItem}>
@@ -551,7 +551,7 @@ export default function AgentProfileScreen() {
 
       {/* ── LISTINGS ──────────────────────────────────────────────────── */}
       <View style={[styles.section, profileSectionStyle]}>
-        <ProfileSectionHeading title="Agent Listings" colors={colors} />
+        <ProfileSectionHeading title="Business Associate Listings" colors={colors} />
 
         {/* tab bar */}
         <View style={[styles.tabBar, { backgroundColor: colors.marketplaceSegment, borderColor: colors.marketplaceBorder }]}>
@@ -611,7 +611,7 @@ export default function AgentProfileScreen() {
             <Feather name="home" size={28} color={colors.marketplaceMuted} style={{ marginBottom: 10 }} />
             <Text style={[styles.emptyTitle, { color: colors.marketplaceNavy }]}>No listings yet</Text>
             <Text style={[styles.emptyDesc, { color: colors.marketplaceMuted }]}>
-              This agent's active listings will appear here once available.
+              This Business Associate's active listings will appear here once available.
             </Text>
           </View>
         )}
@@ -622,7 +622,7 @@ export default function AgentProfileScreen() {
         <Pressable testID="agent-profile-call-cta" onPress={() => Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`)}
           style={({ pressed }) => [{ ...styles.callBtn, ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.8 : 1 }]}>
           <Feather name="phone" size={16} color={colors.action} />
-          <Text style={[styles.callBtnText, { color: colors.action }]}>Call Agent</Text>
+          <Text style={[styles.callBtnText, { color: colors.action }]}>Call Business Associate</Text>
         </Pressable>
         <NavyGradientPressable testID="agent-profile-inquiry-cta" onPress={() => setContactOpen(true)}
           style={({ pressed }) => [{ ...styles.enquireBtn, ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.85 : 1 }]}>

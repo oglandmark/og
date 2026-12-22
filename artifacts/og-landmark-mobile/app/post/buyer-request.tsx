@@ -107,7 +107,7 @@ export default function BuyerRequestScreen() {
         </NavyGradientSurface>
         <Text style={[st.successTitle, { color: colors.foreground }]}>Request Submitted!</Text>
         <Text style={[st.successBody, { color: colors.mutedForeground }]}>
-          Verified agents and sellers will reach out with matching properties via your preferred contact method.
+          Verified Business Associates and sellers will reach out with matching properties through your preferred contact method.
         </Text>
         <NavyGradientSurface style={[st.statusBadge, { backgroundColor: brandColors.light.selectionBackground, borderColor: brandColors.light.selectionBorder + '55' }]}>
           <Feather name="radio" size={12} color={brandColors.light.action} />
@@ -140,7 +140,7 @@ export default function BuyerRequestScreen() {
           <Text style={[st.eyebrow, { color: colors.primary }]}>BUYER REQUEST</Text>
           <Text style={[st.pageTitle, { color: colors.foreground }]}>What are you{'\n'}looking for?</Text>
           <Text style={[st.subtitle, { color: colors.mutedForeground }]}>
-            Describe your ideal property and verified agents or sellers will respond with matching listings.
+            Describe your ideal property and verified Business Associates or sellers will respond with matching listings.
           </Text>
         </AnimatedReveal>
 
@@ -318,7 +318,7 @@ export default function BuyerRequestScreen() {
             <Feather name="arrow-up-right" size={18} color={colors.primaryActionForeground} />
           </AnimatedPressable>
           <Text style={[st.hint, { color: colors.mutedForeground }]}>
-            Your request will be visible to verified agents matching your criteria.
+            Your request will be visible to verified Business Associates matching your criteria.
           </Text>
         </AnimatedReveal>
       </ScrollView>

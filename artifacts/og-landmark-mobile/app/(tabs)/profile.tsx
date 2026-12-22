@@ -103,7 +103,7 @@ const sh = StyleSheet.create({
 function StatusBadge({ status }: { status: Inquiry['status'] }) {
   const map: Record<Inquiry['status'], { label: string; bg: string; fg: string }> = {
     sent:    { label: 'Inquiry Sent',    bg: brandColors.light.teal + '15', fg: brandColors.light.teal },
-    replied: { label: 'Agent Replied',   bg: '#001F3F18', fg: '#001F3F' },
+    replied: { label: 'Business Associate Responded', bg: '#001F3F18', fg: '#001F3F' },
     closed:  { label: 'Closed',          bg: '#001F3F15', fg: '#001F3F' },
   };
   const cfg = map[status];
@@ -186,10 +186,10 @@ function InquiriesModal({
                     <Text style={[im.msgText, { color: colors.foreground }]}>{inq.message}</Text>
                   </NavyGradientSurface>
 
-                  {/* Agent reply */}
+                  {/* Business Associate reply */}
                   {inq.reply && (
                     <>
-                      <Text style={[im.msgLabel, { color: '#001F3F' }, { marginTop: 10 }]}>AGENT REPLY</Text>
+                      <Text style={[im.msgLabel, { color: '#001F3F' }, { marginTop: 10 }]}>BUSINESS ASSOCIATE REPLY</Text>
                       <NavyGradientSurface style={[im.msgBubble, { backgroundColor: '#001F3F12', borderColor: '#001F3F22' }]}>
                         <Text style={[im.msgText, { color: colors.foreground }]}>{inq.reply}</Text>
                         <Text style={[im.replyAgent, { color: colors.mutedForeground }]}>— {inq.agentName}</Text>
@@ -202,7 +202,7 @@ function InquiriesModal({
                     <NavyGradientPressable onPress={() => Linking.openURL('tel:+923272569000')}
                       style={[im.actionBtn, glassControlStyle(colors, 'action')]}>
                       <Feather name="phone" size={13} color={colors.actionForeground} />
-                      <Text style={[im.actionBtnText, { color: colors.actionForeground }]}>Call Agent</Text>
+                      <Text style={[im.actionBtnText, { color: colors.actionForeground }]}>Call Business Associate</Text>
                     </NavyGradientPressable>
                     <NavyGradientPressable onPress={() => Alert.alert('Delete Inquiry', 'Remove this inquiry from your list?', [
                       { text: 'Cancel', style: 'cancel' },
@@ -515,7 +515,7 @@ function MyVisitsModal({
             </View>
             <Text style={[mv.emptyTitle, { color: colors.foreground }]}>No visits scheduled</Text>
             <Text style={[mv.emptyDesc, { color: colors.mutedForeground }]}>
-              Tap "Schedule Visit" on any project or agent page to book a property viewing.
+              Tap "Schedule Visit" on any project or Business Associate page to book a property viewing.
             </Text>
             <NavyGradientPressable onPress={() => { onClose(); router.push('/explore'); }}
               style={[mv.exploreBtn, glassControlStyle(colors, 'action')]}>
@@ -1756,11 +1756,11 @@ export default function ProfileScreen() {
         </>
       )}
 
-      {/* ── AGENT ──────────────────────────────────────────────────────── */}
+      {/* ── BUSINESS ASSOCIATE ─────────────────────────────────────────── */}
       {role === 'agent' && (
         <>
           <AnimatedReveal delay={120}>
-            <SectionHeader title="Agent Activity" colors={colors} />
+            <SectionHeader title="Business Associate Activity" colors={colors} />
             <View style={[styles.statsStrip, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
               <Stat v={String(listingsCount)}    l="Listings"  icon="home"           highlighted onPress={() => router.push('/my-properties' as any)} colors={colors} />
               <View style={[styles.statDiv, { backgroundColor: colors.marketplaceBorder }]} />

@@ -98,6 +98,10 @@ const AGRI_CROPS      = ['Wheat', 'Rice', 'Maize', 'Sugarcane', 'Potato', 'Orcha
 
 const AMENITIES_ALL  = ['Electricity', 'Gas', 'Water', 'Sewerage', 'Internet', 'Security', 'CCTV', 'Parking', 'Garden', 'Balcony', 'Terrace', 'Servant Quarter', 'Store Room', 'Drawing Room', 'Dining Room', 'Lift', 'Backup Generator', 'Solar'];
 const SELLER_TYPES   = ['Any', 'Owner', 'Verified Owner', 'Agent', 'Verified Agent', 'Developer', 'Verified Developer', 'Company'];
+const SELLER_TYPE_LABELS: Record<string, string> = {
+  Agent: 'Business Associate',
+  'Verified Agent': 'Verified Business Associate',
+};
 const LISTING_AGE_OPTS = [
   { label: 'Anytime',      value: 0  },
   { label: 'Today',        value: 1  },
@@ -364,7 +368,7 @@ function buildChips(f: FilterState, query: string): Chip[] {
   f.agriLandFeatures.forEach((feat) => chips.push({ label: feat, key: `alf:${feat}` }));
   f.agriCrop.forEach((c) => chips.push({ label: c, key: `ac:${c}` }));
   f.amenities.forEach((a) => chips.push({ label: a, key: `am:${a}` }));
-  if (f.sellerType !== 'Any') chips.push({ label: f.sellerType, key: 'seller' });
+  if (f.sellerType !== 'Any') chips.push({ label: SELLER_TYPE_LABELS[f.sellerType] ?? f.sellerType, key: 'seller' });
   if (f.verifiedOnly) chips.push({ label: 'Verified Only', key: 'verified' });
   if (f.videoOnly) chips.push({ label: 'Video tour', key: 'video' });
   if (f.listingAge > 0) {
@@ -2095,7 +2099,7 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
             {/* ── Seller & Verification ── */}
             <Section label="Seller & Verification" icon="shield" expanded={expanded.verified} onToggle={() => toggle('verified')}>
               <Text style={[fs.subLabel, { color: colors.mutedForeground }]}>Seller Type</Text>
-              <PillRow options={SELLER_TYPES} selected={draft.sellerType || 'Any'}
+              <PillRow options={SELLER_TYPES} labels={SELLER_TYPE_LABELS} selected={draft.sellerType || 'Any'}
                 onSelect={(v) => set({ sellerType: v })} colors={colors} />
               <NavyGradientPressable onPress={() => set({ verifiedOnly: !draft.verifiedOnly })}
                  style={[fs.toggleRow, popupOptionStyle(colors, draft.verifiedOnly), { marginTop: 12 }]}>
@@ -2191,13 +2195,13 @@ function Section({ label, icon, expanded, onToggle, children }: {
 
 // ── Reusable pill row ──────────────────────────────────────────────────────────
 
-function PillRow({ options, selected, onSelect, colors }: { options: string[]; selected: string; onSelect: (v: string) => void; colors: any }) {
+function PillRow({ options, selected, onSelect, colors, labels = {} }: { options: string[]; selected: string; onSelect: (v: string) => void; colors: any; labels?: Record<string, string> }) {
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} removeClippedSubviews contentContainerStyle={{ gap: 8, paddingBottom: 4 }}>
       {options.map((o) => (
         <Pressable key={o} onPress={() => onSelect(o)}
            style={[fs.pill, popupOptionStyle(colors, selected === o)]}>
-           <Text style={[fs.pillText, { color: selected === o ? colors.marketplaceBlue : colors.foreground, fontWeight: selected === o ? '600' : '400' }]}>{o}</Text>
+            <Text style={[fs.pillText, { color: selected === o ? colors.marketplaceBlue : colors.foreground, fontWeight: selected === o ? '600' : '400' }]}>{labels[o] ?? o}</Text>
         </Pressable>
       ))}
     </ScrollView>

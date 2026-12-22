@@ -57,7 +57,7 @@ export type ManagedAgentRecord = {
 };
 
 export function apiAgentToSample(agent: ManagedAgentRecord): SampleAgent {
-  const displayName = agent.displayName || agent.name || 'Property Agent';
+  const displayName = agent.displayName || agent.name || 'Business Associate';
   const initials = agent.initials || displayName.split(/\s+/).map((part) => part[0]).join('').slice(0, 2);
   const photo = agent.photo || agent.profilePhoto || undefined;
   const city = agent.city || '';
@@ -75,7 +75,7 @@ export function apiAgentToSample(agent: ManagedAgentRecord): SampleAgent {
     profilePhone: agent.phone || undefined,
     email: agent.email || undefined,
     city,
-    agency: agent.agency || agent.title || agent.specialization || 'OG Landmark Agent',
+    agency: agent.agency || agent.title || agent.specialization || 'OG Landmark Business Associate',
     verified: agent.verified !== false,
     rating: Number(agent.rating || 0),
     reviewCount: Number(agent.reviewCount || 0),

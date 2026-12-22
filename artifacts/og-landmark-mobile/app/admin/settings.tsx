@@ -79,7 +79,7 @@ export default function AdminSettings() {
   }
 
   const toggles: { key: keyof MobileSettings; label: string; desc: string }[] = [
-    { key: 'verificationBadgeEnabled', label: 'Verification Badges',      desc: 'Show verified badges on properties and agents' },
+    { key: 'verificationBadgeEnabled', label: 'Verification Badges',      desc: 'Show verified badges on properties and Business Associates' },
     { key: 'pushNotificationsEnabled', label: 'Push Notifications',        desc: 'Enable push notification delivery to devices' },
     { key: 'darkModeEnabled',          label: 'Dark Mode Option',          desc: 'Allow users to switch to dark theme' },
     { key: 'maintenanceMode',          label: 'Maintenance Mode',          desc: 'Block app access and show maintenance message' },

@@ -83,14 +83,14 @@ test('splash uses the reference blue gradient across the entire screen', () => {
   assert.match(startupSplash, /<Svg/);
 });
 
-test('native splash uses full-screen blue and keeps the app icon unchanged', () => {
+test('native splash uses full-screen blue and the approved navy app icon', () => {
   assert.equal(splashPlugin?.[1].backgroundColor, '#004D91');
   assert.equal(splashPlugin?.[1].dark?.backgroundColor, '#004D91');
   assert.equal(splashPlugin?.[1].image, undefined);
   assert.equal(splashPlugin?.[1].dark?.image, undefined);
   assert.equal(appConfig.expo.androidStatusBar?.barStyle, 'light-content');
   assert.equal(appConfig.expo.androidStatusBar?.backgroundColor, '#004D91');
-  assert.equal(appConfig.expo.android?.adaptiveIcon?.backgroundColor, '#F7F2E5');
+  assert.equal(appConfig.expo.android?.adaptiveIcon?.backgroundColor, '#001F3F');
   assert.equal(appConfig.expo.assetBundlePatterns?.includes('assets/splash/*'), false);
   assert.equal(existsSync(new URL('../assets/splash/og-landmark-intro.html', import.meta.url)), false);
   assert.equal(existsSync(new URL('../lib/splashHtml.ts', import.meta.url)), false);

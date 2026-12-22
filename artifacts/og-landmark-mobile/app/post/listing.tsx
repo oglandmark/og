@@ -133,6 +133,9 @@ const DOCUMENTS_BY_CAT: Record<PropCategory, string[]> = {
 };
 
 const OWNERSHIP_OPTS = ['Owner', 'Authorized Agent', 'Developer', 'Company'];
+const OWNERSHIP_LABELS: Record<string, string> = {
+  'Authorized Agent': 'Authorized Business Associate',
+};
 const NEARBY_PLACE_OPTIONS = ['School', 'Hospital', 'Mosque', 'Park', 'Market', 'Public transport'];
 
 // ── Form type ──────────────────────────────────────────────────────────────────
@@ -2286,7 +2289,7 @@ function StepDocs({ form, update, colors, user, category }: any) {
 
       {/* Ownership & Documents */}
       <Label colors={colors}>Your Role</Label>
-      <ChipRow options={OWNERSHIP_OPTS} selected={form.ownershipStatus} onSelect={(v: string) => update({ ownershipStatus: v })} colors={colors} />
+      <ChipRow options={OWNERSHIP_OPTS} labels={OWNERSHIP_LABELS} selected={form.ownershipStatus} onSelect={(v: string) => update({ ownershipStatus: v })} colors={colors} />
 
       <Label colors={colors}>Documents you can provide</Label>
       <Text style={[s.privacyNote, { color: colors.mutedForeground }]}>
@@ -2589,13 +2592,13 @@ function WizField({ label, placeholder, value, onChangeText, keyboardType, color
   );
 }
 
-function ChipRow({ options, selected, onSelect, colors }: { options: string[]; selected: string; onSelect: (v: string) => void; colors: any }) {
+function ChipRow({ options, selected, onSelect, colors, labels = {} }: { options: string[]; selected: string; onSelect: (v: string) => void; colors: any; labels?: Record<string, string> }) {
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingBottom: 14 }}>
       {options.map((o) => (
         <Pressable key={o} onPress={() => onSelect(o)}
            style={[s.chip, glassControlStyle(colors, selected === o ? 'selected' : 'secondary'), { borderWidth: selected === o ? 1.5 : 1 }]}>
-           <Text style={[s.chipText, { color: selected === o ? colors.selectionForeground : colors.foreground, fontWeight: selected === o ? '600' : '400' }]}>{o}</Text>
+           <Text style={[s.chipText, { color: selected === o ? colors.selectionForeground : colors.foreground, fontWeight: selected === o ? '600' : '400' }]}>{labels[o] ?? o}</Text>
         </Pressable>
       ))}
     </ScrollView>

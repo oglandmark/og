@@ -54,7 +54,7 @@ function VisitCard({
   };
   const whatsapp = () => {
     const num = visit.clientPhone.replace(/\D/g, '').replace(/^0/, '92');
-    const msg = encodeURIComponent(`Hi ${visit.clientName}, I'm your OG Landmark agent. Your visit for *${visit.propertyTitle}* is scheduled for ${dateLabel} at ${visit.time}.`);
+    const msg = encodeURIComponent(`Hi ${visit.clientName}, I'm your OG Landmark Business Associate. Your visit for *${visit.propertyTitle}* is scheduled for ${dateLabel} at ${visit.time}.`);
     Linking.openURL(`https://wa.me/${num}?text=${msg}`).catch(() => Alert.alert('WhatsApp not available'));
   };
 
@@ -307,7 +307,7 @@ export default function AgentVisitsScreen() {
               <Feather name="arrow-left" size={20} color={colors.foreground} />
             </Pressable>
             <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text style={[sc.eyebrow, { color: colors.action }]}>AGENT PORTAL</Text>
+              <Text style={[sc.eyebrow, { color: colors.action }]}>BUSINESS ASSOCIATE PORTAL</Text>
               <Text style={[sc.title, { color: colors.foreground }]}>Visit Management</Text>
             </View>
             <NavyGradientPressable onPress={() => setShowForm(!showForm)}

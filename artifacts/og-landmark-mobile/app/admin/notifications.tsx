@@ -124,7 +124,7 @@ export default function AdminNotifications() {
 
           <Text style={[styles.label, { color: colors.mutedForeground }]}>Audience (optional)</Text>
           <View style={styles.twoFields}>
-            <TextInput value={role} onChangeText={setRole} placeholder="Role: buyer / agent" placeholderTextColor={colors.mutedForeground} style={[styles.input, styles.half, { color: colors.foreground, backgroundColor: colors.background, borderColor: colors.border }]} />
+            <TextInput value={role} onChangeText={setRole} placeholder="Role: buyer / business associate" placeholderTextColor={colors.mutedForeground} style={[styles.input, styles.half, { color: colors.foreground, backgroundColor: colors.background, borderColor: colors.border }]} />
             <TextInput value={city} onChangeText={setCity} placeholder="City: Depalpur" placeholderTextColor={colors.mutedForeground} style={[styles.input, styles.half, { color: colors.foreground, backgroundColor: colors.background, borderColor: colors.border }]} />
           </View>
           <Text style={[styles.label, { color: colors.mutedForeground }]}>Schedule / expiry (ISO date-time, optional)</Text>

@@ -202,7 +202,7 @@ export default function TeamScreen() {
                     return (
                       <Pressable key={r} onPress={() => setRole(r)}
                         style={[tm.roleChip, glassControlStyle(colors, role === r ? 'selected' : 'secondary'), { borderColor: role === r ? rc.text : colors.border }]}>
-                        <Text style={[tm.roleChipText, { color: role === r ? rc.text : colors.mutedForeground }]}>{r}</Text>
+                        <Text style={[tm.roleChipText, { color: role === r ? rc.text : colors.mutedForeground }]}>{r === 'Agent' ? tr('teamRoleAgent') : r}</Text>
                       </Pressable>
                     );
                   })}

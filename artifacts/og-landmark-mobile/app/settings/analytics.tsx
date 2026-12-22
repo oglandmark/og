@@ -174,7 +174,7 @@ export default function AnalyticsScreen() {
             <Feather name="arrow-left" size={18} color={colors.foreground} />
           </Pressable>
           <View style={{ flex: 1 }}>
-            <Text style={[st.eyebrow, { color: colors.mutedForeground }]}>AGENT PORTAL</Text>
+            <Text style={[st.eyebrow, { color: colors.mutedForeground }]}>BUSINESS ASSOCIATE PORTAL</Text>
             <Text style={[st.title, { color: colors.foreground }]}>Performance Analytics</Text>
           </View>
         </View>

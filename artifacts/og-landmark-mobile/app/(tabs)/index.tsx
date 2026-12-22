@@ -2047,17 +2047,17 @@ export default function HomeScreen() {
         </AnimatedReveal>
       )}
 
-      {/* ─── VERIFIED AGENTS ─────────────────────────────────────────────── */}
+      {/* ─── VERIFIED BUSINESS ASSOCIATES ────────────────────────────────── */}
       <AnimatedReveal delay={260}>
         <View style={s.agentSectionRow}>
           <View style={s.agentHeading}>
             <View style={s.agentTitleLine}>
               <View style={[s.sectionAccent, { backgroundColor: colors.marketplaceGold }]} />
-              <Text style={[s.agentTitle, { color: colors.marketplaceNavy }]}>{homeSections.agentsTitle || 'Verified agents'}</Text>
+              <Text style={[s.agentTitle, { color: colors.marketplaceNavy }]}>{homeSections.agentsTitle || 'Verified Business Associates'}</Text>
             </View>
             <View style={s.agentSubtitleRow}>
               <Feather name="check" size={13} color={colors.marketplaceMuted} />
-              <Text style={[s.agentSubtitle, { color: colors.marketplaceMuted }]}>Every agent is checked by OG Landmark</Text>
+              <Text style={[s.agentSubtitle, { color: colors.marketplaceMuted }]}>Business Associate profiles are reviewed by OG Landmark</Text>
             </View>
           </View>
           <Pressable onPress={() => router.push('/agent/find' as any)}
@@ -2076,22 +2076,22 @@ export default function HomeScreen() {
           <View style={{ alignItems: 'center', paddingHorizontal: 20, paddingVertical: 24 }}>
             <ActivityIndicator size="small" color={colors.action} />
             <Text style={{ color: colors.mutedForeground, fontSize: 14, textAlign: 'center', marginTop: 10 }}>
-              Loading Agents…
+              Loading Business Associates…
             </Text>
           </View>
         ) : managedAgentsLoadError ? (
           <View style={{ alignItems: 'center', paddingHorizontal: 20, paddingVertical: 24 }}>
             <Text style={{ color: colors.mutedForeground, fontSize: 14, textAlign: 'center' }}>
-              Agents could not be loaded right now.
+              Business Associates could not be loaded right now.
             </Text>
             <Pressable onPress={() => router.push('/agent/find' as any)} style={[{ padding: 8 }, glassControlStyle(colors, 'secondary')]}>
-              <Text style={{ color: colors.action, fontSize: 13 }}>Open Find Agents</Text>
+              <Text style={{ color: colors.action, fontSize: 13 }}>Find Business Associates</Text>
             </Pressable>
           </View>
         ) : (
           <View style={{ alignItems: 'center', paddingHorizontal: 20, paddingVertical: 24 }}>
             <Text style={{ color: colors.marketplaceMuted, fontSize: 13, textAlign: 'center' }}>
-              No verified agents are available right now.
+              No verified Business Associates are available right now.
             </Text>
           </View>
         )}
@@ -2197,7 +2197,7 @@ export default function HomeScreen() {
           <View style={[s.homeLiveStats, { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy }]} testID="home-live-stats">
             {[
               { value: apiLoading ? '—' : allProps.length.toLocaleString(), label: 'Listings' },
-              { value: managedAgentsLoading ? '—' : publicAgents.length.toLocaleString(), label: 'Verified agents' },
+              { value: managedAgentsLoading ? '—' : publicAgents.length.toLocaleString(), label: 'Verified Business Associates' },
               { value: apiLoading ? '—' : cityCount.toLocaleString(), label: 'Cities' },
             ].map((stat) => (
               <View key={stat.label} style={s.homeLiveStat}>

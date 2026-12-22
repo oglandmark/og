@@ -182,7 +182,7 @@ function InquiryModal({
         'Could not submit',
         error instanceof Error && error.message
           ? error.message
-          : 'Please try again or call the agent directly.',
+          : 'Please try again or call the Business Associate directly.',
       );
     } finally {
       setSending(false);
@@ -418,7 +418,7 @@ function AppointmentModal({
         'Could not book visit',
         error instanceof Error && error.message
           ? error.message
-          : 'Please try again or call the agent directly.',
+          : 'Please try again or call the Business Associate directly.',
       );
     } finally {
       setBooking(false);
@@ -451,13 +451,13 @@ function AppointmentModal({
               <Text style={[iq.successDesc, { color: colors.mutedForeground }]}>
                 Your {visitType.toLowerCase()} request for{'\n'}
                  <Text style={{ fontFamily: 'Inter_600SemiBold' }}>{formatVisitDate(selectedDate)} at {selectedTime}</Text>
-                {'\n'}has been submitted. The agent will confirm shortly.
+                {'\n'}has been submitted. The Business Associate will confirm shortly.
               </Text>
               <View style={iq.successBtns}>
                 <Pressable onPress={() => Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`)}
                   style={[iq.successBtn, glassControlStyle(colors, 'secondary')]}>
                   <Feather name="phone" size={15} color={colors.foreground} />
-                  <Text style={[iq.successBtnText, { color: colors.foreground }]}>Call Agent</Text>
+                  <Text style={[iq.successBtnText, { color: colors.foreground }]}>Call Business Associate</Text>
                 </Pressable>
                 <NavyGradientPressable onPress={handleClose}
                 style={[iq.successBtn, glassControlStyle(colors, 'gold')]}>
@@ -1197,7 +1197,7 @@ function PropertyDetailScreen() {
       <Pressable
         onPress={() => Linking.openURL(`tel:${agentPhone}`)}
         style={({ pressed }) => [styles.fixedIconBtn, { ...glassControlStyle(colors, 'secondary'), borderColor: colors.marketplaceBorder, backgroundColor: colors.marketplaceSurface, opacity: pressed ? 0.75 : 1 }]}
-        accessibilityRole="button" accessibilityLabel="Call agent"
+        accessibilityRole="button" accessibilityLabel="Call Business Associate"
       >
         <Feather name="phone" size={20} color={colors.action} />
       </Pressable>

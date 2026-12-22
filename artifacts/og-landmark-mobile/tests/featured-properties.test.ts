@@ -146,7 +146,7 @@ test('Home shows every public Admin-approved agent in the moving carousel', () =
   assert.match(home, /<AgentCarousel[\s\S]*?agents=\{publicAgents\}[\s\S]*?isVisible=\{tabFocused\}/);
   assert.doesNotMatch(home, /managedAgents\.filter\(\(agent\) => agent\.verified\)|publicAgents\.slice/);
   assert.match(home, /function AgentCarousel/);
-  assert.match(home, /Every agent is checked by OG Landmark/);
+  assert.match(home, /Business Associate profiles are reviewed by OG Landmark/);
   assert.match(home, /agentTrack/);
   const start = home.indexOf('function AgentCard');
   const end = home.indexOf('const ac =', start);

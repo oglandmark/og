@@ -36,6 +36,7 @@ const ROLE_COLORS: Record<string, string> = {
 };
 
 const ROLES = ['User', 'Agent', 'Developer', 'Admin'];
+const roleDisplayLabel = (role: string) => role === 'Agent' ? 'Business Associate' : role;
 
 export default function AdminUsers() {
   const colors = useColors();
@@ -150,8 +151,8 @@ export default function AdminUsers() {
   function handleAgentCoverAccess(user: ApiUser) {
     const enabled = user.agentCoverUploadEnabled !== true;
     Alert.alert(
-      enabled ? 'Enable Agent cover uploads?' : 'Disable Agent cover uploads?',
-      `${enabled ? 'Allow' : 'Stop'} ${user.name} from adding or removing an Agent cover photo?`,
+      enabled ? 'Enable Business Associate cover uploads?' : 'Disable Business Associate cover uploads?',
+      `${enabled ? 'Allow' : 'Stop'} ${user.name} from managing a public profile cover photo?`,
       [
         { text: 'Cancel', style: 'cancel' },
         {
@@ -163,7 +164,7 @@ export default function AdminUsers() {
             } catch (cause) {
               Alert.alert(
                 'Error',
-                cause instanceof Error ? cause.message : 'Could not update Agent cover access.',
+                cause instanceof Error ? cause.message : 'Could not update Business Associate cover access.',
               );
             }
           },
@@ -202,7 +203,7 @@ export default function AdminUsers() {
           <Text style={[s.name, { color: colors.foreground }]}>{item.name}</Text>
           <Text style={[s.email, { color: colors.mutedForeground }]} numberOfLines={1}>{item.email}</Text>
           <View style={[s.roleBadge, { backgroundColor: roleColor + '18' }]}>
-            <Text style={[s.roleText, { color: roleColor }]}>{item.role}</Text>
+            <Text style={[s.roleText, { color: roleColor }]}>{roleDisplayLabel(item.role)}</Text>
           </View>
           <Text style={[s.email, { color: item.status === 'Suspended' ? colors.destructive : colors.success, marginTop: 5, fontWeight: '700' }]}>
             {item.status === 'Suspended' ? 'Suspended' : 'Active'}
@@ -260,7 +261,7 @@ export default function AdminUsers() {
         <Pressable onPress={() => router.back()} hitSlop={8} style={[s.headerIcon, glassControlStyle(colors, 'secondary')]}>
           <Feather name="arrow-left" size={20} color="#FFFDF7" />
         </Pressable>
-        <Text style={s.headerTitle}>{roleFilter === 'agents' ? 'Agents' : 'Users'} ({filtered.length})</Text>
+        <Text style={s.headerTitle}>{roleFilter === 'agents' ? 'Business Associates' : 'Users'} ({filtered.length})</Text>
         <NavyGradientPressable onPress={() => openEditor()} accessibilityRole="button" accessibilityLabel="Add user" style={[s.addButton, glassControlStyle(colors, 'action')]}>
           <Feather name="user-plus" size={17} color={colors.actionForeground} />
           <Text style={{ color: colors.actionForeground, fontWeight: '700', fontSize: 12 }}>Add</Text>
@@ -270,7 +271,7 @@ export default function AdminUsers() {
       <View style={[s.filterRow, { backgroundColor: colors.card, borderBottomColor: colors.border }]}>
         {([
           { key: 'all', label: 'All users' },
-          { key: 'agents', label: 'Agents' },
+          { key: 'agents', label: 'Business Associates' },
         ] as const).map(option => {
           const selected = roleFilter === option.key;
           return (
@@ -372,7 +373,7 @@ export default function AdminUsers() {
               ))}
               <Text style={[s.fieldLabel, { color: colors.mutedForeground }]}>ROLE</Text>
               <View style={s.optionRow}>
-                {ROLES.map((role) => <Pressable key={role} onPress={() => setForm((current) => ({ ...current, role }))} style={[s.option, glassControlStyle(colors, form.role === role ? 'selected' : 'secondary')]}><Text style={{ color: form.role === role ? colors.selectionForeground : colors.foreground, fontWeight: '700', fontSize: 12 }}>{role}</Text></Pressable>)}
+                {ROLES.map((role) => <Pressable key={role} onPress={() => setForm((current) => ({ ...current, role }))} style={[s.option, glassControlStyle(colors, form.role === role ? 'selected' : 'secondary')]}><Text style={{ color: form.role === role ? colors.selectionForeground : colors.foreground, fontWeight: '700', fontSize: 12 }}>{roleDisplayLabel(role)}</Text></Pressable>)}
               </View>
               {editingUser ? <>
                 <Text style={[s.fieldLabel, { color: colors.mutedForeground }]}>ACCOUNT STATUS</Text>

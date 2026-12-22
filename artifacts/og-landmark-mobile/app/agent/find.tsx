@@ -130,8 +130,8 @@ export default function FindAgentScreen() {
             <Feather name="arrow-left" size={18} color={colors.foreground} />
           </Pressable>
           <View style={{ flex: 1 }}>
-            <Text style={[st.eyebrow, { color: colors.primary }]}>AGENT DIRECTORY</Text>
-            <Text style={[st.title, { color: colors.foreground }]}>Verified Agents</Text>
+            <Text style={[st.eyebrow, { color: colors.primary }]}>BUSINESS ASSOCIATE DIRECTORY</Text>
+            <Text style={[st.title, { color: colors.foreground }]}>Verified Business Associates</Text>
           </View>
           {hasFilters && (
             <Pressable testID="agent-directory-reset" onPress={resetFilters} hitSlop={8} style={[st.resetBtn, glassControlStyle(colors, 'secondary')]}>
@@ -161,7 +161,7 @@ export default function FindAgentScreen() {
             </View>
           </View>
           <Text style={[st.heroSubtitle, { color: colors.marketplaceSurface }]}>
-            Browse verified agent profiles serving Okara District and nearby areas.
+            Browse verified Business Associate profiles serving Okara District and nearby areas.
           </Text>
           <View style={[st.heroFooter, { borderTopColor: colors.marketplaceSurface + '30' }]}>
             <View style={st.heroTrustLabel}>
@@ -203,7 +203,7 @@ export default function FindAgentScreen() {
           testID="agent-directory-verified-toggle"
           accessibilityRole="switch"
           accessibilityState={{ checked: verifiedOnly }}
-          accessibilityLabel="Show verified agents only"
+          accessibilityLabel="Show verified Business Associates only"
           onPress={() => setVerifiedOnly(!verifiedOnly)}
           style={({ pressed }) => [
             st.verifiedToggle,
@@ -215,7 +215,7 @@ export default function FindAgentScreen() {
           </View>
           <View style={st.verifiedToggleCopy}>
             <Text style={[st.verifiedToggleText, { color: verifiedOnly ? colors.selectionForeground : colors.foreground }]}>
-              Verified agents only
+              Verified Business Associates only
             </Text>
             <Text style={[st.verifiedToggleHint, { color: colors.mutedForeground }]}>
               Hide profiles without a verification badge.
@@ -314,7 +314,7 @@ export default function FindAgentScreen() {
       <AnimatedReveal delay={170} distance={6}>
         <View style={st.resultRow}>
           <Text style={[st.resultCount, { color: colors.foreground }]}>
-            {filtered.length} {filtered.length === 1 ? 'agent' : 'agents'} found
+            {filtered.length} {filtered.length === 1 ? 'Business Associate' : 'Business Associates'} found
           </Text>
           {hasFilters && (
             <Pressable testID="agent-directory-clear-filters" onPress={resetFilters} hitSlop={8} style={glassControlStyle(colors, 'secondary')}>
@@ -328,14 +328,14 @@ export default function FindAgentScreen() {
       {loading ? (
         <GlassCard style={st.empty} contentStyle={st.emptyContent}>
           <ActivityIndicator size="small" color={colors.action} />
-          <Text style={[st.emptyText, { color: colors.mutedForeground }]}>Loading agents…</Text>
+          <Text style={[st.emptyText, { color: colors.mutedForeground }]}>Loading Business Associates…</Text>
         </GlassCard>
       ) : loadError ? (
         <GlassCard style={st.empty} contentStyle={st.emptyContent}>
           <View style={[st.emptyIcon, { backgroundColor: colors.accent }]}>
             <Feather name="wifi-off" size={24} color={colors.accentForeground} />
           </View>
-          <Text style={[st.emptyTitle, { color: colors.foreground }]}>Could not load agents</Text>
+          <Text style={[st.emptyTitle, { color: colors.foreground }]}>Could not load Business Associates</Text>
           <Text style={[st.emptyText, { color: colors.mutedForeground }]}>{loadError}</Text>
           <NavyGradientPressable testID="agent-directory-retry" onPress={() => void loadAgents()} style={[st.emptyBtn, glassControlStyle(colors, 'action')]}>
             <Text style={[st.emptyBtnText, { color: colors.actionForeground }]}>Try again</Text>
@@ -353,7 +353,7 @@ export default function FindAgentScreen() {
             <View style={[st.emptyIcon, { backgroundColor: colors.accent }]}>
               <Feather name="users" size={24} color={colors.accentForeground} />
             </View>
-            <Text style={[st.emptyTitle, { color: colors.foreground }]}>No agents match</Text>
+            <Text style={[st.emptyTitle, { color: colors.foreground }]}>No Business Associates match</Text>
             <Text style={[st.emptyText, { color: colors.mutedForeground }]}>
               Try a different specialty, location, or experience level.
             </Text>

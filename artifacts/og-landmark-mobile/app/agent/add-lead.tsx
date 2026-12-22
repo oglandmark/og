@@ -123,7 +123,7 @@ export default function AddLeadScreen() {
               <Feather name="arrow-left" size={20} color={colors.foreground} />
             </Pressable>
             <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text style={[al.eyebrow, { color: colors.action }]}>AGENT CRM</Text>
+              <Text style={[al.eyebrow, { color: colors.action }]}>BUSINESS ASSOCIATE CRM</Text>
               <Text style={[al.title, { color: colors.foreground }]}>Add New Lead</Text>
             </View>
           </View>

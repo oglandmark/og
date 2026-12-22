@@ -3,7 +3,7 @@ name: Mobile polish guardrails
 description: Durable UI rules for extending the OG Landmark Expo app without changing its product identity or creating invalid web markup.
 ---
 
-Use shared semantic tokens and reusable controls for mobile UI. Legacy mobile pages should use the Homepage palette: pale blue-gray (#F3F5F9) canvases, white cards, navy text, bright-blue actions and selections, and gold accents. Keep a cream-backed navy app icon. Use the approved OG Landmark house-and-OG symbol and wordmark across the mobile app and website, with navy artwork on light surfaces and creamy-white artwork on dark/photo surfaces. Keep the former three-pillar mark out of the product. The Home header must show the full “OG LANDMARK” wordmark beside the mark; keep app icons symbol-only and use symbol-only marks in other compact headers unless requested otherwise. Interactive property cards must keep their image, favorite, share, and media controls outside the body detail press target; do not nest pressable controls inside another pressable.
+Use shared semantic tokens and reusable controls for mobile UI. Legacy mobile pages should use the Homepage palette: pale blue-gray (#F3F5F9) canvases, white cards, navy text, bright-blue actions and selections, and gold accents. Use the user-approved navy-backed app icon with its white mark; use the transparent white mark on navy for Android adaptive artwork. Use the approved OG Landmark house-and-OG symbol and wordmark across the mobile app and website, with navy artwork on light surfaces and creamy-white artwork on dark/photo surfaces. Keep the former three-pillar mark out of the product. The Home header must show the full “OG LANDMARK” wordmark beside the mark; keep app icons symbol-only and use symbol-only marks in other compact headers unless requested otherwise. Interactive property cards must keep their image, favorite, share, and media controls outside the body detail press target; do not nest pressable controls inside another pressable.
 
 Guest Post an Ad copy should address anyone publishing a property, not label the user only as a seller.
 
@@ -45,11 +45,17 @@ The newly uploaded house-and-OG symbol and “OG LANDMARK” wordmark are the of
 
 **How to apply:** Keep both transparent contrast variants available, preserve the official wordmark in visible brand lockups, and leave unrelated page layouts unchanged.
 
-Mobile page canvases use #F3F5F9 with white cards, blue actions, and restrained gold accents; the static startup splash keeps the reference blue gradient and white logo. Keep the cream app-icon background unchanged.
+Mobile page canvases use #F3F5F9 with white cards, blue actions, and restrained gold accents; the static startup splash keeps the reference blue gradient and white logo. Keep the approved navy app-icon background.
 
 **Why:** On December 21, 2026, the user asked for all older mobile app pages, including Privacy Policy and similar screens, to match the Homepage theme.
 
 **How to apply:** Use the Homepage semantic palette on legacy routes while keeping the startup splash static and edge-to-edge. Preserve other app logo animations and the app icon.
+
+Use “Business Associate” and “Business Associates” in visible mobile copy. Preserve the existing role codes, API fields and values, routes, and internal identifiers; map public labels at the display layer.
+
+**Why:** The user requested professional replacement of visible “Agent” wording without changing app or API behavior.
+
+**How to apply:** Update English and Urdu display copy and accessibility labels, while keeping internal role values and data contracts unchanged.
 
 **Why:** The user requested a looping animation on the OG-and-roof mark in the mobile app, starting ten seconds after each page opens.
 

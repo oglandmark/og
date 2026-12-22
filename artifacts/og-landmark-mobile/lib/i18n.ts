@@ -36,13 +36,13 @@ const translations = {
     buyerTitleUrdu: 'خریدار / صارف',
     buyerDesc: 'For buying, renting or selling property',
     buyerP1: 'Browse properties',
-    buyerP2: 'Contact agents',
+    buyerP2: 'Connect with Business Associates',
     buyerP3: 'Schedule visits',
     buyerP4: 'Save properties',
 
-    agentTitle: 'Agent / Dealer',
-    agentTitleUrdu: 'ایجنٹ / ڈیلر',
-    agentDesc: 'For professional property dealers and agents',
+    agentTitle: 'Business Associate',
+    agentTitleUrdu: 'بزنس ایسوسی ایٹ',
+    agentDesc: 'For property professionals who represent clients and manage listings',
     agentP1: 'List properties',
     agentP2: 'Manage leads',
     agentP3: 'Handle clients',
@@ -107,7 +107,7 @@ const translations = {
     purposeInvest: 'For investment',
 
     // ── Agent registration ────────────────────────────
-    agentRegEyebrow: 'AGENT REGISTRATION',
+    agentRegEyebrow: 'BUSINESS ASSOCIATE REGISTRATION',
     agentRegTitle: 'Create professional account',
     agentRegSub: 'Your account will be activated after verification',
     agentVerifyNotice: 'Account requires admin verification — 24-48 hours after submission',
@@ -117,7 +117,7 @@ const translations = {
     agencyNamePlaceholder: 'Agency name',
     experienceLabel: 'Experience',
     specLabel: 'Specialization (Select multiple)',
-    agentCreateBtn: 'Create Agent Account',
+    agentCreateBtn: 'Create Business Associate Account',
 
     exp0: 'Less than 1 year',
     exp1: '1-3 years',
@@ -224,7 +224,7 @@ const translations = {
     tabProfile: 'Profile',
 
     // ── Dashboard ─────────────────────────────────────
-    agentPortal: 'Agent Portal',
+    agentPortal: 'Business Associate Portal',
     developerPortal: 'Developer Portal',
     hiGreeting: 'Hello',
     verificationPending: 'Verification Pending',
@@ -488,7 +488,7 @@ const translations = {
     teamInactiveLabel: 'Inactive',
     assignedLeadsLabel: 'Leads',
     teamRoleSales: 'Sales Rep',
-    teamRoleAgent: 'Agent',
+    teamRoleAgent: 'Business Associate',
     teamRoleManager: 'Manager',
     teamRoleAdmin: 'Admin',
     errTeamName: 'Name is required',
@@ -548,7 +548,7 @@ const translations = {
     logout: 'Logout',
 
     // ── Listings ──────────────────────────────────────
-    listingsEyebrow: 'AGENT PORTAL',
+    listingsEyebrow: 'BUSINESS ASSOCIATE PORTAL',
     listingsTitle: 'My Listings',
     addBtn: 'Add',
     totalLabel: 'Total',
@@ -568,7 +568,7 @@ const translations = {
     shareBtn: 'Share',
 
     // ── Leads ─────────────────────────────────────────
-    leadsEyebrow: 'AGENT CRM',
+    leadsEyebrow: 'BUSINESS ASSOCIATE CRM',
     leadsTitle: 'Leads',
     leadsTotalDesc: 'total leads',
     leadsNewDesc: 'new',
@@ -588,11 +588,11 @@ const translations = {
     // ── Profile ───────────────────────────────────────
     profileHi: 'Hello',
     buyerAccount: 'Buyer Account',
-    agentAccount: 'Agent Account',
+    agentAccount: 'Business Associate Account',
     developerAccount: 'Developer Account',
     serviceAccount: 'Service Provider',
     activityLabel: 'Your Activity',
-    agentActivity: 'Agent Activity',
+    agentActivity: 'Business Associate Activity',
     devActivity: 'Developer Activity',
     inquiries: 'Inquiries',
     saved: 'Saved',
@@ -766,13 +766,13 @@ const translations = {
     buyerTitleUrdu: 'Buyer / Property User',
     buyerDesc: 'جائیداد خریدنے، کرایے پر لینے یا بیچنے کے لیے',
     buyerP1: 'پراپرٹیز براؤز کریں',
-    buyerP2: 'ایجنٹ سے رابطہ کریں',
+    buyerP2: 'بزنس ایسوسی ایٹس سے رابطہ کریں',
     buyerP3: 'وزٹ شیڈول کریں',
     buyerP4: 'پراپرٹیز محفوظ کریں',
 
-    agentTitle: 'ایجنٹ / ڈیلر',
-    agentTitleUrdu: 'Agent / Dealer',
-    agentDesc: 'پیشہ ور جائیداد ڈیلرز اور ایجنٹس کے لیے',
+    agentTitle: 'بزنس ایسوسی ایٹ',
+    agentTitleUrdu: 'Business Associate',
+    agentDesc: 'جائیداد کے پیشہ ور افراد کے لیے، جو کلائنٹس کی رہنمائی اور لسٹنگز کا انتظام کرتے ہیں',
     agentP1: 'پراپرٹیز لسٹ کریں',
     agentP2: 'لیڈز منظم کریں',
     agentP3: 'کلائنٹس سنبھالیں',
@@ -837,7 +837,7 @@ const translations = {
     purposeInvest: 'سرمایہ کاری کے لیے',
 
     // ── Agent registration ────────────────────────────
-    agentRegEyebrow: 'ایجنٹ رجسٹریشن',
+    agentRegEyebrow: 'بزنس ایسوسی ایٹ رجسٹریشن',
     agentRegTitle: 'پیشہ ورانہ اکاؤنٹ بنائیں',
     agentRegSub: 'تصدیق کے بعد آپ کا اکاؤنٹ فعال ہو جائے گا',
     agentVerifyNotice: 'اکاؤنٹ جمع ہونے کے بعد 24-48 گھنٹے میں ایڈمن تصدیق کرے گا',
@@ -847,7 +847,7 @@ const translations = {
     agencyNamePlaceholder: 'ایجنسی کا نام',
     experienceLabel: 'تجربہ',
     specLabel: 'خصوصیت (متعدد منتخب کریں)',
-    agentCreateBtn: 'ایجنٹ اکاؤنٹ بنائیں',
+    agentCreateBtn: 'بزنس ایسوسی ایٹ اکاؤنٹ بنائیں',
 
     exp0: '1 سال سے کم',
     exp1: '1-3 سال',
@@ -954,7 +954,7 @@ const translations = {
     tabProfile: 'پروفائل',
 
     // ── Dashboard ─────────────────────────────────────
-    agentPortal: 'ایجنٹ پورٹل',
+    agentPortal: 'بزنس ایسوسی ایٹ پورٹل',
     developerPortal: 'ڈویلپر پورٹل',
     hiGreeting: 'السلام علیکم',
     verificationPending: 'تصدیق جاری ہے',
@@ -1214,7 +1214,7 @@ const translations = {
     teamInactiveLabel: 'غیر فعال',
     assignedLeadsLabel: 'لیڈز',
     teamRoleSales: 'سیلز نمائندہ',
-    teamRoleAgent: 'ایجنٹ',
+    teamRoleAgent: 'بزنس ایسوسی ایٹ',
     teamRoleManager: 'مینیجر',
     teamRoleAdmin: 'ایڈمن',
     errTeamName: 'نام ضروری ہے',
@@ -1274,7 +1274,7 @@ const translations = {
     logout: 'لاگ آؤٹ',
 
     // ── Listings ──────────────────────────────────────
-    listingsEyebrow: 'ایجنٹ پورٹل',
+    listingsEyebrow: 'بزنس ایسوسی ایٹ پورٹل',
     listingsTitle: 'میری فہرستیں',
     addBtn: 'شامل',
     totalLabel: 'کل',
@@ -1294,7 +1294,7 @@ const translations = {
     shareBtn: 'شیئر',
 
     // ── Leads ─────────────────────────────────────────
-    leadsEyebrow: 'ایجنٹ CRM',
+    leadsEyebrow: 'بزنس ایسوسی ایٹ CRM',
     leadsTitle: 'لیڈز',
     leadsTotalDesc: 'کل لیڈز',
     leadsNewDesc: 'نئے',
@@ -1314,11 +1314,11 @@ const translations = {
     // ── Profile ───────────────────────────────────────
     profileHi: 'السلام علیکم',
     buyerAccount: 'خریدار اکاؤنٹ',
-    agentAccount: 'ایجنٹ اکاؤنٹ',
+    agentAccount: 'بزنس ایسوسی ایٹ اکاؤنٹ',
     developerAccount: 'ڈویلپر اکاؤنٹ',
     serviceAccount: 'سروس فراہم کنندہ',
     activityLabel: 'آپ کی سرگرمی',
-    agentActivity: 'ایجنٹ سرگرمی',
+    agentActivity: 'بزنس ایسوسی ایٹ سرگرمی',
     devActivity: 'ڈویلپر سرگرمی',
     inquiries: 'انکوائریاں',
     saved: 'محفوظ',
@@ -1647,8 +1647,19 @@ const literalUrdu: Record<string, string> = {
   'Multi Storey': 'کثیر منزلہ',
   'Owner': 'مالک',
   'Verified Owner': 'تصدیق شدہ مالک',
-  'Agent': 'ایجنٹ',
-  'Verified Agent': 'تصدیق شدہ ایجنٹ',
+  'Business Associate': 'بزنس ایسوسی ایٹ',
+  'Business Associates': 'بزنس ایسوسی ایٹس',
+  'Verified Business Associate': 'تصدیق شدہ بزنس ایسوسی ایٹ',
+  'Verified Business Associates': 'تصدیق شدہ بزنس ایسوسی ایٹس',
+  'Authorized Business Associate': 'مجاز بزنس ایسوسی ایٹ',
+  'BUSINESS ASSOCIATE': 'بزنس ایسوسی ایٹ',
+  'BUSINESS ASSOCIATES': 'بزنس ایسوسی ایٹس',
+  'VERIFIED BUSINESS ASSOCIATE': 'تصدیق شدہ بزنس ایسوسی ایٹ',
+  'VERIFIED BUSINESS ASSOCIATES': 'تصدیق شدہ بزنس ایسوسی ایٹس',
+  'BUSINESS ASSOCIATE PORTAL': 'بزنس ایسوسی ایٹ پورٹل',
+  'BUSINESS ASSOCIATE CRM': 'بزنس ایسوسی ایٹ CRM',
+  'BUSINESS ASSOCIATE DIRECTORY': 'بزنس ایسوسی ایٹ ڈائریکٹری',
+  'BUSINESS ASSOCIATE PROFILE': 'بزنس ایسوسی ایٹ پروفائل',
   'Developer': 'ڈویلپر',
   'Verified Developer': 'تصدیق شدہ ڈویلپر',
   'Company': 'کمپنی',
@@ -1748,9 +1759,19 @@ const englishToUrdu = new Map<string, string>(
 Object.entries(literalUrdu).forEach(([english, urdu]) => englishToUrdu.set(english, urdu));
 
 export function translateText(lang: Lang, text: string): string {
-  if (lang !== 'ur' || !text) return text;
-  const leading = text.match(/^\s*/)?.[0] ?? '';
-  const trailing = text.match(/\s*$/)?.[0] ?? '';
-  const core = text.trim();
+  if (!text) return text;
+  const professionalized = text.replace(/\bagents?\b/gi, (term) => {
+    const plural = term.toLowerCase() === 'agents';
+    const isUppercase = term === term.toUpperCase();
+    const isTitleCase = term[0] === term[0].toUpperCase();
+    const replacement = plural ? 'business associates' : 'business associate';
+    if (isUppercase) return replacement.toUpperCase();
+    if (isTitleCase) return replacement.replace(/\b\w/g, (letter) => letter.toUpperCase());
+    return replacement;
+  });
+  if (lang !== 'ur') return professionalized;
+  const leading = professionalized.match(/^\s*/)?.[0] ?? '';
+  const trailing = professionalized.match(/\s*$/)?.[0] ?? '';
+  const core = professionalized.trim();
   return `${leading}${englishToUrdu.get(core) ?? core}${trailing}`;
 }

@@ -237,7 +237,7 @@ test('signed-in role shortcuts, Buyer routes, and Admin-only destinations remain
   ]) {
     assert.ok(profile.includes(route), `signed-in Profile is missing ${route}`);
   }
-  assert.match(profile, /role === 'agent' && \([\s\S]*?Agent Activity[\s\S]*?Leads/);
+  assert.match(profile, /role === 'agent' && \([\s\S]*?Business Associate Activity[\s\S]*?Leads/);
   assert.match(profile, /role === 'developer' && \([\s\S]*?Developer Activity[\s\S]*?My Projects/);
   assert.match(profile, /role === 'admin' && <>[\s\S]*?Admin Dashboard[\s\S]*?Property Management[\s\S]*?User Management/);
 });

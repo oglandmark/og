@@ -38,7 +38,7 @@ test('Agent profile uses the branded, borderless marketplace presentation', () =
   assert.match(screen, /backgroundColor: colors\.marketplaceCanvas/);
   assert.match(screen, /<BrandMark inverse compact showName=\{false\}/);
   assert.match(screen, /<ProfileSectionHeading title="Client Reviews"/);
-  assert.match(screen, /<ProfileSectionHeading title="Agent Listings"/);
+  assert.match(screen, /<ProfileSectionHeading title="Business Associate Listings"/);
   assert.match(screen, /styles\.profileCard/);
   assert.match(screen, /marketplaceGold/);
   assert.match(screen, /section:\s*\{[^}]*borderRadius:/);

@@ -450,7 +450,7 @@ function PropertyCardInner({
           style={({ pressed }) => [ctaStyles.callBtn, compactControls && ctaStyles.compactButton, { ...glassControlStyle(colors, 'action'), opacity: pressed ? 0.82 : 1 }]}
           hitSlop={6}
           accessibilityRole="button"
-          accessibilityLabel="Call agent"
+          accessibilityLabel="Call Business Associate"
         >
           <Feather name="phone" size={14} color={colors.actionForeground} />
           <Text style={[ctaStyles.callTxt, homeCompact && ctaStyles.homeCompactText, { color: colors.actionForeground }]}>Call</Text>
@@ -461,7 +461,7 @@ function PropertyCardInner({
           style={({ pressed }) => [ctaStyles.waBtn, glassControlStyle(colors, 'secondary'), { opacity: pressed ? 0.75 : 1 }]}
           hitSlop={6}
           accessibilityRole="button"
-          accessibilityLabel="WhatsApp agent"
+          accessibilityLabel="WhatsApp Business Associate"
         >
           <WhatsAppLogo size={compact ? 30 : homeCompact ? 22 : 34} />
         </Pressable>

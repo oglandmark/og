@@ -34,8 +34,8 @@ test('Home and profile screens only show Agents from the managed directory', () 
     homeScreen,
     /const visibleAgents = managedAgents;/,
   );
-  assert.match(homeScreen, /<AnimatedReveal delay=\{260\}>[\s\S]*?VERIFIED PROFESSIONALS/);
-  assert.match(homeScreen, /No Agents are available right now\./);
+  assert.match(homeScreen, /<AnimatedReveal delay=\{260\}>[\s\S]*?VERIFIED BUSINESS ASSOCIATES/);
+  assert.match(homeScreen, /No verified Business Associates are available right now\./);
   assert.doesNotMatch(homeScreen, /\{visibleAgents\.length > 0 && <AnimatedReveal/);
   assert.doesNotMatch(homeScreen, /SAMPLE_AGENTS/);
   assert.match(
@@ -70,7 +70,7 @@ test('Find Agents loads the public Admin-managed directory and maps records to m
   assert.match(mobileApi, /propertyFeedFetch<ApiAgent\[\]>/);
   assert.match(mobileApiBase, /pathname === '\/api\/mobile-agents'\) return `\/api\/preview\/live\/mobile-agents\$\{query\}`/);
   assert.match(findAgentScreen, /const records = await getAgents\(\);\s*setAgents\(records\.map\(apiAgentToSample\)\)/);
-  assert.match(agentData, /const displayName = agent\.displayName \|\| agent\.name \|\| 'Property Agent'/);
+  assert.match(agentData, /const displayName = agent\.displayName \|\| agent\.name \|\| 'Business Associate'/);
   assert.match(agentData, /agency: agent\.agency \|\| agent\.title \|\| agent\.specialization/);
 });
 

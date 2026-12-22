@@ -4,7 +4,7 @@
     "slug": "og-landmark-uin4dnqfp8-zl28mrpom",
     "version": "6.0.2",
     "orientation": "portrait",
-    "icon": "./assets/images/og-landmark-app-icon.png",
+    "icon": "./assets/images/og-landmark-launcher-icon.png",
     "scheme": "og-land-mobile",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -20,10 +20,10 @@
       "package": "com.oglandmark.app",
       "versionCode": 68,
       "softwareKeyboardLayoutMode": "resize",
-      "icon": "./assets/images/og-landmark-app-icon.png",
+      "icon": "./assets/images/og-landmark-launcher-icon.png",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/og-landmark-adaptive-foreground.png",
-        "backgroundColor": "#F7F2E5"
+        "backgroundColor": "#001F3F"
       },
       "permissions": [
         "ACCESS_FINE_LOCATION",
@@ -37,7 +37,7 @@
       "backgroundColor": "#004D91"
     },
     "web": {
-      "favicon": "./assets/images/og-landmark-app-icon.png",
+      "favicon": "./assets/images/og-landmark-launcher-icon.png",
       "output": "static"
     },
     "assetBundlePatterns": [

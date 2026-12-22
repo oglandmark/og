@@ -7,7 +7,6 @@ const projectRoot = process.cwd();
 const alphaThreshold = 16;
 const maskSafeFraction = 66 / 108;
 const centerToleranceFraction = 0.05;
-const mobilePalette = new Set(["F7F2E5", "FFFDF7", "001F3F"]);
 
 function fail(message) {
   console.error(`Brand asset check failed: ${message}`);
@@ -109,6 +108,14 @@ function getRgbaPngAlphaBounds(assetPath, { allowEmpty = false, requireSquare = 
   let maxX = -1;
   let maxY = -1;
   const visibleColors = new Set();
+  const samples = {};
+  const samplePoints = {
+    topLeft: [0, 0],
+    topRight: [width - 1, 0],
+    bottomLeft: [0, height - 1],
+    bottomRight: [width - 1, height - 1],
+    center: [Math.floor(width / 2), Math.floor(height / 2)],
+  };
 
   for (let y = 0; y < height; y += 1) {
     const sourceOffset = y * (rowLength + 1);
@@ -145,6 +152,20 @@ function getRgbaPngAlphaBounds(assetPath, { allowEmpty = false, requireSquare = 
     for (let x = 0; x < width; x += 1) {
       const pixelOffset = x * bytesPerPixel;
       const alpha = row[pixelOffset + 3];
+      if (
+        (x === 0 && y === 0) ||
+        (x === width - 1 && y === 0) ||
+        (x === 0 && y === height - 1) ||
+        (x === width - 1 && y === height - 1) ||
+        (x === samplePoints.center[0] && y === samplePoints.center[1])
+      ) {
+        const sample = [...row.subarray(pixelOffset, pixelOffset + bytesPerPixel)];
+        if (x === 0 && y === 0) samples.topLeft = sample;
+        if (x === width - 1 && y === 0) samples.topRight = sample;
+        if (x === 0 && y === height - 1) samples.bottomLeft = sample;
+        if (x === width - 1 && y === height - 1) samples.bottomRight = sample;
+        if (x === samplePoints.center[0] && y === samplePoints.center[1]) samples.center = sample;
+      }
       if (alpha > 0) {
         visibleColors.add(
           [row[pixelOffset], row[pixelOffset + 1], row[pixelOffset + 2]]
@@ -166,7 +187,7 @@ function getRgbaPngAlphaBounds(assetPath, { allowEmpty = false, requireSquare = 
   if (maxX < 0 && !allowEmpty) {
     fail("Adaptive foreground has no visible artwork.");
   }
-  return { width, height, minX, minY, maxX, maxY, visibleColors };
+  return { width, height, minX, minY, maxX, maxY, visibleColors, samples };
 }
 
 function checkPalette(assetPath, allowedColors, requiredColors = []) {
@@ -218,7 +239,7 @@ function checkPalette(assetPath, allowedColors, requiredColors = []) {
 
 function checkAdaptiveForeground(assetPath) {
   const bounds = getRgbaPngAlphaBounds(assetPath);
-  checkPalette(assetPath, new Set(["001F3F"]), ["001F3F"]);
+  checkPalette(assetPath, new Set(["FFFDF7"]), ["FFFDF7"]);
   const { width, height, minX, minY, maxX, maxY } = bounds;
   const safeInsetX = ((1 - maskSafeFraction) * width) / 2;
   const safeInsetY = ((1 - maskSafeFraction) * height) / 2;
@@ -253,6 +274,30 @@ function checkAdaptiveForeground(assetPath) {
   );
 }
 
+function checkLauncherIcon(assetPath) {
+  const { samples } = getRgbaPngAlphaBounds(assetPath);
+  const corners = [
+    samples.topLeft,
+    samples.topRight,
+    samples.bottomLeft,
+    samples.bottomRight,
+  ];
+  const darkBlue = (pixel) =>
+    pixel &&
+    pixel[3] >= 250 &&
+    pixel[0] < 80 &&
+    pixel[1] < 100 &&
+    pixel[2] > pixel[1];
+  if (!corners.every(darkBlue)) {
+    fail("The launcher icon must keep the supplied dark-blue full-bleed background.");
+  }
+  const center = samples.center;
+  if (!center || center[3] < 250 || center[0] < 220 || center[1] < 220 || center[2] < 220) {
+    fail("The launcher icon must show the supplied white logo at its center.");
+  }
+  console.log("✓ Launcher icon has a full-bleed dark-blue background and white center mark.");
+}
+
 const expoConfigResult = spawnSync("pnpm", ["exec", "expo", "config", "--json"], {
   cwd: projectRoot,
   encoding: "utf8",
@@ -275,8 +320,7 @@ try {
 
 console.log("Resolved Expo config successfully.");
 const appIcon = resolveAsset("iOS app icon", config.ios?.icon ?? config.icon);
-checkPalette(appIcon, mobilePalette, ["F7F2E5", "001F3F"]);
-console.log("✓ App icon uses only cream and navy.");
+checkLauncherIcon(appIcon);
 const adaptiveForeground = resolveAsset(
   "Android adaptive foreground",
   config.android?.adaptiveIcon?.foregroundImage
@@ -313,8 +357,8 @@ if (!splashOptions?.backgroundColor || !splashOptions?.dark?.backgroundColor) {
 if (splashOptions?.backgroundColor !== "#004D91" || splashOptions?.dark?.backgroundColor !== "#004D91") {
   fail("Native splash backgrounds must use the full-screen blue color.");
 }
-if (config.android?.adaptiveIcon?.backgroundColor !== "#F7F2E5") {
-  fail("Android adaptive icon background must use the cream app canvas color.");
+if (config.android?.adaptiveIcon?.backgroundColor !== "#001F3F") {
+  fail("Android adaptive icon background must use the full-screen navy color.");
 }
 if (
   config.androidStatusBar?.backgroundColor !== "#004D91" ||

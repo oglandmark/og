@@ -33,7 +33,7 @@ test('login keeps the reference hero, remembered state, social buttons, and gues
   assert.doesNotMatch(login, /router\.replace\('\/\(tabs\)\/profile'\)/);
   assert.match(login, /StatusBar style="light"/);
   assert.match(login, /testID="login-continue-as-guest"/);
-  assert.match(login, /guestPressable: \{ minHeight: 32/);
+  assert.match(login, /guestPressable:\s*\{[^}]*minHeight: 32/);
   assert.match(login, /footerText: \{[^}]*lineHeight: 19/);
   assert.match(authUI, /primaryButtonText: \{[^}]*lineHeight: 22/);
   assert.match(authUI, /socialLabel: \{[^}]*lineHeight: 20/);
@@ -46,6 +46,17 @@ test('login keeps the reference hero, remembered state, social buttons, and gues
   assert.match(authUI, /name="google" brand/);
   assert.doesNotMatch(authUI, /<Text[^>]*>A<\/Text>/);
   assert.match(authUI, /showArrow = false/);
+});
+
+test('login helper links and social labels shrink or wrap on narrow screens', () => {
+  assert.match(login, /optionsRow:\s*\{[^}]*flexWrap: 'wrap'/);
+  assert.match(login, /forgotPressable:\s*\{[^}]*maxWidth: '56%'[^}]*flexShrink: 1/);
+  assert.match(login, /rememberRow:\s*\{[^}]*minWidth: 0[^}]*flexShrink: 1/);
+  assert.match(login, /footerRow:\s*\{[\s\S]*?flexWrap: 'wrap'/);
+  assert.match(login, /guestPressable:\s*\{[^}]*width: '100%'[^}]*alignItems: 'center'/);
+  assert.match(authUI, /content:\s*\{[\s\S]*?minWidth: 0/);
+  assert.match(authUI, /socialButton:\s*\{[^}]*minWidth: 0/);
+  assert.match(authUI, /socialLabel:\s*\{[^}]*flexShrink: 1/);
 });
 
 test('signup follows the reference field order and keeps the single public User account', () => {

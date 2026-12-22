@@ -466,6 +466,7 @@ const styles = StyleSheet.create({
   content: {
     flexGrow: 1,
     width: '100%',
+    minWidth: 0,
     alignSelf: 'center',
     gap: 9,
   },
@@ -490,6 +491,7 @@ const styles = StyleSheet.create({
   socialRow: { flexDirection: 'row', gap: 12 },
   socialButton: {
     flex: 1,
+    minWidth: 0,
     height: 56,
     borderRadius: 17,
     borderWidth: 1,
@@ -504,9 +506,9 @@ const styles = StyleSheet.create({
     shadowRadius: 9,
     elevation: 2,
   },
-  socialIconCircle: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  socialIconCircle: { flexShrink: 0, width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   socialProviderLetter: { fontFamily: 'Inter_700Bold', fontSize: 14, lineHeight: 17 },
-  socialLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
+  socialLabel: { minWidth: 0, flexShrink: 1, textAlign: 'center', fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
   socialModalBackdrop: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
   socialModalCard: { width: '100%', maxWidth: 360, alignItems: 'center', borderRadius: 24, padding: 24, gap: 12, elevation: 8 },
   socialModalIcon: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 18 },

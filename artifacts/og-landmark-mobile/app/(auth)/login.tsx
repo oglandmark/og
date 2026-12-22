@@ -157,7 +157,12 @@ export default function LoginScreen() {
           </View>
           <Text style={[styles.rememberText, { color: colors.marketplaceMuted }]}>{tr('authLoginRememberMe')}</Text>
         </View>
-        <Pressable onPress={() => router.push('/(auth)/forgot-password')} accessibilityRole="button" testID="login-forgot-password">
+        <Pressable
+          onPress={() => router.push('/(auth)/forgot-password')}
+          accessibilityRole="button"
+          testID="login-forgot-password"
+          style={styles.forgotPressable}
+        >
           <Text style={[styles.forgotText, { color: colors.marketplaceBlue }]}>{tr('authLoginForgotPassword')}</Text>
         </Pressable>
       </View>
@@ -179,11 +184,21 @@ export default function LoginScreen() {
       </View>
       <View style={[styles.footerRow, compactLogin && styles.compactFooterRow]}>
         <Text style={[styles.footerText, { color: colors.marketplaceMuted }]}>{tr('noAccount')}</Text>
-        <Pressable onPress={() => router.push('/(auth)/signup')} accessibilityRole="button" testID="login-signup">
+        <Pressable
+          onPress={() => router.push('/(auth)/signup')}
+          accessibilityRole="button"
+          testID="login-signup"
+          style={styles.footerLinkPressable}
+        >
           <Text style={[styles.footerLink, { color: colors.marketplaceBlue }]}>{tr('signUpWithEmail')}</Text>
         </Pressable>
       </View>
-      <Pressable onPress={() => router.replace('/(tabs)')} accessibilityRole="button" testID="login-continue-as-guest" style={styles.guestPressable}>
+      <Pressable
+        onPress={() => router.replace('/(tabs)')}
+        accessibilityRole="button"
+        testID="login-continue-as-guest"
+        style={styles.guestPressable}
+      >
         <Text style={[styles.guestLink, { color: colors.marketplaceNavy }]}>{tr('authContinueAsGuest')}</Text>
       </Pressable>
       </AuthScreenFrame>
@@ -204,16 +219,19 @@ const styles = StyleSheet.create({
   input: { flex: 1, minWidth: 0, borderWidth: 0, outlineWidth: 0, outlineColor: 'transparent', backgroundColor: 'transparent', fontFamily: 'Inter_400Regular', fontSize: 14, paddingVertical: 0 },
   passwordToggle: { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   passwordToggleText: { fontFamily: 'Inter_500Medium', fontSize: 12 },
-  optionsRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 3 },
+  optionsRow: { width: '100%', minWidth: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginTop: 3 },
+  forgotPressable: { minWidth: 0, maxWidth: '56%', flexShrink: 1, alignItems: 'flex-end' },
   primaryButtonSpacing: { marginTop: 4 },
   compactPrimaryButtonSpacing: { marginTop: 0 },
   socialSpacing: { marginTop: 12 },
   compactSocialSpacing: { marginTop: 5 },
-  rememberRow: { flexDirection: 'row', alignItems: 'center', gap: 9 },
+  rememberRow: { minWidth: 0, flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 9 },
   rememberCheck: { width: 22, height: 22, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
-  rememberText: { fontFamily: 'Inter_400Regular', fontSize: 13 },
-  forgotText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
+  rememberText: { flexShrink: 1, fontFamily: 'Inter_400Regular', fontSize: 13 },
+  forgotText: { flexShrink: 1, textAlign: 'right', fontFamily: 'Inter_600SemiBold', fontSize: 13, lineHeight: 18 },
   footerRow: {
+    width: '100%',
+    minWidth: 0,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -224,8 +242,9 @@ const styles = StyleSheet.create({
     paddingTop: 0,
   },
   compactFooterRow: { marginTop: 2, marginBottom: Platform.OS === 'android' ? 8 : 0 },
-  footerText: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19 },
-  footerLink: { fontFamily: 'Inter_700Bold', fontSize: 13, lineHeight: 19 },
-  guestPressable: { minHeight: 32, alignSelf: 'center', justifyContent: 'center', paddingVertical: 4 },
-  guestLink: { alignSelf: 'center', fontFamily: 'Inter_600SemiBold', fontSize: 13, lineHeight: 22 },
+  footerText: { minWidth: 0, flexShrink: 1, textAlign: 'center', fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19 },
+  footerLinkPressable: { minWidth: 0, maxWidth: '100%', flexShrink: 1 },
+  footerLink: { flexShrink: 1, textAlign: 'center', fontFamily: 'Inter_700Bold', fontSize: 13, lineHeight: 19 },
+  guestPressable: { width: '100%', minHeight: 32, alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center', paddingVertical: 4 },
+  guestLink: { maxWidth: '100%', flexShrink: 1, alignSelf: 'center', textAlign: 'center', fontFamily: 'Inter_600SemiBold', fontSize: 13, lineHeight: 22 },
 });

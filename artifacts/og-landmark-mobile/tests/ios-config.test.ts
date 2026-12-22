@@ -7,12 +7,23 @@ const appConfig = JSON.parse(readFileSync(
   fileURLToPath(new URL('../app.json', import.meta.url)),
   'utf8',
 )).expo;
+const easConfig = JSON.parse(readFileSync(
+  fileURLToPath(new URL('../eas.json', import.meta.url)),
+  'utf8',
+));
 
 test('iOS keeps the production bundle ID and enables iPad support', () => {
   assert.equal(appConfig.ios.bundleIdentifier, 'com.oglandmark.app');
   assert.equal(appConfig.ios.supportsTablet, true);
   assert.equal(appConfig.version, '6.0.2');
   assert.equal(appConfig.ios.buildNumber, '70');
+});
+
+test('production iOS uses the supported Xcode image configured for preview', () => {
+  assert.equal(
+    easConfig.build.production.ios.image,
+    easConfig.build.preview.ios.image,
+  );
 });
 
 test('iPad support does not unlock Android landscape behavior', () => {

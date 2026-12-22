@@ -28,7 +28,7 @@ Record OS version, device model, app version/build, API environment, outcome, an
 
 ## Supported test/build limits
 
-- The Expo app is configured for Android (`com.oglandmark.app`) and iOS (`com.oglandmark.app`); this record does not establish a minimum supported OS version.
+- The current Expo app config uses Android package `com.oglandmark.realestate` and iOS bundle ID `com.oglandmark.app`; this record does not establish a minimum supported OS version.
 - Native verification requires an installed Android/iOS app build. A browser preview cannot verify OS permission prompts, settings links, native gallery selection, or native WebView map camera gestures.
 - Native maps use the Mapbox-backed WebView renderer; the app's selected EAS build environment must include `EXPO_PUBLIC_MAPBOX_ACCESS_TOKEN`.
 - Automated GPS tests inject a provider and mocked geocoding; API media tests use fake uploaded files. Neither can establish physical-device GPS accuracy, real gallery behavior, carrier-network upload reliability, or production media hosting.

@@ -26,10 +26,11 @@ test('production iOS uses the supported Xcode image configured for preview', () 
   );
 });
 
-test('iPad support does not unlock Android landscape behavior', () => {
+test('new Android app identity remains separate from the iOS bundle ID', () => {
   assert.equal(appConfig.orientation, 'portrait');
-  assert.equal(appConfig.android.package, 'com.oglandmark.app');
-  assert.equal(appConfig.android.versionCode, 68);
+  assert.equal(appConfig.ios.bundleIdentifier, 'com.oglandmark.app');
+  assert.equal(appConfig.android.package, 'com.oglandmark.realestate');
+  assert.equal(appConfig.android.versionCode, 1);
 });
 
 test('Expo build metadata matches the connected owner and existing project', () => {

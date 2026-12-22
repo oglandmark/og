@@ -22,7 +22,7 @@ const homeScreen = readFileSync(
 test('installed app label uses the official short name while the Play title stays descriptive', () => {
   assert.equal(appConfig.expo.name, 'OG Landmark');
   assert.ok(appConfig.expo.name.length <= 30);
-  assert.equal(appConfig.expo.android.package, 'com.oglandmark.app');
+  assert.equal(appConfig.expo.android.package, 'com.oglandmark.realestate');
   assert.match(listing, /\*\*App title:\*\* OG Landmark Real Estate/);
 });
 

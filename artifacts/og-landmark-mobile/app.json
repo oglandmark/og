@@ -17,8 +17,8 @@
       }
     },
     "android": {
-      "package": "com.oglandmark.app",
-      "versionCode": 68,
+      "package": "com.oglandmark.realestate",
+      "versionCode": 1,
       "softwareKeyboardLayoutMode": "resize",
       "icon": "./assets/images/og-landmark-launcher-icon.png",
       "adaptiveIcon": {

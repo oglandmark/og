@@ -12,7 +12,7 @@ test('iOS keeps the production bundle ID and enables iPad support', () => {
   assert.equal(appConfig.ios.bundleIdentifier, 'com.oglandmark.app');
   assert.equal(appConfig.ios.supportsTablet, true);
   assert.equal(appConfig.version, '6.0.2');
-  assert.equal(appConfig.ios.buildNumber, '62');
+  assert.equal(appConfig.ios.buildNumber, '70');
 });
 
 test('iPad support does not unlock Android landscape behavior', () => {

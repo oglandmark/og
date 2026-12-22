@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { AppState, Platform, View } from 'react-native';
+import { AppState, Linking, Platform, View } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { setAudioModeAsync } from 'expo-audio';
 import type { NotificationResponse } from 'expo-notifications';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -8,6 +9,7 @@ import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-context';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { BrandedAlertHost } from '@/components/BrandedAlertHost';
+import { NotificationPermissionIntro } from '@/components/NotificationPermissionIntro';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
 import { PlayfairDisplay_500Medium, PlayfairDisplay_600SemiBold } from '@expo-google-fonts/playfair-display';
 import { useFonts, type FontSource } from 'expo-font';
@@ -26,11 +28,16 @@ import {
   clearLastNotificationResponse,
   getNotificationData,
   hasNotificationPermission,
+  getNotificationPermissionState,
   registerPushTokenForUser,
   subscribeToNotificationResponses,
 } from '@/lib/pushNotifications';
 import { markNotificationRead } from '@/lib/api';
 import { getOnboardingCompletion } from '@/lib/onboarding';
+import {
+  notificationIntroStorageKey,
+  shouldShowNotificationIntro,
+} from '@/lib/notificationOnboarding';
 
 SplashScreen.preventAutoHideAsync();
 const queryClient = new QueryClient();
@@ -46,8 +53,11 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
   const [splashReady, setSplashReady] = React.useState(false);
   const [splashDurationElapsed, setSplashDurationElapsed] = React.useState(false);
   const [hasCompletedOnboarding, setHasCompletedOnboarding] = React.useState<boolean | null>(null);
+  const [notificationIntroVisible, setNotificationIntroVisible] = React.useState(false);
+  const [notificationIntroCanAskAgain, setNotificationIntroCanAskAgain] = React.useState(true);
   const startupRouteHandled = React.useRef(false);
   const handledNotificationResponses = React.useRef(new Set<string>());
+  const notificationIntroCheckedForUser = React.useRef<string | null>(null);
   const webDirectionProps = Platform.OS === 'web'
     ? ({ dir: isRTL ? 'rtl' : 'ltr' } as any)
     : {};
@@ -177,6 +187,95 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
     };
   }, [user?.id]);
 
+  const isHomeRoute = segments[0] === '(tabs)' && segments.length === 1;
+
+  useEffect(() => {
+    if (!isLoggedIn || !user?.id) {
+      setNotificationIntroVisible(false);
+      notificationIntroCheckedForUser.current = null;
+      return;
+    }
+    if (!navigationReady || !splashDurationElapsed || !isHomeRoute || Platform.OS === 'web') return;
+
+    const userId = String(user.id);
+    if (notificationIntroCheckedForUser.current === userId) return;
+    notificationIntroCheckedForUser.current = userId;
+    let active = true;
+
+    const introTimer = setTimeout(() => {
+      void (async () => {
+        const storageKey = notificationIntroStorageKey(userId);
+        const [seen, permission] = await Promise.all([
+          AsyncStorage.getItem(storageKey).catch(() => null),
+          getNotificationPermissionState(),
+        ]);
+        if (!active) return;
+
+        const alreadySeen = Boolean(seen);
+        const shouldShow = shouldShowNotificationIntro({
+          isLoggedIn,
+          isHome: isHomeRoute,
+          platform: Platform.OS,
+          hasSeen: alreadySeen,
+          permissionGranted: permission.granted,
+          permissionSupported: permission.status !== 'unsupported',
+        });
+
+        if (shouldShow) {
+          setNotificationIntroCanAskAgain(permission.canAskAgain);
+          setNotificationIntroVisible(true);
+          return;
+        }
+
+        if (alreadySeen || permission.granted || permission.status === 'unsupported') {
+          await AsyncStorage.setItem(storageKey, 'seen').catch(() => undefined);
+        }
+      })().catch((error: unknown) => {
+        console.warn('[push] Could not check the first-login notification prompt.', error);
+      });
+    }, 500);
+
+    return () => {
+      active = false;
+      clearTimeout(introTimer);
+    };
+  }, [isHomeRoute, isLoggedIn, navigationReady, splashDurationElapsed, user?.id]);
+
+  const saveNotificationIntroChoice = React.useCallback(() => {
+    if (!user?.id) return;
+    void AsyncStorage.setItem(notificationIntroStorageKey(String(user.id)), 'seen')
+      .catch((error: unknown) => {
+        console.warn('[push] Could not save the notification prompt choice.', error);
+      });
+  }, [user?.id]);
+
+  const dismissNotificationIntro = React.useCallback(() => {
+    setNotificationIntroVisible(false);
+    saveNotificationIntroChoice();
+  }, [saveNotificationIntroChoice]);
+
+  const enableNotificationsFromIntro = React.useCallback(() => {
+    const userId = user?.id ? String(user.id) : null;
+    setNotificationIntroVisible(false);
+    saveNotificationIntroChoice();
+    if (!userId) return;
+
+    if (!notificationIntroCanAskAgain) {
+      void Linking.openSettings().catch((error: unknown) => {
+        console.warn('[push] Could not open notification settings.', error);
+      });
+      return;
+    }
+
+    void registerPushTokenForUser(userId).then((result) => {
+      if (result.status === 'denied') {
+        console.info('[push] Notification permission was not granted.');
+      }
+    }).catch((error: unknown) => {
+      console.warn('[push] Could not register notifications after permission.', error);
+    });
+  }, [notificationIntroCanAskAgain, saveNotificationIntroChoice, user?.id]);
+
   useEffect(() => {
     if (isLoading || hasCompletedOnboarding === null) return;
     let navigationTimer: ReturnType<typeof setTimeout> | undefined;
@@ -261,6 +360,12 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
           onSplashReady={handleSplashReady}
         />
       )}
+      <NotificationPermissionIntro
+        visible={notificationIntroVisible}
+        canAskAgain={notificationIntroCanAskAgain}
+        onEnable={enableNotificationsFromIntro}
+        onDismiss={dismissNotificationIntro}
+      />
       <BrandedAlertHost />
     </View>
   );

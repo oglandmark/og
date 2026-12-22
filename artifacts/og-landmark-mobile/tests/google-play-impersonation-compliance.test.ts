@@ -19,8 +19,8 @@ const homeScreen = readFileSync(
   'utf8',
 );
 
-test('Android app name matches the descriptive Play listing title limit', () => {
-  assert.equal(appConfig.expo.name, 'OG Landmark Real Estate');
+test('installed app label uses the official short name while the Play title stays descriptive', () => {
+  assert.equal(appConfig.expo.name, 'OG Landmark');
   assert.ok(appConfig.expo.name.length <= 30);
   assert.equal(appConfig.expo.android.package, 'com.oglandmark.app');
   assert.match(listing, /\*\*App title:\*\* OG Landmark Real Estate/);

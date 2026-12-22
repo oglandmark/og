@@ -10,7 +10,7 @@
 - [Mobile listing uploads](mobile-listing-uploads.md) — keep sequential upload/fallback compatibility and normalize relative media URLs before native rendering.
 - [Production API runtime](neon-database.md) — mobile JSON API is currently on the `api` subdomain; the root website returns HTML for `/api` paths.
 - [Neon auth schema](neon-auth-schema.md) — app_data alone is insufficient; auth tables must exist before production auth flows are exercised.
-- [Expo GitHub build dispatch](expo-github-build-dispatch.md) — after transfers, align the owner slug and verify app ID against the project URL; investigate repo binding when dispatch finds none.
+- [Expo GitHub build dispatch](expo-github-build-dispatch.md) — align owner slug, verify the Expo account can access the app entity, and confirm the GitHub ref before builds.
 - [EAS environment project matching](eas-environment-project-id.md) — production variables must be added to the exact EAS project ID used by the build.
 - [EAS build log redaction](eas-build-log-redaction.md) — startup logs can print project environment-variable values; avoid raw log output and redact before review.
 - [Play Store crash diagnostics](playstore-crash-diagnostics.md) — Expo MCP Android Vitals lookup needs a Google Service Account key configured in the Expo account.

@@ -842,9 +842,15 @@ export default function ListingWizard() {
           <Text style={[s.successBtnText, { color: colors.actionForeground }]}>View My Listings</Text>
           <Feather name="arrow-right" size={16} color={colors.actionForeground} />
         </AnimatedPressable>
-        <Pressable onPress={() => router.push('/(tabs)/' as any)} style={[{ marginTop: 14 }, glassControlStyle(colors, 'secondary')]} hitSlop={10}>
-          <Text style={[s.successLink, { color: colors.action }]}>Back to Home</Text>
-        </Pressable>
+        <AnimatedPressable
+          accessibilityRole="button"
+          accessibilityLabel="Back to Home"
+          onPress={() => router.push('/(tabs)/' as any)}
+          style={[s.successSecondaryBtn, glassControlStyle(colors, 'secondary'), { marginTop: 12 }]}
+        >
+          <Feather name="home" size={15} color={colors.foreground} />
+          <Text style={[s.successBtnText, { color: colors.foreground }]}>Back to Home</Text>
+        </AnimatedPressable>
       </View>
     );
   }
@@ -2862,9 +2868,9 @@ const s = StyleSheet.create({
   successBody:          { fontFamily: 'Inter_400Regular', fontSize: 15, textAlign: 'center', lineHeight: 22, marginBottom: 16 },
   reviewBadge:          { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 10, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 8 },
   reviewText:           { fontFamily: 'Inter_700Bold', fontSize: 11, letterSpacing: 0.8 },
-  successBtn:           { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 16, paddingVertical: 11, paddingHorizontal: 28 },
+  successBtn:           { width: '100%', maxWidth: 320, minHeight: 50, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, borderRadius: 16, paddingVertical: 11, paddingHorizontal: 20 },
+  successSecondaryBtn:  { width: '100%', maxWidth: 320, minHeight: 50, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, borderRadius: 16, paddingVertical: 11, paddingHorizontal: 20, borderWidth: 1 },
   successBtnText:       { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
-  successLink:          { fontFamily: 'Inter_600SemiBold', fontSize: 14, textDecorationLine: 'underline' },
   // Misc
   errorText:            { fontFamily: 'Inter_400Regular', fontSize: 12, color: '#001F3F', marginTop: 2, marginBottom: 6 },
 });

@@ -90,6 +90,14 @@ test('review consent starts unchecked and edit actions never claim to save as dr
   assert.match(screenSource, /editingListing \? 'Save changes' : 'Save draft'/);
 });
 
+test('saved listing screen presents Back to Home as a branded secondary button', () => {
+  assert.match(screenSource, /accessibilityLabel="Back to Home"/);
+  assert.match(screenSource, /style=\{\[s\.successSecondaryBtn, glassControlStyle\(colors, 'secondary'\), \{ marginTop: 12 \}\]\}/);
+  assert.match(screenSource, /Feather name="home" size=\{15\} color=\{colors\.foreground\}/);
+  assert.match(screenSource, /successSecondaryBtn:\s*\{\s*width:\s*'100%'/);
+  assert.doesNotMatch(screenSource, /successLink/);
+});
+
 test('nearby places and call-time preferences are saved with listing details', () => {
   assert.match(screenSource, /nearbyPlaces:\s*''/);
   assert.match(screenSource, /bestTimeToCall:\s*'Anytime'/);

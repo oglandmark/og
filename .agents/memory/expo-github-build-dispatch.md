@@ -15,6 +15,12 @@ After transferring an Expo project, the app config's `owner` can still name the 
 
 **How to apply:** Align `owner` with the account slug in the project URL, verify the ID/full-name pair with build history, and if `mcpExpo_buildRun` still says `No repository found for appId`, stop repeating the dispatch. Confirm the Expo GitHub App installation and repository binding for that exact project; a UI status alone does not explain the dispatch-service mismatch.
 
+The Expo MCP integration can report `ready` after attachment while the connected Expo account still lacks access to the app entity. In that case both build listing and build dispatch can fail with `Entity Not Authorized`, even after reconnecting the integration.
+
+**Why:** Reattaching the integration did not change the Expo account scope or grant project-level authorization, and the build request was rejected before a build was created.
+
+**How to apply:** Verify that the connected Expo account owns or has member access to the exact EAS project. Do not keep retrying builds or change the app's project ID to bypass the access check.
+
 `mcpExpo_buildRun` builds the requested GitHub ref, not the current local workspace. If the latest local commit is not present on an EAS-visible ref, create and push a dedicated build branch, then verify the returned build's commit hash before treating its artifact as current.
 
 **Why:** The workspace's active release branch can lag or diverge from the branch used by the last successful EAS build, so rebuilding that old ref can silently omit recent mobile changes.

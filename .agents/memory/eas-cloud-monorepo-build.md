@@ -13,6 +13,12 @@ Do not assume the linked repository's main branch is newer than the latest succe
 
 **How to apply:** Compare main, the latest successful build commit, and the intended local mobile changes before choosing a rebuild base. For a targeted rebuild, preserve the verified dependency snapshot and apply only the intended changes on a dedicated build branch.
 
+For macOS EAS workers, keep the `@esbuild/darwin-arm64` optional package in the lockfile when the worker uses Apple Silicon. A root pnpm override that removes this package causes the esbuild postinstall to fail before native compilation.
+
+**Why:** The iOS worker selected the Darwin ARM64 esbuild path, but the workspace lockfile had removed that optional package for every platform.
+
+**How to apply:** Check the build log's worker architecture and esbuild postinstall error, remove only the matching platform exclusion, regenerate the lockfile, and verify the exact pushed Git ref before retrying.
+
 For every Google Play Android AAB, increment both `expo.version` and `android.versionCode` before building; do not reuse a code already used in Play Console.
 
 **Why:** EAS build contexts in this workspace have used different pnpm majors and incompatible lockfile/build-script policies; a missing Babel preset only appears after the dependency phase succeeds. Preview profiles can also default to Node 18 and JDK 11 even when production pins newer runtimes; Metro's `toReversed` use needs Node 20, and Gradle needs Java 17. A successful dispatch can still target a stale linked GitHub repository. Play Console rejected a new bundle that reused versionCode 21 even though the user had asked for a version upgrade.

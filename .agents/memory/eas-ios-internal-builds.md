@@ -10,3 +10,9 @@ Pin the build image to a currently supported Xcode version compatible with the R
 **Why:** The Expo build callback runs non-interactively, so it cannot stop for Apple login or create missing credentials, and its default runner image may lag behind the project's React Native requirement.
 
 **How to apply:** Complete credentials setup in the Expo project first, register the test devices, ensure the Ad Hoc profile carries required capabilities, and select a compatible EAS image before retrying. Keep App Store submission disabled for internal IPA requests.
+
+For a production/store IPA, the non-interactive EAS worker also needs a validated Apple Distribution certificate and a provisioning profile associated with that certificate. An unrelated or unvalidated profile makes the signing phase fail before an IPA is produced.
+
+**Why:** EAS rejected a store build when the distribution certificate was not validated and the provisioning profile was not associated with the uploaded certificate.
+
+**How to apply:** Verify the App Store distribution certificate and matching App Store provisioning profile in the Expo project's iOS credentials before retrying a production build; do not submit unless requested.

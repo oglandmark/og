@@ -285,6 +285,8 @@ type Form = {
   documents:         string[];
   showWhatsApp:      boolean;
   allowCalls:        boolean;
+  nearbyPlaces:      string;
+  bestTimeToCall:    string;
 };
 
 const defaultForm = (): Form => ({
@@ -326,6 +328,7 @@ const defaultForm = (): Form => ({
   description: '', keyHighlights: '',
   ownershipStatus: 'Owner', documents: [],
   showWhatsApp: true, allowCalls: true,
+  nearbyPlaces: '', bestTimeToCall: 'Anytime',
 });
 
 const FORM_STRING_FIELDS: Array<keyof Form> = [
@@ -345,7 +348,7 @@ const FORM_STRING_FIELDS: Array<keyof Form> = [
   'displayArea', 'nocStatus', 'projectName', 'developer', 'totalUnits',
   'startingPrice', 'paymentPlan', 'downPayment', 'installmentPlan',
   'possessionDate', 'plotSizes', 'description', 'keyHighlights',
-  'ownershipStatus',
+  'ownershipStatus', 'nearbyPlaces', 'bestTimeToCall',
 ];
 
 function isLocalMediaUri(uri: string): boolean {
@@ -432,6 +435,8 @@ export default function ListingWizard() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [savedAsDraft, setSavedAsDraft] = useState(false);
+  const [reviewConsent, setReviewConsent] = useState(false);
   const [locationConfirmed, setLocationConfirmed] = useState(false);
   const [editLoading, setEditLoading] = useState(Boolean(editId));
   const [editingListing, setEditingListing] = useState<UserListing | null>(null);
@@ -569,14 +574,18 @@ export default function ListingWizard() {
 
   // ── Submit ─────────────────────────────────────────────────────────────────
 
-  const submit = async () => {
-    if (!validate()) {
+  const submit = async (saveDraft = false) => {
+    if (!saveDraft && !reviewConsent) {
+      Alert.alert('Please confirm your listing', 'Confirm that the information is accurate and that your listing may be reviewed by OG Landmark.');
+      return;
+    }
+    if (!saveDraft && !validate()) {
       Alert.alert('Complete your listing', 'Please fill in the highlighted required details before submitting.');
       return;
     }
-    if (form.latitude == null || form.longitude == null || !locationConfirmed) {
-      setErrors((prev) => ({ ...prev, location: 'Confirm the exact property pin before publishing' }));
-      Alert.alert('Confirm Property Location', 'Please set and confirm the exact property pin before publishing this listing.');
+    if (!saveDraft && (form.latitude == null || form.longitude == null || !locationConfirmed)) {
+      setErrors((prev) => ({ ...prev, location: 'Confirm the exact property pin before submitting' }));
+      Alert.alert('Confirm Property Location', 'Please set and confirm the exact property pin before submitting this listing.');
       return;
     }
     setSubmitting(true);
@@ -656,7 +665,7 @@ export default function ListingWizard() {
         bedrooms: Number(form.bedrooms) || 0,
         bathrooms: Number(form.bathrooms) || 0,
         postedAt: new Date().toISOString(),
-        listingStatus: 'Pending',
+        listingStatus: saveDraft ? 'Draft' : 'Pending',
         views: 0, saves: 0, leadsCount: 0,
         images: uploadedImages,
         videoUrl: uploadedVideoUrl ?? undefined,
@@ -666,8 +675,8 @@ export default function ListingWizard() {
         locality: form.locality,
         tehsil,
         propertyDetails,
-        latitude: form.latitude,
-        longitude: form.longitude,
+        latitude: form.latitude ?? undefined,
+        longitude: form.longitude ?? undefined,
         fullAddress: form.fullAddress,
         placeId: form.placeId || undefined,
         locationAccuracy: form.locationAccuracy ?? undefined,
@@ -692,6 +701,8 @@ export default function ListingWizard() {
           form.description,
           form.keyHighlights ? `Key Highlights: ${form.keyHighlights}` : '',
           form.features.length > 0 ? `Features: ${form.features.join(', ')}` : '',
+          form.nearbyPlaces ? `Nearby Places: ${form.nearbyPlaces}` : '',
+          form.allowCalls ? `Preferred Call Time: ${form.bestTimeToCall}` : '',
           form.ownershipStatus ? `Ownership: ${form.ownershipStatus}` : '',
           form.isNegotiable ? 'Price is negotiable' : '',
           form.documents.length > 0 ? `Documents: ${form.documents.join(', ')}` : '',
@@ -702,14 +713,17 @@ export default function ListingWizard() {
       if (editingListing) {
         await updateUserListing({ ...editingListing, ...listing });
       } else {
-        await addUserListing(listing);
+        await addUserListing(listing, saveDraft ? 'draft' : 'submitted');
       }
+      setSavedAsDraft(saveDraft);
       setSubmitted(true);
       Alert.alert(
-        editingListing ? 'Listing Updated!' : 'Property Submitted!',
-        editingListing
+        saveDraft ? 'Draft saved' : editingListing ? 'Listing Updated!' : 'Submitted for review',
+        saveDraft
+          ? 'Your listing is saved as a draft in My Properties. It is not public.'
+          : editingListing
           ? 'Your changes were saved and the listing is back in the review queue.'
-          : 'Your property was submitted for review. You can track it in My Properties.',
+          : 'Your property was submitted for admin review. It will not be public until approved.',
         [
           { text: 'My Properties', onPress: () => router.push('/my-properties' as any) },
           { text: 'Done', style: 'cancel' },
@@ -743,16 +757,18 @@ export default function ListingWizard() {
           <Feather name="check-circle" size={42} color={colors.primary} />
         </NavyGradientSurface>
         <Text style={[s.successTitle, { color: colors.foreground }]}>
-          {editingListing ? 'Listing Updated!' : 'Property Submitted!'}
+          {savedAsDraft ? 'Draft saved' : editingListing ? 'Listing updated' : 'Submitted for review'}
         </Text>
         <Text style={[s.successBody, { color: colors.mutedForeground }]}>
-          {editingListing
+          {savedAsDraft
+            ? 'Your listing is saved privately in My Properties. Continue editing it whenever you are ready.'
+            : editingListing
             ? 'Your changes were saved and the listing is back in the review queue.'
             : "Our team will review your listing before it goes live. You'll be notified once it's approved."}
         </Text>
         <View style={[s.reviewBadge, { backgroundColor: colors.accent, borderColor: colors.border }]}>
           <Feather name="clock" size={13} color={colors.accentForeground} />
-          <Text style={[s.reviewText, { color: colors.accentForeground }]}>PENDING REVIEW</Text>
+          <Text style={[s.reviewText, { color: colors.accentForeground }]}>{savedAsDraft ? 'PRIVATE DRAFT' : 'PENDING REVIEW'}</Text>
         </View>
         <AnimatedPressable onPress={() => router.push('/my-properties' as any)} style={[s.successBtn, { ...glassControlStyle(colors, 'action'), marginTop: 24 }]}>
           <Text style={[s.successBtnText, { color: colors.actionForeground }]}>View My Listings</Text>
@@ -789,7 +805,7 @@ export default function ListingWizard() {
       {/* ── Single-page form ──────────────────────────────────────────────── */}
       <KeyboardAwareScrollViewCompat
         style={{ flex: 1, backgroundColor: colors.background }}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 18, paddingBottom: insets.bottom + 34 }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 18, paddingBottom: insets.bottom + 112 }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         bottomOffset={28}
@@ -833,13 +849,7 @@ export default function ListingWizard() {
           <StepType form={form} update={update} colors={colors} />
         </View>
         <View style={[s.formSection, { backgroundColor: colors.card }]}>
-          <StepLocation
-            form={form}
-            update={update}
-            colors={colors}
-            errors={errors}
-            onConfirmationChange={setLocationConfirmed}
-          />
+          <StepMedia form={form} update={update} colors={colors} errors={errors} pickPhotos={pickPhotos} pickVideo={pickVideo} />
         </View>
         <View style={[s.formSection, { backgroundColor: colors.card }]}>
           <StepBasic form={form} update={update} colors={colors} errors={errors} />
@@ -851,37 +861,80 @@ export default function ListingWizard() {
           <StepFeatures form={form} update={update} colors={colors} category={category} />
         </View>
         <View style={[s.formSection, { backgroundColor: colors.card }]}>
-          <StepMedia form={form} update={update} colors={colors} errors={errors} pickPhotos={pickPhotos} pickVideo={pickVideo} />
+          <StepLocation
+            form={form}
+            update={update}
+            colors={colors}
+            errors={errors}
+            onConfirmationChange={setLocationConfirmed}
+          />
         </View>
         <View style={[s.formSection, { backgroundColor: colors.card }]}>
           <StepDocs form={form} update={update} colors={colors} errors={errors} user={user} category={category} />
         </View>
+        <View style={[s.promoPanel, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <View style={s.promoHeading}>
+            <View style={[s.promoIcon, { backgroundColor: colors.accent }]}>
+              <Feather name="trending-up" size={16} color={colors.gold} />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={[s.promoTitle, { color: colors.foreground }]}>Get more views</Text>
+              <Text style={[s.promoCaption, { color: colors.mutedForeground }]}>Stand out to more buyers with a featured placement.</Text>
+            </View>
+          </View>
+          <View style={[s.featuredPlan, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
+            <View style={{ flex: 1 }}>
+              <Text style={[s.featuredTitle, { color: colors.foreground }]}>Featured listing</Text>
+              <Text style={[s.promoCaption, { color: colors.mutedForeground }]}>PKR 2,500 · 7 days</Text>
+            </View>
+            <View style={[s.comingSoon, { backgroundColor: colors.accent }]}>
+              <Text style={[s.comingSoonText, { color: colors.goldForeground }]}>Coming soon</Text>
+            </View>
+          </View>
+        </View>
+
         <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <StepPreview form={form} colors={colors} category={category} />
         </View>
+        <Pressable
+          testID="listing-review-consent"
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: reviewConsent }}
+          onPress={() => setReviewConsent((value) => !value)}
+          style={[s.consentRow, { backgroundColor: colors.card, borderColor: colors.border }]}
+        >
+          <View style={[s.consentCheck, { backgroundColor: reviewConsent ? colors.marketplaceBlue : colors.card, borderColor: reviewConsent ? colors.marketplaceBlue : colors.border }]}>
+            {reviewConsent && <Feather name="check" size={12} color={colors.actionForeground} />}
+          </View>
+          <Text style={[s.consentText, { color: colors.mutedForeground }]}>
+            I confirm these details are accurate and understand my listing will be reviewed before it appears publicly.
+          </Text>
+        </Pressable>
 
-        <View style={[s.submitSection, { backgroundColor: colors.card }]}>
-          <NavyGradientSurface style={[s.submitIcon, { backgroundColor: colors.action + '16' }]}>
-            <Feather name="check-circle" size={22} color={colors.action} />
-          </NavyGradientSurface>
-          <Text style={[s.submitTitle, { color: colors.foreground }]}>Ready to submit?</Text>
-          <Text style={[s.submitHint, { color: colors.mutedForeground }]}>
-            Review your details above. Your property will go to the OG Landmark team for approval before it becomes public.
-          </Text>
-          <AnimatedPressable
-            onPress={submitting ? undefined : submit}
-            style={[s.submitBtn, { ...glassControlStyle(colors, 'gold'), opacity: submitting ? 0.65 : 1 }]}
-          >
-            <Text style={[s.submitBtnText, { color: colors.primaryActionForeground }]}>
-              {submitting ? 'Saving…' : editingListing ? 'Save & Resubmit for Review' : 'Submit Property for Review'}
-            </Text>
-            <Feather name="arrow-up-right" size={17} color={colors.primaryActionForeground} />
-          </AnimatedPressable>
-          <Text style={[s.submitFootnote, { color: colors.mutedForeground }]}>
-            Required fields are marked with *
-          </Text>
-        </View>
       </KeyboardAwareScrollViewCompat>
+      <View style={[s.stickyActions, { backgroundColor: colors.card, borderTopColor: colors.border, paddingBottom: Math.max(insets.bottom, Platform.OS === 'web' ? 34 : 10) }]}>
+        <Pressable
+          testID="save-listing-draft"
+          accessibilityRole="button"
+          disabled={submitting}
+          onPress={() => submit(true)}
+          style={({ pressed }) => [s.draftButton, { borderColor: colors.border, backgroundColor: colors.card, opacity: submitting ? 0.6 : pressed ? 0.75 : 1 }]}
+        >
+          <Feather name="save" size={15} color={colors.foreground} />
+          <Text style={[s.draftButtonText, { color: colors.foreground }]}>Save draft</Text>
+        </Pressable>
+        <AnimatedPressable
+          testID="submit-listing-review"
+          accessibilityRole="button"
+          onPress={submitting ? undefined : () => submit(false)}
+          style={[s.stickySubmit, { backgroundColor: colors.action, opacity: submitting ? 0.65 : 1 }]}
+        >
+          {submitting ? <ActivityIndicator size="small" color={colors.actionForeground} /> : <Feather name="send" size={15} color={colors.actionForeground} />}
+          <Text style={[s.stickySubmitText, { color: colors.actionForeground }]}>
+            {submitting ? 'Saving…' : editingListing ? 'Save & resubmit for review' : 'Submit for review'}
+          </Text>
+        </AnimatedPressable>
+      </View>
     </View>
   );
 }
@@ -1197,6 +1250,14 @@ function StepLocation({ form, update, colors, errors, onConfirmationChange }: an
           </Text>
         </View>
       )}
+      <WizField
+        label="Nearby places"
+        placeholder="e.g. school, hospital, market"
+        value={form.nearbyPlaces}
+        onChangeText={(value: string) => update({ nearbyPlaces: value })}
+        colors={colors}
+        optional
+      />
     </AnimatedReveal>
   );
 }
@@ -1907,7 +1968,7 @@ function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any)
       </View>
 
       <Text style={[s.stepSub, { color: colors.mutedForeground, marginTop: 10 }]}>
-        Tap ⭐ on a photo to set it as the cover image shown in search results.
+        Tap the star icon on a photo to set it as the cover image shown in search results.
       </Text>
     </AnimatedReveal>
   );
@@ -1983,6 +2044,17 @@ function StepDocs({ form, update, colors, errors, user, category }: any) {
         <ToggleRow label="WhatsApp contact visible" value={form.showWhatsApp} onChange={(v: boolean) => update({ showWhatsApp: v })} colors={colors} />
         <ToggleRow label="Allow phone calls" value={form.allowCalls} onChange={(v: boolean) => update({ allowCalls: v })} colors={colors} />
       </View>
+      {form.allowCalls && (
+        <>
+          <Label colors={colors}>Best time to call</Label>
+          <ChipRow
+            options={['Anytime', 'Morning', 'Afternoon', 'Evening']}
+            selected={form.bestTimeToCall}
+            onSelect={(value: string) => update({ bestTimeToCall: value })}
+            colors={colors}
+          />
+        </>
+      )}
 
       <NavyGradientSurface style={[s.hintBox, { backgroundColor: colors.selectionBackground, marginTop: 14 }]}>
         <Feather name="shield" size={12} color={colors.primary} />
@@ -2167,6 +2239,8 @@ const PREVIEW_LABELS: Record<string, string> = {
   currentCrop: 'Current crop',
   trees: 'Trees / plants',
   nearbyCanalRiver: 'Nearby canal / river',
+  nearbyPlaces: 'Nearby places',
+  bestTimeToCall: 'Best time to call',
   farmType: 'Farm type',
   orchardType: 'Orchard type',
   numberOfTrees: 'Number of trees',
@@ -2330,6 +2404,15 @@ const s = StyleSheet.create({
   progressStepLabel:    { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
   progressConnector:    { height: 2, flex: 1, marginTop: 14, marginHorizontal: 5, borderRadius: 2 },
   formSection:          { borderRadius: 20, padding: 18, marginBottom: 14, overflow: 'hidden' },
+  promoPanel:           { borderRadius: 18, borderWidth: 1, padding: 15, marginBottom: 14, gap: 13 },
+  promoHeading:         { flexDirection: 'row', alignItems: 'center', gap: 11 },
+  promoIcon:            { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  promoTitle:           { fontFamily: 'Inter_700Bold', fontSize: 14, marginBottom: 3 },
+  promoCaption:         { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 15 },
+  featuredPlan:         { minHeight: 55, flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 12, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 9 },
+  featuredTitle:        { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginBottom: 2 },
+  comingSoon:           { borderRadius: 8, paddingHorizontal: 9, paddingVertical: 6 },
+  comingSoonText:       { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.2 },
   validationBanner:     { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 14, padding: 13, marginBottom: 14 },
   validationText:        { fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 17, flex: 1 },
   transactionToggle:    { borderRadius: 18, padding: 14, marginBottom: 14 },
@@ -2445,6 +2528,14 @@ const s = StyleSheet.create({
   submitBtn:            { width: '100%', minHeight: 46, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 14 },
   submitBtnText:        { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   submitFootnote:        { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 10 },
+  stickyActions:        { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingTop: 10, borderTopWidth: 1 },
+  draftButton:          { minHeight: 46, minWidth: 116, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 12, borderWidth: 1, paddingHorizontal: 13 },
+  draftButtonText:      { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
+  stickySubmit:         { minHeight: 46, flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 12, paddingHorizontal: 12 },
+  stickySubmitText:     { fontFamily: 'Inter_700Bold', fontSize: 12, textAlign: 'center' },
+  consentRow:           { flexDirection: 'row', alignItems: 'flex-start', gap: 10, borderRadius: 14, borderWidth: 1, padding: 12, marginBottom: 14 },
+  consentCheck:         { width: 19, height: 19, borderRadius: 5, borderWidth: 1, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
+  consentText:          { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 15, flex: 1 },
   // Hint
   hintBox:              { flexDirection: 'row', gap: 8, alignItems: 'flex-start', borderRadius: 12, padding: 12, marginTop: 6 },
   hintText:             { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 15, flex: 1 },

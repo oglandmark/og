@@ -160,7 +160,10 @@ export async function saveAllListings(listings: UserListing[]): Promise<void> {
   ));
 }
 
-export async function addUserListing(listing: UserListing): Promise<void> {
+export async function addUserListing(
+  listing: UserListing,
+  submissionState: 'draft' | 'submitted' = 'submitted',
+): Promise<void> {
   const now      = new Date().toISOString();
   const expiry   = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString();
   const newEntry: UserListing = {
@@ -172,7 +175,7 @@ export async function addUserListing(listing: UserListing): Promise<void> {
     updatedAt: now,
   };
 
-  const payload: CreatePropertyPayload = buildCreatePropertyPayload(newEntry);
+  const payload: CreatePropertyPayload = buildCreatePropertyPayload(newEntry, submissionState);
   await createProperty(payload);
 }
 
@@ -196,7 +199,11 @@ export async function updateUserListing(updated: UserListing): Promise<void> {
     documents: entry.documents,
     propertyDetails: entry.propertyDetails,
     location: entry.location,
-    ...(entry.listingStatus === 'Pending' ? { submissionState: 'submitted' as const } : {}),
+    ...(entry.listingStatus === 'Draft'
+      ? { submissionState: 'draft' as const }
+      : entry.listingStatus === 'Pending'
+        ? { submissionState: 'submitted' as const }
+        : {}),
   });
 }
 

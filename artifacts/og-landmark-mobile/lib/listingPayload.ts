@@ -33,6 +33,7 @@ export interface ListingPayloadSource {
 
 export function buildCreatePropertyPayload(
   listing: ListingPayloadSource,
+  submissionState: 'draft' | 'submitted' = 'submitted',
 ): CreatePropertyPayload {
   const listingLocation = listing.location as
     | { streetAddress?: string }
@@ -48,7 +49,7 @@ export function buildCreatePropertyPayload(
     title: listing.title,
     type: listing.type,
     status: listing.status,
-    listingStatus: 'Pending',
+    listingStatus: submissionState === 'draft' ? 'Draft' : 'Pending',
     price: listing.price,
     area: listing.area,
     areaUnit: listing.areaUnit,
@@ -82,5 +83,6 @@ export function buildCreatePropertyPayload(
       accuracy: listing.locationAccuracy,
       placeId: listing.placeId,
     },
+    submissionState,
   };
 }

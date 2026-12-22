@@ -35,7 +35,8 @@ test('login keeps the reference hero, remembered state, social buttons, and gues
   assert.match(login, /testID="login-continue-as-guest"/);
   assert.match(login, /guestPressable:\s*\{[^}]*minHeight: 32/);
   assert.match(login, /footerText: \{[^}]*lineHeight: 19/);
-  assert.match(authUI, /primaryButtonText: \{[^}]*lineHeight: 22/);
+  assert.match(authUI, /primaryButtonText: \{[^}]*flexShrink: 1[^}]*includeFontPadding: false[^}]*lineHeight: 24/);
+  assert.match(authUI, /primaryButtonFill: \{[^}]*minWidth: 0/);
   assert.match(authUI, /socialLabel: \{[^}]*lineHeight: 20/);
   assert.match(authUI, /RadialGradient/);
   assert.match(authUI, /borderTopLeftRadius: sheetRadius/);

@@ -11,6 +11,7 @@ const bell = readFileSync(new URL('../components/NotificationBell.tsx', import.m
 const push = readFileSync(new URL('../lib/pushNotifications.ts', import.meta.url), 'utf8');
 const profile = readFileSync(new URL('../app/(tabs)/profile.tsx', import.meta.url), 'utf8');
 const preferences = readFileSync(new URL('../app/settings/notifications.tsx', import.meta.url), 'utf8');
+const layout = readFileSync(new URL('../app/_layout.tsx', import.meta.url), 'utf8');
 const laravelUser = readFileSync(new URL('../../api-server/laravel/app/Http/Controllers/Api/UserDashboardController.php', import.meta.url), 'utf8');
 const laravelAdmin = readFileSync(new URL('../../api-server/laravel/app/Http/Controllers/Api/AdminController.php', import.meta.url), 'utf8');
 const laravelRoutes = readFileSync(new URL('../../api-server/laravel/routes/api.php', import.meta.url), 'utf8');
@@ -100,6 +101,7 @@ test('Profile exposes notification controls for visits and messages', () => {
   assert.match(profile, /listing updates, visit requests, messages/);
   assert.match(preferences, /key: 'visits'/);
   assert.match(preferences, /key: 'messages'/);
+  assert.match(layout, /deepLink\.startsWith\('\/my-properties'\)/);
 });
 
 test('Laravel registers tokens and sends scoped listing, visit, and message notifications', () => {

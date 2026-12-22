@@ -367,12 +367,12 @@ paths:
         - name: page
           in: query
           schema:
-            type: integer
+            type: number
             minimum: 1
         - name: limit
           in: query
           schema:
-            type: integer
+            type: number
             minimum: 1
             maximum: 100
       responses:
@@ -412,7 +412,7 @@ paths:
           in: path
           required: true
           schema:
-            type: integer
+            type: number
       responses:
         "200":
           description: Updated notification
@@ -454,7 +454,7 @@ paths:
           in: path
           required: true
           schema:
-            type: integer
+            type: number
       responses:
         "204":
           description: Notification hidden
@@ -506,7 +506,7 @@ paths:
           in: path
           required: true
           schema:
-            type: integer
+            type: number
       requestBody:
         required: true
         content:
@@ -792,14 +792,14 @@ components:
       properties:
         id:
           oneOf:
-            - type: integer
+            - type: number
             - type: string
         notificationId:
           type: string
         recipientUserId:
-          type: integer
+          type: number
         userId:
-          type: integer
+          type: number
         type:
           type: string
         category:
@@ -812,11 +812,11 @@ components:
         message:
           type: string
         propertyId:
-          type: integer
+          type: number
         projectId:
-          type: integer
+          type: number
         announcementId:
-          type: integer
+          type: number
         deepLink:
           type: string
         isRead:
@@ -830,7 +830,7 @@ components:
       type: object
       properties:
         unreadCount:
-          type: integer
+          type: number
       required: [unreadCount]
     MarkAllNotificationsReadRequest:
       type: object
@@ -844,7 +844,7 @@ components:
         success:
           type: boolean
         updated:
-          type: integer
+          type: number
       required: [success, updated]
     NotificationPreferences:
       type: object
@@ -927,7 +927,7 @@ components:
         success:
           type: boolean
         sent:
-          type: integer
+          type: number
         sentAt:
           type: string
           format: date-time

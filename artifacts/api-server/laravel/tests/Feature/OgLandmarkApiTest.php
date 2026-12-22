@@ -794,7 +794,7 @@ final class OgLandmarkApiTest extends TestCase
 
     public function test_admin_permission_can_review_properties_and_update_agent_visibility(): void
     {
-        DB::table('app_data')->update(['data' => json_encode(array_replace_recursive(
+        DB::table('app_data')->update(['data' => json_encode(array_replace(
             json_decode(DB::table('app_data')->where('id', 1)->value('data'), true),
             ['mobileAgents' => [['id' => 9, 'name' => 'Managed Agent', 'createdByAdmin' => true, 'status' => 'Pending', 'approvalStatus' => 'Pending', 'visible' => false]]],
         ), JSON_THROW_ON_ERROR)]);
@@ -1854,6 +1854,7 @@ final class OgLandmarkApiTest extends TestCase
             $request->url() === 'https://exp.host/--/api/v2/push/send'
             && ($request->data()['data']['type'] ?? null) === 'PROPERTY_APPROVED'
             && ($request->data()['data']['propertyId'] ?? null) === 103
+            && ($request->data()['data']['deepLink'] ?? null) === '/my-properties'
         );
 
         $saved = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);

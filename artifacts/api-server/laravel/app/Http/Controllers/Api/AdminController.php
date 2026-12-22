@@ -913,7 +913,7 @@ final class AdminController extends Controller
                     'entityType' => 'property',
                     'entityId' => $property['id'],
                     'propertyId' => $property['id'],
-                    'deepLink' => '/property/'.$property['id'],
+                    'deepLink' => '/my-properties',
                     'eventKey' => 'property:'.$property['id'].':review:'.$reviewSequence.':'.$action,
                 ]);
                 $deliveries = $ownerNotification['deliveries'];
@@ -1004,7 +1004,11 @@ final class AdminController extends Controller
         ]);
     }
 
-    public function bulkReviewProperties(Request $request, LegacyDataStore $store): JsonResponse
+    public function bulkReviewProperties(
+        Request $request,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         $reasonRule = $request->input('action') === 'reject' ? 'required' : 'nullable';
         $validated = $request->validate([
@@ -1016,7 +1020,7 @@ final class AdminController extends Controller
 
         $results = [];
         foreach ($validated['ids'] as $id) {
-            $response = $this->moderateProperty((string) $id, $validated['action'], $request, $store);
+            $response = $this->moderateProperty((string) $id, $validated['action'], $request, $store, $notifications);
             $payload = $response->getData(true);
             $property = $payload['property'] ?? null;
             $results[] = [

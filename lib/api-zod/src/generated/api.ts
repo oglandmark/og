@@ -398,23 +398,23 @@ export const listNotificationsQueryLimitMax = 100;
 
 export const ListNotificationsQueryParams = zod.object({
   "category": zod.coerce.string().optional(),
-  "page": zod.coerce.number().int().min(1).optional(),
-  "limit": zod.coerce.number().int().min(1).max(listNotificationsQueryLimitMax).optional()
+  "page": zod.coerce.number().min(1).optional(),
+  "limit": zod.coerce.number().min(1).max(listNotificationsQueryLimitMax).optional()
 })
 
 export const ListNotificationsResponseItem = zod.object({
-  "id": zod.union([zod.int(),zod.string()]).optional(),
+  "id": zod.union([zod.number(),zod.string()]).optional(),
   "notificationId": zod.string().optional(),
-  "recipientUserId": zod.int().optional(),
-  "userId": zod.int().optional(),
+  "recipientUserId": zod.number().optional(),
+  "userId": zod.number().optional(),
   "type": zod.string().optional(),
   "category": zod.enum(['properties', 'projects', 'announcements', 'promotional', 'account', 'system', 'visits', 'messages']).optional(),
   "title": zod.string().optional(),
   "body": zod.string().optional(),
   "message": zod.string().optional(),
-  "propertyId": zod.int().optional(),
-  "projectId": zod.int().optional(),
-  "announcementId": zod.int().optional(),
+  "propertyId": zod.number().optional(),
+  "projectId": zod.number().optional(),
+  "announcementId": zod.number().optional(),
   "deepLink": zod.string().optional(),
   "isRead": zod.boolean().optional(),
   "read": zod.boolean().optional(),
@@ -427,7 +427,7 @@ export const ListNotificationsResponse = zod.array(ListNotificationsResponseItem
  * @summary Count unread notifications for the signed-in user
  */
 export const GetNotificationUnreadCountResponse = zod.object({
-  "unreadCount": zod.int()
+  "unreadCount": zod.number()
 })
 
 
@@ -435,22 +435,22 @@ export const GetNotificationUnreadCountResponse = zod.object({
  * @summary Mark one notification as read
  */
 export const MarkNotificationReadParams = zod.object({
-  "id": zod.coerce.number().int()
+  "id": zod.coerce.number()
 })
 
 export const MarkNotificationReadResponse = zod.object({
-  "id": zod.union([zod.int(),zod.string()]).optional(),
+  "id": zod.union([zod.number(),zod.string()]).optional(),
   "notificationId": zod.string().optional(),
-  "recipientUserId": zod.int().optional(),
-  "userId": zod.int().optional(),
+  "recipientUserId": zod.number().optional(),
+  "userId": zod.number().optional(),
   "type": zod.string().optional(),
   "category": zod.enum(['properties', 'projects', 'announcements', 'promotional', 'account', 'system', 'visits', 'messages']).optional(),
   "title": zod.string().optional(),
   "body": zod.string().optional(),
   "message": zod.string().optional(),
-  "propertyId": zod.int().optional(),
-  "projectId": zod.int().optional(),
-  "announcementId": zod.int().optional(),
+  "propertyId": zod.number().optional(),
+  "projectId": zod.number().optional(),
+  "announcementId": zod.number().optional(),
   "deepLink": zod.string().optional(),
   "isRead": zod.boolean().optional(),
   "read": zod.boolean().optional(),
@@ -469,7 +469,7 @@ export const MarkAllNotificationsReadBody = zod.object({
 
 export const MarkAllNotificationsReadResponse = zod.object({
   "success": zod.boolean(),
-  "updated": zod.int()
+  "updated": zod.number()
 })
 
 
@@ -477,7 +477,7 @@ export const MarkAllNotificationsReadResponse = zod.object({
  * @summary Hide a notification from the signed-in user's history
  */
 export const DeleteNotificationParams = zod.object({
-  "id": zod.coerce.number().int()
+  "id": zod.coerce.number()
 })
 
 export const DeleteNotificationResponse = zod.void()
@@ -538,7 +538,7 @@ export const UpdateNotificationPreferencesResponse = zod.object({
  * @summary Register or deactivate a device push token
  */
 export const UpdateUserPushTokenParams = zod.object({
-  "userId": zod.coerce.number().int()
+  "userId": zod.coerce.number()
 })
 
 export const updateUserPushTokenBodyPushTokenMax = 512;
@@ -581,7 +581,7 @@ export const BroadcastMobilePushBody = zod.object({
 
 export const BroadcastMobilePushResponse = zod.object({
   "success": zod.boolean(),
-  "sent": zod.int(),
+  "sent": zod.number(),
   "sentAt": zod.coerce.date()
 })
 

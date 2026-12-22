@@ -204,7 +204,7 @@ final class PropertyController extends Controller
                 'entityType' => 'property',
                 'entityId' => $payload['id'],
                 'propertyId' => $payload['id'],
-                'deepLink' => '/property/'.$payload['id'],
+                'deepLink' => '/my-properties',
                 'eventKey' => 'property:'.$payload['id'].':submitted',
             ]);
             return ['property' => $payload, 'deliveries' => $delivery['deliveries']];

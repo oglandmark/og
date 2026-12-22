@@ -67,7 +67,7 @@ final class PreviewLiveFeedTest extends TestCase
         config(['app.env' => 'local']);
         Http::fake([
             'www.oglandmark.com/api/mobile-agents*' => Http::response([
-                ['id' => 27, 'name' => 'OG Landmark'],
+                ['id' => 27, 'name' => 'OG Landmark', 'city' => 'Okara'],
             ]),
         ]);
 

@@ -1,4 +1,5 @@
 import { Feather } from '@expo/vector-icons';
+import { Image as ExpoImage } from 'expo-image';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
@@ -21,6 +22,7 @@ import {
 } from '@/lib/listingsStore';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { NavyGradientPressable } from '@/components/NavyGradientPressable';
+import { toExpoImageSource } from '@/lib/expoImageSource';
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
 
@@ -298,6 +300,7 @@ function ListingCard({
   const sc    = STATUS_BADGE[listing.listingStatus] ?? STATUS_BADGE.Pending;
   const addr  = listing.neighborhood ? `${listing.neighborhood}, ${listing.city}` : listing.city;
   const isLive = listing.listingStatus === 'Active';
+  const coverImage = listing.images?.[0];
 
   const share = () => {
     void Share.share({
@@ -336,7 +339,7 @@ function ListingCard({
   };
 
   return (
-    <View style={[lc.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+    <View style={[lc.card, { backgroundColor: colors.card, shadowColor: colors.shadow }]}>
       {/* Top */}
       <View style={[lc.top, isRTL && { flexDirection: 'row-reverse' }]}>
         <View style={{ flex: 1, gap: 4 }}>
@@ -363,13 +366,37 @@ function ListingCard({
           <Text style={[lc.price, { color: colors.primary }]}>{formatPrice(listing.price)}</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
             <Feather name="map-pin" size={10} color={colors.mutedForeground} />
-            <Text style={[lc.addr, { color: colors.mutedForeground }]}>{addr}</Text>
+            <Text style={[lc.addr, { color: colors.mutedForeground }]} numberOfLines={2}>{addr}</Text>
           </View>
         </View>
-        <Pressable onPress={moreActions} hitSlop={12}
-          style={[lc.moreBtn, glassControlStyle(colors, 'secondary')]}>
-          <Feather name="more-vertical" size={16} color={colors.mutedForeground} />
-        </Pressable>
+        <View style={lc.cardRail}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`More actions for ${listing.title}`}
+            onPress={moreActions}
+            hitSlop={8}
+            style={[lc.moreBtn, glassControlStyle(colors, 'secondary')]}
+          >
+            <Feather name="more-vertical" size={16} color={colors.mutedForeground} />
+          </Pressable>
+          <View style={[lc.coverThumb, { backgroundColor: colors.card, borderColor: colors.border }]}>
+            <NavyGradientSurface
+              pointerEvents="none"
+              style={[StyleSheet.absoluteFill, lc.coverPlaceholder, { backgroundColor: colors.marketplaceNavy }]}
+            >
+              <Feather name="home" size={20} color={colors.actionForeground} />
+            </NavyGradientSurface>
+            {coverImage ? (
+              <ExpoImage
+                source={toExpoImageSource({ uri: coverImage })}
+                contentFit="cover"
+                transition={180}
+                accessibilityLabel={`${listing.title} cover photo`}
+                style={StyleSheet.absoluteFill}
+              />
+            ) : null}
+          </View>
+        </View>
       </View>
 
       {/* Divider */}
@@ -381,7 +408,7 @@ function ListingCard({
         <StatItem icon="bookmark" value={String(listing.saves ?? 0)}   label="Saves" colors={colors} />
         <StatItem icon="users" value={String(listing.leadsCount ?? 0)} label="Leads" colors={colors} />
         {listing.area > 0 && (
-          <StatItem icon="maximize" value={`${listing.area}${listing.areaUnit}`} label="Area" colors={colors} />
+          <StatItem icon="maximize" value={`${listing.area} ${listing.areaUnit}`} label="Area" colors={colors} />
         )}
       </View>
 
@@ -396,8 +423,8 @@ function ListingCard({
             { text: 'Cancel', style: 'cancel' },
           ])}
         >
-          <Feather name="trending-up" size={13} color={colors.action} />
-          <Text style={[lc.actionText, { color: colors.action }]}>Promote</Text>
+          <Feather name="trending-up" size={13} color={colors.actionForeground} />
+          <Text style={[lc.actionText, { color: colors.actionForeground }]}>Promote</Text>
         </NavyGradientPressable>
 
         {/* Pause/Activate toggle */}
@@ -440,10 +467,12 @@ function ListingCard({
 
 function StatItem({ icon, value, label, colors }: { icon: keyof typeof Feather.glyphMap; value: string; label: string; colors: ReturnType<typeof useColors> }) {
   return (
-    <View style={lc.statItem}>
-      <Feather name={icon} size={11} color={colors.primary} />
-      <Text style={[lc.statValue, { color: colors.foreground }]}>{value}</Text>
-      <Text style={[lc.statLabel, { color: colors.mutedForeground }]}>{label}</Text>
+    <View style={[lc.statItem, { backgroundColor: colors.background, borderColor: colors.border }]}>
+      <View style={lc.statMetric}>
+        <Feather name={icon} size={11} color={colors.primary} />
+        <Text style={[lc.statValue, { color: colors.foreground }]} numberOfLines={1}>{value}</Text>
+      </View>
+      <Text style={[lc.statLabel, { color: colors.mutedForeground }]} numberOfLines={1}>{label}</Text>
     </View>
   );
 }
@@ -451,8 +480,11 @@ function StatItem({ icon, value, label, colors }: { icon: keyof typeof Feather.g
 // ─── styles ────────────────────────────────────────────────────────────────────
 
 const lc = StyleSheet.create({
-  card:         { borderRadius: 18, padding: 14 },
+  card:         { borderRadius: 20, padding: 16, shadowOpacity: 0.07, shadowRadius: 16, shadowOffset: { width: 0, height: 6 }, elevation: 2 },
   top:          { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 12 },
+  cardRail:     { width: 72, alignItems: 'center', gap: 8 },
+  coverThumb:   { width: 72, height: 72, borderRadius: 13, borderWidth: 1, overflow: 'hidden', position: 'relative' },
+  coverPlaceholder: { alignItems: 'center', justifyContent: 'center', borderRadius: 12 },
   statusRow:    { flexDirection: 'row', gap: 6, marginBottom: 6, flexWrap: 'wrap' },
   reviewNote:   { flexDirection: 'row', alignItems: 'flex-start', gap: 7, borderWidth: 1, borderRadius: 9, padding: 8, marginBottom: 7 },
   reviewNoteText:{ flex: 1, fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16 },
@@ -466,13 +498,14 @@ const lc = StyleSheet.create({
   addr:         { fontFamily: 'Inter_400Regular', fontSize: 11 },
   moreBtn:      { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   divider:      { height: 1, marginVertical: 12 },
-  metaRow:      { flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginBottom: 12 },
-  statItem:     { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  statValue:    { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
-  statLabel:    { fontFamily: 'Inter_400Regular', fontSize: 10 },
+  metaRow:      { flexDirection: 'row', gap: 7, marginBottom: 12 },
+  statItem:     { flex: 1, minWidth: 0, minHeight: 48, borderWidth: 1, borderRadius: 12, paddingHorizontal: 4, paddingVertical: 6, alignItems: 'center', justifyContent: 'center', gap: 3 },
+  statMetric:   { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, maxWidth: '100%' },
+  statValue:    { fontFamily: 'Inter_700Bold', fontSize: 11 },
+  statLabel:    { fontFamily: 'Inter_400Regular', fontSize: 9 },
   actions:      { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
-  actionPill:   { flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 7 },
-  actionText:   { fontFamily: 'Inter_500Medium', fontSize: 11 },
+  actionPill:   { minHeight: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, borderWidth: 1, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 8 },
+  actionText:   { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
   tabBadge:     { borderRadius: 7, paddingHorizontal: 5, paddingVertical: 2 },
   tabBadgeText: { fontFamily: 'Inter_700Bold', fontSize: 9 },
 });

@@ -99,3 +99,38 @@ test('media and ownership UI does not invent photos, distances or document uploa
   assert.doesNotMatch(screenSource, /Get more views|Standard|Featured|PKR 2,500|Recommended|Coming soon/i);
   assert.doesNotMatch(screenSource, /Upload document|0\.5 km|1\.2 km|checkout|payment successful/i);
 });
+
+test('property picker leads with four compact tiles and retains all property types in the expanded chooser', () => {
+  const tileBlock = screenSource.match(/const PRIMARY_TYPE_TILES:[\s\S]*?\n\];/)?.[0] ?? '';
+  assert.match(tileBlock, /key: 'House', label: 'House'/);
+  assert.match(tileBlock, /key: 'Apartment', label: 'Apartment'/);
+  assert.match(tileBlock, /key: 'Residential Plot', label: 'Plot'/);
+  assert.match(tileBlock, /key: 'Shop', label: 'Commercial'/);
+  assert.match(screenSource, /More property types/);
+
+  const fullTypeBlock = screenSource.match(/const PROPERTY_TYPES: PropType\[\] = \[([\s\S]*?)\n\];/)?.[1] ?? '';
+  assert.equal([...fullTypeBlock.matchAll(/\{ key:/g)].length, 20);
+  assert.match(screenSource, /TYPE_GROUPS\.map/);
+  assert.match(screenSource, /PRIMARY_TYPE_TILES\.some/);
+});
+
+test('form sections use gold-marker headings, flat hierarchy, and distinct price-size and feature sections', () => {
+  assert.match(screenSource, /function SectionHeading/);
+  assert.match(screenSource, /sectionMarker:\s*\{[^}]*width:\s*3/);
+  assert.match(screenSource, /formSection:\s*\{\s*marginBottom:/);
+  assert.doesNotMatch(screenSource, /<View style=\{\[s\.formSection, \{ backgroundColor:/);
+  const typeIndex = screenSource.indexOf('<StepType');
+  const mediaIndex = screenSource.indexOf('<StepMedia');
+  const basicIndex = screenSource.indexOf('<StepBasic');
+  const priceSizeIndex = screenSource.indexOf('<StepPriceSize');
+  const commonChoicesIndex = screenSource.indexOf('<StepCommonChoices');
+  const featuresIndex = screenSource.indexOf('<StepFeatures');
+  const locationIndex = screenSource.indexOf('<StepLocation');
+  assert.ok(typeIndex < mediaIndex && mediaIndex < basicIndex);
+  assert.ok(basicIndex < priceSizeIndex && priceSizeIndex < commonChoicesIndex);
+  assert.ok(commonChoicesIndex < featuresIndex && featuresIndex < locationIndex);
+  assert.match(screenSource, /SectionHeading title="Price and size"/);
+  assert.match(screenSource, /SectionHeading title="Furnishing"/);
+  assert.match(screenSource, /SectionHeading title="Possession"/);
+  assert.match(screenSource, /testID="listing-video-toggle"/);
+});

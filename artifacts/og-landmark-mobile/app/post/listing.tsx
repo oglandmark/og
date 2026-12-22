@@ -89,11 +89,17 @@ const TYPE_GROUPS: { label: string; category: PropCategory; icon: keyof typeof F
   { label: 'Projects',     category: 'project',     icon: 'layers' },
 ];
 
+const PRIMARY_TYPE_TILES: { key: string; label: string; icon: keyof typeof Feather.glyphMap }[] = [
+  { key: 'House', label: 'House', icon: 'home' },
+  { key: 'Apartment', label: 'Apartment', icon: 'grid' },
+  { key: 'Residential Plot', label: 'Plot', icon: 'map-pin' },
+  { key: 'Shop', label: 'Commercial', icon: 'briefcase' },
+];
+
 const PURPOSES = ['Sale', 'Rent', 'Lease'] as const;
 type Purpose = (typeof PURPOSES)[number];
 
 const AREA_UNITS = ['Marla', 'Kanal', 'Acre'] as const;
-const FURNISHING = ['Furnished', 'Semi-Furnished', 'Unfurnished'];
 const FACING_OPTS = ['East', 'West', 'North', 'South', 'Corner'];
 const CITIES = okaraDistrict.cities;
 
@@ -806,7 +812,7 @@ export default function ListingWizard() {
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <View pointerEvents="none" style={[s.topGlow, { backgroundColor: colors.selectionBackground }]} />
       {/* ── Fixed header ─────────────────────────────────────────────────── */}
-      <View style={[s.header, { backgroundColor: colors.background, paddingTop: topInset + 8, borderBottomColor: colors.border }]}>
+      <View style={[s.header, { backgroundColor: 'transparent', paddingTop: topInset + 8, borderBottomColor: colors.border }]}>
         <Pressable testID="post-ad-back" onPress={goBack} hitSlop={12} style={[s.backBtn, glassControlStyle(colors, 'secondary')]}>
           <Feather name="arrow-left" size={18} color={colors.foreground} />
         </Pressable>
@@ -825,8 +831,8 @@ export default function ListingWizard() {
 
       {/* ── Single-page form ──────────────────────────────────────────────── */}
       <KeyboardAwareScrollViewCompat
-        style={{ flex: 1, backgroundColor: colors.background }}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 18, paddingBottom: insets.bottom + 112 }}
+        style={{ flex: 1, backgroundColor: 'transparent' }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: insets.bottom + 112 }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         bottomOffset={28}
@@ -876,27 +882,42 @@ export default function ListingWizard() {
 
         <TransactionToggle form={form} update={update} colors={colors} />
 
-        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={s.formSection}>
           <StepType form={form} update={update} colors={colors} />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={s.formSection}>
           <StepMedia form={form} update={update} colors={colors} errors={errors} pickPhotos={pickPhotos} pickVideo={pickVideo} />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={s.formSection}>
           <StepBasic form={form} update={update} colors={colors} errors={errors} />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <StepSpecific form={form} update={update} colors={colors} category={category} />
+        <View style={s.formSection}>
+          <StepPriceSize form={form} update={update} colors={colors} errors={errors} category={category} />
         </View>
-        <View style={[s.priceOptionsPanel, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <Text style={[s.priceOptionsTitle, { color: colors.foreground }]}>Price options</Text>
-          <ToggleRow label="Price is negotiable" value={form.isNegotiable} onChange={(value: boolean) => update({ isNegotiable: value })} colors={colors} />
-          <ToggleRow label="Installments available" value={form.installmentsAvailable} onChange={(value: boolean) => update({ installmentsAvailable: value })} colors={colors} />
+        <View style={s.formSection}>
+          <StepCommonChoices form={form} update={update} colors={colors} />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <SwitchChoice
+          label="Price is negotiable"
+          hint="Show buyers your asking price is flexible."
+          value={form.isNegotiable}
+          onChange={(value: boolean) => update({ isNegotiable: value })}
+          colors={colors}
+        />
+        <SwitchChoice
+          label="Installments available"
+          hint="Let buyers know if you can discuss a payment plan."
+          value={form.installmentsAvailable}
+          onChange={(value: boolean) => update({ installmentsAvailable: value })}
+          colors={colors}
+        />
+        <View style={s.formSection}>
           <StepFeatures form={form} update={update} colors={colors} category={category} />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={s.formSection}>
+          <StepSpecific form={form} update={update} colors={colors} category={category} />
+        </View>
+        <View style={s.formSection}>
           <StepLocation
             form={form}
             update={update}
@@ -905,11 +926,11 @@ export default function ListingWizard() {
             onConfirmationChange={setLocationConfirmed}
           />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={s.formSection}>
           <StepDocs form={form} update={update} colors={colors} user={user} category={category} />
         </View>
 
-        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+        <View style={s.formSection}>
           <StepPreview form={form} colors={colors} category={category} />
         </View>
         <Pressable
@@ -967,8 +988,8 @@ function TransactionToggle({ form, update, colors }: { form: Form; update: (p: P
   };
 
   return (
-    <View style={[s.transactionToggle, { backgroundColor: colors.card }]}>
-      <Text style={[s.transactionToggleLabel, { color: colors.mutedForeground }]}>I WANT TO</Text>
+    <View style={s.transactionToggle}>
+      <SectionHeading title="I want to" colors={colors} />
       <View style={[s.transactionToggleTrack, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
         {([
           { value: 'Sale' as const, label: 'Sell', icon: 'home' as const },
@@ -1025,7 +1046,14 @@ function PropertyTypeIcon({ type, colors, size = 24 }: { type: string; colors: a
 
 function StepType({ form, update, colors }: { form: Form; update: (p: Partial<Form>) => void; colors: any }) {
   const [activeGroup, setActiveGroup] = useState<PropCategory>(categoryOf(form.propertyType));
+  const [showMoreTypes, setShowMoreTypes] = useState<boolean | null>(null);
+  const isPrimaryType = PRIMARY_TYPE_TILES.some((tile) => tile.key === form.propertyType);
+  const showAllTypes = showMoreTypes ?? !isPrimaryType;
   const typesInGroup = PROPERTY_TYPES.filter((t) => t.category === activeGroup);
+
+  useEffect(() => {
+    setActiveGroup(categoryOf(form.propertyType));
+  }, [form.propertyType]);
 
   const handleTypeSelect = (key: string) => {
     const purposes = purposesFor(key);
@@ -1035,49 +1063,96 @@ function StepType({ form, update, colors }: { form: Form; update: (p: Partial<Fo
 
   return (
     <AnimatedReveal>
-      <Text style={[s.stepTitle, { color: colors.foreground }]}>Property type</Text>
-      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Choose the type that best describes your property.</Text>
-
-      {/* Category tabs */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingBottom: 16 }}>
-        {TYPE_GROUPS.map((g) => {
-          const active = g.category === activeGroup;
+      <SectionHeading title="Property type" colors={colors} />
+      <View style={s.primaryTypeGrid}>
+        {PRIMARY_TYPE_TILES.map((tile) => {
+          const typeCategory = categoryOf(form.propertyType);
+          const active = tile.key === form.propertyType
+            || (tile.label === 'Plot' && typeCategory === 'plot')
+            || (tile.label === 'Commercial' && typeCategory === 'commercial');
+          const typeKey = tile.key;
           return (
-            <Pressable key={g.category} onPress={() => setActiveGroup(g.category)}
-               accessibilityRole="button" accessibilityState={{ selected: active }} accessibilityLabel={`${g.label} property types`}
-               style={[s.groupTab, glassControlStyle(colors, active ? 'selected' : 'secondary'), { borderWidth: active ? 1.5 : 1 }]}>
-              <Feather name={g.icon} size={15} color={active ? colors.action : colors.mutedForeground} />
-               <Text style={[s.groupTabText, { color: active ? colors.selectionForeground : colors.foreground, fontWeight: active ? '600' : '400' }]}>{g.label}</Text>
-            </Pressable>
-          );
-        })}
-      </ScrollView>
-
-      {/* Types grid */}
-      <View style={s.typeGrid}>
-        {typesInGroup.map((t) => {
-          const sel = form.propertyType === t.key;
-          return (
-            <Pressable key={t.key} onPress={() => handleTypeSelect(t.key)}
-               accessibilityRole="button" accessibilityState={{ selected: sel }} accessibilityLabel={t.label}
-               style={[s.typeCard, glassControlStyle(colors, sel ? 'selected' : 'secondary'), { borderWidth: sel ? 1.5 : 1 }]}>
-              <NavyGradientSurface
-                style={[
-                  s.typeIconTile,
-                  {
-                    backgroundColor: sel ? colors.selectionBackground : colors.secondary,
-                    borderColor: sel ? colors.selectionBorder : colors.border,
-                  },
-                ]}
-              >
-                <PropertyTypeIcon type={t.key} colors={colors} />
-              </NavyGradientSurface>
-               <Text style={[s.typeLabel, { color: sel ? colors.selectionForeground : colors.foreground, fontWeight: sel ? '600' : '400' }]}>{t.label}</Text>
-              {sel && <NavyGradientSurface style={[s.typeSelectedMark, { backgroundColor: colors.action }]}><Feather name="check" size={9} color={colors.actionForeground} /></NavyGradientSurface>}
+            <Pressable
+              key={tile.key}
+              onPress={() => handleTypeSelect(typeKey)}
+              accessibilityRole="button"
+              accessibilityState={{ selected: active }}
+              accessibilityLabel={`${tile.label} property type`}
+              style={[
+                s.primaryTypeTile,
+                { backgroundColor: active ? colors.action : colors.card, borderColor: active ? colors.action : colors.border },
+              ]}
+            >
+              <Feather name={tile.icon} size={19} color={active ? colors.actionForeground : colors.foreground} />
+              <Text style={[s.primaryTypeLabel, { color: active ? colors.actionForeground : colors.foreground }]}>{tile.label}</Text>
             </Pressable>
           );
         })}
       </View>
+
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: showAllTypes }}
+        onPress={() => setShowMoreTypes(!showAllTypes)}
+        style={s.moreTypesButton}
+      >
+        <Text style={[s.moreTypesText, { color: colors.action }]}>{showAllTypes ? 'Fewer property types' : 'More property types'}</Text>
+        <Feather name={showAllTypes ? 'chevron-up' : 'chevron-down'} size={15} color={colors.action} />
+      </Pressable>
+
+      {!showAllTypes && !isPrimaryType && (
+        <View style={[s.currentTypeChip, { backgroundColor: colors.selectionBackground, borderColor: colors.selectionBorder }]}>
+          <PropertyTypeIcon type={form.propertyType} colors={colors} size={15} />
+          <Text style={[s.currentTypeText, { color: colors.selectionForeground }]} numberOfLines={1}>{form.propertyType}</Text>
+        </View>
+      )}
+
+      {showAllTypes && (
+        <>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.typeGroupTabs}>
+            {TYPE_GROUPS.map((group) => {
+              const active = group.category === activeGroup;
+              return (
+                <Pressable
+                  key={group.category}
+                  onPress={() => setActiveGroup(group.category)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: active }}
+                  accessibilityLabel={`${group.label} property types`}
+                  style={[
+                    s.groupTab,
+                    { backgroundColor: active ? colors.selectionBackground : colors.card, borderColor: active ? colors.selectionBorder : colors.border },
+                  ]}
+                >
+                  <Feather name={group.icon} size={13} color={active ? colors.action : colors.mutedForeground} />
+                  <Text style={[s.groupTabText, { color: active ? colors.selectionForeground : colors.foreground }]}>{group.label}</Text>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+          <View style={s.typeGrid}>
+            {typesInGroup.filter((type) => !PRIMARY_TYPE_TILES.some((tile) => tile.key === type.key)).map((type) => {
+              const selected = form.propertyType === type.key;
+              return (
+                <Pressable
+                  key={type.key}
+                  onPress={() => handleTypeSelect(type.key)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected }}
+                  accessibilityLabel={type.label}
+                  style={[
+                    s.typeCard,
+                    { backgroundColor: selected ? colors.selectionBackground : colors.card, borderColor: selected ? colors.selectionBorder : colors.border },
+                  ]}
+                >
+                  <PropertyTypeIcon type={type.key} colors={colors} size={16} />
+                  <Text style={[s.typeLabel, { color: selected ? colors.selectionForeground : colors.foreground }]}>{type.label}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </>
+      )}
 
       {/* Info hint */}
       <View style={[s.hintBox, { backgroundColor: colors.secondary }]}>
@@ -1097,7 +1172,7 @@ function StepLocation({ form, update, colors, errors, onConfirmationChange }: an
 
   return (
     <AnimatedReveal>
-      <Text style={[s.stepTitle, { color: colors.foreground }]}>Location</Text>
+      <SectionHeading title="Location" colors={colors} />
       <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Pin the exact property location so interested buyers can find it easily.</Text>
 
       <Label colors={colors}>City *</Label>
@@ -1261,11 +1336,10 @@ function StepLocation({ form, update, colors, errors, onConfirmationChange }: an
 // ── Basic information ──────────────────────────────────────────────────────────
 
 function StepBasic({ form, update, colors, errors }: any) {
-  const isRent = form.purpose === 'Rent';
   return (
     <AnimatedReveal>
-      <Text style={[s.stepTitle, { color: colors.foreground }]}>Basic information</Text>
-      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>A clear title and description help buyers find you.</Text>
+      <SectionHeading title="Basic information" colors={colors} />
+      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>A clear title and description help buyers and tenants find you.</Text>
 
       <WizField label="Listing Title" optional
         placeholder={`Add a title for your ${form.propertyType.toLowerCase()}`}
@@ -1290,7 +1364,6 @@ function StepBasic({ form, update, colors, errors }: any) {
       <WizField label="Key highlights" optional
         placeholder="Add distinctive details buyers should notice"
         value={form.keyHighlights} onChangeText={(v: string) => update({ keyHighlights: v })} colors={colors} multiline />
-
       {(form.propertyType === 'House' || form.propertyType === 'Villa' || form.propertyType === 'Apartment') && (
         <>
           <Label colors={colors}>Property style</Label>
@@ -1302,43 +1375,167 @@ function StepBasic({ form, update, colors, errors }: any) {
           />
         </>
       )}
+    </AnimatedReveal>
+  );
+}
 
+function StepPriceSize({ form, update, colors, errors }: any) {
+  const type = form.propertyType as string;
+  const isResidential = ['House', 'Villa', 'Apartment', 'Upper Portion', 'Lower Portion', 'Farm House'].includes(type);
+  const isApartment = type === 'Apartment';
+  const usesRooms = ['House', 'Villa', 'Apartment', 'Upper Portion', 'Lower Portion', 'Farm House'].includes(type);
+  const usesFacing = ['House', 'Villa', 'Apartment', 'Upper Portion', 'Lower Portion', 'Residential Plot', 'Commercial Plot'].includes(type);
+  const priceLabel = form.purpose === 'Rent'
+    ? 'Monthly rent (PKR)'
+    : form.purpose === 'Lease' ? 'Lease price (PKR)' : 'Price (PKR)';
+
+  return (
+    <AnimatedReveal>
+      <SectionHeading title="Price and size" colors={colors} />
       <WizField
-        label={isRent ? 'Monthly Rent (PKR) *' : form.purpose === 'Lease' ? 'Lease Price (PKR) *' : 'Sale Price (PKR) *'}
-        placeholder="e.g. 8500000" keyboardType="numeric"
-        value={form.price} onChangeText={(v: string) => update({ price: v })}
-        colors={colors} error={errors.price}
+        label={priceLabel}
+        placeholder="Enter your asking price"
+        keyboardType="numeric"
+        value={form.price}
+        onChangeText={(value: string) => update({ price: value })}
+        colors={colors}
+        error={errors.price}
       />
-      <Text style={[s.priceSubheading, { color: colors.foreground }]}>Price and size</Text>
-      <View style={{ flexDirection: 'row', gap: 10, marginTop: 10 }}>
+      <View style={s.priceAreaRow}>
         <View style={{ flex: 1 }}>
-          <WizField label="Area *" placeholder="e.g. 10" keyboardType="numeric"
-            value={form.area} onChangeText={(v: string) => update({ area: v })} colors={colors} error={errors.area} />
+          <WizField
+            label="Area"
+            placeholder="Property area"
+            keyboardType="numeric"
+            value={form.area}
+            onChangeText={(value: string) => update({ area: value })}
+            colors={colors}
+            error={errors.area}
+          />
         </View>
-        <View style={{ flex: 1 }}>
-          <Label colors={colors}>Unit</Label>
-          <View style={s.unitSeg}>
-            {AREA_UNITS.map((u) => (
+        <View style={s.areaUnitField}>
+          <Text style={[s.fieldCaption, { color: colors.mutedForeground }]}>Unit</Text>
+          <View style={[s.areaUnitSelect, { backgroundColor: colors.card, borderColor: colors.border }]}>
+            {AREA_UNITS.map((unit) => (
               <Pressable
-                key={u}
-                onPress={() => update({ areaUnit: u })}
+                key={unit}
+                onPress={() => update({ areaUnit: unit })}
                 accessibilityRole="button"
-                accessibilityState={{ selected: form.areaUnit === u }}
+                accessibilityState={{ selected: form.areaUnit === unit }}
                 style={[
-                  s.unitBtn,
-                   glassControlStyle(colors, form.areaUnit === u ? 'selected' : 'secondary'),
+                  s.areaUnitOption,
+                  form.areaUnit === unit && { backgroundColor: colors.selectionBackground },
                 ]}
               >
-                <Text style={[s.unitText, { color: form.areaUnit === u ? colors.selectionForeground : colors.mutedForeground, fontWeight: form.areaUnit === u ? '600' : '400' }]}>{u}</Text>
+                <Text style={[s.unitText, { color: form.areaUnit === unit ? colors.selectionForeground : colors.mutedForeground }]}>
+                  {unit}
+                </Text>
               </Pressable>
             ))}
           </View>
         </View>
       </View>
+      {usesRooms && (
+        <Row2>
+          <WizField label="Bedrooms" placeholder="e.g. 4" keyboardType="numeric" value={form.bedrooms} onChangeText={(value: string) => update({ bedrooms: value })} colors={colors} />
+          <WizField label="Bathrooms" placeholder="e.g. 3" keyboardType="numeric" value={form.bathrooms} onChangeText={(value: string) => update({ bathrooms: value })} colors={colors} />
+        </Row2>
+      )}
+      {isApartment ? (
+        <Row2>
+          <WizField label="Year built" placeholder="e.g. 2020" keyboardType="numeric" value={form.constructionYear} onChangeText={(value: string) => update({ constructionYear: value })} colors={colors} />
+          <WizField label="Building floors" placeholder="e.g. 10" keyboardType="numeric" value={form.totalFloors} onChangeText={(value: string) => update({ totalFloors: value })} colors={colors} />
+        </Row2>
+      ) : isResidential ? (
+        <Row2>
+          <WizField label="Year built" placeholder="e.g. 2018" keyboardType="numeric" value={form.constructionYear} onChangeText={(value: string) => update({ constructionYear: value })} colors={colors} />
+          <WizField label="Floors" placeholder="e.g. 2" keyboardType="numeric" value={form.floors} onChangeText={(value: string) => update({ floors: value })} colors={colors} />
+        </Row2>
+      ) : null}
+      {usesFacing && (
+        <>
+          <Label colors={colors}>Facing</Label>
+          <ChipRow options={FACING_OPTS} selected={form.facing} onSelect={(value: string) => update({ facing: value })} colors={colors} />
+        </>
+      )}
     </AnimatedReveal>
   );
 }
 
+function StepCommonChoices({ form, update, colors }: any) {
+  const propertyType = form.propertyType as string;
+  const supportsFurnishing = ['House', 'Villa', 'Apartment', 'Upper Portion', 'Lower Portion', 'Farm House', 'Office'].includes(propertyType);
+  const supportsPossession = ['House', 'Villa', 'Apartment', 'Shop'].includes(propertyType);
+  const furnishingOptions = [
+    { label: 'Unfurnished', value: 'Unfurnished' },
+    { label: 'Semi', value: 'Semi-Furnished' },
+    { label: 'Furnished', value: 'Furnished' },
+  ];
+  const possessionOptions = [
+    { label: 'Ready to move', value: 'Ready to move' },
+    { label: 'Under construction', value: 'Under Construction' },
+  ];
+  const currentPossession = form.possessionStatus === 'Ready' ? 'Ready to move'
+    : form.possessionStatus === 'Under Construction' ? 'Under construction'
+      : form.possessionStatus;
+
+  return (
+    <>
+      {supportsFurnishing && (
+        <View style={s.choiceSection}>
+          <SectionHeading title="Furnishing" colors={colors} />
+          <View style={s.choiceChips}>
+            {furnishingOptions.map((option) => {
+              const selected = form.furnishing === option.value;
+              return (
+                <Pressable
+                  key={option.value}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected }}
+                  onPress={() => update({ furnishing: option.value })}
+                  style={[
+                    s.choiceChip,
+                    { backgroundColor: selected ? colors.action : colors.card, borderColor: selected ? colors.action : colors.border },
+                  ]}
+                >
+                  <Text style={[s.choiceChipText, { color: selected ? colors.actionForeground : colors.foreground }]}>
+                    {option.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+      )}
+      {supportsPossession && (
+        <View style={s.choiceSection}>
+          <SectionHeading title="Possession" colors={colors} />
+          <View style={s.choiceChips}>
+            {possessionOptions.map((option) => {
+              const selected = currentPossession === option.label;
+              return (
+                <Pressable
+                  key={option.value}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected }}
+                  onPress={() => update({ possessionStatus: option.value })}
+                  style={[
+                    s.choiceChip,
+                    { backgroundColor: selected ? colors.action : colors.card, borderColor: selected ? colors.action : colors.border },
+                  ]}
+                >
+                  <Text style={[s.choiceChipText, { color: selected ? colors.actionForeground : colors.foreground }]}>
+                    {option.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
+      )}
+    </>
+  );
+}
 // ── Type-specific details ──────────────────────────────────────────────────────
 
 function StepSpecific({ form, update, colors, category }: any) {
@@ -1346,16 +1543,12 @@ function StepSpecific({ form, update, colors, category }: any) {
 
   return (
     <AnimatedReveal>
-      <Text style={[s.stepTitle, { color: colors.foreground }]}>Property details</Text>
-      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Tell buyers what makes this {type} a good fit. Optional unless marked *.</Text>
+      <SectionHeading title="More property details" colors={colors} />
+      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Optional details specific to this {type}.</Text>
 
       {/* ── House / Villa ─────────────────────────────────────── */}
       {(type === 'House' || type === 'Villa') && (
-        <>
-          <HouseFields form={form} update={update} colors={colors} />
-          <Label colors={colors}>Possession</Label>
-          <ChipRow options={['Ready to move', 'Under construction']} selected={form.possessionStatus} onSelect={(value: string) => update({ possessionStatus: value })} colors={colors} />
-        </>
+        <HouseFields form={form} update={update} colors={colors} />
       )}
 
       {/* ── Apartment / Flat ─────────────────────────────────── */}
@@ -1446,26 +1639,12 @@ function StepSpecific({ form, update, colors, category }: any) {
 function HouseFields({ form, update, colors }: any) {
   return (
     <>
-      <Row2>
-        <WizField label="Bedrooms" placeholder="e.g. 4" keyboardType="numeric" value={form.bedrooms} onChangeText={(v: string) => update({ bedrooms: v })} colors={colors} />
-        <WizField label="Bathrooms" placeholder="e.g. 3" keyboardType="numeric" value={form.bathrooms} onChangeText={(v: string) => update({ bathrooms: v })} colors={colors} />
-      </Row2>
-      <Row2>
-        <WizField label="Floors" placeholder="e.g. 2" keyboardType="numeric" value={form.floors} onChangeText={(v: string) => update({ floors: v })} colors={colors} />
-        <WizField label="Parking" placeholder="e.g. 1" keyboardType="numeric" value={form.parking} onChangeText={(v: string) => update({ parking: v })} colors={colors} />
-      </Row2>
-      <Label colors={colors}>Furnishing</Label>
-      <ChipRow options={FURNISHING} selected={form.furnishing} onSelect={(v: string) => update({ furnishing: v })} colors={colors} />
+      <WizField label="Parking spaces" placeholder="e.g. 1" keyboardType="numeric" value={form.parking} onChangeText={(v: string) => update({ parking: v })} colors={colors} />
       <Row2>
         <WizField label="Covered Area" placeholder="e.g. 8 Marla" value={form.coveredArea} onChangeText={(v: string) => update({ coveredArea: v })} colors={colors} />
         <WizField label="Plot Dimensions" placeholder="e.g. 40×60 ft" value={form.plotDimensions} onChangeText={(v: string) => update({ plotDimensions: v })} colors={colors} />
       </Row2>
-      <Row2>
-        <WizField label="Road Front" placeholder="e.g. 40 ft" value={form.roadFront} onChangeText={(v: string) => update({ roadFront: v })} colors={colors} />
-        <WizField label="Construction Year" placeholder="e.g. 2018" keyboardType="numeric" value={form.constructionYear} onChangeText={(v: string) => update({ constructionYear: v })} colors={colors} />
-      </Row2>
-      <Label colors={colors}>Facing</Label>
-      <ChipRow options={FACING_OPTS} selected={form.facing} onSelect={(v: string) => update({ facing: v })} colors={colors} />
+      <WizField label="Road Front" placeholder="e.g. 40 ft" value={form.roadFront} onChangeText={(v: string) => update({ roadFront: v })} colors={colors} />
       <Label colors={colors}>Property Attributes</Label>
       <BoolGrid items={[
         { key: 'isCorner', label: 'Corner' }, { key: 'isMainRoad', label: 'Main Road' },
@@ -1483,23 +1662,9 @@ function ApartmentFields({ form, update, colors }: any) {
   return (
     <>
       <Row2>
-        <WizField label="Bedrooms" placeholder="e.g. 2" keyboardType="numeric" value={form.bedrooms} onChangeText={(v: string) => update({ bedrooms: v })} colors={colors} />
-        <WizField label="Bathrooms" placeholder="e.g. 2" keyboardType="numeric" value={form.bathrooms} onChangeText={(v: string) => update({ bathrooms: v })} colors={colors} />
-      </Row2>
-      <Row2>
         <WizField label="Floor Number" placeholder="e.g. 3" keyboardType="numeric" value={form.floorNumber} onChangeText={(v: string) => update({ floorNumber: v })} colors={colors} />
-        <WizField label="Total Floors" placeholder="e.g. 10" keyboardType="numeric" value={form.totalFloors} onChangeText={(v: string) => update({ totalFloors: v })} colors={colors} />
-      </Row2>
-      <Row2>
         <WizField label="Covered Area" placeholder="e.g. 1,200 sq ft" value={form.coveredArea} onChangeText={(v: string) => update({ coveredArea: v })} colors={colors} />
-        <WizField label="Construction Year" placeholder="e.g. 2020" keyboardType="numeric" value={form.constructionYear} onChangeText={(v: string) => update({ constructionYear: v })} colors={colors} />
       </Row2>
-      <Label colors={colors}>Furnishing</Label>
-      <ChipRow options={FURNISHING} selected={form.furnishing} onSelect={(v: string) => update({ furnishing: v })} colors={colors} />
-      <Label colors={colors}>Facing</Label>
-      <ChipRow options={FACING_OPTS} selected={form.facing} onSelect={(v: string) => update({ facing: v })} colors={colors} />
-      <Label colors={colors}>Possession Status</Label>
-      <ChipRow options={['Ready', 'Under Construction', 'On Booking']} selected={form.possessionStatus} onSelect={(v: string) => update({ possessionStatus: v })} colors={colors} />
       <WizField label="Maintenance Charges" placeholder="e.g. PKR 3,000 / month" value={form.maintenanceCharges} onChangeText={(v: string) => update({ maintenanceCharges: v })} colors={colors} />
       <Label colors={colors}>Amenities</Label>
       <BoolGrid items={[
@@ -1513,15 +1678,7 @@ function ApartmentFields({ form, update, colors }: any) {
 function PortionFields({ form, update, colors }: any) {
   return (
     <>
-      <Row2>
-        <WizField label="Bedrooms" placeholder="e.g. 3" keyboardType="numeric" value={form.bedrooms} onChangeText={(v: string) => update({ bedrooms: v })} colors={colors} />
-        <WizField label="Bathrooms" placeholder="e.g. 2" keyboardType="numeric" value={form.bathrooms} onChangeText={(v: string) => update({ bathrooms: v })} colors={colors} />
-      </Row2>
       <WizField label="Covered Area" placeholder="e.g. 5 Marla" value={form.coveredArea} onChangeText={(v: string) => update({ coveredArea: v })} colors={colors} />
-      <Label colors={colors}>Furnishing</Label>
-      <ChipRow options={FURNISHING} selected={form.furnishing} onSelect={(v: string) => update({ furnishing: v })} colors={colors} />
-      <Label colors={colors}>Facing</Label>
-      <ChipRow options={FACING_OPTS} selected={form.facing} onSelect={(v: string) => update({ facing: v })} colors={colors} />
       <Label colors={colors}>Utilities & Access</Label>
       <TogRow label="Separate Entrance" value={form.separateEntrance} onChange={(v: any) => update({ separateEntrance: v })} colors={colors} />
       <TogRow label="Separate Electricity Meter" value={form.sepElecMeter} onChange={(v: any) => update({ sepElecMeter: v })} colors={colors} />
@@ -1565,10 +1722,6 @@ function FarmHouseFields({ form, update, colors }: any) {
   return (
     <>
       <Row2>
-        <WizField label="Bedrooms" placeholder="e.g. 4" keyboardType="numeric" value={form.bedrooms} onChangeText={(v: string) => update({ bedrooms: v })} colors={colors} />
-        <WizField label="Bathrooms" placeholder="e.g. 3" keyboardType="numeric" value={form.bathrooms} onChangeText={(v: string) => update({ bathrooms: v })} colors={colors} />
-      </Row2>
-      <Row2>
         <WizField label="Covered Area" placeholder="e.g. 10 Marla" value={form.coveredArea} onChangeText={(v: string) => update({ coveredArea: v })} colors={colors} />
         <WizField label="Farm Area" placeholder="e.g. 3 Acres" value={form.farmArea} onChangeText={(v: string) => update({ farmArea: v })} colors={colors} />
       </Row2>
@@ -1596,8 +1749,6 @@ function PlotFields({ form, update, colors }: any) {
         <WizField label="Road Front" placeholder="e.g. 30 ft" value={form.roadFront} onChangeText={(v: string) => update({ roadFront: v })} colors={colors} />
       </Row2>
       <WizField label="Road Width" placeholder="e.g. 40 ft" value={form.roadWidth} onChangeText={(v: string) => update({ roadWidth: v })} colors={colors} />
-      <Label colors={colors}>Facing</Label>
-      <ChipRow options={FACING_OPTS} selected={form.facing} onSelect={(v: string) => update({ facing: v })} colors={colors} />
       <Label colors={colors}>Development Status</Label>
       <ChipRow options={['Developed', 'Under Development', 'Undeveloped']} selected={form.devStatus} onSelect={(v: string) => update({ devStatus: v })} colors={colors} />
       {isCommercial && (
@@ -1688,8 +1839,6 @@ function ShopFields({ form, update, colors }: any) {
         <WizField label="Floor" placeholder="e.g. Ground" value={form.floorNumber} onChangeText={(v: string) => update({ floorNumber: v })} colors={colors} />
         <WizField label="Building Floors" placeholder="e.g. 5" keyboardType="numeric" value={form.totalFloors} onChangeText={(v: string) => update({ totalFloors: v })} colors={colors} />
       </Row2>
-      <Label colors={colors}>Possession Status</Label>
-      <ChipRow options={['Ready', 'Under Construction', 'On Booking']} selected={form.possessionStatus} onSelect={(v: string) => update({ possessionStatus: v })} colors={colors} />
       <Label colors={colors}>Shop Attributes</Label>
       <TogRow label="Glass Front" value={form.glassFront} onChange={(v: any) => update({ glassFront: v })} colors={colors} />
       <TogRow label="Shutter" value={form.shutter} onChange={(v: any) => update({ shutter: v })} colors={colors} />
@@ -1714,8 +1863,6 @@ function OfficeFields({ form, update, colors }: any) {
         <WizField label="Floor" placeholder="e.g. 4" keyboardType="numeric" value={form.floorNumber} onChangeText={(v: string) => update({ floorNumber: v })} colors={colors} />
         <WizField label="Total Floors" placeholder="e.g. 12" keyboardType="numeric" value={form.totalFloors} onChangeText={(v: string) => update({ totalFloors: v })} colors={colors} />
       </Row2>
-      <Label colors={colors}>Furnishing</Label>
-      <ChipRow options={FURNISHING} selected={form.furnishing} onSelect={(v: string) => update({ furnishing: v })} colors={colors} />
       <WizField label="Maintenance Charges" placeholder="e.g. PKR 5,000 / month" value={form.maintenanceCharges} onChangeText={(v: string) => update({ maintenanceCharges: v })} colors={colors} />
       <Label colors={colors}>Office Amenities</Label>
       <TogRow label="Meeting Room" value={form.meetingRoom} onChange={(v: any) => update({ meetingRoom: v })} colors={colors} />
@@ -1905,7 +2052,7 @@ function StepFeatures({ form, update, colors, category }: any) {
   };
   return (
     <AnimatedReveal>
-      <Text style={[s.stepTitle, { color: colors.foreground }]}>Features</Text>
+      <SectionHeading title="Features" colors={colors} />
       <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Select all that apply. These appear as highlighted tags on your listing.</Text>
       <View style={s.featureGrid}>
         {available.map((f: string) => {
@@ -1929,8 +2076,8 @@ function StepFeatures({ form, update, colors, category }: any) {
 function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any) {
   return (
     <AnimatedReveal>
-      <Text style={[s.stepTitle, { color: colors.foreground }]}>Photos</Text>
-      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Add clear photos of the property. The first image is used as your cover.</Text>
+      <SectionHeading title="Photos" colors={colors} />
+      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Add clear photos of the property. Choose one as your cover.</Text>
 
       <View style={s.photoGrid}>
         <Pressable
@@ -2025,14 +2172,18 @@ function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any)
           </View>
           <View style={{ flex: 1 }}>
             <Text style={[s.mediaTitle, { color: colors.foreground }]}>Add a video tour</Text>
-            <Text style={[s.photoUploadMeta, { color: colors.mutedForeground }]}>Video helps buyers understand the space.</Text>
+            <Text style={[s.photoUploadMeta, { color: colors.mutedForeground }]}>A walkthrough can help buyers understand the space.</Text>
           </View>
-          {!form.video && (
-            <Pressable onPress={pickVideo} style={[s.addBtn, { backgroundColor: colors.action }]}>
-              <Feather name="plus" size={12} color="#FFFDF7" />
-              <Text style={[s.addBtnText, { color: '#FFFDF7' }]}>Add</Text>
-            </Pressable>
-          )}
+          <Pressable
+            testID="listing-video-toggle"
+            accessibilityRole="switch"
+            accessibilityLabel="Video tour"
+            accessibilityState={{ checked: Boolean(form.video) }}
+            onPress={() => form.video ? update({ video: null }) : pickVideo()}
+            style={[s.switchTrack, s.videoSwitch, { backgroundColor: form.video ? colors.action : colors.border }]}
+          >
+            <View style={[s.switchKnob, { backgroundColor: colors.card, alignSelf: form.video ? 'flex-end' : 'flex-start' }]} />
+          </Pressable>
         </View>
         {form.video ? (
           <View style={[s.videoCard, { backgroundColor: colors.secondary, borderColor: colors.border, marginTop: 10 }]}>
@@ -2058,7 +2209,7 @@ function StepDocs({ form, update, colors, user, category }: any) {
   };
   return (
     <AnimatedReveal>
-      <Text style={[s.stepTitle, { color: colors.foreground }]}>Ownership documents</Text>
+      <SectionHeading title="Ownership documents" colors={colors} />
       <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Choose the documents you can provide for admin verification.</Text>
 
       {/* Ownership & Documents */}
@@ -2148,7 +2299,7 @@ function StepPreview({ form, colors, category }: any) {
 
   return (
     <AnimatedReveal>
-      <Text style={[s.stepTitle, { color: colors.foreground }]}>Ad preview</Text>
+      <SectionHeading title="Ad preview" colors={colors} />
       <Text style={[s.stepSub, { color: colors.mutedForeground }]}>This is how buyers will see your ad after it is approved.</Text>
 
       <View style={[s.previewCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
@@ -2327,6 +2478,15 @@ const PREVIEW_LABELS: Record<string, string> = {
 
 // ── Shared UI atoms ────────────────────────────────────────────────────────────
 
+function SectionHeading({ title, colors }: { title: string; colors: any }) {
+  return (
+    <View style={s.sectionHeading}>
+      <View style={[s.sectionMarker, { backgroundColor: colors.marketplaceGold }]} />
+      <Text style={[s.stepTitle, { color: colors.foreground }]}>{title}</Text>
+    </View>
+  );
+}
+
 function Label({ children, colors }: { children: React.ReactNode; colors: any }) {
   return <Text style={[s.label, { color: colors.foreground }]}>{children}</Text>;
 }
@@ -2337,7 +2497,7 @@ function Row2({ children }: { children: React.ReactNode }) {
 
 function WizField({ label, placeholder, value, onChangeText, keyboardType, colors, error, multiline, optional }: any) {
   return (
-    <View style={{ marginBottom: 14 }}>
+    <View style={{ marginBottom: 9 }}>
       {label ? (
         <Text style={[s.label, { color: colors.foreground }]}>
           {label}{optional ? <Text style={{ color: colors.mutedForeground, fontFamily: 'Inter_400Regular' }}> (optional)</Text> : null}
@@ -2379,6 +2539,25 @@ function ToggleRow({ label, value, onChange, colors }: { label: string; value: b
       <NavyGradientSurface style={[s.togglePill, { backgroundColor: isOn ? colors.action : colors.border }]}>
         <Text style={[s.togglePillText, { color: '#FFFDF7' }]}>{isOn ? 'Yes' : 'No'}</Text>
       </NavyGradientSurface>
+    </Pressable>
+  );
+}
+
+function SwitchChoice({ label, hint, value, onChange, colors }: { label: string; hint: string; value: boolean; onChange: (value: boolean) => void; colors: any }) {
+  return (
+    <Pressable
+      accessibilityRole="switch"
+      accessibilityState={{ checked: value }}
+      onPress={() => onChange(!value)}
+      style={[s.switchChoice, { backgroundColor: colors.card, borderColor: colors.border }]}
+    >
+      <View style={s.switchChoiceCopy}>
+        <Text style={[s.switchChoiceTitle, { color: colors.foreground }]}>{label}</Text>
+        <Text style={[s.switchChoiceHint, { color: colors.mutedForeground }]}>{hint}</Text>
+      </View>
+      <View style={[s.switchTrack, { backgroundColor: value ? colors.action : colors.border }]}>
+        <View style={[s.switchKnob, { backgroundColor: colors.card, alignSelf: value ? 'flex-end' : 'flex-start' }]} />
+      </View>
     </Pressable>
   );
 }
@@ -2432,39 +2611,53 @@ const s = StyleSheet.create({
   helpBtn:              { width: 42, height: 42, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   topGlow:              { position: 'absolute', top: 0, left: '-28%', width: '156%', height: 270, borderBottomLeftRadius: 180, borderBottomRightRadius: 180, opacity: 0.34 },
   // Single-page sections
-  listingHeroCard:      { borderRadius: 24, borderWidth: 1, padding: 19, marginBottom: 13, gap: 9, overflow: 'hidden', elevation: 4 },
-  listingHeroTitle:     { fontFamily: 'Inter_700Bold', fontSize: 22, lineHeight: 27, letterSpacing: -0.35 },
-  listingHeroSubtitle:  { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17, opacity: 0.84 },
-  heroSegments:         { flexDirection: 'row', gap: 6, marginTop: 7 },
-  heroSegment:          { height: 5, borderRadius: 5, flex: 1 },
-  listingHeroFootnote:  { fontFamily: 'Inter_600SemiBold', fontSize: 11, opacity: 0.9, marginTop: 1 },
-  qualityCard:          { borderRadius: 20, borderWidth: 1, padding: 15, marginBottom: 15, gap: 9, elevation: 2 },
+  listingHeroCard:      { borderRadius: 19, borderWidth: 1, padding: 13, marginBottom: 10, gap: 5, overflow: 'hidden', elevation: 3 },
+  listingHeroTitle:     { fontFamily: 'Inter_700Bold', fontSize: 17, lineHeight: 21, letterSpacing: -0.2 },
+  listingHeroSubtitle:  { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14, opacity: 0.84 },
+  heroSegments:         { flexDirection: 'row', gap: 5, marginTop: 3 },
+  heroSegment:          { height: 4, borderRadius: 5, flex: 1 },
+  listingHeroFootnote:  { fontFamily: 'Inter_600SemiBold', fontSize: 9, opacity: 0.9, marginTop: 0 },
+  qualityCard:          { borderRadius: 16, borderWidth: 1, padding: 11, marginBottom: 12, gap: 5, elevation: 1 },
   qualityHeader:        { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  qualityTitle:         { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  qualityValue:         { fontFamily: 'Inter_700Bold', fontSize: 18 },
-  qualityTrack:         { height: 8, borderRadius: 8, overflow: 'hidden' },
-  qualityFill:          { height: 8, borderRadius: 8 },
-  qualityHint:          { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 15 },
-  formSection:          { borderRadius: 20, borderWidth: 1, padding: 16, marginBottom: 14, overflow: 'hidden', elevation: 1 },
+  qualityTitle:         { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
+  qualityValue:         { fontFamily: 'Inter_700Bold', fontSize: 16 },
+  qualityTrack:         { height: 6, borderRadius: 8, overflow: 'hidden' },
+  qualityFill:          { height: 6, borderRadius: 8 },
+  qualityHint:          { fontFamily: 'Inter_400Regular', fontSize: 9, lineHeight: 13 },
+  formSection:          { marginBottom: 10 },
   validationBanner:     { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 14, padding: 13, marginBottom: 14 },
   validationText:        { fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 17, flex: 1 },
-  transactionToggle:    { borderRadius: 18, padding: 14, marginBottom: 14 },
-  transactionToggleLabel:{ fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.2, marginBottom: 9 },
-  transactionToggleTrack:{ flexDirection: 'row', gap: 6, borderWidth: 1, borderRadius: 14, padding: 4 },
-  transactionToggleOption:{ flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderWidth: 1, borderRadius: 11 },
-  transactionToggleText:{ fontFamily: 'Inter_600SemiBold', fontSize: 14 },
-  stepTitle:            { fontFamily: 'Inter_700Bold', fontSize: 17, lineHeight: 23, marginBottom: 5 },
-  stepSub:              { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, marginBottom: 17 },
-  label:                { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginBottom: 8, marginTop: 2 },
-  priceSubheading:      { fontFamily: 'Inter_700Bold', fontSize: 14, marginTop: 15, marginBottom: 4 },
-  priceOptionsPanel:    { borderRadius: 18, borderWidth: 1, padding: 14, marginBottom: 14, elevation: 1 },
-  priceOptionsTitle:    { fontFamily: 'Inter_700Bold', fontSize: 14, marginBottom: 10 },
+  transactionToggle:    { marginBottom: 12 },
+  transactionToggleTrack:{ flexDirection: 'row', gap: 5, borderWidth: 1, borderRadius: 13, padding: 4 },
+  transactionToggleOption:{ flex: 1, minHeight: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderWidth: 1, borderRadius: 10 },
+  transactionToggleText:{ fontFamily: 'Inter_600SemiBold', fontSize: 13 },
+  sectionHeading:       { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 },
+  sectionMarker:        { width: 3, height: 16, borderRadius: 3 },
+  stepTitle:            { fontFamily: 'Inter_700Bold', fontSize: 15, lineHeight: 20, marginBottom: 0 },
+  stepSub:              { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16, marginBottom: 9 },
+  label:                { fontFamily: 'Inter_600SemiBold', fontSize: 10, marginBottom: 5, marginTop: 1 },
+  priceAreaRow:         { flexDirection: 'row', gap: 9, alignItems: 'flex-start' },
+  areaUnitField:        { width: '38%', marginBottom: 8 },
+  fieldCaption:         { fontFamily: 'Inter_600SemiBold', fontSize: 10, marginBottom: 5, marginTop: 1 },
+  areaUnitSelect:       { minHeight: 43, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 13, padding: 3 },
+  areaUnitOption:       { flex: 1, height: 34, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },
+  choiceSection:        { marginTop: 2, marginBottom: 7 },
+  choiceChips:          { flexDirection: 'row', gap: 8 },
+  choiceChip:           { flex: 1, minHeight: 37, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 5 },
+  choiceChipText:       { fontFamily: 'Inter_600SemiBold', fontSize: 10, textAlign: 'center' },
   // Type selection
-  groupTab:             { flexDirection: 'row', alignItems: 'center', gap: 7, borderWidth: 1, borderRadius: 13, paddingHorizontal: 12, paddingVertical: 10 },
-  groupTabText:         { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
-  groupEmoji:           { fontSize: 13, lineHeight: 16 },
-  typeGrid:             { flexDirection: 'row', flexWrap: 'wrap', gap: 9 },
-  typeCard:             { width: '22.5%', minHeight: 78, borderRadius: 16, paddingHorizontal: 4, paddingVertical: 7, alignItems: 'center', justifyContent: 'center', gap: 5, position: 'relative' },
+  primaryTypeGrid:      { flexDirection: 'row', gap: 8, marginTop: 2, marginBottom: 5 },
+  primaryTypeTile:      { flex: 1, height: 62, borderRadius: 15, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 5, elevation: 1 },
+  primaryTypeLabel:     { fontFamily: 'Inter_600SemiBold', fontSize: 9, lineHeight: 12, textAlign: 'center' },
+  moreTypesButton:      { minHeight: 34, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5 },
+  moreTypesText:        { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
+  currentTypeChip:      { alignSelf: 'flex-start', minHeight: 32, flexDirection: 'row', alignItems: 'center', gap: 7, borderWidth: 1, borderRadius: 11, paddingHorizontal: 11, marginBottom: 5 },
+  currentTypeText:      { fontFamily: 'Inter_600SemiBold', fontSize: 10, maxWidth: 200 },
+  typeGroupTabs:        { gap: 7, paddingBottom: 10 },
+  groupTab:             { flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 8 },
+  groupTabText:         { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
+  typeGrid:             { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 7 },
+  typeCard:             { width: '31%', minHeight: 44, borderRadius: 12, borderWidth: 1, paddingHorizontal: 6, paddingVertical: 7, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   typeIconTile:         { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   typeEmoji:            { fontSize: 24, lineHeight: 30, includeFontPadding: false, textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 2 },
   previewTypeEmoji:     { fontSize: 25, lineHeight: 32, includeFontPadding: false, textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 2 },
@@ -2479,14 +2672,14 @@ const s = StyleSheet.create({
   purposeBtn:           { borderWidth: 1, borderRadius: 12, paddingVertical: 9, alignItems: 'center' },
   purposeBtnText:       { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   // Inputs
-  inputWrap:            { borderRadius: 15, borderWidth: 1, overflow: 'hidden', marginBottom: 2 },
-  input:                { fontFamily: 'Inter_400Regular', fontSize: 14, paddingHorizontal: 15, paddingVertical: 13 },
+  inputWrap:            { borderRadius: 13, borderWidth: 1, overflow: 'hidden', marginBottom: 2 },
+  input:                { fontFamily: 'Inter_400Regular', fontSize: 12, paddingHorizontal: 12, paddingVertical: 10 },
   unitSeg:              { flexDirection: 'row', gap: 5 },
   unitBtn:              { flex: 1, height: 38, borderRadius: 8, borderWidth: 1, alignItems: 'stretch', justifyContent: 'center' },
   unitText:             { fontFamily: 'Inter_600SemiBold', fontSize: 11, textAlign: 'center' },
   // Chips
-  chip:                 { borderRadius: 20, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 10 },
-  chipText:             { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
+  chip:                 { borderRadius: 15, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 8 },
+  chipText:             { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
   // Feature grid
   featureGrid:          { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   featureChip:          { borderRadius: 13, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 9, flexDirection: 'row', alignItems: 'center', gap: 5 },
@@ -2497,20 +2690,27 @@ const s = StyleSheet.create({
   toggleLabel:          { fontFamily: 'Inter_500Medium', fontSize: 13, flex: 1 },
   togglePill:           { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
   togglePillText:       { fontFamily: 'Inter_700Bold', fontSize: 11 },
+  switchChoice:         { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 15, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 9, marginBottom: 8, elevation: 1 },
+  switchChoiceCopy:     { flex: 1, gap: 2 },
+  switchChoiceTitle:    { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
+  switchChoiceHint:     { fontFamily: 'Inter_400Regular', fontSize: 9, lineHeight: 13 },
+  switchTrack:          { width: 42, height: 25, borderRadius: 13, padding: 3, justifyContent: 'center' },
+  switchKnob:           { width: 19, height: 19, borderRadius: 10 },
   // Media
-  photoGrid:            { flexDirection: 'row', gap: 9, height: 154 },
-  photoUploadTile:      { width: '39%', borderWidth: 1.5, borderStyle: 'dashed', borderRadius: 20, alignItems: 'center', justifyContent: 'center', padding: 8, gap: 6 },
-  photoUploadIcon:      { width: 42, height: 42, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
-  photoUploadTitle:     { fontFamily: 'Inter_600SemiBold', fontSize: 12, textAlign: 'center' },
-  photoUploadMeta:      { fontFamily: 'Inter_400Regular', fontSize: 9, lineHeight: 13 },
+  photoGrid:            { flexDirection: 'row', gap: 8, height: 168 },
+  photoUploadTile:      { width: '38%', borderWidth: 1.5, borderStyle: 'dashed', borderRadius: 17, alignItems: 'center', justifyContent: 'center', padding: 7, gap: 5 },
+  photoUploadIcon:      { width: 39, height: 39, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  photoUploadTitle:     { fontFamily: 'Inter_600SemiBold', fontSize: 11, textAlign: 'center' },
+  photoUploadMeta:      { fontFamily: 'Inter_400Regular', fontSize: 8, lineHeight: 12 },
   photoGridTiles:       { flex: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 7, alignContent: 'space-between' },
-  photoEmptyTile:       { width: '46%', height: 73, borderWidth: 1, borderStyle: 'dashed', borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  photoFilledTile:      { width: '46%', height: 73, borderRadius: 16, overflow: 'hidden', position: 'relative' },
+  photoEmptyTile:       { width: '46%', height: 80, borderWidth: 1, borderStyle: 'dashed', borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  photoFilledTile:      { width: '46%', height: 80, borderRadius: 14, overflow: 'hidden', position: 'relative' },
   photoGridImage:       { width: '100%', height: '100%' },
   photoCoverAction:     { position: 'absolute', bottom: 5, left: 5, width: 23, height: 23, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   photoRemoveAction:    { position: 'absolute', top: 5, right: 5, width: 20, height: 20, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
-  photoCount:           { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 8 },
-  videoTourRow:         { borderRadius: 18, borderWidth: 1, padding: 13 },
+  photoCount:           { fontFamily: 'Inter_400Regular', fontSize: 9, marginTop: 6 },
+  videoTourRow:         { borderRadius: 15, borderWidth: 1, padding: 11, marginTop: 10 },
+  videoSwitch:          { flexShrink: 0 },
   mediaIconWrap:        { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   mediaRow:             { flexDirection: 'row', alignItems: 'center', gap: 10 },
   mediaTitle:           { fontFamily: 'Inter_600SemiBold', fontSize: 14, flex: 1 },
@@ -2527,8 +2727,8 @@ const s = StyleSheet.create({
   videoCard:            { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 12, padding: 12 },
   videoName:            { fontFamily: 'Inter_500Medium', fontSize: 13, flex: 1 },
   // Description
-  textAreaWrap:         { borderRadius: 14, borderWidth: 1, overflow: 'hidden', marginBottom: 4 },
-  textArea:             { fontFamily: 'Inter_400Regular', fontSize: 14, padding: 14, minHeight: 120 },
+  textAreaWrap:         { borderRadius: 13, borderWidth: 1, overflow: 'hidden', marginBottom: 4 },
+  textArea:             { fontFamily: 'Inter_400Regular', fontSize: 12, padding: 12, minHeight: 88 },
   charCount:            { fontFamily: 'Inter_400Regular', fontSize: 10, textAlign: 'right', paddingRight: 12, paddingBottom: 8 },
   // Contact
   contactCard:          { borderRadius: 16, padding: 14, gap: 10 },

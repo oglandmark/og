@@ -154,3 +154,45 @@ mtime_ms = 1797840654978
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/e7ef1003-fa3f-44dc-b8c4-7d7b7e533a1c/9cde9f73-6efc-456f-b218-06362699cc47"
 storage_version_token = "1797840672403880"
 content_type = "image/png"
+
+[[outputs]]
+id = "ORUa8wg1O57PFUp01GWEG"
+uri = "file://generated-artifacts/onboarding-screenshots/01-home.png"
+type = "image"
+title = "Onboarding 1 — Home"
+description = "Updated OG Landmark onboarding screen, captured at 474 × 1024."
+logical_id = "0bb692ae-b979-42f3-953a-61731722bfa8"
+content_hash = "sha256:4d7dd51000611a6fae6b4153e131dce40160fd84578954f518f429ef9574cb41"
+size = 258738
+mtime_ms = 1797939849395
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/0bb692ae-b979-42f3-953a-61731722bfa8/7f4e6def-0027-454c-a94e-23c0bad0c070"
+storage_version_token = "1797939868304264"
+content_type = "image/png"
+
+[[outputs]]
+id = "DwtR2-1WsDWRgB_ylPvzQ"
+uri = "file://generated-artifacts/onboarding-screenshots/02-commercial.png"
+type = "image"
+title = "Onboarding 2 — Commercial"
+description = "Updated OG Landmark onboarding screen, captured at 474 × 1024."
+logical_id = "25547754-ba7b-4275-ae5d-9decdc931875"
+content_hash = "sha256:2e8ff3e3b228e15f4447b5368f80661780b39567d4e4192a704d2a60d0afab7e"
+size = 241385
+mtime_ms = 1797939850187
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/25547754-ba7b-4275-ae5d-9decdc931875/b6d46821-a4eb-41e5-bfef-5385242e8a1b"
+storage_version_token = "1797939869592016"
+content_type = "image/png"
+
+[[outputs]]
+id = "WtZ4MTNgc69XZRER8pNHS"
+uri = "file://generated-artifacts/onboarding-screenshots/03-agriculture.png"
+type = "image"
+title = "Onboarding 3 — Agriculture"
+description = "Updated OG Landmark onboarding screen, captured at 474 × 1024."
+logical_id = "85650200-1228-4177-9d1c-95eda4375025"
+content_hash = "sha256:acc7f334ef8ded9ccfce1325c6e8fc4dd19afaa34d44da90b329734d6098980e"
+size = 249701
+mtime_ms = 1797939850931
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/85650200-1228-4177-9d1c-95eda4375025/d7221e2c-355c-4316-a984-57d8bfff78f9"
+storage_version_token = "1797939870891683"
+content_type = "image/png"

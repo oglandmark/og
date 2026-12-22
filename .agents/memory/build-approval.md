@@ -3,10 +3,8 @@ name: User-controlled mobile builds
 description: The user controls when a new mobile application build is started.
 ---
 
-Do not start a new mobile app build until the user explicitly authorizes it.
+Do not start a mobile app build unless the user explicitly tells us to start it.
 
-For OG Landmark iOS preparation, do not start a paid iOS build or paid simulator session; the user explicitly does not want paid iOS build or simulator testing.
+**Why:** the user said to wait for their instruction before starting a build.
 
-**Why:** the user asked to approve each new build.
-
-**How to apply:** Code changes, tests, typechecks, and preview checks may continue. Do not trigger an Android/AAB/Expo production build or Play Store submission without explicit approval, and do not use paid iOS build or simulator testing for this preparation.
+**How to apply:** Make requested code and asset changes and run checks as needed, but wait for a direct build instruction before triggering any iOS or Android build.

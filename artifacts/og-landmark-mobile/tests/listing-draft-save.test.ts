@@ -44,7 +44,7 @@ test('normal listing submission remains queued for admin review', () => {
 
 test('Save draft skips required-field validation but uses the real listing store create flow', () => {
   assert.match(screenSource, /testID="save-listing-draft"/);
-  assert.match(screenSource, /onPress=\{\(\) => submit\(true\)\}/);
+  assert.match(screenSource, /onPress=\{\(\) => editingListing \? submit\(false\) : submit\(true\)\}/);
   assert.match(screenSource, /if \(!saveDraft && !validate\(\)\)/);
   assert.match(screenSource, /addUserListing\(listing, saveDraft \? 'draft' : 'submitted'\)/);
   assert.match(storeSource, /buildCreatePropertyPayload\(newEntry, submissionState\)/);
@@ -57,9 +57,10 @@ test('primary action is explicitly for review and featured billing is unavailabl
   assert.doesNotMatch(screenSource, /checkout|charge card|payment successful/i);
 });
 
-test('review consent starts unchecked and draft saving remains available while editing', () => {
+test('review consent starts unchecked and edit actions never claim to save as draft', () => {
   assert.match(screenSource, /const \[reviewConsent, setReviewConsent\] = useState\(false\)/);
   assert.match(screenSource, /<Pressable\s+testID="save-listing-draft"/);
+  assert.match(screenSource, /editingListing \? 'Save changes' : 'Save draft'/);
 });
 
 test('nearby places and call-time preferences are saved with listing details', () => {
@@ -69,4 +70,33 @@ test('nearby places and call-time preferences are saved with listing details', (
   assert.match(screenSource, /<Label colors=\{colors\}>Best time to call<\/Label>/);
   assert.match(screenSource, /form\.nearbyPlaces \? `Nearby Places:/);
   assert.match(screenSource, /form\.allowCalls \? `Preferred Call Time:/);
+});
+
+test('the form follows the reference hierarchy with a compact header, five live stages and a separate live quality score', () => {
+  assert.match(screenSource, /testID="post-ad-back"/);
+  assert.match(screenSource, /testID="post-ad-help"/);
+  assert.match(screenSource, /const progressStages = \[/);
+  assert.match(screenSource, /Step \{activeStageIndex \+ 1\} of 5/);
+  assert.match(screenSource, /const qualityScore = qualityChecks\.reduce/);
+  assert.match(screenSource, /Ad quality score/);
+  assert.doesNotMatch(screenSource, /LISTING PROGRESS|ListingProgress|SECTION [1-8]/);
+  const typeIndex = screenSource.indexOf('<StepType');
+  const mediaIndex = screenSource.indexOf('<StepMedia');
+  const basicIndex = screenSource.indexOf('<StepBasic');
+  const locationIndex = screenSource.indexOf('<StepLocation');
+  const documentsIndex = screenSource.indexOf('<StepDocs');
+  const previewIndex = screenSource.indexOf('<StepPreview');
+  assert.ok(typeIndex >= 0 && typeIndex < mediaIndex);
+  assert.ok(mediaIndex < basicIndex && basicIndex < locationIndex);
+  assert.ok(locationIndex < documentsIndex && documentsIndex < previewIndex);
+});
+
+test('media, ownership and promotion UI does not invent photos, distances, document upload or billing', () => {
+  assert.match(screenSource, /testID="add-listing-photos"/);
+  assert.match(screenSource, /Choose the documents you can provide for admin verification/);
+  assert.match(screenSource, /Document files cannot be uploaded here/);
+  assert.match(screenSource, /NEARBY_PLACE_OPTIONS/);
+  assert.match(screenSource, /Recommended/);
+  assert.match(screenSource, /Coming soon/);
+  assert.doesNotMatch(screenSource, /Upload document|0\.5 km|1\.2 km|checkout|payment successful/i);
 });

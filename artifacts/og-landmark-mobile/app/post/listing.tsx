@@ -127,6 +127,7 @@ const DOCUMENTS_BY_CAT: Record<PropCategory, string[]> = {
 };
 
 const OWNERSHIP_OPTS = ['Owner', 'Authorized Agent', 'Developer', 'Company'];
+const NEARBY_PLACE_OPTIONS = ['School', 'Hospital', 'Mosque', 'Park', 'Market', 'Public transport'];
 
 // ── Form type ──────────────────────────────────────────────────────────────────
 
@@ -166,6 +167,7 @@ type Form = {
   coveredArea:       string;
   furnishing:        string;
   constructionYear:  string;
+  subType:           string;
   parking:           string;
   facing:            string;
   isCorner:          boolean;
@@ -287,6 +289,7 @@ type Form = {
   allowCalls:        boolean;
   nearbyPlaces:      string;
   bestTimeToCall:    string;
+  installmentsAvailable: boolean;
 };
 
 const defaultForm = (): Form => ({
@@ -298,7 +301,7 @@ const defaultForm = (): Form => ({
   title: '', price: '', isNegotiable: false,
   area: '', areaUnit: 'Marla',
   bedrooms: '', bathrooms: '', floors: '', coveredArea: '', furnishing: 'Unfurnished',
-  constructionYear: '', parking: '', facing: '',
+  constructionYear: '', subType: '', parking: '', facing: '',
   isCorner: false, isMainRoad: false, isParkFacing: false,
   roadFront: '', plotDimensions: '',
   drawingRoom: false, diningRoom: false, tvLounge: false, kitchen: false,
@@ -328,7 +331,7 @@ const defaultForm = (): Form => ({
   description: '', keyHighlights: '',
   ownershipStatus: 'Owner', documents: [],
   showWhatsApp: true, allowCalls: true,
-  nearbyPlaces: '', bestTimeToCall: 'Anytime',
+  nearbyPlaces: '', bestTimeToCall: 'Anytime', installmentsAvailable: false,
 });
 
 const FORM_STRING_FIELDS: Array<keyof Form> = [
@@ -336,7 +339,7 @@ const FORM_STRING_FIELDS: Array<keyof Form> = [
   'landmark', 'fullAddress', 'streetAddress', 'placeId', 'district', 'tehsil',
   'province', 'postalCode', 'country', 'locationSource', 'title', 'price',
   'area', 'areaUnit', 'bedrooms', 'bathrooms', 'floors', 'coveredArea',
-  'furnishing', 'constructionYear', 'parking', 'facing', 'roadFront',
+  'furnishing', 'constructionYear', 'subType', 'parking', 'facing', 'roadFront',
   'plotDimensions', 'floorNumber', 'totalFloors', 'maintenanceCharges',
   'possessionStatus', 'roomType', 'minimumStay', 'availableFrom', 'familyPref',
   'waterSource', 'farmArea', 'roadWidth', 'devStatus', 'landType',
@@ -477,12 +480,29 @@ export default function ListingWizard() {
   }, [editId, router]);
 
   const category = categoryOf(form.propertyType);
-  const progressPercent = [
-    Boolean(form.propertyType),
-    Boolean(form.city && form.latitude != null && form.longitude != null && locationConfirmed),
-    Boolean(form.price && form.area),
-    form.photos.length > 0,
-  ].filter(Boolean).length * 25;
+  const progressStages = [
+    { label: 'Property', done: Boolean(form.propertyType && form.purpose) },
+    { label: 'Photos', done: form.photos.length > 0 },
+    { label: 'Details', done: Boolean(form.title.trim() && form.price.trim() && form.area.trim() && form.description.trim().length >= 20) },
+    { label: 'Location', done: Boolean(form.latitude != null && form.longitude != null && locationConfirmed) },
+    { label: 'Review', done: reviewConsent },
+  ];
+  const firstIncompleteStage = progressStages.findIndex((stage) => !stage.done);
+  const activeStageIndex = firstIncompleteStage < 0 ? progressStages.length - 1 : firstIncompleteStage;
+  const qualityChecks = [
+    { label: 'A clear title', complete: form.title.trim().length >= 8, points: 10 },
+    { label: 'A useful description', complete: form.description.trim().length >= 80, points: 15 },
+    { label: 'Price', complete: Boolean(form.price.trim()), points: 10 },
+    { label: 'Area', complete: Boolean(form.area.trim()), points: 10 },
+    { label: 'Exact map location', complete: Boolean(form.latitude != null && form.longitude != null && locationConfirmed), points: 20 },
+    { label: 'Property photos', complete: form.photos.length >= 3, points: 15 },
+    { label: 'Property features', complete: form.features.length > 0, points: 5 },
+    { label: 'Property details', complete: Boolean(form.bedrooms || form.floors || form.constructionYear || form.possessionStatus), points: 5 },
+    { label: 'Nearby places', complete: Boolean(form.nearbyPlaces.trim()), points: 5 },
+    { label: 'Video tour', complete: Boolean(form.video), points: 5 },
+  ];
+  const qualityScore = qualityChecks.reduce((score, check) => score + (check.complete ? check.points : 0), 0);
+  const qualityTip = qualityChecks.find((check) => !check.complete)?.label;
   const update = (patch: Partial<Form>) => setForm((f) => ({ ...f, ...patch }));
 
   // ── Validation ──────────────────────────────────────────────────────────────
@@ -702,6 +722,7 @@ export default function ListingWizard() {
           form.keyHighlights ? `Key Highlights: ${form.keyHighlights}` : '',
           form.features.length > 0 ? `Features: ${form.features.join(', ')}` : '',
           form.nearbyPlaces ? `Nearby Places: ${form.nearbyPlaces}` : '',
+          form.installmentsAvailable ? 'Installments available' : '',
           form.allowCalls ? `Preferred Call Time: ${form.bestTimeToCall}` : '',
           form.ownershipStatus ? `Ownership: ${form.ownershipStatus}` : '',
           form.isNegotiable ? 'Price is negotiable' : '',
@@ -783,23 +804,23 @@ export default function ListingWizard() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
+      <View pointerEvents="none" style={[s.topGlow, { backgroundColor: colors.selectionBackground }]} />
       {/* ── Fixed header ─────────────────────────────────────────────────── */}
       <View style={[s.header, { backgroundColor: colors.background, paddingTop: topInset + 8, borderBottomColor: colors.border }]}>
-        <Pressable onPress={goBack} hitSlop={12} style={[s.backBtn, glassControlStyle(colors, 'secondary')]}>
-          <Feather name="arrow-left" size={16} color={colors.foreground} />
+        <Pressable testID="post-ad-back" onPress={goBack} hitSlop={12} style={[s.backBtn, glassControlStyle(colors, 'secondary')]}>
+          <Feather name="arrow-left" size={18} color={colors.foreground} />
         </Pressable>
-        <View style={{ flex: 1, minWidth: 0, paddingHorizontal: 4 }}>
-          <Text style={[s.headerStep, { color: colors.action }]}>{editingListing ? 'EDIT LISTING' : 'POST PROPERTY'}</Text>
-          <Text style={[s.headerTitle, { color: colors.foreground }]}>{editingListing ? 'Update your listing' : 'Post an Ad'}</Text>
-          <Text style={[s.headerSub, { color: colors.mutedForeground }]}>{editingListing ? 'Address the review feedback before resubmitting' : 'Create a listing buyers can trust'}</Text>
-          <View style={[s.progressTrack, { backgroundColor: colors.border }]}>
-            <NavyGradientSurface style={[s.progressFill, { width: `${progressPercent}%`, backgroundColor: colors.action }]} />
-          </View>
-        </View>
-        <View style={[s.purposeBadge, { backgroundColor: colors.accent, borderColor: colors.border }]}>
-          <Feather name="tag" size={11} color={colors.accentForeground} />
-          <Text style={[s.purposeBadgeText, { color: colors.accentForeground }]}>FOR {form.purpose.toUpperCase()}</Text>
-        </View>
+        <Text style={[s.headerTitle, { color: colors.foreground }]}>{editingListing ? 'Edit your ad' : 'Post an ad'}</Text>
+        <Pressable
+          testID="post-ad-help"
+          accessibilityRole="button"
+          accessibilityLabel="Post an ad help"
+          onPress={() => Alert.alert('Posting your property', 'Add real property details, photos and an exact map pin. New listings are reviewed by OG Landmark before they appear publicly.')}
+          hitSlop={12}
+          style={[s.helpBtn, glassControlStyle(colors, 'secondary')]}
+        >
+          <Feather name="help-circle" size={18} color={colors.foreground} />
+        </Pressable>
       </View>
 
       {/* ── Single-page form ──────────────────────────────────────────────── */}
@@ -810,29 +831,39 @@ export default function ListingWizard() {
         showsVerticalScrollIndicator={false}
         bottomOffset={28}
       >
-        <NavyGradientSurface style={[s.listingHeroCard, { backgroundColor: colors.marketplaceBlue, borderColor: colors.marketplaceGold + '55' }]}>
-          <View style={s.listingHeroTop}>
-            <View style={{ flex: 1, minWidth: 0 }}>
-              <Text style={[s.listingHeroEyebrow, { color: colors.marketplaceGold }]}>OG LANDMARK LISTING</Text>
-              <Text style={[s.listingHeroTitle, { color: colors.marketplaceSurface }]}>List your property in minutes</Text>
-              <Text style={[s.listingHeroSubtitle, { color: colors.marketplaceSurface }]}>
-                Add the key details once. You can review everything before submitting.
-              </Text>
-            </View>
-            <View style={[s.listingHeroScore, { borderColor: colors.marketplaceGold + '88' }]}>
-              <Text style={[s.listingHeroScoreValue, { color: colors.marketplaceGold }]}>{progressPercent}%</Text>
-              <Text style={[s.listingHeroScoreLabel, { color: colors.marketplaceSurface }]}>DONE</Text>
-            </View>
-          </View>
-          <View style={[s.listingHeroTrack, { backgroundColor: colors.marketplaceSurface + '45' }]}>
-            <View style={[s.listingHeroFill, { width: `${progressPercent}%`, backgroundColor: colors.marketplaceGold }]} />
+        <NavyGradientSurface style={[s.listingHeroCard, { backgroundColor: colors.marketplaceNavy, borderColor: colors.marketplaceGold + '55' }]}>
+          <Text style={[s.listingHeroTitle, { color: colors.marketplaceSurface }]}>List your property in minutes</Text>
+          <Text style={[s.listingHeroSubtitle, { color: colors.marketplaceSurface }]}>
+            Reach buyers and tenants looking for a property like yours.
+          </Text>
+          <View style={s.heroSegments} accessibilityLabel={`Step ${activeStageIndex + 1} of 5`}>
+            {progressStages.map((stage, index) => (
+              <View
+                key={stage.label}
+                style={[
+                  s.heroSegment,
+                  { backgroundColor: index <= activeStageIndex ? colors.marketplaceGold : colors.marketplaceSurface + '45' },
+                ]}
+              />
+            ))}
           </View>
           <Text style={[s.listingHeroFootnote, { color: colors.marketplaceSurface }]}>
-            {progressPercent >= 80 ? 'Almost ready to submit' : 'Your progress updates as you complete the form'}
+            Step {activeStageIndex + 1} of 5 · {progressStages[activeStageIndex].label}
           </Text>
         </NavyGradientSurface>
 
-        <ListingProgress form={form} locationConfirmed={locationConfirmed} colors={colors} />
+        <View style={[s.qualityCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <View style={s.qualityHeader}>
+            <Text style={[s.qualityTitle, { color: colors.foreground }]}>Ad quality score</Text>
+            <Text style={[s.qualityValue, { color: colors.action }]}>{qualityScore}%</Text>
+          </View>
+          <View style={[s.qualityTrack, { backgroundColor: colors.secondary }]}>
+            <View style={[s.qualityFill, { width: `${qualityScore}%`, backgroundColor: colors.action }]} />
+          </View>
+          <Text style={[s.qualityHint, { color: colors.mutedForeground }]}>
+            {qualityTip ? `Add ${qualityTip.toLowerCase()} to strengthen your ad.` : 'Your ad has the key details buyers look for.'}
+          </Text>
+        </View>
 
         {Object.keys(errors).length > 0 && (
         <NavyGradientSurface style={[s.validationBanner, { backgroundColor: '#001F3F12' }]}>
@@ -845,22 +876,27 @@ export default function ListingWizard() {
 
         <TransactionToggle form={form} update={update} colors={colors} />
 
-        <View style={[s.formSection, { backgroundColor: colors.card }]}>
+        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <StepType form={form} update={update} colors={colors} />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card }]}>
+        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <StepMedia form={form} update={update} colors={colors} errors={errors} pickPhotos={pickPhotos} pickVideo={pickVideo} />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card }]}>
+        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <StepBasic form={form} update={update} colors={colors} errors={errors} />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card }]}>
+        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <StepSpecific form={form} update={update} colors={colors} category={category} />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card }]}>
+        <View style={[s.priceOptionsPanel, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <Text style={[s.priceOptionsTitle, { color: colors.foreground }]}>Price options</Text>
+          <ToggleRow label="Price is negotiable" value={form.isNegotiable} onChange={(value: boolean) => update({ isNegotiable: value })} colors={colors} />
+          <ToggleRow label="Installments available" value={form.installmentsAvailable} onChange={(value: boolean) => update({ installmentsAvailable: value })} colors={colors} />
+        </View>
+        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <StepFeatures form={form} update={update} colors={colors} category={category} />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card }]}>
+        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <StepLocation
             form={form}
             update={update}
@@ -869,26 +905,34 @@ export default function ListingWizard() {
             onConfirmationChange={setLocationConfirmed}
           />
         </View>
-        <View style={[s.formSection, { backgroundColor: colors.card }]}>
-          <StepDocs form={form} update={update} colors={colors} errors={errors} user={user} category={category} />
+        <View style={[s.formSection, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <StepDocs form={form} update={update} colors={colors} user={user} category={category} />
         </View>
         <View style={[s.promoPanel, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <View style={s.promoHeading}>
             <View style={[s.promoIcon, { backgroundColor: colors.accent }]}>
-              <Feather name="trending-up" size={16} color={colors.gold} />
+              <Feather name="trending-up" size={16} color={colors.action} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={[s.promoTitle, { color: colors.foreground }]}>Get more views</Text>
-              <Text style={[s.promoCaption, { color: colors.mutedForeground }]}>Stand out to more buyers with a featured placement.</Text>
+              <Text style={[s.promoCaption, { color: colors.mutedForeground }]}>Choose how your ad appears.</Text>
             </View>
           </View>
-          <View style={[s.featuredPlan, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
-            <View style={{ flex: 1 }}>
-              <Text style={[s.featuredTitle, { color: colors.foreground }]}>Featured listing</Text>
-              <Text style={[s.promoCaption, { color: colors.mutedForeground }]}>PKR 2,500 · 7 days</Text>
+          <View style={s.planRow}>
+            <View style={[s.planCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
+              <Text style={[s.featuredTitle, { color: colors.foreground }]}>Standard</Text>
+              <Text style={[s.planPrice, { color: colors.action }]}>Free</Text>
+              <Text style={[s.promoCaption, { color: colors.mutedForeground }]}>Submitted for review</Text>
             </View>
-            <View style={[s.comingSoon, { backgroundColor: colors.accent }]}>
-              <Text style={[s.comingSoonText, { color: colors.goldForeground }]}>Coming soon</Text>
+            <View style={[s.planCard, s.featuredPlanCard, { backgroundColor: colors.goldGlass, borderColor: colors.goldGlassBorder }]}>
+              <View style={[s.recommendedTag, { backgroundColor: colors.gold }]}>
+                <Text style={[s.comingSoonText, { color: colors.goldForeground }]}>Recommended</Text>
+              </View>
+              <Text style={[s.featuredTitle, { color: colors.foreground }]}>Featured</Text>
+              <Text style={[s.planPrice, { color: colors.action }]}>PKR 2,500</Text>
+              <View style={[s.comingSoon, { backgroundColor: colors.card }]}>
+                <Text style={[s.comingSoonText, { color: colors.mutedForeground }]}>Coming soon</Text>
+              </View>
             </View>
           </View>
         </View>
@@ -917,11 +961,11 @@ export default function ListingWizard() {
           testID="save-listing-draft"
           accessibilityRole="button"
           disabled={submitting}
-          onPress={() => submit(true)}
+          onPress={() => editingListing ? submit(false) : submit(true)}
           style={({ pressed }) => [s.draftButton, { borderColor: colors.border, backgroundColor: colors.card, opacity: submitting ? 0.6 : pressed ? 0.75 : 1 }]}
         >
           <Feather name="save" size={15} color={colors.foreground} />
-          <Text style={[s.draftButtonText, { color: colors.foreground }]}>Save draft</Text>
+          <Text style={[s.draftButtonText, { color: colors.foreground }]}>{editingListing ? 'Save changes' : 'Save draft'}</Text>
         </Pressable>
         <AnimatedPressable
           testID="submit-listing-review"
@@ -939,7 +983,7 @@ export default function ListingWizard() {
   );
 }
 
-// ── SECTION 1: Property Type ───────────────────────────────────────────────────
+// ── Property type ─────────────────────────────────────────────────────────────
 
 function TransactionToggle({ form, update, colors }: { form: Form; update: (p: Partial<Form>) => void; colors: any }) {
   const setPurpose = (purpose: 'Sale' | 'Rent') => {
@@ -952,10 +996,10 @@ function TransactionToggle({ form, update, colors }: { form: Form; update: (p: P
 
   return (
     <View style={[s.transactionToggle, { backgroundColor: colors.card }]}>
-      <Text style={[s.transactionToggleLabel, { color: colors.mutedForeground }]}>LISTING PURPOSE</Text>
+      <Text style={[s.transactionToggleLabel, { color: colors.mutedForeground }]}>I WANT TO</Text>
       <View style={[s.transactionToggleTrack, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
         {([
-          { value: 'Sale' as const, label: 'Sale', icon: 'home' as const },
+          { value: 'Sale' as const, label: 'Sell', icon: 'home' as const },
           { value: 'Rent' as const, label: 'Rent', icon: 'key' as const },
         ]).map((option) => {
           const active = form.purpose === option.value;
@@ -978,43 +1022,6 @@ function TransactionToggle({ form, update, colors }: { form: Form; update: (p: P
             </Pressable>
           );
         })}
-      </View>
-    </View>
-  );
-}
-
-function ListingProgress({ form, locationConfirmed, colors }: { form: Form; locationConfirmed: boolean; colors: any }) {
-  const stages = [
-    { label: 'Property', icon: 'home' as const, done: Boolean(form.propertyType) },
-    { label: 'Location', icon: 'map-pin' as const, done: Boolean(form.city && form.latitude != null && form.longitude != null && locationConfirmed) },
-    { label: 'Details', icon: 'edit-3' as const, done: Boolean(form.price && form.area) },
-    { label: 'Media', icon: 'camera' as const, done: form.photos.length > 0 },
-  ];
-  const completed = stages.filter((stage) => stage.done).length;
-
-  return (
-    <View style={[s.progressCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
-      <View style={s.progressCardHeader}>
-        <View>
-          <Text style={[s.progressCardEyebrow, { color: colors.mutedForeground }]}>LISTING PROGRESS</Text>
-          <Text style={[s.progressCardTitle, { color: colors.foreground }]}>Build a stronger listing</Text>
-        </View>
-        <NavyGradientSurface style={[s.progressCount, { backgroundColor: colors.action + '16' }]}>
-          <Text style={[s.progressCountText, { color: colors.action }]}>{completed}/4 ready</Text>
-        </NavyGradientSurface>
-      </View>
-      <View style={s.progressSteps}>
-        {stages.map((stage, index) => (
-          <React.Fragment key={stage.label}>
-            <View style={s.progressStep}>
-              <NavyGradientSurface style={[s.progressStepIcon, { backgroundColor: stage.done ? colors.action : colors.secondary, borderColor: stage.done ? colors.action : colors.border }]}>
-                <Feather name={stage.done ? 'check' : stage.icon} size={12} color={stage.done ? colors.actionForeground : colors.mutedForeground} />
-              </NavyGradientSurface>
-              <Text style={[s.progressStepLabel, { color: stage.done ? colors.foreground : colors.mutedForeground }]}>{stage.label}</Text>
-            </View>
-            {index < stages.length - 1 && <View style={[s.progressConnector, { backgroundColor: stages[index + 1].done ? colors.action : colors.border }]} />}
-          </React.Fragment>
-        ))}
       </View>
     </View>
   );
@@ -1056,9 +1063,8 @@ function StepType({ form, update, colors }: { form: Form; update: (p: Partial<Fo
 
   return (
     <AnimatedReveal>
-      <Text style={[s.stepEyebrow, { color: colors.action }]}>SECTION 1</Text>
-      <Text style={[s.stepTitle, { color: colors.foreground }]}>Choose your property</Text>
-      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Start with the property type so we can tailor the rest of your listing.</Text>
+      <Text style={[s.stepTitle, { color: colors.foreground }]}>Property type</Text>
+      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Choose the type that best describes your property.</Text>
 
       {/* Category tabs */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingBottom: 16 }}>
@@ -1112,15 +1118,14 @@ function StepType({ form, update, colors }: { form: Form; update: (p: Partial<Fo
   );
 }
 
-// ── SECTION 2: Location ─────────────────────────────────────────────────────────
+// ── Location ───────────────────────────────────────────────────────────────────
 
 function StepLocation({ form, update, colors, errors, onConfirmationChange }: any) {
   const [mapOpen, setMapOpen] = useState(false);
 
   return (
     <AnimatedReveal>
-      <Text style={[s.stepEyebrow, { color: colors.action }]}>SECTION 2</Text>
-      <Text style={[s.stepTitle, { color: colors.foreground }]}>Where is it located?</Text>
+      <Text style={[s.stepTitle, { color: colors.foreground }]}>Location</Text>
       <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Pin the exact property location so interested buyers can find it easily.</Text>
 
       <Label colors={colors}>City *</Label>
@@ -1250,9 +1255,28 @@ function StepLocation({ form, update, colors, errors, onConfirmationChange }: an
           </Text>
         </View>
       )}
+      <Label colors={colors}>Nearby places</Label>
+      <View style={s.featureGrid}>
+        {NEARBY_PLACE_OPTIONS.map((place) => {
+          const selected = form.nearbyPlaces.split(',').map((item: string) => item.trim()).includes(place);
+          return (
+            <Pressable
+              key={place}
+              onPress={() => {
+                const places = form.nearbyPlaces.split(',').map((item: string) => item.trim()).filter(Boolean);
+                update({ nearbyPlaces: selected ? places.filter((item: string) => item !== place).join(', ') : [...places, place].join(', ') });
+              }}
+              style={[s.featureChip, glassControlStyle(colors, selected ? 'selected' : 'secondary'), { borderWidth: selected ? 1.5 : 1 }]}
+            >
+              {selected && <Feather name="check" size={11} color={colors.selectionForeground} />}
+              <Text style={[s.featureText, { color: selected ? colors.selectionForeground : colors.foreground }]}>{place}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
       <WizField
         label="Nearby places"
-        placeholder="e.g. school, hospital, market"
+        placeholder="Add another nearby place"
         value={form.nearbyPlaces}
         onChangeText={(value: string) => update({ nearbyPlaces: value })}
         colors={colors}
@@ -1262,19 +1286,50 @@ function StepLocation({ form, update, colors, errors, onConfirmationChange }: an
   );
 }
 
-// ── SECTION 3: Basic Details ────────────────────────────────────────────────────
+// ── Basic information ──────────────────────────────────────────────────────────
 
 function StepBasic({ form, update, colors, errors }: any) {
   const isRent = form.purpose === 'Rent';
   return (
     <AnimatedReveal>
-      <Text style={[s.stepEyebrow, { color: colors.action }]}>SECTION 3</Text>
-      <Text style={[s.stepTitle, { color: colors.foreground }]}>Pricing & basics</Text>
-      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Add the essentials buyers look for first.</Text>
+      <Text style={[s.stepTitle, { color: colors.foreground }]}>Basic information</Text>
+      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>A clear title and description help buyers find you.</Text>
 
       <WizField label="Listing Title" optional
-        placeholder={`e.g. ${form.propertyType} ${isRent ? 'for Rent' : 'for Sale'} in ${form.city}`}
+        placeholder={`Add a title for your ${form.propertyType.toLowerCase()}`}
         value={form.title} onChangeText={(v: string) => update({ title: v })} colors={colors} />
+
+      <Label colors={colors}>Description *</Label>
+      <View style={[s.textAreaWrap, { borderColor: errors.description ? colors.action : colors.border, backgroundColor: colors.card }]}>
+        <TextInput
+          value={form.description}
+          onChangeText={(v) => update({ description: v })}
+          placeholder="Describe the property, its condition, and what makes it special."
+          placeholderTextColor={colors.mutedForeground}
+          multiline
+          numberOfLines={5}
+          textAlignVertical="top"
+          style={[s.textArea, { color: colors.foreground }]}
+          maxLength={2000}
+        />
+        <Text style={[s.charCount, { color: colors.mutedForeground }]}>{form.description.length}/2000</Text>
+      </View>
+      {errors.description ? <Text style={s.errorText}>{errors.description}</Text> : null}
+      <WizField label="Key highlights" optional
+        placeholder="Add distinctive details buyers should notice"
+        value={form.keyHighlights} onChangeText={(v: string) => update({ keyHighlights: v })} colors={colors} multiline />
+
+      {(form.propertyType === 'House' || form.propertyType === 'Villa' || form.propertyType === 'Apartment') && (
+        <>
+          <Label colors={colors}>Property style</Label>
+          <ChipRow
+            options={form.propertyType === 'Apartment' ? ['Studio', 'Flat', 'Penthouse'] : ['Villa', 'Bungalow', 'Townhouse']}
+            selected={form.subType}
+            onSelect={(value: string) => update({ subType: value })}
+            colors={colors}
+          />
+        </>
+      )}
 
       <WizField
         label={isRent ? 'Monthly Rent (PKR) *' : form.purpose === 'Lease' ? 'Lease Price (PKR) *' : 'Sale Price (PKR) *'}
@@ -1282,8 +1337,7 @@ function StepBasic({ form, update, colors, errors }: any) {
         value={form.price} onChangeText={(v: string) => update({ price: v })}
         colors={colors} error={errors.price}
       />
-      <ToggleRow label="Price Negotiable" value={form.isNegotiable} onChange={(v: boolean) => update({ isNegotiable: v })} colors={colors} />
-
+      <Text style={[s.priceSubheading, { color: colors.foreground }]}>Price and size</Text>
       <View style={{ flexDirection: 'row', gap: 10, marginTop: 10 }}>
         <View style={{ flex: 1 }}>
           <WizField label="Area *" placeholder="e.g. 10" keyboardType="numeric"
@@ -1313,20 +1367,23 @@ function StepBasic({ form, update, colors, errors }: any) {
   );
 }
 
-// ── SECTION 4: Type-Specific Fields ────────────────────────────────────────────
+// ── Type-specific details ──────────────────────────────────────────────────────
 
 function StepSpecific({ form, update, colors, category }: any) {
   const type = form.propertyType;
 
   return (
     <AnimatedReveal>
-      <Text style={[s.stepEyebrow, { color: colors.action }]}>SECTION 4</Text>
       <Text style={[s.stepTitle, { color: colors.foreground }]}>Property details</Text>
       <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Tell buyers what makes this {type} a good fit. Optional unless marked *.</Text>
 
       {/* ── House / Villa ─────────────────────────────────────── */}
       {(type === 'House' || type === 'Villa') && (
-        <HouseFields form={form} update={update} colors={colors} />
+        <>
+          <HouseFields form={form} update={update} colors={colors} />
+          <Label colors={colors}>Possession</Label>
+          <ChipRow options={['Ready to move', 'Under construction']} selected={form.possessionStatus} onSelect={(value: string) => update({ possessionStatus: value })} colors={colors} />
+        </>
       )}
 
       {/* ── Apartment / Flat ─────────────────────────────────── */}
@@ -1866,7 +1923,7 @@ function AptProjectFields({ form, update, colors }: any) {
   );
 }
 
-// ── SECTION 5: Features ─────────────────────────────────────────────────────────
+// ── Features ───────────────────────────────────────────────────────────────────
 
 function StepFeatures({ form, update, colors, category }: any) {
   const available = FEATURES_BY_CAT[category as PropCategory] ?? FEATURES_BY_CAT.residential;
@@ -1876,8 +1933,7 @@ function StepFeatures({ form, update, colors, category }: any) {
   };
   return (
     <AnimatedReveal>
-      <Text style={[s.stepEyebrow, { color: colors.action }]}>SECTION 5</Text>
-      <Text style={[s.stepTitle, { color: colors.foreground }]}>Features & amenities</Text>
+      <Text style={[s.stepTitle, { color: colors.foreground }]}>Features</Text>
       <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Select all that apply. These appear as highlighted tags on your listing.</Text>
       <View style={s.featureGrid}>
         {available.map((f: string) => {
@@ -1896,87 +1952,133 @@ function StepFeatures({ form, update, colors, category }: any) {
   );
 }
 
-// ── SECTION 6: Photos & Media ───────────────────────────────────────────────────
+// ── Photos and media ───────────────────────────────────────────────────────────
 
 function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any) {
   return (
     <AnimatedReveal>
-      <Text style={[s.stepEyebrow, { color: colors.action }]}>SECTION 6</Text>
-      <Text style={[s.stepTitle, { color: colors.foreground }]}>Photos & media</Text>
-      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Properties with 5+ photos get 3× more enquiries. Add up to 30 photos.</Text>
+      <Text style={[s.stepTitle, { color: colors.foreground }]}>Photos</Text>
+      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Add clear photos of the property. The first image is used as your cover.</Text>
 
-      <NavyGradientSurface style={[s.mediaBox, { backgroundColor: errors.photos ? '#001F3F12' : colors.card }]}>
-        <View style={s.mediaRow}>
-          <NavyGradientSurface style={[s.mediaIconWrap, { backgroundColor: colors.action + '18' }]}>
-            <Feather name="camera" size={16} color={colors.action} />
-          </NavyGradientSurface>
-          <Text style={[s.mediaTitle, { color: colors.foreground }]}>Photos {form.photos.length > 0 ? `(${form.photos.length}/30)` : '*'}</Text>
-          <NavyGradientPressable onPress={pickPhotos} style={[s.addBtn, glassControlStyle(colors, 'action')]}>
-            <Feather name="plus" size={12} color="#FFFDF7" />
-            <Text style={[s.addBtnText, { color: '#FFFDF7' }]}>Add</Text>
-          </NavyGradientPressable>
-        </View>
-        {form.photos.length > 0 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 12 }} contentContainerStyle={{ gap: 8 }}>
-            {form.photos.map((uri: string, i: number) => (
-              <View key={i} style={s.thumbWrap}>
-                <Image source={{ uri }} style={s.thumb} resizeMode="cover" />
-                {i === form.coverPhotoIndex && (
-                  <NavyGradientSurface style={s.coverBadge}><Text style={s.coverText}>COVER</Text></NavyGradientSurface>
+      <View style={s.photoGrid}>
+        <Pressable
+          testID="add-listing-photos"
+          accessibilityRole="button"
+          accessibilityLabel="Add property photos"
+          onPress={pickPhotos}
+          style={({ pressed }) => [s.photoUploadTile, { borderColor: errors.photos ? colors.action : colors.action + '88', backgroundColor: colors.selectionBackground, opacity: pressed ? 0.78 : 1 }]}
+        >
+          <View style={[s.photoUploadIcon, { backgroundColor: colors.action }]}>
+            <Feather name="plus" size={23} color={colors.actionForeground} />
+          </View>
+          <Text style={[s.photoUploadTitle, { color: colors.action }]}>Add photos</Text>
+          <Text style={[s.photoUploadMeta, { color: colors.mutedForeground }]}>JPG or PNG · up to 30</Text>
+        </Pressable>
+        <View style={s.photoGridTiles}>
+          {Array.from({ length: 4 }, (_, slot) => {
+            const uri = form.photos[slot];
+            if (!uri) {
+              return (
+                <Pressable
+                  key={`empty-${slot}`}
+                  accessibilityRole="button"
+                  accessibilityLabel="Add property photo"
+                  onPress={pickPhotos}
+                  style={[s.photoEmptyTile, { borderColor: colors.border, backgroundColor: colors.secondary }]}
+                >
+                  <Feather name="image" size={17} color={colors.mutedForeground} />
+                </Pressable>
+              );
+            }
+            return (
+              <View key={`${uri}-${slot}`} style={s.photoFilledTile}>
+                <Image source={{ uri }} style={s.photoGridImage} resizeMode="cover" />
+                {slot === form.coverPhotoIndex && (
+                  <View style={[s.coverBadge, { backgroundColor: colors.gold }]}>
+                    <Text style={[s.coverText, { color: colors.goldForeground }]}>COVER</Text>
+                  </View>
                 )}
-                <NavyGradientPressable onPress={() => update({ coverPhotoIndex: i })} style={[s.thumbStarBtn, glassControlStyle(colors, i === form.coverPhotoIndex ? 'utility' : 'secondary')]}>
-                  <Feather name="star" size={9} color={i === form.coverPhotoIndex ? '#001F3F' : '#FFFDF788'} />
-                </NavyGradientPressable>
-                <NavyGradientPressable onPress={() => update({ photos: form.photos.filter((_: any, idx: number) => idx !== i) })} style={[s.thumbRemove, glassControlStyle(colors, 'destructive')]}>
-                  <Feather name="x" size={10} color="#FFFDF7" />
-                </NavyGradientPressable>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={slot === form.coverPhotoIndex ? 'Cover photo' : 'Set as cover photo'}
+                  onPress={() => update({ coverPhotoIndex: slot })}
+                  style={[s.photoCoverAction, { backgroundColor: colors.card }]}
+                >
+                  <Feather name="star" size={12} color={slot === form.coverPhotoIndex ? colors.goldForeground : colors.foreground} />
+                </Pressable>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Remove photo"
+                  onPress={() => update({
+                    photos: form.photos.filter((_: string, index: number) => index !== slot),
+                    coverPhotoIndex: form.coverPhotoIndex === slot ? 0 : form.coverPhotoIndex > slot ? form.coverPhotoIndex - 1 : form.coverPhotoIndex,
+                  })}
+                  style={[s.photoRemoveAction, { backgroundColor: colors.marketplaceNavy }]}
+                >
+                  <Feather name="x" size={11} color={colors.marketplaceSurface} />
+                </Pressable>
               </View>
-            ))}
-            {form.photos.length < 30 && (
-              <Pressable onPress={pickPhotos} style={[s.thumbAdd, glassControlStyle(colors, 'secondary')]}>
-                <Feather name="plus" size={20} color={colors.action} />
-                <Text style={[s.thumbAddText, { color: colors.action }]}>More</Text>
-              </Pressable>
-            )}
-          </ScrollView>
-        )}
-      </NavyGradientSurface>
+            );
+          })}
+        </View>
+      </View>
+      <Text style={[s.photoCount, { color: colors.mutedForeground }]}>{form.photos.length}/30 photos · Tap the star icon to choose the cover</Text>
+      {form.photos.length > 4 && (
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginTop: 10 }} contentContainerStyle={{ gap: 8 }}>
+          {form.photos.slice(4).map((uri: string, offset: number) => {
+            const index = offset + 4;
+            return (
+              <View key={`${uri}-${index}`} style={s.thumbWrap}>
+                <Image source={{ uri }} style={s.thumb} resizeMode="cover" />
+                {index === form.coverPhotoIndex && (
+                  <View style={[s.coverBadge, { backgroundColor: colors.gold }]}><Text style={[s.coverText, { color: colors.goldForeground }]}>COVER</Text></View>
+                )}
+                <Pressable onPress={() => update({ coverPhotoIndex: index })} style={[s.thumbStarBtn, { backgroundColor: colors.card }]}>
+                  <Feather name="star" size={9} color={index === form.coverPhotoIndex ? colors.goldForeground : colors.foreground} />
+                </Pressable>
+                <Pressable onPress={() => update({ photos: form.photos.filter((_: string, i: number) => i !== index), coverPhotoIndex: form.coverPhotoIndex === index ? 0 : form.coverPhotoIndex > index ? form.coverPhotoIndex - 1 : form.coverPhotoIndex })} style={[s.thumbRemove, { backgroundColor: colors.marketplaceNavy }]}>
+                  <Feather name="x" size={10} color={colors.marketplaceSurface} />
+                </Pressable>
+              </View>
+            );
+          })}
+        </ScrollView>
+      )}
       {errors.photos ? <Text style={s.errorText}>{errors.photos}</Text> : null}
 
-      <View style={[s.mediaBox, { backgroundColor: colors.card, marginTop: 12 }]}>
+      <View style={[s.videoTourRow, { backgroundColor: colors.card, borderColor: colors.border, marginTop: 14 }]}>
         <View style={s.mediaRow}>
-          <NavyGradientSurface style={[s.mediaIconWrap, { backgroundColor: colors.action + '18' }]}>
+          <View style={[s.mediaIconWrap, { backgroundColor: colors.actionSoft }]}>
             <Feather name="video" size={16} color={colors.action} />
-          </NavyGradientSurface>
-          <Text style={[s.mediaTitle, { color: colors.foreground }]}>Video {form.video ? '(1/1)' : '(optional)'}</Text>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={[s.mediaTitle, { color: colors.foreground }]}>Add a video tour</Text>
+            <Text style={[s.photoUploadMeta, { color: colors.mutedForeground }]}>Video helps buyers understand the space.</Text>
+          </View>
           {!form.video && (
-            <NavyGradientPressable onPress={pickVideo} style={[s.addBtn, glassControlStyle(colors, 'action')]}>
+            <Pressable onPress={pickVideo} style={[s.addBtn, { backgroundColor: colors.action }]}>
               <Feather name="plus" size={12} color="#FFFDF7" />
               <Text style={[s.addBtnText, { color: '#FFFDF7' }]}>Add</Text>
-            </NavyGradientPressable>
+            </Pressable>
           )}
         </View>
         {form.video ? (
           <View style={[s.videoCard, { backgroundColor: colors.secondary, borderColor: colors.border, marginTop: 10 }]}>
             <Feather name="film" size={20} color={colors.action} />
             <Text style={[s.videoName, { color: colors.foreground }]} numberOfLines={1}>{form.video.filename ?? 'video.mp4'}</Text>
-            <NavyGradientPressable onPress={() => update({ video: null })} hitSlop={8} style={[s.thumbRemove, glassControlStyle(colors, 'destructive')]}>
-              <Feather name="trash-2" size={16} color="#001F3F" />
-            </NavyGradientPressable>
+            <Pressable accessibilityRole="button" accessibilityLabel="Remove video" onPress={() => update({ video: null })} hitSlop={8}>
+              <Feather name="trash-2" size={16} color={colors.foreground} />
+            </Pressable>
           </View>
         ) : null}
       </View>
-
-      <Text style={[s.stepSub, { color: colors.mutedForeground, marginTop: 10 }]}>
-        Tap the star icon on a photo to set it as the cover image shown in search results.
-      </Text>
     </AnimatedReveal>
   );
 }
 
-// ── SECTION 7: Description + Documents ─────────────────────────────────────────
+// ── Ownership and documents ────────────────────────────────────────────────────
 
-function StepDocs({ form, update, colors, errors, user, category }: any) {
+function StepDocs({ form, update, colors, user, category }: any) {
   const docOptions = DOCUMENTS_BY_CAT[category as PropCategory] ?? DOCUMENTS_BY_CAT.residential;
   const toggleDoc = (d: string) => {
     const docs = form.documents.includes(d) ? form.documents.filter((x: string) => x !== d) : [...form.documents, d];
@@ -1984,35 +2086,17 @@ function StepDocs({ form, update, colors, errors, user, category }: any) {
   };
   return (
     <AnimatedReveal>
-      <Text style={[s.stepEyebrow, { color: colors.action }]}>SECTION 7</Text>
-      <Text style={[s.stepTitle, { color: colors.foreground }]}>Description & documents</Text>
-
-      {/* Description */}
-      <Label colors={colors}>Property Description *</Label>
-      <View style={[s.textAreaWrap, { borderColor: errors.description ? '#001F3F' : colors.border, backgroundColor: colors.card }]}>
-        <TextInput
-          value={form.description}
-          onChangeText={(v) => update({ description: v })}
-          placeholder="Describe the property — location, condition, key features, nearby facilities…"
-          placeholderTextColor={colors.mutedForeground}
-          multiline numberOfLines={6} textAlignVertical="top"
-          style={[s.textArea, { color: colors.foreground }]}
-          maxLength={2000}
-        />
-        <Text style={[s.charCount, { color: colors.mutedForeground }]}>{form.description.length}/2000</Text>
-      </View>
-      {errors.description ? <Text style={s.errorText}>{errors.description}</Text> : null}
-
-      <WizField label="Key Highlights" optional
-        placeholder="e.g. Corner plot, gas available, near main road"
-        value={form.keyHighlights} onChangeText={(v: string) => update({ keyHighlights: v })} colors={colors} multiline />
+      <Text style={[s.stepTitle, { color: colors.foreground }]}>Ownership documents</Text>
+      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Choose the documents you can provide for admin verification.</Text>
 
       {/* Ownership & Documents */}
       <Label colors={colors}>Your Role</Label>
       <ChipRow options={OWNERSHIP_OPTS} selected={form.ownershipStatus} onSelect={(v: string) => update({ ownershipStatus: v })} colors={colors} />
 
-      <Label colors={colors}>Documents You Can Provide</Label>
-      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Listings with verified documents get 2× more enquiries.</Text>
+      <Label colors={colors}>Documents you can provide</Label>
+      <Text style={[s.privacyNote, { color: colors.mutedForeground }]}>
+        Document files cannot be uploaded here. Your selection helps the review team and is not shown publicly.
+      </Text>
       <View style={s.featureGrid}>
         {docOptions.map((d: string) => {
           const sel = form.documents.includes(d);
@@ -2028,7 +2112,7 @@ function StepDocs({ form, update, colors, errors, user, category }: any) {
 
       {/* Contact */}
       <View style={[s.contactCard, { backgroundColor: colors.card, borderColor: colors.border, marginTop: 8 }]}>
-        <Text style={[s.label, { color: colors.foreground, marginBottom: 10 }]}>Contact Info (from Profile)</Text>
+        <Text style={[s.label, { color: colors.foreground, marginBottom: 10 }]}>Contact details from your profile</Text>
         {[
           { icon: 'user' as const, label: 'Name', val: user?.name ?? '—' },
           { icon: 'phone' as const, label: 'Phone', val: user?.phone ?? '—' },
@@ -2066,7 +2150,7 @@ function StepDocs({ form, update, colors, errors, user, category }: any) {
   );
 }
 
-// ── SECTION 8: Preview ──────────────────────────────────────────────────────────
+// ── Ad preview ─────────────────────────────────────────────────────────────────
 
 function StepPreview({ form, colors, category }: any) {
   const priceLabel = form.purpose === 'Rent'
@@ -2092,9 +2176,8 @@ function StepPreview({ form, colors, category }: any) {
 
   return (
     <AnimatedReveal>
-      <Text style={[s.stepEyebrow, { color: colors.action }]}>SECTION 8</Text>
-      <Text style={[s.stepTitle, { color: colors.foreground }]}>Review & publish</Text>
-      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>Review your listing before submitting it for approval.</Text>
+      <Text style={[s.stepTitle, { color: colors.foreground }]}>Ad preview</Text>
+      <Text style={[s.stepSub, { color: colors.mutedForeground }]}>This is how buyers will see your ad after it is approved.</Text>
 
       <View style={[s.previewCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
         {form.photos.length > 0 ? (
@@ -2371,47 +2454,38 @@ function BoolGrid({ items, form, update, colors, tristate }: { items: { key: str
 const s = StyleSheet.create({
   screen:               { flex: 1 },
   // Header
-  header:               { flexDirection: 'row', alignItems: 'flex-start', gap: 11, borderBottomWidth: 1, paddingHorizontal: 16, paddingBottom: 15 },
-  backBtn:              { width: 40, height: 40, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  headerStep:           { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5, marginBottom: 3 },
-  headerTitle:          { fontFamily: 'Inter_700Bold', fontSize: 21, lineHeight: 25, marginBottom: 2 },
-  headerSub:            { fontFamily: 'Inter_400Regular', fontSize: 10, marginBottom: 9 },
-  progressTrack:        { height: 4, borderRadius: 4, overflow: 'hidden' },
-  progressFill:         { height: 4, borderRadius: 4 },
-  purposeBadge:         { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start', borderWidth: 1, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 8, marginTop: 1 },
-  purposeBadgeText:     { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.4 },
+  header:               { flexDirection: 'row', alignItems: 'center', gap: 12, borderBottomWidth: 1, paddingHorizontal: 16, paddingBottom: 12 },
+  backBtn:              { width: 42, height: 42, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  headerTitle:          { flex: 1, fontFamily: 'Inter_700Bold', fontSize: 18, lineHeight: 24, textAlign: 'center' },
+  helpBtn:              { width: 42, height: 42, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  topGlow:              { position: 'absolute', top: 0, left: '-28%', width: '156%', height: 270, borderBottomLeftRadius: 180, borderBottomRightRadius: 180, opacity: 0.34 },
   // Single-page sections
-  listingHeroCard:      { borderRadius: 22, borderWidth: 1, padding: 19, marginBottom: 16, gap: 13, overflow: 'hidden' },
-  listingHeroTop:       { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  listingHeroEyebrow:   { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.5, marginBottom: 7 },
-  listingHeroTitle:     { fontFamily: 'Inter_700Bold', fontSize: 21, lineHeight: 26, letterSpacing: -0.3 },
-  listingHeroSubtitle:  { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 17, opacity: 0.84, marginTop: 5, maxWidth: 245 },
-  listingHeroScore:     { width: 62, height: 62, borderWidth: 1, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
-  listingHeroScoreValue:{ fontFamily: 'Inter_700Bold', fontSize: 17, lineHeight: 20 },
-  listingHeroScoreLabel:{ fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1 },
-  listingHeroTrack:     { height: 6, borderRadius: 4, overflow: 'hidden' },
-  listingHeroFill:      { height: 6, borderRadius: 4 },
-  listingHeroFootnote:  { fontFamily: 'Inter_500Medium', fontSize: 10, opacity: 0.9 },
-  progressCard:         { borderRadius: 19, padding: 16, marginBottom: 14 },
-  progressCardHeader:   { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 },
-  progressCardEyebrow:  { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.2, marginBottom: 4 },
-  progressCardTitle:    { fontFamily: 'Inter_700Bold', fontSize: 16 },
-  progressCount:        { borderRadius: 10, paddingHorizontal: 9, paddingVertical: 6 },
-  progressCountText:    { fontFamily: 'Inter_700Bold', fontSize: 10 },
-  progressSteps:        { flexDirection: 'row', alignItems: 'flex-start' },
-  progressStep:         { alignItems: 'center', gap: 6, minWidth: 54 },
-  progressStepIcon:     { width: 31, height: 31, borderRadius: 11, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  progressStepLabel:    { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
-  progressConnector:    { height: 2, flex: 1, marginTop: 14, marginHorizontal: 5, borderRadius: 2 },
-  formSection:          { borderRadius: 20, padding: 18, marginBottom: 14, overflow: 'hidden' },
-  promoPanel:           { borderRadius: 18, borderWidth: 1, padding: 15, marginBottom: 14, gap: 13 },
+  listingHeroCard:      { borderRadius: 24, borderWidth: 1, padding: 19, marginBottom: 13, gap: 9, overflow: 'hidden', elevation: 4 },
+  listingHeroTitle:     { fontFamily: 'Inter_700Bold', fontSize: 22, lineHeight: 27, letterSpacing: -0.35 },
+  listingHeroSubtitle:  { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17, opacity: 0.84 },
+  heroSegments:         { flexDirection: 'row', gap: 6, marginTop: 7 },
+  heroSegment:          { height: 5, borderRadius: 5, flex: 1 },
+  listingHeroFootnote:  { fontFamily: 'Inter_600SemiBold', fontSize: 11, opacity: 0.9, marginTop: 1 },
+  qualityCard:          { borderRadius: 20, borderWidth: 1, padding: 15, marginBottom: 15, gap: 9, elevation: 2 },
+  qualityHeader:        { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  qualityTitle:         { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
+  qualityValue:         { fontFamily: 'Inter_700Bold', fontSize: 18 },
+  qualityTrack:         { height: 8, borderRadius: 8, overflow: 'hidden' },
+  qualityFill:          { height: 8, borderRadius: 8 },
+  qualityHint:          { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 15 },
+  formSection:          { borderRadius: 20, borderWidth: 1, padding: 16, marginBottom: 14, overflow: 'hidden', elevation: 1 },
+  promoPanel:           { borderRadius: 20, borderWidth: 1, padding: 15, marginBottom: 14, gap: 13, elevation: 2 },
   promoHeading:         { flexDirection: 'row', alignItems: 'center', gap: 11 },
   promoIcon:            { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   promoTitle:           { fontFamily: 'Inter_700Bold', fontSize: 14, marginBottom: 3 },
   promoCaption:         { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 15 },
-  featuredPlan:         { minHeight: 55, flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 12, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 9 },
+  planRow:              { flexDirection: 'row', gap: 10 },
+  planCard:             { minHeight: 126, flex: 1, borderRadius: 17, borderWidth: 1, padding: 13, justifyContent: 'center', gap: 3 },
+  featuredPlanCard:     { paddingTop: 22, position: 'relative' },
+  recommendedTag:       { position: 'absolute', top: -8, right: 9, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
+  planPrice:            { fontFamily: 'Inter_700Bold', fontSize: 17, marginVertical: 3 },
   featuredTitle:        { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginBottom: 2 },
-  comingSoon:           { borderRadius: 8, paddingHorizontal: 9, paddingVertical: 6 },
+  comingSoon:           { alignSelf: 'flex-start', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 5, marginTop: 3 },
   comingSoonText:       { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.2 },
   validationBanner:     { flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 14, padding: 13, marginBottom: 14 },
   validationText:        { fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 17, flex: 1 },
@@ -2420,17 +2494,19 @@ const s = StyleSheet.create({
   transactionToggleTrack:{ flexDirection: 'row', gap: 6, borderWidth: 1, borderRadius: 14, padding: 4 },
   transactionToggleOption:{ flex: 1, minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderWidth: 1, borderRadius: 11 },
   transactionToggleText:{ fontFamily: 'Inter_600SemiBold', fontSize: 14 },
-  stepEyebrow:          { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.45, marginBottom: 6, textTransform: 'uppercase' },
-  stepTitle:            { fontFamily: 'Inter_700Bold', fontSize: 22, lineHeight: 27, marginBottom: 6 },
+  stepTitle:            { fontFamily: 'Inter_700Bold', fontSize: 17, lineHeight: 23, marginBottom: 5 },
   stepSub:              { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, marginBottom: 17 },
   label:                { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginBottom: 8, marginTop: 2 },
+  priceSubheading:      { fontFamily: 'Inter_700Bold', fontSize: 14, marginTop: 15, marginBottom: 4 },
+  priceOptionsPanel:    { borderRadius: 18, borderWidth: 1, padding: 14, marginBottom: 14, elevation: 1 },
+  priceOptionsTitle:    { fontFamily: 'Inter_700Bold', fontSize: 14, marginBottom: 10 },
   // Type selection
   groupTab:             { flexDirection: 'row', alignItems: 'center', gap: 7, borderWidth: 1, borderRadius: 13, paddingHorizontal: 12, paddingVertical: 10 },
   groupTabText:         { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   groupEmoji:           { fontSize: 13, lineHeight: 16 },
   typeGrid:             { flexDirection: 'row', flexWrap: 'wrap', gap: 9 },
-  typeCard:             { width: '31%', minHeight: 108, borderRadius: 17, paddingHorizontal: 7, paddingVertical: 9, alignItems: 'center', justifyContent: 'center', gap: 7, position: 'relative' },
-  typeIconTile:         { width: 46, height: 46, borderRadius: 12, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  typeCard:             { width: '22.5%', minHeight: 78, borderRadius: 16, paddingHorizontal: 4, paddingVertical: 7, alignItems: 'center', justifyContent: 'center', gap: 5, position: 'relative' },
+  typeIconTile:         { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   typeEmoji:            { fontSize: 24, lineHeight: 30, includeFontPadding: false, textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 2 },
   previewTypeEmoji:     { fontSize: 25, lineHeight: 32, includeFontPadding: false, textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 2 },
   portionIllustration:  { width: 38, height: 38, alignItems: 'center', justifyContent: 'center', position: 'relative' },
@@ -2438,7 +2514,7 @@ const s = StyleSheet.create({
   portionDirectionBadgeUp: { top: 0 },
   portionDirectionBadgeDown: { bottom: 0 },
   typeSelectedMark:     { position: 'absolute', top: 7, right: 7, width: 16, height: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
-  typeLabel:            { fontFamily: 'Inter_600SemiBold', fontSize: 10, textAlign: 'center', lineHeight: 14 },
+  typeLabel:            { fontFamily: 'Inter_600SemiBold', fontSize: 9, textAlign: 'center', lineHeight: 12 },
   // Purpose
   purposeRow:           { flexDirection: 'row', gap: 10, marginBottom: 18 },
   purposeBtn:           { borderWidth: 1, borderRadius: 12, paddingVertical: 9, alignItems: 'center' },
@@ -2463,7 +2539,19 @@ const s = StyleSheet.create({
   togglePill:           { borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 },
   togglePillText:       { fontFamily: 'Inter_700Bold', fontSize: 11 },
   // Media
-  mediaBox:             { borderRadius: 16, padding: 14 },
+  photoGrid:            { flexDirection: 'row', gap: 9, height: 154 },
+  photoUploadTile:      { width: '39%', borderWidth: 1.5, borderStyle: 'dashed', borderRadius: 20, alignItems: 'center', justifyContent: 'center', padding: 8, gap: 6 },
+  photoUploadIcon:      { width: 42, height: 42, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+  photoUploadTitle:     { fontFamily: 'Inter_600SemiBold', fontSize: 12, textAlign: 'center' },
+  photoUploadMeta:      { fontFamily: 'Inter_400Regular', fontSize: 9, lineHeight: 13 },
+  photoGridTiles:       { flex: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 7, alignContent: 'space-between' },
+  photoEmptyTile:       { width: '46%', height: 73, borderWidth: 1, borderStyle: 'dashed', borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  photoFilledTile:      { width: '46%', height: 73, borderRadius: 16, overflow: 'hidden', position: 'relative' },
+  photoGridImage:       { width: '100%', height: '100%' },
+  photoCoverAction:     { position: 'absolute', bottom: 5, left: 5, width: 23, height: 23, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
+  photoRemoveAction:    { position: 'absolute', top: 5, right: 5, width: 20, height: 20, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
+  photoCount:           { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 8 },
+  videoTourRow:         { borderRadius: 18, borderWidth: 1, padding: 13 },
   mediaIconWrap:        { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   mediaRow:             { flexDirection: 'row', alignItems: 'center', gap: 10 },
   mediaTitle:           { fontFamily: 'Inter_600SemiBold', fontSize: 14, flex: 1 },
@@ -2488,6 +2576,7 @@ const s = StyleSheet.create({
   contactRow:           { flexDirection: 'row', alignItems: 'center', gap: 8 },
   contactLabel:         { fontFamily: 'Inter_400Regular', fontSize: 12, width: 44 },
   contactValue:         { fontFamily: 'Inter_600SemiBold', fontSize: 13, flex: 1 },
+  privacyNote:          { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16, marginTop: -4, marginBottom: 9 },
   // Preview
   previewCard:          { borderRadius: 20, overflow: 'hidden', marginBottom: 16 },
   previewHeroWrap:      { position: 'relative' },
@@ -2528,10 +2617,10 @@ const s = StyleSheet.create({
   submitBtn:            { width: '100%', minHeight: 46, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 14 },
   submitBtnText:        { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   submitFootnote:        { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 10 },
-  stickyActions:        { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingTop: 10, borderTopWidth: 1 },
-  draftButton:          { minHeight: 46, minWidth: 116, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 12, borderWidth: 1, paddingHorizontal: 13 },
+  stickyActions:        { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingTop: 10, borderTopWidth: 1, elevation: 8 },
+  draftButton:          { minHeight: 52, minWidth: 116, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 15, borderWidth: 1, paddingHorizontal: 13 },
   draftButtonText:      { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
-  stickySubmit:         { minHeight: 46, flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 12, paddingHorizontal: 12 },
+  stickySubmit:         { minHeight: 52, flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 15, paddingHorizontal: 12, elevation: 3 },
   stickySubmitText:     { fontFamily: 'Inter_700Bold', fontSize: 12, textAlign: 'center' },
   consentRow:           { flexDirection: 'row', alignItems: 'flex-start', gap: 10, borderRadius: 14, borderWidth: 1, padding: 12, marginBottom: 14 },
   consentCheck:         { width: 19, height: 19, borderRadius: 5, borderWidth: 1, alignItems: 'center', justifyContent: 'center', marginTop: 1 },

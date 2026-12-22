@@ -16,3 +16,9 @@ For a production/store IPA, the non-interactive EAS worker also needs a validate
 **Why:** EAS rejected a store build when the distribution certificate was not validated and the provisioning profile was not associated with the uploaded certificate.
 
 **How to apply:** Verify the App Store distribution certificate and matching App Store provisioning profile in the Expo project's iOS credentials before retrying a production build; do not submit unless requested.
+
+Do not ask the user to manually enter a certificate Team ID; the Expo credentials UI derives it from the uploaded certificate. A `Valid` badge alone does not prove that the non-interactive production build will associate that certificate with its provisioning profile.
+
+**Why:** The certificate UI had no manual Team ID field, and the linked EAS project's Store build history did not contain a successful production build despite a live app being reported.
+
+**How to apply:** Check the exact Expo project's build history and signing logs before advising credential replacement. If a live App Store build is cited but is absent from that project's history, ask whether it came from this EAS project or another build flow.

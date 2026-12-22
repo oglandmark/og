@@ -10,6 +10,7 @@ import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { AnimatedReveal } from '@/components/AnimatedReveal';
 import { AnimatedPressable } from '@/components/AnimatedPressable';
 import { PUBLIC_CONTACT_PHONE_E164, publicWhatsAppUrl } from '@/lib/publicContact';
+import { BrandMark } from '@/components/BrandMark';
 import { GlassCard } from '@/components/GlassCard';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
@@ -125,19 +126,54 @@ export default function FindAgentScreen() {
       {/* ── Header ── */}
       <AnimatedReveal>
         <View style={st.headerRow}>
-          <Pressable onPress={() => router.back()} hitSlop={12} style={[st.backBtn, glassControlStyle(colors, 'secondary')]}>
+          <Pressable testID="agent-directory-back" onPress={() => router.back()} hitSlop={12} style={[st.backBtn, glassControlStyle(colors, 'secondary')]}>
             <Feather name="arrow-left" size={18} color={colors.foreground} />
           </Pressable>
           <View style={{ flex: 1 }}>
-            <Text style={[st.eyebrow, { color: colors.primary }]}>OKARA DISTRICT</Text>
+            <Text style={[st.eyebrow, { color: colors.primary }]}>AGENT DIRECTORY</Text>
             <Text style={[st.title, { color: colors.foreground }]}>Verified Agents</Text>
           </View>
           {hasFilters && (
-            <Pressable onPress={resetFilters} hitSlop={8} style={[st.resetBtn, glassControlStyle(colors, 'secondary')]}>
+            <Pressable testID="agent-directory-reset" onPress={resetFilters} hitSlop={8} style={[st.resetBtn, glassControlStyle(colors, 'secondary')]}>
               <Text style={[st.resetText, { color: colors.action }]}>Reset</Text>
             </Pressable>
           )}
         </View>
+      </AnimatedReveal>
+
+      <AnimatedReveal delay={35} distance={12}>
+        <NavyGradientSurface
+          style={[
+            st.heroCard,
+            { backgroundColor: colors.marketplaceNavy, borderColor: colors.marketplaceGold + '66' },
+          ]}
+        >
+          <View style={st.heroTopRow}>
+            <View style={[st.heroBrandMark, { backgroundColor: colors.marketplaceBlue, borderColor: colors.marketplaceGold + '88' }]}>
+              <BrandMark inverse compact showName={false} markSize={30} focused={false} />
+            </View>
+            <View style={st.heroCopy}>
+              <Text style={[st.heroEyebrow, { color: colors.marketplaceGold }]}>OG LANDMARK NETWORK</Text>
+              <Text style={[st.heroTitle, { color: colors.marketplaceSurface }]}>Find your local property expert</Text>
+            </View>
+            <View style={[st.heroAward, { backgroundColor: colors.marketplaceGold }]}>
+              <Feather name="award" size={18} color={colors.marketplaceNavy} />
+            </View>
+          </View>
+          <Text style={[st.heroSubtitle, { color: colors.marketplaceSurface }]}>
+            Browse verified agent profiles serving Okara District and nearby areas.
+          </Text>
+          <View style={[st.heroFooter, { borderTopColor: colors.marketplaceSurface + '30' }]}>
+            <View style={st.heroTrustLabel}>
+              <Feather name="shield" size={13} color={colors.marketplaceGold} />
+              <Text style={[st.heroTrustText, { color: colors.marketplaceSurface }]}>Verified profiles</Text>
+            </View>
+            <View style={st.heroLocation}>
+              <Feather name="map-pin" size={12} color={colors.marketplaceSurface} />
+              <Text style={[st.heroLocationText, { color: colors.marketplaceSurface }]}>OKARA DISTRICT</Text>
+            </View>
+          </View>
+        </NavyGradientSurface>
       </AnimatedReveal>
 
       {/* ── Search ── */}
@@ -154,7 +190,7 @@ export default function FindAgentScreen() {
             autoCorrect={false}
           />
           {query.length > 0 && (
-            <Pressable onPress={() => setQuery('')} hitSlop={8} style={glassControlStyle(colors, 'secondary')}>
+            <Pressable testID="agent-directory-clear-search" onPress={() => setQuery('')} hitSlop={8} style={glassControlStyle(colors, 'secondary')}>
               <Feather name="x-circle" size={16} color={colors.mutedForeground} />
             </Pressable>
           )}
@@ -164,79 +200,115 @@ export default function FindAgentScreen() {
       {/* ── Verified toggle ── */}
       <AnimatedReveal delay={90} distance={8}>
         <Pressable
+          testID="agent-directory-verified-toggle"
+          accessibilityRole="switch"
+          accessibilityState={{ checked: verifiedOnly }}
+          accessibilityLabel="Show verified agents only"
           onPress={() => setVerifiedOnly(!verifiedOnly)}
           style={({ pressed }) => [
             st.verifiedToggle,
              { ...glassControlStyle(colors, verifiedOnly ? 'selected' : 'secondary'), opacity: pressed ? 0.85 : 1 },
           ]}
         >
-          <NavyGradientSurface style={[st.verifiedDot, { backgroundColor: verifiedOnly ? colors.teal : colors.mutedForeground }]}>
-            {verifiedOnly && <Feather name="check" size={9} color="#FFFDF7" />}
+          <View style={[st.verifiedIcon, { backgroundColor: verifiedOnly ? colors.accent : colors.card }]}>
+            <Feather name="shield" size={16} color={verifiedOnly ? colors.action : colors.mutedForeground} />
+          </View>
+          <View style={st.verifiedToggleCopy}>
+            <Text style={[st.verifiedToggleText, { color: verifiedOnly ? colors.selectionForeground : colors.foreground }]}>
+              Verified agents only
+            </Text>
+            <Text style={[st.verifiedToggleHint, { color: colors.mutedForeground }]}>
+              Hide profiles without a verification badge.
+            </Text>
+          </View>
+          <NavyGradientSurface style={[st.verifiedSwitch, { backgroundColor: verifiedOnly ? colors.authActionStart : colors.border }]}>
+            <View
+              style={[
+                st.verifiedSwitchKnob,
+                { backgroundColor: colors.card, alignSelf: verifiedOnly ? 'flex-end' : 'flex-start' },
+              ]}
+            />
           </NavyGradientSurface>
-          <Feather name="check-circle" size={14} color={verifiedOnly ? colors.teal : colors.mutedForeground} />
-          <Text style={[st.verifiedToggleText, { color: verifiedOnly ? colors.selectionForeground : colors.mutedForeground }]}>
-            Verified agents only
-          </Text>
         </Pressable>
       </AnimatedReveal>
 
-      {/* ── Specialty chips ── */}
-      <AnimatedReveal delay={110} distance={8}>
-        <Text style={[st.filterLabel, { color: colors.mutedForeground }]}>SPECIALTY</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.chipRow}>
-          {ALL_SPECIALTIES.map((s) => (
-            <Pressable
-              key={s}
-              onPress={() => setSpecialty(s)}
-              style={({ pressed }) => [
-                st.chip,
-                 { ...glassControlStyle(colors, specialty === s ? 'selected' : 'secondary'), opacity: pressed ? 0.82 : 1 },
-              ]}
-            >
-              <Text style={[st.chipText, { color: specialty === s ? colors.selectionForeground : colors.foreground }]}>{s}</Text>
-            </Pressable>
-          ))}
-        </ScrollView>
-      </AnimatedReveal>
-
-      {/* ── Location chips ── */}
-      <AnimatedReveal delay={130} distance={8}>
-        <Text style={[st.filterLabel, { color: colors.mutedForeground }]}>AREA SERVED</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.chipRow}>
-          {['All', ...allLocations].map((loc) => (
-            <Pressable
-              key={loc}
-              onPress={() => setLocation(loc)}
-              style={({ pressed }) => [
-                st.chip,
-                 { ...glassControlStyle(colors, location === loc ? 'selected' : 'secondary'), opacity: pressed ? 0.82 : 1 },
-              ]}
-            >
-              {location === loc && loc !== 'All' && <Feather name="map-pin" size={10} color={colors.selectionForeground} />}
-              <Text style={[st.chipText, { color: location === loc ? colors.selectionForeground : colors.foreground }]}>{loc}</Text>
-            </Pressable>
-          ))}
-        </ScrollView>
-      </AnimatedReveal>
-
-      {/* ── Experience chips ── */}
-      <AnimatedReveal delay={150} distance={8}>
-        <Text style={[st.filterLabel, { color: colors.mutedForeground }]}>EXPERIENCE</Text>
-        <View style={st.expRow}>
-          {EXP_BUCKETS.map((b) => (
-            <Pressable
-              key={b}
-              onPress={() => setExpBucket(b)}
-              style={({ pressed }) => [
-                st.expChip,
-                 { ...glassControlStyle(colors, expBucket === b ? 'selected' : 'secondary'), opacity: pressed ? 0.82 : 1 },
-              ]}
-            >
-              <Text style={[st.expChipText, { color: expBucket === b ? colors.primary : colors.mutedForeground }]}>{b}</Text>
-            </Pressable>
-          ))}
+      <GlassCard style={[st.filterPanel, { backgroundColor: colors.card }]} contentStyle={st.filterPanelContent}>
+        <View style={st.filterPanelHeader}>
+          <View style={{ flex: 1 }}>
+            <Text style={[st.filterPanelTitle, { color: colors.foreground }]}>Refine your search</Text>
+            <Text style={[st.filterPanelHint, { color: colors.mutedForeground }]}>
+              Filter by expertise, service area, and experience.
+            </Text>
+          </View>
+          <View style={[st.filterPanelIcon, { backgroundColor: colors.accent }]}>
+            <Feather name="sliders" size={16} color={colors.action} />
+          </View>
         </View>
-      </AnimatedReveal>
+
+        <AnimatedReveal delay={110} distance={8}>
+          <View style={st.filterGroup}>
+            <Text style={[st.filterLabel, { color: colors.mutedForeground }]}>SPECIALTY</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.chipRow}>
+              {ALL_SPECIALTIES.map((s) => (
+                <Pressable
+                  key={s}
+                  testID={`agent-specialty-${s.toLowerCase().replace(/\s+/g, '-')}`}
+                  onPress={() => setSpecialty(s)}
+                  style={({ pressed }) => [
+                    st.chip,
+                    { ...glassControlStyle(colors, specialty === s ? 'selected' : 'secondary'), opacity: pressed ? 0.82 : 1 },
+                  ]}
+                >
+                  <Text style={[st.chipText, { color: specialty === s ? colors.selectionForeground : colors.foreground }]}>{s}</Text>
+                </Pressable>
+              ))}
+            </ScrollView>
+          </View>
+        </AnimatedReveal>
+
+        <AnimatedReveal delay={130} distance={8}>
+          <View style={st.filterGroup}>
+            <Text style={[st.filterLabel, { color: colors.mutedForeground }]}>AREA SERVED</Text>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={st.chipRow}>
+              {['All', ...allLocations].map((loc) => (
+                <Pressable
+                  key={loc}
+                  testID={`agent-area-${loc.toLowerCase().replace(/\s+/g, '-')}`}
+                  onPress={() => setLocation(loc)}
+                  style={({ pressed }) => [
+                    st.chip,
+                    { ...glassControlStyle(colors, location === loc ? 'selected' : 'secondary'), opacity: pressed ? 0.82 : 1 },
+                  ]}
+                >
+                  {location === loc && loc !== 'All' && <Feather name="map-pin" size={10} color={colors.selectionForeground} />}
+                  <Text style={[st.chipText, { color: location === loc ? colors.selectionForeground : colors.foreground }]}>{loc}</Text>
+                </Pressable>
+              ))}
+            </ScrollView>
+          </View>
+        </AnimatedReveal>
+
+        <AnimatedReveal delay={150} distance={8}>
+          <View>
+            <Text style={[st.filterLabel, { color: colors.mutedForeground }]}>EXPERIENCE</Text>
+            <View style={st.expRow}>
+              {EXP_BUCKETS.map((b) => (
+                <Pressable
+                  key={b}
+                  testID={`agent-experience-${b.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                  onPress={() => setExpBucket(b)}
+                  style={({ pressed }) => [
+                    st.expChip,
+                    { ...glassControlStyle(colors, expBucket === b ? 'selected' : 'secondary'), opacity: pressed ? 0.82 : 1 },
+                  ]}
+                >
+                  <Text style={[st.expChipText, { color: expBucket === b ? colors.primary : colors.mutedForeground }]}>{b}</Text>
+                </Pressable>
+              ))}
+            </View>
+          </View>
+        </AnimatedReveal>
+      </GlassCard>
 
       {/* ── Result count ── */}
       <AnimatedReveal delay={170} distance={6}>
@@ -245,7 +317,7 @@ export default function FindAgentScreen() {
             {filtered.length} {filtered.length === 1 ? 'agent' : 'agents'} found
           </Text>
           {hasFilters && (
-            <Pressable onPress={resetFilters} hitSlop={8} style={glassControlStyle(colors, 'secondary')}>
+            <Pressable testID="agent-directory-clear-filters" onPress={resetFilters} hitSlop={8} style={glassControlStyle(colors, 'secondary')}>
               <Text style={[st.clearText, { color: colors.action }]}>Clear filters</Text>
             </Pressable>
           )}
@@ -265,7 +337,7 @@ export default function FindAgentScreen() {
           </View>
           <Text style={[st.emptyTitle, { color: colors.foreground }]}>Could not load agents</Text>
           <Text style={[st.emptyText, { color: colors.mutedForeground }]}>{loadError}</Text>
-          <NavyGradientPressable onPress={() => void loadAgents()} style={[st.emptyBtn, glassControlStyle(colors, 'action')]}>
+          <NavyGradientPressable testID="agent-directory-retry" onPress={() => void loadAgents()} style={[st.emptyBtn, glassControlStyle(colors, 'action')]}>
             <Text style={[st.emptyBtnText, { color: colors.actionForeground }]}>Try again</Text>
           </NavyGradientPressable>
         </GlassCard>
@@ -285,7 +357,7 @@ export default function FindAgentScreen() {
             <Text style={[st.emptyText, { color: colors.mutedForeground }]}>
               Try a different specialty, location, or experience level.
             </Text>
-            <NavyGradientPressable onPress={resetFilters} style={[st.emptyBtn, glassControlStyle(colors, 'utility')]}>
+            <NavyGradientPressable testID="agent-directory-clear-all" onPress={resetFilters} style={[st.emptyBtn, glassControlStyle(colors, 'utility')]}>
               <Text style={[st.emptyBtnText, { color: colors.actionForeground }]}>Clear all filters</Text>
             </NavyGradientPressable>
           </GlassCard>
@@ -307,14 +379,19 @@ function AgentListCard({
   onPress: () => void;
 }) {
   return (
-    <AnimatedPressable onPress={onPress} scaleTo={0.985} style={[lc.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+    <AnimatedPressable
+      testID={`agent-directory-card-${agent.id}`}
+      onPress={onPress}
+      scaleTo={0.985}
+      style={[lc.card, { backgroundColor: colors.card, borderColor: colors.border }]}
+    >
       {/* Top row: avatar + name + verified */}
       <View style={lc.topRow}>
         <View style={[lc.avatar, { backgroundColor: agent.color }]}>
             {agent.profileImage ? (
               <Image source={agent.profileImage} style={lc.avatarImage} />
             ) : (
-              <Text style={lc.initials}>{agent.initials}</Text>
+              <Text style={[lc.initials, { color: colors.marketplaceSurface }]}>{agent.initials}</Text>
             )}
         </View>
         <View style={{ flex: 1, gap: 2 }}>
@@ -376,6 +453,7 @@ function AgentListCard({
       {/* CTA row */}
       <View style={[lc.ctaRow, { borderColor: colors.border }]}>
         <Pressable
+          testID={`agent-directory-call-${agent.id}`}
           onPress={(e) => { e.stopPropagation(); Linking.openURL(`tel:${PUBLIC_CONTACT_PHONE_E164}`); }}
           style={[lc.callBtn, glassControlStyle(colors, 'secondary')]}
           hitSlop={6}
@@ -384,12 +462,13 @@ function AgentListCard({
           <Text style={[lc.callBtnText, { color: colors.teal }]}>Call</Text>
         </Pressable>
         <Pressable
+          testID={`agent-directory-whatsapp-${agent.id}`}
           onPress={(e) => { e.stopPropagation(); Linking.openURL(publicWhatsAppUrl(`Hello, I found your profile on OG Landmark.`)); }}
           style={[lc.callBtn, glassControlStyle(colors, 'secondary')]}
           hitSlop={6}
         >
-          <Feather name="message-circle" size={13} color="#001F3F" />
-          <Text style={[lc.callBtnText, { color: '#001F3F' }]}>WhatsApp</Text>
+          <Feather name="message-circle" size={13} color={colors.marketplaceNavy} />
+          <Text style={[lc.callBtnText, { color: colors.marketplaceNavy }]}>WhatsApp</Text>
         </Pressable>
         <View style={{ flex: 1 }} />
         <View style={lc.profileCta}>
@@ -405,29 +484,53 @@ function AgentListCard({
 
 const st = StyleSheet.create({
   screen:             { flex: 1 },
-  headerRow:          { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 20 },
+  headerRow:          { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 16 },
   backBtn:            { width: 40, height: 40, borderRadius: 13, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   eyebrow:            { fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 1.4, marginBottom: 2 },
   title:              { fontFamily: 'Inter_700Bold', fontSize: 24, lineHeight: 28 },
   resetBtn:           { borderWidth: 1, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7 },
   resetText:          { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
-  searchCard:         { marginBottom: 14 },
-  searchContent:      { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 13 },
+  heroCard:           { borderWidth: 1, borderRadius: 22, padding: 18, marginBottom: 18, gap: 12, overflow: 'hidden' },
+  heroTopRow:         { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  heroBrandMark:      { width: 46, height: 46, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 15 },
+  heroCopy:           { flex: 1, gap: 4 },
+  heroEyebrow:        { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.1 },
+  heroTitle:          { fontFamily: 'Inter_700Bold', fontSize: 16, lineHeight: 20 },
+  heroAward:          { width: 34, height: 34, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  heroSubtitle:       { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, opacity: 0.88 },
+  heroFooter:         { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10, paddingTop: 10, borderTopWidth: 1 },
+  heroTrustLabel:     { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  heroTrustText:      { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
+  heroLocation:       { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  heroLocationText:   { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.7 },
+  searchCard:         { marginBottom: 14, borderRadius: 15 },
+  searchContent:      { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 15, paddingVertical: 15 },
   searchInput:        { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 14, padding: 0 },
-  verifiedToggle:     { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 13, paddingHorizontal: 14, paddingVertical: 11, marginBottom: 18 },
-  verifiedDot:        { width: 16, height: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
-  verifiedToggleText: { fontFamily: 'Inter_600SemiBold', fontSize: 13, flex: 1 },
-  filterLabel:        { fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 1.2, marginBottom: 10 },
-  chipRow:            { gap: 8, paddingBottom: 16 },
-  chip:               { borderRadius: 18, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 9, flexDirection: 'row', alignItems: 'center', gap: 5 },
+  verifiedToggle:     { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 13, marginBottom: 16 },
+  verifiedIcon:       { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  verifiedToggleCopy: { flex: 1, gap: 3 },
+  verifiedToggleText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
+  verifiedToggleHint: { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14 },
+  verifiedSwitch:     { width: 42, height: 25, borderRadius: 13, padding: 3, justifyContent: 'center' },
+  verifiedSwitchKnob: { width: 19, height: 19, borderRadius: 10 },
+  filterPanel:        { marginBottom: 16, borderRadius: 18 },
+  filterPanelContent: { padding: 16, gap: 15 },
+  filterPanelHeader:  { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 1 },
+  filterPanelTitle:   { fontFamily: 'Inter_700Bold', fontSize: 15, lineHeight: 20 },
+  filterPanelHint:    { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16, marginTop: 3 },
+  filterPanelIcon:    { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  filterGroup:        { marginBottom: 1 },
+  filterLabel:        { fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 1.2, marginBottom: 9 },
+  chipRow:            { gap: 8, paddingBottom: 2 },
+  chip:               { borderRadius: 18, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 5 },
   chipText:           { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
-  expRow:             { flexDirection: 'row', gap: 8, flexWrap: 'wrap', marginBottom: 16 },
+  expRow:             { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
   expChip:            { borderRadius: 13, borderWidth: 1, paddingHorizontal: 14, paddingVertical: 10 },
   expChipText:        { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
-  resultRow:          { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 },
+  resultRow:          { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
   resultCount:        { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   clearText:          { fontFamily: 'Inter_500Medium', fontSize: 12 },
-  empty:              { marginTop: 8 },
+  empty:              { marginTop: 4, borderRadius: 18 },
   emptyContent:       { alignItems: 'center', gap: 10, paddingVertical: 32, paddingHorizontal: 20 },
   emptyIcon:          { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center', marginBottom: 4 },
   emptyTitle:         { fontFamily: 'Inter_700Bold', fontSize: 17 },
@@ -437,20 +540,20 @@ const st = StyleSheet.create({
 });
 
 const lc = StyleSheet.create({
-  card:         { borderRadius: 18, padding: 18, marginBottom: 14, gap: 14 },
-  topRow:       { flexDirection: 'row', alignItems: 'flex-start', gap: 14 },
-  avatar:       { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  avatarImage:  { width: '100%', height: '100%', borderRadius: 16 },
-  initials:     { fontFamily: 'Inter_700Bold', fontSize: 18, color: '#FFFDF7' },
+  card:         { borderRadius: 20, padding: 18, marginBottom: 16, gap: 15 },
+  topRow:       { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  avatar:       { width: 58, height: 58, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  avatarImage:  { width: '100%', height: '100%', borderRadius: 18 },
+  initials:     { fontFamily: 'Inter_700Bold', fontSize: 19 },
   nameRow:      { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
   name:         { fontFamily: 'Inter_700Bold', fontSize: 16 },
   agency:       { fontFamily: 'Inter_400Regular', fontSize: 12 },
   verifiedBadge:{ flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 6, borderWidth: 1, paddingHorizontal: 6, paddingVertical: 2 },
   verifiedText: { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 0.6 },
-  statsRow:     { flexDirection: 'row', borderTopWidth: 1, borderBottomWidth: 1, paddingVertical: 12 },
+  statsRow:     { flexDirection: 'row', borderTopWidth: 1, borderBottomWidth: 1, paddingVertical: 14 },
   stat:         { flex: 1, alignItems: 'center', gap: 2 },
-  statVal:      { fontFamily: 'Inter_700Bold', fontSize: 18 },
-  statLabel:    { fontFamily: 'Inter_400Regular', fontSize: 10 },
+  statVal:      { fontFamily: 'Inter_700Bold', fontSize: 19 },
+  statLabel:    { fontFamily: 'Inter_400Regular', fontSize: 11 },
   statDiv:      { width: 1, marginVertical: 4 },
   tagsRow:      { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   tag:          { borderRadius: 8, borderWidth: 1, paddingHorizontal: 9, paddingVertical: 4 },

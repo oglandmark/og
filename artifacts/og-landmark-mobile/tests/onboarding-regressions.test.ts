@@ -99,8 +99,8 @@ test('onboarding sizes to the safe-area viewport and keeps controls on the wave 
   assert.match(onboarding, /styles\.copy/);
   assert.match(onboarding, /top: pageHeight \* \(compact \? 0\.10 : 0\.11\)/);
   assert.match(onboarding, /top: pageHeight \* \(compact \? 0\.46 : 0\.47\)/);
-  assert.match(onboarding, /width: '154%'/);
-  assert.match(onboarding, /left: '-27%'/);
+  assert.match(onboarding, /width: '170%'/);
+  assert.match(onboarding, /left: '-35%'/);
   assert.match(onboarding, /top: '-1\.5%'/);
   assert.match(onboarding, /bottom: pageHeight \* \(compact \? 0\.18 : 0\.19\)/);
   assert.match(onboarding, /bottom: bottomInset \+ 14/);

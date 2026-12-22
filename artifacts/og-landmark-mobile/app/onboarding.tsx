@@ -263,8 +263,9 @@ const styles = StyleSheet.create({
   page: { position: 'relative', overflow: 'hidden' },
   artwork: {
     position: 'absolute',
-    width: '154%',
-    left: '-27%',
+    // The artwork PNGs include transparent side margins; scale the full image so the visible art reaches both screen edges.
+    width: '170%',
+    left: '-35%',
     top: '-1.5%',
   },
   header: {

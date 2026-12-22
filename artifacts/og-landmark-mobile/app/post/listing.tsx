@@ -3,15 +3,15 @@
  * Single-page flow: Type → Location → Basic → Type-Specific → Features → Media → Docs → Preview
  * 20 property types with per-type dynamic fields.
  */
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import * as ImagePicker from 'expo-image-picker';
 import {
-  ActivityIndicator, Alert, Image, Linking, Platform,
+  ActivityIndicator, Alert, BackHandler, Image, Linking, Platform,
   Pressable, ScrollView, StyleSheet, View, type LayoutChangeEvent,
 } from 'react-native';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
 import { Feather } from '@expo/vector-icons';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
@@ -441,7 +441,16 @@ export default function ListingWizard() {
   const params = useLocalSearchParams<{ purpose?: string; editId?: string }>();
   const editId = String(params.editId ?? '');
 
-  const goBack = () => router.replace('/(tabs)/listings');
+  const goBack = useCallback(() => router.replace('/(tabs)'), [router]);
+
+  useFocusEffect(useCallback(() => {
+    if (Platform.OS !== 'android') return undefined;
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      goBack();
+      return true;
+    });
+    return () => subscription.remove();
+  }, [goBack]));
 
   const topInset = insets.top + (Platform.OS === 'web' ? 67 : 0);
 

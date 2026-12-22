@@ -63,6 +63,14 @@ test('signed-in Post an Ad tab taps open the listing route without selecting the
   );
 });
 
+test('Post an Ad back and Android hardware back return to Homepage', () => {
+  assert.match(listingSource, /const goBack = useCallback\(\(\) => router\.replace\('\/\(tabs\)'\), \[router\]\)/);
+  assert.match(listingSource, /onPress=\{goBack\}/);
+  assert.match(listingSource, /useFocusEffect\(useCallback\(\(\) => \{\s*if \(Platform\.OS !== 'android'\) return undefined;/);
+  assert.match(listingSource, /BackHandler\.addEventListener\('hardwareBackPress', \(\) => \{\s*goBack\(\);\s*return true;/);
+  assert.match(listingSource, /return \(\) => subscription\.remove\(\)/);
+});
+
 test('property listing wizard uses solid surfaces without glass overlays', () => {
   assert.doesNotMatch(listingSource, /OptionGlassSurface|colors\.glassBorder|colors\.glassOverlay|expo-linear-gradient/);
 });

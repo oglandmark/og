@@ -182,6 +182,20 @@ test('Explore map opens in street-map mode by default', () => {
   assert.match(fallback, /useState<MapViewMode>\(props\.satellite \? 'satellite' : 'map'\)/);
 });
 
+test('property detail and shared static maps default to street mode', () => {
+  const nativeMap = readComponent('MapViewComponent.native.tsx');
+  const webMap = readComponent('MapViewComponent.tsx');
+  const picker = readComponent('LocationPicker.tsx');
+  const propertyDetail = readFileSync(resolve(mobileRoot, 'app/property/[id].tsx'), 'utf8');
+
+  assert.match(nativeMap, /export function StaticMap\(\{[\s\S]*?satellite = false/);
+  assert.match(webMap, /export function StaticMap\(\{ latitude, longitude, satellite = false/);
+  assert.match(nativeMap, /satellite=\{satellite\}/);
+  assert.match(webMap, /buildLeafletHtml\(safeLatitude, safeLongitude, 15, interactive, channel, satellite\)/);
+  assert.match(picker, /<StaticMap latitude=\{latitude!\} longitude=\{longitude!\} \/>/);
+  assert.match(propertyDetail, /<StaticMap[\s\S]*?satellite=\{false\}/);
+});
+
 test('Explore centers on a registered Sahiwal Division city and keeps the former fallback', () => {
   assert.deepEqual(getExploreRegisteredCityCenter('  rEnAlA   kHuRd '), {
     latitude: 30.8895,

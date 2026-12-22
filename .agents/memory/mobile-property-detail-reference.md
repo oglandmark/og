@@ -7,6 +7,6 @@ Use the supplied four-page PDF as the visual source of truth for the mobile prop
 
 Show ownership and documents only when listing data supplies them. Show verification only when the listing's verified flag is true; do not infer checklist claims from that flag. Show coordinates only when the API supplied a valid coordinate pair, never from a fallback map center.
 
-**Why:** The user corrected an earlier pass because it changed only some colors and still did not closely follow the supplied reference. The displayed listing values and verification checklist in the PDF are examples, so copying unsupported claims would be misleading.
+**Why:** The user corrected an earlier pass because it changed only some colors and still did not closely follow the supplied reference. The displayed listing values and verification checklist in the PDF are examples, so copying unsupported claims would be misleading. The user also asked for street maps to remain the default across the app, with satellite enabled only after an explicit choice.
 
-**How to apply:** Compare the full page against all four reference pages after the startup splash. Keep page-specific styling and truthful listing data; do not change unrelated screens or the global theme.
+**How to apply:** Compare the full page against all four reference pages after the startup splash. Keep every map in street mode unless the user selects satellite, and keep page-specific styling and truthful listing data.

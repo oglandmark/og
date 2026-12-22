@@ -38,7 +38,7 @@ interface InteractiveMapProps {
 export function StaticMap({
   latitude,
   longitude,
-  satellite = true,
+  satellite = false,
   interactive = true,
 }: StaticMapProps) {
   const colors = useColors();

@@ -190,7 +190,7 @@ function buildLeafletHtml(
 </body></html>`;
 }
 
-export function StaticMap({ latitude, longitude, satellite = true, interactive = true }: StaticMapProps) {
+export function StaticMap({ latitude, longitude, satellite = false, interactive = true }: StaticMapProps) {
   const validCoordinates = latitude != null && longitude != null
     && Number.isFinite(latitude) && Number.isFinite(longitude);
   const safeLatitude = validCoordinates ? latitude : 0;

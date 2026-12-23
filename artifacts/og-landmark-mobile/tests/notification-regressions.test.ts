@@ -87,6 +87,16 @@ test('home notification bell and notification center remain accessible to guests
   assert.match(center, /notification-sign-in/);
 });
 
+test('Home badge shows a branded unread count and refreshes after notifications arrive', () => {
+  assert.match(bell, /queryKey: \['notification-unread-count', userId\]/);
+  assert.match(bell, /AppState\.addEventListener/);
+  assert.match(bell, /refetchInterval: isLoggedIn && userId \? 30_000 : false/);
+  assert.match(bell, /colors\.marketplaceGold/);
+  assert.match(bell, /colors\.splashWhite/);
+  assert.match(bell, /unread > 99 \? '99\+' : unread/);
+  assert.match(layout, /invalidateQueries\(\{ queryKey: \['notification-unread-count'\] \}\)/);
+});
+
 test('foreground pushes use the branded popup and retain system handling in the background', () => {
   assert.match(push, /shouldShowAlert: false/);
   assert.match(push, /shouldShowBanner: false/);

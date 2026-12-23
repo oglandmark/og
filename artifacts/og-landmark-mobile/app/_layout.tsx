@@ -144,6 +144,7 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
     const handleForegroundNotification = (notification: Notification) => {
       const content = notification.request.content;
       const data = getNotificationData(notification);
+      void queryClient.invalidateQueries({ queryKey: ['notification-unread-count'] });
       setForegroundPushQueue((current) => [...current, {
         id: notification.request.identifier,
         payload: {

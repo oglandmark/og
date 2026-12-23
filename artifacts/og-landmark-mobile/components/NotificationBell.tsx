@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import React, { useCallback, useEffect } from 'react';
+import { AppState, Pressable, StyleSheet } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import { useAuth } from '@/context/AuthContext';
@@ -8,20 +8,27 @@ import { useColors } from '@/hooks/useColors';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { getNotificationUnreadCount } from '@/lib/api';
 import { glassControlStyle } from '@/components/glassControls';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 export function NotificationBell({ compact = false, inverse = false }: { compact?: boolean; inverse?: boolean }) {
   const colors = useColors();
   const router = useRouter();
-  const { isLoggedIn } = useAuth();
-  const [unread, setUnread] = useState(0);
+  const { isLoggedIn, user } = useAuth();
+  const queryClient = useQueryClient();
+  const userId = user?.id;
+  const unreadQuery = useQuery({
+    queryKey: ['notification-unread-count', userId],
+    queryFn: getNotificationUnreadCount,
+    enabled: isLoggedIn && Boolean(userId),
+    refetchInterval: isLoggedIn && userId ? 30_000 : false,
+    refetchIntervalInBackground: false,
+  });
+  const unread = isLoggedIn ? unreadQuery.data ?? 0 : 0;
 
   const refresh = useCallback(() => {
-    if (!isLoggedIn) {
-      setUnread(0);
-      return;
-    }
-    void getNotificationUnreadCount().then(setUnread).catch(() => undefined);
-  }, [isLoggedIn]);
+    if (!isLoggedIn || !userId) return;
+    void queryClient.invalidateQueries({ queryKey: ['notification-unread-count', userId] });
+  }, [isLoggedIn, queryClient, userId]);
 
   useFocusEffect(useCallback(() => {
     refresh();
@@ -29,10 +36,12 @@ export function NotificationBell({ compact = false, inverse = false }: { compact
   }, [refresh]));
 
   useEffect(() => {
-    if (!isLoggedIn) return undefined;
-    const timer = setInterval(refresh, 30_000);
-    return () => clearInterval(timer);
-  }, [isLoggedIn, refresh]);
+    if (!isLoggedIn || !userId) return undefined;
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') refresh();
+    });
+    return () => subscription.remove();
+  }, [isLoggedIn, refresh, userId]);
 
   return (
     <Pressable
@@ -53,8 +62,15 @@ export function NotificationBell({ compact = false, inverse = false }: { compact
     >
       <Feather name="bell" size={compact ? 22 : 19} color={inverse ? colors.splashWhite : colors.action} />
       {unread > 0 ? (
-        <NavyGradientSurface style={[styles.count, { backgroundColor: colors.action }]}>
-          <Text style={styles.countText}>{unread > 9 ? '9+' : unread}</Text>
+        <NavyGradientSurface
+          style={[
+            styles.count,
+            { backgroundColor: colors.marketplaceNavy, borderColor: colors.marketplaceGold },
+          ]}
+        >
+          <Text style={[styles.countText, { color: colors.splashWhite }]}>
+            {unread > 99 ? '99+' : unread}
+          </Text>
         </NavyGradientSurface>
       ) : null}
     </Pressable>
@@ -63,6 +79,6 @@ export function NotificationBell({ compact = false, inverse = false }: { compact
 
 const styles = StyleSheet.create({
   button: { borderRadius: 13, borderWidth: 1, alignItems: 'center', justifyContent: 'center', position: 'relative' },
-  count: { position: 'absolute', top: -5, right: -5, minWidth: 17, height: 17, borderRadius: 9, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3 },
-  countText: { color: '#FFFDF7', fontFamily: 'Inter_700Bold', fontSize: 9, lineHeight: 11 },
+  count: { position: 'absolute', top: -5, right: -5, minWidth: 20, height: 20, borderRadius: 10, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
+  countText: { fontFamily: 'Inter_700Bold', fontSize: 9, lineHeight: 11 },
 });

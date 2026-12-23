@@ -28,7 +28,7 @@ final class OfficialPushNotificationTemplates
         'NEW_PROPERTY_FAVOURITE_LOCATION' => ['type' => 'NEW_PROPERTY', 'category' => 'properties', 'title' => 'New Property Just Listed!', 'body' => 'A new property matching your interests is now available. Explore the listing on OG Landmark.'],
         'PRICE_REDUCED' => ['type' => 'PRICE_REDUCED', 'category' => 'properties', 'title' => 'Price Reduced on Your Favourite Property!', 'body' => "Great news! The price of a property you've saved has been reduced. Explore this opportunity today."],
         'ACCOUNT_VERIFIED' => ['type' => 'ACCOUNT_VERIFIED', 'category' => 'account', 'title' => 'Your Profile Is Verified!', 'body' => 'Your account verification is complete. Enjoy a more trusted experience with OG Landmark.'],
-        'WELCOME' => ['type' => 'WELCOME', 'category' => 'account', 'title' => 'Welcome to OG Landmark!', 'body' => 'Your journey towards smarter property decisions starts here. Discover, explore and connect with confidence.'],
+        'WELCOME' => ['type' => 'WELCOME', 'category' => 'account', 'title' => 'Welcome to OG Landmark', 'body' => 'Your property journey starts here. Explore listings, save the options that interest you, and connect with confidence—all from one place.'],
     ];
 
     public static function payload(string $name, array $context = []): array

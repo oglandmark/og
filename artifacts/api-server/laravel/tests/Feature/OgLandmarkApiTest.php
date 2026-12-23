@@ -443,6 +443,22 @@ final class OgLandmarkApiTest extends TestCase
 
         $userId = $registration->json('user.id');
         $registrationToken = $registration->json('token');
+        $saved = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $welcomeNotifications = array_values(array_filter(
+            $saved['notifications'] ?? [],
+            fn (array $item): bool => (int) ($item['userId'] ?? 0) === (int) $userId
+                && ($item['type'] ?? null) === 'WELCOME',
+        ));
+        $this->assertCount(1, $welcomeNotifications);
+        $this->assertSame('Welcome to OG Landmark', $welcomeNotifications[0]['title']);
+        $this->assertSame(
+            'Your property journey starts here. Explore listings, save the options that interest you, and connect with confidence—all from one place.',
+            $welcomeNotifications[0]['message'],
+        );
+        $this->assertSame('account', $welcomeNotifications[0]['category']);
+        $this->assertSame('/(tabs)/home', $welcomeNotifications[0]['deepLink']);
+        $this->assertTrue($welcomeNotifications[0]['pushPendingForDevice']);
+
         $this->withToken($registrationToken)->getJson('/api/auth/me')
             ->assertOk()->assertJsonPath('user.id', $userId);
         $login = $this->postJson('/api/auth/login', [

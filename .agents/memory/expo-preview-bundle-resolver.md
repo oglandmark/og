@@ -12,3 +12,9 @@ For the current mobile integration, only public property, detail, and agent read
 **Why:** The user chose public browsing only for the current mobile integration so preview actions cannot create or alter Hostinger accounts or listings.
 
 **How to apply:** Verify Expo launch-asset routing and the live API's `OPTIONS` response for the actual preview origin. Keep auth and mutations on the local API; normalize live media against `https://www.oglandmark.com`. If external CORS cannot be updated, use only narrow read-only local proxy routes guarded to local preview.
+
+For an Expo Router browser preview mounted below a path prefix, set `expo.experiments.baseUrl` to that prefix (for OG Landmark, `/mobile`). A healthy Metro `/status` and working native Expo root do not prove the browser subpath resolves.
+
+**Why:** The web-preview server returned `+not-found` at `/mobile/` while both Expo workflows and the root route were healthy; Router needed the matching base URL.
+
+**How to apply:** Test the browser's exact artifact preview path, add the matching web base URL, then restart both managed Expo and web-preview services. Keep the native Expo-domain root and service routing unchanged.

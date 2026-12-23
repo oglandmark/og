@@ -7,6 +7,7 @@ import {
   Alert, Image, Linking, Modal, Platform, Pressable,
   ScrollView, Share, StyleSheet, View, useWindowDimensions,
 } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
 import { Feather } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -30,6 +31,7 @@ import { AnimatedReveal } from '@/components/AnimatedReveal';
 import VisitSchedulerModal from '@/components/VisitSchedulerModal';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { NavyGradientPressable } from '@/components/NavyGradientPressable';
+import { BrandMark } from '@/components/BrandMark';
 // ── Development milestone derivation ─────────────────────────────────────────
 
 const MILESTONES = [
@@ -72,9 +74,10 @@ const AMENITY_ICON: Record<string, string> = {
 // ── Project Inquiry Modal ─────────────────────────────────────────────────────
 
 function ProjectInquiryModal({
-  visible, onClose, projectName, developer, colors, insets,
+  visible, onClose, projectName, projectCity, projectPrice, projectApiId, developer, colors, insets,
 }: {
   visible: boolean; onClose: () => void; projectName: string;
+  projectCity: string; projectPrice: number; projectApiId?: number;
   developer: string; colors: ReturnType<typeof useColors>;
   insets: ReturnType<typeof useSafeAreaInsets>;
 }) {
@@ -93,11 +96,11 @@ function ProjectInquiryModal({
     setSending(true);
     try {
       await addInquiry({
-        propertyId:    0,
+        propertyId:    projectApiId ?? 0,
         propertyTitle: projectName,
         propertyType:  'Project',
-        propertyCity:  'Okara District',
-        propertyPrice: 0,
+        propertyCity:  projectCity,
+        propertyPrice: projectPrice,
         agentName:     developer,
         message:       `Name: ${name.trim()}\nPhone: ${phone.trim()}${budget.trim() ? `\nBudget: ${budget.trim()}` : ''}\n\n${message.trim() || 'I am interested in this project. Please contact me with more details.'}`,
       });
@@ -126,7 +129,7 @@ function ProjectInquiryModal({
               </NavyGradientSurface>
               <Text style={[iqm.successTitle, { color: colors.foreground }]}>Inquiry Sent!</Text>
               <Text style={[iqm.successDesc, { color: colors.mutedForeground }]}>
-                Your inquiry has been submitted. The developer will contact you within 24 hours. You can view it in Profile → My Inquiries.
+                Your inquiry has been submitted. Check Profile → My Inquiries for its status and any updates.
               </Text>
               <NavyGradientPressable onPress={() => { reset(); onClose(); }}
                 style={[iqm.successBtn, glassControlStyle(colors, 'success')]}>
@@ -273,27 +276,32 @@ export default function ProjectDetailScreen() {
   const name        = devProject?.name        ?? staticProject?.name ?? '—';
   const type        = devProject?.type        ?? staticProject?.category ?? 'Project';
   const developer   = devProject
-    ? (user?.role === 'developer' && user.id === devProject.developerId ? (user.companyName ?? user.name) : devProject.name)
-    : (staticProject?.developer ?? 'OG Landmark Developers');
+    ? (user?.role === 'developer' && user.id === devProject.developerId ? (user.companyName ?? user.name) : 'Project team')
+    : (staticProject?.developer ?? 'Project team');
   const developerId = devProject?.developerId ?? 'demo';
   const location    = devProject
     ? [devProject.city, devProject.district].filter(Boolean).join(', ')
     : (staticProject?.location ?? '');
+  const displayLocation = location || 'Location not provided';
   const priceText   = devProject
     ? (devProject.startingPrice > 0 ? `Starting from PKR ${formatPKR(devProject.startingPrice)}` : 'Price on request')
     : (staticProject?.priceRange ?? '—');
   const totalUnits  = devProject?.totalUnits    ?? staticProject?.units.length ?? 0;
   const availUnits  = devProject?.availableUnits ?? 0;
   const description = devProject?.fullDescription || devProject?.shortDescription || staticProject?.description || '';
-  const heroImage: any = devProject?.coverImageUri
-    ? { uri: devProject.coverImageUri }
-    : (staticProject?.image ?? require('@/assets/images/property-1.jpg'));
-  const photos: any[] = [
-    ...(devProject?.coverImageUri ? [{ uri: devProject.coverImageUri }] : [heroImage]),
-    ...(devProject?.photos ?? []).map((uri) => ({ uri })),
-  ];
+  const photos: any[] = devProject
+    ? [
+        ...(devProject.coverImageUri ? [devProject.coverImageUri] : []),
+        ...devProject.photos.filter((uri) => uri !== devProject.coverImageUri),
+      ].map((uri) => ({ uri }))
+    : (staticProject?.image ? [staticProject.image] : []);
+  const heroImage = photos[0] ?? null;
   const amenities  = devProject?.amenities ?? [];
-  const hasMap     = !!(devProject?.latitude && devProject?.longitude);
+  const hasMap = Number.isFinite(devProject?.latitude) && Number.isFinite(devProject?.longitude);
+  const directionsUrl = devProject?.googleMapsLink?.trim()
+    || (hasMap ? `https://www.google.com/maps/dir/?api=1&destination=${devProject?.latitude},${devProject?.longitude}` : null);
+  const officePhone = devProject?.projectOfficePhone?.trim() || '+923272569000';
+  const isProjectReviewed = devProject?.verificationStatus === 'Verified';
   const devStatus  = devProject?.developmentStatus ?? '';
   const isDemoProject = !devProject;
 
@@ -303,10 +311,22 @@ export default function ProjectDetailScreen() {
 
   const handleShare = async () => {
     await Share.share({
-      message: `${name} — ${location}\n${priceText}\n\nPremium Real Estate by OG Landmark`,
+      message: `${name} — ${displayLocation}\n${priceText}\n\nOG Landmark Projects`,
       title: name,
     });
   };
+
+  const openDirections = () => {
+    if (directionsUrl) void Linking.openURL(directionsUrl);
+  };
+
+  const quickActions = [
+    { icon: 'phone-call', label: 'Call Office', onPress: () => Linking.openURL(`tel:${officePhone}`) },
+    { icon: 'message-circle', label: 'WhatsApp', onPress: () => Linking.openURL('https://wa.me/923272569000') },
+    { icon: 'calendar', label: 'Visit', onPress: () => setVisitOpen(true), highlight: true },
+    ...(directionsUrl ? [{ icon: 'map-pin', label: 'Directions', onPress: openDirections }] : []),
+    { icon: 'share-2', label: 'Share', onPress: handleShare },
+  ];
 
   if (loading) {
     return (
@@ -331,24 +351,49 @@ export default function ProjectDetailScreen() {
 
       {/* ── HERO ────────────────────────────────────────────────────────── */}
       <View style={styles.hero}>
-        <Image source={heroImage} style={styles.heroImage} resizeMode="cover" />
+        {heroImage ? (
+          <Image source={heroImage} style={styles.heroImage} resizeMode="cover" />
+        ) : (
+          <LinearGradient
+            colors={[colors.marketplaceNavy, colors.marketplaceBlue, colors.marketplaceNavy]}
+            locations={[0, 0.56, 1]}
+            style={StyleSheet.absoluteFill}
+          >
+            <View style={styles.heroPlaceholder}>
+              <BrandMark inverse size="default" />
+              <Text style={styles.heroPlaceholderText}>Project imagery coming soon</Text>
+            </View>
+          </LinearGradient>
+        )}
         {/* gradient overlay */}
-        <View style={styles.heroGradient} />
+        <LinearGradient
+          colors={['rgba(0, 31, 63, 0.04)', 'rgba(0, 31, 63, 0.28)', colors.marketplaceHeroBottom]}
+          locations={[0, 0.45, 1]}
+          style={styles.heroGradient}
+          pointerEvents="none"
+        />
 
         {/* gallery tap — rendered BEFORE top controls so buttons stay on top */}
-        <Pressable style={[StyleSheet.absoluteFill, { zIndex: 1 }]} onPress={() => setGalleryOpen(true)} />
+        {photos.length > 0 ? (
+          <Pressable
+            style={[StyleSheet.absoluteFill, { zIndex: 1 }]}
+            onPress={() => { setGalleryIndex(0); setGalleryOpen(true); }}
+            accessibilityRole="button"
+            accessibilityLabel="Open project gallery"
+          />
+        ) : null}
 
         {/* top controls — zIndex above gallery tap */}
         <View style={[styles.heroTopRow, { top: topInset + 8, zIndex: 10 }]}>
           <NavyGradientPressable onPress={() => router.back()} style={[styles.heroRound, glassControlStyle(colors, 'utility')]} hitSlop={10}>
-            <Feather name="arrow-left" size={20} color="#FFFDF7" />
+            <Feather name="arrow-left" size={20} color={colors.marketplaceSurface} />
           </NavyGradientPressable>
           <View style={styles.heroTopRight}>
-            <NavyGradientPressable onPress={() => setSaved(!saved)} style={[styles.heroRound, glassControlStyle(colors, 'utility')]} hitSlop={10}>
-              <Feather name="heart" size={19} color={saved ? '#001F3F' : '#FFFDF7'} />
+            <NavyGradientPressable onPress={() => setSaved(!saved)} style={[styles.heroRound, glassControlStyle(colors, 'utility')]} hitSlop={10} accessibilityRole="button" accessibilityLabel={saved ? 'Remove project from saved' : 'Save project'}>
+              <Feather name="heart" size={19} color={saved ? colors.marketplaceGold : colors.marketplaceSurface} />
             </NavyGradientPressable>
             <NavyGradientPressable onPress={handleShare} style={[styles.heroRound, glassControlStyle(colors, 'utility')]} hitSlop={10}>
-              <Feather name="share-2" size={19} color="#FFFDF7" />
+              <Feather name="share-2" size={19} color={colors.marketplaceSurface} />
             </NavyGradientPressable>
           </View>
         </View>
@@ -357,20 +402,30 @@ export default function ProjectDetailScreen() {
         <View style={styles.heroBottom}>
           {isDemoProject && (
             <View style={styles.sampleBadge}>
-              <Text style={styles.sampleText}>SAMPLE DATA</Text>
+              <Text style={styles.sampleText}>SAMPLE PROJECT</Text>
             </View>
           )}
+          <View style={styles.heroBrandLine}>
+            <View style={[styles.heroBrandAccent, { backgroundColor: colors.marketplaceGold }]} />
+            <Text style={styles.heroBrandText}>OG LANDMARK PROJECTS</Text>
+            {isProjectReviewed ? (
+              <View style={[styles.reviewedChip, { backgroundColor: `${colors.marketplaceSurface}24` }]}>
+                <Feather name="check-circle" size={10} color={colors.marketplaceGold} />
+                <Text style={styles.reviewedText}>Project reviewed</Text>
+              </View>
+            ) : null}
+          </View>
           <View style={styles.typeBadge}>
             <Text style={styles.typeBadgeText}>{type}</Text>
           </View>
           <Text style={styles.heroName}>{name}</Text>
           <View style={styles.heroDevRow}>
-            <Feather name="check-circle" size={12} color={colors.splashWhite} />
-            <Text style={styles.heroDevText}>Verified Developer · {developer}</Text>
+            <Feather name="layers" size={12} color={colors.marketplaceGold} />
+            <Text style={styles.heroDevText}>{devProject?.developmentStatus || devProject?.status || 'Project details'}</Text>
           </View>
           <View style={styles.heroLocRow}>
             <Feather name="map-pin" size={12} color="rgba(255, 253, 247, 0.8)" />
-            <Text style={styles.heroLocText}>{location}</Text>
+            <Text style={styles.heroLocText}>{displayLocation}</Text>
           </View>
         </View>
 
@@ -397,17 +452,7 @@ export default function ProjectDetailScreen() {
 
       {/* ── QUICK ACTIONS ────────────────────────────────────────────────── */}
       <View style={[styles.quickActions, { backgroundColor: colors.secondary, borderBottomColor: colors.border }]}>
-        {[
-          { icon: 'phone-call', label: 'Call Office', onPress: () => Linking.openURL(`tel:${devProject?.projectOfficePhone ?? '+923272569000'}`) },
-          { icon: 'message-circle', label: 'WhatsApp', onPress: () => Linking.openURL('https://wa.me/923272569000') },
-          { icon: 'calendar', label: 'Visit', onPress: () => setVisitOpen(true), highlight: true },
-          { icon: 'map-pin', label: 'Directions', onPress: () => {
-            const lat = devProject?.latitude ?? 30.8136;
-            const lng = devProject?.longitude ?? 73.4519;
-            Linking.openURL(`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`);
-          }},
-          { icon: 'share-2', label: 'Share', onPress: handleShare },
-        ].map((a: any) => (
+        {quickActions.map((a: any) => (
           <NavyGradientPressable key={a.label} onPress={a.onPress} style={[styles.quickAction, glassControlStyle(colors, a.highlight ? 'gold' : 'secondary')]}>
             <NavyGradientSurface style={[styles.quickIcon, {
               backgroundColor: a.highlight ? colors.goldGlass : colors.card,
@@ -470,7 +515,7 @@ export default function ProjectDetailScreen() {
       {/* ── DEVELOPED BY ─────────────────────────────────────────────────── */}
       <AnimatedReveal delay={40}>
         <View style={[styles.devCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <Text style={[styles.sectionEyebrow, { color: colors.primary }]}>DEVELOPED BY</Text>
+          <Text style={[styles.sectionEyebrow, { color: colors.primary }]}>PROJECT TEAM</Text>
           <View style={styles.devCardRow}>
             <NavyGradientSurface style={[styles.devAvatar, { backgroundColor: colors.action }]}>
               <Text style={styles.devAvatarText}>
@@ -480,19 +525,17 @@ export default function ProjectDetailScreen() {
             <View style={{ flex: 1 }}>
               <View style={styles.devNameRow}>
                 <Text style={[styles.devName, { color: colors.foreground }]}>{developer}</Text>
-                <NavyGradientSurface style={[styles.verifiedBadge, { backgroundColor: colors.tealSoft }]}>
-                  <Feather name="check-circle" size={10} color={colors.teal} />
-                  <Text style={styles.verifiedText}>Verified</Text>
-                </NavyGradientSurface>
               </View>
               {devProject?.type && <Text style={[styles.devType, { color: colors.mutedForeground }]}>{devProject.type}</Text>}
             </View>
           </View>
-          <Pressable onPress={() => router.push(`/dev-profile/${developerId}`)}
-             style={({ pressed }) => [styles.viewDevBtn, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.8 : 1 }]}>
-            <Text style={[styles.viewDevText, { color: colors.action }]}>View Developer Profile</Text>
-            <Feather name="arrow-right" size={13} color={colors.action} />
-          </Pressable>
+          {devProject ? (
+            <Pressable onPress={() => router.push(`/dev-profile/${developerId}`)}
+              style={({ pressed }) => [styles.viewDevBtn, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.8 : 1 }]}>
+              <Text style={[styles.viewDevText, { color: colors.action }]}>View Developer Profile</Text>
+              <Feather name="arrow-right" size={13} color={colors.action} />
+            </Pressable>
+          ) : null}
         </View>
       </AnimatedReveal>
 
@@ -705,20 +748,28 @@ export default function ProjectDetailScreen() {
               Near: {devProject.nearbyLandmark}
             </Text>
           ) : null}
-          <PinnedMapCard
-            latitude={devProject?.latitude}
-            longitude={devProject?.longitude}
-            address={devProject?.address || location}
-            colors={colors}
-          />
-          <Pressable onPress={() => {
-            const lat = devProject?.latitude ?? 30.8136;
-            const lng = devProject?.longitude ?? 73.4519;
-            Linking.openURL(`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`);
-           }} style={({ pressed }) => [styles.directionsBtn, { ...glassControlStyle(colors, 'selected'), opacity: pressed ? 0.8 : 1 }]}>
-            <Feather name="navigation" size={14} color={colors.action} />
-            <Text style={[styles.directionsBtnText, { color: colors.action }]}>Get Directions</Text>
-          </Pressable>
+          {hasMap ? (
+            <PinnedMapCard
+              latitude={devProject?.latitude}
+              longitude={devProject?.longitude}
+              address={devProject?.address || displayLocation}
+              colors={colors}
+            />
+          ) : (
+            <View style={[styles.mapUnavailable, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
+              <Feather name="map" size={16} color={colors.marketplaceBlue} />
+              <Text style={[styles.mapUnavailableText, { color: colors.mutedForeground }]}>
+                A precise map pin has not been added for this project.
+              </Text>
+            </View>
+          )}
+          {directionsUrl ? (
+            <Pressable onPress={openDirections}
+              style={({ pressed }) => [styles.directionsBtn, { ...glassControlStyle(colors, 'selected'), opacity: pressed ? 0.8 : 1 }]}>
+              <Feather name="navigation" size={14} color={colors.action} />
+              <Text style={[styles.directionsBtnText, { color: colors.action }]}>Get Directions</Text>
+            </Pressable>
+          ) : null}
         </View>
       </AnimatedReveal>
 
@@ -729,6 +780,9 @@ export default function ProjectDetailScreen() {
       visible={inquiryOpen}
       onClose={() => setInquiryOpen(false)}
       projectName={name}
+      projectCity={displayLocation}
+      projectPrice={devProject?.startingPrice ?? 0}
+      projectApiId={devProject?.apiId}
       developer={developer}
       colors={colors}
       insets={insets}
@@ -743,16 +797,16 @@ export default function ProjectDetailScreen() {
       projectTitle={name}
       contactPerson={developer}
       contactPhone={devProject?.projectOfficePhone ?? '03272569000'}
-      location={location}
+      location={displayLocation}
       buyerId={user?.id}
     />
 
     {/* ── GALLERY MODAL ────────────────────────────────────────────────── */}
     {/* ── INLINE GALLERY MODAL ─────────────────────────────────────── */}
     <Modal visible={galleryOpen} transparent animationType="none" onRequestClose={() => setGalleryOpen(false)} statusBarTranslucent>
-      <NavyGradientSurface style={{ flex: 1, backgroundColor: '#001F3FEE', justifyContent: 'center', alignItems: 'center' }}>
+      <NavyGradientSurface style={{ flex: 1, backgroundColor: `${colors.marketplaceNavy}EE`, justifyContent: 'center', alignItems: 'center' }}>
         <NavyGradientPressable style={[{ position: 'absolute', top: (Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top) + 12, right: insets.right + 12, zIndex: 10, width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' }, glassControlStyle(colors, 'utility')]} onPress={() => setGalleryOpen(false)}>
-          <Feather name="x" size={20} color="#FFFDF7" />
+          <Feather name="x" size={20} color={colors.marketplaceSurface} />
         </NavyGradientPressable>
         <Image
           source={photos[galleryIndex] ?? photos[0]}
@@ -767,7 +821,7 @@ export default function ProjectDetailScreen() {
             <NavyGradientPressable onPress={() => setGalleryIndex(Math.max(0, galleryIndex - 1))} style={[{ padding: 10 }, glassControlStyle(colors, 'utility')]}>
               <Feather name="chevron-left" size={24} color="#FFFDF7" />
             </NavyGradientPressable>
-            <Text style={{ color: '#FFFDF7', fontFamily: 'Inter_400Regular', fontSize: 13, paddingTop: 12 }}>{galleryIndex + 1} / {photos.length}</Text>
+            <Text style={{ color: colors.marketplaceSurface, fontFamily: 'Inter_400Regular', fontSize: 13, paddingTop: 12 }}>{galleryIndex + 1} / {photos.length}</Text>
             <NavyGradientPressable onPress={() => setGalleryIndex(Math.min(photos.length - 1, galleryIndex + 1))} style={[{ padding: 10 }, glassControlStyle(colors, 'utility')]}>
               <Feather name="chevron-right" size={24} color="#FFFDF7" />
             </NavyGradientPressable>
@@ -794,13 +848,20 @@ const styles = StyleSheet.create({
   // Hero
   hero:            { height: 370, position: 'relative', overflow: 'hidden' },
   heroImage:       { width: '100%', height: '100%' },
-  heroGradient:    { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0, 31, 63, 0.55)' },
+  heroGradient:    { ...StyleSheet.absoluteFill },
+  heroPlaceholder:{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14 },
+  heroPlaceholderText: { fontFamily: 'Inter_500Medium', fontSize: 12, color: brandColors.light.splashWhite },
   heroTopRow:      { position: 'absolute', left: 18, right: 18, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   heroTopRight:    { flexDirection: 'row', gap: 10 },
   heroRound:       { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(0, 31, 63, 0.68)', alignItems: 'center', justifyContent: 'center' },
   heroBottom:      { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 18, paddingBottom: 20 },
   sampleBadge:     { alignSelf: 'flex-start', backgroundColor: '#FFFDF7', borderRadius: 5, paddingHorizontal: 8, paddingVertical: 3, marginBottom: 8 },
   sampleText:      { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, color: '#001F3F' },
+  heroBrandLine:   { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 8 },
+  heroBrandAccent: { width: 16, height: 2, borderRadius: 1 },
+  heroBrandText:   { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1.3, color: brandColors.light.splashWhite },
+  reviewedChip:    { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 7, paddingHorizontal: 7, paddingVertical: 4, marginLeft: 4 },
+  reviewedText:    { fontFamily: 'Inter_600SemiBold', fontSize: 8, color: brandColors.light.splashWhite },
   typeBadge:       { alignSelf: 'flex-start', backgroundColor: '#FFFDF7', borderRadius: 6, paddingHorizontal: 10, paddingVertical: 4, marginBottom: 8 },
   typeBadgeText:   { fontFamily: 'Inter_700Bold', fontSize: 10, color: '#001F3F', letterSpacing: 0.5 },
   heroName:        { fontFamily: 'Inter_700Bold', fontSize: 26, color: '#FFFDF7', letterSpacing: -0.5, marginBottom: 6 },
@@ -844,8 +905,6 @@ const styles = StyleSheet.create({
   devNameRow:      { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
   devName:         { fontFamily: 'Inter_700Bold', fontSize: 14 },
   devType:         { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 2 },
-  verifiedBadge:   { flexDirection: 'row', alignItems: 'center', gap: 4, borderRadius: 6, paddingHorizontal: 7, paddingVertical: 4 },
-  verifiedText:    { fontFamily: 'Inter_700Bold', fontSize: 9, color: brandColors.light.teal },
   viewDevBtn:      { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderWidth: 1, borderRadius: 12, paddingVertical: 9 },
   viewDevText:     { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
   // Gallery
@@ -897,6 +956,8 @@ const styles = StyleSheet.create({
   locationInfo:    { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 8 },
   locationText:    { fontFamily: 'Inter_400Regular', fontSize: 13, flex: 1 },
   nearbyText:      { fontFamily: 'Inter_400Regular', fontSize: 12, marginBottom: 12 },
+  mapUnavailable:  { minHeight: 64, borderWidth: 1, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 10 },
+  mapUnavailableText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 17 },
   directionsBtn:   { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderWidth: 1, borderRadius: 12, paddingVertical: 10, marginTop: 12 },
   directionsBtnText:{ fontFamily: 'Inter_600SemiBold', fontSize: 13 },
 });

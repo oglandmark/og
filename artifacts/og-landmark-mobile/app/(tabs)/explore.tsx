@@ -2269,21 +2269,24 @@ function ProjectsList({ staticProjects, devProjects, loading, loadError, onRetry
     <>
       {staticProjects.map((proj) => (
         <AnimatedReveal key={`static-${proj.id}`} distance={14}>
-          <Pressable onPress={() => router.push(`/project/${proj.id}` as any)} style={[pj.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <Pressable onPress={() => router.push(`/project/${proj.id}` as any)} accessibilityRole="button" accessibilityLabel={`View ${proj.name}`} style={[pj.card, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }]}>
             <Image source={proj.image} style={pj.image} resizeMode="cover" />
             <View style={pj.body}>
-              <View style={[pj.badge, { backgroundColor: colors.accent, borderColor: colors.border }]}>
-                <Text style={[pj.badgeText, { color: colors.accentForeground }]}>{proj.category}</Text>
+              <View style={pj.topline}>
+                <View style={[pj.badge, { backgroundColor: colors.marketplaceLightBlue }]}>
+                  <Text style={[pj.badgeText, { color: colors.marketplaceBlue }]}>{proj.category}</Text>
+                </View>
+                <Text style={[pj.sampleLabel, { color: colors.marketplaceGoldForeground }]}>SAMPLE</Text>
               </View>
-              <Text style={[pj.name, { color: colors.foreground }]} numberOfLines={2}>{proj.name}</Text>
-              <Text style={[pj.dev, { color: colors.primary }]} numberOfLines={1}>{proj.developer}</Text>
+              <Text style={[pj.name, { color: colors.marketplaceNavy }]} numberOfLines={2}>{proj.name}</Text>
+              <Text style={[pj.dev, { color: colors.marketplaceMuted }]} numberOfLines={1}>{proj.developer}</Text>
               <View style={pj.meta}>
-                <Feather name="map-pin" size={11} color={colors.mutedForeground} />
-                <Text style={[pj.metaText, { color: colors.mutedForeground }]} numberOfLines={1}>{proj.location}</Text>
+                <Feather name="map-pin" size={11} color={colors.marketplaceBlue} />
+                <Text style={[pj.metaText, { color: colors.marketplaceMuted }]} numberOfLines={1}>{proj.location}</Text>
               </View>
-              <Text style={[pj.price, { color: colors.foreground }]}>{proj.priceRange}</Text>
+              <Text style={[pj.price, { color: colors.marketplaceNavy }]}>{proj.priceRange}</Text>
             </View>
-            <Feather name="chevron-right" size={16} color={colors.action} style={{ alignSelf: 'center' }} />
+            <Feather name="arrow-up-right" size={16} color={colors.marketplaceBlue} style={pj.arrow} />
           </Pressable>
         </AnimatedReveal>
       ))}
@@ -2303,31 +2306,40 @@ function ProjectsList({ staticProjects, devProjects, loading, loadError, onRetry
       )}
       {devProjects.map((dp) => (
         <AnimatedReveal key={`developer-${dp.id}`} distance={14}>
-          <Pressable onPress={() => router.push(`/project/${dp.id}` as any)} style={[pj.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
+          <Pressable onPress={() => router.push(`/project/${dp.id}` as any)} accessibilityRole="button" accessibilityLabel={`View ${dp.name}`} style={[pj.card, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }]}>
             {dp.coverImageUri ? (
               <Image source={{ uri: dp.coverImageUri }} style={pj.image} resizeMode="cover" />
             ) : (
-              <View style={[pj.imagePlaceholder, { backgroundColor: colors.secondary }]}>
-                <Feather name="layers" size={20} color={colors.mutedForeground} />
+              <View style={[pj.imagePlaceholder, { backgroundColor: colors.marketplaceNavy }]}>
+                <Feather name="layers" size={22} color={colors.marketplaceGold} />
               </View>
             )}
             <View style={pj.body}>
-              <View style={[pj.badge, { backgroundColor: colors.accent, borderColor: colors.border }]}>
-                <Text style={[pj.badgeText, { color: colors.accentForeground }]}>{dp.type || 'Development'}</Text>
+              <View style={pj.topline}>
+                <View style={[pj.badge, { backgroundColor: colors.marketplaceLightBlue }]}>
+                  <Text style={[pj.badgeText, { color: colors.marketplaceBlue }]}>{dp.type || 'Development'}</Text>
+                </View>
+                <Text style={[pj.statusText, { color: colors.marketplaceMuted }]} numberOfLines={1}>
+                  {dp.developmentStatus || dp.status}
+                </Text>
               </View>
-              <Text style={[pj.name, { color: colors.foreground }]} numberOfLines={2}>{dp.name}</Text>
-              <Text style={[pj.dev, { color: colors.primary }]} numberOfLines={1}>
-                {dp.tagline || dp.shortDescription || 'OG Landmark Project'}
-              </Text>
+              <Text style={[pj.name, { color: colors.marketplaceNavy }]} numberOfLines={2}>{dp.name}</Text>
+              {(dp.tagline || dp.shortDescription) ? (
+                <Text style={[pj.dev, { color: colors.marketplaceMuted }]} numberOfLines={1}>
+                  {dp.tagline || dp.shortDescription}
+                </Text>
+              ) : null}
               <View style={pj.meta}>
-                <Feather name="map-pin" size={11} color={colors.mutedForeground} />
-                <Text style={[pj.metaText, { color: colors.mutedForeground }]} numberOfLines={1}>{dp.city || 'Okara'}</Text>
+                <Feather name="map-pin" size={11} color={colors.marketplaceBlue} />
+                <Text style={[pj.metaText, { color: colors.marketplaceMuted }]} numberOfLines={1}>
+                  {[dp.area, dp.city || dp.district].filter(Boolean).join(', ') || 'Location not provided'}
+                </Text>
               </View>
-              <Text style={[pj.price, { color: colors.foreground }]}>
-                {dp.startingPrice > 0 ? `From PKR ${(dp.startingPrice / 100000).toFixed(0)} Lac` : 'Contact for price'}
+              <Text style={[pj.price, { color: colors.marketplaceNavy }]}>
+                {dp.startingPrice > 0 ? `From PKR ${formatPKR(dp.startingPrice)}` : 'Contact for price'}
               </Text>
             </View>
-            <Feather name="chevron-right" size={16} color={colors.action} style={{ alignSelf: 'center' }} />
+            <Feather name="arrow-up-right" size={16} color={colors.marketplaceBlue} style={pj.arrow} />
           </Pressable>
         </AnimatedReveal>
       ))}
@@ -2667,17 +2679,21 @@ const map = StyleSheet.create({
 });
 
 const pj = StyleSheet.create({
-  card:            { flexDirection: 'row', borderRadius: 16, marginBottom: 14, overflow: 'hidden' },
-  image:           { width: 100, height: 90 },
-  imagePlaceholder:{ width: 100, height: 90, alignItems: 'center', justifyContent: 'center' },
-  body:            { flex: 1, padding: 12, gap: 3 },
-  badge:           { alignSelf: 'flex-start', borderRadius: 6, borderWidth: 1, paddingHorizontal: 6, paddingVertical: 2, marginBottom: 2 },
-  badgeText:       { fontFamily: 'Inter_600SemiBold', fontSize: 9, letterSpacing: 0.4 },
-  name:            { fontFamily: 'Inter_700Bold', fontSize: 13, lineHeight: 17 },
-  dev:             { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
-  meta:            { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 },
+  card:            { flexDirection: 'row', alignItems: 'stretch', borderRadius: 20, borderWidth: 1, marginBottom: 16, overflow: 'hidden', shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: 5 }, elevation: 2 },
+  image:           { width: 112, minHeight: 142 },
+  imagePlaceholder:{ width: 112, minHeight: 142, alignItems: 'center', justifyContent: 'center' },
+  body:            { flex: 1, minWidth: 0, padding: 13, gap: 4 },
+  topline:         { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 6 },
+  badge:           { alignSelf: 'flex-start', borderRadius: 7, paddingHorizontal: 8, paddingVertical: 4, maxWidth: '72%' },
+  badgeText:       { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.35 },
+  sampleLabel:     { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 0.8 },
+  statusText:      { flexShrink: 1, fontFamily: 'Inter_600SemiBold', fontSize: 9, textAlign: 'right' },
+  name:            { fontFamily: 'Inter_700Bold', fontSize: 15, lineHeight: 19, marginTop: 2 },
+  dev:             { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14 },
+  meta:            { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 2 },
   metaText:        { fontFamily: 'Inter_400Regular', fontSize: 10, flex: 1 },
-  price:           { fontFamily: 'Inter_700Bold', fontSize: 11, marginTop: 4 },
+  price:           { fontFamily: 'Inter_700Bold', fontSize: 12, marginTop: 'auto' },
+  arrow:           { alignSelf: 'flex-start', marginTop: 12, marginRight: 11 },
 });
 
 const rv = StyleSheet.create({

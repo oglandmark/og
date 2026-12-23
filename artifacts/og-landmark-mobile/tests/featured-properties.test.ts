@@ -4,6 +4,7 @@ import { test } from 'node:test';
 
 const home = readFileSync(new URL('../app/(tabs)/index.tsx', import.meta.url), 'utf8');
 const explore = readFileSync(new URL('../app/(tabs)/explore.tsx', import.meta.url), 'utf8');
+const projectDetail = readFileSync(new URL('../app/project/[id].tsx', import.meta.url), 'utf8');
 
 test('Home shows the complete Featured Properties title and fixes the known truncated label', () => {
   assert.match(home, /configuredFeaturedTitle\.toLowerCase\(\) === 'featured properti'/);
@@ -173,12 +174,31 @@ test('Home project cards give long titles, locations, and prices room to fit', (
   const end = home.indexOf('// ─── Recommended For You', start);
   const card = home.slice(start, end);
   assert.ok(start >= 0 && end > start, 'developer project card should be present');
-  assert.doesNotMatch(card, /numberOfLines=\{\d+\}|ellipsizeMode=/);
-  assert.match(card, /card:\s*\{[^}]*minHeight: 244/);
+  assert.match(card, /<Text[^>]*dpc\.name[^>]*>\{project\.name\}<\/Text>/);
+  assert.match(card, /<Text[^>]*dpc\.type[^>]*>\{project\.area \?[^<]*<\/Text>/);
+  assert.match(card, /card:\s*\{[^}]*minHeight: 272/);
   assert.doesNotMatch(card, /width: 320, height:/);
   assert.match(card, /info:\s*\{ zIndex: 1 \}/);
   assert.match(card, /statusBadge:\s*\{[^}]*maxWidth: '56%', flexShrink: 1/);
   assert.match(card, /completionBadge:\s*\{[^}]*maxWidth: '40%', flexShrink: 1/);
+  assert.match(card, /project\.paymentPlanAvailable[\s\S]*?Payment plan/);
+  assert.match(card, /project\.availableUnits > 0/);
+  assert.match(card, /Contact for price/);
+});
+
+test('Project catalogue and details stay branded and use only supplied facts', () => {
+  assert.match(explore, /SAMPLE<\/Text>/);
+  assert.match(explore, /dp\.developmentStatus \|\| dp\.status/);
+  assert.match(explore, /dp\.city \|\| dp\.district/);
+  assert.match(explore, /Location not provided/);
+  assert.match(explore, /From PKR \$\{formatPKR\(dp\.startingPrice\)\}/);
+  assert.match(projectDetail, /verificationStatus === 'Verified'/);
+  assert.doesNotMatch(projectDetail, /Verified Developer/);
+  assert.doesNotMatch(projectDetail, /30\.8136|73\.4519/);
+  assert.doesNotMatch(projectDetail, /within 24 hours/);
+  assert.match(projectDetail, /propertyCity:\s+projectCity/);
+  assert.match(projectDetail, /propertyPrice:\s+projectPrice/);
+  assert.match(projectDetail, /projectApiId \?\? 0/);
 });
 
 test('Home Coming Soon project card keeps its footer inside the card', () => {

@@ -17,6 +17,7 @@ const multer = require('multer');
 const patchDashboardAuth = require('./scripts/patch-dashboard-auth');
 const patchPublicContacts = require('./scripts/patch-public-contacts');
 const patchPromiseSection = require('./scripts/patch-promise-section');
+const { sendExpoPush } = require('./lib/expo-push');
 const {
   canAccessAgentVisit,
   normalizeAgentVisitCreate,
@@ -2614,20 +2615,6 @@ app.patch('/api/users/:id/push-token', requireAuth, async (req, res) => {
     res.status(500).json({ error: 'Server error' });
   }
 });
-
-// ─── Expo Push Notification Helper ───────────────────────────────────────────
-async function sendExpoPush(token, title, body, data = {}) {
-  if (!token || !token.startsWith('ExponentPushToken')) return;
-  try {
-    await fetch('https://exp.host/--/api/v2/push/send', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ to: token, title, body, data, channelId: data.category || 'system', sound: 'default' }),
-    });
-  } catch (err) {
-    console.warn('⚠️  Push notification failed:', err.message);
-  }
-}
 
 // Send appointment-confirmed push to buyer (shared between PATCH and PUT handlers)
 async function notifyAppointmentConfirmed(apptItem, users) {

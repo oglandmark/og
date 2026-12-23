@@ -77,7 +77,6 @@ import {
   selectHomeBannerRecords,
   type HomeBannerCategory,
 } from '@/lib/homeBannerSlides';
-import { selectHomeBannerListingPhotos } from '@/lib/homeBannerListingPhotos';
 
 const HOME_REFRESH_INTERVAL_MS = 60_000;
 
@@ -1459,6 +1458,9 @@ export default function HomeScreen() {
           return {
             id: banner.id,
             category,
+            ...(banner.type === 'image' && banner.imageUrl
+              ? { image: { uri: resolveMediaUrl(banner.imageUrl) ?? banner.imageUrl } }
+              : {}),
             ...(banner.type === 'video' && banner.videoUrl ? { videoUrl: resolveMediaUrl(banner.videoUrl) ?? banner.videoUrl } : {}),
             eyebrow: banner.eyebrow,
             title: banner.title,
@@ -1711,19 +1713,6 @@ export default function HomeScreen() {
   // Keep the Home viewport light; the complete catalogue remains available in Explore.
   const featuredProps = useMemo(() => modeProps.filter((p) => p.featured).slice(0, 8), [modeProps]);
   const latestProps = useMemo(() => selectLatestProperties(modeProps), [modeProps]);
-  const bannerListingPhotos = useMemo(
-    () => selectHomeBannerListingPhotos(featuredProps, latestProps),
-    [featuredProps, latestProps],
-  );
-  const bannerSlidesWithListingPhotos = useMemo(
-    () => bannerSlides.map((slide, index) => ({
-      ...slide,
-      image: bannerListingPhotos.length
-        ? bannerListingPhotos[index % bannerListingPhotos.length]
-        : undefined,
-    })),
-    [bannerListingPhotos, bannerSlides],
-  );
   const recommendedProps = useMemo(
     () => selectRecommendedProperties(modeProps, transaction),
     [modeProps, transaction],
@@ -1875,7 +1864,7 @@ export default function HomeScreen() {
           </Pressable>
 
           <View style={s.homeHeroWrap} testID="home-hero-banner">
-            {bannerSlidesWithListingPhotos.length ? <HomeCategoryBannerCarousel slides={bannerSlidesWithListingPhotos} isVisible={tabFocused} /> : (
+            {bannerSlides.length ? <HomeCategoryBannerCarousel slides={bannerSlides} isVisible={tabFocused} /> : (
               bannerLoading ? (
                 <View style={[s.homeBannerLoading, { backgroundColor: colors.card, borderColor: colors.border }]} testID="home-banner-loading">
                   <View style={[s.homeBannerSkeleton, { backgroundColor: colors.muted }]} />

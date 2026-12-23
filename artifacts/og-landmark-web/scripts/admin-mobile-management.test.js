@@ -94,6 +94,9 @@ test('Admin user delete action has a clear, accessible button treatment', () => 
 
 test('admin banner editor can replace uploaded images and videos and confirm deletion', () => {
   const source = fs.readFileSync(path.join(root, 'public/admin/admin-mobile-management.js'), 'utf8');
+  assert.match(source, /Upload and manage the images or videos shown in Mobile Home/);
+  assert.match(source, /Property listing photos are never added to banners automatically/);
+  assert.match(source, /Upload or replace banner media here/);
   assert.match(source, /Current \$\{item\.type === 'video' \? 'video' : 'image'\}/);
   assert.match(source, /Replace media file \(optional\)/);
   assert.match(source, /video\/mp4,video\/quicktime,\.mp4,\.mov/);

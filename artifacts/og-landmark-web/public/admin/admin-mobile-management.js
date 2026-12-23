@@ -536,7 +536,7 @@
     banners: {
       title: 'Mobile homepage banners', list: '/mobile/banners/all', createPath: '/mobile/banners',
       addLabel: 'Add banner',
-      note: 'Manage the five built-in Mobile Home banners here. Edits and removals save as local preview copies only; they never change the live app.',
+      note: 'Upload and manage the images or videos shown in Mobile Home. Property listing photos are never added to banners automatically. Local preview edits do not update the live app.',
       deletePath: (item) => `/mobile/banners/${encodeURIComponent(item.id)}`,
       fields: [
         ['type', 'Media type', 'select', ['image', 'video']], ['title', 'Title'], ['subtitle', 'Subtitle'], ['category', 'Category', 'select', ['homes', 'commercial', 'agriculture', 'plots', 'projects']],
@@ -707,7 +707,7 @@
       </div></td></tr>`).join('');
       const addButton = config.createPath ? `<button class="og-mm-action primary" data-action="add-record" data-section="${key}">${esc(config.addLabel || 'Add new')}</button>` : '';
       const sectionNote = key === 'banners' && !window.__OG_ADMIN_LARAVEL_LOCAL__
-        ? 'Manage Mobile Home banners through the shared Admin API.'
+        ? 'Upload or replace banner media here. Only media selected by an Admin appears in Mobile Home; property listing photos are never added automatically.'
         : config.note || `${config.title} — live records loaded from the shared Admin API used by the website and mobile app.`;
       content.innerHTML = `<div class="og-mm-note">${esc(sectionNote)}</div>
         <div style="display:flex;justify-content:flex-end;margin-bottom:12px">${addButton}</div><div id="og-mm-record-form"></div>

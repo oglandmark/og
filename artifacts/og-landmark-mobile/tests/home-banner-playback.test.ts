@@ -36,12 +36,13 @@ const homeScreen = readFileSync(
   'utf8',
 );
 
-test('Home keeps Admin banner content and replaces banner images with property-card photos', () => {
+test('Home displays Admin-selected banner media and never uses property photos', () => {
   assert.match(homeScreen, /getBanners\(\)/);
   assert.match(homeScreen, /selectHomeBannerRecords\(records\)/);
-  assert.match(homeScreen, /selectHomeBannerListingPhotos\(featuredProps,\s*latestProps\)/);
-  assert.match(homeScreen, /<HomeCategoryBannerCarousel slides=\{bannerSlidesWithListingPhotos\}/);
-  assert.doesNotMatch(homeScreen, /HOME_CATEGORY_ASSETS|banner\.imageUrl/);
+  assert.match(homeScreen, /banner\.type === 'image' && banner\.imageUrl/);
+  assert.match(homeScreen, /image: \{ uri: resolveMediaUrl\(banner\.imageUrl\) \?\? banner\.imageUrl \}/);
+  assert.match(homeScreen, /<HomeCategoryBannerCarousel slides=\{bannerSlides\}/);
+  assert.doesNotMatch(homeScreen, /selectHomeBannerListingPhotos|bannerListingPhotos|HOME_CATEGORY_ASSETS/);
   assert.match(bannerCarousel, /image\?: ImageSourcePropType/);
   assert.match(bannerCarousel, /slide\.image \?/);
 });

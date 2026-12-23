@@ -58,7 +58,7 @@ test('Home top discovery matches the reference header, search, banner, and five 
   assert.match(home, /testID="home-nearby-action"/);
   assert.match(home, /onPress=\{\(\) => \{ void handleShowNearby\(\); \}\}/);
   assert.match(home, /const handleShowNearby = useCallback/);
-  assert.match(home, /<HomeCategoryBannerCarousel slides=\{bannerSlidesWithListingPhotos\} isVisible=\{tabFocused\} \/>/);
+  assert.match(home, /<HomeCategoryBannerCarousel slides=\{bannerSlides\} isVisible=\{tabFocused\} \/>/);
   assert.match(home, /testID="home-hero-banner"/);
   assert.match(home, /testID="home-property-category-shortcuts"/);
   const categories = home.slice(
@@ -100,8 +100,9 @@ test('Home discovery uses the reference palette and raised controls without plac
   const topStyles = home.slice(start, end);
   assert.match(topStyles, /shadowOpacity|shadowRadius|elevation:/);
   assert.match(home, /banner\.type === 'video'[\s\S]*?videoUrl/);
-  assert.match(home, /selectHomeBannerListingPhotos\(featuredProps,\s*latestProps\)/);
-  assert.match(home, /bannerSlidesWithListingPhotos/);
+  assert.match(home, /banner\.type === 'image' && banner\.imageUrl/);
+  assert.match(home, /banner\.type === 'video'[\s\S]*?videoUrl/);
+  assert.doesNotMatch(home, /selectHomeBannerListingPhotos|bannerSlidesWithListingPhotos/);
   assert.doesNotMatch(home, /HOME_CATEGORY_ASSETS|shouldUseBundledHomeBanner/);
 });
 

@@ -1001,9 +1001,17 @@ function PropertyDetailScreen() {
 
         <View style={styles.sectionHeading}><View style={[styles.goldMarker, { backgroundColor: colors.marketplaceGold }]} /><Text style={[styles.sectionTitle, { color: colors.marketplaceNavy }]}>About this property</Text></View>
         {(displayDescription || property.ownershipStatus || property.isNegotiable || (property.documents?.length ?? 0) > 0) && (
-          <View style={[styles.aboutCard, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
+          <View style={[styles.aboutCard, { backgroundColor: colors.marketplaceSurface }]}>
             {displayDescription ? (
-              <Text style={[styles.description, { color: colors.mutedForeground }]}>{displayDescription}</Text>
+              <View style={styles.aboutDescription}>
+                <View style={styles.aboutDescriptionHeader}>
+                  <View style={[styles.aboutDescriptionIcon, { backgroundColor: colors.marketplaceLightBlue }]}>
+                    <Feather name="file-text" size={14} color={colors.marketplaceNavy} />
+                  </View>
+                  <Text style={[styles.aboutDescriptionEyebrow, { color: colors.marketplaceNavy }]}>PROPERTY DESCRIPTION</Text>
+                </View>
+                <Text style={[styles.aboutDescriptionText, { color: colors.mutedForeground }]}>{displayDescription}</Text>
+              </View>
             ) : null}
             <View style={styles.aboutBadges}>
               {property.ownershipStatus ? (
@@ -1420,7 +1428,11 @@ const styles = StyleSheet.create({
   sectionHeadingRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: 4 },
   sectionTitleInRow: { marginBottom: 0 },
   verifiedLabel: { overflow: 'hidden', fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1, marginBottom: 0, borderRadius: 9, paddingHorizontal: 10, paddingVertical: 6 },
-  description: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 21 },
+  aboutDescription: { width: '100%', minWidth: 0, gap: 11 },
+  aboutDescriptionHeader: { flexDirection: 'row', alignItems: 'center', gap: 9 },
+  aboutDescriptionIcon: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  aboutDescriptionEyebrow: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.05 },
+  aboutDescriptionText: { width: '100%', minWidth: 0, flexShrink: 1, fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 23 },
   amenityPanel: { borderRadius: 21, borderWidth: 1, padding: 15 },
   amenityGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   amenity: { width: '48%', minHeight: 42, borderRadius: 13, borderWidth: 1, paddingHorizontal: 10, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', gap: 7 },
@@ -1473,10 +1485,10 @@ const styles = StyleSheet.create({
   docVerifiedHeading: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 16 },
   docVerifiedIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   docVerifiedHeadingText: { fontFamily: 'Inter_700Bold', fontSize: 16 },
-  aboutCard: { borderWidth: 1, borderRadius: 18, padding: 15, gap: 12 },
+  aboutCard: { width: '100%', borderRadius: 20, padding: 16, gap: 14, shadowColor: '#001F3F', shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
   aboutBadges: { flexDirection: 'column', alignItems: 'flex-start', gap: 8 },
-  aboutPill: { minHeight: 30, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 5 },
-  aboutPillText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
+  aboutPill: { maxWidth: '100%', minHeight: 30, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 5 },
+  aboutPillText: { flexShrink: 1, fontFamily: 'Inter_600SemiBold', fontSize: 10, lineHeight: 15 },
   documentsSection: { borderTopWidth: 1, paddingTop: 12, gap: 9 },
   documentsHeading: { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1.2 },
   documentsGrid: { flexDirection: 'column', alignItems: 'flex-start', gap: 8 },

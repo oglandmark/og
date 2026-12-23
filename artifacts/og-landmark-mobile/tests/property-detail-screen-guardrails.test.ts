@@ -95,3 +95,12 @@ test('trust and location UI stay data-dependent and avoid fabricated claims', ()
   assert.doesNotMatch(screen, /INVESTMENT SCORE|OG Landmark investment rating/i);
   assert.doesNotMatch(screen, /[\u{1F300}-\u{1FAFF}]/u, 'the property screen must not use emoji glyphs');
 });
+
+test('About this property uses a full-width, wrapping description card', () => {
+  assert.match(screen, /About this property/);
+  assert.match(screen, /PROPERTY DESCRIPTION/);
+  assert.match(screen, /styles\.aboutDescriptionText/);
+  assert.match(screen, /aboutDescriptionText:\s*\{[^}]*width: '100%'[^}]*flexShrink: 1/);
+  assert.match(screen, /aboutCard:\s*\{[^}]*width: '100%'/);
+  assert.doesNotMatch(screen, /<Text[^>]*styles\.aboutDescriptionText[^>]*numberOfLines=/);
+});

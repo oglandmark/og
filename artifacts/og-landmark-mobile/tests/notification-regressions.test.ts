@@ -88,10 +88,13 @@ test('home notification bell and notification center remain accessible to guests
 test('foreground pushes show native banners and create visit/message channels', () => {
   assert.match(push, /shouldShowAlert: true/);
   assert.match(push, /shouldShowBanner: true/);
+  assert.match(push, /addNotificationReceivedListener/);
   assert.match(push, /\['visits', 'OG Landmark — Visits'/);
   assert.match(push, /\['messages', 'OG Landmark — Messages'/);
   assert.match(push, /Properties/);
   assert.match(push, /Announcements/);
+  assert.match(center, /subscribeToReceivedNotifications/);
+  assert.match(center, /load\(1, true, false\)/);
 });
 
 test('Profile exposes notification controls for visits and messages', () => {

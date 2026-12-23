@@ -1595,6 +1595,47 @@ final class OgLandmarkApiTest extends TestCase
         $this->assertSame('42', $data['auditLog'][0]['recordId']);
     }
 
+    public function test_admin_account_status_changes_create_a_mandatory_push_for_the_affected_user(): void
+    {
+        Http::fake();
+        $data = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $data['pushDevices'] = [[
+            'userId' => 42,
+            'deviceId' => 'account-status-device',
+            'pushToken' => 'ExpoPushToken[account-status-device]',
+            'isActive' => true,
+        ]];
+        $data['notificationPreferences']['42'] = [
+            'account' => false,
+            'frequency' => 'weekly',
+        ];
+        DB::table('app_data')->where('id', 1)->update(['data' => json_encode($data, JSON_THROW_ON_ERROR)]);
+
+        $token = $this->adminToken();
+        $this->withToken($token)->putJson('/api/admin/users/42', ['status' => 'Inactive'])
+            ->assertOk()->assertJsonPath('status', 'Inactive');
+
+        Http::assertSentCount(1);
+        Http::assertSent(fn ($request): bool =>
+            $request->url() === 'https://exp.host/--/api/v2/push/send'
+            && ($request->data()['to'] ?? null) === 'ExpoPushToken[account-status-device]'
+            && ($request->data()['data']['type'] ?? null) === 'ACCOUNT_STATUS_UPDATED'
+        );
+
+        $saved = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $statusNotifications = array_values(array_filter(
+            $saved['notifications'] ?? [],
+            fn (array $item): bool => ($item['type'] ?? null) === 'ACCOUNT_STATUS_UPDATED',
+        ));
+        $this->assertCount(1, $statusNotifications);
+        $this->assertSame(42, (int) ($statusNotifications[0]['recipientUserId'] ?? 0));
+        $this->assertSame('Inactive', $statusNotifications[0]['metadata']['toStatus'] ?? null);
+
+        $this->withToken($token)->putJson('/api/admin/users/42', ['status' => 'Inactive'])
+            ->assertOk()->assertJsonPath('status', 'Inactive');
+        Http::assertSentCount(1);
+    }
+
     public function test_admin_can_review_reports_and_mutations_are_audited(): void
     {
         $token = $this->adminToken();

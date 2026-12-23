@@ -18,6 +18,7 @@ import {
   type AppNotification,
   type NotificationCategory,
 } from '@/lib/api';
+import { subscribeToReceivedNotifications } from '@/lib/pushNotifications';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
@@ -68,8 +69,11 @@ export default function NotificationsScreen() {
   const [loadingMore, setLoadingMore] = useState(false);
 
   const load = useCallback(async (nextPage = 1, replace = true, showLoading = true) => {
-    if (nextPage === 1 && showLoading) setLoading(true);
-    else setLoadingMore(true);
+    if (nextPage === 1) {
+      if (showLoading) setLoading(true);
+    } else {
+      setLoadingMore(true);
+    }
     try {
       const result = await getNotifications(undefined, { page: nextPage, category: filter });
       setItems((previous) => replace ? result.items : [...previous, ...result.items]);
@@ -93,8 +97,21 @@ export default function NotificationsScreen() {
       setRefreshing(false);
       return undefined;
     }
+    let active = true;
+    let unsubscribe = () => {};
     void load(1, true);
-    return undefined;
+    void subscribeToReceivedNotifications(() => {
+      if (active) void load(1, true, false);
+    }).then((cleanup) => {
+      if (active) unsubscribe = cleanup;
+      else cleanup();
+    }).catch((error: unknown) => {
+      console.warn('[notifications] Could not subscribe to foreground pushes.', error);
+    });
+    return () => {
+      active = false;
+      unsubscribe();
+    };
   }, [isLoggedIn, load]));
 
   const openNotification = async (item: AppNotification) => {

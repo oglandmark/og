@@ -78,7 +78,12 @@ final class AdminController extends Controller
         return response()->json(['success' => true, 'user' => $result['user']]);
     }
 
-    public function updateUser(string $id, Request $request, LegacyDataStore $store): JsonResponse
+    public function updateUser(
+        string $id,
+        Request $request,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         $validated = $request->validate([
             'name' => ['sometimes', 'string', 'max:120'],
@@ -88,11 +93,12 @@ final class AdminController extends Controller
             'role' => ['sometimes', 'string', 'in:'.implode(',', self::USER_ROLES)],
         ]);
         $admin = $request->attributes->get('legacyUser', []);
-        $result = $store->mutate(function (array &$data) use ($id, $validated, $admin): ?array {
+        $result = $store->mutate(function (array &$data) use ($id, $validated, $admin, $notifications): ?array {
             foreach ($data['users'] ?? [] as $index => $user) {
                 if ((string) ($user['id'] ?? '') !== $id) continue;
                 $previousRole = (string) ($user['role'] ?? 'User');
                 $previousStatus = $user['status'] ?? null;
+                $previousEffectiveStatus = (string) ($previousStatus ?? 'Active');
                 $previousPermissions = $this->normalizedPermissions($user['permissions'] ?? []);
                 if (isset($validated['role'])
                     && (string) ($admin['id'] ?? '') === (string) ($user['id'] ?? '')
@@ -118,14 +124,44 @@ final class AdminController extends Controller
                     'fromPermissions' => $previousPermissions,
                     'toPermissions' => $this->normalizedPermissions($user['permissions'] ?? []),
                 ]);
+                $deliveries = [];
+                if (array_key_exists('status', $validated)
+                    && (string) $validated['status'] !== $previousEffectiveStatus) {
+                    $nextStatus = (string) ($user['status'] ?? 'Active');
+                    $statusNotification = $notifications->createForRecipients($data, [(int) ($user['id'] ?? $id)], [
+                        'type' => 'ACCOUNT_STATUS_UPDATED',
+                        'category' => 'account',
+                        'mandatory' => true,
+                        'title' => match ($nextStatus) {
+                            'Active' => 'Account activated',
+                            'Inactive' => 'Account deactivated',
+                            default => 'Account suspended',
+                        },
+                        'body' => match ($nextStatus) {
+                            'Active' => 'Your account is active again. You can sign in and use OG Landmark.',
+                            'Inactive' => 'Your account is now inactive. Contact support if you need help.',
+                            default => 'Your account has been suspended. Contact support for assistance.',
+                        },
+                        'entityType' => 'user',
+                        'entityId' => $user['id'] ?? $id,
+                        'deepLink' => '/notifications',
+                        'eventKey' => 'account:user:'.$id.':status:'.$previousEffectiveStatus.':'.$nextStatus.':'.($user['updatedAt'] ?? ''),
+                        'metadata' => [
+                            'fromStatus' => $previousEffectiveStatus,
+                            'toStatus' => $nextStatus,
+                        ],
+                    ]);
+                    $deliveries = $statusNotification['deliveries'];
+                }
                 unset($user['password']);
-                return ['user' => $user];
+                return ['user' => $user, 'deliveries' => $deliveries];
             }
             return null;
         });
         if ($result === null) return response()->json(['error' => 'User not found'], 404);
         if (isset($result['error'])) return response()->json(['error' => $result['error']], $result['status']);
 
+        $notifications->deliver($result['deliveries'] ?? []);
         return response()->json($result['user']);
     }
 

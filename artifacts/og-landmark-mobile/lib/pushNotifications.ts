@@ -32,6 +32,7 @@ export type PushConfigurationResult =
 
 type NotificationsModule = typeof import('expo-notifications');
 type NotificationResponse = Notifications.NotificationResponse;
+type Notification = Notifications.Notification;
 
 /**
  * Expo Go no longer includes the native expo-notifications module. Keep this
@@ -89,6 +90,20 @@ export async function subscribeToNotificationResponses(
       console.warn('[push] Could not inspect the last notification response.', error);
     });
 
+  return () => subscription.remove();
+}
+
+/**
+ * Refresh app-owned notification views when a push arrives in the foreground.
+ * Background delivery remains the operating system's responsibility.
+ */
+export async function subscribeToReceivedNotifications(
+  onReceived: (notification: Notification) => void,
+): Promise<() => void> {
+  const Notifications = await getNotificationsModule();
+  if (!Notifications) return () => undefined;
+
+  const subscription = Notifications.addNotificationReceivedListener(onReceived);
   return () => subscription.remove();
 }
 

@@ -9,6 +9,12 @@ All notification sources, including legacy admin broadcasts, should pass through
 
 **How to apply:** When adding a new property, project, announcement, or account event, resolve recipients first, create one durable record per recipient, then send push only when that recipient's preferences and delivery frequency allow it.
 
+OG Landmark requires both a notification-center record and a push when an Admin publishes or approves a property, or when a user receives a message. Deliver to the affected property owner, eligible listing audience, or message recipient.
+
+**Why:** The product owner explicitly expects these property and message events to appear in the app's notification center and as device pushes.
+
+**How to apply:** Keep each event in the shared server delivery pipeline, and refresh the mobile notification center when a foreground push arrives.
+
 The mobile notifications client must accept both Laravel's user-scoped bare array and the older Node API's paginated `{ items, ... }` response. Normalize both at the API boundary so a valid Laravel response cannot make the notification screen render with an undefined list.
 
 **Why:** The mobile app uses the Laravel API, whose current notifications endpoint returns an array, while the older Node endpoint returns pagination metadata.

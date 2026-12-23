@@ -72,62 +72,6 @@ storage_version_token = "1796222887168304"
 content_type = "application/octet-stream"
 
 [[outputs]]
-id = "FxYBMxHlt_rrQsEQQAO_w"
-uri = "file://generated-artifacts/onboarding-preview/og-landmark-onboarding-three-screens.jpg"
-type = "image"
-title = "Updated official logo on onboarding"
-description = "All three 402×874 onboarding screens with the adjusted mark size and Inter wordmark."
-logical_id = "4d38bf7e-5d02-41f3-8e08-4a1c96aa29a3"
-content_hash = "sha256:d21d4d92027fbca6e3ff6423d6858a27bcb094a67e457cebf5b6b78b5821dacd"
-size = 181243
-mtime_ms = 1797788776141
-storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/4d38bf7e-5d02-41f3-8e08-4a1c96aa29a3/94d89582-c5ea-4d34-bdb2-e6952e29f760"
-storage_version_token = "1797788793703277"
-content_type = "image/jpeg"
-
-[[outputs]]
-id = "AJ5h7ixWsGahNZPaaq8aU"
-uri = "file://generated-artifacts/onboarding-preview/01-home.png"
-type = "image"
-title = "Home onboarding screen · mobile preview"
-description = "402 × 874 capture from the running Expo preview after startup."
-logical_id = "4c9b2225-c609-45d3-ab25-5f5a74f8763e"
-content_hash = "sha256:8447a90124e0d4f0f54bd05e5c439d8a518f635f6e9fc5c3b94ac0167bff6634"
-size = 164977
-mtime_ms = 1797787246673
-storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/4c9b2225-c609-45d3-ab25-5f5a74f8763e/ff99950d-c750-42e2-b6ef-35a83eb3da26"
-storage_version_token = "1797787366117119"
-content_type = "image/png"
-
-[[outputs]]
-id = "T_FkSe6ezFuk8u3W13K2W"
-uri = "file://generated-artifacts/onboarding-preview/login-email-placeholder.png"
-type = "image"
-title = "Login email placeholder, softened"
-description = "The example email is now muted while remaining readable."
-logical_id = "e7ef1003-fa3f-44dc-b8c4-7d7b7e533a1c"
-content_hash = "sha256:2947c05e59910470f7c61edba69f608f43754d73c510f337278c2ffb418ca2f4"
-size = 121583
-mtime_ms = 1797840654978
-storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/e7ef1003-fa3f-44dc-b8c4-7d7b7e533a1c/9cde9f73-6efc-456f-b218-06362699cc47"
-storage_version_token = "1797840672403880"
-content_type = "image/png"
-
-[[outputs]]
-id = "ORUa8wg1O57PFUp01GWEG"
-uri = "file://generated-artifacts/onboarding-screenshots/01-home.png"
-type = "image"
-title = "Onboarding 1 — Home"
-description = "Updated OG Landmark onboarding screen, captured at 474 × 1024."
-logical_id = "0bb692ae-b979-42f3-953a-61731722bfa8"
-content_hash = "sha256:4d7dd51000611a6fae6b4153e131dce40160fd84578954f518f429ef9574cb41"
-size = 258738
-mtime_ms = 1797939849395
-storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/0bb692ae-b979-42f3-953a-61731722bfa8/7f4e6def-0027-454c-a94e-23c0bad0c070"
-storage_version_token = "1797939868304264"
-content_type = "image/png"
-
-[[outputs]]
 id = "DwtR2-1WsDWRgB_ylPvzQ"
 uri = "file://generated-artifacts/onboarding-screenshots/02-commercial.png"
 type = "image"

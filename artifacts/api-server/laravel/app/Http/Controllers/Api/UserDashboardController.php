@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Services\LegacyDataStore;
 use App\Services\NotificationDeliveryService;
+use App\Services\OfficialPushNotificationTemplates;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -48,26 +49,49 @@ final class UserDashboardController extends Controller
         return response()->json(is_array($values) ? array_values($values) : []);
     }
 
-    public function toggleSaved(Request $request, string $userId, string $propertyId, LegacyDataStore $store): JsonResponse
+    public function toggleSaved(
+        Request $request,
+        string $userId,
+        string $propertyId,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         abort_unless($userId === $this->userId($request), 403, 'Forbidden.');
         abort_unless(ctype_digit($propertyId) && (int) $propertyId > 0, 404, 'Property not found.');
-        $saved = $store->mutate(function (array &$data) use ($userId, $propertyId): bool {
+        $result = $store->mutate(function (array &$data) use ($userId, $propertyId, $notifications): array {
             $property = collect($data['properties'] ?? [])->first(fn (array $item): bool =>
                 (int) ($item['id'] ?? 0) === (int) $propertyId && ($item['approvalStatus'] ?? '') === 'Active'
             );
-            if (! $property) return false;
+            if (! $property) return ['saved' => false, 'deliveries' => []];
             $data['savedProperties'] = is_array($data['savedProperties'] ?? null) ? $data['savedProperties'] : [];
             $ids = array_values(array_map('intval', $data['savedProperties'][$userId] ?? []));
             $id = (int) $propertyId;
             if (in_array($id, $ids, true)) {
                 $data['savedProperties'][$userId] = array_values(array_diff($ids, [$id]));
-                return false;
+                unset($data['savedPropertyAt'][$userId][(string) $id]);
+                return ['saved' => false, 'deliveries' => []];
             }
             $data['savedProperties'][$userId] = [...$ids, $id];
-            return true;
+            $savedAt = now()->toIso8601String();
+            $data['savedPropertyAt'] = is_array($data['savedPropertyAt'] ?? null) ? $data['savedPropertyAt'] : [];
+            $data['savedPropertyAt'][$userId] = is_array($data['savedPropertyAt'][$userId] ?? null)
+                ? $data['savedPropertyAt'][$userId] : [];
+            $data['savedPropertyAt'][$userId][(string) $id] = $savedAt;
+            $delivery = $notifications->createForRecipients($data, [(int) $userId],
+                OfficialPushNotificationTemplates::payload('PROPERTY_ADDED_TO_FAVOURITES', [
+                    'entityType' => 'property',
+                    'entityId' => $id,
+                    'propertyId' => $id,
+                    'imageUrl' => $property['images'][0] ?? null,
+                    'deepLink' => '/property/'.$id,
+                    'eventKey' => 'favourite:'.$id.':added:'.$savedAt,
+                ]),
+            );
+            return ['saved' => true, 'deliveries' => $delivery['deliveries']];
         });
-        return response()->json(['saved' => $saved]);
+        $notifications->deliver($result['deliveries'] ?? []);
+        return response()->json(['saved' => $result['saved'] ?? false]);
     }
 
     public function comparison(Request $request, LegacyDataStore $store): JsonResponse
@@ -160,18 +184,16 @@ final class UserDashboardController extends Controller
                 [(int) ($property['sellerId'] ?? 0), (int) ($property['agentId'] ?? 0)],
                 fn (int $id): bool => $id > 0 && $id !== (int) ($user['id'] ?? 0),
             )));
-            $delivery = $notifications->createForRecipients($data, $recipients, [
-                'type' => 'VISIT_REQUESTED',
-                'category' => 'visits',
-                'title' => 'New property visit request',
-                'body' => 'A buyer requested a visit for '.$appointment['propertyTitle'].' on '.$appointment['date'].' at '.$appointment['time'].'.',
+            $delivery = $notifications->createForRecipients($data, $recipients,
+                OfficialPushNotificationTemplates::payload('PROPERTY_VISIT_REQUEST', [
                 'entityType' => 'property',
                 'entityId' => $appointment['propertyId'],
                 'propertyId' => $appointment['propertyId'],
                 'deepLink' => '/property/'.$appointment['propertyId'],
                 'alwaysImmediate' => true,
                 'eventKey' => 'appointment:'.$appointment['id'].':requested',
-            ]);
+                ]),
+            );
             return ['appointment' => $appointment, 'deliveries' => $delivery['deliveries']];
         });
         abort_unless($result, 404, 'This property is no longer available.');
@@ -179,11 +201,16 @@ final class UserDashboardController extends Controller
         return response()->json($result['appointment'], 201);
     }
 
-    public function cancelAppointment(Request $request, string $id, LegacyDataStore $store): JsonResponse
+    public function cancelAppointment(
+        Request $request,
+        string $id,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         $request->validate(['status' => ['required', 'in:Cancelled,Canceled']]);
         $userId = $this->userId($request);
-        $result = $store->mutate(function (array &$data) use ($id, $userId): array {
+        $result = $store->mutate(function (array &$data) use ($id, $userId, $notifications): array {
             foreach ($data['appointments'] ?? [] as $index => $item) {
                 if ((string) ($item['id'] ?? '') !== $id) continue;
                 if ((string) ($item['buyerId'] ?? '') !== $userId) return ['status' => 403];
@@ -191,11 +218,79 @@ final class UserDashboardController extends Controller
                 $item['status'] = 'Cancelled';
                 $item['updatedAt'] = now()->toIso8601String();
                 $data['appointments'][$index] = $item;
-                return ['status' => 200, 'item' => $item];
+                $recipients = array_values(array_unique(array_filter(
+                    [(int) ($item['sellerId'] ?? 0), (int) ($item['agentId'] ?? 0)],
+                    fn (int $recipientId): bool => $recipientId > 0 && (string) $recipientId !== $userId,
+                )));
+                $delivery = $notifications->createForRecipients($data, $recipients,
+                    OfficialPushNotificationTemplates::payload('PROPERTY_VISIT_CANCELLED', [
+                        'entityType' => 'property',
+                        'entityId' => $item['propertyId'] ?? null,
+                        'propertyId' => $item['propertyId'] ?? null,
+                        'deepLink' => '/property/'.($item['propertyId'] ?? ''),
+                        'eventKey' => 'appointment:'.$item['id'].':cancelled',
+                    ]),
+                );
+                return ['status' => 200, 'item' => $item, 'deliveries' => $delivery['deliveries']];
             }
             return ['status' => 404];
         });
         if ($result['status'] !== 200) return response()->json(['error' => 'Appointment could not be cancelled.'], $result['status']);
+        $notifications->deliver($result['deliveries'] ?? []);
+        return response()->json($result['item']);
+    }
+
+    public function updateAppointmentStatus(
+        Request $request,
+        string $id,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse {
+        $values = $request->validate([
+            'status' => ['required', 'in:Confirmed,Rescheduled,Cancelled'],
+            'date' => ['required_if:status,Rescheduled', 'nullable', 'date', 'after_or_equal:today'],
+            'time' => ['required_if:status,Rescheduled', 'nullable', 'date_format:H:i'],
+        ]);
+        $user = $this->user($request);
+        $result = $store->mutate(function (array &$data) use ($id, $values, $user, $notifications): array {
+            foreach ($data['appointments'] ?? [] as $index => $item) {
+                if ((string) ($item['id'] ?? '') !== $id) continue;
+                $isAdmin = ($user['role'] ?? '') === 'Admin';
+                $isOwner = (string) ($item['sellerId'] ?? '') === (string) ($user['id'] ?? '')
+                    || (string) ($item['agentId'] ?? '') === (string) ($user['id'] ?? '');
+                if (! $isAdmin && ! $isOwner) return ['status' => 403];
+                if (preg_match('/cancel|complete|reject/i', (string) ($item['status'] ?? ''))) return ['status' => 409];
+
+                $item['status'] = $values['status'];
+                if ($values['status'] === 'Rescheduled') {
+                    $item['date'] = $values['date'];
+                    $item['time'] = $values['time'];
+                }
+                $item['updatedAt'] = now()->toIso8601String();
+                $data['appointments'][$index] = $item;
+                $template = match ($values['status']) {
+                    'Confirmed' => 'PROPERTY_VISIT_CONFIRMED',
+                    'Rescheduled' => 'PROPERTY_VISIT_RESCHEDULED',
+                    default => 'PROPERTY_VISIT_CANCELLED',
+                };
+                $buyerId = (int) ($item['buyerId'] ?? 0);
+                $notice = $notifications->createForRecipients($data, $buyerId > 0 ? [$buyerId] : [],
+                    OfficialPushNotificationTemplates::payload($template, [
+                        'entityType' => 'property',
+                        'entityId' => $item['propertyId'] ?? null,
+                        'propertyId' => $item['propertyId'] ?? null,
+                        'deepLink' => '/property/'.($item['propertyId'] ?? ''),
+                        'eventKey' => 'appointment:'.$item['id'].':'.$values['status'].':'.$item['updatedAt'],
+                    ]),
+                );
+                return ['status' => 200, 'item' => $item, 'deliveries' => $notice['deliveries']];
+            }
+            return ['status' => 404];
+        });
+        if ($result['status'] !== 200) {
+            return response()->json(['error' => 'Appointment could not be updated.'], $result['status']);
+        }
+        $notifications->deliver($result['deliveries'] ?? []);
         return response()->json($result['item']);
     }
 
@@ -215,7 +310,11 @@ final class UserDashboardController extends Controller
         )));
     }
 
-    public function submitInquiry(Request $request, LegacyDataStore $store): JsonResponse
+    public function submitInquiry(
+        Request $request,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         $values = $request->validate([
             'propertyId' => ['required', 'integer', 'min:1'],
@@ -225,7 +324,7 @@ final class UserDashboardController extends Controller
             'message' => ['required', 'string', 'max:5000'],
         ]);
         $user = $this->user($request);
-        $item = $store->mutate(function (array &$data) use ($values, $user): ?array {
+        $result = $store->mutate(function (array &$data) use ($values, $user, $notifications): ?array {
             $propertyIndex = null;
             foreach ($data['properties'] ?? [] as $index => $property) {
                 if ((int) ($property['id'] ?? 0) === (int) $values['propertyId']) {
@@ -257,10 +356,40 @@ final class UserDashboardController extends Controller
             $data['inquiries'][] = $item;
             $data['properties'][$propertyIndex]['inquiryCount'] =
                 (int) ($property['inquiryCount'] ?? 0) + 1;
-            return $item;
+            $sellerId = (int) ($property['sellerId'] ?? 0);
+            $agentId = (int) ($property['agentId'] ?? 0);
+            $deliveries = [];
+            if ($sellerId > 0 && $sellerId !== (int) ($user['id'] ?? 0)) {
+                $sellerNotice = $notifications->createForRecipients($data, [$sellerId],
+                    OfficialPushNotificationTemplates::payload('NEW_BUYER_INQUIRY', [
+                        'entityType' => 'property',
+                        'entityId' => $property['id'],
+                        'propertyId' => $property['id'],
+                        'imageUrl' => $property['images'][0] ?? null,
+                        'deepLink' => '/property/'.$property['id'],
+                        'eventKey' => 'inquiry:'.$item['id'].':seller',
+                    ]),
+                );
+                $deliveries = [...$deliveries, ...$sellerNotice['deliveries']];
+            }
+            if ($agentId > 0 && $agentId !== $sellerId && $agentId !== (int) ($user['id'] ?? 0)) {
+                $agentNotice = $notifications->createForRecipients($data, [$agentId],
+                    OfficialPushNotificationTemplates::payload('NEW_PROPERTY_INQUIRY', [
+                        'entityType' => 'property',
+                        'entityId' => $property['id'],
+                        'propertyId' => $property['id'],
+                        'imageUrl' => $property['images'][0] ?? null,
+                        'deepLink' => '/property/'.$property['id'],
+                        'eventKey' => 'inquiry:'.$item['id'].':agent',
+                    ]),
+                );
+                $deliveries = [...$deliveries, ...$agentNotice['deliveries']];
+            }
+            return ['item' => $item, 'deliveries' => $deliveries];
         });
-        abort_unless($item, 404, 'This property is no longer available.');
-        return response()->json($item, 201);
+        abort_unless($result, 404, 'This property is no longer available.');
+        $notifications->deliver($result['deliveries'] ?? []);
+        return response()->json($result['item'], 201);
     }
 
     public function notifications(Request $request, LegacyDataStore $store): JsonResponse
@@ -509,7 +638,12 @@ final class UserDashboardController extends Controller
         return response()->json($result['message'], 201);
     }
 
-    public function updatePushToken(Request $request, string $userId, LegacyDataStore $store): JsonResponse
+    public function updatePushToken(
+        Request $request,
+        string $userId,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         $values = $request->validate([
             'pushToken' => ['nullable', 'string', 'max:512'],
@@ -530,7 +664,7 @@ final class UserDashboardController extends Controller
             return response()->json(['error' => 'A valid Expo push token is required.'], 422);
         }
 
-        $result = $store->mutate(function (array &$data) use ($values, $userId, $token, $enabled): ?array {
+        $result = $store->mutate(function (array &$data) use ($values, $userId, $token, $enabled, $notifications): ?array {
             $userIndex = null;
             foreach ($data['users'] ?? [] as $index => $candidate) {
                 if ((string) ($candidate['id'] ?? '') === $userId) {
@@ -598,13 +732,23 @@ final class UserDashboardController extends Controller
             else $data['pushDevices'][] = $device;
             $data['users'][$userIndex]['pushToken'] = $token;
 
+            $deliveries = [];
+            foreach ($data['notifications'] ?? [] as $notificationIndex => $notification) {
+                if ((string) ($notification['recipientUserId'] ?? $notification['userId'] ?? '') !== $userId
+                    || ($notification['pushPendingForDevice'] ?? false) !== true) continue;
+                $data['notifications'][$notificationIndex]['pushPendingForDevice'] = false;
+                $data['notifications'][$notificationIndex]['pushDeliveredAt'] = now()->toIso8601String();
+                $deliveries[] = ['token' => $token, 'notification' => $notification];
+            }
             return ['success' => true, 'active' => true, 'device' => [
                 'deviceId' => $deviceId,
                 'platform' => $device['platform'],
                 'appVersion' => $device['appVersion'],
-            ]];
+            ], 'deliveries' => $deliveries];
         });
         abort_unless($result, 404, 'Account not found.');
+        $notifications->deliver($result['deliveries'] ?? []);
+        unset($result['deliveries']);
         return response()->json($result);
     }
 

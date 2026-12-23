@@ -1023,7 +1023,7 @@ export type CreatePropertyPayload = {
   title: string;
   type: string;
   status: string;
-  listingStatus?: 'Active' | 'Pending' | 'Draft' | 'Paused' | 'Sold' | 'Rented';
+  listingStatus?: 'Active' | 'Pending' | 'Draft' | 'Paused' | 'Under Offer' | 'Sold' | 'Rented';
   price: number;
   area: number;
   areaUnit?: string;

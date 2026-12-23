@@ -45,6 +45,14 @@ final class NotificationDeliveryService
             if (! is_array($preferences)) $preferences = [];
             if (($payload['mandatory'] ?? false) !== true && ($preferences[$category] ?? true) === false) continue;
 
+            $alwaysImmediate = ($payload['alwaysImmediate'] ?? false) === true;
+            $isImmediate = ($payload['mandatory'] ?? false) === true
+                || $alwaysImmediate
+                || ! isset($preferences['frequency'])
+                || $preferences['frequency'] === 'immediate';
+            $deferUntilDeviceRegistration = ($payload['deferPushUntilDevice'] ?? false) === true
+                && $globalPushEnabled
+                && $isImmediate;
             $eventKey = $recipientId.':'.$baseEventKey;
             if (in_array($eventKey, $data['notificationEvents'], true)) continue;
 
@@ -79,16 +87,12 @@ final class NotificationDeliveryService
                 'expiresAt' => $payload['expiresAt'] ?? null,
                 'metadata' => is_array($payload['metadata'] ?? null) ? $payload['metadata'] : [],
                 'eventKey' => $eventKey,
+                'pushPendingForDevice' => false,
             ];
             array_unshift($data['notifications'], $item);
             $data['notificationEvents'][] = $eventKey;
             $created[] = $item;
 
-            $alwaysImmediate = ($payload['alwaysImmediate'] ?? false) === true;
-            $isImmediate = ($payload['mandatory'] ?? false) === true
-                || $alwaysImmediate
-                || ! isset($preferences['frequency'])
-                || $preferences['frequency'] === 'immediate';
             if (! $globalPushEnabled || ! $isImmediate) continue;
 
             $tokens = [];
@@ -105,7 +109,14 @@ final class NotificationDeliveryService
                     break;
                 }
             }
-            foreach (array_values(array_unique($tokens)) as $token) {
+            $tokens = array_values(array_unique($tokens));
+            if ($tokens === []) {
+                if ($deferUntilDeviceRegistration) {
+                    $data['notifications'][0]['pushPendingForDevice'] = true;
+                }
+                continue;
+            }
+            foreach ($tokens as $token) {
                 if ($this->isExpoPushToken($token)) {
                     $deliveries[] = ['token' => $token, 'notification' => $item];
                 }
@@ -145,6 +156,7 @@ final class NotificationDeliveryService
                             'propertyId' => $notification['propertyId'] ?? null,
                             'projectId' => $notification['projectId'] ?? null,
                             'announcementId' => $notification['announcementId'] ?? null,
+                            'imageUrl' => $notification['imageUrl'] ?? null,
                             'deepLink' => $notification['deepLink'] ?? '/notifications',
                         ],
                         'channelId' => $notification['category'] ?? 'system',

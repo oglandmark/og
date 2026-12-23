@@ -26,3 +26,9 @@ When API traffic is proxied to Laravel, Laravel must own scheduled announcement 
 **Why:** A second scheduler or database-backed startup path can race Laravel API writes and lose notification or listing updates.
 
 **How to apply:** Configure the Laravel scheduled command and Hostinger's minute-level cron before relying on scheduled broadcasts. Keep the Node database disconnected while Laravel is primary; restore it only as part of a rollback.
+
+Laravel scheduled callback events must have an explicit name before `withoutOverlapping()` is chained; otherwise Artisan fails while bootstrapping the console routes.
+
+**Why:** The current Laravel scheduler throws a `LogicException` when a callback has no description/name, so even `route:list` and tests fail before they run.
+
+**How to apply:** Chain `name('stable-event-name')` before `withoutOverlapping()`, then verify Artisan boots and the schedule is registered.

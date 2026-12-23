@@ -33,14 +33,15 @@ const formatPrice = (p: number) =>
     ? `${(p / 100_000).toFixed(0)} Lakh`
     : `Rs ${p.toLocaleString()}`;
 
-type FilterTab = 'All' | 'Active' | 'Pending' | 'Draft' | 'Paused' | 'Sold' | 'Rented';
-const FILTER_TABS: FilterTab[] = ['All', 'Active', 'Pending', 'Draft', 'Paused', 'Sold', 'Rented'];
+type FilterTab = 'All' | 'Active' | 'Pending' | 'Draft' | 'Paused' | 'Under Offer' | 'Sold' | 'Rented';
+const FILTER_TABS: FilterTab[] = ['All', 'Active', 'Pending', 'Draft', 'Paused', 'Under Offer', 'Sold', 'Rented'];
 
 const STATUS_BADGE: Record<ListingStatus, { bg: string; text: string }> = {
   Active:  { bg: brandColors.light.teal + '18', text: brandColors.light.teal },
   Pending: { bg: brandColors.light.gold + '18', text: brandColors.light.action },
   Draft:   { bg: '#001F3F18', text: '#001F3F' },
   Paused:  { bg: '#001F3F18', text: '#001F3F' },
+  'Under Offer': { bg: brandColors.light.gold + '24', text: brandColors.light.action },
   Sold:    { bg: '#001F3F18', text: '#001F3F' },
   Rented:  { bg: '#001F3F18', text: '#001F3F' },
 };
@@ -152,12 +153,12 @@ export default function ListingsScreen() {
 
   const tabLabels: Record<FilterTab, string> = {
     All: tr('tabAll'), Active: tr('tabActive'), Pending: tr('tabPending'),
-    Draft: tr('tabDraft'), Paused: 'Paused', Sold: 'Sold', Rented: 'Rented',
+    Draft: tr('tabDraft'), Paused: 'Paused', 'Under Offer': 'Under Offer', Sold: 'Sold', Rented: 'Rented',
   };
 
   const tabCounts: Partial<Record<FilterTab, number>> = {
     Active: stats.active, Pending: stats.pending, Paused: stats.paused,
-    Sold: stats.sold, Rented: stats.rented,
+    'Under Offer': stats.underOffer, Sold: stats.sold, Rented: stats.rented,
   };
 
   return (
@@ -323,8 +324,14 @@ function ListingCard({
     }
     if (listing.listingStatus === 'Active') {
       opts.push({ text: 'Pause Listing', onPress: () => onStatusChange(listing.id, 'Paused', 'Pause this listing? It will no longer be visible to buyers.') });
+      opts.push({ text: 'Mark Under Offer', onPress: () => onStatusChange(listing.id, 'Under Offer', 'Mark this property as under offer? Saved users will be notified.') });
       opts.push({ text: 'Mark as Sold', onPress: () => onStatusChange(listing.id, 'Sold', 'Mark this property as sold? This will update your dashboard stats.') });
       opts.push({ text: 'Mark as Rented', onPress: () => onStatusChange(listing.id, 'Rented', 'Mark this property as rented?') });
+    }
+    if (listing.listingStatus === 'Under Offer') {
+      opts.push({ text: 'Set as Available', onPress: () => onStatusChange(listing.id, 'Active') });
+      opts.push({ text: 'Mark as Sold', onPress: () => onStatusChange(listing.id, 'Sold') });
+      opts.push({ text: 'Mark as Rented', onPress: () => onStatusChange(listing.id, 'Rented') });
     }
     if (listing.listingStatus === 'Paused') {
       opts.push({ text: 'Activate Listing', onPress: () => onStatusChange(listing.id, 'Active') });

@@ -6,6 +6,8 @@ use App\Mail\SignupVerificationOtp;
 use App\Mail\PasswordResetOtp;
 use App\Http\Controllers\Controller;
 use App\Services\LegacyDataStore;
+use App\Services\NotificationDeliveryService;
+use App\Services\OfficialPushNotificationTemplates;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -112,7 +114,11 @@ final class AuthController extends Controller
         ], 202);
     }
 
-    public function verifyRegistrationEmail(Request $request, LegacyDataStore $store): JsonResponse
+    public function verifyRegistrationEmail(
+        Request $request,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         $validated = $request->validate([
             'email' => ['required', 'email', 'max:320'],
@@ -121,7 +127,7 @@ final class AuthController extends Controller
         $email = mb_strtolower(trim($validated['email']));
         $token = rtrim(strtr(base64_encode(random_bytes(48)), '+/', '-_'), '=');
         $ttlHours = max(1, (int) config('app.session_ttl_hours', env('SESSION_TTL_HOURS', 168)));
-        $result = $store->mutate(function (array &$data) use ($email, $validated, $token, $ttlHours): array {
+        $result = $store->mutate(function (array &$data) use ($email, $validated, $token, $ttlHours, $notifications): array {
             $challenge = DB::table('auth_challenges')
                 ->where('email', $email)->where('purpose', 'signup')->lockForUpdate()->first();
             $pending = $data['pendingRegistrations'][$email] ?? null;
@@ -175,9 +181,27 @@ final class AuthController extends Controller
                 'token_hash' => hash('sha256', $token), 'user_id' => $id,
                 'expires_at' => now()->addHours($ttlHours), 'created_at' => now(),
             ]);
-            return ['user' => $user];
+            $welcome = $notifications->createForRecipients($data, [$id],
+                OfficialPushNotificationTemplates::payload('WELCOME', [
+                    'deepLink' => '/(tabs)/home',
+                    'eventKey' => 'account:'.$id.':welcome',
+                    'deferPushUntilDevice' => true,
+                ]),
+            );
+            $verified = $notifications->createForRecipients($data, [$id],
+                OfficialPushNotificationTemplates::payload('ACCOUNT_VERIFIED', [
+                    'deepLink' => '/settings/profile',
+                    'eventKey' => 'account:'.$id.':verified',
+                    'deferPushUntilDevice' => true,
+                ]),
+            );
+            return [
+                'user' => $user,
+                'deliveries' => [...$welcome['deliveries'], ...$verified['deliveries']],
+            ];
         });
         if (isset($result['error'])) return response()->json(['error' => $result['error']], $result['status']);
+        $notifications->deliver($result['deliveries'] ?? []);
         return response()->json(['user' => $this->publicUser($result['user']), 'token' => $token]);
     }
 

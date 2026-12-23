@@ -7,8 +7,11 @@ import brandColors from '@/constants/colors';
 
 export type PushNotificationData = {
   type?: 'property' | 'announcement' | 'listing' | string;
+  category?: string;
+  notificationId?: string | number;
   propertyId?: number | string;
-  route?: string;
+  deepLink?: string;
+  imageUrl?: string;
   [key: string]: unknown;
 };
 
@@ -58,10 +61,10 @@ export async function configurePushNotifications(): Promise<PushConfigurationRes
 
   Notifications.setNotificationHandler({
     handleNotification: async () => ({
-      // Show a native banner while the app is open; notification history is
-      // still persisted by Laravel for users to review later.
-      shouldShowAlert: true,
-      shouldShowBanner: true,
+      // The app renders a branded foreground popup. Keep the standard system
+      // presentation for background and lock-screen delivery.
+      shouldShowAlert: false,
+      shouldShowBanner: false,
       shouldShowList: true,
       shouldPlaySound: true,
       shouldSetBadge: false,

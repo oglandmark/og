@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Services\LegacyDataStore;
 use App\Services\NotificationDeliveryService;
+use App\Services\OfficialPushNotificationTemplates;
 use App\Services\PreviewPropertyMirror;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -90,9 +91,21 @@ final class PropertyController extends Controller
         $catalogue = $previewProperties ?? ($store->read()['properties'] ?? []);
         $property = collect($catalogue)->first(fn (array $item): bool => (string) ($item['id'] ?? '') === $id);
         if (! $property) return response()->json(['error' => 'Property not found.'], 404);
+        $viewerId = (string) ($user['id'] ?? '');
+        $isSavedByViewer = $viewerId !== '' && in_array(
+            (int) $id,
+            array_map('intval', $store->read()['savedProperties'][$viewerId] ?? []),
+            true,
+        );
+        $isOwner = $viewerId !== '' && (
+            (string) ($property['sellerId'] ?? '') === $viewerId
+            || (string) ($property['agentId'] ?? '') === $viewerId
+            || ($user['role'] ?? '') === 'Admin'
+        );
         if (filter_var($property['adminHidden'] ?? false, FILTER_VALIDATE_BOOLEAN)
             || ($property['approvalStatus'] ?? '') !== 'Active'
-            || ($property['listingStatus'] ?? 'Active') !== 'Active') {
+            || (($property['listingStatus'] ?? 'Active') !== 'Active'
+                && !(($property['listingStatus'] ?? '') === 'Under Offer' && ($isSavedByViewer || $isOwner)))) {
             return response()->json(['error' => 'Property not found.'], 404);
         }
         return response()->json($property);
@@ -274,25 +287,102 @@ final class PropertyController extends Controller
         return response()->json(['success' => true]);
     }
 
-    public function setListingStatus(string $id, Request $request, LegacyDataStore $store): JsonResponse
+    public function setListingStatus(
+        string $id,
+        Request $request,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
-        $validated = $request->validate(['listingStatus' => ['required', 'in:Active,Paused,Sold,Rented']]);
+        $validated = $request->validate(['listingStatus' => ['required', 'in:Active,Paused,Under Offer,Sold,Rented']]);
         $user = $request->attributes->get('legacyUser');
-        $result = $store->mutate(function (array &$data) use ($id, $validated, $user): array {
+        $result = $store->mutate(function (array &$data) use ($id, $validated, $user, $notifications): array {
             foreach ($data['properties'] ?? [] as $index => $property) {
                 if ((string) ($property['id'] ?? '') !== $id) continue;
                 if (($user['role'] ?? '') !== 'Admin'
                     && (string) ($property['sellerId'] ?? '') !== (string) $user['id']
                     && (string) ($property['agentId'] ?? '') !== (string) $user['id']) return ['code' => 403];
                 if ($validated['listingStatus'] === 'Active' && ($property['approvalStatus'] ?? '') !== 'Active') return ['code' => 409];
+                $previousStatus = (string) ($property['listingStatus'] ?? 'Active');
                 $property['listingStatus'] = $validated['listingStatus'];
                 $property['updatedAt'] = now()->toISOString();
                 $data['properties'][$index] = $property;
-                return ['code' => 200, 'property' => $property];
+                $deliveries = [];
+                if ($previousStatus !== $validated['listingStatus']) {
+                    $owners = array_values(array_unique(array_filter([
+                        (int) ($property['sellerId'] ?? 0),
+                        (int) ($property['agentId'] ?? 0),
+                    ], fn (int $ownerId): bool => $ownerId > 0)));
+                    $ownerTemplate = match ($validated['listingStatus']) {
+                        'Active' => 'PROPERTY_LIVE',
+                        'Under Offer' => 'PROPERTY_STATUS_UPDATED',
+                        'Sold' => 'PROPERTY_SOLD',
+                        'Rented' => 'PROPERTY_RENTED',
+                        default => 'PROPERTY_STATUS_UPDATED',
+                    };
+                    $ownerNotice = $notifications->createForRecipients($data, $owners,
+                        OfficialPushNotificationTemplates::payload($ownerTemplate, [
+                            'mandatory' => true,
+                            'entityType' => 'property',
+                            'entityId' => $property['id'],
+                            'propertyId' => $property['id'],
+                            'imageUrl' => $property['images'][0] ?? null,
+                            'deepLink' => '/my-properties',
+                            'eventKey' => 'property:'.$property['id'].':status:'.$validated['listingStatus'].':'.$property['updatedAt'],
+                        ]),
+                    );
+                    $deliveries = [...$deliveries, ...$ownerNotice['deliveries']];
+
+                    $savedBy = [];
+                    foreach ($data['savedProperties'] ?? [] as $savedUserId => $propertyIds) {
+                        if (! is_array($propertyIds) || ! in_array((int) $id, array_map('intval', $propertyIds), true)) continue;
+                        $savedUserId = (int) $savedUserId;
+                        if ($savedUserId > 0 && ! in_array($savedUserId, $owners, true)) $savedBy[] = $savedUserId;
+                    }
+                    if ($savedBy && $validated['listingStatus'] === 'Under Offer') {
+                        $savedNotice = $notifications->createForRecipients($data, $savedBy,
+                            OfficialPushNotificationTemplates::payload('FAVOURITE_PROPERTY_UNDER_OFFER', [
+                                'entityType' => 'property',
+                                'entityId' => $property['id'],
+                                'propertyId' => $property['id'],
+                                'imageUrl' => $property['images'][0] ?? null,
+                                'deepLink' => '/property/'.$property['id'],
+                                'eventKey' => 'property:'.$property['id'].':favourite-under-offer:'.$property['updatedAt'],
+                            ]),
+                        );
+                        $deliveries = [...$deliveries, ...$savedNotice['deliveries']];
+                    } elseif ($savedBy && $validated['listingStatus'] === 'Active' && $previousStatus !== 'Active') {
+                        $savedNotice = $notifications->createForRecipients($data, $savedBy,
+                            OfficialPushNotificationTemplates::payload('FAVOURITE_PROPERTY_AVAILABLE', [
+                                'entityType' => 'property',
+                                'entityId' => $property['id'],
+                                'propertyId' => $property['id'],
+                                'imageUrl' => $property['images'][0] ?? null,
+                                'deepLink' => '/property/'.$property['id'],
+                                'eventKey' => 'property:'.$property['id'].':favourite-available:'.$property['updatedAt'],
+                            ]),
+                        );
+                        $deliveries = [...$deliveries, ...$savedNotice['deliveries']];
+                    } elseif ($savedBy && in_array($validated['listingStatus'], ['Sold', 'Rented', 'Paused'], true)) {
+                        $savedNotice = $notifications->createForRecipients($data, $savedBy,
+                            OfficialPushNotificationTemplates::payload('FAVOURITE_PROPERTY_UPDATE', [
+                                'entityType' => 'property',
+                                'entityId' => $property['id'],
+                                'propertyId' => $property['id'],
+                                'imageUrl' => $property['images'][0] ?? null,
+                                'deepLink' => '/property/'.$property['id'],
+                                'eventKey' => 'property:'.$property['id'].':favourite-status:'.$validated['listingStatus'].':'.$property['updatedAt'],
+                            ]),
+                        );
+                        $deliveries = [...$deliveries, ...$savedNotice['deliveries']];
+                    }
+                }
+                return ['code' => 200, 'property' => $property, 'deliveries' => $deliveries];
             }
             return ['code' => 404];
         });
         if ($result['code'] !== 200) return response()->json(['error' => 'Listing status update is not permitted.'], $result['code']);
+        $notifications->deliver($result['deliveries'] ?? []);
         return response()->json($result['property']);
     }
 

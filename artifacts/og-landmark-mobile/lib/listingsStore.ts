@@ -14,7 +14,7 @@ import {
 import { buildCreatePropertyPayload } from '@/lib/listingPayload';
 import { sortMyListings } from './listingSorting';
 
-export type ListingStatus = 'Active' | 'Pending' | 'Draft' | 'Paused' | 'Sold' | 'Rented';
+export type ListingStatus = 'Active' | 'Pending' | 'Draft' | 'Paused' | 'Under Offer' | 'Sold' | 'Rented';
 
 export type UserListing = {
   id: string;
@@ -246,6 +246,7 @@ export function calcListingStats(listings: UserListing[]) {
     sold:       listings.filter((l) => l.listingStatus === 'Sold').length,
     rented:     listings.filter((l) => l.listingStatus === 'Rented').length,
     paused:     listings.filter((l) => l.listingStatus === 'Paused').length,
+    underOffer: listings.filter((l) => l.listingStatus === 'Under Offer').length,
     totalViews: listings.reduce((s, l) => s + (l.views ?? 0), 0),
     totalSaves: listings.reduce((s, l) => s + (l.saves ?? 0), 0),
     totalLeads: listings.reduce((s, l) => s + (l.leadsCount ?? 0), 0),

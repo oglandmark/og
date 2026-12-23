@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Services\LegacyDataStore;
 use App\Services\NotificationDeliveryService;
+use App\Services\OfficialPushNotificationTemplates;
 use App\Services\PreviewPropertyMirror;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -346,7 +347,12 @@ final class AdminController extends Controller
         return response()->json(['success' => true, 'deletedId' => $id]);
     }
 
-    public function updateProperty(string $id, Request $request, LegacyDataStore $store): JsonResponse
+    public function updateProperty(
+        string $id,
+        Request $request,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:500'],
@@ -383,7 +389,7 @@ final class AdminController extends Controller
         ]);
 
         $admin = $request->attributes->get('legacyUser', []);
-        $property = $store->mutate(function (array &$data) use ($id, $validated, $admin): ?array {
+        $result = $store->mutate(function (array &$data) use ($id, $validated, $admin, $notifications): ?array {
             $assignedUserId = trim((string) ($validated['assignedAgent']['userId'] ?? ''));
             $validated['agentId'] = $assignedUserId !== '' ? $assignedUserId : null;
             if ($assignedUserId !== '') {
@@ -409,6 +415,7 @@ final class AdminController extends Controller
                 if ((string) ($property['id'] ?? '') !== $id) continue;
 
                 $changedFields = [];
+                $previousPrice = is_numeric($property['price'] ?? null) ? (float) $property['price'] : null;
                 foreach ($validated as $field => $value) {
                     if (! array_key_exists($field, $property) || $property[$field] !== $value) {
                         $changedFields[] = $field;
@@ -429,13 +436,53 @@ final class AdminController extends Controller
                 $this->appendAdminAudit($data, $admin, 'details_updated', 'properties', $id, [
                     'fields' => $changedFields,
                 ]);
-                return $property;
+                $ownerIds = array_values(array_filter([
+                    (int) ($property['sellerId'] ?? 0),
+                    (int) ($property['agentId'] ?? 0),
+                ], fn (int $ownerId): bool => $ownerId > 0));
+                $savedBy = [];
+                foreach ($data['savedProperties'] ?? [] as $savedUserId => $propertyIds) {
+                    if (! is_array($propertyIds) || ! in_array((int) $id, array_map('intval', $propertyIds), true)) continue;
+                    $savedUserId = (int) $savedUserId;
+                    if ($savedUserId > 0 && ! in_array($savedUserId, $ownerIds, true)) $savedBy[] = $savedUserId;
+                }
+                $deliveries = [];
+                $newPrice = is_numeric($property['price'] ?? null) ? (float) $property['price'] : null;
+                $priceReduced = in_array('price', $changedFields, true)
+                    && $previousPrice !== null && $newPrice !== null && $newPrice < $previousPrice;
+                if ($savedBy && $priceReduced) {
+                    $notice = $notifications->createForRecipients($data, $savedBy,
+                        OfficialPushNotificationTemplates::payload('PRICE_REDUCED', [
+                            'entityType' => 'property',
+                            'entityId' => $property['id'],
+                            'propertyId' => $property['id'],
+                            'imageUrl' => $property['images'][0] ?? null,
+                            'deepLink' => '/property/'.$property['id'],
+                            'eventKey' => 'property:'.$property['id'].':price-reduced:'.$property['updatedAt'],
+                        ]),
+                    );
+                    $deliveries = [...$deliveries, ...$notice['deliveries']];
+                } elseif ($savedBy && $changedFields) {
+                    $notice = $notifications->createForRecipients($data, $savedBy,
+                        OfficialPushNotificationTemplates::payload('FAVOURITE_PROPERTY_UPDATE', [
+                            'entityType' => 'property',
+                            'entityId' => $property['id'],
+                            'propertyId' => $property['id'],
+                            'imageUrl' => $property['images'][0] ?? null,
+                            'deepLink' => '/property/'.$property['id'],
+                            'eventKey' => 'property:'.$property['id'].':favourite-update:'.$property['updatedAt'],
+                        ]),
+                    );
+                    $deliveries = [...$deliveries, ...$notice['deliveries']];
+                }
+                return ['property' => $property, 'deliveries' => $deliveries];
             }
             return null;
         });
 
-        if (! $property) return response()->json(['error' => 'Property not found.'], 404);
-        return response()->json(['success' => true, 'property' => $property]);
+        if (! $result) return response()->json(['error' => 'Property not found.'], 404);
+        $notifications->deliver($result['deliveries'] ?? []);
+        return response()->json(['success' => true, 'property' => $result['property']]);
     }
 
     public function setPropertyVisibility(string $id, Request $request, LegacyDataStore $store): JsonResponse
@@ -927,34 +974,43 @@ final class AdminController extends Controller
                     (int) ($property['agentId'] ?? 0),
                 ], fn (int $ownerId): bool => $ownerId > 0)));
                 $reviewSequence = count($property['reviewHistory']);
-                $statusType = match ($action) {
-                    'approve' => 'PROPERTY_APPROVED',
-                    'reject' => 'PROPERTY_REJECTED',
-                    default => 'PROPERTY_CHANGES_REQUESTED',
-                };
-                $ownerNotification = $notifications->createForRecipients($data, $owners, [
-                    'type' => $statusType,
-                    'category' => 'account',
-                    'mandatory' => true,
-                    'title' => match ($action) {
-                        'approve' => 'Property approved',
-                        'reject' => 'Property not approved',
-                        default => 'Changes requested for your property',
-                    },
-                    'body' => match ($action) {
-                        'approve' => 'Your property "'.($property['title'] ?? 'listing').'" is now live.',
-                        'reject' => 'Your property "'.($property['title'] ?? 'listing').'" was not approved. '.(string) ($validated['reason'] ?? ''),
-                        default => 'Please update "'.($property['title'] ?? 'listing').'". '.(string) ($validated['reason'] ?? ''),
-                    },
-                    'entityType' => 'property',
-                    'entityId' => $property['id'],
-                    'propertyId' => $property['id'],
-                    'deepLink' => '/my-properties',
-                    'eventKey' => 'property:'.$property['id'].':review:'.$reviewSequence.':'.$action,
-                ]);
+                $ownerPayload = $action === 'request-changes'
+                    ? [
+                        'type' => 'PROPERTY_CHANGES_REQUESTED',
+                        'category' => 'account',
+                        'title' => 'Changes requested for your property',
+                        'body' => 'Please update "'.($property['title'] ?? 'listing').'". '.(string) ($validated['reason'] ?? ''),
+                    ]
+                    : OfficialPushNotificationTemplates::payload(
+                        $action === 'approve' ? 'PROPERTY_APPROVAL' : 'PROPERTY_REJECTED',
+                    );
+                $ownerNotification = $notifications->createForRecipients($data, $owners, array_replace(
+                    $ownerPayload,
+                    [
+                        'mandatory' => true,
+                        'entityType' => 'property',
+                        'entityId' => $property['id'],
+                        'propertyId' => $property['id'],
+                        'deepLink' => '/my-properties',
+                        'eventKey' => 'property:'.$property['id'].':review:'.$reviewSequence.':'.$action,
+                    ],
+                ));
                 $deliveries = $ownerNotification['deliveries'];
 
                 if ($action === 'approve') {
+                    $liveNotification = $notifications->createForRecipients($data, $owners,
+                        OfficialPushNotificationTemplates::payload('PROPERTY_LIVE', [
+                            'mandatory' => true,
+                            'entityType' => 'property',
+                            'entityId' => $property['id'],
+                            'propertyId' => $property['id'],
+                            'imageUrl' => $property['images'][0] ?? null,
+                            'deepLink' => '/my-properties',
+                            'eventKey' => 'property:'.$property['id'].':review:'.$reviewSequence.':live',
+                        ]),
+                    );
+                    $deliveries = [...$deliveries, ...$liveNotification['deliveries']];
+
                     $city = mb_strtolower(trim((string) ($property['city'] ?? $property['location']['city'] ?? '')));
                     $propertyType = mb_strtolower(trim((string) ($property['type'] ?? '')));
                     $audience = array_values(array_filter($data['users'] ?? [], function (array $candidate) use ($data, $city, $propertyType, $owners): bool {
@@ -974,18 +1030,16 @@ final class AdminController extends Controller
                     $newListing = $notifications->createForRecipients($data, array_map(
                         fn (array $candidate): int => (int) ($candidate['id'] ?? 0),
                         $audience,
-                    ), [
-                        'type' => 'NEW_PROPERTY',
-                        'category' => 'properties',
-                        'title' => 'New property in '.($property['city'] ?? 'your area'),
-                        'body' => ($property['title'] ?? 'A new property').' is now available.',
+                    ),
+                    OfficialPushNotificationTemplates::payload('NEW_PROPERTY_FAVOURITE_LOCATION', [
                         'entityType' => 'property',
                         'entityId' => $property['id'],
                         'propertyId' => $property['id'],
                         'imageUrl' => $property['images'][0] ?? null,
                         'deepLink' => '/property/'.$property['id'],
                         'eventKey' => 'property:'.$property['id'].':published:'.$reviewSequence,
-                    ]);
+                    ]),
+                    );
                     $deliveries = [...$deliveries, ...$newListing['deliveries']];
                 }
 

@@ -1,14 +1,15 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AppState, Linking, Platform, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { setAudioModeAsync } from 'expo-audio';
-import type { NotificationResponse } from 'expo-notifications';
+import type { Notification, NotificationResponse } from 'expo-notifications';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SafeAreaProvider, initialWindowMetrics } from 'react-native-safe-area-context';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { BrandedAlertHost } from '@/components/BrandedAlertHost';
+import { PushNotificationPopup, type PushNotificationPayload } from '@/components/PushNotificationPopup';
 import { NotificationPermissionIntro } from '@/components/NotificationPermissionIntro';
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
 import { PlayfairDisplay_500Medium, PlayfairDisplay_600SemiBold } from '@expo-google-fonts/playfair-display';
@@ -30,7 +31,9 @@ import {
   hasNotificationPermission,
   getNotificationPermissionState,
   registerPushTokenForUser,
+  subscribeToReceivedNotifications,
   subscribeToNotificationResponses,
+  type PushNotificationData,
 } from '@/lib/pushNotifications';
 import { markNotificationRead } from '@/lib/api';
 import { getOnboardingCompletion } from '@/lib/onboarding';
@@ -55,12 +58,46 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
   const [hasCompletedOnboarding, setHasCompletedOnboarding] = React.useState<boolean | null>(null);
   const [notificationIntroVisible, setNotificationIntroVisible] = React.useState(false);
   const [notificationIntroCanAskAgain, setNotificationIntroCanAskAgain] = React.useState(true);
+  const [foregroundPushQueue, setForegroundPushQueue] = useState<Array<{
+    id: string;
+    payload: PushNotificationPayload;
+    data: PushNotificationData;
+  }>>([]);
   const startupRouteHandled = React.useRef(false);
   const handledNotificationResponses = React.useRef(new Set<string>());
   const notificationIntroCheckedForUser = React.useRef<string | null>(null);
   const webDirectionProps = Platform.OS === 'web'
     ? ({ dir: isRTL ? 'rtl' : 'ltr' } as any)
     : {};
+
+  const routeNotification = React.useCallback((data: PushNotificationData) => {
+    if (data.notificationId) {
+      void markNotificationRead(String(data.notificationId)).catch(() => undefined);
+    }
+    const deepLink = typeof data.deepLink === 'string' ? data.deepLink : '';
+    const propertyId = data.propertyId;
+
+    if (deepLink.startsWith('/property/')) {
+      router.push(deepLink as any);
+    } else if (deepLink.startsWith('/project/')) {
+      router.push(deepLink as any);
+    } else if (deepLink.startsWith('/announcements/')) {
+      router.push(deepLink as any);
+    } else if (deepLink.startsWith('/agent/') || deepLink.startsWith('/admin/')) {
+      router.push(deepLink as any);
+    } else if (deepLink.startsWith('/my-properties')) {
+      router.push(deepLink as any);
+    } else if (deepLink.startsWith('/(tabs)/') || deepLink.startsWith('/settings/')) {
+      router.push(deepLink as any);
+    } else if (propertyId !== undefined && propertyId !== null && String(propertyId)) {
+      router.push({
+        pathname: '/property/[id]',
+        params: { id: String(propertyId) },
+      });
+    } else {
+      router.push('/notifications');
+    }
+  }, [router]);
 
   const handleSplashReady = React.useCallback(() => setSplashReady(true), []);
 
@@ -91,7 +128,8 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
 
   useEffect(() => {
     let mounted = true;
-    let unsubscribe: () => void = () => {};
+    let unsubscribeResponses: () => void = () => {};
+    let unsubscribeReceived: () => void = () => {};
     const handleNotificationResponse = (response: NotificationResponse) => {
       const responseId = response.notification.request.identifier;
       if (handledNotificationResponses.current.has(responseId)) return;
@@ -100,33 +138,22 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
         console.warn('[push] Could not clear the handled notification response.', error);
       });
 
-      const data = getNotificationData(response.notification);
-      if (data.notificationId) {
-        void markNotificationRead(String(data.notificationId)).catch(() => undefined);
-      }
-      const deepLink = typeof data.deepLink === 'string' ? data.deepLink : '';
-      const propertyId = data.propertyId;
-
-      if (deepLink.startsWith('/property/')) {
-        router.push(deepLink as any);
-      } else if (deepLink.startsWith('/project/')) {
-        router.push(deepLink as any);
-      } else if (deepLink.startsWith('/announcements/')) {
-        router.push(deepLink as any);
-      } else if (deepLink.startsWith('/agent/') || deepLink.startsWith('/admin/')) {
-        router.push(deepLink as any);
-      } else if (deepLink.startsWith('/my-properties')) {
-        router.push(deepLink as any);
-      } else if (deepLink.startsWith('/(tabs)/') || deepLink.startsWith('/settings/')) {
-        router.push(deepLink as any);
-      } else if (propertyId !== undefined && propertyId !== null && String(propertyId)) {
-        router.push({
-          pathname: '/property/[id]',
-          params: { id: String(propertyId) },
-        });
-      } else {
-        router.push('/notifications');
-      }
+      routeNotification(getNotificationData(response.notification));
+    };
+    const handleForegroundNotification = (notification: Notification) => {
+      const content = notification.request.content;
+      const data = getNotificationData(notification);
+      setForegroundPushQueue((current) => [...current, {
+        id: notification.request.identifier,
+        payload: {
+          title: content.title ?? 'OG Landmark',
+          body: content.body ?? '',
+          category: typeof data.category === 'string' ? data.category : undefined,
+          imageUrl: typeof data.imageUrl === 'string' ? data.imageUrl : undefined,
+          type: typeof data.type === 'string' ? data.type : undefined,
+        },
+        data,
+      }]);
     };
 
     const idleTask = requestIdleCallback(() => {
@@ -137,20 +164,29 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
       if (Platform.OS === 'web') return;
       subscribeToNotificationResponses(handleNotificationResponse)
         .then((cleanup) => {
-          if (mounted) unsubscribe = cleanup;
+          if (mounted) unsubscribeResponses = cleanup;
           else cleanup();
         })
         .catch((error: unknown) => {
           console.warn('[push] Could not subscribe to notification responses.', error);
+        });
+      subscribeToReceivedNotifications(handleForegroundNotification)
+        .then((cleanup) => {
+          if (mounted) unsubscribeReceived = cleanup;
+          else cleanup();
+        })
+        .catch((error: unknown) => {
+          console.warn('[push] Could not subscribe to foreground notifications.', error);
         });
     });
 
     return () => {
       mounted = false;
       cancelIdleCallback(idleTask);
-      unsubscribe();
+      unsubscribeResponses();
+      unsubscribeReceived();
     };
-  }, [router]);
+  }, [routeNotification]);
 
   useEffect(() => {
     if (!user?.id || Platform.OS === 'web') return;
@@ -367,6 +403,15 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
         onDismiss={dismissNotificationIntro}
       />
       <BrandedAlertHost />
+      {foregroundPushQueue[0] ? (
+        <PushNotificationPopup
+          notification={foregroundPushQueue[0].payload}
+          onOpen={() => {
+            routeNotification(foregroundPushQueue[0].data);
+          }}
+          onDismiss={() => setForegroundPushQueue((current) => current.slice(1))}
+        />
+      ) : null}
     </View>
   );
 }

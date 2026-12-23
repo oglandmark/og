@@ -12,9 +12,11 @@ const push = readFileSync(new URL('../lib/pushNotifications.ts', import.meta.url
 const profile = readFileSync(new URL('../app/(tabs)/profile.tsx', import.meta.url), 'utf8');
 const preferences = readFileSync(new URL('../app/settings/notifications.tsx', import.meta.url), 'utf8');
 const layout = readFileSync(new URL('../app/_layout.tsx', import.meta.url), 'utf8');
+const pushPopup = readFileSync(new URL('../components/PushNotificationPopup.tsx', import.meta.url), 'utf8');
 const laravelUser = readFileSync(new URL('../../api-server/laravel/app/Http/Controllers/Api/UserDashboardController.php', import.meta.url), 'utf8');
 const laravelAdmin = readFileSync(new URL('../../api-server/laravel/app/Http/Controllers/Api/AdminController.php', import.meta.url), 'utf8');
 const laravelRoutes = readFileSync(new URL('../../api-server/laravel/routes/api.php', import.meta.url), 'utf8');
+const laravelTemplates = readFileSync(new URL('../../api-server/laravel/app/Services/OfficialPushNotificationTemplates.php', import.meta.url), 'utf8');
 
 test('notification APIs are user scoped and support durable read/delete state', () => {
   assert.ok(server.includes("app.get('/api/notifications', requireAuth"));
@@ -85,15 +87,19 @@ test('home notification bell and notification center remain accessible to guests
   assert.match(center, /notification-sign-in/);
 });
 
-test('foreground pushes show native banners and create visit/message channels', () => {
-  assert.match(push, /shouldShowAlert: true/);
-  assert.match(push, /shouldShowBanner: true/);
+test('foreground pushes use the branded popup and retain system handling in the background', () => {
+  assert.match(push, /shouldShowAlert: false/);
+  assert.match(push, /shouldShowBanner: false/);
   assert.match(push, /addNotificationReceivedListener/);
   assert.match(push, /\['visits', 'OG Landmark — Visits'/);
   assert.match(push, /\['messages', 'OG Landmark — Messages'/);
   assert.match(push, /Properties/);
   assert.match(push, /Announcements/);
-  assert.match(center, /subscribeToReceivedNotifications/);
+  assert.match(layout, /subscribeToReceivedNotifications/);
+  assert.match(layout, /<PushNotificationPopup/);
+  assert.match(pushPopup, /OG LANDMARK/);
+  assert.match(pushPopup, /push-notification-open/);
+  assert.match(pushPopup, /push-notification-dismiss/);
   assert.match(center, /load\(1, true, false\)/);
 });
 
@@ -110,9 +116,13 @@ test('Profile exposes notification controls for visits and messages', () => {
 test('Laravel registers tokens and sends scoped listing, visit, and message notifications', () => {
   assert.match(laravelRoutes, /\/users\/\{userId\}\/push-token/);
   assert.match(laravelRoutes, /\/mobile\/push/);
-  assert.match(laravelUser, /VISIT_REQUESTED/);
+  assert.match(laravelUser, /payload\('PROPERTY_VISIT_REQUEST'/);
   assert.match(laravelUser, /NEW_MESSAGE/);
   assert.match(laravelUser, /notificationPreferences/);
   assert.match(laravelAdmin, /NEW_PROPERTY/);
-  assert.match(laravelAdmin, /PROPERTY_APPROVED/);
+  assert.match(laravelAdmin, /PROPERTY_APPROVAL/);
+  assert.match(laravelTemplates, /'PROPERTY_APPROVAL'.*'PROPERTY_APPROVED'/);
+  assert.match(laravelTemplates, /'ACCOUNT_VERIFIED'/);
+  assert.match(laravelTemplates, /'WELCOME'/);
+  assert.equal((laravelTemplates.match(/^\s*'[A-Z_]+'\s*=> \[/gm) ?? []).length, 22);
 });

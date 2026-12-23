@@ -53,6 +53,7 @@ $registerRoutes = static function (): void {
         Route::get('/appointments', [UserDashboardController::class, 'appointments']);
         Route::post('/appointments', [UserDashboardController::class, 'requestAppointment']);
         Route::patch('/appointments/{id}', [UserDashboardController::class, 'cancelAppointment'])->whereNumber('id');
+        Route::patch('/appointments/{id}/status', [UserDashboardController::class, 'updateAppointmentStatus'])->whereNumber('id');
         Route::get('/offers', [UserDashboardController::class, 'offers']);
         Route::get('/inquiries', [UserDashboardController::class, 'inquiries']);
         Route::post('/inquiries', [UserDashboardController::class, 'submitInquiry']);

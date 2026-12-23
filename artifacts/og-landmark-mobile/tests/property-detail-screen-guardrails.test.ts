@@ -102,5 +102,9 @@ test('About this property uses a full-width, wrapping description card', () => {
   assert.match(screen, /styles\.aboutDescriptionText/);
   assert.match(screen, /aboutDescriptionText:\s*\{[^}]*width: '100%'[^}]*flexShrink: 1/);
   assert.match(screen, /aboutCard:\s*\{[^}]*width: '100%'/);
+  assert.match(screen, /aboutBadges:\s*\{[^}]*flexDirection: 'row'[^}]*flexWrap: 'wrap'/);
+  assert.match(screen, /documentsGrid:\s*\{[^}]*flexDirection: 'row'[^}]*flexWrap: 'wrap'/);
+  assert.match(screen, /documentChip:\s*\{[^}]*width: '48%'/);
+  assert.match(screen, /documentChipText:\s*\{[^}]*flexShrink: 1/);
   assert.doesNotMatch(screen, /<Text[^>]*styles\.aboutDescriptionText[^>]*numberOfLines=/);
 });

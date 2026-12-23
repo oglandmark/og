@@ -17,6 +17,8 @@ const laravelUser = readFileSync(new URL('../../api-server/laravel/app/Http/Cont
 const laravelAdmin = readFileSync(new URL('../../api-server/laravel/app/Http/Controllers/Api/AdminController.php', import.meta.url), 'utf8');
 const laravelRoutes = readFileSync(new URL('../../api-server/laravel/routes/api.php', import.meta.url), 'utf8');
 const laravelTemplates = readFileSync(new URL('../../api-server/laravel/app/Services/OfficialPushNotificationTemplates.php', import.meta.url), 'utf8');
+const laravelDigests = readFileSync(new URL('../../api-server/laravel/app/Services/ScheduledNotificationDigestService.php', import.meta.url), 'utf8');
+const laravelConsole = readFileSync(new URL('../../api-server/laravel/routes/console.php', import.meta.url), 'utf8');
 
 test('notification APIs are user scoped and support durable read/delete state', () => {
   assert.ok(server.includes("app.get('/api/notifications', requireAuth"));
@@ -70,6 +72,39 @@ test('notification center accepts Laravel array responses and paginates safely',
   assert.equal(paginated.page, 3);
   assert.equal(paginated.total, 23);
   assert.equal(paginated.unreadCount, 4);
+});
+
+test('notification center preserves data on failures and syncs read and delete counts', () => {
+  assert.match(center, /setLoadError\(true\)/);
+  assert.match(center, /notifications-retry-empty/);
+  assert.match(center, /notifications-retry-banner/);
+  assert.match(center, /setActionError\('Could not delete this notification/);
+  assert.match(center, /setActionError\('Could not update this notification/);
+  assert.match(center, /setUnreadCount\(\(value\) => Math\.max\(0, value - 1\)\)/);
+  assert.match(center, /invalidateQueries\(\{ queryKey: \['notification-unread-count'\] \}\)/);
+  assert.match(center, /notification-mark-all-read/);
+  assert.match(center, /cardMain/);
+  assert.match(center, /refreshControl=\{Platform\.OS === 'web' \? undefined/);
+});
+
+test('notification settings restore failed saves and explain digest delivery times', () => {
+  assert.match(preferences, /useFocusEffect/);
+  assert.match(preferences, /Could not load preferences/);
+  assert.match(preferences, /setPreferences\(previous\)/);
+  assert.match(preferences, /Your previous setting has been restored/);
+  assert.match(preferences, /notification-preferences-save-error/);
+  assert.match(preferences, /Daily updates arrive at 9:00am/);
+  assert.match(preferences, /Weekly updates arrive Monday at 9:00am, Asia\/Karachi time/);
+});
+
+test('Laravel schedules daily and weekly digests without resending failed or delivered batches', () => {
+  assert.match(laravelDigests, /Asia\/Karachi/);
+  assert.match(laravelDigests, /setTime\(9, 0\)/);
+  assert.match(laravelDigests, /pushDigestSentAt/);
+  assert.match(laravelDigests, /pushDigestBatchId/);
+  assert.match(laravelDigests, /deepLink' => '\/notifications'/);
+  assert.match(laravelConsole, /ScheduledNotificationDigestService/);
+  assert.match(laravelConsole, /everyMinute\(\)/);
 });
 
 test('home notification bell and notification center remain accessible to guests', () => {

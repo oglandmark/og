@@ -45,11 +45,12 @@ final class NotificationDeliveryService
             if (! is_array($preferences)) $preferences = [];
             if (($payload['mandatory'] ?? false) !== true && ($preferences[$category] ?? true) === false) continue;
 
+            $frequency = $preferences['frequency'] ?? 'immediate';
+            if (! in_array($frequency, ['immediate', 'daily', 'weekly'], true)) $frequency = 'immediate';
             $alwaysImmediate = ($payload['alwaysImmediate'] ?? false) === true;
             $isImmediate = ($payload['mandatory'] ?? false) === true
                 || $alwaysImmediate
-                || ! isset($preferences['frequency'])
-                || $preferences['frequency'] === 'immediate';
+                || $frequency === 'immediate';
             $deferUntilDeviceRegistration = ($payload['deferPushUntilDevice'] ?? false) === true
                 && $globalPushEnabled
                 && $isImmediate;
@@ -78,6 +79,7 @@ final class NotificationDeliveryService
                 'announcementId' => $payload['announcementId'] ?? (($payload['entityType'] ?? null) === 'announcement' ? ($payload['entityId'] ?? null) : null),
                 'deepLink' => $payload['deepLink'] ?? '/notifications',
                 'priority' => $payload['priority'] ?? 'NORMAL',
+                'deliveryFrequency' => $isImmediate ? 'immediate' : $frequency,
                 'isRead' => false,
                 'read' => false,
                 'readAt' => null,
@@ -135,8 +137,9 @@ final class NotificationDeliveryService
      *
      * @param array<int, array<string, mixed>> $deliveries
      */
-    public function deliver(array $deliveries): void
+    public function deliver(array $deliveries): array
     {
+        $outcomes = [];
         foreach ($deliveries as $delivery) {
             $notification = $delivery['notification'] ?? [];
             try {
@@ -164,20 +167,41 @@ final class NotificationDeliveryService
                         'priority' => 'high',
                     ]);
 
-                if (! $response->successful() || ($response->json('data.status') ?? 'ok') === 'error') {
+                $providerData = $response->json('data');
+                $providerStatuses = [];
+                if (is_array($providerData)) {
+                    if (is_string($providerData['status'] ?? null)) $providerStatuses[] = $providerData['status'];
+                    foreach ($providerData as $ticket) {
+                        if (is_array($ticket) && is_string($ticket['status'] ?? null)) {
+                            $providerStatuses[] = $ticket['status'];
+                        }
+                    }
+                }
+                $successful = $response->successful() && ! in_array('error', $providerStatuses, true);
+                if (! $successful) {
                     Log::warning('Expo push delivery failed.', [
                         'notificationId' => $notification['notificationId'] ?? null,
                         'providerStatus' => $response->status(),
                         'providerMessage' => $response->json('data.message') ?? $response->json('message'),
                     ]);
                 }
+                $outcomes[] = [
+                    'userId' => $delivery['userId'] ?? null,
+                    'successful' => $successful,
+                ];
             } catch (Throwable $error) {
                 Log::warning('Expo push delivery could not reach the provider.', [
                     'notificationId' => $notification['notificationId'] ?? null,
                     'message' => $error->getMessage(),
                 ]);
+                $outcomes[] = [
+                    'userId' => $delivery['userId'] ?? null,
+                    'successful' => false,
+                ];
             }
         }
+
+        return $outcomes;
     }
 
     private function category(string $type, mixed $requested): string

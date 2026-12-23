@@ -25,6 +25,7 @@ export type AppNotification = {
   announcementId?: string | number | null;
   deepLink?: string | null;
   priority?: 'NORMAL' | 'HIGH' | 'URGENT';
+  deliveryFrequency?: 'immediate' | 'daily' | 'weekly';
   isRead: boolean;
   read: boolean;
   readAt?: string | null;

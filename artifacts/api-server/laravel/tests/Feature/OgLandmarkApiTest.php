@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -1734,6 +1735,15 @@ final class OgLandmarkApiTest extends TestCase
         $this->withToken($token)->deleteJson('/api/saved-searches/'.$alert['id'])->assertNoContent();
 
         $this->withToken($token)->getJson('/api/notifications')->assertOk()->assertJsonCount(1);
+        $this->withToken($token)->getJson('/api/notifications?page=1&limit=1&category=all')
+            ->assertOk()
+            ->assertJsonPath('page', 1)
+            ->assertJsonPath('limit', 1)
+            ->assertJsonPath('total', 1)
+            ->assertJsonPath('unreadCount', 1)
+            ->assertJsonPath('items.0.id', 801);
+        $this->withToken($token)->getJson('/api/notifications?page=1&limit=10&category=messages')
+            ->assertOk()->assertJsonPath('items', []);
         $this->withToken($token)->getJson('/api/notifications/unread-count')->assertOk()
             ->assertJsonPath('unreadCount', 1);
         $this->withToken($token)->patchJson('/api/notifications/801/read')->assertOk()->assertJsonPath('read', true);
@@ -1911,6 +1921,70 @@ final class OgLandmarkApiTest extends TestCase
             collect($userNotifications)->firstWhere('type', 'SAVED_PROPERTY_REMINDER')['title'],
         );
         Http::assertSentCount(3);
+    }
+
+    public function test_daily_and_weekly_notification_digests_send_at_nine_pakistan_time_and_retry_failures(): void
+    {
+        Carbon::setTestNow(Carbon::parse('2026-06-01 03:59:00', 'UTC'));
+        Http::fakeSequence()
+            ->push(['data' => ['status' => 'ok']], 200)
+            ->push(['data' => [['status' => 'error', 'message' => 'temporary failure']]], 200)
+            ->push(['data' => ['status' => 'ok']], 200);
+
+        $data = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $data['notificationPreferences'] = [
+            '42' => ['frequency' => 'daily', 'properties' => true, 'messages' => false],
+            '7' => ['frequency' => 'weekly', 'projects' => true],
+        ];
+        $data['pushDevices'] = [
+            ['userId' => 42, 'pushToken' => 'ExpoPushToken[daily-digest]', 'isActive' => true],
+            ['userId' => 7, 'pushToken' => 'ExpoPushToken[weekly-digest]', 'isActive' => true],
+        ];
+        $data['notifications'] = [
+            [
+                'id' => 1101, 'userId' => 42, 'category' => 'properties', 'deliveryFrequency' => 'daily',
+                'title' => 'New property', 'createdAt' => '2026-06-01T03:00:00+00:00',
+                'isRead' => false, 'userDeletedAt' => null,
+            ],
+            [
+                'id' => 1102, 'userId' => 7, 'category' => 'projects', 'deliveryFrequency' => 'weekly',
+                'title' => 'Project update', 'createdAt' => '2026-05-25T04:30:00+00:00',
+                'isRead' => false, 'userDeletedAt' => null,
+            ],
+            [
+                'id' => 1103, 'userId' => 42, 'category' => 'messages', 'deliveryFrequency' => 'daily',
+                'title' => 'Message update', 'createdAt' => '2026-06-01T03:00:00+00:00',
+                'isRead' => false, 'userDeletedAt' => null,
+            ],
+        ];
+        DB::table('app_data')->where('id', 1)->update(['data' => json_encode($data, JSON_THROW_ON_ERROR)]);
+
+        $digests = app(\App\Services\ScheduledNotificationDigestService::class);
+        $this->assertSame(0, $digests->dispatchDue());
+        Carbon::setTestNow(Carbon::parse('2026-06-01 04:00:00', 'UTC'));
+        $this->assertSame(1, $digests->dispatchDue());
+        $savedAfterFirstRun = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $this->assertNotEmpty($savedAfterFirstRun['notifications'][0]['pushDigestSentAt'] ?? null);
+        $this->assertArrayNotHasKey('pushDigestSentAt', $savedAfterFirstRun['notifications'][1]);
+
+        $this->assertSame(1, $digests->dispatchDue());
+        $this->assertSame(0, $digests->dispatchDue());
+        Http::assertSentCount(3);
+        Http::assertSent(fn ($request): bool =>
+            ($request->data()['title'] ?? null) === 'Your daily OG Landmark update'
+            && ($request->data()['body'] ?? null) === '1 new notification is waiting in your inbox. Open OG Landmark to review it.'
+            && ($request->data()['data']['deepLink'] ?? null) === '/notifications'
+            && ($request->data()['to'] ?? null) === 'ExpoPushToken[daily-digest]'
+        );
+        Http::assertSent(fn ($request): bool =>
+            ($request->data()['title'] ?? null) === 'Your weekly OG Landmark update'
+            && ($request->data()['data']['deepLink'] ?? null) === '/notifications'
+            && ($request->data()['to'] ?? null) === 'ExpoPushToken[weekly-digest]'
+        );
+
+        $savedAfterRetry = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $this->assertNotEmpty($savedAfterRetry['notifications'][1]['pushDigestSentAt'] ?? null);
+        Carbon::setTestNow();
     }
 
     public function test_seller_can_confirm_or_reschedule_a_visit_and_buyer_receives_the_official_copy(): void

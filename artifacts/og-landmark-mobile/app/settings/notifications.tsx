@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import { useColors } from '@/hooks/useColors';
@@ -14,7 +14,7 @@ const options: Array<{ key: keyof NotificationPreferences; title: string; descri
   { key: 'properties', title: 'Property alerts', description: 'New listings and saved-search matches' },
   { key: 'projects', title: 'New projects', description: 'Residential and commercial project updates' },
   { key: 'visits', title: 'Scheduled visits', description: 'New visit requests and booking updates' },
-  { key: 'messages', title: 'Messages', description: 'Direct messages and Admin announcements' },
+  { key: 'messages', title: 'Messages', description: 'Direct messages and conversation replies' },
   { key: 'announcements', title: 'Announcements', description: 'Important OG Landmark news and updates' },
   { key: 'promotional', title: 'Promotional', description: 'Offers, campaigns and market opportunities' },
   { key: 'account', title: 'Account & security', description: 'Listing approvals and security activity' },
@@ -27,20 +27,45 @@ export default function NotificationPreferencesScreen() {
   const insets = useSafeAreaInsets();
   const [preferences, setPreferences] = useState<NotificationPreferences | null>(null);
   const [saving, setSaving] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [saveError, setSaveError] = useState(false);
 
-  useEffect(() => {
-    getNotificationPreferences().then(setPreferences).catch(() => setPreferences({
-      properties: true, projects: true, announcements: true, promotional: true, account: true, system: true,
-      visits: true, messages: true, frequency: 'immediate',
-    }));
+  const loadPreferences = useCallback(async () => {
+    setLoadError(false);
+    setLoading(true);
+    try {
+      setPreferences(await getNotificationPreferences());
+    } catch {
+      setPreferences(null);
+      setLoadError(true);
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
-  const toggle = async (key: keyof NotificationPreferences, value: boolean) => {
-    if (!preferences) return;
+  useFocusEffect(useCallback(() => {
+    void loadPreferences();
+  }, [loadPreferences]));
+
+  const savePreference = async (
+    key: keyof NotificationPreferences,
+    value: NotificationPreferences[keyof NotificationPreferences],
+  ) => {
+    if (!preferences || saving) return;
+    const previous = preferences;
     setPreferences(current => current ? { ...current, [key]: value } : current);
     setSaving(String(key));
-    try { await updateNotificationPreferences({ [key]: value }); }
-    finally { setSaving(null); }
+    setSaveError(false);
+    try {
+      const saved = await updateNotificationPreferences({ [key]: value } as Partial<NotificationPreferences>);
+      setPreferences(current => current ? { ...current, ...saved } : saved);
+    } catch {
+      setPreferences(previous);
+      setSaveError(true);
+    } finally {
+      setSaving(null);
+    }
   };
 
   return (
@@ -53,13 +78,45 @@ export default function NotificationPreferencesScreen() {
           <Text style={[styles.eyebrow, { color: colors.action }]}>PREFERENCES</Text>
           <Text style={[styles.title, { color: colors.foreground }]}>Notifications</Text>
         </View>
-        {saving ? <ActivityIndicator size="small" color={colors.action} /> : <View style={{ width: 20 }} />}
+        {saving || loading ? <ActivityIndicator size="small" color={colors.action} /> : <View style={{ width: 20 }} />}
       </View>
-      {!preferences ? <ActivityIndicator color={colors.action} size="large" style={{ marginTop: 50 }} /> : (
+      {loading && !preferences ? (
+        <View style={styles.center}>
+          <ActivityIndicator color={colors.action} size="large" />
+          <Text style={[styles.centerText, { color: colors.mutedForeground }]}>Loading your preferences…</Text>
+        </View>
+      ) : loadError || !preferences ? (
+        <View style={styles.center}>
+          <View style={[styles.errorIcon, { backgroundColor: colors.secondary }]}>
+            <Feather name="alert-circle" size={24} color={colors.destructive} />
+          </View>
+          <Text style={[styles.errorTitle, { color: colors.foreground }]}>Could not load preferences</Text>
+          <Text style={[styles.centerText, { color: colors.mutedForeground }]}>
+            Your current notification settings were not changed. Check your connection and try again.
+          </Text>
+          <Pressable
+            accessibilityRole="button"
+            testID="notification-preferences-retry"
+            onPress={() => { void loadPreferences(); }}
+            style={[styles.retryButton, glassControlStyle(colors, 'action')]}
+          >
+            <Feather name="refresh-cw" size={15} color={colors.actionForeground} />
+            <Text style={[styles.retryText, { color: colors.actionForeground }]}>Try again</Text>
+          </Pressable>
+        </View>
+      ) : (
         <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: insets.bottom + 30 }} showsVerticalScrollIndicator={false}>
           <Text style={[styles.intro, { color: colors.mutedForeground }]}>
             Choose the updates you want from OG Landmark. Account and security alerts may remain mandatory.
           </Text>
+          {saveError ? (
+            <View testID="notification-preferences-save-error" style={[styles.saveError, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
+              <Feather name="alert-circle" size={16} color={colors.destructive} />
+              <Text style={[styles.saveErrorText, { color: colors.foreground }]}>
+                Could not save this change. Your previous setting has been restored.
+              </Text>
+            </View>
+          ) : null}
           <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
             {options.map((option, index) => (
               <View key={option.key} style={[styles.row, index < options.length - 1 && { borderBottomColor: colors.border, borderBottomWidth: 1 }]}>
@@ -74,7 +131,8 @@ export default function NotificationPreferencesScreen() {
                   <Switch
                     testID={`notification-preference-${option.key}`}
                     value={Boolean(preferences[option.key])}
-                    onValueChange={(value) => { void toggle(option.key, value); }}
+                    onValueChange={(value) => { void savePreference(option.key, value); }}
+                    disabled={saving !== null}
                     trackColor={{ false: colors.border, true: colors.action + '88' }}
                     thumbColor={preferences[option.key] ? colors.action : colors.mutedForeground}
                   />
@@ -90,13 +148,15 @@ export default function NotificationPreferencesScreen() {
               return (
                 <Pressable
                   key={city}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected, disabled: saving !== null }}
+                  testID={`notification-city-${city.toLowerCase().replaceAll(' ', '-')}`}
+                  disabled={saving !== null}
                   onPress={async () => {
                     const next = selected
                       ? (preferences.cities || []).filter(item => item !== city)
                       : [...(preferences.cities || []), city];
-                    setPreferences(current => current ? { ...current, cities: next } : current);
-                    setSaving('cities');
-                    try { await updateNotificationPreferences({ cities: next }); } finally { setSaving(null); }
+                    await savePreference('cities', next);
                   }}
                   style={[styles.cityChip, glassControlStyle(colors, selected ? 'selected' : 'secondary')]}
                 >
@@ -110,11 +170,11 @@ export default function NotificationPreferencesScreen() {
             {(['immediate', 'daily', 'weekly'] as const).map((frequency) => (
               <Pressable
                 key={frequency}
-                onPress={async () => {
-                  setPreferences(current => current ? { ...current, frequency } : current);
-                  setSaving('frequency');
-                  try { await updateNotificationPreferences({ frequency }); } finally { setSaving(null); }
-                }}
+                accessibilityRole="button"
+                accessibilityState={{ selected: preferences.frequency === frequency, disabled: saving !== null }}
+                testID={`notification-frequency-${frequency}`}
+                disabled={saving !== null}
+                onPress={() => { void savePreference('frequency', frequency); }}
                 style={[styles.frequencyItem, glassControlStyle(colors, preferences.frequency === frequency ? 'selected' : 'secondary')]}
               >
                 <Text style={[styles.frequencyText, { color: preferences.frequency === frequency ? colors.selectionForeground : colors.mutedForeground }]}>
@@ -123,6 +183,9 @@ export default function NotificationPreferencesScreen() {
               </Pressable>
             ))}
           </View>
+          <Text testID="notification-digest-schedule" style={[styles.smallHint, { color: colors.mutedForeground, marginTop: 9 }]}>
+            Daily updates arrive at 9:00am. Weekly updates arrive Monday at 9:00am, Asia/Karachi time.
+          </Text>
           <Pressable onPress={() => router.push('/notifications' as any)} style={[styles.historyButton, glassControlStyle(colors, 'secondary')]}>
             <Feather name="inbox" size={16} color={colors.action} />
             <Text style={[styles.historyText, { color: colors.action }]}>Open notification history</Text>
@@ -157,4 +220,12 @@ const styles = StyleSheet.create({
   frequencyText: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
   historyButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 12, borderWidth: 1, paddingVertical: 11, marginTop: 24 },
   historyText: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 30 },
+  centerText: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, textAlign: 'center', marginTop: 10 },
+  errorIcon: { width: 58, height: 58, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  errorTitle: { fontFamily: 'Inter_700Bold', fontSize: 16, marginTop: 15 },
+  retryButton: { minHeight: 42, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 12, paddingHorizontal: 16, marginTop: 16 },
+  retryText: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
+  saveError: { flexDirection: 'row', alignItems: 'center', gap: 9, borderWidth: 1, borderRadius: 12, padding: 12, marginBottom: 14 },
+  saveErrorText: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 11, lineHeight: 16 },
 });

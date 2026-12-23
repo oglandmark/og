@@ -4,6 +4,7 @@ import {
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
+import { useQueryClient } from '@tanstack/react-query';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import { useAuth } from '@/context/AuthContext';
@@ -29,6 +30,7 @@ const filters: Array<{ key: NotificationCategory | 'all'; label: string }> = [
   { key: 'visits', label: 'Visits' },
   { key: 'messages', label: 'Messages' },
   { key: 'announcements', label: 'Announcements' },
+  { key: 'promotional', label: 'Promotional' },
   { key: 'account', label: 'Account' },
   { key: 'system', label: 'System' },
 ];
@@ -59,6 +61,7 @@ export default function NotificationsScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { isLoggedIn } = useAuth();
+  const queryClient = useQueryClient();
   const [filter, setFilter] = useState<NotificationCategory | 'all'>('all');
   const [items, setItems] = useState<AppNotification[]>([]);
   const [loading, setLoading] = useState(true);
@@ -67,8 +70,13 @@ export default function NotificationsScreen() {
   const [page, setPage] = useState(1);
   const [unreadCount, setUnreadCount] = useState(0);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [markingAll, setMarkingAll] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const load = useCallback(async (nextPage = 1, replace = true, showLoading = true) => {
+    setLoadError(false);
     if (nextPage === 1) {
       if (showLoading) setLoading(true);
     } else {
@@ -81,7 +89,7 @@ export default function NotificationsScreen() {
       setHasMore(result.hasMore);
       setUnreadCount(result.unreadCount);
     } catch {
-      if (replace) setItems([]);
+      setLoadError(true);
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -116,10 +124,20 @@ export default function NotificationsScreen() {
 
   const openNotification = async (item: AppNotification) => {
     if (!item.isRead && !item.read) {
-      await markNotificationRead(item.notificationId || item.id).catch(() => undefined);
-      setUnreadCount((value) => Math.max(0, value - 1));
-      setItems((current) => current.map((entry) => entry.notificationId === item.notificationId
-        ? { ...entry, isRead: true, read: true } : entry));
+      try {
+        await markNotificationRead(item.notificationId || item.id);
+        const notificationKey = String(item.notificationId || item.id);
+        setUnreadCount((value) => Math.max(0, value - 1));
+        setItems((current) => current.map((entry) =>
+          String(entry.notificationId || entry.id) === notificationKey
+            ? { ...entry, isRead: true, read: true }
+            : entry
+        ));
+        void queryClient.invalidateQueries({ queryKey: ['notification-unread-count'] });
+        setActionError(null);
+      } catch {
+        setActionError('Could not update this notification. It will stay unread until the change is saved.');
+      }
     }
     if (item.propertyId || (item.entityType === 'property' && item.entityId)) {
       router.push({ pathname: '/property/[id]', params: { id: String(item.propertyId || item.entityId) } });
@@ -129,6 +147,43 @@ export default function NotificationsScreen() {
       router.push({ pathname: '/announcements/[id]', params: { id: String(item.announcementId || item.entityId) } });
     } else if (item.deepLink?.startsWith('/')) {
       router.push(item.deepLink as never);
+    }
+  };
+
+  const markAllRead = async () => {
+    if (markingAll || unreadCount === 0) return;
+    setMarkingAll(true);
+    setActionError(null);
+    try {
+      await markAllNotificationsRead(filter);
+      setItems((current) => current.map(item => ({ ...item, isRead: true, read: true })));
+      setUnreadCount(0);
+      void queryClient.invalidateQueries({ queryKey: ['notification-unread-count'] });
+    } catch {
+      setActionError('Could not mark notifications as read. Please try again.');
+    } finally {
+      setMarkingAll(false);
+    }
+  };
+
+  const removeNotification = async (item: AppNotification) => {
+    const notificationKey = String(item.notificationId || item.id);
+    if (deletingId) return;
+    setDeletingId(notificationKey);
+    setActionError(null);
+    try {
+      await deleteNotification(item.notificationId || item.id);
+      setItems((current) => current.filter((entry) =>
+        String(entry.notificationId || entry.id) !== notificationKey
+      ));
+      if (!item.isRead && !item.read) {
+        setUnreadCount((value) => Math.max(0, value - 1));
+      }
+      void queryClient.invalidateQueries({ queryKey: ['notification-unread-count'] });
+    } catch {
+      setActionError('Could not delete this notification. Please try again.');
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -152,14 +207,15 @@ export default function NotificationsScreen() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Mark all notifications as read"
-            onPress={async () => {
-              await markAllNotificationsRead(filter).catch(() => undefined);
-              setItems((current) => current.map(item => ({ ...item, isRead: true, read: true })));
-              setUnreadCount(0);
-            }}
-            style={[styles.markAll, glassControlStyle(colors, 'secondary')]}
+            accessibilityState={{ disabled: markingAll || unreadCount === 0 }}
+            testID="notification-mark-all-read"
+            disabled={markingAll || unreadCount === 0}
+            onPress={() => { void markAllRead(); }}
+            style={[styles.markAll, glassControlStyle(colors, 'secondary'), { opacity: markingAll || unreadCount === 0 ? 0.5 : 1 }]}
           >
-            <Feather name="check-circle" size={17} color={colors.action} />
+            {markingAll
+              ? <ActivityIndicator size="small" color={colors.action} />
+              : <Feather name="check-circle" size={17} color={colors.action} />}
           </Pressable>
         ) : <View style={{ width: 38, height: 38 }} />}
       </View>
@@ -169,6 +225,9 @@ export default function NotificationsScreen() {
           {filters.map((entry) => (
             <Pressable
               key={entry.key}
+              accessibilityRole="button"
+              accessibilityState={{ selected: filter === entry.key }}
+              testID={`notification-filter-${entry.key}`}
               onPress={() => handleFilter(entry.key)}
               style={[styles.filter, glassControlStyle(colors, filter === entry.key ? 'selected' : 'secondary')]}
             >
@@ -182,6 +241,25 @@ export default function NotificationsScreen() {
 
       {unreadCount > 0 ? (
         <Text style={[styles.unreadSummary, { color: colors.action }]}>{unreadCount} unread update{unreadCount === 1 ? '' : 's'}</Text>
+      ) : null}
+      {loadError && items.length > 0 ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Retry loading notifications"
+          testID="notifications-retry-banner"
+          onPress={() => { void load(1, true); }}
+          style={[styles.errorBanner, { backgroundColor: colors.secondary, borderColor: colors.border }]}
+        >
+          <Feather name="alert-circle" size={16} color={colors.destructive} />
+          <Text style={[styles.errorText, { color: colors.foreground }]}>Could not refresh notifications. Tap to retry.</Text>
+          <Feather name="refresh-cw" size={15} color={colors.action} />
+        </Pressable>
+      ) : null}
+      {actionError ? (
+        <View testID="notifications-action-error" style={[styles.errorBanner, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
+          <Feather name="alert-circle" size={16} color={colors.destructive} />
+          <Text style={[styles.errorText, { color: colors.foreground }]}>{actionError}</Text>
+        </View>
       ) : null}
 
       {!isLoggedIn ? (
@@ -212,9 +290,10 @@ export default function NotificationsScreen() {
       ) : (
         <FlatList
           data={items}
-          keyExtractor={(item) => item.notificationId || String(item.id)}
+          keyExtractor={(item) => String(item.notificationId || item.id)}
+          scrollEnabled={items.length > 0}
           contentContainerStyle={[styles.list, items.length === 0 && styles.emptyList, { paddingBottom: insets.bottom + 24 }]}
-          refreshControl={<BrandedRefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); void load(1, true, false); }} />}
+          refreshControl={Platform.OS === 'web' ? undefined : <BrandedRefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); void load(1, true, false); }} />}
           onEndReached={() => {
             if (hasMore && !loadingMore) void load(page + 1, false);
           }}
@@ -222,49 +301,83 @@ export default function NotificationsScreen() {
           ListEmptyComponent={(
             <View style={styles.center}>
               <View style={[styles.emptyIcon, { backgroundColor: colors.secondary }]}>
-                <Feather name="bell-off" size={26} color={colors.action} />
+                <Feather name={loadError ? 'alert-circle' : 'bell-off'} size={26} color={loadError ? colors.destructive : colors.action} />
               </View>
-              <Text style={[styles.emptyTitle, { color: colors.foreground }]}>No notifications yet</Text>
-              <Text style={[styles.centerText, { color: colors.mutedForeground }]}>
-                New property listings, projects and important updates will appear here.
+              <Text style={[styles.emptyTitle, { color: colors.foreground }]}>
+                {loadError ? 'Could not load notifications' : filter === 'all' ? 'No notifications yet' : 'No updates in this category'}
               </Text>
+              <Text style={[styles.centerText, { color: colors.mutedForeground }]}>
+                {loadError
+                  ? 'Check your connection and try again.'
+                  : filter === 'all'
+                    ? 'New property listings, projects and important updates will appear here.'
+                    : 'New updates in this category will appear here.'}
+              </Text>
+              {loadError ? (
+                <NavyGradientPressable
+                  accessibilityRole="button"
+                  testID="notifications-retry-empty"
+                  onPress={() => { void load(1, true); }}
+                  style={[styles.retryButton, glassControlStyle(colors, 'action')]}
+                >
+                  <Feather name="refresh-cw" size={15} color={colors.actionForeground} />
+                  <Text style={[styles.retryText, { color: colors.actionForeground }]}>Try again</Text>
+                </NavyGradientPressable>
+              ) : null}
             </View>
           )}
           ListFooterComponent={loadingMore ? <ActivityIndicator color={colors.action} style={{ marginVertical: 14 }} /> : undefined}
-          renderItem={({ item }) => (
-            <Pressable
-              onPress={() => { void openNotification(item); }}
-              style={({ pressed }) => [
-                styles.card,
-                { backgroundColor: item.isRead || item.read ? colors.card : colors.secondary, borderColor: colors.border, opacity: pressed ? 0.82 : 1 },
-              ]}
-            >
-              <NavyGradientSurface style={[styles.cardIcon, { backgroundColor: colors.action + '18' }]}>
-                <Feather name={notificationIcon(item)} size={18} color={colors.action} />
-              </NavyGradientSurface>
-              <View style={styles.cardBody}>
-                <View style={styles.cardHeading}>
-                  <Text style={[styles.cardTitle, { color: colors.foreground, fontFamily: item.isRead || item.read ? 'Inter_500Medium' : 'Inter_700Bold' }]} numberOfLines={2}>
-                    {item.title}
-                  </Text>
-                  {!item.isRead && !item.read ? <NavyGradientSurface style={[styles.dot, { backgroundColor: colors.action }]} /> : null}
-                </View>
-                <Text style={[styles.cardMessage, { color: colors.mutedForeground }]} numberOfLines={3}>{item.body || item.message}</Text>
-                <View style={styles.cardFooter}>
-                  <Text style={[styles.time, { color: colors.mutedForeground }]}>{relativeTime(item.createdAt)}</Text>
-                  <Text style={[styles.viewAction, { color: colors.action }]}>View <Feather name="arrow-up-right" size={11} color={colors.action} /></Text>
-                  <Pressable
-                    accessibilityLabel="Delete notification"
-                    hitSlop={8}
-                    onPress={() => { void deleteNotification(item.notificationId || item.id).then(() => setItems(current => current.filter(entry => entry.notificationId !== item.notificationId))).catch(() => undefined); }}
-                    style={[styles.deleteButton, glassControlStyle(colors, 'secondary')]}
-                  >
-                    <Feather name="trash-2" size={14} color={colors.mutedForeground} />
-                  </Pressable>
-                </View>
+          renderItem={({ item }) => {
+            const notificationKey = String(item.notificationId || item.id);
+            const isUnread = !item.isRead && !item.read;
+            return (
+              <View
+                style={[
+                  styles.card,
+                  { backgroundColor: isUnread ? colors.secondary : colors.card, borderColor: colors.border },
+                ]}
+              >
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Open notification: ${item.title}`}
+                  testID={`notification-open-${notificationKey}`}
+                  onPress={() => { void openNotification(item); }}
+                  style={({ pressed }) => [styles.cardMain, { opacity: pressed ? 0.82 : 1 }]}
+                >
+                  <NavyGradientSurface style={[styles.cardIcon, { backgroundColor: colors.action + '18' }]}>
+                    <Feather name={notificationIcon(item)} size={18} color={colors.action} />
+                  </NavyGradientSurface>
+                  <View style={styles.cardBody}>
+                    <View style={styles.cardHeading}>
+                      <Text style={[styles.cardTitle, { color: colors.foreground, fontFamily: isUnread ? 'Inter_700Bold' : 'Inter_500Medium' }]} numberOfLines={2}>
+                        {item.title}
+                      </Text>
+                      {isUnread ? <NavyGradientSurface style={[styles.dot, { backgroundColor: colors.action }]} /> : null}
+                    </View>
+                    <Text style={[styles.cardMessage, { color: colors.mutedForeground }]} numberOfLines={3}>{item.body || item.message}</Text>
+                    <View style={styles.cardFooter}>
+                      <Text style={[styles.time, { color: colors.mutedForeground }]}>{relativeTime(item.createdAt)}</Text>
+                      <Text style={[styles.viewAction, { color: colors.action }]}>View <Feather name="arrow-up-right" size={11} color={colors.action} /></Text>
+                    </View>
+                  </View>
+                </Pressable>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Delete notification"
+                  accessibilityState={{ disabled: deletingId !== null }}
+                  testID={`notification-delete-${notificationKey}`}
+                  hitSlop={8}
+                  disabled={deletingId !== null}
+                  onPress={() => { void removeNotification(item); }}
+                  style={[styles.deleteButton, glassControlStyle(colors, 'secondary')]}
+                >
+                  {deletingId === notificationKey
+                    ? <ActivityIndicator size="small" color={colors.action} />
+                    : <Feather name="trash-2" size={14} color={colors.mutedForeground} />}
+                </Pressable>
               </View>
-            </Pressable>
-          )}
+            );
+          }}
         />
       )}
     </View>
@@ -279,15 +392,18 @@ const styles = StyleSheet.create({
   eyebrow: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.4 },
   title: { fontFamily: 'PlayfairDisplay_600SemiBold', fontSize: 25, marginTop: 1 },
   markAll: { width: 38, height: 38, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  deleteButton: { width: 30, height: 30, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  deleteButton: { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', marginTop: 2 },
   filterRow: { maxHeight: 54, borderBottomWidth: 1 },
   filterRowContent: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 18, paddingBottom: 10 },
   filter: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10 },
   filterText: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
   unreadSummary: { fontFamily: 'Inter_600SemiBold', fontSize: 11, paddingHorizontal: 18, paddingTop: 14 },
+  errorBanner: { flexDirection: 'row', alignItems: 'center', gap: 9, marginHorizontal: 16, marginTop: 12, padding: 12, borderRadius: 12, borderWidth: 1 },
+  errorText: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 11, lineHeight: 16 },
   list: { padding: 16, gap: 10 },
   emptyList: { flexGrow: 1 },
-  card: { borderRadius: 16, padding: 14, flexDirection: 'row', gap: 12 },
+  card: { borderRadius: 16, padding: 12, borderWidth: 1, flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
+  cardMain: { flex: 1, flexDirection: 'row', gap: 12 },
   cardIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   cardBody: { flex: 1 },
   cardHeading: { flexDirection: 'row', alignItems: 'flex-start', gap: 7 },
@@ -301,6 +417,8 @@ const styles = StyleSheet.create({
   centerText: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, textAlign: 'center', marginTop: 10 },
   emptyIcon: { width: 62, height: 62, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   emptyTitle: { fontFamily: 'Inter_700Bold', fontSize: 16, marginTop: 16 },
+  retryButton: { minHeight: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 12, paddingHorizontal: 16, marginTop: 16 },
+  retryText: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   signInButton: { minHeight: 44, borderRadius: 13, paddingHorizontal: 18, marginTop: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   signInText: { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
 });

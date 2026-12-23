@@ -399,11 +399,41 @@ final class UserDashboardController extends Controller
             (string) ($item['userId'] ?? $item['recipientUserId'] ?? $item['recipientId'] ?? '') === $userId
             && empty($item['userDeletedAt'])
         ));
+        $hasPagination = $request->query->has('page')
+            || $request->query->has('limit')
+            || $request->query->has('category');
+        $values = $hasPagination ? $request->validate([
+            'page' => ['nullable', 'integer', 'min:1'],
+            'limit' => ['nullable', 'integer', 'min:1', 'max:100'],
+            'category' => ['nullable', 'in:all,properties,projects,visits,messages,announcements,promotional,account,system'],
+        ]) : [];
+        $category = $values['category'] ?? 'all';
+        if ($category !== 'all') {
+            $items = array_values(array_filter($items, fn (array $item): bool =>
+                ($item['category'] ?? 'system') === $category
+            ));
+        }
         usort($items, fn (array $a, array $b): int => strcmp(
             (string) ($b['createdAt'] ?? $b['timestamp'] ?? ''),
             (string) ($a['createdAt'] ?? $a['timestamp'] ?? '')
         ));
-        return response()->json($items);
+        if (! $hasPagination) return response()->json($items);
+
+        $page = (int) ($values['page'] ?? 1);
+        $limit = (int) ($values['limit'] ?? 25);
+        $total = count($items);
+        $unreadCount = count(array_filter($items, fn (array $item): bool =>
+            ! ($item['isRead'] ?? $item['read'] ?? false)
+        ));
+
+        return response()->json([
+            'items' => array_slice($items, ($page - 1) * $limit, $limit),
+            'page' => $page,
+            'limit' => $limit,
+            'total' => $total,
+            'hasMore' => $page * $limit < $total,
+            'unreadCount' => $unreadCount,
+        ]);
     }
 
     public function unreadNotificationCount(Request $request, LegacyDataStore $store): JsonResponse
@@ -438,7 +468,9 @@ final class UserDashboardController extends Controller
 
     public function markAllNotificationsRead(Request $request, LegacyDataStore $store): JsonResponse
     {
-        $values = $request->validate(['category' => ['nullable', 'string', 'max:32']]);
+        $values = $request->validate([
+            'category' => ['nullable', 'in:all,properties,projects,visits,messages,announcements,promotional,account,system'],
+        ]);
         $userId = $this->userId($request);
         $updated = $store->mutate(function (array &$data) use ($userId, $values): int {
             $count = 0;
@@ -484,7 +516,10 @@ final class UserDashboardController extends Controller
         ], is_array($preferences) ? $preferences : []));
     }
 
-    public function updateNotificationPreferences(Request $request, LegacyDataStore $store): JsonResponse
+    public function updateNotificationPreferences(
+        Request $request,
+        LegacyDataStore $store
+    ): JsonResponse
     {
         $values = $request->validate([
             'properties' => ['sometimes', 'boolean'], 'projects' => ['sometimes', 'boolean'],

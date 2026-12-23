@@ -16,6 +16,7 @@ import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useTabBarHeight } from '@/hooks/useTabBarHeight';
 // BlurView removed — crashes Android
 import { PropertyCard } from '@/components/PropertyCard';
+import { PublicProjectCard } from '@/components/PublicProjectCard';
 import { AnimatedReveal } from '@/components/AnimatedReveal';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
 import { glassControlStyle } from '@/components/glassControls';
@@ -2306,41 +2307,10 @@ function ProjectsList({ staticProjects, devProjects, loading, loadError, onRetry
       )}
       {devProjects.map((dp) => (
         <AnimatedReveal key={`developer-${dp.id}`} distance={14}>
-          <Pressable onPress={() => router.push(`/project/${dp.id}` as any)} accessibilityRole="button" accessibilityLabel={`View ${dp.name}`} style={[pj.card, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }]}>
-            {dp.coverImageUri ? (
-              <Image source={{ uri: dp.coverImageUri }} style={pj.image} resizeMode="cover" />
-            ) : (
-              <View style={[pj.imagePlaceholder, { backgroundColor: colors.marketplaceNavy }]}>
-                <Feather name="layers" size={22} color={colors.marketplaceGold} />
-              </View>
-            )}
-            <View style={pj.body}>
-              <View style={pj.topline}>
-                <View style={[pj.badge, { backgroundColor: colors.marketplaceLightBlue }]}>
-                  <Text style={[pj.badgeText, { color: colors.marketplaceBlue }]}>{dp.type || 'Development'}</Text>
-                </View>
-                <Text style={[pj.statusText, { color: colors.marketplaceMuted }]} numberOfLines={1}>
-                  {dp.developmentStatus || dp.status}
-                </Text>
-              </View>
-              <Text style={[pj.name, { color: colors.marketplaceNavy }]} numberOfLines={2}>{dp.name}</Text>
-              {(dp.tagline || dp.shortDescription) ? (
-                <Text style={[pj.dev, { color: colors.marketplaceMuted }]} numberOfLines={1}>
-                  {dp.tagline || dp.shortDescription}
-                </Text>
-              ) : null}
-              <View style={pj.meta}>
-                <Feather name="map-pin" size={11} color={colors.marketplaceBlue} />
-                <Text style={[pj.metaText, { color: colors.marketplaceMuted }]} numberOfLines={1}>
-                  {[dp.area, dp.city || dp.district].filter(Boolean).join(', ') || 'Location not provided'}
-                </Text>
-              </View>
-              <Text style={[pj.price, { color: colors.marketplaceNavy }]}>
-                {dp.startingPrice > 0 ? `From PKR ${formatPKR(dp.startingPrice)}` : 'Contact for price'}
-              </Text>
-            </View>
-            <Feather name="arrow-up-right" size={16} color={colors.marketplaceBlue} style={pj.arrow} />
-          </Pressable>
+          <PublicProjectCard
+            project={dp}
+            onPress={() => router.push(`/project/${dp.id}` as any)}
+          />
         </AnimatedReveal>
       ))}
     </>
@@ -2681,13 +2651,11 @@ const map = StyleSheet.create({
 const pj = StyleSheet.create({
   card:            { flexDirection: 'row', alignItems: 'stretch', borderRadius: 20, borderWidth: 1, marginBottom: 16, overflow: 'hidden', shadowOpacity: 0.08, shadowRadius: 12, shadowOffset: { width: 0, height: 5 }, elevation: 2 },
   image:           { width: 112, minHeight: 142 },
-  imagePlaceholder:{ width: 112, minHeight: 142, alignItems: 'center', justifyContent: 'center' },
   body:            { flex: 1, minWidth: 0, padding: 13, gap: 4 },
   topline:         { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 6 },
   badge:           { alignSelf: 'flex-start', borderRadius: 7, paddingHorizontal: 8, paddingVertical: 4, maxWidth: '72%' },
   badgeText:       { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.35 },
   sampleLabel:     { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 0.8 },
-  statusText:      { flexShrink: 1, fontFamily: 'Inter_600SemiBold', fontSize: 9, textAlign: 'right' },
   name:            { fontFamily: 'Inter_700Bold', fontSize: 15, lineHeight: 19, marginTop: 2 },
   dev:             { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14 },
   meta:            { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 2 },

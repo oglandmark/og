@@ -2039,7 +2039,7 @@ export default function HomeScreen() {
       {/* ─── PREMIUM PROJECTS ────────────────────────────────────────────── */}
       {(homeProjectsLoading || homeProjects.length > 0 || showProjectComingSoonCard) && (
         <AnimatedReveal delay={200}>
-          <SectionHeader eyebrow={homeSections.projectsEyebrow || 'PREMIUM PROJECTS'} title={homeSections.projectsTitle || 'Exceptional developments'} onViewAll={() => router.push({ pathname: '/explore', params: { category: 'Projects' } })} colors={colors} />
+          <SectionHeader eyebrow={homeSections.projectsEyebrow || 'PREMIUM PROJECTS'} title={homeSections.projectsTitle || 'Exceptional developments'} onViewAll={() => router.push('/project' as any)} colors={colors} />
           {homeProjectsLoading ? (
             <View style={[s.hRow, { paddingVertical: 28 }]}>
               <ActivityIndicator size="small" color={colors.splashGold} />

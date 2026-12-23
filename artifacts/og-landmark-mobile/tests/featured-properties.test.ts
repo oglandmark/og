@@ -5,6 +5,7 @@ import { test } from 'node:test';
 const home = readFileSync(new URL('../app/(tabs)/index.tsx', import.meta.url), 'utf8');
 const explore = readFileSync(new URL('../app/(tabs)/explore.tsx', import.meta.url), 'utf8');
 const projectDetail = readFileSync(new URL('../app/project/[id].tsx', import.meta.url), 'utf8');
+const publicProjectCard = readFileSync(new URL('../components/PublicProjectCard.tsx', import.meta.url), 'utf8');
 
 test('Home shows the complete Featured Properties title and fixes the known truncated label', () => {
   assert.match(home, /configuredFeaturedTitle\.toLowerCase\(\) === 'featured properti'/);
@@ -160,7 +161,7 @@ test('Home shows every public Admin-approved agent in the moving carousel', () =
 });
 
 test('Home project and tool actions remain connected to real app features', () => {
-  assert.match(home, /title=\{homeSections\.projectsTitle \|\| 'Exceptional developments'\} onViewAll=\{\(\) => router\.push\(\{ pathname: '\/explore', params: \{ category: 'Projects' \} \}\)/);
+  assert.match(home, /title=\{homeSections\.projectsTitle \|\| 'Exceptional developments'\} onViewAll=\{\(\) => router\.push\('\/project' as any\)\}/);
   assert.match(home, /label: 'Payment plans'[\s\S]*?kind: 'projects'/);
   assert.match(home, /tool\.kind === 'projects'[\s\S]*?category: 'Projects'/);
   assert.doesNotMatch(home, /label: 'Compare'|label: 'Installment calculator'/);
@@ -188,10 +189,10 @@ test('Home project cards give long titles, locations, and prices room to fit', (
 
 test('Project catalogue and details stay branded and use only supplied facts', () => {
   assert.match(explore, /SAMPLE<\/Text>/);
-  assert.match(explore, /dp\.developmentStatus \|\| dp\.status/);
-  assert.match(explore, /dp\.city \|\| dp\.district/);
-  assert.match(explore, /Location not provided/);
-  assert.match(explore, /From PKR \$\{formatPKR\(dp\.startingPrice\)\}/);
+  assert.match(publicProjectCard, /project\.developmentStatus \|\| project\.status/);
+  assert.match(publicProjectCard, /project\.city \|\| project\.district/);
+  assert.match(publicProjectCard, /Location not provided/);
+  assert.match(publicProjectCard, /formatPKR\(project\.startingPrice\)/);
   assert.match(projectDetail, /verificationStatus === 'Verified'/);
   assert.doesNotMatch(projectDetail, /Verified Developer/);
   assert.doesNotMatch(projectDetail, /30\.8136|73\.4519/);

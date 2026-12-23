@@ -18,6 +18,7 @@ import {
 } from '@/lib/api';
 import { clearLocalAccountData } from '@/lib/accountCleanup';
 import { deactivatePushTokenForUser } from '@/lib/pushNotifications';
+import { notificationIntroEligibilityStorageKey } from '@/lib/notificationOnboarding';
 
 // `buyer` remains accepted only for cached sessions from older app versions.
 export type Role = 'user' | 'buyer' | 'agent' | 'developer' | 'admin';
@@ -306,6 +307,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         companyName: payload.companyName,
         verificationStatus: 'pending' as const,
       };
+      await AsyncStorage.setItem(
+        notificationIntroEligibilityStorageKey(mapped.id),
+        'eligible',
+      ).catch(() => undefined);
       await login(mapped);
       if (res.token) await setToken(res.token);
       return { success: true };
@@ -324,6 +329,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         accountType: 'user' as const,
         verificationStatus: 'verified' as const,
       };
+      await AsyncStorage.setItem(
+        notificationIntroEligibilityStorageKey(mapped.id),
+        'eligible',
+      ).catch(() => undefined);
       await login(mapped);
       if (res.token) await setToken(res.token);
       return { success: true };

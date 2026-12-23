@@ -38,6 +38,7 @@ import {
 import { markNotificationRead } from '@/lib/api';
 import { getOnboardingCompletion } from '@/lib/onboarding';
 import {
+  notificationIntroEligibilityStorageKey,
   notificationIntroStorageKey,
   shouldShowNotificationIntro,
 } from '@/lib/notificationOnboarding';
@@ -241,30 +242,38 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
     const introTimer = setTimeout(() => {
       void (async () => {
         const storageKey = notificationIntroStorageKey(userId);
-        const [seen, permission] = await Promise.all([
+        const eligibilityKey = notificationIntroEligibilityStorageKey(userId);
+        const [eligible, seen, permission] = await Promise.all([
+          AsyncStorage.getItem(eligibilityKey).catch(() => null),
           AsyncStorage.getItem(storageKey).catch(() => null),
           getNotificationPermissionState(),
         ]);
         if (!active) return;
 
+        const registrationEligible = eligible === 'eligible';
         const alreadySeen = Boolean(seen);
         const shouldShow = shouldShowNotificationIntro({
           isLoggedIn,
           isHome: isHomeRoute,
           platform: Platform.OS,
+          registrationEligible,
           hasSeen: alreadySeen,
           permissionGranted: permission.granted,
           permissionSupported: permission.status !== 'unsupported',
         });
 
         if (shouldShow) {
+          await AsyncStorage.setItem(storageKey, 'seen').catch(() => undefined);
+          await AsyncStorage.removeItem(eligibilityKey).catch(() => undefined);
+          if (!active) return;
           setNotificationIntroCanAskAgain(permission.canAskAgain);
           setNotificationIntroVisible(true);
           return;
         }
 
-        if (alreadySeen || permission.granted || permission.status === 'unsupported') {
+        if (alreadySeen || registrationEligible || permission.granted || permission.status === 'unsupported') {
           await AsyncStorage.setItem(storageKey, 'seen').catch(() => undefined);
+          await AsyncStorage.removeItem(eligibilityKey).catch(() => undefined);
         }
       })().catch((error: unknown) => {
         console.warn('[push] Could not check the first-login notification prompt.', error);

@@ -160,7 +160,7 @@ export default function OnboardingScreen() {
               style={[styles.artwork, { height: pageHeight * (compact ? 0.72 : 0.78) }]}
               accessibilityLabel={`${slide.key} onboarding artwork`}
             />
-            <View style={[styles.header, Platform.OS !== 'android' && styles.headerLifted]}>
+            <View style={styles.header}>
               <View style={styles.headerSpacer} />
               <View style={styles.brand}>
                 <BrandMark compact showName={false} focused={false} markSize={34} />
@@ -277,7 +277,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     zIndex: 2,
   },
-  headerLifted: { marginTop: -12 },
   headerSpacer: { width: 44 },
   brand: {
     position: 'absolute',

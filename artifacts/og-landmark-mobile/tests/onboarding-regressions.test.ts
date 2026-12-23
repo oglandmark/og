@@ -110,6 +110,12 @@ test('onboarding sizes to the safe-area viewport and keeps controls on the wave 
   assert.match(onboarding, /fontSize: 13, lineHeight: 17/);
 });
 
+test('onboarding logo header stays below the safe area on all three slides', () => {
+  assert.match(onboarding, /paddingTop: topInset/);
+  assert.match(onboarding, /<View style=\{styles\.header\}>/);
+  assert.doesNotMatch(onboarding, /headerLifted|marginTop:\s*-\d/);
+});
+
 test('legacy onboarding controls still complete and route back to Home', () => {
   assert.match(onboarding, /markOnboardingComplete\(\)/);
   assert.match(onboarding, /completeOnboarding/);

@@ -12,7 +12,10 @@ import { openDirections } from '@/lib/locationService';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { formatAreaDisplay, formatPrice, properties, propertyImages, apiPropertyToProperty } from '@/lib/properties';
 import { getCompletePropertyAddress } from '@/lib/exploreCardPresentation';
-import { getPropertyDescriptionForDisplay } from '@/lib/propertyDetailPresentation';
+import {
+  getPropertyDescriptionForDisplay,
+  getValidPropertyCoordinates,
+} from '@/lib/propertyDetailPresentation';
 import { isDemoPropertyHidden } from '@/lib/demoPropertyVisibility';
 import { useDemoPropertyVisibility } from '@/context/DemoPropertyVisibilityContext';
 import { getProperty, incrementView, submitInquiry, bookAppointment, type ApiProperty } from '@/lib/api';
@@ -266,10 +269,6 @@ function InquiryModal({
                   <Text style={[iq.agentName, { color: colors.foreground }]}>{property.agent}</Text>
                   <Text style={[iq.agentTitle, { color: colors.mutedForeground }]}>{property.agentTitle}</Text>
                 </View>
-                <NavyGradientSurface style={[iq.verifiedBadge, { backgroundColor: colors.tealSoft }]}>
-                  <Feather name="check-circle" size={10} color={colors.teal} />
-                  <Text style={iq.verifiedText}>Verified</Text>
-                </NavyGradientSurface>
               </View>
 
               {/* Contact fields */}
@@ -715,6 +714,7 @@ function PropertyDetailScreen() {
   const smsUrl = `sms:${PUBLIC_CONTACT_PHONE}`;
   const bottomBarH = insets.bottom + 82;
   const displayDescription = getPropertyDescriptionForDisplay(property.description);
+  const propertyCoordinates = getValidPropertyCoordinates(property);
 
   const requireSignIn = (action: 'inquiry' | 'visit') => {
     if (isLoggedIn) return true;
@@ -739,9 +739,18 @@ function PropertyDetailScreen() {
 
   if (numId > 0 && propertyLoadState === 'loading') {
     return (
-      <View style={{ flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-        <Text style={{ color: colors.mutedForeground, fontFamily: 'Inter_500Medium', fontSize: 15 }}>
-          Loading property…
+      <View style={[styles.stateScreen, { backgroundColor: colors.marketplaceCanvas, paddingTop: insets.top, paddingBottom: insets.bottom }]}>
+        <View style={[styles.loadingHero, { backgroundColor: colors.marketplaceSegment }]} />
+        <View style={styles.loadingBody}>
+          <View style={[styles.loadingLine, styles.loadingLineWide, { backgroundColor: colors.marketplaceSegment }]} />
+          <View style={[styles.loadingLine, styles.loadingLineShort, { backgroundColor: colors.marketplaceSegment }]} />
+          <View style={[styles.loadingPanel, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
+            <View style={[styles.loadingLine, { backgroundColor: colors.marketplaceSegment }]} />
+            <View style={[styles.loadingLine, styles.loadingLineShort, { backgroundColor: colors.marketplaceSegment }]} />
+          </View>
+        </View>
+        <Text accessibilityRole="text" style={{ color: colors.mutedForeground, fontFamily: 'Inter_500Medium', fontSize: 13, marginTop: 18 }}>
+          Loading property details
         </Text>
       </View>
     );
@@ -749,7 +758,7 @@ function PropertyDetailScreen() {
 
   if (numId > 0 && propertyLoadState === 'error') {
     return (
-      <View style={{ flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
+      <View style={[styles.stateScreen, { backgroundColor: colors.marketplaceCanvas, paddingTop: insets.top, paddingBottom: insets.bottom }]}>
         <Feather name="alert-circle" size={32} color={colors.mutedForeground} />
         <Text style={{ color: colors.foreground, fontFamily: 'Inter_700Bold', fontSize: 18, marginTop: 14, textAlign: 'center' }}>
           This property is unavailable right now.
@@ -768,7 +777,7 @@ function PropertyDetailScreen() {
 
   if (demoWasRemoved) {
     return (
-      <View style={{ flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center', padding: 24 }}>
+      <View style={[styles.stateScreen, { backgroundColor: colors.marketplaceCanvas, paddingTop: insets.top, paddingBottom: insets.bottom }]}>
         <Feather name="trash-2" size={32} color={colors.mutedForeground} />
         <Text style={{ color: colors.foreground, fontFamily: 'Inter_700Bold', fontSize: 18, marginTop: 14, textAlign: 'center' }}>
           Demo listings are not part of the approved live property catalogue.
@@ -805,7 +814,7 @@ function PropertyDetailScreen() {
         >
           {images.map((img, i) => (
             <Pressable key={i} onPress={() => setGalleryVisible(true)} accessibilityLabel="Open full-screen gallery">
-            <Image source={img} style={{ width: screenWidth, height: 330 }} resizeMode="cover" />
+            <Image source={img} style={{ width: screenWidth, height: 352 }} resizeMode="cover" />
             </Pressable>
           ))}
         </ScrollView>
@@ -815,7 +824,13 @@ function PropertyDetailScreen() {
 
         {/* Back + Share + Save */}
         <View style={[styles.backRow, { top: topInset + 8 }]}>
-          <NavyGradientPressable onPress={() => router.back()} style={[styles.roundButton, glassControlStyle(colors, 'utility')]} hitSlop={8}>
+          <NavyGradientPressable
+            onPress={() => router.back()}
+            style={[styles.roundButton, glassControlStyle(colors, 'utility')]}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel="Go back to property results"
+          >
             <Feather name="arrow-left" size={20} color={colors.actionForeground} />
           </NavyGradientPressable>
           <View style={styles.topActions}>
@@ -837,7 +852,7 @@ function PropertyDetailScreen() {
               accessibilityLabel={`${isSaved(property.id) ? 'Remove from' : 'Add to'} favorites: ${property.title}`}
               testID={`detail-save-property-${property.id}`}
             >
-              <Feather name="heart" size={19} color="#FFFDF7" />
+              <Feather name="heart" size={19} color="#FFFDF7" fill={isSaved(property.id) ? '#FFFDF7' : 'transparent'} />
             </Pressable>
           </View>
         </View>
@@ -906,8 +921,8 @@ function PropertyDetailScreen() {
             <View style={styles.location}>
               <Feather name="map-pin" size={14} color={colors.marketplaceBlue} />
               <Text style={[styles.locationText, { color: colors.marketplaceMuted }]}>
-                {property.coordinatesProvided
-                  ? `Pinned location · ${property.lat.toFixed(5)}, ${property.lng.toFixed(5)}`
+                {propertyCoordinates
+                  ? `Pinned location · ${propertyCoordinates.latitude.toFixed(5)}, ${propertyCoordinates.longitude.toFixed(5)}`
                   : getCompletePropertyAddress(property)}
               </Text>
             </View>
@@ -972,7 +987,7 @@ function PropertyDetailScreen() {
             <NavyGradientSurface style={[styles.docCard, { backgroundColor: colors.marketplaceBlue, borderColor: colors.marketplaceGold + '99' }]}>
               <View style={styles.docHeader}>
                 <Feather name="shield" size={14} color={colors.marketplaceGold} />
-                <Text style={[styles.docTitle, { color: colors.actionForeground }]}>Verified listing</Text>
+                <Text style={[styles.docTitle, { color: colors.actionForeground }]}>OG Verified</Text>
               </View>
               <View style={styles.docVerifiedHeading}>
                 <View style={[styles.docVerifiedIcon, { backgroundColor: colors.marketplaceGold }]}>
@@ -1024,7 +1039,6 @@ function PropertyDetailScreen() {
           <>
             <View style={[styles.sectionHeadingRow, styles.sectionHeading]}>
               <View style={styles.sectionHeadingLeft}><View style={[styles.goldMarker, { backgroundColor: colors.marketplaceGold }]} /><Text style={[styles.sectionTitle, styles.sectionTitleInRow, { color: colors.marketplaceNavy }]}>Amenities</Text></View>
-              {property.verified === true ? <Text style={[styles.verifiedLabel, { color: colors.marketplaceGoldForeground, backgroundColor: colors.marketplaceGold + '35' }]}>VERIFIED</Text> : null}
             </View>
             <View style={[styles.amenityPanel, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
               <View style={styles.amenityGrid}>
@@ -1073,7 +1087,7 @@ function PropertyDetailScreen() {
               <AgriRow
                 icon="droplet"
                 label="Nehri (Canal) Water"
-                value={property.agriDetails.nehriWater ? '✅ Available' : '❌ Not available'}
+                value={property.agriDetails.nehriWater ? 'Available' : 'Not available'}
                 colors={colors}
                 accent={property.agriDetails.nehriWater ? colors.teal : '#001F3F'}
               />
@@ -1081,7 +1095,7 @@ function PropertyDetailScreen() {
               <AgriRow
                 icon="zap"
                 label="Tube Well"
-                value={property.agriDetails.tubeWell ? '✅ Installed' : '❌ Not installed'}
+                value={property.agriDetails.tubeWell ? 'Installed' : 'Not installed'}
                 colors={colors}
                 accent={property.agriDetails.tubeWell ? colors.teal : '#001F3F'}
               />
@@ -1106,28 +1120,11 @@ function PropertyDetailScreen() {
                 <AgriRow icon="users" label="Union Council" value={property.agriDetails.unionCouncil} colors={colors} accent={colors.teal} />
               )}
               {/* GPS */}
-              {property.agriDetails.gpsBoundary && (
+              {propertyCoordinates && property.agriDetails.gpsBoundary && (
                 <AgriRow icon="crosshair" label="GPS Boundary" value={property.agriDetails.gpsBoundary} colors={colors} accent={colors.teal} isLast />
               )}
             </NavyGradientSurface>
           </>
-        )}
-
-        {property.investmentScore && property.landSize && (
-          <NavyGradientSurface style={[styles.intelligenceCard, { backgroundColor: colors.actionDeep }]}>
-            <View style={styles.intelligenceTop}>
-              <View>
-                <Text style={styles.intelligenceEyebrow}>INVESTMENT SCORE</Text>
-                <Text style={styles.intelligenceTitle}>OG Landmark rating</Text>
-              </View>
-              <NavyGradientSurface style={[styles.scoreCircle, { backgroundColor: colors.gold }]}>
-                <Text style={[styles.scoreNumber, { color: colors.goldForeground }]}>{property.investmentScore.toFixed(1)}</Text>
-                <Text style={[styles.scoreOutOf, { color: colors.goldForeground }]}>/10</Text>
-              </NavyGradientSurface>
-            </View>
-            <Text style={styles.intelligenceCopy}>OG Landmark investment rating based on location, construction quality, amenities, and projected market growth.</Text>
-            <Text style={styles.landSize}>{property.landSize}</Text>
-          </NavyGradientSurface>
         )}
 
         <View style={styles.sectionHeading}><View style={[styles.goldMarker, { backgroundColor: colors.marketplaceGold }]} /><Text style={[styles.sectionTitle, { color: colors.marketplaceNavy }]}>Location</Text></View>
@@ -1157,7 +1154,7 @@ function PropertyDetailScreen() {
             <LocationLine label="District" value={property.locationDetails.district || '—'} colors={colors} />
             <LocationLine label="Tehsil" value={property.locationDetails.tehsil || '—'} colors={colors} />
             <LocationLine label="Village / Mauza" value={property.locationDetails.village || '—'} colors={colors} />
-            {(property.coordinatesProvided || property.isDemo) && property.locationDetails.gps ? (
+            {propertyCoordinates && property.locationDetails.gps ? (
               <LocationLine label="GPS Coordinates" value={property.locationDetails.gps} colors={colors} />
             ) : null}
           </View>
@@ -1274,20 +1271,10 @@ function PropertyDetailMap({
   property: (typeof properties)[number];
   colors: ReturnType<typeof useColors>;
 }) {
-  const latitude = Number.isFinite(property.location?.latitude)
-    ? property.location!.latitude!
-    : property.lat;
-  const longitude = Number.isFinite(property.location?.longitude)
-    ? property.location!.longitude!
-    : property.lng;
-
-  const hasCoords =
-    (property.coordinatesProvided === true || property.isDemo === true) &&
-    isFinite(latitude) &&
-    isFinite(longitude) &&
-    !(latitude === 0 && longitude === 0) &&
-    latitude >= -90 && latitude <= 90 &&
-    longitude >= -180 && longitude <= 180;
+  const coordinates = getValidPropertyCoordinates(property);
+  const latitude = coordinates?.latitude;
+  const longitude = coordinates?.longitude;
+  const hasCoords = coordinates !== null;
 
   return (
     <View style={[styles.detailMapCard, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }]}>
@@ -1301,8 +1288,8 @@ function PropertyDetailMap({
           </View>
         ) : (
           <StaticMap
-            latitude={latitude}
-            longitude={longitude}
+            latitude={latitude!}
+            longitude={longitude!}
             satellite={false}
             interactive
           />
@@ -1333,16 +1320,20 @@ function PropertyDetailMap({
               styles.detailMapAction,
               { backgroundColor: colors.marketplaceSurface, flex: 1, opacity: pressed ? 0.72 : 1 },
             ]}
+            accessibilityRole="button"
+            accessibilityLabel="Open this property location in Maps"
           >
             <Feather name="map-pin" size={13} color={colors.marketplaceNavy} />
             <Text style={[styles.detailMapActionText, { color: colors.marketplaceNavy }]}>Open in Maps</Text>
           </Pressable>
           <NavyGradientPressable
-            onPress={() => openDirections(latitude, longitude)}
+            onPress={() => openDirections(latitude!, longitude!)}
             style={({ pressed }) => [
               styles.detailMapAction,
               { ...glassControlStyle(colors, 'action'), flex: 1, opacity: pressed ? 0.72 : 1 },
             ]}
+            accessibilityRole="button"
+            accessibilityLabel="Get directions to this property"
           >
             <Feather name="navigation" size={13} color={colors.marketplaceSurface} />
             <Text style={[styles.detailMapActionText, { color: colors.marketplaceSurface }]}>Get Directions</Text>
@@ -1390,7 +1381,7 @@ function AgriRow({ icon, label, value, colors, accent, isLast }: {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  imageWrap: { height: 330, position: 'relative' },
+  imageWrap: { height: 352, position: 'relative' },
   image: { width: '100%', height: '100%' },
   imageTap: { flex: 1 },
   imageShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0, 31, 63, 0.23)' },
@@ -1403,7 +1394,7 @@ const styles = StyleSheet.create({
   imageLabel: { position: 'absolute', bottom: 18, left: 20, backgroundColor: brandColors.light.gold, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7 },
   imageStatusBadge: { backgroundColor: brandColors.light.gold, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7 },
   imageLabelText: { color: '#FFFDF7', fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 0.5 },
-  content: { paddingHorizontal: 20, paddingTop: 20 },
+  content: { paddingHorizontal: 20, paddingTop: 21 },
   detailTop: { gap: 13 },
   detailTitleWrap: { flex: 1 },
   eyebrow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
@@ -1417,7 +1408,7 @@ const styles = StyleSheet.create({
   price: { fontFamily: 'Inter_700Bold', fontSize: 25, letterSpacing: -0.3 },
   priceNegotiablePill: { borderWidth: 1, borderRadius: 9, paddingHorizontal: 9, paddingVertical: 6 },
   priceNegotiableText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
-  features: { borderWidth: 1, borderRadius: 22, marginTop: 22, paddingVertical: 15, flexDirection: 'row', justifyContent: 'space-around', shadowOpacity: 0.08, shadowRadius: 13, shadowOffset: { width: 0, height: 5 }, elevation: 2 },
+  features: { borderWidth: 1, borderRadius: 22, marginTop: 22, paddingVertical: 17, flexDirection: 'row', justifyContent: 'space-around', shadowOpacity: 0.08, shadowRadius: 13, shadowOffset: { width: 0, height: 5 }, elevation: 2 },
   feature: { flex: 1, alignItems: 'center', gap: 4, paddingHorizontal: 3 },
   featureDivider: { borderRightWidth: 1 },
   featureIconBox: { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginBottom: 1 },
@@ -1493,7 +1484,7 @@ const styles = StyleSheet.create({
   documentChipText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
   actionRow:     { flexDirection: 'row', gap: 9, marginTop: 20 },
   sectionSpacer: { height: 20 },
-  cta: { minHeight: 40, borderRadius: 17, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 },
+  cta: { minHeight: 46, borderRadius: 17, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8, paddingHorizontal: 12 },
   secondaryCta: { flex: 0.85, borderWidth: 1 },
   primaryCta: { flex: 1.35 },
   bookVisitCta: { borderWidth: 1 },
@@ -1527,11 +1518,11 @@ const styles = StyleSheet.create({
   listedPillText:  { fontFamily: 'Inter_400Regular', fontSize: 9 },
   // ── Fixed bottom contact bar ────────────────────────────────────────────────
   fixedBar:     { position: 'absolute', left: 14, right: 14, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 9, paddingTop: 9, paddingBottom: 9, borderRadius: 22, shadowOpacity: 0.15, shadowRadius: 18, shadowOffset: { width: 0, height: 5 }, elevation: 10 },
-  fixedIconBtn: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
-  fixedInquiryBtn: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
-  fixedCallBtn: { flex: 1, height: 46, borderRadius: 15, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7 },
+  fixedIconBtn: { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+  fixedInquiryBtn: { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+  fixedCallBtn: { flex: 1, minWidth: 0, minHeight: 46, borderRadius: 15, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, paddingHorizontal: 5 },
   fixedCallTxt: { fontFamily: 'Inter_700Bold', fontSize: 13 },
-  fixedWaBtn:   { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  fixedWaBtn:   { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   // ── Property detail Mapbox location card ────────────────────────────────────
   detailMapCard:         { borderRadius: 22, overflow: 'hidden', marginBottom: 12, elevation: 2, shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
   detailMapSurface:      { height: 250, overflow: 'hidden', position: 'relative' },
@@ -1542,5 +1533,12 @@ const styles = StyleSheet.create({
   detailMapActions:      { flexDirection: 'row', borderTopWidth: 1 },
   detailMapAction:       { height: 46, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 0 },
   detailMapActionText:   { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
+  stateScreen: { flex: 1, justifyContent: 'center', paddingHorizontal: 24 },
+  loadingHero: { width: '100%', height: 230, borderRadius: 24, marginBottom: 22 },
+  loadingBody: { gap: 11 },
+  loadingLine: { height: 13, width: '68%', borderRadius: 7 },
+  loadingLineWide: { width: '84%', height: 19 },
+  loadingLineShort: { width: '42%' },
+  loadingPanel: { borderWidth: 1, borderRadius: 18, padding: 18, gap: 13, marginTop: 10 },
 });
 

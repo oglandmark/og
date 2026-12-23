@@ -18,6 +18,43 @@ export type PropertyDetailMetadata = {
   documents: string[];
 };
 
+export type PropertyCoordinateSource = {
+  lat?: number | null;
+  lng?: number | null;
+  coordinatesProvided?: boolean;
+  isDemo?: boolean;
+  location?: {
+    latitude?: number | null;
+    longitude?: number | null;
+  } | null;
+};
+
+/**
+ * Coordinates are displayable only when the listing explicitly supplied a
+ * complete, geographically valid pair. A demo flag alone is not a source of
+ * location data, and absent API coordinates must never fall back to zero.
+ */
+export function getValidPropertyCoordinates(
+  property: PropertyCoordinateSource,
+): { latitude: number; longitude: number } | null {
+  if (property.coordinatesProvided !== true) return null;
+
+  const locationPairIsComplete =
+    Number.isFinite(property.location?.latitude) &&
+    Number.isFinite(property.location?.longitude);
+  const latitude = locationPairIsComplete ? property.location!.latitude! : property.lat;
+  const longitude = locationPairIsComplete ? property.location!.longitude! : property.lng;
+  if (
+    !Number.isFinite(latitude) ||
+    !Number.isFinite(longitude) ||
+    latitude === 0 && longitude === 0 ||
+    latitude! < -90 || latitude! > 90 ||
+    longitude! < -180 || longitude! > 180
+  ) return null;
+
+  return { latitude: latitude!, longitude: longitude! };
+}
+
 function asTrimmedString(value: unknown): string | undefined {
   return typeof value === 'string' && value.trim() ? value.trim() : undefined;
 }

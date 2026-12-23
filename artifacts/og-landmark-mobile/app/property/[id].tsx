@@ -1456,7 +1456,7 @@ const styles = StyleSheet.create({
   listingMetaLastRow: { borderBottomWidth: 0 },
   metaLabel: { flexShrink: 0, fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.1 },
   metaValue: { flex: 1, minWidth: 0, textAlign: 'right', fontFamily: 'Inter_600SemiBold', fontSize: 12, lineHeight: 18 },
-  mapCard: { borderRadius: 20, overflow: 'hidden', marginTop: 16, shadowColor: '#001F3F', shadowOpacity: 0.06, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 2 },
+  mapCard: { borderRadius: 20, overflow: 'hidden', marginTop: 1, shadowColor: '#001F3F', shadowOpacity: 0.06, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 2 },
   mapSurface: { height: 188, overflow: 'hidden', position: 'relative' },
   mapRoad: { position: 'absolute', height: 18, borderRadius: 10, transform: [{ rotate: '28deg' }] },
   roadOne: { width: '120%', top: 58, left: -24 },
@@ -1542,7 +1542,7 @@ const styles = StyleSheet.create({
   fixedCallTxt: { fontFamily: 'Inter_700Bold', fontSize: 13 },
   fixedWaBtn:   { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   // ── Property detail Mapbox location card ────────────────────────────────────
-  detailMapCard:         { borderRadius: 22, overflow: 'hidden', marginBottom: 12, elevation: 2, shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
+  detailMapCard:         { borderRadius: 22, overflow: 'hidden', marginTop: 16, marginBottom: 12, elevation: 2, shadowOpacity: 0.08, shadowRadius: 14, shadowOffset: { width: 0, height: 6 } },
   detailMapSurface:      { height: 250, overflow: 'hidden', position: 'relative' },
   detailMapNoCoords:     { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', gap: 10 },
   detailMapNoCoordsText: { fontFamily: 'Inter_400Regular', fontSize: 13 },

@@ -114,5 +114,5 @@ test('location summary uses spacious stacked metadata rows', () => {
   assert.match(screen, /listingMetaRows\.map\(\(row, index\)/);
   assert.match(screen, /listingMetaRow:\s*\{[^}]*minHeight: 52[^}]*borderBottomWidth: 1/);
   assert.match(screen, /metaValue:\s*\{[^}]*flex: 1[^}]*textAlign: 'right'/);
-  assert.match(screen, /mapCard:\s*\{[^}]*marginTop: 16/);
+  assert.match(screen, /detailMapCard:\s*\{[^}]*marginTop: 16/);
 });

@@ -108,3 +108,10 @@ test('About this property uses a full-width, wrapping description card', () => {
   assert.match(screen, /documentChipText:\s*\{[^}]*flexShrink: 1/);
   assert.doesNotMatch(screen, /<Text[^>]*styles\.aboutDescriptionText[^>]*numberOfLines=/);
 });
+
+test('location summary uses spacious stacked metadata rows', () => {
+  assert.match(screen, /const listingMetaRows = \[/);
+  assert.match(screen, /listingMetaRows\.map\(\(row, index\)/);
+  assert.match(screen, /listingMetaRow:\s*\{[^}]*minHeight: 52[^}]*borderBottomWidth: 1/);
+  assert.match(screen, /metaValue:\s*\{[^}]*flex: 1[^}]*textAlign: 'right'/);
+});

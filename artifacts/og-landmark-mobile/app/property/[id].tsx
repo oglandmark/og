@@ -715,6 +715,11 @@ function PropertyDetailScreen() {
   const bottomBarH = insets.bottom + 82;
   const displayDescription = getPropertyDescriptionForDisplay(property.description);
   const propertyCoordinates = getValidPropertyCoordinates(property);
+  const listingMetaRows = [
+    { label: 'PROPERTY TYPE', value: property.type },
+    { label: 'STATUS', value: property.status },
+    ...(property.listedDate ? [{ label: 'LISTED', value: shortListedDate(property.listedDate) }] : []),
+  ];
 
   const requireSignIn = (action: 'inquiry' | 'visit') => {
     if (isLoggedIn) return true;
@@ -1136,21 +1141,21 @@ function PropertyDetailScreen() {
         )}
 
         <View style={styles.sectionHeading}><View style={[styles.goldMarker, { backgroundColor: colors.marketplaceGold }]} /><Text style={[styles.sectionTitle, { color: colors.marketplaceNavy }]}>Location</Text></View>
-        <View style={[styles.listingMeta, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
-          <View style={styles.locationMetaItem}>
-            <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>PROPERTY TYPE</Text>
-            <Text style={[styles.metaValue, { color: colors.foreground }]}>{property.type}</Text>
-          </View>
-          <View style={styles.locationMetaItem}>
-            <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>STATUS</Text>
-            <Text style={[styles.metaValue, { color: colors.foreground }]}>{property.status}</Text>
-          </View>
-          {property.listedDate ? (
-            <View style={styles.locationMetaItem}>
-              <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>LISTED</Text>
-              <Text style={[styles.metaValue, { color: colors.foreground }]}>{shortListedDate(property.listedDate)}</Text>
+        <View style={[styles.listingMeta, { backgroundColor: colors.marketplaceSurface }]}>
+          {listingMetaRows.map((row, index) => (
+            <View
+              key={row.label}
+              style={[
+                styles.listingMetaRow,
+                index < listingMetaRows.length - 1
+                  ? { borderBottomColor: colors.marketplaceBorder }
+                  : styles.listingMetaLastRow,
+              ]}
+            >
+              <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>{row.label}</Text>
+              <Text style={[styles.metaValue, { color: colors.foreground }]}>{row.value}</Text>
             </View>
-          ) : null}
+          ))}
         </View>
 
         {/* ── Mapbox location card ───────────────────────────────── */}
@@ -1446,10 +1451,11 @@ const styles = StyleSheet.create({
   scoreOutOf: { fontFamily: 'Inter_500Medium', fontSize: 9, marginTop: -2 },
   intelligenceCopy: { color: '#FFFDF7CC', fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 15, marginTop: 13 },
   landSize: { color: brandColors.light.splashWhite, fontFamily: 'Inter_600SemiBold', fontSize: 10, lineHeight: 16, marginTop: 12 },
-  listingMeta: { borderWidth: 1, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 16, flexDirection: 'row', justifyContent: 'space-between', gap: 8 },
-  locationMetaItem: { flex: 1, minWidth: 0 },
-  metaLabel: { fontFamily: 'Inter_700Bold', fontSize: 8, letterSpacing: 1.1, marginBottom: 7 },
-  metaValue: { fontFamily: 'Inter_600SemiBold', fontSize: 11, maxWidth: 100, lineHeight: 16 },
+  listingMeta: { borderRadius: 20, paddingHorizontal: 17, paddingVertical: 5, shadowColor: '#001F3F', shadowOpacity: 0.05, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
+  listingMetaRow: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16, borderBottomWidth: 1 },
+  listingMetaLastRow: { borderBottomWidth: 0 },
+  metaLabel: { flexShrink: 0, fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.1 },
+  metaValue: { flex: 1, minWidth: 0, textAlign: 'right', fontFamily: 'Inter_600SemiBold', fontSize: 12, lineHeight: 18 },
   mapCard: { borderRadius: 20, overflow: 'hidden', marginTop: 1, shadowColor: '#001F3F', shadowOpacity: 0.06, shadowRadius: 14, shadowOffset: { width: 0, height: 6 }, elevation: 2 },
   mapSurface: { height: 188, overflow: 'hidden', position: 'relative' },
   mapRoad: { position: 'absolute', height: 18, borderRadius: 10, transform: [{ rotate: '28deg' }] },

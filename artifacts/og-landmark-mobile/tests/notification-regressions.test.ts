@@ -44,7 +44,7 @@ test('mobile notification contract includes pagination, preferences and deep lin
   assert.match(api, /updateNotificationPreferences/);
   assert.match(api, /normalizeNotificationPage\(response, options\)/);
   assert.match(center, /onEndReached/);
-  assert.match(center, /resolveNotificationDestination/);
+  assert.match(center, /markNotificationAsRead/);
   assert.match(notificationNavigation, /detailDestination\('property'/);
   assert.match(notificationNavigation, /announcementMatch/);
 });
@@ -128,7 +128,10 @@ test('notification center preserves data on failures and syncs read and delete c
   assert.match(center, /notification-mark-all-read/);
   assert.match(center, /cardMain/);
   assert.doesNotMatch(center, /View details/);
-  assert.match(center, /Open notification:/);
+  assert.match(center, /notification-card-\$\{notificationKey\}/);
+  const cardHandler = center.match(/const markNotificationAsRead = async \(item: AppNotification\) => \{[\s\S]*?\n  \};/)?.[0];
+  assert.ok(cardHandler);
+  assert.doesNotMatch(cardHandler, /router\.push|resolveNotificationDestination/);
   assert.match(center, /refreshControl=\{Platform\.OS === 'web' \? undefined/);
 });
 

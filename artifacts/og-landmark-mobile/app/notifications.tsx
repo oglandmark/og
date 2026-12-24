@@ -20,7 +20,6 @@ import {
   type NotificationCategory,
 } from '@/lib/api';
 import { subscribeToReceivedNotifications } from '@/lib/pushNotifications';
-import { resolveNotificationDestination } from '@/lib/notificationNavigation';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
@@ -128,7 +127,7 @@ export default function NotificationsScreen() {
     };
   }, [isLoggedIn, load]));
 
-  const openNotification = async (item: AppNotification) => {
+  const markNotificationAsRead = async (item: AppNotification) => {
     if (!item.isRead && !item.read) {
       try {
         await markNotificationRead(item.notificationId || item.id);
@@ -145,8 +144,6 @@ export default function NotificationsScreen() {
         setActionError('Could not update this notification. It will stay unread until the change is saved.');
       }
     }
-    const destination = resolveNotificationDestination(item);
-    if (destination) router.push(destination as never);
   };
 
   const markAllRead = async () => {
@@ -355,9 +352,9 @@ export default function NotificationsScreen() {
               >
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityLabel={`Open notification: ${item.title}`}
-                  testID={`notification-open-${notificationKey}`}
-                  onPress={() => { void openNotification(item); }}
+                  accessibilityLabel={isUnread ? `Mark notification as read: ${item.title}` : `Notification: ${item.title}`}
+                  testID={`notification-card-${notificationKey}`}
+                  onPress={() => { void markNotificationAsRead(item); }}
                   style={({ pressed }) => [styles.cardMain, { opacity: pressed ? 0.82 : 1 }]}
                 >
                   <NavyGradientSurface style={[styles.cardIcon, { backgroundColor: colors.actionSoft }]}>

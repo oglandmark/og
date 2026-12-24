@@ -89,6 +89,13 @@ const TYPE_GROUPS: { label: string; category: PropCategory; icon: keyof typeof F
   { label: 'Projects',     category: 'project',     icon: 'layers' },
 ];
 
+const PRIMARY_TYPE_TILES: { key: string; label: string; icon: keyof typeof Feather.glyphMap }[] = [
+  { key: 'House', label: 'House', icon: 'home' },
+  { key: 'Apartment', label: 'Apartment', icon: 'grid' },
+  { key: 'Residential Plot', label: 'Plot', icon: 'map-pin' },
+  { key: 'Shop', label: 'Commercial', icon: 'briefcase' },
+];
+
 const PURPOSES = ['Sale', 'Rent', 'Lease'] as const;
 type Purpose = (typeof PURPOSES)[number];
 
@@ -1117,6 +1124,16 @@ function PropertyTypeIcon({ type, colors, size = 24 }: { type: string; colors: a
 }
 
 function StepType({ form, update, colors }: { form: Form; update: (p: Partial<Form>) => void; colors: any }) {
+  const [activeGroup, setActiveGroup] = useState<PropCategory>(categoryOf(form.propertyType));
+  const [showMoreTypes, setShowMoreTypes] = useState<boolean | null>(null);
+  const isPrimaryType = PRIMARY_TYPE_TILES.some((tile) => tile.key === form.propertyType);
+  const showAllTypes = showMoreTypes ?? !isPrimaryType;
+  const typesInGroup = PROPERTY_TYPES.filter((type) => type.category === activeGroup);
+
+  useEffect(() => {
+    setActiveGroup(categoryOf(form.propertyType));
+  }, [form.propertyType]);
+
   const handleTypeSelect = (key: string) => {
     const purposes = purposesFor(key);
     const newPurpose = purposes.includes(form.purpose) ? form.purpose : purposes[0];
@@ -1126,15 +1143,73 @@ function StepType({ form, update, colors }: { form: Form; update: (p: Partial<Fo
   return (
     <AnimatedReveal>
       <SectionHeading title="Property type" colors={colors} />
-      {TYPE_GROUPS.map((group) => (
-        <View key={group.category}>
-          <View style={s.typeCategoryHeading}>
-            <Feather name={group.icon} size={13} color={colors.action} />
-            <Text style={[s.typeCategoryLabel, { color: colors.mutedForeground }]}>{group.label}</Text>
-            <View style={[s.typeCategoryRule, { backgroundColor: colors.border }]} />
-          </View>
-          <View style={s.primaryTypeGrid}>
-            {PROPERTY_TYPES.filter((type) => type.category === group.category).map((type) => {
+      <View style={s.primaryTypeGrid}>
+        {PRIMARY_TYPE_TILES.map((tile) => {
+          const typeCategory = categoryOf(form.propertyType);
+          const active = tile.key === form.propertyType
+            || (tile.label === 'Plot' && typeCategory === 'plot')
+            || (tile.label === 'Commercial' && typeCategory === 'commercial');
+          return (
+            <Pressable
+              key={tile.key}
+              onPress={() => handleTypeSelect(tile.key)}
+              accessibilityRole="button"
+              accessibilityState={{ selected: active }}
+              accessibilityLabel={`${tile.label} property type`}
+              style={[
+                s.primaryTypeTile,
+                { backgroundColor: active ? colors.action : colors.card, borderColor: active ? colors.action : colors.border },
+              ]}
+            >
+              <Feather name={tile.icon} size={19} color={active ? colors.actionForeground : colors.foreground} />
+              <Text style={[s.primaryTypeLabel, { color: active ? colors.actionForeground : colors.foreground }]}>{tile.label}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded: showAllTypes }}
+        onPress={() => setShowMoreTypes(!showAllTypes)}
+        style={s.moreTypesButton}
+      >
+        <Text style={[s.moreTypesText, { color: colors.action }]}>{showAllTypes ? 'Fewer property types' : 'More property types'}</Text>
+        <Feather name={showAllTypes ? 'chevron-up' : 'chevron-down'} size={15} color={colors.action} />
+      </Pressable>
+
+      {!showAllTypes && !isPrimaryType && (
+        <View style={[s.currentTypeChip, { backgroundColor: colors.selectionBackground, borderColor: colors.selectionBorder }]}>
+          <PropertyTypeIcon type={form.propertyType} colors={colors} size={15} />
+          <Text style={[s.currentTypeText, { color: colors.selectionForeground }]} numberOfLines={1}>{form.propertyType}</Text>
+        </View>
+      )}
+
+      {showAllTypes && (
+        <>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.typeGroupTabs}>
+            {TYPE_GROUPS.map((group) => {
+              const active = group.category === activeGroup;
+              return (
+                <Pressable
+                  key={group.category}
+                  onPress={() => setActiveGroup(group.category)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: active }}
+                  accessibilityLabel={`${group.label} property types`}
+                  style={[
+                    s.groupTab,
+                    { backgroundColor: active ? colors.selectionBackground : colors.card, borderColor: active ? colors.selectionBorder : colors.border },
+                  ]}
+                >
+                  <Feather name={group.icon} size={13} color={active ? colors.action : colors.mutedForeground} />
+                  <Text style={[s.groupTabText, { color: active ? colors.selectionForeground : colors.foreground }]}>{group.label}</Text>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+          <View style={s.typeGrid}>
+            {typesInGroup.filter((type) => !PRIMARY_TYPE_TILES.some((tile) => tile.key === type.key)).map((type) => {
               const selected = form.propertyType === type.key;
               return (
                 <Pressable
@@ -1142,23 +1217,20 @@ function StepType({ form, update, colors }: { form: Form; update: (p: Partial<Fo
                   onPress={() => handleTypeSelect(type.key)}
                   accessibilityRole="button"
                   accessibilityState={{ selected }}
-                  accessibilityLabel={`${type.label} property type`}
-                  testID={`property-type-${type.key.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                  accessibilityLabel={type.label}
                   style={[
-                    s.primaryTypeTile,
-                    { backgroundColor: selected ? colors.action : colors.card, borderColor: selected ? colors.action : colors.border },
+                    s.typeCard,
+                    { backgroundColor: selected ? colors.selectionBackground : colors.card, borderColor: selected ? colors.selectionBorder : colors.border },
                   ]}
                 >
-                  <PropertyTypeIcon type={type.key} colors={colors} size={18} />
-                  <Text numberOfLines={2} style={[s.primaryTypeLabel, { color: selected ? colors.actionForeground : colors.foreground }]}>
-                    {type.label}
-                  </Text>
+                  <PropertyTypeIcon type={type.key} colors={colors} size={16} />
+                  <Text style={[s.typeLabel, { color: selected ? colors.selectionForeground : colors.foreground }]}>{type.label}</Text>
                 </Pressable>
               );
             })}
           </View>
-        </View>
-      ))}
+        </>
+      )}
 
       {/* Info hint */}
       <View style={[s.hintBox, { backgroundColor: colors.secondary }]}>
@@ -2663,12 +2735,18 @@ const s = StyleSheet.create({
   choiceChip:           { flex: 1, minHeight: 37, borderRadius: 12, borderWidth: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 5 },
   choiceChipText:       { fontFamily: 'Inter_600SemiBold', fontSize: 10, textAlign: 'center' },
   // Type selection
-  typeCategoryHeading:  { flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 12, marginBottom: 7 },
-  typeCategoryLabel:    { fontFamily: 'Inter_700Bold', fontSize: 10, letterSpacing: 0.6, textTransform: 'uppercase' },
-  typeCategoryRule:     { flex: 1, height: 1 },
-  primaryTypeGrid:      { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8, marginBottom: 5 },
-  primaryTypeTile:      { width: '48%', minHeight: 68, borderRadius: 15, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 5, paddingHorizontal: 8, elevation: 1 },
-  primaryTypeLabel:     { fontFamily: 'Inter_600SemiBold', fontSize: 10, lineHeight: 13, textAlign: 'center' },
+  primaryTypeGrid:      { flexDirection: 'row', gap: 8, marginTop: 2, marginBottom: 5 },
+  primaryTypeTile:      { flex: 1, height: 62, borderRadius: 15, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 5, elevation: 1 },
+  primaryTypeLabel:     { fontFamily: 'Inter_600SemiBold', fontSize: 9, lineHeight: 12, textAlign: 'center' },
+  moreTypesButton:      { minHeight: 34, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5 },
+  moreTypesText:        { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
+  currentTypeChip:      { alignSelf: 'flex-start', minHeight: 32, flexDirection: 'row', alignItems: 'center', gap: 7, borderWidth: 1, borderRadius: 11, paddingHorizontal: 11, marginBottom: 5 },
+  currentTypeText:      { fontFamily: 'Inter_600SemiBold', fontSize: 10, maxWidth: 200 },
+  typeGroupTabs:        { gap: 7, paddingBottom: 10 },
+  groupTab:             { flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 8 },
+  groupTabText:         { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
+  typeGrid:             { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 7 },
+  typeCard:             { width: '31%', minHeight: 44, borderRadius: 12, borderWidth: 1, paddingHorizontal: 6, paddingVertical: 7, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   typeIconTile:         { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   typeEmoji:            { fontSize: 24, lineHeight: 30, includeFontPadding: false, textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 2 },
   previewTypeEmoji:     { fontSize: 25, lineHeight: 32, includeFontPadding: false, textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 2 },

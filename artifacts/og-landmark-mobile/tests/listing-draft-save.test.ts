@@ -152,16 +152,18 @@ test('media and ownership UI does not invent photos, distances or document uploa
   assert.doesNotMatch(screenSource, /Upload document|0\.5 km|1\.2 km|checkout|payment successful/i);
 });
 
-test('property picker shows every property type as a grouped card', () => {
+test('property picker leads with four compact tiles and retains all property types in the expanded chooser', () => {
+  const tileBlock = screenSource.match(/const PRIMARY_TYPE_TILES:[\s\S]*?\n\];/)?.[0] ?? '';
+  assert.match(tileBlock, /key: 'House', label: 'House'/);
+  assert.match(tileBlock, /key: 'Apartment', label: 'Apartment'/);
+  assert.match(tileBlock, /key: 'Residential Plot', label: 'Plot'/);
+  assert.match(tileBlock, /key: 'Shop', label: 'Commercial'/);
+  assert.match(screenSource, /More property types/);
+
   const fullTypeBlock = screenSource.match(/const PROPERTY_TYPES: PropType\[\] = \[([\s\S]*?)\n\];/)?.[1] ?? '';
   assert.equal([...fullTypeBlock.matchAll(/\{ key:/g)].length, 20);
   assert.match(screenSource, /TYPE_GROUPS\.map/);
-  assert.match(screenSource, /PROPERTY_TYPES\.filter\(\(type\) => type\.category === group\.category\)\.map/);
-  assert.match(screenSource, /s\.primaryTypeTile/);
-  assert.match(screenSource, /PropertyTypeIcon type=\{type\.key\}/);
-  assert.match(screenSource, /accessibilityState=\{\{ selected \}\}/);
-  assert.match(screenSource, /testID=\{`property-type-/);
-  assert.doesNotMatch(screenSource, /PRIMARY_TYPE_TILES|More property types|typeGroupTabs/);
+  assert.match(screenSource, /PRIMARY_TYPE_TILES\.some/);
 });
 
 test('form sections use gold-marker headings, flat hierarchy, and distinct price-size and feature sections', () => {

@@ -256,6 +256,7 @@ const HOME_DISCOVERY_CATEGORIES = [
   { key: 'agriculture-land', label: 'Agriculture Land', propertyType: 'Agriculture Land', category: undefined },
   { key: 'commercial', label: 'Commercial', propertyType: 'Commercial', category: undefined },
   { key: 'projects', label: 'Projects', propertyType: undefined, category: 'Projects' },
+  { key: 'industrial', label: 'Industrial', propertyType: 'Industrial', category: undefined },
 ] as const;
 
 // ─── Static placeholder images ────────────────────────────────────────────────

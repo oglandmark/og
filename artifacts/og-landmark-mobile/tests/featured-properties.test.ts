@@ -35,7 +35,7 @@ test('Home mode tabs filter the live property feed by purpose and property type'
   assert.doesNotMatch(home, /home-transaction-|switcher:|switchItem:|switchText:/);
 });
 
-test('Home top discovery matches the reference header, search, banner, and five categories', () => {
+test('Home top discovery matches the reference header, search, banner, and six categories', () => {
   assert.match(home, /testID="home-discovery-top"/);
   assert.match(home, /testID="home-menu-action"/);
   assert.match(home, /accessibilityLabel="Open navigation menu"/);
@@ -68,16 +68,18 @@ test('Home top discovery matches the reference header, search, banner, and five 
     home.indexOf('] as const;', home.indexOf('const HOME_DISCOVERY_CATEGORIES = [')),
   );
   const categoryLabels = [...categories.matchAll(/label: '([^']+)'/g)].map((match) => match[1]);
-  assert.deepEqual(categoryLabels, ['Houses', 'Plots & Land', 'Agriculture Land', 'Commercial', 'Projects']);
+  assert.deepEqual(categoryLabels, ['Houses', 'Plots & Land', 'Agriculture Land', 'Commercial', 'Projects', 'Industrial']);
   assert.match(home, /propertyType: 'House'/);
   assert.match(home, /propertyType: 'Plot'/);
   assert.match(home, /propertyType: 'Agriculture Land'/);
   assert.match(home, /propertyType: 'Commercial'/);
+  assert.match(home, /key: 'industrial', label: 'Industrial', propertyType: 'Industrial'/);
   assert.match(categories, /key: 'projects', label: 'Projects', propertyType: undefined, category: 'Projects'/);
   assert.match(home, /\.\.\.\(category\.category \? \{ category: category\.category \} : \{\}\)/);
   assert.match(home, /accessibilityState=\{\{ selected \}\}/);
   assert.match(explore, /if \(t === 'House'\)\s+return \['House', 'Villa', 'Duplex', 'Townhouse', 'Studio'\]\.includes\(p\.type\)/);
   assert.match(explore, /if \(t === 'Agriculture Land'\)\s+return \['Agriculture Land', 'Farm', 'Farm Land'\]\.includes\(p\.type\) \|\| \/agricultur\|farm land\/i\.test\(p\.type\)/);
+  assert.match(explore, /if \(t === 'Industrial'\)\s+return \/industrial\|factory\|warehouse\/i\.test\(p\.type\)/);
   assert.match(explore, /if \(t === 'Commercial'\)\s+return \['Commercial', 'Shop', 'Office', 'Plaza', 'Building', 'Warehouse', 'Showroom', 'Hotel'\]/);
   assert.match(explore, /params\.category === 'Projects' \|\| params\.propertyType === 'Project'/);
   const top = home.slice(home.indexOf('testID="home-discovery-top"'), home.indexOf('testID="home-property-category-shortcuts"'));

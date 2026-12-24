@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import { Feather } from '@expo/vector-icons';
@@ -11,10 +11,8 @@ import { glassControlStyle } from '@/components/glassControls';
 import { BrandMark } from '@/components/BrandMark';
 
 type Section = 'about' | 'legal' | 'security';
-type LegalTab = 'terms' | 'privacy';
 
 const TERMS_EFFECTIVE_DATE = 'September 6, 2026';
-const PRIVACY_EFFECTIVE_DATE = 'November 8, 2026';
 
 function BulletList({
   items,
@@ -71,158 +69,75 @@ function Paragraph({ children, colors }: { children: React.ReactNode; colors: Re
 }
 
 function LegalDocument({
-  tab,
-  onTabChange,
   colors,
+  router,
 }: {
-  tab: LegalTab;
-  onTabChange: (tab: LegalTab) => void;
   colors: ReturnType<typeof useColors>;
+  router: ReturnType<typeof useRouter>;
 }) {
-  const isTerms = tab === 'terms';
   return (
     <>
-      <View style={[styles.tabRow, { backgroundColor: colors.secondary, borderColor: colors.border }]}>
-        {([
-          ['terms', 'Terms of Use', 'file-text'],
-          ['privacy', 'Privacy Policy', 'lock'],
-        ] as const).map(([value, label, icon]) => {
-          const selected = tab === value;
-          return (
-            <Pressable
-              key={value}
-              onPress={() => onTabChange(value)}
-              style={[
-                styles.tab,
-                glassControlStyle(colors, selected ? 'selected' : 'secondary'),
-              ]}
-            >
-              <Feather name={icon} size={14} color={selected ? colors.selectionForeground : colors.mutedForeground} />
-              <Text style={[styles.tabText, { color: selected ? colors.selectionForeground : colors.mutedForeground, fontWeight: selected ? '600' : '400' }]}>
-                {label}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
-
       <NavyGradientSurface style={[styles.updated, { backgroundColor: colors.selectionTint, borderColor: colors.selectionBorder }]}>
         <Feather name="calendar" size={13} color={colors.selectionForeground} />
         <Text style={[styles.updatedText, { color: colors.selectionForeground }]}>
-          Effective {isTerms ? TERMS_EFFECTIVE_DATE : PRIVACY_EFFECTIVE_DATE}
+          Effective {TERMS_EFFECTIVE_DATE}
         </Text>
       </NavyGradientSurface>
 
-      {isTerms ? (
-        <>
-          <SectionCard icon="briefcase" eyebrow="01" title="Using OG Landmark" colors={colors}>
-            <Paragraph colors={colors}>
-              OG Landmark is a digital real-estate platform for discovering properties, publishing listings, connecting with Business Associates and developers, and arranging property visits. The platform supports buyers, sellers, Business Associates, developers, and administrators.
-            </Paragraph>
-            <Paragraph colors={colors}>
-              Property information is provided by listing owners or authorised representatives. OG Landmark helps facilitate discovery and communication; it is not a party to a property sale, lease, payment, or transfer.
-            </Paragraph>
-          </SectionCard>
+      <SectionCard icon="briefcase" eyebrow="01" title="Using OG Landmark" colors={colors}>
+        <Paragraph colors={colors}>
+          OG Landmark is a digital real-estate platform for discovering properties, publishing listings, connecting with Business Associates and developers, and arranging property visits. The platform supports buyers, sellers, Business Associates, developers, and administrators.
+        </Paragraph>
+        <Paragraph colors={colors}>
+          Property information is provided by listing owners or authorised representatives. OG Landmark helps facilitate discovery and communication; it is not a party to a property sale, lease, payment, or transfer.
+        </Paragraph>
+      </SectionCard>
 
-          <SectionCard icon="user-check" eyebrow="02" title="Account responsibilities" colors={colors}>
-            <Paragraph colors={colors}>You agree to provide accurate information, keep your login details private, and use the platform lawfully and respectfully.</Paragraph>
-            <BulletList colors={colors} items={[
-              'Do not impersonate another person or create misleading accounts.',
-              'Do not upload false, fraudulent, unlawful, or duplicate listings.',
-              'Do not use the platform to harass, spam, scrape, or collect another person’s data.',
-              'Tell OG Landmark promptly if you believe your account has been compromised.',
-            ]} />
-          </SectionCard>
+      <SectionCard icon="user-check" eyebrow="02" title="Account responsibilities" colors={colors}>
+        <Paragraph colors={colors}>You agree to provide accurate information, keep your login details private, and use the platform lawfully and respectfully.</Paragraph>
+        <BulletList colors={colors} items={[
+          'Do not impersonate another person or create misleading accounts.',
+          'Do not upload false, fraudulent, unlawful, or duplicate listings.',
+          'Do not use the platform to harass, spam, scrape, or collect another person’s data.',
+          'Tell OG Landmark promptly if you believe your account has been compromised.',
+        ]} />
+      </SectionCard>
 
-          <SectionCard icon="check-square" eyebrow="03" title="Property and transaction guidance" colors={colors}>
-            <Paragraph colors={colors}>
-              Buyers should personally inspect a property and independently verify ownership, title, approvals, taxes, utilities, and other documents before making an offer or payment.
-            </Paragraph>
-            <Paragraph colors={colors}>
-              Sellers and Business Associates are responsible for the accuracy of their listings and for responding professionally to enquiries. Never transfer money solely because information appears on the platform.
-            </Paragraph>
-          </SectionCard>
+      <SectionCard icon="check-square" eyebrow="03" title="Property and transaction guidance" colors={colors}>
+        <Paragraph colors={colors}>
+          Buyers should personally inspect a property and independently verify ownership, title, approvals, taxes, utilities, and other documents before making an offer or payment.
+        </Paragraph>
+        <Paragraph colors={colors}>
+          Sellers and Business Associates are responsible for the accuracy of their listings and for responding professionally to enquiries. Never transfer money solely because information appears on the platform.
+        </Paragraph>
+      </SectionCard>
 
-          <SectionCard icon="shield" eyebrow="04" title="Content, moderation, and availability" colors={colors}>
-            <Paragraph colors={colors}>
-              We may review, limit, suspend, or remove content and accounts that violate these terms, create risk for users, or conflict with applicable law. We work to keep the platform reliable, but some features may be unavailable during maintenance or due to factors outside our control.
-            </Paragraph>
-          </SectionCard>
+      <SectionCard icon="shield" eyebrow="04" title="Content, moderation, and availability" colors={colors}>
+        <Paragraph colors={colors}>
+          We may review, limit, suspend, or remove content and accounts that violate these terms, create risk for users, or conflict with applicable law. We work to keep the platform reliable, but some features may be unavailable during maintenance or due to factors outside our control.
+        </Paragraph>
+      </SectionCard>
 
-          <SectionCard icon="book-open" eyebrow="05" title="Important limitation" colors={colors}>
-            <Paragraph colors={colors}>
-              OG Landmark does not provide legal, tax, valuation, lending, or investment advice. Please consult qualified professionals for decisions involving property documents, financing, taxes, or contracts. Use of the platform is subject to applicable laws of Pakistan.
-            </Paragraph>
-          </SectionCard>
-        </>
-      ) : (
-        <>
-          <SectionCard icon="database" eyebrow="01" title="Information we collect" colors={colors}>
-            <Paragraph colors={colors}>Depending on how you use the app, we may collect:</Paragraph>
-            <BulletList colors={colors} items={[
-              'Account details such as name, email, phone number, role, and verification information.',
-              'Property listings, photos, documents, saved searches, calculator history, enquiries, and scheduled visits.',
-              'Device and technical information needed to keep sessions, notifications, and security features working.',
-              'Precise device location when you choose Use My Location. If you submit a listing with that pin, its coordinates are sent to OG Landmark and stored with the listing; approved listing pins may be visible to other users. GPS access is optional, and you can choose a pin manually instead.',
-            ]} />
-          </SectionCard>
+      <SectionCard icon="book-open" eyebrow="05" title="Important limitation" colors={colors}>
+        <Paragraph colors={colors}>
+          OG Landmark does not provide legal, tax, valuation, lending, or investment advice. Please consult qualified professionals for decisions involving property documents, financing, taxes, or contracts. Use of the platform is subject to applicable laws of Pakistan.
+        </Paragraph>
+      </SectionCard>
 
-          <SectionCard icon="activity" eyebrow="02" title="How we use information" colors={colors}>
-            <Paragraph colors={colors}>We use information to provide and improve OG Landmark, including:</Paragraph>
-            <BulletList colors={colors} items={[
-              'Creating and securing your account and personalising your experience.',
-              'Showing relevant properties, connecting enquiries, and coordinating visits.',
-              'Sending service messages, account alerts, listing updates, and notifications you allow.',
-              'Detecting abuse, protecting users, troubleshooting, and meeting legal obligations.',
-            ]} />
-          </SectionCard>
-
-          <SectionCard icon="share-2" eyebrow="03" title="When information is shared" colors={colors}>
-            <Paragraph colors={colors}>
-              Approved listings may show the property pin and address to other users. An enquiry may include your name and contact details with the relevant seller, Business Associate, or developer. Map or address-lookup providers may process coordinates when you use those features. We also use service providers for hosting, email delivery, notifications, and security.
-            </Paragraph>
-            <Paragraph colors={colors}>
-              We do not sell personal information for advertising. We may disclose information when required by law, to protect users, or as part of a genuine business transfer.
-            </Paragraph>
-          </SectionCard>
-
-          <SectionCard icon="clock" eyebrow="04" title="Retention and your choices" colors={colors}>
-            <Paragraph colors={colors}>
-              We retain information only as long as reasonably needed for the service, security, dispute handling, legal requirements, or a legitimate business purpose. You can update account details, manage optional permissions, and request account deletion through the app or support.
-            </Paragraph>
-            <Pressable
-              accessibilityRole="link"
-              onPress={() => Linking.openURL('https://oglandmark.com/privacy-policy')}
-              style={[styles.inlineAction, glassControlStyle(colors, 'selected')]}
-            >
-              <Feather name="external-link" size={14} color={colors.selectionForeground} />
-              <Text style={[styles.inlineActionText, { color: colors.selectionForeground }]}>Read the full Privacy Policy</Text>
-            </Pressable>
-            <Pressable
-              accessibilityRole="link"
-              onPress={() => Linking.openURL('https://oglandmark.com/account-deletion')}
-              style={[styles.inlineAction, glassControlStyle(colors, 'selected')]}
-            >
-              <Feather name="user-x" size={14} color={colors.selectionForeground} />
-              <Text style={[styles.inlineActionText, { color: colors.selectionForeground }]}>Request account deletion online</Text>
-            </Pressable>
-            <Pressable
-              accessibilityRole="link"
-              onPress={() => Linking.openURL('mailto:support@oglandmark.com')}
-              style={[styles.inlineAction, glassControlStyle(colors, 'selected')]}
-            >
-              <Feather name="mail" size={14} color={colors.selectionForeground} />
-              <Text style={[styles.inlineActionText, { color: colors.selectionForeground }]}>Contact privacy support</Text>
-            </Pressable>
-          </SectionCard>
-
-          <SectionCard icon="lock" eyebrow="05" title="Security" colors={colors}>
-            <Paragraph colors={colors}>
-              We use reasonable technical and organisational safeguards, including secure connections, protected sessions, access controls, password hashing, and additional verification for sensitive administration features. No internet service can promise absolute security, so please protect your password and verification codes.
-            </Paragraph>
-          </SectionCard>
-        </>
-      )}
+      <SectionCard icon="lock" eyebrow="06" title="Separate Privacy Policy" colors={colors}>
+        <Paragraph colors={colors}>
+          Our Privacy Policy explains what information the platform handles, why it is used, when it may be shared, and how you can make privacy or deletion requests.
+        </Paragraph>
+        <Pressable
+          accessibilityRole="link"
+          testID="terms-open-privacy-policy"
+          onPress={() => router.push('/settings/privacy' as any)}
+          style={[styles.inlineAction, glassControlStyle(colors, 'selected')]}
+        >
+          <Feather name="shield" size={14} color={colors.selectionForeground} />
+          <Text style={[styles.inlineActionText, { color: colors.selectionForeground }]}>Read the separate Privacy Policy</Text>
+        </Pressable>
+      </SectionCard>
     </>
   );
 }
@@ -433,14 +348,13 @@ export default function LegalScreen() {
   const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ section?: string }>();
   const section: Section = params.section === 'security' || params.section === 'legal' ? params.section : 'about';
-  const [legalTab, setLegalTab] = useState<LegalTab>('terms');
   const topPad = insets.top + (Platform.OS === 'web' ? 67 : 0);
-  const title = section === 'about' ? 'About OG Landmark' : section === 'security' ? 'Privacy & Security' : 'Terms & Privacy';
+  const title = section === 'about' ? 'About OG Landmark' : section === 'security' ? 'Privacy & Security' : 'Terms & Conditions';
   const subtitle = section === 'about'
     ? 'Our platform, purpose, and principles'
     : section === 'security'
       ? 'Clear guidance for your account and data'
-      : 'The rules and privacy choices behind the platform';
+      : 'Terms for using the OG Landmark platform';
 
   return (
     <ScrollView
@@ -466,7 +380,7 @@ export default function LegalScreen() {
 
       {section === 'about' ? <AboutContent colors={colors} /> : null}
       {section === 'security' ? <SecurityContent colors={colors} router={router} /> : null}
-      {section === 'legal' ? <LegalDocument tab={legalTab} onTabChange={setLegalTab} colors={colors} /> : null}
+      {section === 'legal' ? <LegalDocument colors={colors} router={router} /> : null}
 
       <View style={styles.footer}>
         <BrandMark />
@@ -501,9 +415,6 @@ const styles = StyleSheet.create({
   bulletList: { gap: 9, marginTop: 2, marginBottom: 2 },
   bulletRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   bullet: { width: 6, height: 6, borderRadius: 3, marginTop: 7 },
-  tabRow: { flexDirection: 'row', borderRadius: 14, borderWidth: 1, padding: 4, gap: 4, marginBottom: 12 },
-  tab: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, borderRadius: 10, borderWidth: 1, borderColor: 'transparent', paddingVertical: 10, paddingHorizontal: 5 },
-  tabText: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
   updated: { flexDirection: 'row', alignItems: 'center', gap: 7, borderRadius: 11, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 10, marginBottom: 14 },
   updatedText: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
   inlineAction: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 7, borderRadius: 11, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 10, marginTop: 2 },

@@ -25,11 +25,11 @@ Preserve existing bottom-tab destinations, order, and behavior during Profile re
 
 **How to apply:** Update Profile content without rebuilding or rearranging the tabs; apply only requested visual changes to the shared bar.
 
-Guest Profile keeps six locked activity shortcuts and the five public Settings links inline on the same page.
+Guest Profile keeps six locked activity shortcuts and the public Settings links inline on the same page, including separate Privacy Policy and Terms & Conditions entries.
 
-**Why:** The user supplied the desired Profile layout and clarified those options should remain on the page.
+**Why:** The user supplied the desired Profile layout and later asked for a standalone Privacy Policy page beside Terms & Conditions.
 
-**How to apply:** Keep Saved Properties, Saved Searches, Search Alerts, Scheduled Visits, My Inquiries, and Recently Viewed in Your Activity; preserve Language, Help & Support, About, Privacy & Security, and Terms & Privacy below Settings.
+**How to apply:** Keep Saved Properties, Saved Searches, Search Alerts, Scheduled Visits, My Inquiries, and Recently Viewed in Your Activity; keep Language, Help & Support, About, Privacy & Security, Privacy Policy, and Terms & Conditions below Settings.
 
 **Why:** The user asked to polish property listing and use premium 2D icons.
 

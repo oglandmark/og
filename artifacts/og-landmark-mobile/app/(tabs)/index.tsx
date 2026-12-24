@@ -82,7 +82,7 @@ const HOME_REFRESH_INTERVAL_MS = 60_000;
 
 // ─── Drawer types & data ──────────────────────────────────────────────────────
 
-type DrawerRoute = '/explore' | '/(tabs)/post-ad' | '/(tabs)/saved' | '/(auth)/login' | '/settings/legal?section=about';
+type DrawerRoute = '/explore' | '/(tabs)/post-ad' | '/(tabs)/saved' | '/(auth)/login' | '/settings/legal?section=about' | '/settings/legal?section=legal' | '/settings/privacy';
 type DrawerInfo  = { title: string; eyebrow: string; body: string };
 type DrawerItem  = { label: string; detail: string; icon: keyof typeof Feather.glyphMap; route?: DrawerRoute; info?: DrawerInfo };
 
@@ -100,7 +100,8 @@ const discoverItems: DrawerItem[] = [
 const companyItems: DrawerItem[] = [
   { label: 'About Us',              detail: 'Our company, purpose and principles', icon: 'info', route: '/settings/legal?section=about' },
   { label: 'Contact Us',            detail: 'We are here to help',          icon: 'phone',     info: { eyebrow: 'LET\u2019S TALK PROPERTY', title: 'Contact OG Landmark', body: 'Our team is ready to help with a listing, a viewing or your next property question. Reach out and we will be happy to guide you.' } },
-  { label: 'Terms & Privacy Policy',detail: 'Read the current terms and privacy information', icon: 'file-text', info: { eyebrow: 'PRIVACY AND TERMS', title: 'Terms & Privacy Policy', body: 'Read the current terms and privacy details in Settings under Terms & Privacy.' } },
+  { label: 'Privacy Policy',        detail: 'How we handle your information', icon: 'shield', route: '/settings/privacy' },
+  { label: 'Terms & Conditions',    detail: 'Read the platform terms', icon: 'file-text', route: '/settings/legal?section=legal' },
 ];
 
 // ─── MenuDrawer ───────────────────────────────────────────────────────────────

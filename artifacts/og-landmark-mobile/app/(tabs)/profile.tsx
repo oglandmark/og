@@ -1051,7 +1051,8 @@ function GuestScreen({
     { icon: 'help-circle', label: 'Help & Support', sub: 'FAQs, contact us', route: '/settings/help' },
     { icon: 'info', label: 'About OG Landmark', sub: 'Version 1.0', route: '/settings/legal?section=about' },
     { icon: 'shield', label: 'Privacy & Security', sub: 'How we protect your account', route: '/settings/legal?section=security' },
-    { icon: 'file-text', label: 'Terms & Privacy', sub: 'Legal information', route: '/settings/legal?section=legal' },
+    { icon: 'lock', label: 'Privacy Policy', sub: 'How we handle your information', route: '/settings/privacy' },
+    { icon: 'file-text', label: 'Terms & Conditions', sub: 'Terms for using OG Landmark', route: '/settings/legal?section=legal' },
   ];
 
   return (
@@ -1555,7 +1556,8 @@ export default function ProfileScreen() {
     { icon: 'bell'         as const, label: 'Notifications',        sub: notificationPermission === null ? 'Check notification access' : notificationSummary, route: null },
     { icon: 'shield'       as const, label: 'Privacy & Security',   sub: 'How we protect your account', route: '/settings/legal?section=security' },
     { icon: 'help-circle'  as const, label: 'Help & Support',       sub: 'FAQs and contact us', route: '/settings/help' },
-    { icon: 'file-text'    as const, label: 'Terms & Privacy',      sub: 'Terms of use and privacy policy', route: '/settings/legal?section=legal' },
+    { icon: 'lock'         as const, label: 'Privacy Policy',       sub: 'How we handle your information', route: '/settings/privacy' },
+    { icon: 'file-text'    as const, label: 'Terms & Conditions',   sub: 'Terms for using OG Landmark', route: '/settings/legal?section=legal' },
     { icon: 'info'         as const, label: 'About OG Landmark',    sub: 'Our platform and principles', route: '/settings/legal?section=about' },
   ];
 
@@ -1863,7 +1865,9 @@ export default function ProfileScreen() {
             onPress={() => router.push('/settings/legal?section=about' as any)} colors={colors} testID="profile-menu-about" />
           <RowLink icon="phone" label="Contact Us" sublabel="We are here to help"
             onPress={() => setProfileInfo(PROFILE_INFO['Contact Us'])} colors={colors} testID="profile-menu-contact" />
-          <RowLink icon="file-text" label="Terms & Privacy Policy" sublabel="Current terms and privacy information"
+          <RowLink icon="lock" label="Privacy Policy" sublabel="How we handle your information"
+            onPress={() => router.push('/settings/privacy' as any)} colors={colors} testID="profile-menu-privacy-policy" />
+          <RowLink icon="file-text" label="Terms & Conditions" sublabel="Terms for using OG Landmark"
             onPress={() => router.push('/settings/legal?section=legal' as any)} colors={colors} testID="profile-menu-terms" />
           <View style={[styles.languageRow, role === 'admin' && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.marketplaceBorder }]}>
             <Pressable

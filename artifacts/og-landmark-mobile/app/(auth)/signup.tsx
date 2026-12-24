@@ -138,7 +138,8 @@ export default function SignUpScreen() {
     else setError(result.error ?? 'Unable to resend the code.');
   }
 
-  const openLegal = () => router.push('/settings/legal?section=legal' as any);
+  const openTerms = () => router.push('/settings/legal?section=legal' as any);
+  const openPrivacy = () => router.push('/settings/privacy' as any);
 
   return (
     <AuthScreenFrame
@@ -312,9 +313,9 @@ export default function SignUpScreen() {
             </NavyGradientPressable>
             <Text style={[styles.termsText, { color: colors.authMuted }]}>
               {tr('authTermsPrefix')}{' '}
-              <Text onPress={openLegal} style={[styles.termsLink, { color: colors.marketplaceBlue }]}>{tr('authTermsLink')}</Text>
+              <Text onPress={openTerms} style={[styles.termsLink, { color: colors.marketplaceBlue }]}>{tr('authTermsLink')}</Text>
               {' & '}
-              <Text onPress={openLegal} style={[styles.termsLink, { color: colors.marketplaceBlue }]}>{tr('authPrivacyLink')}</Text>
+              <Text onPress={openPrivacy} style={[styles.termsLink, { color: colors.marketplaceBlue }]}>{tr('authPrivacyLink')}</Text>
             </Text>
           </View>
 

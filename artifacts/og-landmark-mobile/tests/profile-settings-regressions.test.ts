@@ -17,12 +17,12 @@ test('profile redesign keeps the existing bottom tab configuration intact', () =
   assert.match(tabs, /Inter_500Medium/);
 });
 
-test('guest profile keeps six activity rows and five Settings options on the page', () => {
+test('guest profile keeps six activity rows and six public Settings options on the page', () => {
   const profile = read('app/(tabs)/profile.tsx');
   for (const text of [
     'Favorites', 'Saved Searches', 'Search Alerts', 'Scheduled Visits',
     'My Inquiries', 'Recently Viewed', 'Your Activity', 'Settings',
-    'Language', 'Help & Support', 'About OG Landmark', 'Privacy & Security', 'Terms & Privacy',
+    'Language', 'Help & Support', 'About OG Landmark', 'Privacy & Security', 'Privacy Policy', 'Terms & Conditions',
     'OG Landmark v1.0 · Guest Mode',
   ]) {
     assert.ok(profile.includes(text), `guest profile is missing ${text}`);
@@ -38,8 +38,8 @@ test('guest profile keeps six activity rows and five Settings options on the pag
   const activityItems = profile.match(/const LOCKED_ITEMS:[\s\S]*?\n  \];/)?.[0] ?? '';
   const settingsItems = profile.match(/const SETTINGS_ITEMS:[\s\S]*?\n  \];/)?.[0] ?? '';
   assert.equal((activityItems.match(/^\s+\{ icon:/gm) || []).length, 6);
-  assert.equal((settingsItems.match(/^\s+\{ icon:/gm) || []).length, 5);
-  for (const route of ['/settings/language', '/settings/help', '/settings/legal?section=about', '/settings/legal?section=security', '/settings/legal?section=legal']) {
+  assert.equal((settingsItems.match(/^\s+\{ icon:/gm) || []).length, 6);
+  for (const route of ['/settings/language', '/settings/help', '/settings/legal?section=about', '/settings/legal?section=security', '/settings/privacy', '/settings/legal?section=legal']) {
     assert.ok(settingsItems.includes(route), `guest Settings is missing ${route}`);
   }
   assert.match(profile, /router\.push\(item\.route as any\)/);
@@ -188,7 +188,7 @@ test('settings home is reachable and retains public, account, notification and d
   const profile = read('app/(tabs)/profile.tsx');
   const settings = read('app/settings/index.tsx');
   assert.ok(profile.includes("router.push('/settings'"));
-  for (const route of ['/settings/language', '/settings/help', '/settings/legal?section=about', '/settings/legal?section=security', '/settings/legal?section=legal', '/settings/account', '/settings/notifications']) {
+  for (const route of ['/settings/language', '/settings/help', '/settings/legal?section=about', '/settings/legal?section=security', '/settings/privacy', '/settings/legal?section=legal', '/settings/account', '/settings/notifications']) {
     assert.ok(settings.includes(route), `settings home is missing ${route}`);
   }
   for (const behavior of ['registerPushTokenForUser', 'deleteMyAccount', 'clearLocalAccountData', "title: 'Sign Out'", 'settings-delete-account']) {
@@ -233,7 +233,7 @@ test('signed-in role shortcuts, Buyer routes, and Admin-only destinations remain
   const profile = read('app/(tabs)/profile.tsx');
   for (const route of [
     '/(tabs)/saved', '/my-properties', '/(tabs)/leads', '/(tabs)/projects',
-    '/settings/analytics', '/(tabs)/post-ad', '/explore', '/settings/legal?section=legal',
+    '/settings/analytics', '/(tabs)/post-ad', '/explore', '/settings/privacy', '/settings/legal?section=legal',
   ]) {
     assert.ok(profile.includes(route), `signed-in Profile is missing ${route}`);
   }

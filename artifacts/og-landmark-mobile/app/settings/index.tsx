@@ -91,7 +91,8 @@ export default function SettingsHomeScreen() {
     { icon: 'help-circle', title: 'Help & Support', detail: 'FAQs, contact us', route: '/settings/help' },
     { icon: 'info', title: 'About OG Landmark', detail: 'Our platform and principles', route: '/settings/legal?section=about' },
     { icon: 'shield', title: 'Privacy & Security', detail: 'How we protect your account', route: '/settings/legal?section=security' },
-    { icon: 'file-text', title: 'Terms & Privacy', detail: 'Terms of use and privacy policy', route: '/settings/legal?section=legal' },
+    { icon: 'lock', title: 'Privacy Policy', detail: 'How we handle your information', route: '/settings/privacy' },
+    { icon: 'file-text', title: 'Terms & Conditions', detail: 'Terms for using OG Landmark', route: '/settings/legal?section=legal' },
   ];
   const privateItems: SettingItem[] = [
     { icon: 'user', title: 'Personal Information', detail: 'Name, address, bio', route: '/settings/account' },

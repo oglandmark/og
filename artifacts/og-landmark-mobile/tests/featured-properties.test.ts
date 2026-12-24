@@ -122,7 +122,7 @@ test('Home sections keep a consistent, spacious vertical rhythm', () => {
 test('Profile keeps the complete former Home menu available without leaking admin destinations', () => {
   const profile = readFileSync(new URL('../app/(tabs)/profile.tsx', import.meta.url), 'utf8');
   for (const name of ['Home', 'Add Property', 'Search Properties', 'Favorites', 'Saved Searches',
-    'OG Landmark News', 'OG Landmark Blogs', 'About Us', 'Contact Us', 'Terms & Privacy Policy', 'Language']) {
+    'OG Landmark News', 'OG Landmark Blogs', 'About Us', 'Contact Us', 'Privacy Policy', 'Terms & Conditions', 'Language']) {
     assert.ok(profile.includes(name), `Profile must expose ${name}`);
   }
   for (const route of ['/admin/', '/admin/properties', '/admin/users', '/admin/settings']) {

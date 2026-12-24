@@ -2,62 +2,6 @@ uploads = []
 generated = []
 
 [[outputs]]
-id = "LmrLSPPy9a04SmqssQzb5"
-uri = "file://generated-artifacts/OG-Landmark-5.1.7-67.aab"
-type = "unspecified"
-title = "OG Landmark Android AAB 5.1.7 (67)"
-description = "Verified production Android app bundle for Google Play. Archive integrity passed. SHA-256: c13f9e5a19cca0015d61aa6d7644b2df4a398f1641644a6ebc4a2e42da46a3ef. Not submitted to Google Play."
-logical_id = "42199044-f463-4e7f-bb97-3089c810f466"
-content_hash = "sha256:c13f9e5a19cca0015d61aa6d7644b2df4a398f1641644a6ebc4a2e42da46a3ef"
-size = 96749544
-mtime_ms = 1794657694013
-storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/42199044-f463-4e7f-bb97-3089c810f466/1fa95aca-569c-42a3-9fa6-26b54d7515e3"
-storage_version_token = "1794657726782833"
-content_type = "application/octet-stream"
-
-[[outputs]]
-id = "_aePJBr8USNG9r6vQg2C7"
-uri = "file://generated-artifacts/OG-Landmark-5.1.8-68.aab"
-type = "unspecified"
-title = "OG Landmark 5.1.8 Android AAB"
-description = "Production Android App Bundle, version 5.1.8 (versionCode 68). Not submitted to Google Play."
-logical_id = "e528598e-c4ff-4bf0-8ddb-47571f1456af"
-content_hash = "sha256:28c98b6869a8964d085c8ca0f21ae93e1c2d391190d3a3f127a8860e7c470a6f"
-size = 96748683
-mtime_ms = 1794673238794
-storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/e528598e-c4ff-4bf0-8ddb-47571f1456af/3b932d52-f36a-453b-bd7e-3e7ddc875dbf"
-storage_version_token = "1794673242039051"
-content_type = "application/octet-stream"
-
-[[outputs]]
-id = "bRhQKGEw6E381s0afq-1s"
-uri = "file://generated-artifacts/OG-Landmark-Source-ZIPs/OG-Landmark-Website-Source.zip"
-type = "unspecified"
-title = "OG Landmark Website Source"
-description = "Website source code and public assets, excluding generated build output and live data."
-logical_id = "3cd65336-df61-444e-9c64-5e59fed3ce49"
-content_hash = "sha256:2f96285e2b5b423762a46aaeb93a887751bbda29529308d456f59c77f7577159"
-size = 12628206
-mtime_ms = 1796222800757
-storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/3cd65336-df61-444e-9c64-5e59fed3ce49/9f70b1ad-5433-48c0-b603-980f9894531a"
-storage_version_token = "1796222884469668"
-content_type = "application/octet-stream"
-
-[[outputs]]
-id = "DguXgJpgzdw9KOz5_i91H"
-uri = "file://generated-artifacts/OG-Landmark-Source-ZIPs/OG-Landmark-Backend-Source.zip"
-type = "unspecified"
-title = "OG Landmark Backend Source"
-description = "Express API, Laravel source, and shared workspace packages, excluding credentials and runtime data."
-logical_id = "36cd90c5-624e-4a66-9072-925b62a04ad7"
-content_hash = "sha256:ec3fb585f3c4ad143c4b27e1204e198ba2d0b82d5927d40c1486a418650b32f7"
-size = 177094
-mtime_ms = 1796222800925
-storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/36cd90c5-624e-4a66-9072-925b62a04ad7/56f4c015-8777-4b1d-bfa3-54e2e571fe97"
-storage_version_token = "1796222885762909"
-content_type = "application/octet-stream"
-
-[[outputs]]
 id = "NEAV9a7yAWoMyd4HHrwT4"
 uri = "file://generated-artifacts/OG-Landmark-Source-ZIPs/OG-Landmark-Database-Source.zip"
 type = "unspecified"

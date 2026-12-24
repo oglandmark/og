@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { normalizeNotificationPage } from '../lib/notificationData';
+import { resolveNotificationDestination } from '../lib/notificationNavigation';
 
 const server = readFileSync(new URL('../../og-landmark-web/server.js', import.meta.url), 'utf8');
 const api = readFileSync(new URL('../lib/api.ts', import.meta.url), 'utf8');
 const center = readFileSync(new URL('../app/notifications.tsx', import.meta.url), 'utf8');
+const notificationNavigation = readFileSync(new URL('../lib/notificationNavigation.ts', import.meta.url), 'utf8');
 const home = readFileSync(new URL('../app/(tabs)/index.tsx', import.meta.url), 'utf8');
 const bell = readFileSync(new URL('../components/NotificationBell.tsx', import.meta.url), 'utf8');
 const push = readFileSync(new URL('../lib/pushNotifications.ts', import.meta.url), 'utf8');
@@ -42,8 +44,9 @@ test('mobile notification contract includes pagination, preferences and deep lin
   assert.match(api, /updateNotificationPreferences/);
   assert.match(api, /normalizeNotificationPage\(response, options\)/);
   assert.match(center, /onEndReached/);
-  assert.match(center, /\/property\/\[id\]/);
-  assert.match(center, /\/announcements\/\[id\]/);
+  assert.match(center, /resolveNotificationDestination/);
+  assert.match(notificationNavigation, /detailDestination\('property'/);
+  assert.match(notificationNavigation, /announcementMatch/);
 });
 
 test('notification center accepts Laravel array responses and paginates safely', () => {
@@ -72,6 +75,29 @@ test('notification center accepts Laravel array responses and paginates safely',
   assert.equal(paginated.page, 3);
   assert.equal(paginated.total, 23);
   assert.equal(paginated.unreadCount, 4);
+});
+
+test('notification taps resolve only to supported screens and prefer owner destinations', () => {
+  assert.equal(
+    resolveNotificationDestination({
+      deepLink: '/my-properties',
+      entityType: 'property',
+      propertyId: 42,
+    }),
+    '/my-properties',
+  );
+  assert.equal(resolveNotificationDestination({ deepLink: '/(tabs)/home' }), '/(tabs)');
+  assert.equal(resolveNotificationDestination({ deepLink: '/settings/profile' }), '/(tabs)/profile');
+  assert.deepEqual(
+    resolveNotificationDestination({ deepLink: '/property/42', propertyId: 7 }),
+    { pathname: '/property/[id]', params: { id: '42' } },
+  );
+  assert.deepEqual(
+    resolveNotificationDestination({ entityType: 'project', entityId: 19 }),
+    { pathname: '/project/[id]', params: { id: '19' } },
+  );
+  assert.equal(resolveNotificationDestination({ deepLink: '/settings/profile-does-not-exist' }), null);
+  assert.equal(resolveNotificationDestination({ deepLink: '/notifications' }), null);
 });
 
 test('notification center preserves data on failures and syncs read and delete counts', () => {
@@ -155,7 +181,8 @@ test('Profile exposes notification controls for visits and messages', () => {
   assert.match(profile, /listing updates, visit requests, messages/);
   assert.match(preferences, /key: 'visits'/);
   assert.match(preferences, /key: 'messages'/);
-  assert.match(layout, /deepLink\.startsWith\('\/my-properties'\)/);
+  assert.match(layout, /resolveNotificationDestination/);
+  assert.match(notificationNavigation, /path === '\/my-properties'.*path\.startsWith\('\/my-properties\/'\)/);
 });
 
 test('Laravel registers tokens and sends scoped listing, visit, and message notifications', () => {

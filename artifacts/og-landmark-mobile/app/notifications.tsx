@@ -20,6 +20,7 @@ import {
   type NotificationCategory,
 } from '@/lib/api';
 import { subscribeToReceivedNotifications } from '@/lib/pushNotifications';
+import { resolveNotificationDestination } from '@/lib/notificationNavigation';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
@@ -54,6 +55,11 @@ function notificationIcon(item: AppNotification): keyof typeof Feather.glyphMap 
   if (item.category === 'announcements' || item.category === 'promotional') return 'speaker';
   if (item.category === 'account') return 'shield';
   return 'bell';
+}
+
+function notificationCategoryLabel(category: NotificationCategory): string {
+  if (category === 'promotional') return 'Offers';
+  return category.charAt(0).toUpperCase() + category.slice(1);
 }
 
 export default function NotificationsScreen() {
@@ -139,15 +145,8 @@ export default function NotificationsScreen() {
         setActionError('Could not update this notification. It will stay unread until the change is saved.');
       }
     }
-    if (item.propertyId || (item.entityType === 'property' && item.entityId)) {
-      router.push({ pathname: '/property/[id]', params: { id: String(item.propertyId || item.entityId) } });
-    } else if (item.projectId || (item.entityType === 'project' && item.entityId)) {
-      router.push({ pathname: '/project/[id]', params: { id: String(item.projectId || item.entityId) } });
-    } else if (item.announcementId || item.entityType === 'announcement') {
-      router.push({ pathname: '/announcements/[id]', params: { id: String(item.announcementId || item.entityId) } });
-    } else if (item.deepLink?.startsWith('/')) {
-      router.push(item.deepLink as never);
-    }
+    const destination = resolveNotificationDestination(item);
+    if (destination) router.push(destination as never);
   };
 
   const markAllRead = async () => {
@@ -239,9 +238,6 @@ export default function NotificationsScreen() {
         </ScrollView>
       ) : null}
 
-      {unreadCount > 0 ? (
-        <Text style={[styles.unreadSummary, { color: colors.action }]}>{unreadCount} unread update{unreadCount === 1 ? '' : 's'}</Text>
-      ) : null}
       {loadError && items.length > 0 ? (
         <Pressable
           accessibilityRole="button"
@@ -293,6 +289,21 @@ export default function NotificationsScreen() {
           keyExtractor={(item) => String(item.notificationId || item.id)}
           scrollEnabled={items.length > 0}
           contentContainerStyle={[styles.list, items.length === 0 && styles.emptyList, { paddingBottom: insets.bottom + 24 }]}
+          ListHeaderComponent={items.length > 0 ? (
+            <View style={styles.listHeading}>
+              <View>
+                <Text style={[styles.listEyebrow, { color: colors.mutedForeground }]}>YOUR ACTIVITY</Text>
+                <Text style={[styles.listTitle, { color: colors.foreground }]}>Recent updates</Text>
+              </View>
+              {unreadCount > 0 ? (
+                  <View style={[styles.unreadPill, { backgroundColor: colors.card, borderColor: colors.actionSoft }]}>
+                  <Text style={[styles.unreadPillText, { color: colors.action }]}>
+                    {unreadCount} unread
+                  </Text>
+                </View>
+              ) : null}
+            </View>
+          ) : undefined}
           refreshControl={Platform.OS === 'web' ? undefined : <BrandedRefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); void load(1, true, false); }} />}
           onEndReached={() => {
             if (hasMore && !loadingMore) void load(page + 1, false);
@@ -334,7 +345,12 @@ export default function NotificationsScreen() {
               <View
                 style={[
                   styles.card,
-                  { backgroundColor: isUnread ? colors.secondary : colors.card, borderColor: colors.border },
+                  {
+                    backgroundColor: colors.card,
+                    borderColor: isUnread ? colors.actionSoft : colors.border,
+                    borderLeftColor: isUnread ? colors.action : colors.border,
+                    shadowColor: colors.shadow,
+                  },
                 ]}
               >
                 <Pressable
@@ -344,10 +360,17 @@ export default function NotificationsScreen() {
                   onPress={() => { void openNotification(item); }}
                   style={({ pressed }) => [styles.cardMain, { opacity: pressed ? 0.82 : 1 }]}
                 >
-                  <NavyGradientSurface style={[styles.cardIcon, { backgroundColor: colors.action + '18' }]}>
+                  <NavyGradientSurface style={[styles.cardIcon, { backgroundColor: colors.actionSoft }]}>
                     <Feather name={notificationIcon(item)} size={18} color={colors.action} />
                   </NavyGradientSurface>
                   <View style={styles.cardBody}>
+                    <View style={styles.cardMeta}>
+                      <Text style={[styles.categoryLabel, { color: colors.action }]}>
+                        {notificationCategoryLabel(item.category)}
+                      </Text>
+                      <View style={[styles.metaSeparator, { backgroundColor: colors.mutedForeground }]} />
+                      <Text style={[styles.time, { color: colors.mutedForeground }]}>{relativeTime(item.createdAt)}</Text>
+                    </View>
                     <View style={styles.cardHeading}>
                       <Text style={[styles.cardTitle, { color: colors.foreground, fontFamily: isUnread ? 'Inter_700Bold' : 'Inter_500Medium' }]} numberOfLines={2}>
                         {item.title}
@@ -356,8 +379,15 @@ export default function NotificationsScreen() {
                     </View>
                     <Text style={[styles.cardMessage, { color: colors.mutedForeground }]} numberOfLines={3}>{item.body || item.message}</Text>
                     <View style={styles.cardFooter}>
-                      <Text style={[styles.time, { color: colors.mutedForeground }]}>{relativeTime(item.createdAt)}</Text>
-                      <Text style={[styles.viewAction, { color: colors.action }]}>View <Feather name="arrow-up-right" size={11} color={colors.action} /></Text>
+                      <Text style={[styles.readState, { color: isUnread ? colors.action : colors.mutedForeground }]}>
+                        {isUnread ? 'New update' : 'Notification'}
+                      </Text>
+                      {resolveNotificationDestination(item) ? (
+                        <View style={[styles.viewAction, { backgroundColor: colors.card, borderColor: colors.actionSoft }]}>
+                          <Text style={[styles.viewActionText, { color: colors.action }]}>View details</Text>
+                          <Feather name="arrow-up-right" size={13} color={colors.action} />
+                        </View>
+                      ) : null}
                     </View>
                   </View>
                 </Pressable>
@@ -397,22 +427,35 @@ const styles = StyleSheet.create({
   filterRowContent: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 18, paddingBottom: 10 },
   filter: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10 },
   filterText: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
-  unreadSummary: { fontFamily: 'Inter_600SemiBold', fontSize: 11, paddingHorizontal: 18, paddingTop: 14 },
   errorBanner: { flexDirection: 'row', alignItems: 'center', gap: 9, marginHorizontal: 16, marginTop: 12, padding: 12, borderRadius: 12, borderWidth: 1 },
   errorText: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 11, lineHeight: 16 },
-  list: { padding: 16, gap: 10 },
+  list: { padding: 16, gap: 12 },
   emptyList: { flexGrow: 1 },
-  card: { borderRadius: 16, padding: 12, borderWidth: 1, flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
+  listHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 2 },
+  listEyebrow: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.4 },
+  listTitle: { fontFamily: 'Inter_700Bold', fontSize: 17, marginTop: 3 },
+  unreadPill: { flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 7 },
+  unreadPillText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
+  card: {
+    borderRadius: 20, padding: 15, borderWidth: 1, borderLeftWidth: 3,
+    flexDirection: 'row', alignItems: 'flex-start', gap: 10,
+    shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.06, shadowRadius: 10, elevation: 2,
+  },
   cardMain: { flex: 1, flexDirection: 'row', gap: 12 },
-  cardIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  cardIcon: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   cardBody: { flex: 1 },
+  cardMeta: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 5 },
+  categoryLabel: { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 0.7 },
+  metaSeparator: { width: 3, height: 3, borderRadius: 2 },
   cardHeading: { flexDirection: 'row', alignItems: 'flex-start', gap: 7 },
-  cardTitle: { flex: 1, fontSize: 14, lineHeight: 19 },
-  cardMessage: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, marginTop: 5 },
-  cardFooter: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 10 },
-  time: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 10 },
-  viewAction: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
-  dot: { width: 7, height: 7, borderRadius: 4, marginTop: 5 },
+  cardTitle: { flex: 1, fontSize: 15, lineHeight: 20 },
+  cardMessage: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, marginTop: 6 },
+  cardFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginTop: 12 },
+  time: { fontFamily: 'Inter_400Regular', fontSize: 10 },
+  readState: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
+  viewAction: { flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 7 },
+  viewActionText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
+  dot: { width: 7, height: 7, borderRadius: 4, marginTop: 6 },
   center: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32, flex: 1 },
   centerText: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, textAlign: 'center', marginTop: 10 },
   emptyIcon: { width: 62, height: 62, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },

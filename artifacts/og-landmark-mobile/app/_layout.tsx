@@ -36,6 +36,7 @@ import {
   type PushNotificationData,
 } from '@/lib/pushNotifications';
 import { markNotificationRead } from '@/lib/api';
+import { resolveNotificationDestination } from '@/lib/notificationNavigation';
 import { getOnboardingCompletion } from '@/lib/onboarding';
 import {
   notificationIntroEligibilityStorageKey,
@@ -75,29 +76,8 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
     if (data.notificationId) {
       void markNotificationRead(String(data.notificationId)).catch(() => undefined);
     }
-    const deepLink = typeof data.deepLink === 'string' ? data.deepLink : '';
-    const propertyId = data.propertyId;
-
-    if (deepLink.startsWith('/property/')) {
-      router.push(deepLink as any);
-    } else if (deepLink.startsWith('/project/')) {
-      router.push(deepLink as any);
-    } else if (deepLink.startsWith('/announcements/')) {
-      router.push(deepLink as any);
-    } else if (deepLink.startsWith('/agent/') || deepLink.startsWith('/admin/')) {
-      router.push(deepLink as any);
-    } else if (deepLink.startsWith('/my-properties')) {
-      router.push(deepLink as any);
-    } else if (deepLink.startsWith('/(tabs)/') || deepLink.startsWith('/settings/')) {
-      router.push(deepLink as any);
-    } else if (propertyId !== undefined && propertyId !== null && String(propertyId)) {
-      router.push({
-        pathname: '/property/[id]',
-        params: { id: String(propertyId) },
-      });
-    } else {
-      router.push('/notifications');
-    }
+    const destination = resolveNotificationDestination(data);
+    router.push((destination ?? '/notifications') as never);
   }, [router]);
 
   const handleSplashReady = React.useCallback(() => setSplashReady(true), []);

@@ -152,18 +152,16 @@ test('media and ownership UI does not invent photos, distances or document uploa
   assert.doesNotMatch(screenSource, /Upload document|0\.5 km|1\.2 km|checkout|payment successful/i);
 });
 
-test('property picker leads with four compact tiles and retains all property types in the expanded chooser', () => {
-  const tileBlock = screenSource.match(/const PRIMARY_TYPE_TILES:[\s\S]*?\n\];/)?.[0] ?? '';
-  assert.match(tileBlock, /key: 'House', label: 'House'/);
-  assert.match(tileBlock, /key: 'Apartment', label: 'Apartment'/);
-  assert.match(tileBlock, /key: 'Residential Plot', label: 'Plot'/);
-  assert.match(tileBlock, /key: 'Shop', label: 'Commercial'/);
-  assert.match(screenSource, /More property types/);
-
+test('property types use one horizontal swipeable card carousel', () => {
   const fullTypeBlock = screenSource.match(/const PROPERTY_TYPES: PropType\[\] = \[([\s\S]*?)\n\];/)?.[1] ?? '';
   assert.equal([...fullTypeBlock.matchAll(/\{ key:/g)].length, 20);
-  assert.match(screenSource, /TYPE_GROUPS\.map/);
-  assert.match(screenSource, /PRIMARY_TYPE_TILES\.some/);
+  const carouselBlock = screenSource.match(/function StepType[\s\S]*?\/\/ ── Location/)?.[0] ?? '';
+  assert.match(carouselBlock, /horizontal/);
+  assert.match(carouselBlock, /PROPERTY_TYPE_CAROUSEL_TILES\.map/);
+  assert.match(carouselBlock, /testID="property-type-carousel"/);
+  assert.match(carouselBlock, /handleTypeSelect\(tile\.key\)/);
+  assert.match(carouselBlock, /scrollTo\(/);
+  assert.doesNotMatch(carouselBlock, /More property types|Fewer property types|typeGroupTabs/);
 });
 
 test('form sections use gold-marker headings, flat hierarchy, and distinct price-size and feature sections', () => {

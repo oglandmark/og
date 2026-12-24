@@ -547,6 +547,7 @@ export type ApiProperty = {
     district?: string;
     tehsil?: string;
     locality?: string;
+    areaLabel?: string;
     streetAddress?: string;
     address?: string;
     province?: string;

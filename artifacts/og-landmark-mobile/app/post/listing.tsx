@@ -380,6 +380,9 @@ function formFromListing(listing: UserListing): Form {
       ?? (listing.status.replace(/^For\s+/i, '') || 'Sale'),
     city: details.city ?? listing.city,
     locality: details.locality ?? listing.locality ?? listing.location?.locality ?? '',
+    society: typeof details.society === 'string' && details.society.trim()
+      ? details.society
+      : listing.location?.areaLabel ?? '',
     fullAddress: details.fullAddress ?? listing.fullAddress ?? listing.location?.address ?? '',
     streetAddress: details.streetAddress ?? listing.location?.streetAddress ?? '',
     placeId: details.placeId ?? listing.placeId ?? listing.location?.placeId ?? '',
@@ -767,6 +770,7 @@ export default function ListingWizard() {
           district,
           tehsil,
           locality: form.locality,
+          areaLabel: form.society.trim() || undefined,
           address: form.fullAddress || location,
           province: form.province || 'Punjab',
           country: form.country || 'Pakistan',
@@ -1345,6 +1349,16 @@ function StepLocation({ form, update, colors, errors, onConfirmationChange }: an
             locality={form.locality}
             district={form.district}
             colors={colors}
+          />
+          <WizField
+            label="Area, society or road"
+            optional
+            placeholder="e.g. Canal View Society, Model Town or GT Road"
+            value={form.society}
+            onChangeText={(society: string) => update({ society })}
+            colors={colors}
+            autoCapitalize="words"
+            maxLength={120}
           />
         </View>
       )}
@@ -2570,7 +2584,7 @@ function Row2({ children }: { children: React.ReactNode }) {
   return <View style={{ flexDirection: 'row', gap: 12 }}>{React.Children.map(children, (c) => <View style={{ flex: 1 }}>{c}</View>)}</View>;
 }
 
-function WizField({ label, placeholder, value, onChangeText, keyboardType, colors, error, multiline, optional }: any) {
+function WizField({ label, placeholder, value, onChangeText, keyboardType, colors, error, multiline, optional, autoCapitalize, maxLength }: any) {
   return (
     <View style={{ marginBottom: 12 }}>
       {label ? (
@@ -2583,6 +2597,7 @@ function WizField({ label, placeholder, value, onChangeText, keyboardType, color
           value={value} onChangeText={onChangeText}
           placeholder={placeholder} placeholderTextColor={colors.mutedForeground}
           keyboardType={keyboardType ?? 'default'} multiline={multiline}
+          autoCapitalize={autoCapitalize} maxLength={maxLength}
           numberOfLines={multiline ? 3 : 1} textAlignVertical={multiline ? 'top' : 'center'}
           style={[s.input, { color: colors.foreground, minHeight: multiline ? 72 : undefined }]}
         />

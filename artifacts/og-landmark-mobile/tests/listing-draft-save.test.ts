@@ -42,6 +42,23 @@ test('normal listing submission remains queued for admin review', () => {
   assert.equal(payload.submissionState, 'submitted');
 });
 
+test('optional area, society or road label saves with the pinned location', () => {
+  const payload = buildCreatePropertyPayload({
+    ...listing,
+    location: {
+      latitude: 30.8,
+      longitude: 73.4,
+      areaLabel: 'Canal View Society',
+    },
+  });
+
+  assert.equal(payload.location?.areaLabel, 'Canal View Society');
+  assert.equal(buildCreatePropertyPayload(listing).location?.areaLabel, undefined);
+  assert.match(screenSource, /label="Area, society or road"/);
+  assert.match(screenSource, /optional\s+placeholder="e\.g\. Canal View Society, Model Town or GT Road"/);
+  assert.match(screenSource, /areaLabel: form\.society\.trim\(\) \|\| undefined/);
+});
+
 test('Save draft skips required-field validation but uses the real listing store create flow', () => {
   assert.match(screenSource, /testID="save-listing-draft"/);
   assert.match(screenSource, /onPress=\{\(\) => editingListing \? submit\(false\) : submit\(true\)\}/);

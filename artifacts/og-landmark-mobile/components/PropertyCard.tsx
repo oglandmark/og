@@ -16,7 +16,7 @@ import { useRouter } from 'expo-router';
 import { useColors } from '@/hooks/useColors';
 import { toExpoImageSource } from '@/lib/expoImageSource';
 import { formatAreaDisplay, formatPrice, Property } from '@/lib/properties';
-import { getCompletePropertyAddress, getExplorePropertyFacts } from '@/lib/exploreCardPresentation';
+import { getCompletePropertyAddress, getExplorePropertyFacts, getPropertyCardLocation } from '@/lib/exploreCardPresentation';
 import { useSaved } from '@/context/SavedContext';
 import { PropertyVideoModal } from '@/components/PropertyMediaStrip';
 import { PropertyGalleryModal } from '@/components/PropertyGalleryModal';
@@ -70,6 +70,7 @@ function PropertyCardInner({
   const hasVideo = videoSource != null;
   const areaDisplay = formatAreaDisplay(property.area, property.areaUnit);
   const completeAddress = getCompletePropertyAddress(property);
+  const cardLocation = getPropertyCardLocation(property);
   const exploreFacts = getExplorePropertyFacts(
     property,
     property.area > 0 ? `${areaDisplay.value} ${areaDisplay.label}` : property.landSize ?? '',
@@ -362,7 +363,7 @@ function PropertyCardInner({
             ]}
           testID={`property-card-${property.id}`}
           accessibilityRole="button"
-          accessibilityLabel={`${property.title}. ${formatPrice(property.price, property.status)}. ${exploreCompact ? `${completeAddress}. ${exploreFacts.map((fact) => fact.label).join(', ')}` : property.city}. Open property details.`}
+          accessibilityLabel={`${property.title}. ${formatPrice(property.price, property.status)}. ${exploreCompact ? `${completeAddress}. ${exploreFacts.map((fact) => fact.label).join(', ')}` : cardLocation}. Open property details.`}
         >
           {/* Solid tint instead of BlurView */}
           {!exploreCompact && <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: colors.glassOverlay }]} />}
@@ -396,7 +397,7 @@ function PropertyCardInner({
             <View style={styles.metaRow}>
               <Feather name="map-pin" size={13} color={colors.mutedForeground} />
               <Text numberOfLines={1} style={[styles.location, styles.metaCity, compactControls && styles.compactLocation, homeCompact && styles.homeCompactLocation, { color: colors.mutedForeground }]}>
-                {homeCompact ? `${property.type} · ${property.city}` : property.city}
+                {homeCompact ? `${property.type} · ${cardLocation}` : cardLocation}
               </Text>
               {!homeCompact && (
                 <View style={[styles.metaMetric, compactControls && styles.compactMetaMetric]}>

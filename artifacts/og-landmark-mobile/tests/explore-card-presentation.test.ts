@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import {
   getCompletePropertyAddress,
   getExplorePropertyFacts,
+  getPropertyCardLocation,
 } from '../lib/exploreCardPresentation';
 
 test('Explore cards show the full address and avoid repeating known location parts', () => {
@@ -38,6 +39,30 @@ test('Explore cards build a useful address from structured location when street 
   });
 
   assert.equal(address, 'Renala Khurd, Okara, Punjab, Pakistan');
+});
+
+test('area labels appear on property cards and full addresses without repeating the city', () => {
+  const property = {
+    address: 'Main Boulevard, Okara',
+    city: 'Okara',
+    location: {
+      areaLabel: 'Canal View Society',
+      address: 'Main Boulevard, Okara',
+      city: 'Okara',
+      province: 'Punjab',
+      country: 'Pakistan',
+    },
+  };
+
+  assert.equal(getPropertyCardLocation(property), 'Canal View Society, Okara');
+  assert.equal(
+    getCompletePropertyAddress(property),
+    'Canal View Society, Main Boulevard, Okara, Punjab, Pakistan',
+  );
+  assert.equal(
+    getPropertyCardLocation({ city: 'Okara', location: { areaLabel: 'Model Town, Okara' } }),
+    'Model Town, Okara',
+  );
 });
 
 test('Explore cards surface four available residential facts', () => {

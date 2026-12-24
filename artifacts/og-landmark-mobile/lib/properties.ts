@@ -29,6 +29,7 @@ export type Property = {
     district?: string;
     tehsil?: string;
     locality?: string;
+    areaLabel?: string;
     address?: string;
     province?: string;
     country?: string;
@@ -891,7 +892,7 @@ export function apiPropertyToProperty(ap: {
    location?: {
      latitude?: number | null; longitude?: number | null;
      city?: string | null; district?: string | null; tehsil?: string | null;
-      locality?: string | null; address?: string | null; streetAddress?: string | null; province?: string | null;
+      locality?: string | null; areaLabel?: string | null; address?: string | null; streetAddress?: string | null; province?: string | null;
      country?: string | null;
    } | null;
   agentId?: number | null; sellerId?: number | null;
@@ -936,6 +937,9 @@ export function apiPropertyToProperty(ap: {
       district: ap.location?.district?.trim() || undefined,
       tehsil: ap.location?.tehsil?.trim() || undefined,
       locality: ap.location?.locality?.trim() || undefined,
+      areaLabel: ap.location?.areaLabel?.trim()
+        || (typeof ap.propertyDetails?.society === 'string' ? ap.propertyDetails.society.trim() : '')
+        || undefined,
       address: ap.location?.address?.trim() || ap.location?.streetAddress?.trim() || ap.address?.trim() || undefined,
       province: ap.location?.province?.trim() || undefined,
       country: ap.location?.country?.trim() || undefined,

@@ -15,6 +15,7 @@ export type ExploreCardPropertyData = {
     district?: string;
     tehsil?: string;
     locality?: string;
+    areaLabel?: string;
     province?: string;
     country?: string;
   } | null;
@@ -52,6 +53,7 @@ export function getCompletePropertyAddress(property: ExploreCardPropertyData): s
     .filter(Boolean)
     .sort((left, right) => right.length - left.length)[0] ?? '';
   const candidates = [
+    property.location?.areaLabel,
     ...baseAddress.split(','),
     property.location?.locality,
     property.locationDetails?.village,
@@ -77,6 +79,14 @@ export function getCompletePropertyAddress(property: ExploreCardPropertyData): s
   }
 
   return parts.join(', ') || property.city?.trim() || 'Location not provided';
+}
+
+export function getPropertyCardLocation(property: ExploreCardPropertyData): string {
+  const areaLabel = property.location?.areaLabel?.trim();
+  const city = property.location?.city?.trim() || property.city?.trim() || '';
+  if (!areaLabel) return city || 'Location not provided';
+  if (!city || normalizeAddressPart(areaLabel).includes(normalizeAddressPart(city))) return areaLabel;
+  return `${areaLabel}, ${city}`;
 }
 
 export function getExplorePropertyFacts(

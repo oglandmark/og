@@ -80,22 +80,28 @@ const PROPERTY_TYPES: PropType[] = [
   { key: 'Apartment Project', icon: 'layers',    label: 'Apt / Villa Project',category: 'project',     purposes: ['Sale'] },
 ];
 
-const PRIMARY_TYPE_TILES: { key: string; label: string; icon: keyof typeof Feather.glyphMap }[] = [
-  { key: 'House', label: 'House', icon: 'home' },
-  { key: 'Apartment', label: 'Apartment', icon: 'grid' },
-  { key: 'Residential Plot', label: 'Plot', icon: 'map-pin' },
-  { key: 'Shop', label: 'Commercial', icon: 'briefcase' },
+type PropertyTypeGroup = {
+  label: string;
+  category: PropCategory;
+  icon: keyof typeof Feather.glyphMap;
+};
+
+const TYPE_GROUPS: PropertyTypeGroup[] = [
+  { label: 'House', category: 'residential', icon: 'home' },
+  { label: 'Agriculture Land', category: 'agricultural', icon: 'sun' },
+  { label: 'Plots & Land', category: 'plot', icon: 'map' },
+  { label: 'Commercial', category: 'commercial', icon: 'briefcase' },
+  { label: 'Projects', category: 'project', icon: 'layers' },
+  { label: 'Industrial', category: 'industrial', icon: 'tool' },
 ];
 
-const PRIMARY_TYPE_KEYS = new Set(PRIMARY_TYPE_TILES.map((tile) => tile.key));
-const PROPERTY_TYPE_CAROUSEL_TILES = [
-  ...PRIMARY_TYPE_TILES,
-  ...PROPERTY_TYPES
-    .filter((type) => !PRIMARY_TYPE_KEYS.has(type.key))
-    .map(({ key, label, icon }) => ({ key, label, icon })),
-];
-const PROPERTY_TYPE_TILE_WIDTH = 104;
-const PROPERTY_TYPE_TILE_GAP = 8;
+function groupForPropertyType(typeKey: string): PropCategory {
+  return PROPERTY_TYPES.find((type) => type.key === typeKey)?.category ?? 'residential';
+}
+
+function typesForPropertyGroup(group: PropertyTypeGroup): PropType[] {
+  return PROPERTY_TYPES.filter((type) => type.category === group.category);
+}
 
 const PURPOSES = ['Sale', 'Rent', 'Lease'] as const;
 type Purpose = (typeof PURPOSES)[number];
@@ -1125,64 +1131,94 @@ function PropertyTypeIcon({ type, colors, size = 24 }: { type: string; colors: a
 }
 
 function StepType({ form, update, colors }: { form: Form; update: (p: Partial<Form>) => void; colors: any }) {
-  const carouselRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
-  const initialTypeIndex = PROPERTY_TYPE_CAROUSEL_TILES.findIndex((tile) => tile.key === form.propertyType);
-  const didPositionInitialType = useRef(false);
-  const positionInitialType = () => {
-    if (didPositionInitialType.current) return;
-    didPositionInitialType.current = true;
-    if (initialTypeIndex > 3) {
-      carouselRef.current?.scrollTo({
-        x: initialTypeIndex * (PROPERTY_TYPE_TILE_WIDTH + PROPERTY_TYPE_TILE_GAP),
+  const [activeGroup, setActiveGroup] = useState<PropCategory>(groupForPropertyType(form.propertyType));
+  const groupCarouselRef = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const initialGroupIndex = TYPE_GROUPS.findIndex((group) => group.category === activeGroup);
+  const didPositionInitialGroup = useRef(false);
+  const positionInitialGroup = () => {
+    if (didPositionInitialGroup.current) return;
+    didPositionInitialGroup.current = true;
+    if (initialGroupIndex > 2) {
+      groupCarouselRef.current?.scrollTo({
+        x: initialGroupIndex * 112,
         animated: false,
       });
     }
   };
+  const activeTypeGroup = TYPE_GROUPS.find((group) => group.category === activeGroup) ?? TYPE_GROUPS[0];
+  const typesInGroup = typesForPropertyGroup(activeTypeGroup);
 
   const handleTypeSelect = (key: string) => {
     const purposes = purposesFor(key);
     const newPurpose = purposes.includes(form.purpose) ? form.purpose : purposes[0];
     update({ propertyType: key, purpose: newPurpose });
   };
+  const handleGroupSelect = (group: PropertyTypeGroup) => {
+    setActiveGroup(group.category);
+    const groupTypes = typesForPropertyGroup(group);
+    if (!groupTypes.some((type) => type.key === form.propertyType) && groupTypes[0]) {
+      handleTypeSelect(groupTypes[0].key);
+    }
+  };
+
+  useEffect(() => {
+    setActiveGroup(groupForPropertyType(form.propertyType));
+  }, [form.propertyType]);
 
   return (
     <AnimatedReveal>
       <SectionHeading title="Property type" colors={colors} />
       <ScrollView
-        ref={carouselRef}
+        ref={groupCarouselRef}
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={s.typeCarousel}
-        onContentSizeChange={positionInitialType}
-        testID="property-type-carousel"
+        onContentSizeChange={positionInitialGroup}
+        testID="property-category-carousel"
       >
-        {PROPERTY_TYPE_CAROUSEL_TILES.map((tile) => {
-          const typeCategory = categoryOf(form.propertyType);
-          const active = tile.key === form.propertyType
-            || (tile.label === 'Plot' && typeCategory === 'plot')
-            || (tile.label === 'Commercial' && typeCategory === 'commercial');
-          const portionType = tile.key === 'Upper Portion' || tile.key === 'Lower Portion';
+        {TYPE_GROUPS.map((group) => {
+          const selected = group.category === activeGroup;
           return (
             <Pressable
-              key={tile.key}
-              onPress={() => handleTypeSelect(tile.key)}
+              key={group.category}
+              onPress={() => handleGroupSelect(group)}
               accessibilityRole="button"
-              accessibilityState={{ selected: active }}
-              accessibilityLabel={`${tile.label} property type`}
-              testID={`property-type-${tile.key.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+              accessibilityState={{ selected }}
+              accessibilityLabel={`${group.label} property types`}
+              testID={`property-category-${group.category}`}
               style={[
                 s.primaryTypeTile,
-                { backgroundColor: active ? colors.action : colors.card, borderColor: active ? colors.action : colors.border },
+                { backgroundColor: selected ? colors.action : colors.card, borderColor: selected ? colors.action : colors.border },
               ]}
             >
-              {portionType
-                ? <PropertyTypeIcon type={tile.key} colors={colors} size={18} />
-                : <Feather name={tile.icon} size={19} color={active ? colors.actionForeground : colors.foreground} />}
-              <Text numberOfLines={2} style={[s.primaryTypeLabel, { color: active ? colors.actionForeground : colors.foreground }]}>{tile.label}</Text>
+              <Feather name={group.icon} size={19} color={selected ? colors.actionForeground : colors.foreground} />
+              <Text numberOfLines={2} style={[s.primaryTypeLabel, { color: selected ? colors.actionForeground : colors.foreground }]}>{group.label}</Text>
             </Pressable>
           );
         })}
       </ScrollView>
+      <View style={s.typeGrid}>
+        {typesInGroup.map((type) => {
+          const selected = form.propertyType === type.key;
+          return (
+            <Pressable
+              key={type.key}
+              onPress={() => handleTypeSelect(type.key)}
+              accessibilityRole="button"
+              accessibilityState={{ selected }}
+              accessibilityLabel={type.label}
+              testID={`property-subtype-${type.key.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+              style={[
+                s.typeCard,
+                { backgroundColor: selected ? colors.selectionBackground : colors.card, borderColor: selected ? colors.selectionBorder : colors.border },
+              ]}
+            >
+              <PropertyTypeIcon type={type.key} colors={colors} size={16} />
+              <Text numberOfLines={2} style={[s.typeLabel, { color: selected ? colors.selectionForeground : colors.foreground }]}>{type.label}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
 
       {/* Info hint */}
       <View style={[s.hintBox, { backgroundColor: colors.secondary }]}>
@@ -2690,6 +2726,8 @@ const s = StyleSheet.create({
   typeCarousel:         { flexDirection: 'row', gap: 8, paddingBottom: 10, paddingRight: 12 },
   primaryTypeTile:      { width: 104, height: 72, borderRadius: 15, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 5, paddingHorizontal: 5, elevation: 1 },
   primaryTypeLabel:     { fontFamily: 'Inter_600SemiBold', fontSize: 9, lineHeight: 12, textAlign: 'center' },
+  typeGrid:             { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 7 },
+  typeCard:             { width: '31%', minHeight: 44, borderRadius: 12, borderWidth: 1, paddingHorizontal: 6, paddingVertical: 7, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   typeIconTile:         { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   typeEmoji:            { fontSize: 24, lineHeight: 30, includeFontPadding: false, textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 2 },
   previewTypeEmoji:     { fontSize: 25, lineHeight: 32, includeFontPadding: false, textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 2 },

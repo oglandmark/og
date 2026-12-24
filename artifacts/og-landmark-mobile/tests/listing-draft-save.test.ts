@@ -152,16 +152,25 @@ test('media and ownership UI does not invent photos, distances or document uploa
   assert.doesNotMatch(screenSource, /Upload document|0\.5 km|1\.2 km|checkout|payment successful/i);
 });
 
-test('property types use one horizontal swipeable card carousel', () => {
+test('property types use category cards with matching icon subtypes below', () => {
   const fullTypeBlock = screenSource.match(/const PROPERTY_TYPES: PropType\[\] = \[([\s\S]*?)\n\];/)?.[1] ?? '';
   assert.equal([...fullTypeBlock.matchAll(/\{ key:/g)].length, 20);
+  const groupBlock = screenSource.match(/const TYPE_GROUPS: PropertyTypeGroup\[\] = \[([\s\S]*?)\n\];/)?.[1] ?? '';
+  for (const groupLabel of ['House', 'Agriculture Land', 'Plots & Land', 'Commercial', 'Projects', 'Industrial']) {
+    assert.ok(groupBlock.includes(`label: '${groupLabel}'`));
+  }
   const carouselBlock = screenSource.match(/function StepType[\s\S]*?\/\/ ── Location/)?.[0] ?? '';
   assert.match(carouselBlock, /horizontal/);
-  assert.match(carouselBlock, /PROPERTY_TYPE_CAROUSEL_TILES\.map/);
-  assert.match(carouselBlock, /testID="property-type-carousel"/);
-  assert.match(carouselBlock, /handleTypeSelect\(tile\.key\)/);
+  assert.match(carouselBlock, /TYPE_GROUPS\.map/);
+  assert.match(carouselBlock, /typesForPropertyGroup\(activeTypeGroup\)/);
+  assert.match(carouselBlock, /testID="property-category-carousel"/);
+  assert.match(carouselBlock, /testID=\{`property-category-/);
+  assert.match(carouselBlock, /testID=\{`property-subtype-/);
+  assert.match(carouselBlock, /PropertyTypeIcon type=\{type\.key\}/);
   assert.match(carouselBlock, /scrollTo\(/);
-  assert.doesNotMatch(carouselBlock, /More property types|Fewer property types|typeGroupTabs/);
+  assert.doesNotMatch(carouselBlock, /More property types|Fewer property types/);
+  assert.match(fullTypeBlock, /key: 'Agricultural Land'.*label: 'Agricultural Land'/);
+  assert.match(fullTypeBlock, /key: 'Farm \/ Orchard'.*label: 'Farm \/ Orchard'/);
 });
 
 test('form sections use gold-marker headings, flat hierarchy, and distinct price-size and feature sections', () => {

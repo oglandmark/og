@@ -182,3 +182,17 @@ mtime_ms = 1798095285543
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/77e3e2ac-8f2e-415d-bfbf-db60fb1f4c3f/732c0ef7-430a-4e0e-9f81-c9e9b539171a"
 storage_version_token = "1798095300802248"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "GX6YDfvG_wNACiOjZmFcw"
+uri = "file://generated-artifacts/og-landmark-hostinger-notifications-overlay-v2.zip"
+type = "unspecified"
+title = "Updated Hostinger Notifications Overlay"
+description = "Includes the signup controller and welcome template missing from the earlier overlay, plus the notification routes, controllers, and delivery service. Excludes secrets and runtime data; not installed on Hostinger."
+logical_id = "dfe279bf-0149-4048-bd24-dba72efbca0b"
+content_hash = "sha256:e0695cced2bcd6a8818b41fb3a292cd1abaa143dd1e049bd23986900e126b6dd"
+size = 35619
+mtime_ms = 1798097057810
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/dfe279bf-0149-4048-bd24-dba72efbca0b/3aa2aa62-a4cc-470e-9a03-f50c76d78a87"
+storage_version_token = "1798097072473351"
+content_type = "application/octet-stream"

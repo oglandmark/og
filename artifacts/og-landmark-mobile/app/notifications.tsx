@@ -15,7 +15,6 @@ import {
   deleteNotification,
   getNotifications,
   markAllNotificationsRead,
-  markNotificationRead,
   type AppNotification,
   type NotificationCategory,
 } from '@/lib/api';
@@ -126,25 +125,6 @@ export default function NotificationsScreen() {
       unsubscribe();
     };
   }, [isLoggedIn, load]));
-
-  const markNotificationAsRead = async (item: AppNotification) => {
-    if (!item.isRead && !item.read) {
-      try {
-        await markNotificationRead(item.notificationId || item.id);
-        const notificationKey = String(item.notificationId || item.id);
-        setUnreadCount((value) => Math.max(0, value - 1));
-        setItems((current) => current.map((entry) =>
-          String(entry.notificationId || entry.id) === notificationKey
-            ? { ...entry, isRead: true, read: true }
-            : entry
-        ));
-        void queryClient.invalidateQueries({ queryKey: ['notification-unread-count'] });
-        setActionError(null);
-      } catch {
-        setActionError('Could not update this notification. It will stay unread until the change is saved.');
-      }
-    }
-  };
 
   const markAllRead = async () => {
     if (markingAll || unreadCount === 0) return;
@@ -340,6 +320,7 @@ export default function NotificationsScreen() {
             const isUnread = !item.isRead && !item.read;
             return (
               <View
+                testID={`notification-card-${notificationKey}`}
                 style={[
                   styles.card,
                   {
@@ -350,13 +331,7 @@ export default function NotificationsScreen() {
                   },
                 ]}
               >
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={isUnread ? `Mark notification as read: ${item.title}` : `Notification: ${item.title}`}
-                  testID={`notification-card-${notificationKey}`}
-                  onPress={() => { void markNotificationAsRead(item); }}
-                  style={({ pressed }) => [styles.cardMain, { opacity: pressed ? 0.82 : 1 }]}
-                >
+                <View style={styles.cardMain}>
                   <NavyGradientSurface style={[styles.cardIcon, { backgroundColor: colors.actionSoft }]}>
                     <Feather name={notificationIcon(item)} size={18} color={colors.action} />
                   </NavyGradientSurface>
@@ -381,7 +356,7 @@ export default function NotificationsScreen() {
                       </Text>
                     </View>
                   </View>
-                </Pressable>
+                </View>
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel="Delete notification"

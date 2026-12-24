@@ -46,7 +46,7 @@ test('mobile notification contract includes pagination, preferences and deep lin
   assert.match(api, /updateNotificationPreferences/);
   assert.match(api, /normalizeNotificationPage\(response, options\)/);
   assert.match(center, /onEndReached/);
-  assert.match(center, /markNotificationAsRead/);
+  assert.doesNotMatch(center, /markNotificationAsRead/);
   assert.match(notificationNavigation, /detailDestination\('property'/);
   assert.match(notificationNavigation, /announcementMatch/);
 });
@@ -125,16 +125,17 @@ test('notification center preserves data on failures and syncs read and delete c
   assert.match(center, /notifications-retry-empty/);
   assert.match(center, /notifications-retry-banner/);
   assert.match(center, /setActionError\('Could not delete this notification/);
-  assert.match(center, /setActionError\('Could not update this notification/);
+  assert.doesNotMatch(center, /setActionError\('Could not update this notification/);
   assert.match(center, /setUnreadCount\(\(value\) => Math\.max\(0, value - 1\)\)/);
   assert.match(center, /invalidateQueries\(\{ queryKey: \['notification-unread-count'\] \}\)/);
   assert.match(center, /notification-mark-all-read/);
   assert.match(center, /cardMain/);
-  assert.doesNotMatch(center, /View details/);
+  assert.doesNotMatch(center, /View ↗|View details/);
   assert.match(center, /notification-card-\$\{notificationKey\}/);
-  const cardHandler = center.match(/const markNotificationAsRead = async \(item: AppNotification\) => \{[\s\S]*?\n  \};/)?.[0];
-  assert.ok(cardHandler);
-  assert.doesNotMatch(cardHandler, /router\.push|resolveNotificationDestination/);
+  assert.doesNotMatch(center, /markNotificationRead/);
+  assert.doesNotMatch(center, /<Pressable[\s\S]{0,160}notification-card-/);
+  assert.match(center, /<View\s+testID=\{`notification-card-\$\{notificationKey\}`\}/);
+  assert.match(center, /<View style=\{styles\.cardMain\}>/);
   assert.match(center, /refreshControl=\{Platform\.OS === 'web' \? undefined/);
 });
 

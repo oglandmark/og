@@ -154,3 +154,17 @@ mtime_ms = 1798107666519
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/f3f67f18-ba52-4887-8e78-8342cc49c7ca/da39dd64-4561-4381-84d8-bf765ac6797b"
 storage_version_token = "1798107711005840"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "-h9XcXMCUZ4sgjQkbLeT4"
+uri = "file://generated-artifacts/og-landmark-hostinger-notification-categories-v4.zip"
+type = "unspecified"
+title = "OG Landmark Hostinger category patch v4"
+description = "Five reviewed Laravel files that make property-related alerts appear under Properties, including older records; includes Hostinger apply and verification steps."
+logical_id = "0d15c56f-e6b8-4342-8a74-a78589a722d9"
+content_hash = "sha256:f79dc6644d5624a0db2039cae248ef23dacbb09af5c8ac3eb852cf36b8d7c2e1"
+size = 31632
+mtime_ms = 1798114135995
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/0d15c56f-e6b8-4342-8a74-a78589a722d9/c02e9bd4-65ee-4782-a989-45e13d81789e"
+storage_version_token = "1798114154853809"
+content_type = "application/octet-stream"

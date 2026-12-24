@@ -3,6 +3,7 @@ import { API_BASE } from '@/lib/api';
 import { resolveMediaUrl } from '@/lib/propertyMedia';
 import { buildPropertyImageGallery } from '@/lib/propertyGallery';
 import { getPropertyDetailMetadata } from '@/lib/propertyDetailPresentation';
+import { getPropertyCoordinates } from '@/lib/propertyCoordinates';
 
 export type Property = {
   id: number;
@@ -907,24 +908,10 @@ export function apiPropertyToProperty(ap: {
     (u) => ({ uri: resolveImageUrl(u) } as ImageSourcePropType),
   );
 
-  // Structured coordinates are authoritative. Legacy lat/lng remain a
-  // compatibility fallback for older API rows and bundled demo properties.
-  const rawLat = typeof ap.lat === 'number' ? ap.lat : NaN;
-  const rawLng = typeof ap.lng === 'number' ? ap.lng : NaN;
-  const structuredLat = typeof ap.location?.latitude === 'number' ? ap.location.latitude : NaN;
-  const structuredLng = typeof ap.location?.longitude === 'number' ? ap.location.longitude : NaN;
-  const lat = isFinite(structuredLat) && structuredLat !== 0
-    ? structuredLat
-    : isFinite(rawLat) && rawLat !== 0 ? rawLat : 30.8094;
-  const lng = isFinite(structuredLng) && structuredLng !== 0
-    ? structuredLng
-    : isFinite(rawLng) && rawLng !== 0 ? rawLng : 73.4537;
-  const sourceLat = isFinite(structuredLat) && structuredLat !== 0 ? structuredLat : rawLat;
-  const sourceLng = isFinite(structuredLng) && structuredLng !== 0 ? structuredLng : rawLng;
-  const coordinatesProvided = isFinite(sourceLat) && isFinite(sourceLng)
-    && sourceLat >= -90 && sourceLat <= 90
-    && sourceLng >= -180 && sourceLng <= 180
-    && !(sourceLat === 0 && sourceLng === 0);
+  const coordinates = getPropertyCoordinates(ap);
+  const lat = coordinates?.latitude ?? 30.8094;
+  const lng = coordinates?.longitude ?? 73.4537;
+  const coordinatesProvided = coordinates !== null;
   const detailMetadata = getPropertyDetailMetadata(ap);
 
   return {

@@ -1,6 +1,7 @@
 export type PropertyCoordinateSource = {
   lat?: number | null;
   lng?: number | null;
+  coordinatesProvided?: boolean;
   location?: {
     latitude?: number | null;
     longitude?: number | null;
@@ -27,13 +28,21 @@ function hasValidCoords(latitude?: number | null, longitude?: number | null): bo
 }
 
 export function getPropertyCoordinates(property: PropertyCoordinateSource): PropertyCoordinates | null {
-  if (hasValidCoords(property.lat, property.lng)) {
-    return { latitude: property.lat!, longitude: property.lng! };
+  if (property.coordinatesProvided === false) return null;
+
+  const locationLatitude = property.location?.latitude;
+  const locationLongitude = property.location?.longitude;
+  const hasCompleteStructuredPair = Number.isFinite(locationLatitude)
+    && Number.isFinite(locationLongitude);
+  if (hasCompleteStructuredPair) {
+    return hasValidCoords(locationLatitude, locationLongitude)
+      ? { latitude: locationLatitude!, longitude: locationLongitude! }
+      : null;
   }
 
-  const latitude = property.location?.latitude;
-  const longitude = property.location?.longitude;
-  return hasValidCoords(latitude, longitude) ? { latitude: latitude!, longitude: longitude! } : null;
+  return hasValidCoords(property.lat, property.lng)
+    ? { latitude: property.lat!, longitude: property.lng! }
+    : null;
 }
 
 export function formatPropertyCoordinates(coordinates: PropertyCoordinates): string {

@@ -14,6 +14,7 @@ import {
 } from '@/components/mapRadius';
 import { ExpoGoMapFallback, type ExpoGoMapPoint } from '@/components/ExpoGoMapFallback';
 import { DEFAULT_EXPLORE_MAP_CENTER } from '@/lib/exploreMapRegion';
+import { getPropertyCoordinates } from '@/lib/propertyCoordinates';
 
 export interface MapBounds {
   north: number;
@@ -30,6 +31,8 @@ interface MapProperty {
   longitude?: number;
   lat?: number;
   lng?: number;
+  coordinatesProvided?: boolean;
+  location?: { latitude?: number | null; longitude?: number | null } | null;
   price?: string | number;
   title?: string;
   type?: string;
@@ -91,22 +94,30 @@ export function ExploreMapView({
   }, [initialLat, initialLng]);
 
   const validProperties = useMemo(
-    () => properties.filter((property) => {
-      const latitude = property.latitude ?? property.lat;
-      const longitude = property.longitude ?? property.lng;
-      return latitude != null && longitude != null
-        && Number.isFinite(Number(latitude)) && Number.isFinite(Number(longitude));
-    }),
+    () => properties.filter((property) => getPropertyCoordinates({
+      lat: property.latitude ?? property.lat,
+      lng: property.longitude ?? property.lng,
+      coordinatesProvided: property.coordinatesProvided,
+      location: property.location,
+    }) !== null),
     [properties],
   );
 
   const points = useMemo<ExpoGoMapPoint[]>(() => {
-    const listingPoints = validProperties.map((property) => ({
-      id: property.id,
-      latitude: Number(property.latitude ?? property.lat),
-      longitude: Number(property.longitude ?? property.lng),
-      label: formatPrice(property.price),
-    }));
+    const listingPoints = validProperties.flatMap((property) => {
+      const coordinates = getPropertyCoordinates({
+        lat: property.latitude ?? property.lat,
+        lng: property.longitude ?? property.lng,
+        coordinatesProvided: property.coordinatesProvided,
+        location: property.location,
+      });
+      return coordinates ? [{
+        id: property.id,
+        latitude: coordinates.latitude,
+        longitude: coordinates.longitude,
+        label: formatPrice(property.price),
+      }] : [];
+    });
     if (userLat != null && userLng != null) {
       listingPoints.push({ id: '__user__', latitude: userLat, longitude: userLng, label: '' });
     }

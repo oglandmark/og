@@ -30,10 +30,11 @@ import {
 import { MapViewModeControl, type MapViewMode } from '@/components/MapViewModeControl';
 import brandColors from '@/constants/colors';
 import { DEFAULT_EXPLORE_MAP_CENTER } from '@/lib/exploreMapRegion';
+import { getPropertyCoordinates, type PropertyCoordinateSource } from '@/lib/propertyCoordinates';
 
 const MAPBOX_ACCESS_TOKEN = process.env.EXPO_PUBLIC_MAPBOX_ACCESS_TOKEN?.trim() ?? '';
 
-export interface PropertyLike {
+export interface PropertyLike extends PropertyCoordinateSource {
   id: number;
   city: string;
   price: number;
@@ -42,8 +43,6 @@ export interface PropertyLike {
   title?: string;
   area: number;
   areaUnit?: string;
-  lat?: number;
-  lng?: number;
   address?: string;
   bedrooms?: number;
   bathrooms?: number;
@@ -105,9 +104,12 @@ function buildExploreHtml(
   mapSearchStyle = false,
   initialRadiusKm?: number,
 ) {
-  const validProps = properties.filter(
-    (p) => p.lat && p.lng && isFinite(p.lat!) && isFinite(p.lng!)
-  );
+  const validProps = properties.flatMap((property) => {
+    const coordinates = getPropertyCoordinates(property);
+    return coordinates
+      ? [{ ...property, lat: coordinates.latitude, lng: coordinates.longitude }]
+      : [];
+  });
 
   const hasUser = userLat != null && userLng != null && isFinite(Number(userLat)) && isFinite(Number(userLng));
   const mapCenterLat = centerLat != null

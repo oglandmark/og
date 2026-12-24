@@ -40,6 +40,7 @@ import { addRecentSearch, getRecentSearches, clearRecentSearches, removeRecentSe
 import { getVisitHistory, type VisitRecord } from '@/lib/visitHistoryStore';
 import { useAuth } from '@/context/AuthContext';
 import { getExploreRegisteredCityCenter } from '@/lib/exploreMapRegion';
+import { getPropertyCoordinates } from '@/lib/propertyCoordinates';
 import { useDemoPropertyVisibility } from '@/context/DemoPropertyVisibilityContext';
 import { useTabBarScrollHandler } from '@/context/TabBarScrollContext';
 import { ExploreMapView, type MapBounds } from '@/components/ExploreMapView';
@@ -1348,7 +1349,7 @@ export default function ExploreScreen() {
                   <View pointerEvents="none" style={[ex.mapCountPill, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }]}>
                     <Feather name="map-pin" size={11} color={colors.marketplaceNavy} />
                     <Text style={[ex.mapCountText, { color: colors.marketplaceNavy }]}>
-                      {filteredProperties.filter((property) => property.verified === true && Boolean(property.lat && property.lng)).length} verified nearby
+                      {filteredProperties.filter((property) => property.verified === true && getPropertyCoordinates(property) !== null).length} verified nearby
                     </Text>
                   </View>
                   <Pressable

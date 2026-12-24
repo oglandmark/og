@@ -1,3 +1,5 @@
+import { getPropertyCoordinates } from './propertyCoordinates';
+
 export type PropertyDetailMetadataSource = {
   description?: string | null;
   features?: string[] | null;
@@ -38,21 +40,7 @@ export function getValidPropertyCoordinates(
   property: PropertyCoordinateSource,
 ): { latitude: number; longitude: number } | null {
   if (property.coordinatesProvided !== true) return null;
-
-  const locationPairIsComplete =
-    Number.isFinite(property.location?.latitude) &&
-    Number.isFinite(property.location?.longitude);
-  const latitude = locationPairIsComplete ? property.location!.latitude! : property.lat;
-  const longitude = locationPairIsComplete ? property.location!.longitude! : property.lng;
-  if (
-    !Number.isFinite(latitude) ||
-    !Number.isFinite(longitude) ||
-    latitude === 0 && longitude === 0 ||
-    latitude! < -90 || latitude! > 90 ||
-    longitude! < -180 || longitude! > 180
-  ) return null;
-
-  return { latitude: latitude!, longitude: longitude! };
+  return getPropertyCoordinates(property);
 }
 
 function asTrimmedString(value: unknown): string | undefined {

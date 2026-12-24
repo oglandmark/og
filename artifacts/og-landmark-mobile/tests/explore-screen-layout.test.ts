@@ -55,8 +55,8 @@ test('Explore map preview reuses the real map component and keeps full-map navig
   assert.match(explore, /previewMapShadow:/);
   assert.match(mapView, /compactPreview: \{\s*height: 154/);
   assert.match(nativeMapView, /compactPreview: \{ height: 154, borderRadius: 14/);
-  assert.match(mapView, /compactPreview \? palette\.marketplaceNavy/);
-  assert.match(mapView, /\$\{compactPreview \? '' : 'PKR '\}/);
+  assert.match(mapView, /compactPreview \|\| mapSearchStyle \? palette\.marketplaceNavy/);
+  assert.match(mapView, /\$\{compactPreview \|\| mapSearchStyle \? '' : 'PKR '\}/);
   assert.match(nativeMapFallback, /darkPriceMarkers\?: boolean/);
   assert.match(nativeMapFallback, /darkPriceMarkers = false/);
   assert.match(nativeMapFallback, /props\.showModeControl !== false/);

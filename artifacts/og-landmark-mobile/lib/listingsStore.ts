@@ -13,6 +13,7 @@ import {
 } from '@/lib/api';
 import { buildCreatePropertyPayload } from '@/lib/listingPayload';
 import { sortMyListings } from './listingSorting';
+import { getPropertyCoordinates } from './propertyCoordinates';
 
 export type ListingStatus = 'Active' | 'Pending' | 'Draft' | 'Paused' | 'Under Offer' | 'Sold' | 'Rented';
 
@@ -102,6 +103,7 @@ function resolveListingMediaUrl(url: string): string {
 // ── Public API ────────────────────────────────────────────────────────────────
 
 function mapApiPropToListing(p: Awaited<ReturnType<typeof getMyProperties>>[number]): UserListing {
+  const coordinates = getPropertyCoordinates(p);
   return {
     id:           `api_${p.id}`,
     apiId:        p.id,
@@ -140,8 +142,8 @@ function mapApiPropToListing(p: Awaited<ReturnType<typeof getMyProperties>>[numb
     leadsCount: p.inquiryCount ?? 0,
     images:     ((p.images as string[] | undefined) ?? []).map(resolveListingMediaUrl),
     videoUrl:   p.videoUrl ? resolveListingMediaUrl(p.videoUrl) : undefined,
-    latitude:   p.lat,
-    longitude:  p.lng,
+    latitude:   coordinates?.latitude,
+    longitude:  coordinates?.longitude,
     fullAddress: p.address ?? '',
     location: p.location,
     features: p.features ?? p.amenities ?? [],

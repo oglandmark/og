@@ -26,9 +26,10 @@ test('installed app label uses the official short name while the Play title stay
   assert.match(listing, /\*\*App title:\*\* OG Landmark Real Estate/);
 });
 
-test('About screens identify the shared ownership relationship without implying a third-party endorsement', () => {
+test('Home routes About Us to the full company page with clear ownership attribution', () => {
   assert.match(aboutScreen, /separate businesses with the same owner and office/);
-  assert.match(homeScreen, /separate businesses with the same owner and office/);
+  assert.match(homeScreen, /label: 'About Us'[\s\S]*?route: '\/settings\/legal\?section=about'/);
+  assert.doesNotMatch(homeScreen, /separate businesses with the same owner and office/);
 });
 
 test('store copy is concise and avoids unsupported trust or ranking claims', () => {

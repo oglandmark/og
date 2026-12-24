@@ -1002,11 +1002,6 @@ const PROFILE_INFO: Record<string, ProfileInfo> = {
     title: 'OG Landmark Blogs',
     body: 'Thoughtful guides for buyers, sellers and investors — from choosing the right area to making confident property decisions.',
   },
-  'About Us': {
-    eyebrow: 'OUR PERSPECTIVE',
-    title: 'About OG Landmark',
-    body: 'OG Landmark and OG Exports Private Limited are separate businesses with the same owner and office. OG Landmark focuses on real-estate discovery and property listings.',
-  },
   'Contact Us': {
     eyebrow: 'LET’S TALK PROPERTY',
     title: 'Contact OG Landmark',
@@ -1864,8 +1859,8 @@ export default function ProfileScreen() {
             onPress={() => setProfileInfo(PROFILE_INFO['OG Landmark News'])} colors={colors} testID="profile-menu-news" />
           <RowLink icon="edit-3" label="OG Landmark Blogs" sublabel="Ideas for better property decisions"
             onPress={() => setProfileInfo(PROFILE_INFO['OG Landmark Blogs'])} colors={colors} testID="profile-menu-blogs" />
-          <RowLink icon="info" label="About Us" sublabel="The people behind OG Landmark"
-            onPress={() => setProfileInfo(PROFILE_INFO['About Us'])} colors={colors} testID="profile-menu-about" />
+          <RowLink icon="info" label="About Us" sublabel="Our company, purpose and principles"
+            onPress={() => router.push('/settings/legal?section=about' as any)} colors={colors} testID="profile-menu-about" />
           <RowLink icon="phone" label="Contact Us" sublabel="We are here to help"
             onPress={() => setProfileInfo(PROFILE_INFO['Contact Us'])} colors={colors} testID="profile-menu-contact" />
           <RowLink icon="file-text" label="Terms & Privacy Policy" sublabel="Current terms and privacy information"

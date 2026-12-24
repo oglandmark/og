@@ -82,7 +82,7 @@ const HOME_REFRESH_INTERVAL_MS = 60_000;
 
 // ─── Drawer types & data ──────────────────────────────────────────────────────
 
-type DrawerRoute = '/explore' | '/(tabs)/post-ad' | '/(tabs)/saved' | '/(auth)/login';
+type DrawerRoute = '/explore' | '/(tabs)/post-ad' | '/(tabs)/saved' | '/(auth)/login' | '/settings/legal?section=about';
 type DrawerInfo  = { title: string; eyebrow: string; body: string };
 type DrawerItem  = { label: string; detail: string; icon: keyof typeof Feather.glyphMap; route?: DrawerRoute; info?: DrawerInfo };
 
@@ -98,7 +98,7 @@ const discoverItems: DrawerItem[] = [
   { label: 'OG Landmark Blogs', detail: 'Ideas for better property decisions',   icon: 'edit-3',      info: { eyebrow: 'THE LANDMARK JOURNAL',     title: 'OG Landmark Blogs', body: 'Thoughtful guides for buyers, sellers and investors — from choosing the right area to making confident property decisions.' } },
 ];
 const companyItems: DrawerItem[] = [
-  { label: 'About Us',              detail: 'The people behind OG Landmark', icon: 'info',      info: { eyebrow: 'OUR PERSPECTIVE',    title: 'About OG Landmark',     body: 'OG Landmark and OG Exports Private Limited are separate businesses with the same owner and office. OG Landmark focuses on real-estate discovery and property listings.' } },
+  { label: 'About Us',              detail: 'Our company, purpose and principles', icon: 'info', route: '/settings/legal?section=about' },
   { label: 'Contact Us',            detail: 'We are here to help',          icon: 'phone',     info: { eyebrow: 'LET\u2019S TALK PROPERTY', title: 'Contact OG Landmark', body: 'Our team is ready to help with a listing, a viewing or your next property question. Reach out and we will be happy to guide you.' } },
   { label: 'Terms & Privacy Policy',detail: 'Read the current terms and privacy information', icon: 'file-text', info: { eyebrow: 'PRIVACY AND TERMS', title: 'Terms & Privacy Policy', body: 'Read the current terms and privacy details in Settings under Terms & Privacy.' } },
 ];
@@ -179,7 +179,7 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
             <View style={s.drawerSectionHeading}><View style={[s.drawerSectionRule, { backgroundColor: colors.marketplaceGold }]} /><Text style={[s.drawerSectionLabel, { color: colors.marketplaceNavy }]}>COMPANY & SUPPORT</Text></View>
             <View style={s.drawerList}>
               {companyItems.map((item) => (
-                <Pressable key={item.label} onPress={() => { if (item.info) { setSelectedInfo(item.info); onInfo(item.info); } }} style={({ pressed }) => [s.drawerSupportItem, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy, opacity: pressed ? 0.76 : 1 }]} accessibilityRole="button" accessibilityLabel={item.label}>
+                <Pressable key={item.label} onPress={() => { if (item.route) onNavigate(item.route); else if (item.info) { setSelectedInfo(item.info); onInfo(item.info); } }} style={({ pressed }) => [s.drawerSupportItem, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy, opacity: pressed ? 0.76 : 1 }]} accessibilityRole="button" accessibilityLabel={item.label}>
                   <View style={[s.drawerItemIcon, { backgroundColor: colors.marketplaceLightBlue }]}><Feather name={item.icon} size={18} color={colors.marketplaceBlue} /></View>
                   <View style={s.drawerItemCopy}><Text style={[s.drawerItemLabel, { color: colors.marketplaceNavy }]}>{item.label}</Text><Text style={[s.drawerItemDetail, { color: colors.marketplaceMuted }]}>{item.detail}</Text></View>
                   <Feather name="chevron-right" size={16} color={colors.marketplaceMuted} />
@@ -1711,7 +1711,7 @@ export default function HomeScreen() {
     };
   }, []));
 
-  const handleDrawerNavigate = (route?: DrawerRoute) => { setDrawerOpen(false); if (route) router.push(route); };
+  const handleDrawerNavigate = (route?: DrawerRoute) => { setDrawerOpen(false); if (route) router.push(route as any); };
   const handleDrawerInfo = (_info: DrawerInfo) => { setDrawerOpen(true); };
 
   // Use API properties when available, fall back to local mock

@@ -228,6 +228,18 @@ function LegalDocument({
 }
 
 function AboutContent({ colors }: { colors: ReturnType<typeof useColors> }) {
+  const coreValues: Array<{
+    icon: keyof typeof Feather.glyphMap;
+    title: string;
+    body: string;
+  }> = [
+    { icon: 'eye', title: 'Trust & Transparency', body: 'Openness and clear information guide the way we connect people and property.' },
+    { icon: 'briefcase', title: 'Professional Excellence', body: 'We aim to bring care, responsibility and professionalism to our services.' },
+    { icon: 'zap', title: 'Innovation', body: 'Technology supports a more connected and accessible property experience.' },
+    { icon: 'heart', title: 'Customer Commitment', body: 'People and their property goals stay at the heart of the platform.' },
+    { icon: 'trending-up', title: 'Growth & Opportunity', body: 'Property can open doors to new possibilities for people and communities.' },
+  ];
+
   return (
     <>
       <AnimatedReveal>
@@ -235,55 +247,101 @@ function AboutContent({ colors }: { colors: ReturnType<typeof useColors> }) {
           <View style={[styles.aboutMark, { backgroundColor: colors.accent }]}>
             <Feather name="home" size={23} color={colors.accentForeground} />
           </View>
-          <Text style={[styles.aboutHeroTitle, { color: colors.marketplaceSurface }]}>Property, with perspective.</Text>
-          <Text style={[styles.aboutHeroBody, { color: colors.marketplaceSurface, opacity: 0.82 }]}>A clearer way to discover, list, and move forward with property in Pakistan.</Text>
+          <Text style={[styles.aboutHeroTitle, { color: colors.marketplaceSurface }]}>Your Property. Your Opportunity.</Text>
+          <Text style={[styles.aboutHeroBody, { color: colors.marketplaceSurface, opacity: 0.82 }]}>OG Landmark Private Limited is a modern, technology-driven real-estate company connecting people with property opportunities.</Text>
           <View style={[styles.aboutMeta, { borderTopColor: colors.marketplaceDrawerHeroGlass }]}>
             <Text style={[styles.aboutMetaText, { color: colors.marketplaceSurface, opacity: 0.72 }]}>OG LANDMARK</Text>
-            <Text style={[styles.aboutMetaText, { color: colors.marketplaceSurface, opacity: 0.72 }]}>REAL ESTATE IN PAKISTAN</Text>
+            <Text style={[styles.aboutMetaText, { color: colors.marketplaceSurface, opacity: 0.72 }]}>DISCOVER · CONNECT · INVEST · GROW</Text>
           </View>
         </NavyGradientSurface>
       </AnimatedReveal>
 
-      <SectionCard icon="compass" eyebrow="OUR PERSPECTIVE" title="A more considered property platform" colors={colors}>
+      <SectionCard icon="home" eyebrow="ABOUT OG LANDMARK" title="A connected property platform" colors={colors}>
         <Paragraph colors={colors}>
-          OG Landmark brings buyers, property owners, Business Associates, and developers together on one digital platform. It provides property listings, communication tools, and options for arranging visits.
+          OG Landmark Private Limited is a comprehensive real-estate company committed to transforming how people discover, buy, sell, rent, and explore property opportunities.
         </Paragraph>
         <Paragraph colors={colors}>
-          Our roots are in Okara District and the wider Punjab region, with a platform built to support homes, land, commercial spaces, and development projects.
+          Our technology-driven platform connects buyers, sellers, landlords, tenants, property owners, developers, and Business Associates.
         </Paragraph>
-      </SectionCard>
-
-      <SectionCard icon="briefcase" eyebrow="COMPANY INFORMATION" title="Clear business identity" colors={colors}>
         <Paragraph colors={colors}>
-          OG Landmark and OG Exports Private Limited are separate businesses with the same owner and office. OG Landmark focuses on real-estate discovery, property listings, and related services.
+          “At OG Landmark, we believe real estate is more than buying and selling properties. It is about creating opportunities, building trust, and shaping the future.”
         </Paragraph>
       </SectionCard>
 
-      <SectionCard icon="layers" eyebrow="WHAT YOU CAN DO" title="Everything important, in one place" colors={colors}>
+      <SectionCard icon="compass" eyebrow="OUR VISION" title="Better opportunities, built to last" colors={colors}>
+        <Paragraph colors={colors}>
+          To become a leading and trusted name in the real estate industry by creating a modern property ecosystem that connects people with better opportunities and contributes to sustainable real estate development.
+        </Paragraph>
+      </SectionCard>
+
+      <SectionCard icon="target" eyebrow="OUR MISSION" title="Simplifying the property journey" colors={colors}>
+        <Paragraph colors={colors}>
+          To simplify real estate through technology, professional services, and customer-focused solutions while providing a reliable platform for property discovery, marketing, buying, selling, renting, and development.
+        </Paragraph>
+      </SectionCard>
+
+      <SectionCard icon="briefcase" eyebrow="WHAT WE DO" title="Services across the property journey" colors={colors}>
         <BulletList colors={colors} items={[
-          'Explore residential, agricultural, commercial, and development listings.',
-          'Publish and manage property listings with photos, details, and documents.',
-          'Save searches, shortlist properties, send enquiries, and schedule visits.',
-          'Use practical land and property calculators for early-stage planning.',
-          'Stay informed through account updates, notifications, and support.',
+          'Buy and sell: connect property buyers and sellers.',
+          'Property rentals: help individuals and businesses find suitable rentals.',
+          'Residential properties: houses, apartments, and residential developments.',
+          'Commercial properties: offices, shops, plazas, and commercial spaces.',
+          'Agricultural land: discover opportunities in agricultural property.',
+          'Real-estate projects: explore developments, housing schemes, plots, apartments, and buildings.',
+          'Property marketing: help owners and developers increase property and project visibility.',
         ]} />
       </SectionCard>
 
-      <SectionCard icon="star" eyebrow="OUR PRINCIPLES" title="What we stand for" colors={colors}>
+      <SectionCard icon="layers" eyebrow="PROPERTY CATEGORIES" title="Real estate across sectors" colors={colors}>
+        <BulletList colors={colors} items={[
+          'Residential houses',
+          'Apartments',
+          'Commercial properties',
+          'Offices and shops',
+          'Agricultural land',
+          'Residential and commercial plots',
+          'Real-estate development projects',
+          'Housing schemes and societies',
+          'Commercial buildings and plazas',
+        ]} />
+      </SectionCard>
+
+      <SectionCard icon="star" eyebrow="CORE VALUES" title="Principles that guide our work" colors={colors}>
         <View style={styles.principleGrid}>
-          {[
-            ['shield', 'Integrity', 'Clearer information and responsible platform use.'],
-            ['eye', 'Transparency', 'Straightforward details without hidden promises.'],
-            ['zap', 'Useful technology', 'Tools that make property decisions simpler.'],
-            ['users', 'Community', 'A platform designed around real local needs.'],
-          ].map(([icon, title, body]) => (
+          {coreValues.map(({ icon, title, body }) => (
             <View key={title} style={[styles.principle, { backgroundColor: colors.secondary }]}>
-              <Feather name={icon as keyof typeof Feather.glyphMap} size={15} color={colors.action} />
+              <Feather name={icon} size={15} color={colors.action} />
               <Text style={[styles.principleTitle, { color: colors.foreground }]}>{title}</Text>
               <Text style={[styles.principleBody, { color: colors.mutedForeground }]}>{body}</Text>
             </View>
           ))}
         </View>
+      </SectionCard>
+
+      <SectionCard icon="check-circle" eyebrow="WHY CHOOSE OG LANDMARK" title="One platform for more possibilities" colors={colors}>
+        <BulletList colors={colors} items={[
+          'A comprehensive real-estate platform.',
+          'Multiple property categories under one roof.',
+          'Dedicated solutions for buyers, sellers, and tenants.',
+          'Opportunities for property owners and developers.',
+          'Residential, commercial, agricultural, and development projects.',
+          'A modern, convenient, and user-friendly property discovery experience.',
+        ]} />
+      </SectionCard>
+
+      <SectionCard icon="heart" eyebrow="OUR COMMITMENT" title="Helping every property journey move forward" colors={colors}>
+        <Paragraph colors={colors}>
+          At OG Landmark Private Limited, our commitment is to make every property journey more convenient, informed, and accessible. We strive to create an environment where people can explore opportunities, connect with relevant parties, and take their next step in real estate with greater confidence.
+        </Paragraph>
+      </SectionCard>
+
+      <SectionCard icon="info" eyebrow="BRAND IDENTITY" title="OG Landmark Private Limited" colors={colors}>
+        <Paragraph colors={colors}>Primary tagline: “Your Property. Your Opportunity.”</Paragraph>
+        <Paragraph colors={colors}>Redefining Real Estate. Building Better Opportunities.</Paragraph>
+        <Paragraph colors={colors}>Discover. Connect. Invest. Grow.</Paragraph>
+        <Paragraph colors={colors}>
+          OG Landmark and OG Exports Private Limited are separate businesses with the same owner and office. OG Landmark focuses on real-estate discovery and property services.
+        </Paragraph>
       </SectionCard>
 
       <NavyGradientSurface style={[styles.disclaimer, { backgroundColor: colors.selectionTint, borderColor: colors.border }]}>
@@ -453,7 +511,7 @@ const styles = StyleSheet.create({
   principleGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   principle: { width: '48%', borderRadius: 12, padding: 11, minHeight: 94 },
   principleTitle: { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginTop: 8 },
-  principleBody: { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 15, marginTop: 3 },
+  principleBody: { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16, marginTop: 3 },
   disclaimer: { flexDirection: 'row', alignItems: 'flex-start', gap: 9, borderRadius: 15, padding: 13, marginBottom: 5 },
   disclaimerText: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 11, lineHeight: 17 },
   securityHero: { flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 20, padding: 17, marginBottom: 14 },

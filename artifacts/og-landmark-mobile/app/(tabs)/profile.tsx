@@ -1002,11 +1002,6 @@ const PROFILE_INFO: Record<string, ProfileInfo> = {
     title: 'OG Landmark Blogs',
     body: 'Thoughtful guides for buyers, sellers and investors — from choosing the right area to making confident property decisions.',
   },
-  'Contact Us': {
-    eyebrow: 'LET’S TALK PROPERTY',
-    title: 'Contact OG Landmark',
-    body: 'Our team is ready to help with a listing, a viewing or your next property question. Reach out and we will be happy to guide you.',
-  },
 };
 
 function ProfileInfoSheet({
@@ -1127,7 +1122,7 @@ function GuestScreen({
             { icon: 'search' as const, label: 'Search Properties', route: '/explore', displayLabel: 'Search', tone: 'blue' },
             { icon: 'trending-up' as const, label: 'OG Landmark News', displayLabel: 'News', info: PROFILE_INFO['OG Landmark News'], tone: 'blue' },
             { icon: 'edit-3' as const, label: 'OG Landmark Blogs', displayLabel: 'Blogs', info: PROFILE_INFO['OG Landmark Blogs'], tone: 'blue' },
-            { icon: 'phone' as const, label: 'Contact Us', info: PROFILE_INFO['Contact Us'], tone: 'gold' },
+            { icon: 'phone' as const, label: 'Contact Us', route: '/settings/contact', tone: 'gold' },
           ].map((item) => (
             <Pressable key={item.label} accessibilityRole="button" testID={`guest-menu-${item.label.toLowerCase().replaceAll(' ', '-')}`}
               accessibilityLabel={item.label}
@@ -1864,7 +1859,7 @@ export default function ProfileScreen() {
           <RowLink icon="info" label="About Us" sublabel="Our company, purpose and principles"
             onPress={() => router.push('/settings/legal?section=about' as any)} colors={colors} testID="profile-menu-about" />
           <RowLink icon="phone" label="Contact Us" sublabel="We are here to help"
-            onPress={() => setProfileInfo(PROFILE_INFO['Contact Us'])} colors={colors} testID="profile-menu-contact" />
+            onPress={() => router.push('/settings/contact' as any)} colors={colors} testID="profile-menu-contact" />
           <RowLink icon="lock" label="Privacy Policy" sublabel="How we handle your information"
             onPress={() => router.push('/settings/privacy' as any)} colors={colors} testID="profile-menu-privacy-policy" />
           <RowLink icon="file-text" label="Terms & Conditions" sublabel="Terms for using OG Landmark"

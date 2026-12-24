@@ -35,8 +35,8 @@ test('section titles can wrap instead of clipping beside the View all button', (
   assert.match(home, /numberOfLines=\{2\} style=\{\[s\.sectionTitle/);
 });
 
-test('Home Latest matches the two-column live listing preview', () => {
-  assert.match(home, /latestProps\.slice\(0,\s*2\)\.map/);
+test('Home Latest shows up to four live listings in the existing two-column grid', () => {
+  assert.match(home, /latestProps\.slice\(0,\s*4\)\.map/);
   assert.match(home, /<HomeLatestCard[\s\S]*?property=\{p\}[\s\S]*?onPress=\{\(\) => router\.push\(`\/property\/\$\{p\.id\}`\)\}/);
   assert.match(home, /formatLatestTime\(property\.createdAt\)/);
   assert.match(home, /latestGrid:[\s\S]*?flexWrap: 'wrap'/);

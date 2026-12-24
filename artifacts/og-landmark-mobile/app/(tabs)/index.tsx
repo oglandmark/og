@@ -2027,7 +2027,7 @@ export default function HomeScreen() {
       <AnimatedReveal delay={170}>
         <SectionHeader eyebrow={homeSections.latestEyebrow || 'JUST LISTED'} title={homeSections.latestTitle || 'Latest properties'} onViewAll={() => router.push({ pathname: '/explore', params: { type: transaction } })} colors={colors} />
         <View style={s.latestGrid} testID="home-latest-grid">
-          {latestProps.slice(0, 2).map((p) => (
+          {latestProps.slice(0, 4).map((p) => (
             <HomeLatestCard
               key={`latest-${p.id}`}
               property={p}

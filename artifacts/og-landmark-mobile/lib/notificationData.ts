@@ -74,6 +74,14 @@ const notificationCategoryAliases: Record<string, NotificationCategory> = {
   accounts: 'account',
 };
 
+const propertyLifecycleNotificationTypes = new Set([
+  'PROPERTY_APPROVED',
+  'PROPERTY_REJECTED',
+  'PROPERTY_SUBMITTED',
+  'PROPERTY_CHANGES_REQUESTED',
+  'PROPERTY_STATUS_UPDATED',
+]);
+
 function normalizeNotification(value: unknown): AppNotification {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
     throw new Error('The notifications response contains an invalid item.');
@@ -93,8 +101,11 @@ function normalizeNotification(value: unknown): AppNotification {
     ? item.title
     : message || 'Update';
   const isRead = Boolean(item.isRead ?? item.read);
+  const type = typeof item.type === 'string' ? item.type : '';
   const rawCategory = typeof item.category === 'string' ? item.category.trim().toLowerCase() : '';
-  const category = notificationCategories.has(rawCategory as NotificationCategory)
+  const category = propertyLifecycleNotificationTypes.has(type.toUpperCase())
+    ? 'properties'
+    : notificationCategories.has(rawCategory as NotificationCategory)
     ? rawCategory as NotificationCategory
     : notificationCategoryAliases[rawCategory] ?? 'system';
 
@@ -103,7 +114,7 @@ function normalizeNotification(value: unknown): AppNotification {
     id: (item.id ?? id) as number | string,
     notificationId: String(item.notificationId ?? id),
     recipientUserId: Number(item.recipientUserId ?? item.userId ?? item.recipientId ?? 0),
-    type: typeof item.type === 'string' ? item.type : category,
+    type: type || category,
     category,
     title,
     message,

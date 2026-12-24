@@ -24,6 +24,8 @@ const laravelConsole = readFileSync(new URL('../../api-server/laravel/routes/con
 
 test('notification APIs are user scoped and support durable read/delete state', () => {
   assert.ok(server.includes("app.get('/api/notifications', requireAuth"));
+  assert.match(server, /notificationCategoryForItem/);
+  assert.match(server, /category: notificationCategoryForItem\(n\)/);
   assert.match(server, /Number\(n\.recipientUserId \?\? n\.userId\) === req\.currentUser\.id/);
   assert.match(server, /userDeletedAt: null/);
   assert.match(server, /notificationId/);
@@ -81,11 +83,12 @@ test('notification center accepts Laravel array responses and paginates safely',
   assert.equal(paginated.unreadCount, 1);
 
   const normalizedProperties = normalizeNotificationPage([
-    { id: 16, title: 'Property update', category: 'Properties' },
+    { id: 16, title: 'Property submitted', type: 'PROPERTY_SUBMITTED', category: 'account' },
+    { id: 20, title: 'Property update', category: 'Properties' },
     { id: 17, title: 'Visit update', category: 'visits' },
   ], { category: 'properties' });
-  assert.equal(normalizedProperties.items.length, 1);
-  assert.equal(normalizedProperties.items[0].category, 'properties');
+  assert.equal(normalizedProperties.items.length, 2);
+  assert.deepEqual(normalizedProperties.items.map((item) => item.category), ['properties', 'properties']);
 
   const allCategories = normalizeNotificationPage([
     { id: 18, title: 'Property update', category: 'properties' },

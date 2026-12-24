@@ -532,7 +532,7 @@ final class AdminController extends Controller
                 ], fn (int $ownerId): bool => $ownerId > 0)));
                 $notice = $notifications->createForRecipients($data, $owners, [
                     'type' => 'PROPERTY_STATUS_UPDATED',
-                    'category' => 'account',
+                    'category' => 'properties',
                     'mandatory' => true,
                     'title' => $hidden ? 'Your listing was hidden' : 'Your listing is visible again',
                     'body' => $hidden
@@ -1001,7 +1001,7 @@ final class AdminController extends Controller
                 $ownerPayload = $action === 'request-changes'
                     ? [
                         'type' => 'PROPERTY_CHANGES_REQUESTED',
-                        'category' => 'account',
+                        'category' => 'properties',
                         'title' => 'Changes requested for your property',
                         'body' => 'Please update "'.($property['title'] ?? 'listing').'". '.(string) ($validated['reason'] ?? ''),
                     ]

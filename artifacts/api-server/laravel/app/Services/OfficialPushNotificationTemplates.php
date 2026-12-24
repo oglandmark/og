@@ -7,9 +7,9 @@ use InvalidArgumentException;
 final class OfficialPushNotificationTemplates
 {
     private const TEMPLATES = [
-        'PROPERTY_APPROVAL' => ['type' => 'PROPERTY_APPROVED', 'category' => 'account', 'title' => 'Your Property Has Been Approved!', 'body' => 'Great news! Your property has successfully passed our review and is now approved by OG Landmark.'],
+        'PROPERTY_APPROVAL' => ['type' => 'PROPERTY_APPROVED', 'category' => 'properties', 'title' => 'Your Property Has Been Approved!', 'body' => 'Great news! Your property has successfully passed our review and is now approved by OG Landmark.'],
         'PROPERTY_LIVE' => ['type' => 'PROPERTY_LIVE', 'category' => 'properties', 'title' => 'Your Property Is Now Live!', 'body' => "Your property is officially live on OG Landmark. It's now visible to potential buyers and tenants."],
-        'PROPERTY_REJECTED' => ['type' => 'PROPERTY_REJECTED', 'category' => 'account', 'title' => 'Property Review Update', 'body' => 'Your property requires some updates before publication. Please review the feedback and resubmit for approval.'],
+        'PROPERTY_REJECTED' => ['type' => 'PROPERTY_REJECTED', 'category' => 'properties', 'title' => 'Property Review Update', 'body' => 'Your property requires some updates before publication. Please review the feedback and resubmit for approval.'],
         'NEW_BUYER_INQUIRY' => ['type' => 'NEW_BUYER_INQUIRY', 'category' => 'messages', 'title' => 'New Buyer Interest!', 'body' => 'Someone is interested in your property! A potential buyer has contacted you through OG Landmark.'],
         'NEW_PROPERTY_INQUIRY' => ['type' => 'NEW_PROPERTY_INQUIRY', 'category' => 'messages', 'title' => "You've Received a New Inquiry", 'body' => 'A new inquiry has been received for your listed property. Connect with the interested customer to explore the opportunity.'],
         'PROPERTY_VISIT_REQUEST' => ['type' => 'VISIT_REQUESTED', 'category' => 'visits', 'title' => 'New Property Visit Request', 'body' => 'A customer has requested to visit your property. Review the proposed schedule and confirm the visit.'],

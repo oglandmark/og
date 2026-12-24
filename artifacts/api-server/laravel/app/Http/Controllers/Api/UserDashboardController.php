@@ -392,13 +392,20 @@ final class UserDashboardController extends Controller
         return response()->json($result['item'], 201);
     }
 
-    public function notifications(Request $request, LegacyDataStore $store): JsonResponse
+    public function notifications(
+        Request $request,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         $userId = $this->userId($request);
-        $items = array_values(array_filter($store->read()['notifications'] ?? [], fn (array $item): bool =>
+        $items = array_values(array_map(function (array $item) use ($notifications): array {
+            $item['category'] = $notifications->categoryForNotification($item);
+            return $item;
+        }, array_filter($store->read()['notifications'] ?? [], fn (array $item): bool =>
             (string) ($item['userId'] ?? $item['recipientUserId'] ?? $item['recipientId'] ?? '') === $userId
             && empty($item['userDeletedAt'])
-        ));
+        )));
         $hasPagination = $request->query->has('page')
             || $request->query->has('limit')
             || $request->query->has('category');
@@ -466,18 +473,23 @@ final class UserDashboardController extends Controller
         return response()->json($item);
     }
 
-    public function markAllNotificationsRead(Request $request, LegacyDataStore $store): JsonResponse
+    public function markAllNotificationsRead(
+        Request $request,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         $values = $request->validate([
             'category' => ['nullable', 'in:all,properties,projects,visits,messages,announcements,promotional,account,system'],
         ]);
         $userId = $this->userId($request);
-        $updated = $store->mutate(function (array &$data) use ($userId, $values): int {
+        $updated = $store->mutate(function (array &$data) use ($userId, $values, $notifications): int {
             $count = 0;
             foreach ($data['notifications'] ?? [] as $index => $item) {
                 $recipient = (string) ($item['userId'] ?? $item['recipientUserId'] ?? $item['recipientId'] ?? '');
                 if ($recipient !== $userId || ! empty($item['userDeletedAt'])) continue;
-                if (($values['category'] ?? 'all') !== 'all' && ($item['category'] ?? 'system') !== $values['category']) continue;
+                if (($values['category'] ?? 'all') !== 'all'
+                    && $notifications->categoryForNotification($item) !== $values['category']) continue;
                 $data['notifications'][$index]['isRead'] = true;
                 $data['notifications'][$index]['read'] = true;
                 $data['notifications'][$index]['readAt'] = now()->toIso8601String();

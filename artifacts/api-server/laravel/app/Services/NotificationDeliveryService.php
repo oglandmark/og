@@ -8,6 +8,14 @@ use Throwable;
 
 final class NotificationDeliveryService
 {
+    private const CATEGORY_OVERRIDES = [
+        'PROPERTY_APPROVED' => 'properties',
+        'PROPERTY_REJECTED' => 'properties',
+        'PROPERTY_SUBMITTED' => 'properties',
+        'PROPERTY_CHANGES_REQUESTED' => 'properties',
+        'PROPERTY_STATUS_UPDATED' => 'properties',
+    ];
+
     private const CATEGORIES = [
         'properties',
         'projects',
@@ -206,6 +214,7 @@ final class NotificationDeliveryService
 
     private function category(string $type, mixed $requested): string
     {
+        if (isset(self::CATEGORY_OVERRIDES[$type])) return self::CATEGORY_OVERRIDES[$type];
         if (is_string($requested) && in_array($requested, self::CATEGORIES, true)) return $requested;
         if (str_contains($type, 'VISIT')) return 'visits';
         if (str_contains($type, 'MESSAGE')) return 'messages';
@@ -214,6 +223,14 @@ final class NotificationDeliveryService
         if (str_contains($type, 'ANNOUNCEMENT')) return $type === 'PROMOTIONAL_ANNOUNCEMENT' ? 'promotional' : 'announcements';
         if (str_contains($type, 'ACCOUNT') || str_contains($type, 'PROFILE') || str_contains($type, 'SECURITY')) return 'account';
         return 'system';
+    }
+
+    public function categoryForNotification(array $notification): string
+    {
+        return $this->category(
+            strtoupper((string) ($notification['type'] ?? 'SYSTEM_UPDATE')),
+            $notification['category'] ?? null,
+        );
     }
 
     private function isExpoPushToken(string $token): bool

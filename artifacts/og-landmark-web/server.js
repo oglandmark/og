@@ -4026,13 +4026,28 @@ app.delete('/api/conversations/:id', requireAuth, async (req, res) => {
 });
 
 // ─── NOTIFICATIONS ─────────────────────────────────────────────────────────────
+const propertyLifecycleNotificationTypes = new Set([
+  'PROPERTY_APPROVED',
+  'PROPERTY_REJECTED',
+  'PROPERTY_SUBMITTED',
+  'PROPERTY_CHANGES_REQUESTED',
+  'PROPERTY_STATUS_UPDATED',
+]);
+const notificationCategoryForItem = notification => {
+  const type = String(notification.type || '').toUpperCase();
+  if (propertyLifecycleNotificationTypes.has(type)) return 'properties';
+  return String(notification.category || 'system').trim().toLowerCase();
+};
+
 app.get('/api/notifications', requireAuth, async (req, res) => {
   try {
     const data = await readData();
     const page = Math.max(1, Number(req.query.page) || 1);
     const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 25));
     const category = String(req.query.category || 'all');
-    let items = data.notifications.filter(n => !n.userDeletedAt && (!n.expiresAt || new Date(n.expiresAt) > new Date()));
+    let items = data.notifications
+      .filter(n => !n.userDeletedAt && (!n.expiresAt || new Date(n.expiresAt) > new Date()))
+      .map(n => ({ ...n, category: notificationCategoryForItem(n) }));
     // Admin may inspect a selected user for support, but ordinary users are
     // always scoped from the bearer identity rather than a client id.
     const recipientId = req.currentUser.role === 'Admin' && req.query.userId
@@ -4091,7 +4106,7 @@ app.patch('/api/notifications/mark-all-read', requireAuth, async (req, res) => {
     const now = new Date().toISOString();
     data.notifications
       .filter(n => Number(n.recipientUserId ?? n.userId) === req.currentUser.id)
-      .filter(n => category === 'all' || n.category === category)
+      .filter(n => category === 'all' || notificationCategoryForItem(n) === category)
       .forEach(n => { n.read = true; n.isRead = true; n.readAt = now; });
     await writeData(data);
     res.json({ success: true });

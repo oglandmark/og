@@ -823,6 +823,7 @@ final class OgLandmarkApiTest extends TestCase
         ));
         $this->assertCount(1, $ownerNotifications);
         $this->assertSame('PROPERTY_SUBMITTED', $ownerNotifications[0]['type']);
+        $this->assertSame('properties', $ownerNotifications[0]['category']);
         Http::assertSentCount(1);
     }
 
@@ -855,6 +856,7 @@ final class OgLandmarkApiTest extends TestCase
         ));
         $this->assertCount(1, $ownerNotifications);
         $this->assertSame('PROPERTY_SUBMITTED', $ownerNotifications[0]['type']);
+        $this->assertSame('properties', $ownerNotifications[0]['category']);
         Http::assertSentCount(1);
     }
 
@@ -1836,7 +1838,14 @@ final class OgLandmarkApiTest extends TestCase
         $data = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true);
         $data['savedProperties'] = ['42' => [101], '7' => [101]];
         $data['notifications'] = [
-            ['id' => 801, 'userId' => 42, 'message' => 'Your listing was updated.', 'read' => false],
+            [
+                'id' => 801, 'userId' => 42, 'type' => 'PROPERTY_SUBMITTED',
+                'category' => 'account', 'message' => 'Your listing was submitted.', 'read' => false,
+            ],
+            [
+                'id' => 803, 'userId' => 42, 'type' => 'WELCOME',
+                'category' => 'account', 'message' => 'Welcome.', 'read' => false,
+            ],
             ['id' => 802, 'userId' => 7, 'message' => 'Private to another account.', 'read' => false],
         ];
         $data['conversations'] = [[
@@ -1871,24 +1880,44 @@ final class OgLandmarkApiTest extends TestCase
         $this->withToken($token)->getJson('/api/saved-searches')->assertOk()->assertJsonCount(1);
         $this->withToken($token)->deleteJson('/api/saved-searches/'.$alert['id'])->assertNoContent();
 
-        $this->withToken($token)->getJson('/api/notifications')->assertOk()->assertJsonCount(1);
-        $this->withToken($token)->getJson('/api/notifications?page=1&limit=1&category=all')
+        $this->withToken($token)->getJson('/api/notifications')
+            ->assertOk()->assertJsonCount(2)
+            ->assertJsonFragment(['id' => 801, 'category' => 'properties'])
+            ->assertJsonFragment(['id' => 803, 'category' => 'account']);
+        $this->withToken($token)->getJson('/api/notifications?page=1&limit=10&category=all')
             ->assertOk()
             ->assertJsonPath('page', 1)
-            ->assertJsonPath('limit', 1)
-            ->assertJsonPath('total', 1)
-            ->assertJsonPath('unreadCount', 1)
+            ->assertJsonPath('limit', 10)
+            ->assertJsonPath('total', 2)
+            ->assertJsonPath('unreadCount', 2)
+            ->assertJsonFragment(['id' => 801, 'category' => 'properties'])
+            ->assertJsonFragment(['id' => 803, 'category' => 'account']);
+        $this->withToken($token)->getJson('/api/notifications?page=1&limit=10&category=properties')
+            ->assertOk()->assertJsonPath('total', 1)
+            ->assertJsonPath('items.0.category', 'properties')
             ->assertJsonPath('items.0.id', 801);
+        $this->withToken($token)->getJson('/api/notifications?page=1&limit=10&category=account')
+            ->assertOk()->assertJsonPath('total', 1)
+            ->assertJsonPath('items.0.category', 'account')
+            ->assertJsonPath('items.0.id', 803);
         $this->withToken($token)->getJson('/api/notifications?page=1&limit=10&category=messages')
             ->assertOk()->assertJsonPath('items', []);
+        $this->withToken($token)->patchJson('/api/notifications/mark-all-read', ['category' => 'properties'])
+            ->assertOk()->assertJsonPath('updated', 1);
+        $categoryReadState = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true);
+        $this->assertTrue(collect($categoryReadState['notifications'])->firstWhere('id', 801)['read']);
+        $this->assertFalse(collect($categoryReadState['notifications'])->firstWhere('id', 803)['read']);
         $this->withToken($token)->getJson('/api/notifications/unread-count')->assertOk()
             ->assertJsonPath('unreadCount', 1);
         $this->withToken($token)->patchJson('/api/notifications/801/read')->assertOk()->assertJsonPath('read', true);
         $this->withToken($token)->getJson('/api/notifications/unread-count')->assertOk()
-            ->assertJsonPath('unreadCount', 0);
+            ->assertJsonPath('unreadCount', 1);
         $this->withToken($token)->patchJson('/api/notifications/mark-all-read', ['category' => 'all'])
             ->assertOk()->assertJsonPath('success', true);
+        $this->withToken($token)->getJson('/api/notifications/unread-count')->assertOk()
+            ->assertJsonPath('unreadCount', 0);
         $this->withToken($token)->deleteJson('/api/notifications/801')->assertNoContent();
+        $this->withToken($token)->deleteJson('/api/notifications/803')->assertNoContent();
         $this->withToken($token)->getJson('/api/notifications')->assertOk()->assertJsonCount(0);
         $savedAfterDelete = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true);
         $this->assertNotEmpty(array_filter(

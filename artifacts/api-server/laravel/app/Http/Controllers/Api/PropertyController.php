@@ -210,7 +210,7 @@ final class PropertyController extends Controller
             $data['properties'][] = $payload;
             $delivery = $draft ? ['deliveries' => []] : $notifications->createForRecipients($data, [(int) $user['id']], [
                 'type' => 'PROPERTY_SUBMITTED',
-                'category' => 'account',
+                'category' => 'properties',
                 'mandatory' => true,
                 'title' => 'Listing submitted for review',
                 'body' => 'Your property "'.($payload['title'] ?? 'New listing').'" has been submitted and is awaiting review.',
@@ -284,7 +284,7 @@ final class PropertyController extends Controller
                     ], fn (int $ownerId): bool => $ownerId > 0)));
                     $notice = $notifications->createForRecipients($data, $owners, [
                         'type' => 'PROPERTY_SUBMITTED',
-                        'category' => 'account',
+                        'category' => 'properties',
                         'mandatory' => true,
                         'title' => 'Listing sent for review',
                         'body' => 'Your property "'.($merged['title'] ?? 'listing').'" was updated and sent for review.',
@@ -467,7 +467,7 @@ final class PropertyController extends Controller
                     ], fn (int $ownerId): bool => $ownerId > 0)));
                     $notice = $notifications->createForRecipients($data, $owners, [
                         'type' => 'PROPERTY_SUBMITTED',
-                        'category' => 'account',
+                        'category' => 'properties',
                         'mandatory' => true,
                         'title' => 'Listing resubmitted for review',
                         'body' => 'Your property "'.($property['title'] ?? 'listing').'" is pending review again.',

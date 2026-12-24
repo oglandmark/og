@@ -140,3 +140,17 @@ mtime_ms = 1798017708335
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/869fbc00-7df4-4734-a079-79fce1142061/067435fc-99b2-4436-bd72-130ca969340c"
 storage_version_token = "1798018086006978"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "tkgLiX9lk1haVchMDrKm8"
+uri = "file://generated-artifacts/oglandmark-live-push-update-2026-12-24.zip"
+type = "unspecified"
+title = "OG Landmark push update ZIP"
+description = "Latest tested five-file Laravel overlay. Uploading the ZIP alone does not apply it; follow README.txt to merge the files safely."
+logical_id = "d00c50ae-ebe3-42b6-ad43-e343101eb89a"
+content_hash = "sha256:fd69ba8c4cffad95c7a3bcd2a2312cb92fd8c71d8deb50dfaa0a5f2652f9be69"
+size = 30675
+mtime_ms = 1798090875540
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/d00c50ae-ebe3-42b6-ad43-e343101eb89a/81aa89f2-27a2-4df0-96a2-80a5568f8b74"
+storage_version_token = "1798090925401827"
+content_type = "application/octet-stream"

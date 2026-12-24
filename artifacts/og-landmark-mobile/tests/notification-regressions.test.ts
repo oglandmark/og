@@ -19,7 +19,6 @@ const laravelRoutes = readFileSync(new URL('../../api-server/laravel/routes/api.
 const laravelTemplates = readFileSync(new URL('../../api-server/laravel/app/Services/OfficialPushNotificationTemplates.php', import.meta.url), 'utf8');
 const laravelDigests = readFileSync(new URL('../../api-server/laravel/app/Services/ScheduledNotificationDigestService.php', import.meta.url), 'utf8');
 const laravelConsole = readFileSync(new URL('../../api-server/laravel/routes/console.php', import.meta.url), 'utf8');
-const adminNotifications = readFileSync(new URL('../app/admin/notifications.tsx', import.meta.url), 'utf8');
 
 test('notification APIs are user scoped and support durable read/delete state', () => {
   assert.ok(server.includes("app.get('/api/notifications', requireAuth"));
@@ -171,16 +170,4 @@ test('Laravel registers tokens and sends scoped listing, visit, and message noti
   assert.match(laravelTemplates, /'ACCOUNT_VERIFIED'/);
   assert.match(laravelTemplates, /'WELCOME'/);
   assert.equal((laravelTemplates.match(/^\s*'[A-Z_]+'\s*=> \[/gm) ?? []).length, 22);
-});
-
-test('admin test push UI uses the one-account endpoint instead of broadcast', () => {
-  assert.match(laravelRoutes, /\/admin\/notifications\/test-push/);
-  assert.match(laravelAdmin, /function sendTestPushToAccount/);
-  assert.match(laravelAdmin, /mb_strtolower\(trim\(\$values\['email'\]\)\)/);
-  assert.match(laravelAdmin, /No active push device is registered/);
-  assert.match(api, /sendAdminTestPush/);
-  assert.match(api, /\/api\/admin\/notifications\/test-push/);
-  assert.match(adminNotifications, /admin-test-push-email/);
-  assert.match(adminNotifications, /this exact account only/);
-  assert.match(adminNotifications, /Send Test Push/);
 });

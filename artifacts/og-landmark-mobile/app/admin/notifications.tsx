@@ -11,7 +11,6 @@ import brandColors from '@/constants/colors';
 import {
   createAdminAnnouncement,
   getAdminAnnouncements,
-  sendAdminTestPush,
   sendAdminAnnouncement,
   type AdminAnnouncement,
 } from '@/lib/api';
@@ -28,8 +27,6 @@ export default function AdminNotifications() {
   const [refreshing, setRefreshing] = useState(false);
   const [loadError, setLoadError] = useState('');
   const [saving, setSaving] = useState(false);
-  const [testPushEmail, setTestPushEmail] = useState('');
-  const [testPushBusy, setTestPushBusy] = useState(false);
   const [title, setTitle] = useState('');
   const [message, setMessage] = useState('');
   const [type, setType] = useState<AdminAnnouncement['type']>('general');
@@ -86,39 +83,6 @@ export default function AdminNotifications() {
     } finally { setSaving(false); }
   };
 
-  const confirmTestPush = () => {
-    const email = testPushEmail.trim();
-    if (!email) {
-      Alert.alert('Email required', 'Enter the exact email of one active account.');
-      return;
-    }
-
-    Alert.alert(
-      'Send one test push?',
-      `Only active devices registered to ${email} will receive this test.`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Send test',
-          onPress: () => {
-            setTestPushBusy(true);
-            void sendAdminTestPush(email)
-              .then((result) => {
-                Alert.alert(
-                  result.success ? 'Test accepted' : 'Test partially failed',
-                  `Expo accepted ${result.accepted} of ${result.attempted} device deliveries. Check the selected device.`,
-                );
-              })
-              .catch((error: unknown) => {
-                Alert.alert('Could not send test', error instanceof Error ? error.message : 'Please try again.');
-              })
-              .finally(() => setTestPushBusy(false));
-          },
-        },
-      ],
-    );
-  };
-
   return (
     <View style={[styles.root, { backgroundColor: colors.background }]}>
       <View style={[styles.header, { backgroundColor: NAVY, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
@@ -134,35 +98,6 @@ export default function AdminNotifications() {
         showsVerticalScrollIndicator={false}
         refreshControl={<BrandedRefreshControl refreshing={refreshing} onRefresh={() => { void refreshAnnouncements(); }} />}
       >
-        <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Test one account</Text>
-        <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
-          <Text style={[styles.label, { color: colors.mutedForeground }]}>Account email</Text>
-          <TextInput
-            value={testPushEmail}
-            onChangeText={setTestPushEmail}
-            placeholder="Enter one account email"
-            placeholderTextColor={colors.mutedForeground}
-            autoCapitalize="none"
-            autoCorrect={false}
-            keyboardType="email-address"
-            testID="admin-test-push-email"
-            style={[styles.input, { color: colors.foreground, backgroundColor: colors.background, borderColor: colors.border }]}
-          />
-          <Text style={[styles.previewBody, { color: colors.mutedForeground, marginBottom: 12 }]}>
-            Sends one test to active devices for this exact account only. It does not use the broadcast tool.
-          </Text>
-          <NavyGradientPressable
-            testID="admin-test-push-send"
-            disabled={testPushBusy}
-            onPress={confirmTestPush}
-            style={[styles.testPushButton, glassControlStyle(colors, 'gold'), { opacity: testPushBusy ? 0.6 : 1 }]}
-          >
-            {testPushBusy
-              ? <ActivityIndicator color={colors.primaryActionForeground} />
-              : <><Feather name="bell" size={14} color={colors.primaryActionForeground} /><Text style={[styles.primaryText, { color: colors.primaryActionForeground }]}>Send Test Push</Text></>}
-          </NavyGradientPressable>
-        </View>
-
         <Text style={[styles.sectionTitle, { color: colors.foreground }]}>Create announcement</Text>
         <View style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}>
           <Text style={[styles.label, { color: colors.mutedForeground }]}>Title</Text>
@@ -255,7 +190,6 @@ const styles = StyleSheet.create({
   previewTitle: { fontFamily: 'Inter_700Bold', fontSize: 14, marginTop: 7 },
   previewBody: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, marginTop: 4 },
   actions: { flexDirection: 'row', gap: 8 },
-  testPushButton: { alignSelf: 'flex-start', minWidth: 170, borderRadius: 11, paddingHorizontal: 14, paddingVertical: 8, minHeight: 40, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 7 },
   secondaryButton: { flex: 1, borderWidth: 1, borderRadius: 11, paddingVertical: 8, minHeight: 40, alignItems: 'center', justifyContent: 'center' },
   secondaryText: { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   primaryButton: { flex: 1, borderRadius: 11, paddingVertical: 8, minHeight: 40, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 7 },

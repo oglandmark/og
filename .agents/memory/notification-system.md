@@ -15,6 +15,12 @@ OG Landmark requires both a notification-center record and a push when an Admin 
 
 **How to apply:** Keep each event in the shared server delivery pipeline, and refresh the mobile notification center when a foreground push arrives.
 
+Global broadcasts should target registered, active accounts with an active push token and granted notification permission. Anonymous app installations are not part of the audience.
+
+**Why:** The user chose registered users only and declined anonymous-device notifications.
+
+**How to apply:** Keep push tokens associated with signed-in users. A download alone is not a notification recipient.
+
 The mobile notifications client must accept both Laravel's user-scoped bare array and the older Node API's paginated `{ items, ... }` response. Normalize both at the API boundary so a valid Laravel response cannot make the notification screen render with an undefined list.
 
 **Why:** The mobile app uses the Laravel API, whose current notifications endpoint returns an array, while the older Node endpoint returns pagination metadata.

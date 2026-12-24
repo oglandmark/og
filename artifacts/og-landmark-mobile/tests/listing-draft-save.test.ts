@@ -168,6 +168,11 @@ test('property types use category cards with matching icon subtypes below', () =
   assert.match(carouselBlock, /testID=\{`property-subtype-/);
   assert.match(carouselBlock, /PropertyTypeIcon type=\{type\.key\}/);
   assert.match(carouselBlock, /scrollTo\(/);
+  const categoryCarouselPosition = carouselBlock.indexOf('testID="property-category-carousel"');
+  const subtypeHeadingPosition = carouselBlock.indexOf('Select a specific type');
+  const subtypeGridPosition = carouselBlock.indexOf('style={s.typeGrid}');
+  assert.ok(categoryCarouselPosition < subtypeHeadingPosition && subtypeHeadingPosition < subtypeGridPosition);
+  assert.match(carouselBlock, /activeTypeGroup\.label/);
   assert.doesNotMatch(carouselBlock, /More property types|Fewer property types/);
   assert.match(fullTypeBlock, /key: 'Agricultural Land'.*label: 'Agricultural Land'/);
   assert.match(fullTypeBlock, /key: 'Farm \/ Orchard'.*label: 'Farm \/ Orchard'/);

@@ -1197,27 +1197,41 @@ function StepType({ form, update, colors }: { form: Form; update: (p: Partial<Fo
           );
         })}
       </ScrollView>
-      <View style={s.typeGrid}>
-        {typesInGroup.map((type) => {
-          const selected = form.propertyType === type.key;
-          return (
-            <Pressable
-              key={type.key}
-              onPress={() => handleTypeSelect(type.key)}
-              accessibilityRole="button"
-              accessibilityState={{ selected }}
-              accessibilityLabel={type.label}
-              testID={`property-subtype-${type.key.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-              style={[
-                s.typeCard,
-                { backgroundColor: selected ? colors.selectionBackground : colors.card, borderColor: selected ? colors.selectionBorder : colors.border },
-              ]}
-            >
-              <PropertyTypeIcon type={type.key} colors={colors} size={16} />
-              <Text numberOfLines={2} style={[s.typeLabel, { color: selected ? colors.selectionForeground : colors.foreground }]}>{type.label}</Text>
-            </Pressable>
-          );
-        })}
+      <View style={[s.subtypeSection, { borderTopColor: colors.border }]}>
+        <View style={s.subtypeSectionHeader}>
+          <View style={s.subtypeHeaderCopy}>
+            <Text style={[s.subtypeHeading, { color: colors.foreground }]}>Select a specific type</Text>
+            <Text style={[s.subtypeHint, { color: colors.mutedForeground }]}>Choose one option for this category.</Text>
+          </View>
+          <View style={[s.activeGroupBadge, { backgroundColor: colors.selectionBackground, borderColor: colors.selectionBorder }]}>
+            <Feather name={activeTypeGroup.icon} size={12} color={colors.selectionForeground} />
+            <Text numberOfLines={1} style={[s.activeGroupBadgeText, { color: colors.selectionForeground }]}>
+              {activeTypeGroup.label}
+            </Text>
+          </View>
+        </View>
+        <View style={s.typeGrid}>
+          {typesInGroup.map((type) => {
+            const selected = form.propertyType === type.key;
+            return (
+              <Pressable
+                key={type.key}
+                onPress={() => handleTypeSelect(type.key)}
+                accessibilityRole="button"
+                accessibilityState={{ selected }}
+                accessibilityLabel={type.label}
+                testID={`property-subtype-${type.key.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                style={[
+                  s.typeCard,
+                  { backgroundColor: selected ? colors.selectionBackground : colors.card, borderColor: selected ? colors.selectionBorder : colors.border },
+                ]}
+              >
+                <PropertyTypeIcon type={type.key} colors={colors} size={16} />
+                <Text numberOfLines={2} style={[s.typeLabel, { color: selected ? colors.selectionForeground : colors.foreground }]}>{type.label}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
       </View>
 
       {/* Info hint */}
@@ -2726,6 +2740,13 @@ const s = StyleSheet.create({
   typeCarousel:         { flexDirection: 'row', gap: 8, paddingBottom: 10, paddingRight: 12 },
   primaryTypeTile:      { width: 104, height: 72, borderRadius: 15, borderWidth: 1, alignItems: 'center', justifyContent: 'center', gap: 5, paddingHorizontal: 5, elevation: 1 },
   primaryTypeLabel:     { fontFamily: 'Inter_600SemiBold', fontSize: 9, lineHeight: 12, textAlign: 'center' },
+  subtypeSection:       { marginTop: 12, paddingTop: 14, borderTopWidth: 1, gap: 10 },
+  subtypeSectionHeader: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  subtypeHeaderCopy:    { flex: 1, gap: 3 },
+  subtypeHeading:       { fontFamily: 'Inter_700Bold', fontSize: 12 },
+  subtypeHint:          { fontFamily: 'Inter_400Regular', fontSize: 10, lineHeight: 14 },
+  activeGroupBadge:     { maxWidth: 140, minHeight: 30, flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1, borderRadius: 10, paddingHorizontal: 8 },
+  activeGroupBadgeText: { fontFamily: 'Inter_600SemiBold', fontSize: 9 },
   typeGrid:             { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 7 },
   typeCard:             { width: '31%', minHeight: 44, borderRadius: 12, borderWidth: 1, paddingHorizontal: 6, paddingVertical: 7, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   typeIconTile:         { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },

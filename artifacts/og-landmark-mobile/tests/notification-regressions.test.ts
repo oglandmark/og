@@ -65,16 +65,33 @@ test('notification center accepts Laravel array responses and paginates safely',
   assert.equal(result.unreadCount, 1);
 
   const paginated = normalizeNotificationPage({
-    items: [{ id: 14, title: 'Account update', category: 'account', isRead: false }],
+    items: [
+      { id: 14, title: 'Account update', category: 'account', isRead: false },
+      { id: 15, title: 'Project update', category: 'projects', isRead: false },
+    ],
     page: 3,
     limit: 10,
     total: 23,
     hasMore: true,
     unreadCount: 4,
-  }, { page: 3, limit: 10 });
+  }, { page: 3, limit: 10, category: 'account' });
   assert.equal(paginated.page, 3);
-  assert.equal(paginated.total, 23);
-  assert.equal(paginated.unreadCount, 4);
+  assert.deepEqual(paginated.items.map((item) => item.category), ['account']);
+  assert.equal(paginated.total, 1);
+  assert.equal(paginated.unreadCount, 1);
+
+  const normalizedProperties = normalizeNotificationPage([
+    { id: 16, title: 'Property update', category: 'Properties' },
+    { id: 17, title: 'Visit update', category: 'visits' },
+  ], { category: 'properties' });
+  assert.equal(normalizedProperties.items.length, 1);
+  assert.equal(normalizedProperties.items[0].category, 'properties');
+
+  const allCategories = normalizeNotificationPage([
+    { id: 18, title: 'Property update', category: 'properties' },
+    { id: 19, title: 'Visit update', category: 'visits' },
+  ], { category: 'all' });
+  assert.equal(allCategories.items.length, 2);
 });
 
 test('notification taps resolve only to supported screens and prefer owner destinations', () => {
@@ -110,6 +127,8 @@ test('notification center preserves data on failures and syncs read and delete c
   assert.match(center, /invalidateQueries\(\{ queryKey: \['notification-unread-count'\] \}\)/);
   assert.match(center, /notification-mark-all-read/);
   assert.match(center, /cardMain/);
+  assert.doesNotMatch(center, /View details/);
+  assert.match(center, /Open notification:/);
   assert.match(center, /refreshControl=\{Platform\.OS === 'web' \? undefined/);
 });
 

@@ -61,6 +61,19 @@ const notificationCategories = new Set<NotificationCategory>([
   'properties', 'projects', 'announcements', 'promotional', 'account', 'system', 'visits', 'messages',
 ]);
 
+const notificationCategoryAliases: Record<string, NotificationCategory> = {
+  property: 'properties',
+  listing: 'properties',
+  project: 'projects',
+  announcement: 'announcements',
+  promotion: 'promotional',
+  offer: 'promotional',
+  visit: 'visits',
+  appointment: 'visits',
+  message: 'messages',
+  accounts: 'account',
+};
+
 function normalizeNotification(value: unknown): AppNotification {
   if (!value || typeof value !== 'object' || Array.isArray(value)) {
     throw new Error('The notifications response contains an invalid item.');
@@ -80,10 +93,10 @@ function normalizeNotification(value: unknown): AppNotification {
     ? item.title
     : message || 'Update';
   const isRead = Boolean(item.isRead ?? item.read);
-  const category = typeof item.category === 'string'
-    && notificationCategories.has(item.category as NotificationCategory)
-    ? item.category as NotificationCategory
-    : 'system';
+  const rawCategory = typeof item.category === 'string' ? item.category.trim().toLowerCase() : '';
+  const category = notificationCategories.has(rawCategory as NotificationCategory)
+    ? rawCategory as NotificationCategory
+    : notificationCategoryAliases[rawCategory] ?? 'system';
 
   return {
     ...item,
@@ -142,14 +155,20 @@ export function normalizeNotificationPage(
   }
 
   const result = response as Partial<NotificationPage>;
-  const items = result.items!.map(normalizeNotification);
+  const normalizedItems = result.items!.map(normalizeNotification);
+  const items = category === 'all'
+    ? normalizedItems
+    : normalizedItems.filter((item) => item.category === category);
+  const serverReturnedMixedCategories = items.length !== normalizedItems.length;
   return {
     items,
     page: typeof result.page === 'number' ? result.page : page,
     limit: typeof result.limit === 'number' ? result.limit : limit,
-    total: typeof result.total === 'number' ? result.total : items.length,
+    total: typeof result.total === 'number' && !serverReturnedMixedCategories
+      ? result.total
+      : items.length,
     hasMore: typeof result.hasMore === 'boolean' ? result.hasMore : false,
-    unreadCount: typeof result.unreadCount === 'number'
+    unreadCount: !serverReturnedMixedCategories && typeof result.unreadCount === 'number'
       ? result.unreadCount
       : items.filter((item) => !item.isRead).length,
   };

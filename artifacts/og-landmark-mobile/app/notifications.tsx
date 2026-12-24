@@ -29,11 +29,11 @@ const filters: Array<{ key: NotificationCategory | 'all'; label: string }> = [
   { key: 'properties', label: 'Properties' },
   { key: 'projects', label: 'Projects' },
   { key: 'visits', label: 'Visits' },
+  { key: 'promotional', label: 'Promotional' },
+  { key: 'system', label: 'System' },
+  { key: 'account', label: 'Account' },
   { key: 'messages', label: 'Messages' },
   { key: 'announcements', label: 'Announcements' },
-  { key: 'promotional', label: 'Promotional' },
-  { key: 'account', label: 'Account' },
-  { key: 'system', label: 'System' },
 ];
 
 function relativeTime(value: string) {
@@ -382,12 +382,6 @@ export default function NotificationsScreen() {
                       <Text style={[styles.readState, { color: isUnread ? colors.action : colors.mutedForeground }]}>
                         {isUnread ? 'New update' : 'Notification'}
                       </Text>
-                      {resolveNotificationDestination(item) ? (
-                        <View style={[styles.viewAction, { backgroundColor: colors.card, borderColor: colors.actionSoft }]}>
-                          <Text style={[styles.viewActionText, { color: colors.action }]}>View details</Text>
-                          <Feather name="arrow-up-right" size={13} color={colors.action} />
-                        </View>
-                      ) : null}
                     </View>
                   </View>
                 </Pressable>
@@ -453,8 +447,6 @@ const styles = StyleSheet.create({
   cardFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginTop: 12 },
   time: { fontFamily: 'Inter_400Regular', fontSize: 10 },
   readState: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
-  viewAction: { flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 7 },
-  viewActionText: { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
   dot: { width: 7, height: 7, borderRadius: 4, marginTop: 6 },
   center: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32, flex: 1 },
   centerText: { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, textAlign: 'center', marginTop: 10 },

@@ -21,6 +21,12 @@ Global broadcasts should target registered, active accounts with an active push 
 
 **How to apply:** Keep push tokens associated with signed-in users. A download alone is not a notification recipient.
 
+App event alerts and one welcome notification for each new registered account should send automatically.
+
+**Why:** The user explicitly selected both app event alerts and new-user welcome notifications for automatic delivery.
+
+**How to apply:** Keep event notifications on the shared delivery pipeline, and create the welcome notification at verified signup; defer its push until the account registers an opted-in device.
+
 The mobile notifications client must accept both Laravel's user-scoped bare array and the older Node API's paginated `{ items, ... }` response. Normalize both at the API boundary so a valid Laravel response cannot make the notification screen render with an undefined list.
 
 **Why:** The mobile app uses the Laravel API, whose current notifications endpoint returns an array, while the older Node endpoint returns pagination metadata.

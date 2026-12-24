@@ -2,7 +2,7 @@
   "expo": {
     "name": "OG Landmark",
     "slug": "og-landmark-uin4dnqfp8-zl28mrpom",
-    "version": "7.1.5",
+    "version": "7.2.5",
     "orientation": "portrait",
     "icon": "./assets/images/og-landmark-launcher-icon.png",
     "scheme": "og-land-mobile",
@@ -10,7 +10,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.oglandmark.app",
-      "buildNumber": "72",
+      "buildNumber": "73",
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "OG Landmark accesses photos you select to create listings, update your profile, and share project media.",
         "NSCameraUsageDescription": "OG Landmark uses the camera when you choose to take a listing, profile, or project photo."

@@ -1052,6 +1052,90 @@ final class AdminController extends Controller
         return response()->json(['success' => true, 'property' => $result['property']]);
     }
 
+    public function sendTestPushToAccount(
+        Request $request,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse {
+        $values = $request->validate([
+            'email' => ['required', 'email', 'max:320'],
+        ]);
+        $targetEmail = mb_strtolower(trim($values['email']));
+        $data = $store->read();
+        $targetUser = null;
+
+        foreach (is_array($data['users'] ?? null) ? $data['users'] : [] as $candidate) {
+            if (! is_array($candidate)
+                || mb_strtolower(trim((string) ($candidate['email'] ?? ''))) !== $targetEmail) {
+                continue;
+            }
+
+            $status = strtolower((string) ($candidate['status'] ?? 'active'));
+            if (($candidate['isActive'] ?? true) !== false
+                && in_array($status, ['active', 'approved'], true)) {
+                $targetUser = $candidate;
+            }
+            break;
+        }
+
+        $userId = (int) ($targetUser['id'] ?? 0);
+        if ($userId <= 0) {
+            return response()->json(['error' => 'No active account matches that email.'], 404);
+        }
+
+        $tokens = [];
+        $inactiveTokens = [];
+        foreach (is_array($data['pushDevices'] ?? null) ? $data['pushDevices'] : [] as $device) {
+            if (! is_array($device)
+                || (int) ($device['userId'] ?? 0) !== $userId) {
+                continue;
+            }
+            $token = $device['pushToken'] ?? null;
+            if (! is_string($token) || preg_match('/^Expo(nent)?PushToken\[[^\]]+\]$/', $token) !== 1) continue;
+            if (($device['isActive'] ?? true) === false) $inactiveTokens[] = $token;
+            else $tokens[] = $token;
+        }
+
+        $legacyToken = $targetUser['pushToken'] ?? null;
+        if (is_string($legacyToken)
+            && preg_match('/^Expo(nent)?PushToken\[[^\]]+\]$/', $legacyToken) === 1
+            && ! in_array($legacyToken, $inactiveTokens, true)) {
+            $tokens[] = $legacyToken;
+        }
+        $tokens = array_values(array_unique($tokens));
+        if ($tokens === []) {
+            return response()->json(['error' => 'No active push device is registered for that account.'], 422);
+        }
+
+        $notification = [
+            'type' => 'TEST_PUSH',
+            'category' => 'system',
+            'title' => 'OG Landmark push test',
+            'body' => 'Push notifications are working for your account.',
+            'notificationId' => null,
+            'deepLink' => '/notifications',
+            'priority' => 'NORMAL',
+        ];
+        $deliveries = array_map(
+            fn (string $token): array => [
+                'userId' => $userId,
+                'token' => $token,
+                'notification' => $notification,
+            ],
+            $tokens,
+        );
+        $outcomes = $notifications->deliver($deliveries);
+        $accepted = count(array_filter($outcomes, fn (array $outcome): bool => ($outcome['successful'] ?? false) === true));
+        $failed = count($outcomes) - $accepted;
+
+        return response()->json([
+            'success' => $accepted > 0 && $failed === 0,
+            'attempted' => count($deliveries),
+            'accepted' => $accepted,
+            'failed' => $failed,
+        ]);
+    }
+
     public function broadcastPush(
         Request $request,
         LegacyDataStore $store,

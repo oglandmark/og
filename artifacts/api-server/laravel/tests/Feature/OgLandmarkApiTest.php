@@ -1856,6 +1856,94 @@ final class OgLandmarkApiTest extends TestCase
         $this->assertContains('ADMIN_MESSAGE', array_column($adminNotifications, 'type'));
     }
 
+    public function test_admin_test_push_targets_only_the_exact_active_account_devices(): void
+    {
+        $this->withoutMiddleware(\Illuminate\Routing\Middleware\ThrottleRequests::class);
+        Http::fake();
+        $data = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $data['users'][0]['pushToken'] = 'ExpoPushToken[inactive-device]';
+        $data['pushDevices'] = [
+            ['id' => 1, 'userId' => 42, 'deviceId' => 'target-device', 'pushToken' => 'ExpoPushToken[target-device]', 'isActive' => true],
+            ['id' => 2, 'userId' => 7, 'deviceId' => 'other-device', 'pushToken' => 'ExpoPushToken[other-device]', 'isActive' => true],
+            ['id' => 3, 'userId' => 42, 'deviceId' => 'inactive-device', 'pushToken' => 'ExpoPushToken[inactive-device]', 'isActive' => false],
+            ['id' => 4, 'userId' => 42, 'deviceId' => 'invalid-device', 'pushToken' => 'not-a-token', 'isActive' => true],
+        ];
+        DB::table('app_data')->where('id', 1)->update([
+            'data' => json_encode($data, JSON_THROW_ON_ERROR),
+            'updated_at' => now(),
+        ]);
+        $before = DB::table('app_data')->where('id', 1)->value('data');
+
+        $this->withToken($this->adminToken())
+            ->postJson('/api/admin/notifications/test-push', ['email' => 'USER@example.test'])
+            ->assertOk()
+            ->assertJsonPath('success', true)
+            ->assertJsonPath('attempted', 1)
+            ->assertJsonPath('accepted', 1)
+            ->assertJsonPath('failed', 0)
+            ->assertJsonMissing(['pushToken' => 'ExpoPushToken[target-device]']);
+
+        Http::assertSentCount(1);
+        Http::assertSent(fn ($request): bool =>
+            $request->url() === 'https://exp.host/--/api/v2/push/send'
+            && $request->data()['to'] === 'ExpoPushToken[target-device]'
+            && ($request->data()['data']['type'] ?? null) === 'TEST_PUSH'
+        );
+        $this->assertSame($before, DB::table('app_data')->where('id', 1)->value('data'));
+    }
+
+    public function test_targeted_test_push_requires_admin_and_a_registered_active_device(): void
+    {
+        $this->withoutMiddleware(\Illuminate\Routing\Middleware\ThrottleRequests::class);
+        Http::fake();
+        $userToken = $this->postJson('/api/auth/login', [
+            'identifier' => 'testuser',
+            'password' => self::PASSWORD,
+        ])->assertOk()->json('token');
+
+        $this->withToken($userToken)
+            ->postJson('/api/admin/notifications/test-push', ['email' => 'user@example.test'])
+            ->assertForbidden();
+
+        $data = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $data['users'][0]['pushToken'] = null;
+        $data['pushDevices'] = [
+            ['id' => 1, 'userId' => 42, 'deviceId' => 'inactive-device', 'pushToken' => 'ExpoPushToken[inactive-device]', 'isActive' => false],
+        ];
+        DB::table('app_data')->where('id', 1)->update(['data' => json_encode($data, JSON_THROW_ON_ERROR)]);
+
+        $this->withToken($this->adminToken())
+            ->postJson('/api/admin/notifications/test-push', ['email' => 'user@example.test'])
+            ->assertUnprocessable()
+            ->assertJsonPath('error', 'No active push device is registered for that account.');
+
+        Http::assertNothingSent();
+    }
+
+    public function test_targeted_test_push_reports_provider_rejection_without_returning_tokens(): void
+    {
+        $this->withoutMiddleware(\Illuminate\Routing\Middleware\ThrottleRequests::class);
+        Http::fake([
+            'https://exp.host/*' => Http::response([
+                'data' => ['status' => 'error', 'message' => 'DeviceNotRegistered'],
+            ], 200),
+        ]);
+        $data = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $data['pushDevices'] = [
+            ['id' => 1, 'userId' => 42, 'deviceId' => 'target-device', 'pushToken' => 'ExpoPushToken[target-device]', 'isActive' => true],
+        ];
+        DB::table('app_data')->where('id', 1)->update(['data' => json_encode($data, JSON_THROW_ON_ERROR)]);
+
+        $this->withToken($this->adminToken())
+            ->postJson('/api/admin/notifications/test-push', ['email' => 'user@example.test'])
+            ->assertOk()
+            ->assertJsonPath('success', false)
+            ->assertJsonPath('attempted', 1)
+            ->assertJsonPath('accepted', 0)
+            ->assertJsonPath('failed', 1)
+            ->assertJsonMissing(['pushToken' => 'ExpoPushToken[target-device]']);
+    }
+
     public function test_official_favourite_and_visit_reminders_dispatch_once_with_exact_copy(): void
     {
         Http::fake();

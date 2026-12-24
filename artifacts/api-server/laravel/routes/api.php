@@ -118,6 +118,8 @@ $registerRoutes = static function (): void {
             Route::post('/admin/mobile-agent-preview-hidden', [AdminController::class, 'hideMobileAgentPreview']);
             Route::get('/admin/city-agents', [AdminController::class, 'cityAgents']);
             Route::get('/admin/developer-projects', [AdminController::class, 'developerProjects']);
+            Route::post('/admin/notifications/test-push', [AdminController::class, 'sendTestPushToAccount'])
+                ->middleware('throttle:3,1');
             Route::post('/mobile/push', [AdminController::class, 'broadcastPush'])->middleware('throttle:10,1');
             Route::get('/admin/mobile/banners', [AdminController::class, 'mobileBanners']);
             Route::get('/mobile/banners/all', [AdminController::class, 'mobileBanners']);

@@ -770,6 +770,20 @@ export async function sendAdminAnnouncement(id: number): Promise<AdminAnnounceme
   return apiFetch<AdminAnnouncement>(`/api/admin/announcements/${id}/send`, { method: 'POST' });
 }
 
+export type AdminTestPushResult = {
+  success: boolean;
+  attempted: number;
+  accepted: number;
+  failed: number;
+};
+
+export async function sendAdminTestPush(email: string): Promise<AdminTestPushResult> {
+  return apiFetch<AdminTestPushResult>('/api/admin/notifications/test-push', {
+    method: 'POST',
+    body: JSON.stringify({ email }),
+  });
+}
+
 export async function getAnnouncement(id: number): Promise<AdminAnnouncement> {
   return apiFetch<AdminAnnouncement>(`/api/announcements/${id}`);
 }

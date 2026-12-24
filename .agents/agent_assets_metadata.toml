@@ -154,3 +154,17 @@ mtime_ms = 1798090875540
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/d00c50ae-ebe3-42b6-ad43-e343101eb89a/81aa89f2-27a2-4df0-96a2-80a5568f8b74"
 storage_version_token = "1798090925401827"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "TU9XGj8yWAzEGSZQiq2eC"
+uri = "file://generated-artifacts/oglandmark-targeted-test-push-2026-12-24.zip"
+type = "unspecified"
+title = "OG Landmark targeted push test update"
+description = "Admin-only Hostinger overlay for a one-account test push. The ZIP includes install steps; the app preview UI change is in the Replit source."
+logical_id = "1fc370f7-cb74-425b-b802-5722c7bbea73"
+content_hash = "sha256:48679eac3ea863c02fd0bacddd84451a56a2543319dc3adacaf9f031e1f57d9c"
+size = 19527
+mtime_ms = 1798092684029
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/1fc370f7-cb74-425b-b802-5722c7bbea73/b9c0a5dc-2f11-4e2d-b152-24114312a82c"
+storage_version_token = "1798092713471734"
+content_type = "application/octet-stream"

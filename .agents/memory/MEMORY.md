@@ -56,6 +56,7 @@
 - [Normalized core storage](normalized-core-storage.md) — keep app accounts in `app_users`, preserve full payloads, and dual-write `app_data` for rollback.
 - [Play Store metadata claims](play-store-metadata.md) — keep OG Landmark store copy factual; Google rejected the “trusted” short and full description claims.
 - [OG Landmark company relationship](og-landmark-company-relationship.md) — the user says OG Landmark and OG Exports Private Limited share one owner and office.
+- [OG Landmark About Us copy](about-us-brand-copy.md) — use the user-provided vision, mission, commitment, taglines, and claim boundaries for company copy.
 - [Public contacts and listing pins](public-contact-and-listing-pins.md) — use +923272569000 for OG Landmark public WhatsApp contacts; preserve personal account phones and selected coordinates.
 - [Browser admin extensions](browser-admin-extensions.md) — limit work to the website dashboard and necessary Laravel integration; sync and verify local preview.
 - [Public homepage preservation](public-homepage-preservation.md) — keep the original marketing page at `/`; do not replace it with a role portal.

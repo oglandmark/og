@@ -721,6 +721,143 @@ final class OgLandmarkApiTest extends TestCase
         $this->assertEmpty($data['auditLog']);
     }
 
+    public function test_every_listing_status_transition_notifies_its_owner(): void
+    {
+        Http::fake();
+        $data = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $data['notifications'] = [];
+        $data['notificationEvents'] = [];
+        $data['pushDevices'] = [[
+            'userId' => 42,
+            'pushToken' => 'ExpoPushToken[listing-owner-device]',
+            'isActive' => true,
+        ]];
+        DB::table('app_data')->where('id', 1)->update(['data' => json_encode($data, JSON_THROW_ON_ERROR)]);
+
+        $token = $this->postJson('/api/auth/login', [
+            'identifier' => 'testuser',
+            'password' => self::PASSWORD,
+        ])->assertOk()->json('token');
+
+        foreach (['Under Offer', 'Paused', 'Sold', 'Rented', 'Active'] as $status) {
+            $this->withToken($token)->patchJson('/api/properties/101/listing-status', [
+                'listingStatus' => $status,
+            ])->assertOk()->assertJsonPath('listingStatus', $status);
+        }
+
+        $saved = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $ownerNotifications = array_values(array_filter(
+            $saved['notifications'] ?? [],
+            fn (array $item): bool => (int) ($item['userId'] ?? 0) === 42,
+        ));
+        $this->assertEqualsCanonicalizing([
+            'PROPERTY_STATUS_UPDATED',
+            'PROPERTY_STATUS_UPDATED',
+            'PROPERTY_SOLD',
+            'PROPERTY_RENTED',
+            'PROPERTY_LIVE',
+        ], array_column($ownerNotifications, 'type'));
+        Http::assertSentCount(5);
+    }
+
+    public function test_admin_hiding_and_restoring_a_listing_notifies_its_owner(): void
+    {
+        Http::fake();
+        $data = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $data['notifications'] = [];
+        $data['notificationEvents'] = [];
+        $data['pushDevices'] = [[
+            'userId' => 42,
+            'pushToken' => 'ExpoPushToken[listing-owner-device]',
+            'isActive' => true,
+        ]];
+        DB::table('app_data')->where('id', 1)->update(['data' => json_encode($data, JSON_THROW_ON_ERROR)]);
+        $adminToken = $this->adminToken();
+
+        $this->withToken($adminToken)->patchJson('/api/admin/properties/101/visibility', [
+            'hidden' => true,
+        ])->assertOk();
+        $this->withToken($adminToken)->patchJson('/api/admin/properties/101/visibility', [
+            'hidden' => false,
+        ])->assertOk();
+
+        $saved = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $ownerNotifications = array_values(array_filter(
+            $saved['notifications'] ?? [],
+            fn (array $item): bool => (int) ($item['userId'] ?? 0) === 42,
+        ));
+        $this->assertEqualsCanonicalizing([
+            'Your listing was hidden',
+            'Your listing is visible again',
+        ], array_column($ownerNotifications, 'title'));
+        Http::assertSentCount(2);
+    }
+
+    public function test_owner_edit_that_returns_a_listing_to_review_notifies_owner(): void
+    {
+        Http::fake();
+        $data = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $data['notifications'] = [];
+        $data['notificationEvents'] = [];
+        $data['pushDevices'] = [[
+            'userId' => 42,
+            'pushToken' => 'ExpoPushToken[listing-owner-device]',
+            'isActive' => true,
+        ]];
+        DB::table('app_data')->where('id', 1)->update(['data' => json_encode($data, JSON_THROW_ON_ERROR)]);
+        $token = $this->postJson('/api/auth/login', [
+            'identifier' => 'testuser',
+            'password' => self::PASSWORD,
+        ])->assertOk()->json('token');
+
+        $this->withToken($token)->putJson('/api/properties/101', [
+            'title' => 'Updated approved house',
+        ])->assertOk()
+            ->assertJsonPath('approvalStatus', 'Pending')
+            ->assertJsonPath('listingStatus', 'Pending');
+
+        $saved = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $ownerNotifications = array_values(array_filter(
+            $saved['notifications'] ?? [],
+            fn (array $item): bool => (int) ($item['userId'] ?? 0) === 42,
+        ));
+        $this->assertCount(1, $ownerNotifications);
+        $this->assertSame('PROPERTY_SUBMITTED', $ownerNotifications[0]['type']);
+        Http::assertSentCount(1);
+    }
+
+    public function test_resubmitting_a_rejected_listing_notifies_its_owner(): void
+    {
+        Http::fake();
+        $data = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $data['properties'][0]['approvalStatus'] = 'Rejected';
+        $data['properties'][0]['listingStatus'] = 'Rejected';
+        $data['notifications'] = [];
+        $data['notificationEvents'] = [];
+        $data['pushDevices'] = [[
+            'userId' => 42,
+            'pushToken' => 'ExpoPushToken[listing-owner-device]',
+            'isActive' => true,
+        ]];
+        DB::table('app_data')->where('id', 1)->update(['data' => json_encode($data, JSON_THROW_ON_ERROR)]);
+        $token = $this->postJson('/api/auth/login', [
+            'identifier' => 'testuser',
+            'password' => self::PASSWORD,
+        ])->assertOk()->json('token');
+
+        $this->withToken($token)->patchJson('/api/properties/101/resubmit')
+            ->assertOk()->assertJsonPath('property.approvalStatus', 'Pending');
+
+        $saved = json_decode(DB::table('app_data')->where('id', 1)->value('data'), true, 512, JSON_THROW_ON_ERROR);
+        $ownerNotifications = array_values(array_filter(
+            $saved['notifications'] ?? [],
+            fn (array $item): bool => (int) ($item['userId'] ?? 0) === 42,
+        ));
+        $this->assertCount(1, $ownerNotifications);
+        $this->assertSame('PROPERTY_SUBMITTED', $ownerNotifications[0]['type']);
+        Http::assertSentCount(1);
+    }
+
     public function test_property_owners_cannot_spoof_review_or_promotion_fields(): void
     {
         $token = $this->postJson('/api/auth/login', [

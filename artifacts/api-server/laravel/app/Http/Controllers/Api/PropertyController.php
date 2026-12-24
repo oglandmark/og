@@ -227,7 +227,12 @@ final class PropertyController extends Controller
         return response()->json($result['property'], 201);
     }
 
-    public function update(string $id, Request $request, LegacyDataStore $store): JsonResponse
+    public function update(
+        string $id,
+        Request $request,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         $user = $request->attributes->get('legacyUser');
         $validated = $request->validate([
@@ -241,7 +246,7 @@ final class PropertyController extends Controller
             'adminHiddenBy', 'isDemo', 'isProject', 'reviewHistory', 'rejectionReason',
             'changeRequest', 'views', 'inquiryCount', 'createdAt', 'updatedAt',
         ];
-        $property = $store->mutate(function (array &$data) use ($id, $request, $user, $validated, $serverOwnedFields): ?array {
+        $result = $store->mutate(function (array &$data) use ($id, $request, $user, $validated, $serverOwnedFields, $notifications): ?array {
             foreach ($data['properties'] ?? [] as $index => $candidate) {
                 if ((string) ($candidate['id'] ?? '') !== $id) continue;
                 if (($user['role'] ?? '') !== 'Admin'
@@ -249,6 +254,8 @@ final class PropertyController extends Controller
                     && (string) ($candidate['agentId'] ?? '') !== (string) $user['id']) {
                     return ['_forbidden' => true];
                 }
+                $previousApprovalStatus = (string) ($candidate['approvalStatus'] ?? 'Pending');
+                $previousListingStatus = (string) ($candidate['listingStatus'] ?? 'Pending');
                 $merged = array_replace($candidate, $validated, $request->except($serverOwnedFields));
                 if (($user['role'] ?? '') !== 'Admin') {
                     $merged['approvalStatus'] = 'Pending';
@@ -257,15 +264,47 @@ final class PropertyController extends Controller
                     $merged['recommended'] = false;
                     $merged['priority'] = false;
                 }
-                $merged['updatedAt'] = now()->toISOString();
+                $updatedAt = now()->toISOString();
+                $merged['updatedAt'] = $updatedAt;
+                $deliveries = [];
+                if (($user['role'] ?? '') !== 'Admin'
+                    && ($previousApprovalStatus !== 'Pending' || $previousListingStatus !== 'Pending')) {
+                    $merged['reviewHistory'] = is_array($candidate['reviewHistory'] ?? null)
+                        ? $candidate['reviewHistory'] : [];
+                    $merged['reviewHistory'][] = [
+                        'action' => 'resubmitted_after_edit',
+                        'by' => $user['id'],
+                        'fromStatus' => $previousApprovalStatus,
+                        'toStatus' => 'Pending',
+                        'createdAt' => $updatedAt,
+                    ];
+                    $owners = array_values(array_unique(array_filter([
+                        (int) ($merged['sellerId'] ?? 0),
+                        (int) ($merged['agentId'] ?? 0),
+                    ], fn (int $ownerId): bool => $ownerId > 0)));
+                    $notice = $notifications->createForRecipients($data, $owners, [
+                        'type' => 'PROPERTY_SUBMITTED',
+                        'category' => 'account',
+                        'mandatory' => true,
+                        'title' => 'Listing sent for review',
+                        'body' => 'Your property "'.($merged['title'] ?? 'listing').'" was updated and sent for review.',
+                        'entityType' => 'property',
+                        'entityId' => $merged['id'],
+                        'propertyId' => $merged['id'],
+                        'deepLink' => '/my-properties',
+                        'eventKey' => 'property:'.$merged['id'].':resubmitted:'.$updatedAt,
+                    ]);
+                    $deliveries = $notice['deliveries'];
+                }
                 $data['properties'][$index] = $merged;
-                return $merged;
+                return ['property' => $merged, 'deliveries' => $deliveries];
             }
             return null;
         });
-        if ($property === null) return response()->json(['error' => 'Property not found.'], 404);
-        if (isset($property['_forbidden'])) return response()->json(['error' => 'You are not authorised to edit this property.'], 403);
-        return response()->json($property);
+        if ($result === null) return response()->json(['error' => 'Property not found.'], 404);
+        if (isset($result['_forbidden'])) return response()->json(['error' => 'You are not authorised to edit this property.'], 403);
+        $notifications->deliver($result['deliveries'] ?? []);
+        return response()->json($result['property']);
     }
 
     public function destroy(string $id, Request $request, LegacyDataStore $store): JsonResponse
@@ -323,6 +362,10 @@ final class PropertyController extends Controller
                     $ownerNotice = $notifications->createForRecipients($data, $owners,
                         OfficialPushNotificationTemplates::payload($ownerTemplate, [
                             'mandatory' => true,
+                            'body' => 'Your property "'.($property['title'] ?? 'listing').'" status changed from '
+                                .$previousStatus.' to '.$validated['listingStatus'].'.',
+                            'previousStatus' => $previousStatus,
+                            'listingStatus' => $validated['listingStatus'],
                             'entityType' => 'property',
                             'entityId' => $property['id'],
                             'propertyId' => $property['id'],
@@ -386,34 +429,62 @@ final class PropertyController extends Controller
         return response()->json($result['property']);
     }
 
-    public function resubmit(string $id, Request $request, LegacyDataStore $store): JsonResponse
+    public function resubmit(
+        string $id,
+        Request $request,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         $user = $request->attributes->get('legacyUser');
-        $result = $store->mutate(function (array &$data) use ($id, $user): array {
+        $result = $store->mutate(function (array &$data) use ($id, $user, $notifications): array {
             foreach ($data['properties'] ?? [] as $index => $property) {
                 if ((string) ($property['id'] ?? '') !== $id) continue;
                 if (($user['role'] ?? '') !== 'Admin'
                     && (string) ($property['sellerId'] ?? '') !== (string) $user['id']
                     && (string) ($property['agentId'] ?? '') !== (string) $user['id']) return ['code' => 403];
                 $previousStatus = $property['approvalStatus'] ?? 'Rejected';
+                $previousListingStatus = $property['listingStatus'] ?? $previousStatus;
+                $updatedAt = now()->toISOString();
                 $property['approvalStatus'] = 'Pending';
                 $property['listingStatus'] = 'Pending';
                 $property['submissionState'] = 'submitted';
                 $property['changeRequest'] = null;
                 $property['rejectionReason'] = null;
-                $property['updatedAt'] = now()->toISOString();
+                $property['updatedAt'] = $updatedAt;
                 $property['reviewHistory'] ??= [];
                 $property['reviewHistory'][] = [
                     'action' => 'resubmitted', 'by' => $user['id'],
                     'fromStatus' => $previousStatus,
-                    'toStatus' => 'Pending', 'createdAt' => now()->toISOString(),
+                    'toStatus' => 'Pending', 'createdAt' => $updatedAt,
                 ];
                 $data['properties'][$index] = $property;
-                return ['code' => 200, 'property' => $property];
+                $deliveries = [];
+                if ($previousStatus !== 'Pending' || $previousListingStatus !== 'Pending') {
+                    $owners = array_values(array_unique(array_filter([
+                        (int) ($property['sellerId'] ?? 0),
+                        (int) ($property['agentId'] ?? 0),
+                    ], fn (int $ownerId): bool => $ownerId > 0)));
+                    $notice = $notifications->createForRecipients($data, $owners, [
+                        'type' => 'PROPERTY_SUBMITTED',
+                        'category' => 'account',
+                        'mandatory' => true,
+                        'title' => 'Listing resubmitted for review',
+                        'body' => 'Your property "'.($property['title'] ?? 'listing').'" is pending review again.',
+                        'entityType' => 'property',
+                        'entityId' => $property['id'],
+                        'propertyId' => $property['id'],
+                        'deepLink' => '/my-properties',
+                        'eventKey' => 'property:'.$property['id'].':resubmitted:'.$updatedAt,
+                    ]);
+                    $deliveries = $notice['deliveries'];
+                }
+                return ['code' => 200, 'property' => $property, 'deliveries' => $deliveries];
             }
             return ['code' => 404];
         });
         if ($result['code'] !== 200) return response()->json(['error' => 'Property could not be resubmitted.'], $result['code']);
+        $notifications->deliver($result['deliveries'] ?? []);
         return response()->json(['success' => true, 'property' => $result['property']]);
     }
 }

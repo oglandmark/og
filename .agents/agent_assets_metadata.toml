@@ -140,3 +140,17 @@ mtime_ms = 1798097057810
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/dfe279bf-0149-4048-bd24-dba72efbca0b/3aa2aa62-a4cc-470e-9a03-f50c76d78a87"
 storage_version_token = "1798097072473351"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "X9YD9al5ZPmexIifJ3QzP"
+uri = "file://generated-artifacts/og-landmark-hostinger-notifications-overlay-v3.zip"
+type = "unspecified"
+title = "OG Landmark Automatic Notifications Overlay v3"
+description = "Correctly structured Laravel overlay: verified-signup welcome, listing submission/review/status changes, admin hide/restore, and owner resubmission notifications. Includes exact target paths and Hostinger instructions. Does not deploy itself or contain user data/secrets."
+logical_id = "f3f67f18-ba52-4887-8e78-8342cc49c7ca"
+content_hash = "sha256:900d8241a368ce3981f561b263361352e228dbeb36e50aec155fe2fbf079121d"
+size = 39540
+mtime_ms = 1798107666519
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/f3f67f18-ba52-4887-8e78-8342cc49c7ca/da39dd64-4561-4381-84d8-bf765ac6797b"
+storage_version_token = "1798107711005840"
+content_type = "application/octet-stream"

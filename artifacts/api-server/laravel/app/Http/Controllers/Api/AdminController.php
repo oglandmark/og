@@ -485,7 +485,12 @@ final class AdminController extends Controller
         return response()->json(['success' => true, 'property' => $result['property']]);
     }
 
-    public function setPropertyVisibility(string $id, Request $request, LegacyDataStore $store): JsonResponse
+    public function setPropertyVisibility(
+        string $id,
+        Request $request,
+        LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
+    ): JsonResponse
     {
         $validated = $request->validate([
             'hidden' => ['required', 'boolean'],
@@ -493,12 +498,12 @@ final class AdminController extends Controller
         $hidden = (bool) $validated['hidden'];
         $admin = $request->attributes->get('legacyUser', []);
 
-        $property = $store->mutate(function (array &$data) use ($id, $hidden, $admin): ?array {
+        $result = $store->mutate(function (array &$data) use ($id, $hidden, $admin, $notifications): ?array {
             foreach ($data['properties'] ?? [] as $index => $property) {
                 if ((string) ($property['id'] ?? '') !== $id) continue;
 
                 $wasHidden = filter_var($property['adminHidden'] ?? false, FILTER_VALIDATE_BOOLEAN);
-                if ($wasHidden === $hidden) return $property;
+                if ($wasHidden === $hidden) return ['property' => $property, 'deliveries' => []];
 
                 $updatedAt = now()->toISOString();
                 $property['adminHidden'] = $hidden;
@@ -521,13 +526,32 @@ final class AdminController extends Controller
                     'fromHidden' => $wasHidden,
                     'toHidden' => $hidden,
                 ]);
-                return $property;
+                $owners = array_values(array_unique(array_filter([
+                    (int) ($property['sellerId'] ?? 0),
+                    (int) ($property['agentId'] ?? 0),
+                ], fn (int $ownerId): bool => $ownerId > 0)));
+                $notice = $notifications->createForRecipients($data, $owners, [
+                    'type' => 'PROPERTY_STATUS_UPDATED',
+                    'category' => 'account',
+                    'mandatory' => true,
+                    'title' => $hidden ? 'Your listing was hidden' : 'Your listing is visible again',
+                    'body' => $hidden
+                        ? 'Your property "'.($property['title'] ?? 'listing').'" was hidden from public search by OG Landmark.'
+                        : 'Your property "'.($property['title'] ?? 'listing').'" is visible in public search again.',
+                    'entityType' => 'property',
+                    'entityId' => $property['id'],
+                    'propertyId' => $property['id'],
+                    'deepLink' => '/my-properties',
+                    'eventKey' => 'property:'.$property['id'].':visibility:'.($hidden ? 'hidden' : 'restored').':'.$updatedAt,
+                ]);
+                return ['property' => $property, 'deliveries' => $notice['deliveries']];
             }
             return null;
         });
 
-        if (! $property) return response()->json(['error' => 'Property not found.'], 404);
-        return response()->json(['success' => true, 'property' => $property]);
+        if (! $result) return response()->json(['error' => 'Property not found.'], 404);
+        $notifications->deliver($result['deliveries'] ?? []);
+        return response()->json(['success' => true, 'property' => $result['property']]);
     }
 
     public function setPropertyFeatured(string $id, Request $request, LegacyDataStore $store): JsonResponse

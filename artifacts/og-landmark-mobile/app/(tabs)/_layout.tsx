@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { Tabs, useRouter } from 'expo-router';
 import { BottomTabBar, type BottomTabBarProps } from 'expo-router/tabs';
 import { Feather } from '@expo/vector-icons';
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming, type SharedValue } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring, withTiming, type SharedValue } from 'react-native-reanimated';
 import { useColors } from '@/hooks/useColors';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
@@ -36,16 +36,35 @@ function TabIcon({
   name,
   color,
   size,
+  focused,
 }: {
   name: React.ComponentProps<typeof Feather>['name'];
   color: string;
   size: number;
   focused: boolean;
 }) {
+  const reduceMotion = useReducedMotion();
+  const iconScale = useSharedValue(1);
+  const iconStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: iconScale.value }],
+  }));
+
+  useEffect(() => {
+    if (!focused || reduceMotion) {
+      iconScale.value = 1;
+      return;
+    }
+
+    iconScale.value = withSequence(
+      withSpring(1.13, { damping: 15, stiffness: 360, mass: 0.45 }),
+      withSpring(1, { damping: 14, stiffness: 320, mass: 0.5 }),
+    );
+  }, [focused, iconScale, reduceMotion]);
+
   return (
-    <View style={styles.tabIconWrap}>
+    <Animated.View style={[styles.tabIconWrap, iconStyle]}>
       <Feather name={name} size={Math.min(size, 21)} color={color} />
-    </View>
+    </Animated.View>
   );
 }
 
@@ -73,15 +92,20 @@ function AnimatedTabBar({
   hidden,
   ...props
 }: BottomTabBarProps & { height: number; hidden: SharedValue<boolean> }) {
+  const reduceMotion = useReducedMotion();
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{
-      translateY: withTiming(hidden.value ? height + 12 : 0, {
-        duration: 230,
-        easing: Easing.out(Easing.cubic),
-      }),
+      translateY: reduceMotion
+        ? (hidden.value ? height + 12 : 0)
+        : withTiming(hidden.value ? height + 12 : 0, {
+            duration: 230,
+            easing: Easing.out(Easing.cubic),
+          }),
     }],
-    opacity: withTiming(hidden.value ? 0 : 1, { duration: hidden.value ? 150 : 190 }),
-  }), [height]);
+    opacity: reduceMotion
+      ? (hidden.value ? 0 : 1)
+      : withTiming(hidden.value ? 0 : 1, { duration: hidden.value ? 150 : 190 }),
+  }), [height, reduceMotion]);
 
   return (
     <Animated.View

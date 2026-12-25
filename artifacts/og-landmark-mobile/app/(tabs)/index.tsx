@@ -15,6 +15,7 @@ import { useTabBarHeight } from '@/hooks/useTabBarHeight';
 // BlurView removed — crashes Android GPU
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
+import { AnimatedPressable } from '@/components/AnimatedPressable';
 import { AnimatedReveal } from '@/components/AnimatedReveal';
 import { SkeletonShimmer } from '@/components/SkeletonShimmer';
 import { useColors } from '@/hooks/useColors';
@@ -404,10 +405,11 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
       {...imageSwipeResponder.panHandlers}
     >
       <View style={fp.imageFrame}>
-        <Pressable
+        <AnimatedPressable
           onPress={onPress}
           accessibilityRole="button"
           accessibilityLabel={`View ${property.title}`}
+          scaleTo={0.985}
           style={StyleSheet.absoluteFill}
         >
           <NavyGradientSurface
@@ -424,7 +426,7 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
             colors={['transparent', colors.marketplacePhotoOverlay]}
             style={StyleSheet.absoluteFill}
           />
-        </Pressable>
+        </AnimatedPressable>
 
         <View style={fp.topRow} pointerEvents="box-none">
           <View style={[fp.badge, { backgroundColor: colors.marketplaceNavy + 'D1' }]}>

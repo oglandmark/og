@@ -56,13 +56,15 @@ export function AnimatedPressable({
   const handlePressOut = React.useCallback(
     (event: GestureResponderEvent) => {
       onPressOut?.(event);
-      pressScale.value = withSpring(1, {
-        damping: 18,
-        stiffness: 320,
-        mass: 0.5,
-      });
+      pressScale.value = reduceMotion
+        ? 1
+        : withSpring(1, {
+            damping: 18,
+            stiffness: 320,
+            mass: 0.5,
+          });
     },
-    [onPressOut, pressScale],
+    [onPressOut, pressScale, reduceMotion],
   );
 
   return (

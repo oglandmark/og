@@ -162,7 +162,7 @@ export default function MessagesScreen() {
   if (activeConv) {
     return (
       <KeyboardAvoidingView
-        style={[styles.screen, { backgroundColor: colors.background }]}
+        style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={0}
       >
@@ -253,7 +253,7 @@ export default function MessagesScreen() {
   }
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background }]}>
+    <View style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: botPad + 96 }}

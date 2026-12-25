@@ -834,7 +834,7 @@ export default function ListingWizard() {
 
   if (editLoading) {
     return (
-      <View style={[s.screen, { backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center', gap: 12 }]}>
+      <View style={[s.screen, { backgroundColor: colors.marketplaceCanvas, alignItems: 'center', justifyContent: 'center', gap: 12 }]}>
         <ActivityIndicator size="large" color={colors.action} />
         <Text style={[s.successBody, { color: colors.mutedForeground }]}>Loading your listing…</Text>
       </View>
@@ -843,7 +843,7 @@ export default function ListingWizard() {
 
   if (submitted) {
     return (
-      <View style={[s.screen, { backgroundColor: colors.background, justifyContent: 'center', alignItems: 'center', padding: 32 }]}>
+      <View style={[s.screen, { backgroundColor: colors.marketplaceCanvas, justifyContent: 'center', alignItems: 'center', padding: 32 }]}>
         <NavyGradientSurface style={[s.successIcon, { backgroundColor: colors.selectionBackground, borderColor: colors.selectionBorder + '55' }]}>
           <Feather name="check-circle" size={42} color={colors.primary} />
         </NavyGradientSurface>
@@ -879,7 +879,7 @@ export default function ListingWizard() {
   }
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background }}>
+    <View style={{ flex: 1, backgroundColor: colors.marketplaceCanvas }}>
       <View pointerEvents="none" style={[s.topGlow, { backgroundColor: colors.selectionBackground }]} />
       {/* ── Fixed header ─────────────────────────────────────────────────── */}
       <View style={[s.header, { backgroundColor: 'transparent', paddingTop: topInset + 8, borderBottomColor: colors.border }]}>

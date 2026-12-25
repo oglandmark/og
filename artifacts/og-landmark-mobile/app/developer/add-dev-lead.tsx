@@ -94,7 +94,7 @@ export default function AddDevLeadScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={[s.screen, { backgroundColor: colors.background }]}
+      style={[s.screen, { backgroundColor: colors.marketplaceCanvas }]}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       {/* Header */}

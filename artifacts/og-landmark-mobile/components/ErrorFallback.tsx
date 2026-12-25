@@ -51,7 +51,7 @@ export function ErrorFallback({ error, resetError }: ErrorFallbackProps) {
   });
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <View style={[styles.container, { backgroundColor: colors.marketplaceCanvas }]}>
       {__DEV__ ? (
         <Pressable
           onPress={() => setIsModalVisible(true)}

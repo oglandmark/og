@@ -1608,7 +1608,7 @@ export default function ExploreScreen() {
 
       {/* ── Full-screen map search ── */}
       <Modal visible={mapScreenOpen} animationType="slide" onRequestClose={closeMapScreen}>
-        <View style={[ex.mapScreen, { backgroundColor: colors.background }]}>
+        <View style={[ex.mapScreen, { backgroundColor: colors.marketplaceCanvas }]}>
           <View style={[ex.mapScreenHeader, { paddingTop: topInset + 7, backgroundColor: colors.marketplaceSurface ?? colors.card, borderBottomColor: colors.marketplaceBorder ?? colors.border }]}>
             <Pressable
               onPress={closeMapScreen}

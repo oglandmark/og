@@ -139,7 +139,7 @@ export default function ListingsScreen() {
 
   if (!isLoggedIn) {
     return (
-      <View style={[styles.screen, { backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center', padding: 32 }]}>
+      <View style={[styles.screen, { backgroundColor: colors.marketplaceCanvas, alignItems: 'center', justifyContent: 'center', padding: 32 }]}>
         <Feather name="lock" size={40} color={colors.mutedForeground} />
         <Text style={[styles.emptyTitle, { color: colors.foreground, marginTop: 16 }]}>{tr('listingsEyebrow')}</Text>
         <Text style={[styles.emptyDesc, { color: colors.mutedForeground }]}>{tr('listingsSubtitle')}</Text>
@@ -163,7 +163,7 @@ export default function ListingsScreen() {
 
   return (
     <ScrollView
-      style={[styles.screen, { backgroundColor: colors.background }]}
+      style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]}
       contentContainerStyle={{ paddingTop: topPad + 12, paddingBottom: botPad + 96 }}
       showsVerticalScrollIndicator={false}
       onScroll={tabBarScrollHandler}

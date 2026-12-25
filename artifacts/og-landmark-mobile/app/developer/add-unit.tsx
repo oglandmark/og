@@ -195,7 +195,7 @@ export default function AddUnitScreen() {
 
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <View style={[w.root, { backgroundColor: colors.background }]}>
+      <View style={[w.root, { backgroundColor: colors.marketplaceCanvas }]}>
         {/* ── Header ──────────────────────────────────────────── */}
         <View style={[w.header, { paddingTop: topPad + 10, backgroundColor: colors.card, borderBottomColor: colors.border }]}>
           <Pressable onPress={() => router.back()} hitSlop={12} style={[w.backBtn, glassControlStyle(colors, 'secondary')]}>

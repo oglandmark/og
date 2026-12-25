@@ -101,7 +101,7 @@ export default function BuyerRequestScreen() {
 
   if (submitted) {
     return (
-      <View style={[st.screen, { backgroundColor: colors.background, justifyContent: 'center', alignItems: 'center', padding: 32 }]}>
+      <View style={[st.screen, { backgroundColor: colors.marketplaceCanvas, justifyContent: 'center', alignItems: 'center', padding: 32 }]}>
         <NavyGradientSurface style={[st.successIcon, { backgroundColor: colors.action + '18', borderColor: colors.action + '44' }]}>
           <Feather name="check-circle" size={42} color={colors.action} />
         </NavyGradientSurface>
@@ -127,7 +127,7 @@ export default function BuyerRequestScreen() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView
-        style={[st.screen, { backgroundColor: colors.background }]}
+        style={[st.screen, { backgroundColor: colors.marketplaceCanvas }]}
         contentContainerStyle={{ paddingTop: topInset + 16, paddingBottom: insets.bottom + 100, paddingHorizontal: 20 }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}

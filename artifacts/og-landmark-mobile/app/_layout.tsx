@@ -364,10 +364,10 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
   }, [hasCompletedOnboarding, isLoggedIn, isLoading, segments, router, user?.role]);
 
   return (
-    <View {...webDirectionProps} style={{ flex: 1, backgroundColor: colors.background }}>
+    <View {...webDirectionProps} style={{ flex: 1, backgroundColor: colors.marketplaceCanvas }}>
       <Stack screenOptions={{
         headerShown: false,
-        contentStyle: { backgroundColor: colors.background },
+        contentStyle: { backgroundColor: colors.marketplaceCanvas },
         animation: Platform.OS === 'ios' ? 'slide_from_right' : 'none',
       }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

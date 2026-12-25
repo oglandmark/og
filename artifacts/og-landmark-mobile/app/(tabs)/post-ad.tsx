@@ -128,7 +128,7 @@ export default function PostAdScreen() {
 
   if (isLoading || shouldRedirectToListing) {
     return (
-      <View style={[styles.screen, { backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' }]}>
+      <View style={[styles.screen, { backgroundColor: colors.marketplaceCanvas, alignItems: 'center', justifyContent: 'center' }]}>
         <ActivityIndicator color={colors.action} />
       </View>
     );
@@ -145,7 +145,7 @@ function NotLoggedInPrompt({ colors, topInset, router }: any) {
   return (
     <ScrollView
       testID="guest-post-ad-screen"
-      style={[styles.screen, { backgroundColor: colors.background }]}
+      style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]}
       contentContainerStyle={{
         paddingTop: topInset + 16,
         paddingBottom: tabBarHeight + 24,
@@ -528,7 +528,7 @@ function AgentForm({ colors, topInset, user, router }: any) {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView
-        style={[styles.screen, { backgroundColor: colors.background }]}
+        style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]}
         contentContainerStyle={{ paddingTop: topInset + 12, paddingBottom: tabBarHeight, paddingHorizontal: 20 }}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
@@ -1342,7 +1342,7 @@ function BuyerForm({ colors, topInset, user, router }: any) {
 
   return (
     <ScrollView
-      style={[styles.screen, { backgroundColor: colors.background }]}
+      style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]}
       contentContainerStyle={{ paddingTop: topInset + 16, paddingBottom: tabBarHeight, paddingHorizontal: 20 }}
       keyboardShouldPersistTaps="handled"
     >

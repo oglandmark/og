@@ -152,7 +152,7 @@ export default function DeveloperProfileScreen() {
   const completedCount = isOwnProfile ? projects.filter((p) => completedStatuses.includes(p.status)).length : devInfo.completedProjects;
 
   return (
-    <ScrollView style={[styles.screen, { backgroundColor: colors.background }]}
+    <ScrollView style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]}
       contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}
       showsVerticalScrollIndicator={false}>
 

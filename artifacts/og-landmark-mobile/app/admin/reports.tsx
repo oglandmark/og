@@ -57,7 +57,7 @@ export default function AdminReportsScreen() {
   const bottomInset = Platform.OS === 'web' ? 34 : insets.bottom;
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background }]}>
+    <View style={[styles.root, { backgroundColor: colors.marketplaceCanvas }]}>
       <NavyGradientSurface style={[styles.header, { backgroundColor: colors.actionDeep, paddingTop: topInset + 12 }]}>
         <Pressable
           accessibilityRole="button"

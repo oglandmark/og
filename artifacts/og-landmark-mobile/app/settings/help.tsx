@@ -89,7 +89,7 @@ export default function HelpScreen() {
 
   return (
     <ScrollView
-      style={[styles.screen, { backgroundColor: colors.background }]}
+      style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]}
       contentContainerStyle={{ paddingTop: topPad + 12, paddingBottom: insets.bottom + 40, paddingHorizontal: 20 }}
       showsVerticalScrollIndicator={false}
     >

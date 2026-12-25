@@ -84,7 +84,7 @@ export default function AdminNotifications() {
   };
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background }]}>
+    <View style={[styles.root, { backgroundColor: colors.marketplaceCanvas }]}>
       <View style={[styles.header, { backgroundColor: NAVY, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
         <NavyGradientPressable onPress={() => router.back()} hitSlop={8} style={glassControlStyle(colors, 'utility')}><Feather name="arrow-left" size={20} color="#FFFDF7" /></NavyGradientPressable>
         <View style={{ flex: 1, marginLeft: 14 }}>

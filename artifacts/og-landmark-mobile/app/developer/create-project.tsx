@@ -914,7 +914,7 @@ export default function CreateProjectScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={[wz.screen, { backgroundColor: colors.background }]}
+      style={[wz.screen, { backgroundColor: colors.marketplaceCanvas }]}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       {/* ── Header ──────────────────────────────────── */}

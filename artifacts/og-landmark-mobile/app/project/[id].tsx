@@ -330,14 +330,14 @@ export default function ProjectDetailScreen() {
 
   if (loading) {
     return (
-      <View style={[styles.screen, { backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' }]}>
+      <View style={[styles.screen, { backgroundColor: colors.marketplaceCanvas, alignItems: 'center', justifyContent: 'center' }]}>
         <Text style={[styles.loadingText, { color: colors.mutedForeground }]}>Loading project…</Text>
       </View>
     );
   }
   if (staticProjectDeleted) {
     return (
-      <View style={[styles.screen, { backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center', padding: 24 }]}>
+      <View style={[styles.screen, { backgroundColor: colors.marketplaceCanvas, alignItems: 'center', justifyContent: 'center', padding: 24 }]}>
         <Text style={[styles.loadingText, { color: colors.mutedForeground }]}>This project is no longer available.</Text>
       </View>
     );
@@ -345,7 +345,7 @@ export default function ProjectDetailScreen() {
 
   return (
     <>
-    <ScrollView style={[styles.screen, { backgroundColor: colors.background }]}
+    <ScrollView style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]}
       contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}
       showsVerticalScrollIndicator={false}>
 

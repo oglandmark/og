@@ -12,6 +12,8 @@
  * The useColors() hook will automatically pick it up.
  */
 
+const marketplaceCanvas = '#F3F5F9';
+
 const colors = {
   light: {
     // Legacy aliases (kept for backward compatibility)
@@ -19,7 +21,7 @@ const colors = {
     tint: '#001F3F',
 
     // Shared app surfaces now mirror the Homepage marketplace palette.
-    background: '#F3F5F9',
+    background: marketplaceCanvas,
     foreground: '#001F3F',
 
     // Cards / elevated surfaces
@@ -119,7 +121,7 @@ const colors = {
     marketplaceBlue: '#0047AB',
     marketplaceGold: '#F2B84B',
     marketplaceMuted: '#65788F',
-    marketplaceCanvas: '#F3F5F9',
+    marketplaceCanvas,
     marketplaceSurface: '#FFFFFF',
     marketplaceInput: '#F7F9FC',
     marketplaceSegment: '#E8EEF6',

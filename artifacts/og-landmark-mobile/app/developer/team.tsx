@@ -121,7 +121,7 @@ export default function TeamScreen() {
 
   return (
     <KeyboardAvoidingView
-      style={[tm.screen, { backgroundColor: colors.background }]}
+      style={[tm.screen, { backgroundColor: colors.marketplaceCanvas }]}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView

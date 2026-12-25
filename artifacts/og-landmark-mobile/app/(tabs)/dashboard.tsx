@@ -125,7 +125,7 @@ function DeveloperDashboard({
 
   return (
     <ScrollView
-      style={[ds.screen, { backgroundColor: colors.background }]}
+      style={[ds.screen, { backgroundColor: colors.marketplaceCanvas }]}
       contentContainerStyle={{ paddingTop: topPad + 12, paddingBottom: botPad + 100 }}
       showsVerticalScrollIndicator={false}
       onScroll={tabBarScrollHandler}
@@ -440,7 +440,7 @@ export default function DashboardScreen() {
 
   return (
     <ScrollView
-      style={[styles.screen, { backgroundColor: colors.background }]}
+      style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]}
       contentContainerStyle={{ paddingTop: topPad + 12, paddingBottom: botPad + 96 }}
       showsVerticalScrollIndicator={false}
       onScroll={tabBarScrollHandler}

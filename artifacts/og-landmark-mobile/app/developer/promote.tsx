@@ -276,7 +276,7 @@ export default function PromoteScreen() {
   ];
 
   return (
-    <View style={[pr.screen, { backgroundColor: colors.background }]}>
+    <View style={[pr.screen, { backgroundColor: colors.marketplaceCanvas }]}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: botPad + 100 }}

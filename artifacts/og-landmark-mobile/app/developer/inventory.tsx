@@ -349,7 +349,7 @@ export default function InventoryScreen() {
   };
 
   return (
-    <View style={[sc.root, { backgroundColor: colors.background }]}>
+    <View style={[sc.root, { backgroundColor: colors.marketplaceCanvas }]}>
       {/* ── Header ──────────────────────────────────────────── */}
       <View style={[sc.header, { paddingTop: topPad + 10, backgroundColor: colors.card, borderBottomColor: colors.border }]}>
         <Pressable onPress={() => router.back()} hitSlop={12} style={[sc.backBtn, glassControlStyle(colors, 'secondary')]}>

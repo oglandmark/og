@@ -943,7 +943,7 @@ export default function PropertyToolsScreen() {
       keyboardVerticalOffset={0}
     >
       <ScrollView
-        style={[styles.screen, { backgroundColor: colors.background }]}
+        style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]}
         contentContainerStyle={{ paddingBottom: insets.bottom + 48 }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"

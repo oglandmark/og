@@ -207,7 +207,7 @@ export default function CalculatorScreen() {
 
   return (
     <ScrollView
-      style={[lc.screen, { backgroundColor: colors.background }]}
+      style={[lc.screen, { backgroundColor: colors.marketplaceCanvas }]}
       contentContainerStyle={{ paddingTop: topPad + 16, paddingBottom: tabBarHeight + 16 }}
       showsVerticalScrollIndicator={false}
       onScroll={onScroll}

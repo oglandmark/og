@@ -162,7 +162,7 @@ export default function AnalyticsScreen() {
 
   return (
     <ScrollView
-      style={[st.screen, { backgroundColor: colors.background }]}
+      style={[st.screen, { backgroundColor: colors.marketplaceCanvas }]}
       contentContainerStyle={{ paddingTop: topPad + 12, paddingBottom: insets.bottom + 40, paddingHorizontal: 20 }}
       showsVerticalScrollIndicator={false}
     >

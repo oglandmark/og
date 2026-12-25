@@ -120,7 +120,7 @@ function DeveloperCRM() {
   ];
 
   return (
-    <View style={[d.screen, { backgroundColor: colors.background }]}>
+    <View style={[d.screen, { backgroundColor: colors.marketplaceCanvas }]}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: botPad + 96 }}
@@ -427,7 +427,7 @@ export default function LeadsScreen() {
   const closedCount= leads.filter((l) => l.status === 'closed').length;
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.background }]}>
+    <View style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: botPad + 96 }}

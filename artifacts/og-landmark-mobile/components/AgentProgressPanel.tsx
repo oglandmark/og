@@ -85,7 +85,7 @@ export function AgentProgressPanel({ admin = false }: { admin?: boolean }) {
   );
 
   return (
-    <ScrollView style={[s.root, { backgroundColor: colors.background }]} contentContainerStyle={[s.content, { paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 0) + 16, paddingBottom: insets.bottom + 32 }]} keyboardShouldPersistTaps="handled">
+    <ScrollView style={[s.root, { backgroundColor: colors.marketplaceCanvas }]} contentContainerStyle={[s.content, { paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 0) + 16, paddingBottom: insets.bottom + 32 }]} keyboardShouldPersistTaps="handled">
       <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back" style={[s.back, glassControlStyle(colors, 'secondary')]}><Feather name="arrow-left" size={19} color={colors.foreground} /><Text style={{ color: colors.foreground, fontWeight: '700' }}>Back</Text></Pressable>
       <Text style={[s.eyebrow, { color: colors.action }]}>{admin ? 'TEAM OPERATIONS' : 'BUSINESS ASSOCIATE PORTAL'}</Text>
       <Text style={[s.title, { color: colors.foreground }]}>{admin ? 'Daily Business Associate Progress' : 'Daily Progress'}</Text>

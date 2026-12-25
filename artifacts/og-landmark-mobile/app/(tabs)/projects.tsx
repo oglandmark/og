@@ -198,7 +198,7 @@ export default function ProjectsScreen() {
   const goCreate = () => router.push('/developer/create-project' as Parameters<typeof router.push>[0]);
 
   return (
-    <View style={[s.screen, { backgroundColor: colors.background }]}>
+    <View style={[s.screen, { backgroundColor: colors.marketplaceCanvas }]}>
       <ScrollView
         contentContainerStyle={{ paddingTop: topPad + 16, paddingBottom: botPad + 110 }}
         showsVerticalScrollIndicator={false}

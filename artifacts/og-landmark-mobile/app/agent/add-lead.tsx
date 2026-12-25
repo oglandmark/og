@@ -109,7 +109,7 @@ export default function AddLeadScreen() {
   };
 
   return (
-    <KeyboardAvoidingView style={[al.screen, { backgroundColor: colors.background }]}
+    <KeyboardAvoidingView style={[al.screen, { backgroundColor: colors.marketplaceCanvas }]}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: botPad + 100 }}

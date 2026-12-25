@@ -69,7 +69,7 @@ export default function NotificationPreferencesScreen() {
   };
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background }]}>
+    <View style={[styles.root, { backgroundColor: colors.marketplaceCanvas }]}>
       <View style={[styles.header, { paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 0) + 12 }]}>
         <Pressable onPress={() => router.back()} style={[styles.back, glassControlStyle(colors, 'secondary')]} accessibilityLabel="Back">
           <Feather name="arrow-left" size={20} color={colors.foreground} />

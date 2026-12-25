@@ -293,7 +293,7 @@ export default function AgentVisitsScreen() {
   };
 
   return (
-    <View style={[sc.screen, { backgroundColor: colors.background }]}>
+    <View style={[sc.screen, { backgroundColor: colors.marketplaceCanvas }]}>
       <ScrollView showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: botPad + 100 }}
         keyboardShouldPersistTaps="handled"

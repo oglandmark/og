@@ -129,7 +129,7 @@ export default function DocumentsScreen() {
     new Date(iso).toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' });
 
   return (
-    <View style={[dc.screen, { backgroundColor: colors.background }]}>
+    <View style={[dc.screen, { backgroundColor: colors.marketplaceCanvas }]}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: botPad + 100 }}

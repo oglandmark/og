@@ -229,7 +229,7 @@ export default function SiteVisitsScreen() {
   };
 
   return (
-    <View style={[sv.screen, { backgroundColor: colors.background }]}>
+    <View style={[sv.screen, { backgroundColor: colors.marketplaceCanvas }]}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingBottom: botPad + 100 }}

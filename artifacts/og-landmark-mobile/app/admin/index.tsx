@@ -122,7 +122,7 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <View style={[s.root, { backgroundColor: colors.background }]}>
+    <View style={[s.root, { backgroundColor: colors.marketplaceCanvas }]}>
       {/* Header */}
       <NavyGradientSurface style={[s.header, { backgroundColor: colors.actionDeep, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
         <View>

@@ -63,7 +63,7 @@ export function AgentAdminInbox({ admin = false }: { admin?: boolean }) {
   };
 
   return (
-    <KeyboardAvoidingView style={[s.root, { backgroundColor: colors.background }]} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+    <KeyboardAvoidingView style={[s.root, { backgroundColor: colors.marketplaceCanvas }]} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <NavyGradientSurface style={[s.header, { backgroundColor: colors.actionDeep, paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
         <View style={s.headerRow}>
           <NavyGradientPressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back" style={[s.backButton, glassControlStyle(colors, 'utility')]}><Feather name="arrow-left" size={19} color="#FFFDF7" /></NavyGradientPressable>

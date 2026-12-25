@@ -8,7 +8,7 @@ export default function DeveloperLayout() {
     <Stack
       screenOptions={{
         headerShown: false,
-        contentStyle: { backgroundColor: colors.background },
+        contentStyle: { backgroundColor: colors.marketplaceCanvas },
         animation: Platform.OS === 'ios' ? 'slide_from_right' : 'none',
       }}
     />

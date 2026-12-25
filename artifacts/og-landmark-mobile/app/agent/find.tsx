@@ -114,7 +114,7 @@ export default function FindAgentScreen() {
 
   return (
     <ScrollView
-      style={[st.screen, { backgroundColor: colors.background }]}
+      style={[st.screen, { backgroundColor: colors.marketplaceCanvas }]}
       contentContainerStyle={{ paddingTop: topInset + 16, paddingBottom: insets.bottom + 96, paddingHorizontal: 20 }}
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"

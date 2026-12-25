@@ -226,7 +226,7 @@ export default function AccountSettingsScreen() {
   return (
     <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <ScrollView
-        style={[styles.screen, { backgroundColor: colors.background }]}
+        style={[styles.screen, { backgroundColor: colors.marketplaceCanvas }]}
         contentContainerStyle={{ paddingTop: topPad + 12, paddingBottom: insets.bottom + 40, paddingHorizontal: 20 }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"

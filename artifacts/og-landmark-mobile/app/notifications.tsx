@@ -170,8 +170,8 @@ export default function NotificationsScreen() {
   };
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.background }]}>
-      <View style={[styles.header, { paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 0) + 12, backgroundColor: colors.background }]}>
+    <View style={[styles.root, { backgroundColor: colors.marketplaceCanvas }]}>
+      <View style={[styles.header, { paddingTop: insets.top + (Platform.OS === 'web' ? 67 : 0) + 12, backgroundColor: colors.marketplaceCanvas }]}>
         <Pressable accessibilityLabel="Back" onPress={() => router.back()} style={[styles.iconButton, glassControlStyle(colors, 'secondary')]}>
           <Feather name="arrow-left" size={20} color={colors.foreground} />
         </Pressable>

@@ -256,7 +256,7 @@ export default function AdminUsers() {
   };
 
   return (
-    <View style={[s.root, { backgroundColor: colors.background }]}>
+    <View style={[s.root, { backgroundColor: colors.marketplaceCanvas }]}>
       <View style={[s.header, { backgroundColor: NAVY, paddingTop: top + (Platform.OS === 'web' ? 67 : 0) + 14 }]}>
         <Pressable onPress={() => router.back()} hitSlop={8} style={[s.headerIcon, glassControlStyle(colors, 'secondary')]}>
           <Feather name="arrow-left" size={20} color="#FFFDF7" />

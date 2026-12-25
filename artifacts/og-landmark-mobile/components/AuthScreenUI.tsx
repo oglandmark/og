@@ -12,17 +12,24 @@ import { Feather, FontAwesome5 } from '@expo/vector-icons';
 import Svg, { Circle, Defs, Path, RadialGradient, Stop } from 'react-native-svg';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
+import * as AppleAuthentication from 'expo-apple-authentication';
+import * as Crypto from 'expo-crypto';
+import * as Google from 'expo-auth-session/providers/google';
+import * as WebBrowser from 'expo-web-browser';
 import { BrandMark } from '@/components/BrandMark';
-import { LocalizedText as Text } from '@/components/LocalizedText';
+import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
 import { KeyboardAwareScrollViewCompat } from '@/components/KeyboardAwareScrollViewCompat';
+import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useColors } from '@/hooks/useColors';
+import { startAppleOAuth, type SocialAuthPayload } from '@/lib/api';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { glassControlStyle, primaryCtaShadowStyle } from '@/components/glassControls';
 import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 const AUTH_SHEET_TOP = 264;
+WebBrowser.maybeCompleteAuthSession();
 
 export function AuthScreenFrame({
   children,
@@ -319,30 +326,203 @@ export function AuthPrimaryButton({
   );
 }
 
-type SocialProvider = 'Google' | 'Apple' | 'Facebook';
+type SocialProvider = 'Google' | 'Apple';
+const UNCONFIGURED_GOOGLE_CLIENT_ID = 'unconfigured';
 
 export function AuthSocialButtons({
   disabled,
-  providers = ['Google', 'Apple', 'Facebook'],
+  providers = ['Google', 'Apple'],
+  onAuthenticated,
 }: {
   disabled: boolean;
+  onAuthenticated: () => void;
   providers?: SocialProvider[];
 }) {
   const colors = useColors();
   const { tr } = useLanguage();
-  const [comingSoonProvider, setComingSoonProvider] = useState<SocialProvider | null>(null);
-  const closeComingSoon = () => setComingSoonProvider(null);
+  const { loginSocial } = useAuth();
+  const googleIosClientId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID?.trim() || undefined;
+  const googleAndroidClientId = process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID?.trim() || undefined;
+  const googleWebClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID?.trim() || undefined;
+  const [googleRequest, , promptGoogleAsync] = Google.useIdTokenAuthRequest(
+    {
+      // Keep an unconfigured preview renderable; the button handler still blocks
+      // sign-in until the real platform client ID is supplied.
+      iosClientId: googleIosClientId || UNCONFIGURED_GOOGLE_CLIENT_ID,
+      androidClientId: googleAndroidClientId || UNCONFIGURED_GOOGLE_CLIENT_ID,
+      webClientId: googleWebClientId || UNCONFIGURED_GOOGLE_CLIENT_ID,
+      scopes: ['openid', 'profile', 'email'],
+      selectAccount: true,
+    },
+    { scheme: 'og-land-mobile', path: 'oauthredirect' },
+  );
+  const [busyProvider, setBusyProvider] = useState<'google' | 'apple' | null>(null);
+  const [socialError, setSocialError] = useState('');
+  const [profileModalVisible, setProfileModalVisible] = useState(false);
+  const [pendingSocialPayload, setPendingSocialPayload] = useState<SocialAuthPayload | null>(null);
+  const [profileName, setProfileName] = useState('');
+  const [profilePhone, setProfilePhone] = useState('');
+  const [profileTermsAccepted, setProfileTermsAccepted] = useState(false);
+  const shownProviders = providers.filter((provider) => !(Platform.OS === 'web' && provider === 'Apple'));
+
+  const openTerms = () => router.push('/settings/legal?section=legal' as any);
+  const openPrivacy = () => router.push('/settings/privacy' as any);
+
+  async function submitSocialPayload(payload: SocialAuthPayload) {
+    const provider = payload.provider;
+    setBusyProvider(provider);
+    setSocialError('');
+    try {
+      const result = await loginSocial(payload);
+      if (result.success) {
+        setProfileModalVisible(false);
+        setPendingSocialPayload(null);
+        onAuthenticated();
+        return;
+      }
+      if (result.profileCompletionRequired) {
+        setPendingSocialPayload(payload);
+        setProfileName(result.identity?.name?.trim() || payload.displayName?.trim() || '');
+        setProfilePhone('');
+        setProfileTermsAccepted(false);
+        setProfileModalVisible(true);
+        return;
+      }
+      setSocialError(result.error || (provider === 'google'
+        ? tr('authSocialGoogleError')
+        : tr('authSocialAppleError')));
+    } catch (error) {
+      setSocialError(error instanceof Error ? error.message : tr('connectionError'));
+    } finally {
+      setBusyProvider(null);
+    }
+  }
+
+  async function handleGooglePress() {
+    const hasClientId = Platform.OS === 'ios'
+      ? Boolean(googleIosClientId || googleWebClientId)
+      : Platform.OS === 'android'
+        ? Boolean(googleAndroidClientId || googleWebClientId)
+        : Boolean(googleWebClientId);
+    if (!hasClientId || !googleRequest) {
+      setSocialError(tr('authSocialGoogleNotConfigured'));
+      return;
+    }
+
+    setBusyProvider('google');
+    setSocialError('');
+    try {
+      const result = await promptGoogleAsync();
+      if (result.type === 'cancel' || result.type === 'dismiss') return;
+      if (result.type !== 'success') throw new Error(tr('authSocialGoogleError'));
+      const idToken = result.authentication?.idToken || result.params?.id_token;
+      if (!idToken) throw new Error(tr('authSocialGoogleError'));
+      setBusyProvider(null);
+      await submitSocialPayload({ provider: 'google', idToken });
+    } catch (error) {
+      setSocialError(error instanceof Error ? error.message : tr('authSocialGoogleError'));
+    } finally {
+      setBusyProvider(null);
+    }
+  }
+
+  async function handleApplePress() {
+    setBusyProvider('apple');
+    setSocialError('');
+    try {
+      if (Platform.OS === 'ios') {
+        const available = await AppleAuthentication.isAvailableAsync();
+        if (!available) {
+          throw new Error(tr('authSocialAppleNotConfigured'));
+        }
+        const nonce = Crypto.randomUUID().replace(/-/g, '');
+        const credential = await AppleAuthentication.signInAsync({
+          nonce,
+          requestedScopes: [
+            AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+            AppleAuthentication.AppleAuthenticationScope.EMAIL,
+          ],
+        });
+        if (!credential.identityToken) throw new Error(tr('authSocialAppleError'));
+        const displayName = credential.fullName
+          ? AppleAuthentication.formatFullName(credential.fullName).trim()
+          : '';
+        setBusyProvider(null);
+        await submitSocialPayload({
+          provider: 'apple',
+          idToken: credential.identityToken,
+          nonce,
+          ...(displayName ? { displayName } : {}),
+        });
+        return;
+      }
+
+      if (Platform.OS !== 'android') {
+        throw new Error(tr('authSocialAppleNotConfigured'));
+      }
+      const oauth = await startAppleOAuth();
+      const browserResult = await WebBrowser.openAuthSessionAsync(oauth.authorizationUrl, oauth.redirectUri);
+      if (browserResult.type === 'cancel' || browserResult.type === 'dismiss') return;
+      if (browserResult.type !== 'success') throw new Error(tr('authSocialAppleError'));
+      const callbackParams = new URL(browserResult.url).searchParams;
+      if (callbackParams.get('error') === 'cancelled') return;
+      if (callbackParams.has('error')) throw new Error(tr('authSocialAppleError'));
+      const ticket = callbackParams.get('ticket');
+      if (!ticket) throw new Error(tr('authSocialAppleError'));
+      setBusyProvider(null);
+      await submitSocialPayload({ provider: 'apple', ticket });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : tr('authSocialAppleError');
+      setSocialError(message);
+    } finally {
+      setBusyProvider(null);
+    }
+  }
+
+  async function completeSocialProfile() {
+    if (!pendingSocialPayload) return;
+    if (!profileName.trim()) {
+      setSocialError(tr('authFullNamePlaceholder'));
+      return;
+    }
+    if (profilePhone.replace(/\D/g, '').length < 10 || profilePhone.replace(/\D/g, '').length > 15) {
+      setSocialError(tr('signupMobileError'));
+      return;
+    }
+    if (!profileTermsAccepted) {
+      setSocialError(tr('authAcceptTermsError'));
+      return;
+    }
+    await submitSocialPayload({
+      ...pendingSocialPayload,
+      displayName: profileName.trim(),
+      phone: profilePhone.trim(),
+      termsAccepted: true,
+    });
+  }
+
+  const closeProfileModal = () => {
+    setProfileModalVisible(false);
+    setPendingSocialPayload(null);
+    setSocialError('');
+  };
 
   return (
-    <>
+    <View>
       <View style={styles.socialRow}>
-        {providers.map((provider) => (
+        {shownProviders.map((provider) => {
+          const providerKey = provider.toLowerCase() as 'google' | 'apple';
+          const isBusy = busyProvider === providerKey;
+          const isDisabled = disabled || busyProvider !== null;
+          const onPress = providerKey === 'google' ? handleGooglePress : handleApplePress;
+          return (
           <Pressable
             key={provider}
-            onPress={() => setComingSoonProvider(provider)}
-            disabled={disabled}
+            onPress={() => { void onPress(); }}
+            disabled={isDisabled}
             accessibilityRole="button"
             accessibilityLabel={`Continue with ${provider}`}
+            testID={`auth-social-${providerKey}`}
             style={[
               styles.socialButton,
               glassControlStyle(colors, 'secondary'),
@@ -353,61 +533,140 @@ export function AuthSocialButtons({
               },
             ]}
           >
-            <View
-              style={[
-                styles.socialIconCircle,
-                { backgroundColor: provider === 'Google' ? colors.authGoogleBrand : colors.marketplaceNavy },
-              ]}
-            >
-              {provider === 'Apple' ? (
-                <FontAwesome5 name="apple" brand size={17} color={colors.marketplaceSurface} />
-              ) : (
-                <FontAwesome5 name="google" brand size={15} color={colors.marketplaceSurface} />
-              )}
-            </View>
-            <Text style={[styles.socialLabel, { color: colors.marketplaceNavy }]}>{provider}</Text>
+            {isBusy ? (
+              <ActivityIndicator color={colors.marketplaceNavy} />
+            ) : (
+              <>
+                <View
+                  style={[
+                    styles.socialIconCircle,
+                    { backgroundColor: provider === 'Google' ? colors.authGoogleBrand : colors.marketplaceNavy },
+                  ]}
+                >
+                  {provider === 'Apple' ? (
+                    <FontAwesome5 name="apple" brand size={17} color={colors.marketplaceSurface} />
+                  ) : (
+                    <FontAwesome5 name="google" brand size={15} color={colors.marketplaceSurface} />
+                  )}
+                </View>
+                <Text style={[styles.socialLabel, { color: colors.marketplaceNavy }]}>{provider}</Text>
+              </>
+            )}
           </Pressable>
-        ))}
+          );
+        })}
       </View>
+      {!!socialError && (
+        <Text testID="auth-social-error" accessibilityRole="alert" style={[styles.socialError, { color: colors.destructive }]}>
+          {socialError}
+        </Text>
+      )}
 
       <Modal
-        visible={comingSoonProvider !== null}
+        visible={profileModalVisible}
         transparent
         animationType="fade"
         statusBarTranslucent
-        onRequestClose={closeComingSoon}
+        onRequestClose={closeProfileModal}
       >
         <View style={[styles.socialModalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
           <Pressable
             style={StyleSheet.absoluteFill}
-            onPress={closeComingSoon}
+            onPress={closeProfileModal}
             accessibilityRole="button"
             accessibilityLabel={tr('continueBtn')}
           />
-          <PopupGlassSurface
-            accessibilityViewIsModal
-            colors={colors}
-            style={styles.socialModalCard}
-            radius={24}
+          <KeyboardAwareScrollViewCompat
+            style={styles.socialModalScroll}
+            contentContainerStyle={styles.socialModalScrollContent}
+            keyboardShouldPersistTaps="handled"
+            bottomOffset={28}
           >
-            <View style={[styles.socialModalIcon, { backgroundColor: `${colors.splashGold}1A`, borderColor: `${colors.splashGold}55` }]}>
-              <Feather name="clock" size={23} color={colors.splashGold} />
-            </View>
-            <Text style={[styles.socialModalTitle, { color: colors.foreground }]}>{tr('statusComingSoon')}</Text>
-            <Text style={[styles.socialModalMessage, { color: colors.authMuted }]}>
-              {tr('authSocialComingSoon').replace('{provider}', comingSoonProvider ?? '')}
-            </Text>
-            <NavyGradientPressable
-              onPress={closeComingSoon}
-              accessibilityRole="button"
-              style={[styles.socialModalClose, glassControlStyle(colors, 'utility')]}
+            <PopupGlassSurface
+              accessibilityViewIsModal
+              colors={colors}
+              style={styles.socialModalCard}
+              radius={24}
             >
-              <Text style={[styles.socialModalCloseText, { color: colors.actionForeground }]}>{tr('continueBtn')}</Text>
-            </NavyGradientPressable>
-          </PopupGlassSurface>
+              <View style={[styles.socialModalIcon, { backgroundColor: `${colors.splashGold}1A`, borderColor: `${colors.splashGold}55` }]}>
+                <Feather name="user-check" size={22} color={colors.splashGold} />
+              </View>
+              <Text style={[styles.socialModalTitle, { color: colors.foreground }]}>{tr('authSocialProfileTitle')}</Text>
+              <Text style={[styles.socialModalMessage, { color: colors.authMuted }]}>{tr('authSocialProfileMessage')}</Text>
+              <View style={styles.socialProfileField}>
+                <Text style={[styles.socialProfileLabel, { color: colors.marketplaceNavy }]}>{tr('authFullNamePlaceholder')}</Text>
+                <View style={[styles.socialProfileInput, { borderColor: colors.marketplaceBorder, backgroundColor: colors.marketplaceSurface }]}>
+                  <Feather name="user" size={16} color={colors.marketplaceMuted} />
+                  <TextInput
+                    testID="auth-social-name"
+                    value={profileName}
+                    onChangeText={(value) => { setProfileName(value); setSocialError(''); }}
+                    autoCapitalize="words"
+                    autoComplete="name"
+                    placeholder={tr('authFullNamePlaceholder')}
+                    placeholderTextColor={colors.marketplaceMuted}
+                    style={[styles.socialProfileInputText, { color: colors.foreground }]}
+                  />
+                </View>
+              </View>
+              <View style={styles.socialProfileField}>
+                <Text style={[styles.socialProfileLabel, { color: colors.marketplaceNavy }]}>{tr('authPhonePlaceholder')}</Text>
+                <View style={[styles.socialProfileInput, { borderColor: colors.marketplaceBorder, backgroundColor: colors.marketplaceSurface }]}>
+                  <Feather name="phone" size={16} color={colors.marketplaceMuted} />
+                  <TextInput
+                    testID="auth-social-phone"
+                    value={profilePhone}
+                    onChangeText={(value) => { setProfilePhone(value); setSocialError(''); }}
+                    keyboardType="phone-pad"
+                    autoComplete="tel"
+                    placeholder={tr('authPhonePlaceholder')}
+                    placeholderTextColor={colors.marketplaceMuted}
+                    style={[styles.socialProfileInputText, { color: colors.foreground }]}
+                  />
+                </View>
+              </View>
+              <View style={styles.socialTermsRow}>
+                <NavyGradientPressable
+                  onPress={() => { setProfileTermsAccepted((value) => !value); setSocialError(''); }}
+                  accessibilityRole="checkbox"
+                  accessibilityState={{ checked: profileTermsAccepted }}
+                  accessibilityLabel="Agree to the Terms and Privacy Policy"
+                  testID="auth-social-terms"
+                  style={[styles.socialTermsCheckbox, glassControlStyle(colors, profileTermsAccepted ? 'gold' : 'secondary')]}
+                >
+                  {profileTermsAccepted && <Feather name="check" size={13} color={colors.action} />}
+                </NavyGradientPressable>
+                <Text style={[styles.socialTermsText, { color: colors.authMuted }]}>
+                  {tr('authTermsPrefix')}{' '}
+                  <Text onPress={openTerms} style={{ color: colors.marketplaceBlue }}>{tr('authTermsLink')}</Text>
+                  {' & '}
+                  <Text onPress={openPrivacy} style={{ color: colors.marketplaceBlue }}>{tr('authPrivacyLink')}</Text>
+                </Text>
+              </View>
+              {!!socialError && (
+                <Text accessibilityRole="alert" style={[styles.socialError, { color: colors.destructive }]}>
+                  {socialError}
+                </Text>
+              )}
+              <NavyGradientPressable
+                onPress={() => { void completeSocialProfile(); }}
+                disabled={busyProvider !== null}
+                accessibilityRole="button"
+                accessibilityLabel={tr('continueBtn')}
+                testID="auth-social-complete"
+                style={[styles.socialModalClose, glassControlStyle(colors, 'utility')]}
+              >
+                {busyProvider ? (
+                  <ActivityIndicator color={colors.actionForeground} />
+                ) : (
+                  <Text style={[styles.socialModalCloseText, { color: colors.actionForeground }]}>{tr('continueBtn')}</Text>
+                )}
+              </NavyGradientPressable>
+            </PopupGlassSurface>
+          </KeyboardAwareScrollViewCompat>
         </View>
       </Modal>
-    </>
+    </View>
   );
 }
 
@@ -509,11 +768,21 @@ const styles = StyleSheet.create({
   socialIconCircle: { flexShrink: 0, width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   socialProviderLetter: { fontFamily: 'Inter_700Bold', fontSize: 14, lineHeight: 17 },
   socialLabel: { minWidth: 0, flexShrink: 1, textAlign: 'center', fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
+  socialError: { fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 17, marginTop: 6, textAlign: 'center' },
   socialModalBackdrop: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  socialModalCard: { width: '100%', maxWidth: 360, alignItems: 'center', borderRadius: 24, padding: 24, gap: 12, elevation: 8 },
-  socialModalIcon: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 18 },
+  socialModalScroll: { flex: 1, width: '100%' },
+  socialModalScrollContent: { flexGrow: 1, justifyContent: 'center', paddingVertical: 18 },
+  socialModalCard: { width: '100%', maxWidth: 380, alignSelf: 'center', alignItems: 'stretch', borderRadius: 24, padding: 22, gap: 12, elevation: 8 },
+  socialModalIcon: { width: 56, height: 56, alignSelf: 'center', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 18 },
   socialModalTitle: { fontFamily: 'Inter_700Bold', fontSize: 19, textAlign: 'center' },
   socialModalMessage: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 21, textAlign: 'center' },
   socialModalClose: { width: '100%', minHeight: 46, alignItems: 'center', justifyContent: 'center', borderRadius: 14, marginTop: 4 },
   socialModalCloseText: { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
+  socialProfileField: { gap: 6 },
+  socialProfileLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginLeft: 4 },
+  socialProfileInput: { height: 52, borderWidth: 1, borderRadius: 15, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14 },
+  socialProfileInputText: { flex: 1, minWidth: 0, fontFamily: 'Inter_400Regular', fontSize: 14, paddingVertical: 0, outlineWidth: 0, backgroundColor: 'transparent' },
+  socialTermsRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  socialTermsCheckbox: { width: 22, height: 22, flexShrink: 0, borderWidth: 1, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
+  socialTermsText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18 },
 });

@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const read = (filePath: string) =>
+  fs.readFileSync(path.join(process.cwd(), filePath), 'utf8');
+
+test('Google and Apple social login collect verified identity and complete required profile data', () => {
+  const authUI = read('components/AuthScreenUI.tsx');
+  const api = read('lib/api.ts');
+  const authContext = read('context/AuthContext.tsx');
+  const login = read('app/(auth)/login.tsx');
+  const signup = read('app/(auth)/signup.tsx');
+
+  assert.match(authUI, /Google\.useIdTokenAuthRequest/);
+  assert.match(authUI, /UNCONFIGURED_GOOGLE_CLIENT_ID/);
+  assert.match(authUI, /AppleAuthentication\.signInAsync/);
+  assert.match(authUI, /Platform\.OS !== 'android'/);
+  assert.match(authUI, /startAppleOAuth\(\)/);
+  assert.match(authUI, /callbackParams\.get\('error'\) === 'cancelled'/);
+  assert.match(authUI, /profileCompletionRequired/);
+  assert.match(authUI, /termsAccepted: true/);
+  assert.match(authUI, /accessibilityRole="alert"/);
+  assert.match(authContext, /loginWithSocial\(payload\)/);
+  assert.match(api, /provider: 'google' \| 'apple'/);
+  assert.match(api, /\/api\/auth\/social/);
+  assert.match(login, /providers=\{\['Google', 'Apple'\]\}/);
+  assert.match(signup, /providers=\{\['Google', 'Apple'\]\}/);
+  assert.doesNotMatch(authUI, /Coming Soon|authSocialComingSoon/);
+});

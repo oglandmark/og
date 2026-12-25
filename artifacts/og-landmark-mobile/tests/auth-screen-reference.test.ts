@@ -69,7 +69,7 @@ test('signup follows the reference field order and keeps the single public User 
   assert.match(signup, /role: 'user'/);
   assert.doesNotMatch(signup, /\bBuyer\b|\bOwner\b|\bAgent\b/);
   assert.match(signup, /strengthBars/);
-  assert.doesNotMatch(signup, /AuthSocialButtons/);
+  assert.match(signup, /AuthSocialButtons/);
 });
 
 test('forgot password stays email-only and preserves API-backed reset actions', () => {

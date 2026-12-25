@@ -12,7 +12,7 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import * as Haptics from 'expo-haptics';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
-import { AuthPrimaryButton, AuthScreenFrame } from '@/components/AuthScreenUI';
+import { AuthDivider, AuthPrimaryButton, AuthScreenFrame, AuthSocialButtons } from '@/components/AuthScreenUI';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useColors } from '@/hooks/useColors';
@@ -320,6 +320,12 @@ export default function SignUpScreen() {
           </View>
 
           <AuthPrimaryButton label={tr('createAccountBtn')} accessibilityLabel={tr('createAccountBtn')} loading={loading} onPress={() => { void handleRegister(); }} variant="navy" />
+          <AuthDivider label={tr('authSignupDivider')} />
+          <AuthSocialButtons
+            disabled={loading}
+            providers={['Google', 'Apple']}
+            onAuthenticated={() => router.replace('/(tabs)')}
+          />
           <View style={styles.footerRow}>
             <Text style={[styles.footerText, { color: colors.authMuted }]}>{tr('authAlreadyHaveAccount')}</Text>
         <Pressable onPress={() => router.push('/(auth)/login')} accessibilityRole="button">

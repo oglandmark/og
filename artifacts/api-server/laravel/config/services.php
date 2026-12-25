@@ -6,6 +6,30 @@ return [
         'website_auth_url' => env('OG_WEBSITE_AUTH_URL', 'http://127.0.0.1:25189/api/auth/me'),
     ],
 
+    'google' => [
+        'jwks_url' => 'https://www.googleapis.com/oauth2/v3/certs',
+        'issuers' => ['https://accounts.google.com', 'accounts.google.com'],
+        'client_ids' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('GOOGLE_OAUTH_CLIENT_IDS', '')),
+        ))),
+    ],
+
+    'apple' => [
+        'jwks_url' => 'https://appleid.apple.com/auth/keys',
+        'issuers' => ['https://appleid.apple.com'],
+        'client_ids' => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env('APPLE_OAUTH_CLIENT_IDS', 'com.oglandmark.app')),
+        ))),
+        'team_id' => env('APPLE_TEAM_ID', ''),
+        'key_id' => env('APPLE_KEY_ID', ''),
+        'service_id' => env('APPLE_SERVICE_ID', ''),
+        'private_key' => env('APPLE_PRIVATE_KEY_P8', ''),
+        'redirect_uri' => env('APPLE_REDIRECT_URI', ''),
+        'mobile_redirect_uri' => env('APPLE_MOBILE_REDIRECT_URI', 'og-land-mobile://auth/apple'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

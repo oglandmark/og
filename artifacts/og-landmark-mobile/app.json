@@ -10,6 +10,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.oglandmark.app",
+      "usesAppleSignIn": true,
       "buildNumber": "73",
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "OG Landmark accesses photos you select to create listings, update your profile, and share project media.",

@@ -338,6 +338,7 @@ export type ApiUser = {
   authProvider?: string;
   facebookId?: string;
   googleId?: string;
+  appleId?: string;
   avatarUrl?: string;
   profilePhoto?: string | null;
   coverPhoto?: string | null;
@@ -351,6 +352,29 @@ export type LoginResponse = {
   // Agent-pending path returns { pending: true, message } instead
   pending?: boolean;
   message?: string;
+};
+
+export type SocialAuthPayload = {
+  provider: 'google' | 'apple';
+  idToken?: string;
+  ticket?: string;
+  nonce?: string;
+  displayName?: string;
+  phone?: string;
+  termsAccepted?: boolean;
+};
+
+export type SocialAuthResponse = {
+  user?: ApiUser;
+  token?: string;
+  profileCompletionRequired?: boolean;
+  identity?: { name?: string | null; email?: string | null };
+  error?: string;
+};
+
+export type AppleOAuthStartResponse = {
+  authorizationUrl: string;
+  redirectUri: string;
 };
 
 export type RegistrationResponse = LoginResponse | {
@@ -396,16 +420,18 @@ export async function logoutAPI(): Promise<void> {
 }
 
 export async function loginWithSocial(
-  provider: 'facebook',
-  accessToken: string,
-  phone?: string,
-): Promise<LoginResponse> {
-  const res = await apiFetch<LoginResponse>('/api/auth/social', {
+  payload: SocialAuthPayload,
+): Promise<SocialAuthResponse> {
+  return apiFetch<SocialAuthResponse>('/api/auth/social', {
     method: 'POST',
-    body: JSON.stringify({ provider, accessToken, phone }),
+    body: JSON.stringify(payload),
   }, false, AUTH_FETCH_TIMEOUT_MS);
-  if (res.token) await setToken(res.token);
-  return res;
+}
+
+export async function startAppleOAuth(): Promise<AppleOAuthStartResponse> {
+  return apiFetch<AppleOAuthStartResponse>('/api/auth/apple/start', {
+    method: 'POST',
+  }, false, AUTH_FETCH_TIMEOUT_MS);
 }
 
 export async function registerWithAPI(payload: {

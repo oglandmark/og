@@ -180,7 +180,11 @@ export default function LoginScreen() {
       </View>
       <AuthDivider label={tr('authLoginDivider')} />
       <View style={[styles.socialSpacing, compactLogin && styles.compactSocialSpacing]}>
-        <AuthSocialButtons disabled={loading} providers={['Google', 'Apple']} />
+        <AuthSocialButtons
+          disabled={loading}
+          providers={['Google', 'Apple']}
+          onAuthenticated={() => router.replace('/(tabs)')}
+        />
       </View>
       <View style={[styles.footerRow, compactLogin && styles.compactFooterRow]}>
         <Text style={[styles.footerText, { color: colors.marketplaceMuted }]}>{tr('noAccount')}</Text>

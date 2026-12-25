@@ -90,21 +90,23 @@ test('successful login opens Profile while the guest escape remains on Home', ()
   );
 });
 
-test('login shows Google and Apple while social auth remains clearly unavailable', () => {
+test('Google and Apple sign-in are wired on Login and Sign Up', () => {
   const authUI = read('components/AuthScreenUI.tsx');
   const login = read('app/(auth)/login.tsx');
   const signup = read('app/(auth)/signup.tsx');
-  const translations = read('lib/i18n.ts');
-  assert.match(authUI, /onPress=\{\(\) => setComingSoonProvider\(provider\)\}/);
-  assert.match(authUI, /providers = \['Google', 'Apple', 'Facebook'\]/);
-  assert.match(authUI, /visible=\{comingSoonProvider !== null\}/);
-  assert.match(authUI, /tr\('statusComingSoon'\)/);
-  assert.match(authUI, /tr\('authSocialComingSoon'\)\.replace\('\{provider\}'/);
-  assert.match(login, /<AuthSocialButtons disabled=\{loading\} providers=\{\['Google', 'Apple'\]\} \/>/);
-  assert.doesNotMatch(signup, /AuthSocialButtons/);
-  assert.doesNotMatch(`${login}\n${signup}`, /useFacebookAuth|facebook\.signIn|loginSocial/);
-  assert.match(translations, /authSocialComingSoon: '\{provider\} sign-in and sign-up will be available soon/);
-  assert.match(translations, /authSocialComingSoon: '‏\{provider\} کے ذریعے سائن اِن اور سائن اپ جلد دستیاب ہوں گے/);
+  const api = read('lib/api.ts');
+  assert.match(authUI, /Google\.useIdTokenAuthRequest/);
+  assert.match(authUI, /AppleAuthentication\.signInAsync/);
+  assert.match(authUI, /startAppleOAuth\(\)/);
+  assert.match(authUI, /loginSocial\(payload\)/);
+  assert.match(authUI, /profileCompletionRequired/);
+  assert.match(login, /providers=\{\['Google', 'Apple'\]\}/);
+  assert.match(login, /onAuthenticated=\{\(\) => router\.replace\('\/\(tabs\)'\)\}/);
+  assert.match(signup, /providers=\{\['Google', 'Apple'\]\}/);
+  assert.match(signup, /onAuthenticated=\{\(\) => router\.replace\('\/\(tabs\)'\)\}/);
+  assert.match(api, /provider: 'google' \| 'apple'/);
+  assert.match(api, /\/api\/auth\/social/);
+  assert.doesNotMatch(authUI, /comingSoonProvider|authSocialComingSoon/);
 });
 
 test('dedicated mobile actions use reference-sized heights without shrinking fields or rows', () => {

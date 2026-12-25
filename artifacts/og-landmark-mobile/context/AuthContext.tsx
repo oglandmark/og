@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import {
   ApiRequestError,
+  type SocialAuthPayload,
   adminOtpLogin,
   adminVerify,
   clearToken,
@@ -52,6 +53,8 @@ export type User = {
   verificationStatus: 'pending' | 'verified' | 'rejected';
   joinedAt: string;
   authProvider?: string;
+  googleId?: string;
+  appleId?: string;
   avatarUrl?: string;
   profilePhoto?: string | null;
   coverPhoto?: string | null;
@@ -66,7 +69,12 @@ type AuthContextValue = {
   isAdmin: boolean;
   login: (user: User) => Promise<void>;
   loginAPI: (identifier: string, password: string) => Promise<{ success: boolean; error?: string }>;
-  loginSocial: (provider: 'facebook', accessToken: string, phone?: string) => Promise<{ success: boolean; error?: string }>;
+  loginSocial: (payload: SocialAuthPayload) => Promise<{
+    success: boolean;
+    error?: string;
+    profileCompletionRequired?: boolean;
+    identity?: { name?: string | null; email?: string | null };
+  }>;
   loginAdmin: (email: string, password: string) => Promise<{ success: boolean; error?: string; otpRequired?: boolean }>;
   verifyAdminOtp: (email: string, otp: string) => Promise<{ success: boolean; error?: string }>;
   registerAPI: (payload: {
@@ -104,6 +112,8 @@ function mapApiUser(apiU: {
   approvalStatus?: string;
   joinedDate?: string;
   authProvider?: string;
+  googleId?: string;
+  appleId?: string;
   avatarUrl?: string;
   profilePhoto?: string | null;
   coverPhoto?: string | null;
@@ -133,6 +143,8 @@ function mapApiUser(apiU: {
     verificationStatus,
     joinedAt: apiU.joinedDate || new Date().toISOString(),
     authProvider: apiU.authProvider,
+    googleId: apiU.googleId,
+    appleId: apiU.appleId,
     avatarUrl: apiU.avatarUrl,
     profilePhoto: resolveMediaUrl(apiU.profilePhoto) ?? null,
     coverPhoto: apiU.coverPhoto,
@@ -268,16 +280,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [login]);
 
   const loginSocial = useCallback(async (
-    provider: 'facebook',
-    accessToken: string,
-    phone?: string,
-  ): Promise<{ success: boolean; error?: string }> => {
+    payload: SocialAuthPayload,
+  ): Promise<{
+    success: boolean;
+    error?: string;
+    profileCompletionRequired?: boolean;
+    identity?: { name?: string | null; email?: string | null };
+  }> => {
     try {
-      const res = await loginWithSocial(provider, accessToken, phone);
-      if (!res.user) return { success: false, error: 'Social login failed' };
+      const res = await loginWithSocial(payload);
+      if (res.profileCompletionRequired) {
+        return {
+          success: false,
+          profileCompletionRequired: true,
+          identity: res.identity,
+        };
+      }
+      if (!res.user || !res.token) return { success: false, error: res.error ?? 'Social login failed' };
       const mapped = { ...mapApiUser(res.user), verificationStatus: 'verified' as const };
       await login(mapped);
-      if (res.token) await setToken(res.token);
+      await setToken(res.token);
       return { success: true };
     } catch (err: unknown) {
       return { success: false, error: err instanceof Error ? err.message : 'Social login failed' };

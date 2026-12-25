@@ -123,7 +123,7 @@ export default function OnboardingScreen() {
   const skipLabel = isUrdu ? 'چھوڑیں' : 'Skip';
 
   return (
-    <View style={[styles.root, { backgroundColor: colors.marketplaceCanvas, paddingTop: topInset }]}>
+    <View style={[styles.root, { backgroundColor: colors.marketplaceLightBlue, paddingTop: topInset }]}>
       <ScrollView
         ref={scrollRef}
         {...(Platform.OS === 'web' ? ({ dir: 'ltr' } as any) : {})}

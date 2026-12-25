@@ -54,6 +54,7 @@ test('onboarding uses the current navy and gold brand tokens', () => {
   assert.match(onboarding, /BrandMark compact/);
   assert.match(onboarding, /colors\.marketplaceNavy/);
   assert.match(onboarding, /colors\.marketplaceLightBlue/);
+  assert.match(onboarding, /styles\.root, \{ backgroundColor: colors\.marketplaceLightBlue, paddingTop: topInset \}/);
   assert.match(onboarding, /colors\.marketplaceSurface/);
   assert.match(onboarding, /colors\.authHeroTop/);
   assert.match(onboarding, /colors\.authHeroLower/);

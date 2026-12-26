@@ -9,7 +9,7 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
-import { KeyboardStickyView } from 'react-native-keyboard-controller';
+import { KeyboardStickyView, useKeyboardState } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather, FontAwesome5 } from '@expo/vector-icons';
 import Svg, { Circle, Defs, Path, RadialGradient, Stop } from 'react-native-svg';
@@ -352,6 +352,7 @@ export function AuthSocialButtons({
   const { loginSocial } = useAuth();
   const insets = useSafeAreaInsets();
   const { height: screenHeight } = useWindowDimensions();
+  const keyboardVisible = useKeyboardState((state) => state.isVisible);
   const phoneInputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   const isExpoGoPreview = Constants.executionEnvironment === ExecutionEnvironment.StoreClient
     && Constants.appOwnership === 'expo';
@@ -756,13 +757,13 @@ export function AuthSocialButtons({
             </KeyboardAwareScrollViewCompat>
             <KeyboardStickyView
               enabled={Platform.OS !== 'web'}
-              offset={{ closed: 0, opened: 8 }}
+              offset={{ closed: 0, opened: 2 }}
               style={[
                 styles.socialModalFooter,
                 {
                   borderColor: colors.marketplaceBorder,
                   backgroundColor: colors.marketplaceSurface,
-                  paddingBottom: Math.max(insets.bottom, 14),
+                  paddingBottom: keyboardVisible ? 8 : Math.max(insets.bottom, 14),
                 },
               ]}
             >

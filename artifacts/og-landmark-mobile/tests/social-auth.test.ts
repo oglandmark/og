@@ -26,6 +26,7 @@ test('Google and Apple social login collect verified identity and complete requi
   assert.match(authUI, /profileCompletionRequired/);
   assert.match(authUI, /animationType="slide"/);
   assert.match(authUI, /KeyboardStickyView/);
+  assert.match(authUI, /keyboardVisible \? 8 : Math\.max\(insets\.bottom, 14\)/);
   assert.match(authUI, /<AuthPrimaryButton[\s\S]*?testID="auth-social-complete"/);
   assert.match(authUI, /ascii-capable-number-pad/);
   assert.match(authUI, /normalizePhoneInput\(value\)/);

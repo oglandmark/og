@@ -5,7 +5,10 @@
     "version": "7.2.5",
     "orientation": "portrait",
     "icon": "./assets/images/og-landmark-launcher-icon.png",
-    "scheme": "og-land-mobile",
+    "scheme": [
+      "og-land-mobile",
+      "com.oglandmark.app"
+    ],
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
@@ -18,8 +21,8 @@
       }
     },
     "android": {
-      "package": "com.oglandmark.realestate",
-      "versionCode": 2,
+      "package": "com.oglandmark.app",
+      "versionCode": 69,
       "softwareKeyboardLayoutMode": "resize",
       "icon": "./assets/images/og-landmark-launcher-icon.png",
       "adaptiveIcon": {

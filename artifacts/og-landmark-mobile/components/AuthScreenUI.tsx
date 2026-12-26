@@ -342,7 +342,10 @@ export function AuthSocialButtons({
   const { tr } = useLanguage();
   const { loginSocial } = useAuth();
   const googleIosClientId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID?.trim() || undefined;
-  const googleAndroidClientId = process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID?.trim() || undefined;
+  const googleAndroidClientId =
+    process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID_app?.trim()
+    || process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID?.trim()
+    || undefined;
   const googleWebClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID?.trim() || undefined;
   const [googleRequest, , promptGoogleAsync] = Google.useIdTokenAuthRequest(
     {

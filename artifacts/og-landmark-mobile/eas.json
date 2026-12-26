@@ -7,6 +7,9 @@
       "node": "22.13.0",
       "pnpm": "10.26.1",
       "environment": "production",
+      "env": {
+        "EXPO_PUBLIC_LOCAL_AUTH_API_BASE": "https://b06dc013-0a56-4afb-bcd9-07962d56413a-00-qcwdh9z9unxe.expo.pike.replit.dev/api-legacy"
+      },
       "distribution": "internal",
       "ios": {
         "image": "macos-tahoe-26.6-xcode-27.1"

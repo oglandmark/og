@@ -14,11 +14,14 @@ test('Google and Apple social login collect verified identity and complete requi
   const signup = read('app/(auth)/signup.tsx');
 
   assert.match(authUI, /Google\.useIdTokenAuthRequest/);
+  assert.match(authUI, /Constants\.appOwnership === 'expo'/);
+  assert.match(authUI, /AuthSession\.makeRedirectUri/);
+  assert.match(authUI, /startGoogleOAuth\(googleWebClientId!, returnUri\)/);
   assert.match(authUI, /UNCONFIGURED_GOOGLE_CLIENT_ID/);
   assert.match(authUI, /EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID_app/);
   assert.match(authUI, /AppleAuthentication\.signInAsync/);
-  assert.match(authUI, /Platform\.OS !== 'android'/);
-  assert.match(authUI, /startAppleOAuth\(\)/);
+  assert.match(authUI, /Platform\.OS !== 'android' && !isExpoGoPreview/);
+  assert.match(authUI, /startAppleOAuth\(returnUri\)/);
   assert.match(authUI, /callbackParams\.get\('error'\) === 'cancelled'/);
   assert.match(authUI, /profileCompletionRequired/);
   assert.match(authUI, /termsAccepted: true/);
@@ -26,6 +29,7 @@ test('Google and Apple social login collect verified identity and complete requi
   assert.match(authContext, /loginWithSocial\(payload\)/);
   assert.match(api, /provider: 'google' \| 'apple'/);
   assert.match(api, /\/api\/auth\/social/);
+  assert.match(api, /\/api\/auth\/google\/start/);
   assert.match(login, /providers=\{\['Google', 'Apple'\]\}/);
   assert.match(signup, /providers=\{\['Google', 'Apple'\]\}/);
   assert.doesNotMatch(authUI, /Coming Soon|authSocialComingSoon/);

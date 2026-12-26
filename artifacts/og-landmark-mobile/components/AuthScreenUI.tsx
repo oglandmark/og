@@ -13,7 +13,9 @@ import Svg, { Circle, Defs, Path, RadialGradient, Stop } from 'react-native-svg'
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import * as AppleAuthentication from 'expo-apple-authentication';
+import Constants, { ExecutionEnvironment } from 'expo-constants';
 import * as Crypto from 'expo-crypto';
+import * as AuthSession from 'expo-auth-session';
 import * as Google from 'expo-auth-session/providers/google';
 import * as WebBrowser from 'expo-web-browser';
 import { BrandMark } from '@/components/BrandMark';
@@ -22,7 +24,7 @@ import { KeyboardAwareScrollViewCompat } from '@/components/KeyboardAwareScrollV
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useColors } from '@/hooks/useColors';
-import { startAppleOAuth, type SocialAuthPayload } from '@/lib/api';
+import { startAppleOAuth, startGoogleOAuth, type SocialAuthPayload } from '@/lib/api';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { glassControlStyle, primaryCtaShadowStyle } from '@/components/glassControls';
 import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
@@ -341,6 +343,8 @@ export function AuthSocialButtons({
   const colors = useColors();
   const { tr } = useLanguage();
   const { loginSocial } = useAuth();
+  const isExpoGoPreview = Constants.executionEnvironment === ExecutionEnvironment.StoreClient
+    && Constants.appOwnership === 'expo';
   const googleIosClientId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID?.trim() || undefined;
   const googleAndroidClientId =
     process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID_app?.trim()
@@ -402,12 +406,14 @@ export function AuthSocialButtons({
   }
 
   async function handleGooglePress() {
-    const hasClientId = Platform.OS === 'ios'
+    const hasClientId = isExpoGoPreview
+      ? Boolean(googleWebClientId)
+      : Platform.OS === 'ios'
       ? Boolean(googleIosClientId || googleWebClientId)
       : Platform.OS === 'android'
         ? Boolean(googleAndroidClientId || googleWebClientId)
         : Boolean(googleWebClientId);
-    if (!hasClientId || !googleRequest) {
+    if (!hasClientId || (!isExpoGoPreview && !googleRequest)) {
       setSocialError(tr('authSocialGoogleNotConfigured'));
       return;
     }
@@ -415,6 +421,28 @@ export function AuthSocialButtons({
     setBusyProvider('google');
     setSocialError('');
     try {
+      if (isExpoGoPreview) {
+        const returnUri = AuthSession.makeRedirectUri({
+          scheme: 'og-land-mobile',
+          path: 'oauthredirect',
+        });
+        const oauth = await startGoogleOAuth(googleWebClientId!, returnUri);
+        const browserResult = await WebBrowser.openAuthSessionAsync(
+          oauth.authorizationUrl,
+          oauth.redirectUri,
+        );
+        if (browserResult.type === 'cancel' || browserResult.type === 'dismiss') return;
+        if (browserResult.type !== 'success') throw new Error(tr('authSocialGoogleError'));
+        const callbackParams = new URL(browserResult.url).searchParams;
+        if (callbackParams.get('error') === 'cancelled') return;
+        if (callbackParams.has('error')) throw new Error(tr('authSocialGoogleError'));
+        const ticket = callbackParams.get('ticket');
+        if (!ticket) throw new Error(tr('authSocialGoogleError'));
+        setBusyProvider(null);
+        await submitSocialPayload({ provider: 'google', ticket });
+        return;
+      }
+
       const result = await promptGoogleAsync();
       if (result.type === 'cancel' || result.type === 'dismiss') return;
       if (result.type !== 'success') throw new Error(tr('authSocialGoogleError'));
@@ -433,7 +461,7 @@ export function AuthSocialButtons({
     setBusyProvider('apple');
     setSocialError('');
     try {
-      if (Platform.OS === 'ios') {
+      if (Platform.OS === 'ios' && !isExpoGoPreview) {
         const available = await AppleAuthentication.isAvailableAsync();
         if (!available) {
           throw new Error(tr('authSocialAppleNotConfigured'));
@@ -460,10 +488,13 @@ export function AuthSocialButtons({
         return;
       }
 
-      if (Platform.OS !== 'android') {
+      if (Platform.OS !== 'android' && !isExpoGoPreview) {
         throw new Error(tr('authSocialAppleNotConfigured'));
       }
-      const oauth = await startAppleOAuth();
+      const returnUri = isExpoGoPreview
+        ? AuthSession.makeRedirectUri({ scheme: 'og-land-mobile', path: 'oauthredirect' })
+        : undefined;
+      const oauth = await startAppleOAuth(returnUri);
       const browserResult = await WebBrowser.openAuthSessionAsync(oauth.authorizationUrl, oauth.redirectUri);
       if (browserResult.type === 'cancel' || browserResult.type === 'dismiss') return;
       if (browserResult.type !== 'success') throw new Error(tr('authSocialAppleError'));

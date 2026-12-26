@@ -14,9 +14,15 @@ final class SocialAuthTest extends TestCase
     use RefreshDatabase;
 
     private mixed $rsaPrivateKey;
+
     private string $rsaPrivatePem = '';
+
     private string $applePrivatePem = '';
+
+    private ?string $googleIdToken = null;
+
     private array $jwks;
+
     private ?string $appleIdToken = null;
 
     protected function setUp(): void
@@ -54,6 +60,9 @@ final class SocialAuthTest extends TestCase
             'services.google.jwks_url' => 'https://www.googleapis.com/oauth2/v3/certs',
             'services.google.issuers' => ['https://accounts.google.com', 'accounts.google.com'],
             'services.google.client_ids' => ['google-client-id'],
+            'services.google.client_secret' => 'test-google-client-secret',
+            'services.google.redirect_uri' => 'https://api.example.test/api/auth/google/callback',
+            'services.expo.preview_host' => 'preview.expo.pike.replit.dev',
             'services.apple.jwks_url' => 'https://appleid.apple.com/auth/keys',
             'services.apple.issuers' => ['https://appleid.apple.com'],
             'services.apple.client_ids' => ['com.oglandmark.app', 'com.oglandmark.web'],
@@ -67,6 +76,9 @@ final class SocialAuthTest extends TestCase
         Cache::flush();
         Http::fake([
             'https://www.googleapis.com/oauth2/v3/certs' => Http::response($this->jwks),
+            'https://oauth2.googleapis.com/token' => function () {
+                return Http::response(['id_token' => $this->googleIdToken], 200);
+            },
             'https://appleid.apple.com/auth/keys' => Http::response($this->jwks),
             'https://appleid.apple.com/auth/token' => function () {
                 return Http::response(['id_token' => $this->appleIdToken], 200);
@@ -210,6 +222,88 @@ final class SocialAuthTest extends TestCase
         $this->assertSame(0, DB::table('auth_sessions')->count());
     }
 
+    public function test_google_expo_go_callback_exchanges_code_and_consumes_a_one_time_ticket(): void
+    {
+        $returnUri = 'exps://preview.expo.pike.replit.dev/--/oauthredirect';
+        $start = $this->postJson('/api/auth/google/start', [
+            'clientId' => 'google-client-id',
+            'returnUri' => $returnUri,
+        ])->assertOk();
+
+        parse_str((string) parse_url((string) $start->json('authorizationUrl'), PHP_URL_QUERY), $authorizationParams);
+        $this->assertSame($returnUri, $start->json('redirectUri'));
+        $this->assertSame('https://api.example.test/api/auth/google/callback', $authorizationParams['redirect_uri'] ?? null);
+        $this->assertSame('code', $authorizationParams['response_type'] ?? null);
+        $this->assertSame('S256', $authorizationParams['code_challenge_method'] ?? null);
+        $this->assertNotEmpty($authorizationParams['state'] ?? null);
+        $this->assertNotEmpty($authorizationParams['nonce'] ?? null);
+
+        $this->googleIdToken = $this->googleToken([
+            'sub' => 'google-sub-preview',
+            'email' => 'preview.user@example.test',
+            'email_verified' => true,
+            'name' => 'Preview User',
+            'nonce' => $authorizationParams['nonce'],
+        ]);
+
+        $callback = $this->get('/api/auth/google/callback?'.http_build_query([
+            'code' => 'test-google-authorization-code',
+            'state' => $authorizationParams['state'],
+        ]))->assertRedirect();
+        parse_str((string) parse_url((string) $callback->headers->get('Location'), PHP_URL_QUERY), $returnParams);
+        $this->assertSame($returnUri, strtok((string) $callback->headers->get('Location'), '?'));
+        $ticket = $returnParams['ticket'] ?? '';
+        $this->assertNotSame('', $ticket);
+
+        $this->postJson('/api/auth/social', [
+            'provider' => 'google',
+            'ticket' => $ticket,
+        ])->assertOk()
+            ->assertJsonPath('profileCompletionRequired', true)
+            ->assertJsonPath('identity.email', 'preview.user@example.test');
+
+        $this->postJson('/api/auth/social', [
+            'provider' => 'google',
+            'ticket' => $ticket,
+            'displayName' => 'Preview User',
+            'phone' => '03123456789',
+            'termsAccepted' => true,
+        ])->assertOk()
+            ->assertJsonPath('user.googleId', 'google-sub-preview')
+            ->assertJsonMissingPath('user.password');
+
+        $this->postJson('/api/auth/social', [
+            'provider' => 'google',
+            'ticket' => $ticket,
+        ])->assertUnauthorized();
+    }
+
+    public function test_google_expo_go_start_rejects_a_return_link_for_another_host(): void
+    {
+        $this->postJson('/api/auth/google/start', [
+            'clientId' => 'google-client-id',
+            'returnUri' => 'exp://attacker.exp.direct/--/oauthredirect',
+        ])->assertUnprocessable();
+    }
+
+    public function test_apple_expo_go_callback_returns_to_the_validated_preview_link(): void
+    {
+        $returnUri = 'exp://preview.expo.pike.replit.dev/--/oauthredirect';
+        $start = $this->postJson('/api/auth/apple/start', ['returnUri' => $returnUri])->assertOk();
+        parse_str((string) parse_url((string) $start->json('authorizationUrl'), PHP_URL_QUERY), $authorizationParams);
+        $this->assertSame($returnUri, $start->json('redirectUri'));
+
+        $callback = $this->post('/api/auth/apple/callback', [
+            'state' => $authorizationParams['state'],
+            'error' => 'user_cancelled_authorize',
+        ])->assertRedirect();
+
+        $this->assertSame(
+            $returnUri.'?error=cancelled',
+            $callback->headers->get('Location'),
+        );
+    }
+
     public function test_android_apple_callback_uses_a_one_time_ticket_for_profile_completion(): void
     {
         $start = $this->postJson('/api/auth/apple/start')->assertOk();
@@ -314,6 +408,7 @@ final class SocialAuthTest extends TestCase
     {
         $payload = DB::table('app_data')->where('id', 1)->value('data');
         $data = is_string($payload) ? json_decode($payload, true, 512, JSON_THROW_ON_ERROR) : $payload;
+
         return is_array($data['users'] ?? null) ? $data['users'] : [];
     }
 }

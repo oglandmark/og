@@ -399,7 +399,7 @@ export type SocialAuthResponse = {
   error?: string;
 };
 
-export type AppleOAuthStartResponse = {
+export type SocialOAuthStartResponse = {
   authorizationUrl: string;
   redirectUri: string;
 };
@@ -459,9 +459,20 @@ export async function loginWithSocial(
   return response;
 }
 
-export async function startAppleOAuth(): Promise<AppleOAuthStartResponse> {
-  return apiFetch<AppleOAuthStartResponse>('/api/auth/apple/start', {
+export async function startGoogleOAuth(
+  clientId: string,
+  returnUri: string,
+): Promise<SocialOAuthStartResponse> {
+  return apiFetch<SocialOAuthStartResponse>('/api/auth/google/start', {
     method: 'POST',
+    body: JSON.stringify({ clientId, returnUri }),
+  }, false, AUTH_FETCH_TIMEOUT_MS, SOCIAL_AUTH_API_BASE, false);
+}
+
+export async function startAppleOAuth(returnUri?: string): Promise<SocialOAuthStartResponse> {
+  return apiFetch<SocialOAuthStartResponse>('/api/auth/apple/start', {
+    method: 'POST',
+    ...(returnUri ? { body: JSON.stringify({ returnUri }) } : {}),
   }, false, AUTH_FETCH_TIMEOUT_MS, SOCIAL_AUTH_API_BASE, false);
 }
 

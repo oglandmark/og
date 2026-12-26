@@ -13,6 +13,8 @@ return [
             'trim',
             explode(',', (string) env('GOOGLE_OAUTH_CLIENT_IDS', '')),
         ))),
+        'client_secret' => env('GOOGLE_OAUTH_CLIENT_SECRET', ''),
+        'redirect_uri' => env('GOOGLE_OAUTH_REDIRECT_URI', ''),
     ],
 
     'apple' => [
@@ -26,8 +28,12 @@ return [
         'key_id' => env('APPLE_KEY_ID', ''),
         'service_id' => env('APPLE_SERVICE_ID', ''),
         'private_key' => env('APPLE_PRIVATE_KEY_P8', ''),
-        'redirect_uri' => env('APPLE_REDIRECT_URI', ''),
+        'redirect_uri' => env('APPLE_PREVIEW_REDIRECT_URI', env('APPLE_REDIRECT_URI', '')),
         'mobile_redirect_uri' => env('APPLE_MOBILE_REDIRECT_URI', 'og-land-mobile://auth/apple'),
+    ],
+
+    'expo' => [
+        'preview_host' => env('REPLIT_EXPO_DEV_DOMAIN', ''),
     ],
 
     /*

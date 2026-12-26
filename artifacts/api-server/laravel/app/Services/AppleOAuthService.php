@@ -9,9 +9,7 @@ use RuntimeException;
 
 final class AppleOAuthService
 {
-    public function __construct(private readonly SocialIdentityVerifier $identities)
-    {
-    }
+    public function __construct(private readonly SocialIdentityVerifier $identities) {}
 
     public function isConfigured(): bool
     {
@@ -25,15 +23,21 @@ final class AppleOAuthService
     }
 
     /** @return array{authorizationUrl: string, redirectUri: string} */
-    public function start(): array
+    public function start(?string $returnUri = null): array
     {
         if (! $this->isConfigured()) {
             throw new RuntimeException('Apple sign-in is not configured.');
         }
 
+        $mobileRedirectUri = $returnUri === null
+            ? (string) config('services.apple.mobile_redirect_uri')
+            : app(ExpoGoOAuthReturnUri::class)->validate($returnUri);
         $state = bin2hex(random_bytes(32));
         $nonce = bin2hex(random_bytes(32));
-        Cache::put($this->stateKey($state), ['nonce' => $nonce], now()->addMinutes(10));
+        Cache::put($this->stateKey($state), [
+            'nonce' => $nonce,
+            'returnUri' => $mobileRedirectUri,
+        ], now()->addMinutes(10));
 
         $configuration = config('services.apple');
         $authorizationUrl = 'https://appleid.apple.com/auth/authorize?'.http_build_query([
@@ -48,7 +52,7 @@ final class AppleOAuthService
 
         return [
             'authorizationUrl' => $authorizationUrl,
-            'redirectUri' => (string) $configuration['mobile_redirect_uri'],
+            'redirectUri' => $mobileRedirectUri,
         ];
     }
 
@@ -81,7 +85,7 @@ final class AppleOAuthService
         $ticket = bin2hex(random_bytes(32));
         Cache::put($this->ticketKey($ticket), $identity, now()->addMinutes(5));
 
-        return $this->returnToApp(['ticket' => $ticket]);
+        return $this->returnToApp(['ticket' => $ticket], $stateData['returnUri'] ?? null);
     }
 
     public function cancelCallback(string $state): string
@@ -91,17 +95,27 @@ final class AppleOAuthService
             throw new RuntimeException('The Apple sign-in session expired. Try again.');
         }
 
-        return $this->returnToApp(['error' => 'cancelled']);
+        return $this->returnToApp(['error' => 'cancelled'], $stateData['returnUri'] ?? null);
     }
 
-    public function failureRedirect(): string
+    public function returnUriForState(string $state): ?string
     {
-        return $this->returnToApp(['error' => 'failed']);
+        $stateData = Cache::get($this->stateKey($state));
+
+        return is_array($stateData) && is_string($stateData['returnUri'] ?? null)
+            ? $stateData['returnUri']
+            : null;
+    }
+
+    public function failureRedirect(?string $returnUri = null): string
+    {
+        return $this->returnToApp(['error' => 'failed'], $returnUri);
     }
 
     public function identityForTicket(string $ticket): ?array
     {
         $identity = Cache::get($this->ticketKey($ticket));
+
         return is_array($identity) ? $identity : null;
     }
 
@@ -135,9 +149,10 @@ final class AppleOAuthService
         return 'social-auth:apple:ticket:'.hash('sha256', $ticket);
     }
 
-    private function returnToApp(array $query): string
+    private function returnToApp(array $query, ?string $returnUri = null): string
     {
-        $returnUri = (string) config('services.apple.mobile_redirect_uri');
+        $returnUri ??= (string) config('services.apple.mobile_redirect_uri');
+
         return $returnUri.(str_contains($returnUri, '?') ? '&' : '?').http_build_query(
             $query,
             '',

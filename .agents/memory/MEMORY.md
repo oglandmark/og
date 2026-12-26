@@ -62,12 +62,11 @@
 - [Public homepage preservation](public-homepage-preservation.md) — keep the original marketing page at `/`; do not replace it with a role portal.
 - [Mobile Home reference coverage](mobile-home-reference-coverage.md) — compare the supplied screenshot through Latest and all lower sections, while keeping app data and actions real.
 - [Website account portal live parity](website-account-portal-live-parity.md) — local portal updates do not prove oglandmark.com serves them; verify the published account routes separately.
-- [User-controlled app builds](build-approval.md) — do not start a new mobile build until the user explicitly authorizes it.
 - [Single public account model](single-user-account-model.md) — public accounts are User; keep staff permissions separate so listing moderation remains available.
 - [Admin login feedback](admin-login-feedback.md) — show credential errors and accept the server-issued Admin permission even when the public role is `User`.
 - [Admin trusted-device policy](admin-trusted-device.md) — keep OTP on non-local environments; the local Replit preview may use password-only admin login.
 - [Local admin session bridge](local-admin-session-bridge.md) — cache successful local token validation briefly to avoid Express auth rate limits; still enforce Laravel permissions.
-- [Social login callbacks](social-login-provider-callbacks.md) — Apple requests with scopes need `form_post`; Android receives a one-time ticket, never the provider token.
+- [Social login callbacks](social-login-provider-callbacks.md) — Expo Go uses a server callback and allowlisted one-time ticket; Apple web OAuth keeps `form_post`.
 - [Admin project lifecycle](admin-project-lifecycle.md) — project admin edits should stay in the admin audit pipeline and archive projects to preserve linked inventory.
 - [Admin-managed mobile directories](mobile-agent-directory.md) — Admin Agents and public projects refresh into mobile feeds; Home shows branded Coming Soon instead of bundled project samples.
 - [Mobile performance budget](mobile-performance.md) — avoid short polling, JS-driven idle animations, and unbounded Home carousels; keep focus/resume refresh intact.

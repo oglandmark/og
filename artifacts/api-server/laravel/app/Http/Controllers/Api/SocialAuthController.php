@@ -4,12 +4,14 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Services\AppleOAuthService;
+use App\Services\GoogleOAuthService;
 use App\Services\LegacyDataStore;
 use App\Services\SocialAccountService;
 use App\Services\SocialIdentityVerifier;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use InvalidArgumentException;
 use RuntimeException;
 use Throwable;
 
@@ -21,6 +23,7 @@ final class SocialAuthController extends Controller
         SocialIdentityVerifier $identities,
         SocialAccountService $accounts,
         AppleOAuthService $appleOAuth,
+        GoogleOAuthService $googleOAuth,
     ): JsonResponse {
         $validated = $request->validate([
             'provider' => ['required', 'in:google,apple'],
@@ -35,7 +38,7 @@ final class SocialAuthController extends Controller
         $provider = $validated['provider'];
         $idToken = trim((string) ($validated['idToken'] ?? ''));
         $ticket = trim((string) ($validated['ticket'] ?? ''));
-        if (($idToken === '') === ($ticket === '') || ($provider === 'google' && $ticket !== '')) {
+        if (($idToken === '') === ($ticket === '')) {
             return response()->json(['error' => 'A valid provider identity token is required.'], 422);
         }
         if (! $identities->isConfigured($provider)) {
@@ -46,11 +49,18 @@ final class SocialAuthController extends Controller
         }
 
         try {
-            $identity = $ticket !== ''
-                ? $appleOAuth->identityForTicket($ticket)
-                : $identities->verify($provider, $idToken, $provider === 'apple' ? $validated['nonce'] : null);
+            $identity = match (true) {
+                $ticket === '' => $identities->verify(
+                    $provider,
+                    $idToken,
+                    $provider === 'apple' ? $validated['nonce'] : null,
+                ),
+                $provider === 'apple' => $appleOAuth->identityForTicket($ticket),
+                default => $googleOAuth->identityForTicket($ticket),
+            };
         } catch (Throwable $error) {
             report($error);
+
             return response()->json(['error' => ucfirst($provider).' sign-in could not be verified. Please try again.'], 401);
         }
         if (! is_array($identity)) {
@@ -76,7 +86,11 @@ final class SocialAuthController extends Controller
         }
 
         if ($ticket !== '') {
-            $appleOAuth->forgetTicket($ticket);
+            if ($provider === 'apple') {
+                $appleOAuth->forgetTicket($ticket);
+            } else {
+                $googleOAuth->forgetTicket($ticket);
+            }
         }
 
         return response()->json([
@@ -85,10 +99,68 @@ final class SocialAuthController extends Controller
         ]);
     }
 
-    public function startApple(AppleOAuthService $appleOAuth): JsonResponse
+    public function startGoogle(Request $request, GoogleOAuthService $googleOAuth): JsonResponse
     {
+        $validated = $request->validate([
+            'clientId' => ['required', 'string', 'max:255'],
+            'returnUri' => ['required', 'string', 'max:2048'],
+        ]);
+
         try {
-            return response()->json($appleOAuth->start());
+            return response()->json($googleOAuth->start(
+                $validated['clientId'],
+                $validated['returnUri'],
+            ));
+        } catch (InvalidArgumentException $error) {
+            return response()->json(['error' => $error->getMessage()], 422);
+        } catch (RuntimeException $error) {
+            return response()->json(['error' => 'Google server sign-in is not configured yet.'], 503);
+        }
+    }
+
+    public function googleCallback(Request $request, GoogleOAuthService $googleOAuth): RedirectResponse|JsonResponse
+    {
+        $validated = $request->validate([
+            'code' => ['required_without:error', 'nullable', 'string', 'max:4096'],
+            'error' => ['nullable', 'string', 'max:100'],
+            'state' => ['required', 'string', 'max:200'],
+        ]);
+
+        if (! empty($validated['error'])) {
+            try {
+                return redirect()->away($googleOAuth->cancelCallback($validated['state']));
+            } catch (Throwable $error) {
+                report($error);
+
+                return response()->json(['error' => 'The Google sign-in session expired. Return to the app and try again.'], 400);
+            }
+        }
+
+        $returnUri = $googleOAuth->returnUriForState($validated['state']);
+        try {
+            return redirect()->away($googleOAuth->completeCallback(
+                (string) $validated['code'],
+                $validated['state'],
+            ));
+        } catch (Throwable $error) {
+            report($error);
+
+            return $returnUri !== null
+                ? redirect()->away($googleOAuth->failureRedirect($returnUri))
+                : response()->json(['error' => 'Google sign-in could not be completed. Return to the app and try again.'], 400);
+        }
+    }
+
+    public function startApple(Request $request, AppleOAuthService $appleOAuth): JsonResponse
+    {
+        $validated = $request->validate([
+            'returnUri' => ['nullable', 'string', 'max:2048'],
+        ]);
+
+        try {
+            return response()->json($appleOAuth->start($validated['returnUri'] ?? null));
+        } catch (InvalidArgumentException $error) {
+            return response()->json(['error' => $error->getMessage()], 422);
         } catch (RuntimeException $error) {
             return response()->json(['error' => 'Apple sign-in is not configured yet.'], 503);
         }
@@ -107,16 +179,19 @@ final class SocialAuthController extends Controller
                 return redirect()->away($appleOAuth->cancelCallback($validated['state']));
             } catch (Throwable $error) {
                 report($error);
+
                 return response()->json(['error' => 'The Apple sign-in session expired. Return to the app and try again.'], 400);
             }
         }
 
+        $returnUri = $appleOAuth->returnUriForState($validated['state']);
         try {
             return redirect()->away($appleOAuth->completeCallback((string) $validated['code'], $validated['state']));
         } catch (Throwable $error) {
             report($error);
+
             return $appleOAuth->isConfigured()
-                ? redirect()->away($appleOAuth->failureRedirect())
+                ? redirect()->away($appleOAuth->failureRedirect($returnUri))
                 : response()->json(['error' => 'Apple sign-in could not be completed. Return to the app and try again.'], 400);
         }
     }
@@ -124,6 +199,7 @@ final class SocialAuthController extends Controller
     private function publicUser(array $user): array
     {
         unset($user['password'], $user['resetToken'], $user['resetTokenHash'], $user['otp'], $user['secret']);
+
         return $user;
     }
 }

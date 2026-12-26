@@ -34,7 +34,7 @@ _Describe the high-level user-facing capabilities of this app once they exist._
 
 ## User preferences
 
-- Do not create an Android `.aab` build unless the user explicitly requests one in the current conversation.
+- Do not start any build command or artifact build—including APK, AAB, EAS, mobile, web, or package builds—unless the user explicitly asks for it in the current conversation.
 
 ## Gotchas
 

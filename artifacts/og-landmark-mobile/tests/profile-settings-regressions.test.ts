@@ -97,7 +97,8 @@ test('Google and Apple sign-in are wired on Login and Sign Up', () => {
   const api = read('lib/api.ts');
   assert.match(authUI, /Google\.useIdTokenAuthRequest/);
   assert.match(authUI, /AppleAuthentication\.signInAsync/);
-  assert.match(authUI, /startAppleOAuth\(\)/);
+  assert.match(authUI, /startAppleOAuth\(returnUri\)/);
+  assert.match(authUI, /startGoogleOAuth\(googleWebClientId!, returnUri\)/);
   assert.match(authUI, /loginSocial\(payload\)/);
   assert.match(authUI, /profileCompletionRequired/);
   assert.match(login, /providers=\{\['Google', 'Apple'\]\}/);

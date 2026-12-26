@@ -1,18 +1,18 @@
 <?php
 
-use App\Http\Controllers\Api\AuthController;
-use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\Api\AccountMediaController;
+use App\Http\Controllers\Api\AdminController;
+use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\DeveloperProjectController;
 use App\Http\Controllers\Api\HealthController;
 use App\Http\Controllers\Api\MobileAgentController;
-use App\Http\Controllers\Api\PropertyController;
 use App\Http\Controllers\Api\PreviewLiveFeedController;
+use App\Http\Controllers\Api\PropertyController;
 use App\Http\Controllers\Api\SocialAuthController;
 use App\Http\Controllers\Api\UploadController;
 use App\Http\Controllers\Api\UserDashboardController;
-use App\Http\Middleware\LegacyBearerAuth;
 use App\Http\Middleware\LegacyAdminAuth;
+use App\Http\Middleware\LegacyBearerAuth;
 use Illuminate\Support\Facades\Route;
 
 $registerRoutes = static function (): void {
@@ -26,6 +26,8 @@ $registerRoutes = static function (): void {
         Route::post('/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:10,1');
         Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
         Route::post('/social', [SocialAuthController::class, 'login'])->middleware('throttle:10,1');
+        Route::post('/google/start', [SocialAuthController::class, 'startGoogle'])->middleware('throttle:10,1');
+        Route::get('/google/callback', [SocialAuthController::class, 'googleCallback'])->middleware('throttle:20,1');
         Route::post('/apple/start', [SocialAuthController::class, 'startApple'])->middleware('throttle:10,1');
         Route::post('/apple/callback', [SocialAuthController::class, 'appleCallback'])->middleware('throttle:20,1');
         Route::post('/admin-verify', [AuthController::class, 'adminVerify'])->middleware('throttle:10,1');

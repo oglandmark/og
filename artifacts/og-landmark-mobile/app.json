@@ -22,7 +22,7 @@
     },
     "android": {
       "package": "com.oglandmark.app",
-      "versionCode": 69,
+      "versionCode": 70,
       "softwareKeyboardLayoutMode": "resize",
       "icon": "./assets/images/og-landmark-launcher-icon.png",
       "adaptiveIcon": {

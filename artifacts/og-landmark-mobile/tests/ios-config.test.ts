@@ -30,7 +30,7 @@ test('Android test APK uses the requested package and installable build code', (
   assert.equal(appConfig.orientation, 'portrait');
   assert.equal(appConfig.ios.bundleIdentifier, 'com.oglandmark.app');
   assert.equal(appConfig.android.package, 'com.oglandmark.app');
-  assert.equal(appConfig.android.versionCode, 69);
+  assert.equal(appConfig.android.versionCode, 70);
   assert.ok(appConfig.scheme.includes('com.oglandmark.app'));
   assert.equal(easConfig.build.preview.android.buildType, 'apk');
   assert.equal(easConfig.build.preview.distribution, 'internal');

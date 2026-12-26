@@ -9,10 +9,13 @@ return [
     'google' => [
         'jwks_url' => 'https://www.googleapis.com/oauth2/v3/certs',
         'issuers' => ['https://accounts.google.com', 'accounts.google.com'],
-        'client_ids' => array_values(array_filter(array_map(
+        'client_ids' => array_values(array_unique(array_filter(array_map(
             'trim',
-            explode(',', (string) env('GOOGLE_OAUTH_CLIENT_IDS', '')),
-        ))),
+            array_merge(
+                explode(',', (string) env('GOOGLE_OAUTH_CLIENT_IDS', '')),
+                [(string) env('EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID', '')],
+            ),
+        )))),
         'client_secret' => env('GOOGLE_OAUTH_CLIENT_SECRET', ''),
         'redirect_uri' => env('GOOGLE_OAUTH_REDIRECT_URI', ''),
     ],

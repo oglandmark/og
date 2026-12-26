@@ -14,3 +14,9 @@ For SDK 58, `create-launch login --session` returning an unexpected Expo server 
 **Why:** A fresh Replit-managed Expo session is required to authenticate the project; changing tunnel providers only bypasses URL creation and leaves Expo Go unable to trust the project.
 
 **How to apply:** Keep the guarded login step and original tunnel settings. If the login reports an unexpected response, ask the user to refresh the workspace page so Replit reprovisions the session, then restart the managed mobile workflow.
+
+One workspace refresh followed by a managed-workflow restart can still leave Expo unauthenticated and unable to create its signed tunnel URL. Do not keep restarting or switch to anonymous/tunnel workarounds; report the remaining Replit-managed session blocker and keep the working web preview available.
+
+**Why:** A restart after the user refreshed the workspace still failed with Expo's not-logged-in and signed-tunnel errors.
+
+**How to apply:** After that single refresh-and-restart attempt, stop retrying and tell the user the native Expo workflow remains blocked. Do not bypass the managed session with `EXPO_TOKEN`; the app's development script intentionally removes it.

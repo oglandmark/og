@@ -15,7 +15,6 @@ import {
   LIVE_API_BASE,
   getPreviewLiveProxyPath,
   resolveAuthenticatedApiBase,
-  resolveSocialAuthApiBase,
   shouldFallbackUnauthenticatedReadToLive,
 } from './apiBase';
 import {
@@ -38,11 +37,9 @@ export type {
 
 // ─── Base URL ──────────────────────────────────────────────────────────────────
 // Keep public catalogue and ordinary data requests on the published API.
-// Preview social-auth sessions use their issuing API for authenticated requests.
+// OAuth state, provider callbacks, and ticket exchange must share the live API.
 export const API_BASE = LIVE_API_BASE;
-export const SOCIAL_AUTH_API_BASE = resolveSocialAuthApiBase(
-  process.env.EXPO_PUBLIC_LOCAL_AUTH_API_BASE,
-);
+export const SOCIAL_AUTH_API_BASE = LIVE_API_BASE;
 const PROPERTY_FEED_API_BASE = API_BASE;
 
 export function resolveMediaUrl(value?: string | null): string | undefined {

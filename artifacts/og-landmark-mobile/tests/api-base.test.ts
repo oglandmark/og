@@ -6,7 +6,6 @@ import {
   getPreviewLiveProxyPath,
   resolveApiBase,
   resolveAuthenticatedApiBase,
-  resolveSocialAuthApiBase,
   shouldFallbackUnauthenticatedReadToLive,
 } from '../lib/apiBase';
 
@@ -24,28 +23,16 @@ test('the mobile client keeps account and inventory requests on the live API', (
   assert.doesNotMatch(apiClient, /API_BASE\s*=\s*resolveApiBase/);
 });
 
-test('social auth uses the local Laravel API only for trusted preview URLs', () => {
-  assert.equal(
-    resolveSocialAuthApiBase('https://preview.replit.dev/api-legacy'),
-    'https://preview.replit.dev/api-legacy',
-  );
-  assert.equal(
-    resolveSocialAuthApiBase('https://api.oglandmark.com/api-legacy'),
-    LIVE_API_BASE,
-  );
-  assert.equal(
-    resolveSocialAuthApiBase('https://malicious.example/api-legacy'),
-    LIVE_API_BASE,
-  );
-  assert.equal(resolveSocialAuthApiBase(''), LIVE_API_BASE);
-  assert.match(apiClient, /EXPO_PUBLIC_LOCAL_AUTH_API_BASE/);
+test('social OAuth uses the live API for start, callback exchange, and sessions', () => {
+  assert.match(apiClient, /SOCIAL_AUTH_API_BASE\s*=\s*LIVE_API_BASE/);
+  assert.doesNotMatch(apiClient, /EXPO_PUBLIC_LOCAL_AUTH_API_BASE/);
   assert.match(apiClient, /SOCIAL_AUTH_API_BASE, false/);
   assert.match(apiClient, /TOKEN_API_BASE_KEY/);
   assert.match(apiClient, /resolveAuthenticatedApiBase/);
   assert.match(apiClient, /Boolean\(withAuth && authToken\)/);
   assert.match(apiClient, /setTokenForApi\(response\.token, SOCIAL_AUTH_API_BASE\)/);
-  assert.match(mobilePackage.scripts.dev, /EXPO_PUBLIC_LOCAL_AUTH_API_BASE/);
-  assert.match(mobilePackage.scripts['dev:web'], /EXPO_PUBLIC_LOCAL_AUTH_API_BASE/);
+  assert.doesNotMatch(mobilePackage.scripts.dev, /EXPO_PUBLIC_LOCAL_AUTH_API_BASE/);
+  assert.doesNotMatch(mobilePackage.scripts['dev:web'], /EXPO_PUBLIC_LOCAL_AUTH_API_BASE/);
 });
 
 test('authenticated calls follow the API that issued the saved session token', () => {

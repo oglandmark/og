@@ -168,3 +168,17 @@ mtime_ms = 1798114135995
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/0d15c56f-e6b8-4342-8a74-a78589a722d9/c02e9bd4-65ee-4782-a989-45e13d81789e"
 storage_version_token = "1798114154853809"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "_3KYrfpxt6j5lm_d5s8mQ"
+uri = "file://generated-artifacts/og-landmark-oauth-files.zip"
+type = "unspecified"
+title = "OG Landmark OAuth PHP files"
+description = "Six Laravel OAuth source files with app folder paths preserved for manual Hostinger upload. No environment files or secrets."
+logical_id = "7763a4d4-8e13-41f7-9853-030370daaaa2"
+content_hash = "sha256:a61d3e71d7e7005e313fa7f32807d9ad3377bad2a88ffe4ccbd0fd3fee20c1f2"
+size = 10998
+mtime_ms = 1798295534451
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/7763a4d4-8e13-41f7-9853-030370daaaa2/686ac172-8b23-44eb-a9ba-53b8e555235a"
+storage_version_token = "1798295542966946"
+content_type = "application/octet-stream"

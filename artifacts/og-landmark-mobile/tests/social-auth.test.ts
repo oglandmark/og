@@ -30,6 +30,7 @@ test('Google and Apple social login collect verified identity and complete requi
   assert.match(authUI, /<AuthPrimaryButton[\s\S]*?testID="auth-social-complete"/);
   assert.match(authUI, /ascii-capable-number-pad/);
   assert.match(authUI, /normalizePhoneInput\(value\)/);
+  assert.doesNotMatch(authUI, /testID="auth-social-phone"[\s\S]*?returnKeyType="done"/);
   assert.match(authUI, /justifyContent: 'flex-end'/);
   assert.match(authUI, /authSocialProfileEyebrow/);
   assert.match(authUI, /termsAccepted: true/);

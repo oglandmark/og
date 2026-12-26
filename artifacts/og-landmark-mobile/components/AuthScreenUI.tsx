@@ -721,8 +721,6 @@ export function AuthSocialButtons({
                       keyboardAppearance="light"
                       autoComplete="tel"
                       autoCorrect={false}
-                      returnKeyType="done"
-                      onSubmitEditing={() => Keyboard.dismiss()}
                       textAlign="left"
                       placeholder={tr('authPhonePlaceholder')}
                       placeholderTextColor={colors.marketplaceMuted}
@@ -757,7 +755,7 @@ export function AuthSocialButtons({
             </KeyboardAwareScrollViewCompat>
             <KeyboardStickyView
               enabled={Platform.OS !== 'web'}
-              offset={{ closed: 0, opened: 2 }}
+              offset={{ closed: 0, opened: 8 }}
               style={[
                 styles.socialModalFooter,
                 {

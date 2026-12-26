@@ -52,7 +52,7 @@ export default function LoginScreen() {
       return;
     }
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    router.replace('/(tabs)');
+    router.replace('/(tabs)/profile');
   };
 
   return (
@@ -183,7 +183,7 @@ export default function LoginScreen() {
         <AuthSocialButtons
           disabled={loading}
           providers={['Google', 'Apple']}
-          onAuthenticated={() => router.replace('/(tabs)')}
+          onAuthenticated={() => router.replace('/(tabs)/profile')}
         />
       </View>
       <View style={[styles.footerRow, compactLogin && styles.compactFooterRow]}>

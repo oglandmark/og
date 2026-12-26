@@ -7,14 +7,14 @@ const signup = readFileSync(
   'utf8',
 );
 
-test('signup OTP screen keeps six-digit autofill and existing verification navigation', () => {
+test('completed sign-up and social auth open Profile after verification', () => {
   assert.ok(signup.includes("value.replace(/\\D/g, '').slice(0, 6)"));
   assert.ok(signup.includes('autoComplete="one-time-code"'));
   assert.ok(signup.includes('textContentType="oneTimeCode"'));
   assert.ok(signup.includes("if (!/^\\d{6}$/.test(codeToVerify))"));
   assert.ok(signup.includes('verifySignupEmail(verificationEmail, codeToVerify)'));
-  assert.equal((signup.match(/router\.replace\('\/\(tabs\)'\)/g) ?? []).length, 3);
-  assert.doesNotMatch(signup, /router\.replace\('\/\(tabs\)\/profile'\)/);
+  assert.equal((signup.match(/router\.replace\('\/\(tabs\)\/profile'\)/g) ?? []).length, 3);
+  assert.match(signup, /text: 'Continue', onPress: \(\) => router\.replace\('\/\(tabs\)'\)/);
 });
 
 test('signup verifies automatically after six digits and prevents duplicate requests', () => {

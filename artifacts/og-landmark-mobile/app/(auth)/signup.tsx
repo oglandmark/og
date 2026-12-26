@@ -101,7 +101,7 @@ export default function SignUpScreen() {
       return;
     }
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    router.replace('/(tabs)');
+    router.replace('/(tabs)/profile');
   }
 
   async function handleVerifyEmail(codeToVerify = verificationCode) {
@@ -125,7 +125,7 @@ export default function SignUpScreen() {
     }
     if (!result.success) { setError(result.error ?? 'Verification failed.'); return; }
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    router.replace('/(tabs)');
+    router.replace('/(tabs)/profile');
   }
 
   async function handleResendEmail() {
@@ -324,7 +324,7 @@ export default function SignUpScreen() {
           <AuthSocialButtons
             disabled={loading}
             providers={['Google', 'Apple']}
-            onAuthenticated={() => router.replace('/(tabs)')}
+            onAuthenticated={() => router.replace('/(tabs)/profile')}
           />
           <View style={styles.footerRow}>
             <Text style={[styles.footerText, { color: colors.authMuted }]}>{tr('authAlreadyHaveAccount')}</Text>

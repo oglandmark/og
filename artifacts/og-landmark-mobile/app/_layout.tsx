@@ -343,7 +343,7 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
 
     if (isLoggedIn && inAuth) {
       // Keep authenticated users out of login and reset-password screens.
-      router.replace('/(tabs)');
+      router.replace('/(tabs)/profile');
       finishNavigation();
     } else if (inAdmin && (!isLoggedIn || user?.role !== 'admin')) {
       // Admin screens are never reachable by an unauthenticated user or by

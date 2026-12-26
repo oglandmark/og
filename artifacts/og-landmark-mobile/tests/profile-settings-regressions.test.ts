@@ -86,7 +86,7 @@ test('successful login opens Profile while the guest escape remains on Home', ()
   );
   assert.match(
     login,
-    /Pressable onPress=\{\(\) => router\.replace\('\/\(tabs\)'\)\}[\s\S]*?testID="login-continue-as-guest"/,
+    /<Pressable[\s\S]*?onPress=\{\(\) => router\.replace\('\/\(tabs\)'\)\}[\s\S]*?testID="login-continue-as-guest"/,
   );
 });
 
@@ -101,9 +101,9 @@ test('Google and Apple sign-in are wired on Login and Sign Up', () => {
   assert.match(authUI, /loginSocial\(payload\)/);
   assert.match(authUI, /profileCompletionRequired/);
   assert.match(login, /providers=\{\['Google', 'Apple'\]\}/);
-  assert.match(login, /onAuthenticated=\{\(\) => router\.replace\('\/\(tabs\)'\)\}/);
+  assert.match(login, /onAuthenticated=\{\(\) => router\.replace\('\/\(tabs\)\/profile'\)\}/);
   assert.match(signup, /providers=\{\['Google', 'Apple'\]\}/);
-  assert.match(signup, /onAuthenticated=\{\(\) => router\.replace\('\/\(tabs\)'\)\}/);
+  assert.match(signup, /onAuthenticated=\{\(\) => router\.replace\('\/\(tabs\)\/profile'\)\}/);
   assert.match(api, /provider: 'google' \| 'apple'/);
   assert.match(api, /\/api\/auth\/social/);
   assert.doesNotMatch(authUI, /comingSoonProvider|authSocialComingSoon/);

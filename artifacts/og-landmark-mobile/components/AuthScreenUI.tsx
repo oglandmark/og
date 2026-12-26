@@ -28,6 +28,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useColors } from '@/hooks/useColors';
 import { startAppleOAuth, startGoogleOAuth, type SocialAuthPayload } from '@/lib/api';
+import { normalizePhoneInput } from '@/lib/phoneInput';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { glassControlStyle, primaryCtaShadowStyle } from '@/components/glassControls';
 import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
@@ -254,6 +255,7 @@ export function AuthPrimaryButton({
   gradient = 'reference',
   buttonHeight = 58,
   showArrow = false,
+  testID,
 }: {
   label: string;
   accessibilityLabel: string;
@@ -263,6 +265,7 @@ export function AuthPrimaryButton({
   gradient?: 'default' | 'reference';
   buttonHeight?: number;
   showArrow?: boolean;
+  testID?: string;
 }) {
   const colors = useColors();
   const isNavy = variant === 'navy';
@@ -285,6 +288,7 @@ export function AuthPrimaryButton({
       <NavyGradientPressable
         onPress={onPress}
         disabled={loading}
+        testID={testID}
         accessibilityRole="button"
         accessibilityLabel={accessibilityLabel}
         style={({ pressed }) => [
@@ -711,12 +715,14 @@ export function AuthSocialButtons({
                       ref={phoneInputRef}
                       testID="auth-social-phone"
                       value={profilePhone}
-                      onChangeText={(value) => { setProfilePhone(value); setSocialError(''); }}
-                      keyboardType="phone-pad"
+                      onChangeText={(value) => { setProfilePhone(normalizePhoneInput(value)); setSocialError(''); }}
+                      keyboardType={Platform.OS === 'ios' ? 'ascii-capable-number-pad' : 'phone-pad'}
+                      keyboardAppearance="light"
                       autoComplete="tel"
                       autoCorrect={false}
                       returnKeyType="done"
                       onSubmitEditing={() => Keyboard.dismiss()}
+                      textAlign="left"
                       placeholder={tr('authPhonePlaceholder')}
                       placeholderTextColor={colors.marketplaceMuted}
                       style={[styles.socialProfileInputText, { color: colors.foreground }]}
@@ -760,20 +766,13 @@ export function AuthSocialButtons({
                 },
               ]}
             >
-              <NavyGradientPressable
-                onPress={() => { void completeSocialProfile(); }}
-                disabled={busyProvider !== null}
-                accessibilityRole="button"
+              <AuthPrimaryButton
+                label={tr('continueBtn')}
                 accessibilityLabel={tr('continueBtn')}
+                loading={busyProvider !== null}
+                onPress={() => { void completeSocialProfile(); }}
                 testID="auth-social-complete"
-                style={[styles.socialModalSubmit, glassControlStyle(colors, 'utility')]}
-              >
-                {busyProvider ? (
-                  <ActivityIndicator color={colors.actionForeground} />
-                ) : (
-                  <Text style={[styles.socialModalSubmitText, { color: colors.actionForeground }]}>{tr('continueBtn')}</Text>
-                )}
-              </NavyGradientPressable>
+              />
             </KeyboardStickyView>
           </PopupGlassSurface>
         </View>
@@ -952,6 +951,4 @@ const styles = StyleSheet.create({
   socialTermsCheckbox: { width: 23, height: 23, flexShrink: 0, borderWidth: 1, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
   socialTermsText: { flex: 1, paddingTop: 2, fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 19 },
   socialModalFooter: { borderTopWidth: 1, paddingHorizontal: 22, paddingTop: 14 },
-  socialModalSubmit: { width: '100%', minHeight: 56, alignItems: 'center', justifyContent: 'center', borderRadius: 17 },
-  socialModalSubmitText: { fontFamily: 'Inter_700Bold', fontSize: 15, lineHeight: 22 },
 });

@@ -24,6 +24,10 @@ test('Google and Apple social login collect verified identity and complete requi
   assert.match(authUI, /startAppleOAuth\(returnUri\)/);
   assert.match(authUI, /callbackParams\.get\('error'\) === 'cancelled'/);
   assert.match(authUI, /profileCompletionRequired/);
+  assert.match(authUI, /animationType="slide"/);
+  assert.match(authUI, /KeyboardStickyView/);
+  assert.match(authUI, /justifyContent: 'flex-end'/);
+  assert.match(authUI, /authSocialProfileEyebrow/);
   assert.match(authUI, /termsAccepted: true/);
   assert.match(authUI, /accessibilityRole="alert"/);
   assert.match(authContext, /loginWithSocial\(payload\)/);

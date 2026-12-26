@@ -1,6 +1,7 @@
-import React, { type ReactNode, useState } from 'react';
+import React, { type ReactNode, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  Keyboard,
   Modal,
   Platform,
   Pressable,
@@ -8,6 +9,8 @@ import {
   View,
   useWindowDimensions,
 } from 'react-native';
+import { KeyboardStickyView } from 'react-native-keyboard-controller';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather, FontAwesome5 } from '@expo/vector-icons';
 import Svg, { Circle, Defs, Path, RadialGradient, Stop } from 'react-native-svg';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -343,6 +346,9 @@ export function AuthSocialButtons({
   const colors = useColors();
   const { tr } = useLanguage();
   const { loginSocial } = useAuth();
+  const insets = useSafeAreaInsets();
+  const { height: screenHeight } = useWindowDimensions();
+  const phoneInputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   const isExpoGoPreview = Constants.executionEnvironment === ExecutionEnvironment.StoreClient
     && Constants.appOwnership === 'expo';
   const googleIosClientId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID?.trim() || undefined;
@@ -527,6 +533,7 @@ export function AuthSocialButtons({
       setSocialError(tr('authAcceptTermsError'));
       return;
     }
+    Keyboard.dismiss();
     await submitSocialPayload({
       ...pendingSocialPayload,
       displayName: profileName.trim(),
@@ -599,7 +606,8 @@ export function AuthSocialButtons({
       <Modal
         visible={profileModalVisible}
         transparent
-        animationType="fade"
+        animationType="slide"
+        presentationStyle="overFullScreen"
         statusBarTranslucent
         onRequestClose={closeProfileModal}
       >
@@ -608,96 +616,166 @@ export function AuthSocialButtons({
             style={StyleSheet.absoluteFill}
             onPress={closeProfileModal}
             accessibilityRole="button"
-            accessibilityLabel={tr('continueBtn')}
+            accessibilityLabel={tr('authSocialProfileClose')}
           />
-          <KeyboardAwareScrollViewCompat
-            style={styles.socialModalScroll}
-            contentContainerStyle={styles.socialModalScrollContent}
-            keyboardShouldPersistTaps="handled"
-            bottomOffset={28}
+          <PopupGlassSurface
+            accessibilityViewIsModal
+            colors={colors}
+            style={[
+              styles.socialModalCard,
+              {
+                height: Math.min(screenHeight * 0.9, 760),
+                maxHeight: screenHeight - Math.max(insets.top + 8, 24),
+                borderColor: colors.marketplaceBorder,
+                borderBottomWidth: 0,
+              },
+            ]}
+            radius={30}
           >
-            <PopupGlassSurface
-              accessibilityViewIsModal
-              colors={colors}
-              style={styles.socialModalCard}
-              radius={24}
+            <View style={styles.socialSheetHandleArea}>
+              <View style={[styles.socialSheetHandle, { backgroundColor: colors.marketplaceBorder }]} />
+            </View>
+            <View style={styles.socialSheetHeader}>
+              <View
+                style={[
+                  styles.socialModalIcon,
+                  {
+                    backgroundColor: colors.marketplaceNavy,
+                    borderColor: `${colors.marketplaceGold}88`,
+                  },
+                ]}
+              >
+                <Feather name="user-check" size={22} color={colors.marketplaceGold} />
+              </View>
+              <View style={styles.socialSheetCopy}>
+                <Text style={[styles.socialSheetEyebrow, { color: colors.marketplaceBlue }]}>
+                  {tr('authSocialProfileEyebrow')}
+                </Text>
+                <Text style={[styles.socialModalTitle, { color: colors.marketplaceNavy }]}>
+                  {tr('authSocialProfileTitle')}
+                </Text>
+                <Text style={[styles.socialModalMessage, { color: colors.authMuted }]}>
+                  {tr('authSocialProfileMessage')}
+                </Text>
+              </View>
+              <Pressable
+                onPress={closeProfileModal}
+                disabled={busyProvider !== null}
+                accessibilityRole="button"
+                accessibilityLabel={tr('authSocialProfileClose')}
+                hitSlop={8}
+                style={({ pressed }) => [
+                  styles.socialSheetCloseButton,
+                  {
+                    backgroundColor: colors.marketplaceCanvas,
+                    borderColor: colors.marketplaceBorder,
+                  },
+                  pressed && { opacity: 0.72 },
+                ]}
+              >
+                <Feather name="x" size={18} color={colors.marketplaceNavy} />
+              </Pressable>
+            </View>
+            <KeyboardAwareScrollViewCompat
+              style={styles.socialModalScroll}
+              contentContainerStyle={styles.socialModalScrollContent}
+              keyboardShouldPersistTaps="handled"
+              keyboardDismissMode="interactive"
+              bottomOffset={92}
+              showsVerticalScrollIndicator={false}
             >
-              <View style={[styles.socialModalIcon, { backgroundColor: `${colors.splashGold}1A`, borderColor: `${colors.splashGold}55` }]}>
-                <Feather name="user-check" size={22} color={colors.splashGold} />
-              </View>
-              <Text style={[styles.socialModalTitle, { color: colors.foreground }]}>{tr('authSocialProfileTitle')}</Text>
-              <Text style={[styles.socialModalMessage, { color: colors.authMuted }]}>{tr('authSocialProfileMessage')}</Text>
-              <View style={styles.socialProfileField}>
-                <Text style={[styles.socialProfileLabel, { color: colors.marketplaceNavy }]}>{tr('authFullNamePlaceholder')}</Text>
-                <View style={[styles.socialProfileInput, { borderColor: colors.marketplaceBorder, backgroundColor: colors.marketplaceSurface }]}>
-                  <Feather name="user" size={16} color={colors.marketplaceMuted} />
-                  <TextInput
-                    testID="auth-social-name"
-                    value={profileName}
-                    onChangeText={(value) => { setProfileName(value); setSocialError(''); }}
-                    autoCapitalize="words"
-                    autoComplete="name"
-                    placeholder={tr('authFullNamePlaceholder')}
-                    placeholderTextColor={colors.marketplaceMuted}
-                    style={[styles.socialProfileInputText, { color: colors.foreground }]}
-                  />
+              <View style={styles.socialProfileForm}>
+                <View style={styles.socialProfileField}>
+                  <Text style={[styles.socialProfileLabel, { color: colors.marketplaceNavy }]}>{tr('authFullNamePlaceholder')}</Text>
+                  <View style={[styles.socialProfileInput, { borderColor: colors.marketplaceBorder, backgroundColor: colors.marketplaceSurface }]}>
+                    <Feather name="user" size={17} color={colors.marketplaceMuted} />
+                    <TextInput
+                      testID="auth-social-name"
+                      value={profileName}
+                      onChangeText={(value) => { setProfileName(value); setSocialError(''); }}
+                      autoCapitalize="words"
+                      autoComplete="name"
+                      returnKeyType="next"
+                      onSubmitEditing={() => phoneInputRef.current?.focus()}
+                      placeholder={tr('authFullNamePlaceholder')}
+                      placeholderTextColor={colors.marketplaceMuted}
+                      style={[styles.socialProfileInputText, { color: colors.foreground }]}
+                    />
+                  </View>
                 </View>
-              </View>
-              <View style={styles.socialProfileField}>
-                <Text style={[styles.socialProfileLabel, { color: colors.marketplaceNavy }]}>{tr('authPhonePlaceholder')}</Text>
-                <View style={[styles.socialProfileInput, { borderColor: colors.marketplaceBorder, backgroundColor: colors.marketplaceSurface }]}>
-                  <Feather name="phone" size={16} color={colors.marketplaceMuted} />
-                  <TextInput
-                    testID="auth-social-phone"
-                    value={profilePhone}
-                    onChangeText={(value) => { setProfilePhone(value); setSocialError(''); }}
-                    keyboardType="phone-pad"
-                    autoComplete="tel"
-                    placeholder={tr('authPhonePlaceholder')}
-                    placeholderTextColor={colors.marketplaceMuted}
-                    style={[styles.socialProfileInputText, { color: colors.foreground }]}
-                  />
+                <View style={styles.socialProfileField}>
+                  <Text style={[styles.socialProfileLabel, { color: colors.marketplaceNavy }]}>{tr('authPhonePlaceholder')}</Text>
+                  <View style={[styles.socialProfileInput, { borderColor: colors.marketplaceBorder, backgroundColor: colors.marketplaceSurface }]}>
+                    <Feather name="phone" size={17} color={colors.marketplaceMuted} />
+                    <TextInput
+                      ref={phoneInputRef}
+                      testID="auth-social-phone"
+                      value={profilePhone}
+                      onChangeText={(value) => { setProfilePhone(value); setSocialError(''); }}
+                      keyboardType="phone-pad"
+                      autoComplete="tel"
+                      autoCorrect={false}
+                      returnKeyType="done"
+                      onSubmitEditing={() => Keyboard.dismiss()}
+                      placeholder={tr('authPhonePlaceholder')}
+                      placeholderTextColor={colors.marketplaceMuted}
+                      style={[styles.socialProfileInputText, { color: colors.foreground }]}
+                    />
+                  </View>
                 </View>
+                <View style={styles.socialTermsRow}>
+                  <NavyGradientPressable
+                    onPress={() => { setProfileTermsAccepted((value) => !value); setSocialError(''); }}
+                    accessibilityRole="checkbox"
+                    accessibilityState={{ checked: profileTermsAccepted }}
+                    accessibilityLabel="Agree to the Terms and Privacy Policy"
+                    testID="auth-social-terms"
+                    style={[styles.socialTermsCheckbox, glassControlStyle(colors, profileTermsAccepted ? 'gold' : 'secondary')]}
+                  >
+                    {profileTermsAccepted && <Feather name="check" size={13} color={colors.action} />}
+                  </NavyGradientPressable>
+                  <Text style={[styles.socialTermsText, { color: colors.authMuted }]}>
+                    {tr('authTermsPrefix')}{' '}
+                    <Text onPress={openTerms} style={{ color: colors.marketplaceBlue }}>{tr('authTermsLink')}</Text>
+                    {' & '}
+                    <Text onPress={openPrivacy} style={{ color: colors.marketplaceBlue }}>{tr('authPrivacyLink')}</Text>
+                  </Text>
+                </View>
+                {!!socialError && (
+                  <Text accessibilityRole="alert" style={[styles.socialError, { color: colors.destructive }]}>
+                    {socialError}
+                  </Text>
+                )}
               </View>
-              <View style={styles.socialTermsRow}>
-                <NavyGradientPressable
-                  onPress={() => { setProfileTermsAccepted((value) => !value); setSocialError(''); }}
-                  accessibilityRole="checkbox"
-                  accessibilityState={{ checked: profileTermsAccepted }}
-                  accessibilityLabel="Agree to the Terms and Privacy Policy"
-                  testID="auth-social-terms"
-                  style={[styles.socialTermsCheckbox, glassControlStyle(colors, profileTermsAccepted ? 'gold' : 'secondary')]}
-                >
-                  {profileTermsAccepted && <Feather name="check" size={13} color={colors.action} />}
-                </NavyGradientPressable>
-                <Text style={[styles.socialTermsText, { color: colors.authMuted }]}>
-                  {tr('authTermsPrefix')}{' '}
-                  <Text onPress={openTerms} style={{ color: colors.marketplaceBlue }}>{tr('authTermsLink')}</Text>
-                  {' & '}
-                  <Text onPress={openPrivacy} style={{ color: colors.marketplaceBlue }}>{tr('authPrivacyLink')}</Text>
-                </Text>
-              </View>
-              {!!socialError && (
-                <Text accessibilityRole="alert" style={[styles.socialError, { color: colors.destructive }]}>
-                  {socialError}
-                </Text>
-              )}
+            </KeyboardAwareScrollViewCompat>
+            <KeyboardStickyView
+              enabled={Platform.OS !== 'web'}
+              offset={{ closed: 0, opened: 8 }}
+              style={[
+                styles.socialModalFooter,
+                {
+                  borderColor: colors.marketplaceBorder,
+                  backgroundColor: colors.marketplaceSurface,
+                  paddingBottom: Math.max(insets.bottom, 14),
+                },
+              ]}
+            >
               <NavyGradientPressable
                 onPress={() => { void completeSocialProfile(); }}
                 disabled={busyProvider !== null}
                 accessibilityRole="button"
                 accessibilityLabel={tr('continueBtn')}
                 testID="auth-social-complete"
-                style={[styles.socialModalClose, glassControlStyle(colors, 'utility')]}
+                style={[styles.socialModalSubmit, glassControlStyle(colors, 'utility')]}
               >
                 {busyProvider ? (
                   <ActivityIndicator color={colors.actionForeground} />
                 ) : (
-                  <Text style={[styles.socialModalCloseText, { color: colors.actionForeground }]}>{tr('continueBtn')}</Text>
+                  <Text style={[styles.socialModalSubmitText, { color: colors.actionForeground }]}>{tr('continueBtn')}</Text>
                 )}
               </NavyGradientPressable>
-            </PopupGlassSurface>
-          </KeyboardAwareScrollViewCompat>
+            </KeyboardStickyView>
+          </PopupGlassSurface>
         </View>
       </Modal>
     </View>
@@ -803,20 +881,77 @@ const styles = StyleSheet.create({
   socialProviderLetter: { fontFamily: 'Inter_700Bold', fontSize: 14, lineHeight: 17 },
   socialLabel: { minWidth: 0, flexShrink: 1, textAlign: 'center', fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
   socialError: { fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 17, marginTop: 6, textAlign: 'center' },
-  socialModalBackdrop: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
+  socialModalBackdrop: { flex: 1, alignItems: 'center', justifyContent: 'flex-end', paddingTop: 16 },
+  socialModalCard: {
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 30,
+    borderBottomLeftRadius: 0,
+    borderBottomRightRadius: 0,
+    overflow: 'hidden',
+    elevation: 18,
+  },
+  socialSheetHandleArea: { alignItems: 'center', paddingTop: 11, paddingBottom: 8 },
+  socialSheetHandle: { width: 42, height: 4, borderRadius: 2 },
+  socialSheetHeader: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
+    paddingHorizontal: 22,
+    paddingTop: 10,
+    paddingBottom: 18,
+  },
+  socialModalIcon: {
+    width: 50,
+    height: 50,
+    flexShrink: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderRadius: 17,
+  },
+  socialSheetCopy: { flex: 1, minWidth: 0, gap: 4 },
+  socialSheetEyebrow: { fontFamily: 'Inter_700Bold', fontSize: 10, lineHeight: 14, letterSpacing: 1.15 },
+  socialModalTitle: { fontFamily: 'Inter_700Bold', fontSize: 21, lineHeight: 27, letterSpacing: -0.25 },
+  socialModalMessage: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 19, marginTop: 2 },
+  socialSheetCloseButton: {
+    width: 34,
+    height: 34,
+    flexShrink: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderRadius: 12,
+  },
   socialModalScroll: { flex: 1, width: '100%' },
-  socialModalScrollContent: { flexGrow: 1, justifyContent: 'center', paddingVertical: 18 },
-  socialModalCard: { width: '100%', maxWidth: 380, alignSelf: 'center', alignItems: 'stretch', borderRadius: 24, padding: 22, gap: 12, elevation: 8 },
-  socialModalIcon: { width: 56, height: 56, alignSelf: 'center', alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 18 },
-  socialModalTitle: { fontFamily: 'Inter_700Bold', fontSize: 19, textAlign: 'center' },
-  socialModalMessage: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 21, textAlign: 'center' },
-  socialModalClose: { width: '100%', minHeight: 46, alignItems: 'center', justifyContent: 'center', borderRadius: 14, marginTop: 4 },
-  socialModalCloseText: { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
-  socialProfileField: { gap: 6 },
-  socialProfileLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginLeft: 4 },
-  socialProfileInput: { height: 52, borderWidth: 1, borderRadius: 15, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14 },
-  socialProfileInputText: { flex: 1, minWidth: 0, fontFamily: 'Inter_400Regular', fontSize: 14, paddingVertical: 0, outlineWidth: 0, backgroundColor: 'transparent' },
-  socialTermsRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  socialTermsCheckbox: { width: 22, height: 22, flexShrink: 0, borderWidth: 1, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
-  socialTermsText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18 },
+  socialModalScrollContent: { flexGrow: 1, paddingHorizontal: 22, paddingTop: 2, paddingBottom: 18 },
+  socialProfileForm: { gap: 16 },
+  socialProfileField: { gap: 7 },
+  socialProfileLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginLeft: 3 },
+  socialProfileInput: {
+    height: 58,
+    borderWidth: 1,
+    borderRadius: 17,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: 16,
+  },
+  socialProfileInputText: {
+    flex: 1,
+    minWidth: 0,
+    fontFamily: 'Inter_400Regular',
+    fontSize: 15,
+    paddingVertical: 0,
+    outlineWidth: 0,
+    backgroundColor: 'transparent',
+  },
+  socialTermsRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingTop: 2 },
+  socialTermsCheckbox: { width: 23, height: 23, flexShrink: 0, borderWidth: 1, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
+  socialTermsText: { flex: 1, paddingTop: 2, fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 19 },
+  socialModalFooter: { borderTopWidth: 1, paddingHorizontal: 22, paddingTop: 14 },
+  socialModalSubmit: { width: '100%', minHeight: 56, alignItems: 'center', justifyContent: 'center', borderRadius: 17 },
+  socialModalSubmitText: { fontFamily: 'Inter_700Bold', fontSize: 15, lineHeight: 22 },
 });

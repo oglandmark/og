@@ -41,3 +41,30 @@ export function resolveApiBase(previewDomain?: string): string {
     return LIVE_API_BASE;
   }
 }
+
+export function resolveSocialAuthApiBase(previewApiBase?: string): string {
+  const base = previewApiBase?.trim();
+  if (!base) return LIVE_API_BASE;
+
+  try {
+    const parsed = new URL(base);
+    const isReplitHost =
+      /(^|\.)replit\.dev$|(^|\.)repl\.co$|(^|\.)expo\.pike\.replit\.dev$/i.test(parsed.hostname);
+    const pathname = parsed.pathname.replace(/\/+$/, '');
+    if (parsed.protocol !== 'https:' || !isReplitHost || pathname !== '/api-legacy') {
+      return LIVE_API_BASE;
+    }
+    return `${parsed.origin}${pathname}`;
+  } catch {
+    return LIVE_API_BASE;
+  }
+}
+
+export function resolveAuthenticatedApiBase(
+  configuredApiBase: string,
+  sessionApiBase: string | null,
+  hasToken: boolean,
+): string {
+  if (!hasToken || configuredApiBase !== LIVE_API_BASE) return configuredApiBase;
+  return sessionApiBase || configuredApiBase;
+}

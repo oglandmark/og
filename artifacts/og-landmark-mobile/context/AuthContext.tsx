@@ -299,7 +299,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (!res.user || !res.token) return { success: false, error: res.error ?? 'Social login failed' };
       const mapped = { ...mapApiUser(res.user), verificationStatus: 'verified' as const };
       await login(mapped);
-      await setToken(res.token);
       return { success: true };
     } catch (err: unknown) {
       return { success: false, error: err instanceof Error ? err.message : 'Social login failed' };

@@ -14,6 +14,8 @@ import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import {
   LIVE_API_BASE,
   getPreviewLiveProxyPath,
+  resolveAuthenticatedApiBase,
+  resolveSocialAuthApiBase,
   shouldFallbackUnauthenticatedReadToLive,
 } from './apiBase';
 import {
@@ -35,9 +37,12 @@ export type {
 } from './notificationData';
 
 // ─── Base URL ──────────────────────────────────────────────────────────────────
-// Keep preview account and inventory requests on the same API as published apps.
-// The Replit SQLite API contains only a partial catalogue and separate auth throttles.
+// Keep public catalogue and ordinary data requests on the published API.
+// Preview social-auth sessions use their issuing API for authenticated requests.
 export const API_BASE = LIVE_API_BASE;
+export const SOCIAL_AUTH_API_BASE = resolveSocialAuthApiBase(
+  process.env.EXPO_PUBLIC_LOCAL_AUTH_API_BASE,
+);
 const PROPERTY_FEED_API_BASE = API_BASE;
 
 export function resolveMediaUrl(value?: string | null): string | undefined {
@@ -49,16 +54,28 @@ function normalizeApiProperty(property: ApiProperty, apiBase = API_BASE): ApiPro
 }
 
 const TOKEN_KEY = '@og-landmark/api-token';
+const TOKEN_API_BASE_KEY = '@og-landmark/api-token-base';
 
 // ─── Token helpers ─────────────────────────────────────────────────────────────
 export async function getToken(): Promise<string | null> {
   return AsyncStorage.getItem(TOKEN_KEY).catch(() => null);
 }
 export async function setToken(token: string): Promise<void> {
-  await AsyncStorage.setItem(TOKEN_KEY, token).catch(() => undefined);
+  await setTokenForApi(token, API_BASE);
+}
+async function setTokenForApi(token: string, apiBase: string): Promise<void> {
+  await AsyncStorage.setItem(TOKEN_API_BASE_KEY, apiBase);
+  await AsyncStorage.setItem(TOKEN_KEY, token);
 }
 export async function clearToken(): Promise<void> {
-  await AsyncStorage.removeItem(TOKEN_KEY).catch(() => undefined);
+  await Promise.all([
+    AsyncStorage.removeItem(TOKEN_KEY),
+    AsyncStorage.removeItem(TOKEN_API_BASE_KEY),
+  ]).catch(() => undefined);
+}
+
+async function getTokenApiBase(): Promise<string> {
+  return (await AsyncStorage.getItem(TOKEN_API_BASE_KEY).catch(() => null)) || API_BASE;
 }
 
 // ─── Core fetch wrapper ────────────────────────────────────────────────────────
@@ -91,10 +108,19 @@ export async function apiRequest<T>(
     'Content-Type': 'application/json',
     ...(options.headers as Record<string, string>),
   };
+  let authToken: string | null = null;
   if (withAuth) {
-    const token = await getToken();
-    if (token) headers['Authorization'] = `Bearer ${token}`;
+    authToken = await getToken();
+    if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
   }
+  const sessionApiBase = withAuth && authToken && apiBase === API_BASE
+    ? await getTokenApiBase()
+    : null;
+  const requestBase = resolveAuthenticatedApiBase(
+    apiBase,
+    sessionApiBase,
+    Boolean(withAuth && authToken),
+  );
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -105,16 +131,16 @@ export async function apiRequest<T>(
       headers,
       signal: controller.signal,
     };
-    let res = await fetch(`${apiBase}${path}`, requestInit);
+    let res = await fetch(`${requestBase}${path}`, requestInit);
     if (allowPreviewLiveFallback && shouldFallbackUnauthenticatedReadToLive(
-      apiBase,
+      requestBase,
       options.method || 'GET',
       withAuth,
       res.status,
     )) {
       const previewProxyPath = getPreviewLiveProxyPath(path);
       if (previewProxyPath) {
-        res = await fetch(`${apiBase}${previewProxyPath}`, requestInit);
+        res = await fetch(`${requestBase}${previewProxyPath}`, requestInit);
       }
     }
     clearTimeout(timer);
@@ -183,12 +209,13 @@ async function propertyFeedFetch<T>(
 // slower mobile connection.
 async function apiUpload<T>(path: string, form: FormData, timeoutMs = 180_000): Promise<T> {
   const token = await getToken();
+  const requestBase = token ? await getTokenApiBase() : API_BASE;
   const headers: Record<string, string> = {};
   if (token) headers['Authorization'] = `Bearer ${token}`;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await expoFetch(`${API_BASE}${path}`, {
+    const res = await expoFetch(`${requestBase}${path}`, {
       method: 'POST',
       body: form,
       headers,
@@ -422,16 +449,20 @@ export async function logoutAPI(): Promise<void> {
 export async function loginWithSocial(
   payload: SocialAuthPayload,
 ): Promise<SocialAuthResponse> {
-  return apiFetch<SocialAuthResponse>('/api/auth/social', {
+  const response = await apiFetch<SocialAuthResponse>('/api/auth/social', {
     method: 'POST',
     body: JSON.stringify(payload),
-  }, false, AUTH_FETCH_TIMEOUT_MS);
+  }, false, AUTH_FETCH_TIMEOUT_MS, SOCIAL_AUTH_API_BASE, false);
+  if (response.user && response.token) {
+    await setTokenForApi(response.token, SOCIAL_AUTH_API_BASE);
+  }
+  return response;
 }
 
 export async function startAppleOAuth(): Promise<AppleOAuthStartResponse> {
   return apiFetch<AppleOAuthStartResponse>('/api/auth/apple/start', {
     method: 'POST',
-  }, false, AUTH_FETCH_TIMEOUT_MS);
+  }, false, AUTH_FETCH_TIMEOUT_MS, SOCIAL_AUTH_API_BASE, false);
 }
 
 export async function registerWithAPI(payload: {

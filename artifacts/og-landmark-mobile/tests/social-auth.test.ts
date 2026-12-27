@@ -26,6 +26,13 @@ test('Google and Apple social login collect verified identity and complete requi
   assert.match(authUI, /profileCompletionRequired/);
   assert.match(authUI, /animationType="slide"/);
   assert.match(authUI, /KeyboardStickyView/);
+  assert.match(authUI, /function GoogleBrandMark\(\)/);
+  assert.match(authUI, /viewBox="0 0 48 48"/);
+  assert.match(authUI, /fill="#4285F4"/);
+  assert.match(authUI, /fill="#34A853"/);
+  assert.match(authUI, /fill="#FBBC05"/);
+  assert.match(authUI, /fill="#EA4335"/);
+  assert.doesNotMatch(authUI, /FontAwesome5 name="google"/);
   assert.match(authUI, /keyboardVisible \? 8 : Math\.max\(insets\.bottom, 14\)/);
   assert.match(authUI, /<AuthPrimaryButton[\s\S]*?testID="auth-social-complete"/);
   assert.match(authUI, /ascii-capable-number-pad/);

@@ -134,6 +134,7 @@ final class SocialAuthTest extends TestCase
         ])->assertOk()
             ->assertJsonPath('user.id', 42)
             ->assertJsonPath('user.googleId', 'google-sub-existing')
+            ->assertJsonPath('isNewUser', false)
             ->assertJsonMissingPath('user.password');
 
         $token = $response->json('token');
@@ -176,6 +177,7 @@ final class SocialAuthTest extends TestCase
             ->assertJsonPath('user.name', 'New Person')
             ->assertJsonPath('user.phone', '03123456789')
             ->assertJsonPath('user.role', 'User')
+            ->assertJsonPath('isNewUser', true)
             ->assertJsonMissingPath('user.password');
 
         $user = collect($this->readUsers())->firstWhere('email', 'new.person@example.test');
@@ -185,6 +187,35 @@ final class SocialAuthTest extends TestCase
         $this->assertNotEmpty($user['termsAcceptedAt']);
         $this->assertNotEmpty($user['privacyPolicyAcceptedAt']);
         $this->assertNotEmpty($response->json('token'));
+
+        $data = $this->readData();
+        $welcome = array_values(array_filter(
+            $data['notifications'] ?? [],
+            fn (array $item): bool => (int) ($item['userId'] ?? 0) === (int) $user['id']
+                && ($item['type'] ?? null) === 'WELCOME',
+        ));
+        $this->assertCount(1, $welcome);
+        $this->assertTrue($welcome[0]['pushPendingForDevice']);
+        $this->assertSame('/(tabs)/home', $welcome[0]['deepLink']);
+
+        $this->withToken($response->json('token'))->patchJson('/api/users/'.$user['id'].'/push-token', [
+            'pushToken' => 'ExpoPushToken[social-first-device]',
+            'deviceId' => 'social-first-device',
+            'platform' => 'android',
+        ])->assertOk()->assertJsonPath('active', true);
+
+        $saved = $this->readData();
+        $savedWelcome = array_values(array_filter(
+            $saved['notifications'] ?? [],
+            fn (array $item): bool => (int) ($item['userId'] ?? 0) === (int) $user['id']
+                && ($item['type'] ?? null) === 'WELCOME',
+        ));
+        $this->assertCount(1, $savedWelcome);
+        $this->assertFalse($savedWelcome[0]['pushPendingForDevice']);
+        Http::assertSent(fn ($request): bool =>
+            ($request->data()['data']['type'] ?? null) === 'WELCOME'
+            && $request->data()['to'] === 'ExpoPushToken[social-first-device]'
+        );
     }
 
     public function test_google_token_with_wrong_audience_is_rejected_and_does_not_create_an_account(): void
@@ -347,7 +378,18 @@ final class SocialAuthTest extends TestCase
         ])->assertOk()
             ->assertJsonPath('user.appleId', 'apple-sub-new')
             ->assertJsonPath('user.name', 'Apple User')
+            ->assertJsonPath('isNewUser', true)
             ->assertJsonMissingPath('user.password');
+
+        $appleUser = collect($this->readUsers())->firstWhere('email', 'apple.new@example.test');
+        $this->assertIsArray($appleUser);
+        $appleWelcome = array_values(array_filter(
+            $this->readData()['notifications'] ?? [],
+            fn (array $item): bool => (int) ($item['userId'] ?? 0) === (int) $appleUser['id']
+                && ($item['type'] ?? null) === 'WELCOME',
+        ));
+        $this->assertCount(1, $appleWelcome);
+        $this->assertTrue($appleWelcome[0]['pushPendingForDevice']);
 
         $this->postJson('/api/auth/social', [
             'provider' => 'apple',
@@ -406,9 +448,15 @@ final class SocialAuthTest extends TestCase
 
     private function readUsers(): array
     {
+        $data = $this->readData();
+        return is_array($data['users'] ?? null) ? $data['users'] : [];
+    }
+
+    private function readData(): array
+    {
         $payload = DB::table('app_data')->where('id', 1)->value('data');
         $data = is_string($payload) ? json_decode($payload, true, 512, JSON_THROW_ON_ERROR) : $payload;
 
-        return is_array($data['users'] ?? null) ? $data['users'] : [];
+        return is_array($data) ? $data : [];
     }
 }

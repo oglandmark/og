@@ -13,6 +13,7 @@ final class SocialAccountService
         string $provider,
         array $identity,
         LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
         ?string $phone,
         bool $termsAccepted,
         ?string $displayName,
@@ -25,6 +26,7 @@ final class SocialAccountService
             $phone,
             $termsAccepted,
             $displayName,
+            $notifications,
         ): array {
             $data['users'] = array_values(array_filter($data['users'] ?? [], 'is_array'));
             $email = $identity['email'] ?? null;
@@ -68,7 +70,7 @@ final class SocialAccountService
                     $user['avatarUrl'] = $identity['picture'];
                 }
                 $data['users'][$userIndex] = $user;
-                return ['user' => $user];
+                return ['user' => $user, 'isNewUser' => false];
             }
 
             if (! is_string($email) || $email === '' || ! ($identity['emailVerified'] ?? false)) {
@@ -122,11 +124,22 @@ final class SocialAccountService
                 'createdAt' => $acceptedAt,
             ];
             $data['users'][] = $user;
+            $welcome = $notifications->createForRecipients($data, [$id],
+                OfficialPushNotificationTemplates::payload('WELCOME', [
+                    'deepLink' => '/(tabs)/home',
+                    'eventKey' => 'account:'.$id.':welcome',
+                    'deferPushUntilDevice' => true,
+                ]),
+            );
 
             unset($data['pendingRegistrations'][$email]);
             DB::table('auth_challenges')->where('email', $email)->where('purpose', 'signup')->delete();
 
-            return ['user' => $user];
+            return [
+                'user' => $user,
+                'isNewUser' => true,
+                'deliveries' => $welcome['deliveries'],
+            ];
         });
 
         if (isset($result['error']) || ($result['profileCompletionRequired'] ?? false)) {
@@ -141,8 +154,13 @@ final class SocialAccountService
             'expires_at' => now()->addHours($ttlHours),
             'created_at' => now(),
         ]);
+        $notifications->deliver($result['deliveries'] ?? []);
 
-        return ['user' => $result['user'], 'token' => $token];
+        return [
+            'user' => $result['user'],
+            'token' => $token,
+            'isNewUser' => ($result['isNewUser'] ?? false) === true,
+        ];
     }
 
     private function isPublicUser(array $user): bool

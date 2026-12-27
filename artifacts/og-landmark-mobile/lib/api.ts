@@ -391,6 +391,7 @@ export type SocialAuthPayload = {
 export type SocialAuthResponse = {
   user?: ApiUser;
   token?: string;
+  isNewUser?: boolean;
   profileCompletionRequired?: boolean;
   identity?: { name?: string | null; email?: string | null };
   error?: string;

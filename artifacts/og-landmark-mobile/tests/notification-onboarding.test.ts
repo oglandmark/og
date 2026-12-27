@@ -63,10 +63,14 @@ test('notification intro dismissal is stored separately per signed-in account', 
   );
 });
 
-test('email registration and verification arm the intro, which is consumed before display', () => {
+test('new registrations arm the intro, which is consumed before display', () => {
   assert.equal(
     (authContext.match(/notificationIntroEligibilityStorageKey\(mapped\.id\)/g) ?? []).length,
-    2,
+    3,
+  );
+  assert.match(
+    authContext,
+    /if \(res\.isNewUser\) \{[\s\S]*?notificationIntroEligibilityStorageKey\(mapped\.id\)/,
   );
   assert.match(rootLayout, /AsyncStorage\.getItem\(eligibilityKey\)/);
   assert.match(rootLayout, /registrationEligible,/);

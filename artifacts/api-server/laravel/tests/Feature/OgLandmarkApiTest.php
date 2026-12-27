@@ -460,6 +460,31 @@ final class OgLandmarkApiTest extends TestCase
         $this->assertSame('/(tabs)/home', $welcomeNotifications[0]['deepLink']);
         $this->assertTrue($welcomeNotifications[0]['pushPendingForDevice']);
 
+        Http::fake();
+        $this->withToken($registrationToken)->patchJson('/api/users/'.$userId.'/push-token', [
+            'pushToken' => 'ExpoPushToken[email-first-device]',
+            'deviceId' => 'email-first-device',
+            'platform' => 'ios',
+        ])->assertOk()->assertJsonPath('active', true);
+        Http::assertSent(fn ($request): bool =>
+            ($request->data()['data']['type'] ?? null) === 'WELCOME'
+            && $request->data()['to'] === 'ExpoPushToken[email-first-device]'
+        );
+        $afterPushRegistration = json_decode(
+            DB::table('app_data')->where('id', 1)->value('data'),
+            true,
+            512,
+            JSON_THROW_ON_ERROR,
+        );
+        $deliveredWelcome = array_values(array_filter(
+            $afterPushRegistration['notifications'] ?? [],
+            fn (array $item): bool => (int) ($item['userId'] ?? 0) === (int) $userId
+                && ($item['type'] ?? null) === 'WELCOME',
+        ));
+        $this->assertCount(1, $deliveredWelcome);
+        $this->assertFalse($deliveredWelcome[0]['pushPendingForDevice']);
+        $this->assertNotEmpty($deliveredWelcome[0]['pushDeliveredAt']);
+
         $this->withToken($registrationToken)->getJson('/api/auth/me')
             ->assertOk()->assertJsonPath('user.id', $userId);
         $login = $this->postJson('/api/auth/login', [

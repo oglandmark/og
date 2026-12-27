@@ -298,6 +298,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
       if (!res.user || !res.token) return { success: false, error: res.error ?? 'Social login failed' };
       const mapped = { ...mapApiUser(res.user), verificationStatus: 'verified' as const };
+      if (res.isNewUser) {
+        await AsyncStorage.setItem(
+          notificationIntroEligibilityStorageKey(mapped.id),
+          'eligible',
+        ).catch(() => undefined);
+      }
       await login(mapped);
       return { success: true };
     } catch (err: unknown) {

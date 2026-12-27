@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Services\AppleOAuthService;
 use App\Services\GoogleOAuthService;
 use App\Services\LegacyDataStore;
+use App\Services\NotificationDeliveryService;
 use App\Services\SocialAccountService;
 use App\Services\SocialIdentityVerifier;
 use Illuminate\Http\JsonResponse;
@@ -20,6 +21,7 @@ final class SocialAuthController extends Controller
     public function login(
         Request $request,
         LegacyDataStore $store,
+        NotificationDeliveryService $notifications,
         SocialIdentityVerifier $identities,
         SocialAccountService $accounts,
         AppleOAuthService $appleOAuth,
@@ -71,6 +73,7 @@ final class SocialAuthController extends Controller
             $provider,
             $identity,
             $store,
+            $notifications,
             isset($validated['phone']) ? trim($validated['phone']) : null,
             ($validated['termsAccepted'] ?? false) === true,
             isset($validated['displayName']) ? trim($validated['displayName']) : null,
@@ -96,6 +99,7 @@ final class SocialAuthController extends Controller
         return response()->json([
             'user' => $this->publicUser($result['user']),
             'token' => $result['token'],
+            'isNewUser' => ($result['isNewUser'] ?? false) === true,
         ]);
     }
 

@@ -65,7 +65,7 @@ export default function LoginScreen() {
         sheetRadius={30}
         sheetPaddingTop={compactLogin ? 14 : 27}
         brandTop={54}
-        contentGap={compactLogin ? 5 : 11}
+        contentGap={compactLogin ? 8 : 10}
         heroTitle={tr('authLoginHeading')}
         heroSubtitle={tr('authLoginSubtitle')}
         heroCopyTop={compactLogin ? 96 : 121}
@@ -167,7 +167,7 @@ export default function LoginScreen() {
         </Pressable>
       </View>
 
-      <View style={[styles.primaryButtonSpacing, compactLogin && styles.compactPrimaryButtonSpacing]}>
+      <View>
         <AuthPrimaryButton
           label={tr('authLoginSubmit')}
           accessibilityLabel={tr('authLoginSubmit')}
@@ -179,13 +179,11 @@ export default function LoginScreen() {
         />
       </View>
       <AuthDivider label={tr('authLoginDivider')} />
-      <View style={[styles.socialSpacing, compactLogin && styles.compactSocialSpacing]}>
-        <AuthSocialButtons
-          disabled={loading}
-          providers={['Google', 'Apple']}
-          onAuthenticated={() => router.replace('/(tabs)/profile')}
-        />
-      </View>
+      <AuthSocialButtons
+        disabled={loading}
+        providers={['Google', 'Apple']}
+        onAuthenticated={() => router.replace('/(tabs)/profile')}
+      />
       <View style={[styles.footerRow, compactLogin && styles.compactFooterRow]}>
         <Text style={[styles.footerText, { color: colors.marketplaceMuted }]}>{tr('noAccount')}</Text>
         <Pressable
@@ -223,12 +221,8 @@ const styles = StyleSheet.create({
   input: { flex: 1, minWidth: 0, borderWidth: 0, outlineWidth: 0, outlineColor: 'transparent', backgroundColor: 'transparent', fontFamily: 'Inter_400Regular', fontSize: 14, paddingVertical: 0 },
   passwordToggle: { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
   passwordToggleText: { fontFamily: 'Inter_500Medium', fontSize: 12 },
-  optionsRow: { width: '100%', minWidth: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap', marginTop: 3 },
+  optionsRow: { width: '100%', minWidth: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' },
   forgotPressable: { minWidth: 0, maxWidth: '56%', flexShrink: 1, alignItems: 'flex-end' },
-  primaryButtonSpacing: { marginTop: 4 },
-  compactPrimaryButtonSpacing: { marginTop: 0 },
-  socialSpacing: { marginTop: 12 },
-  compactSocialSpacing: { marginTop: 5 },
   rememberRow: { minWidth: 0, flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 9 },
   rememberCheck: { width: 22, height: 22, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
   rememberText: { flexShrink: 1, fontFamily: 'Inter_400Regular', fontSize: 13 },
@@ -241,7 +235,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 4,
     flexWrap: 'wrap',
-    marginTop: 6,
+    marginTop: 4,
     marginBottom: Platform.OS === 'android' ? 20 : 0,
     paddingTop: 0,
   },

@@ -6,6 +6,7 @@ import {
   Pressable,
   StyleSheet,
   View,
+  useWindowDimensions,
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -20,6 +21,8 @@ import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 
 export default function SignUpScreen() {
   const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
+  const compactSignup = height < 760;
   const colors = useColors();
   const { registerAPI, verifySignupEmail, resendSignupEmail } = useAuth();
   const { tr, isRTL } = useLanguage();
@@ -146,7 +149,7 @@ export default function SignUpScreen() {
       sheetTop={verificationEmail ? 308 : 186}
       sheetRadius={30}
       sheetPaddingTop={verificationEmail ? 28 : 24}
-      contentGap={verificationEmail ? 12 : 8}
+      contentGap={verificationEmail ? 12 : compactSignup ? 8 : 10}
       heroTitle={verificationEmail ? 'Verify your code' : tr('authCreateHeading')}
       heroSubtitle={verificationEmail ? `Enter the six-digit code sent to ${verificationEmail}.` : tr('authCreateSubtitle')}
       heroCopyTop={verificationEmail ? 218 : 118}
@@ -252,7 +255,7 @@ export default function SignUpScreen() {
             </NavyGradientSurface>
           )}
 
-          <View style={styles.inputStack}>
+          <View style={[styles.inputStack, compactSignup && styles.compactInputStack]}>
             <View style={styles.fieldGroup}>
               <Text style={[styles.inputLabel, { color: colors.marketplaceNavy }]}>{tr('authFullNamePlaceholder')}</Text>
               <View style={[styles.inputField, focusedField === 'name' && styles.inputFieldFocused, { backgroundColor: focusedField === 'name' ? colors.marketplaceSurface : colors.marketplaceInput, borderColor: focusedField === 'name' ? colors.marketplaceBlue : colors.marketplaceBorder, shadowColor: colors.marketplaceBlue }]}>
@@ -330,7 +333,8 @@ export default function SignUpScreen() {
 const styles = StyleSheet.create({
   errorBox: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 12, padding: 11 },
   errorText: { fontFamily: 'Inter_500Medium', fontSize: 12, flex: 1 },
-  inputStack: { gap: 8 },
+  inputStack: { gap: 12 },
+  compactInputStack: { gap: 8 },
   fieldGroup: { gap: 6 },
   inputLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginLeft: 4 },
   inputField: { height: 58, borderRadius: 20, borderWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16 },

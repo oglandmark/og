@@ -64,3 +64,13 @@ test('Terms and privacy consent uses one accessible polished control on registra
   assert.match(authUI, /textDecorationLine: 'underline'/);
   assert.match(authUI, /accessibilityRole="link"/);
 });
+
+test('Login and Sign Up use balanced compact and standard spacing', () => {
+  const login = read('app/(auth)/login.tsx');
+  const signup = read('app/(auth)/signup.tsx');
+
+  assert.match(login, /contentGap=\{compactLogin \? 8 : 10\}/);
+  assert.match(signup, /contentGap=\{verificationEmail \? 12 : compactSignup \? 8 : 10\}/);
+  assert.match(signup, /inputStack: \{ gap: 12 \}/);
+  assert.match(signup, /compactInputStack: \{ gap: 8 \}/);
+});

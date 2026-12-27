@@ -685,7 +685,14 @@ export function AuthSocialButtons({
                     <GoogleBrandMark />
                   )}
                 </View>
-                <Text style={[styles.socialLabel, { color: colors.marketplaceNavy }]}>{provider}</Text>
+                <Text
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.8}
+                  style={[styles.socialLabel, { color: colors.marketplaceNavy }]}
+                >
+                  {provider}
+                </Text>
               </>
             )}
           </Pressable>
@@ -937,19 +944,23 @@ const styles = StyleSheet.create({
   dividerRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: -2 },
   dividerLine: { flex: 1, height: 1 },
   dividerText: { fontFamily: 'Inter_400Regular', fontSize: 13, lineHeight: 18, letterSpacing: 0.1 },
-  socialRow: { flexDirection: 'row', gap: 12 },
+  socialRow: { width: '100%', minWidth: 0, alignSelf: 'stretch', flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   socialButton: {
-    flex: 1,
-    minWidth: 0,
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 124,
+    minWidth: 112,
+    maxWidth: '100%',
     height: 56,
     borderRadius: 17,
     borderWidth: 1,
     borderColor: 'transparent',
     backgroundColor: 'transparent',
     flexDirection: 'row',
-    gap: 8,
+    gap: 6,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: 8,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.08,
     shadowRadius: 9,
@@ -958,7 +969,7 @@ const styles = StyleSheet.create({
   socialIconCircle: { flexShrink: 0, width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   socialGoogleIcon: { flexShrink: 0, width: 26, height: 26, alignItems: 'center', justifyContent: 'center' },
   socialProviderLetter: { fontFamily: 'Inter_700Bold', fontSize: 14, lineHeight: 17 },
-  socialLabel: { minWidth: 0, flexShrink: 1, textAlign: 'center', fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20 },
+  socialLabel: { minWidth: 45, flexShrink: 1, textAlign: 'center', fontFamily: 'Inter_600SemiBold', fontSize: 14, lineHeight: 20, includeFontPadding: false },
   socialError: { fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 17, marginTop: 6, textAlign: 'center' },
   socialModalBackdrop: { flex: 1, alignItems: 'center', justifyContent: 'flex-end', paddingTop: 16 },
   socialModalCard: {

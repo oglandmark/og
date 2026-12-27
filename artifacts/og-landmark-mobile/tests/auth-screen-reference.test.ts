@@ -22,15 +22,15 @@ test('login keeps the reference hero, remembered state, social buttons, and gues
   assert.match(login, /placeholder="ahmed@email\.com"/);
   assert.match(login, /placeholder="ahmed@email\.com"[\s\S]*placeholderTextColor=\{colors\.marketplaceMuted\}/);
   assert.match(login, /placeholder="••••••••••"/);
-  assert.match(login, /socialSpacing: \{ marginTop: 12 \}/);
-  assert.match(login, /marginTop: 6/);
+  assert.match(login, /contentGap=\{compactLogin \? 8 : 10\}/);
+  assert.match(login, /marginTop: 4/);
   assert.doesNotMatch(login, /marginTop: 'auto'/);
   assert.match(login, /accessibilityRole="checkbox"[\s\S]*accessibilityState=\{\{ checked: true \}\}/);
   assert.match(login, /testID="login-forgot-password"/);
   assert.match(login, /providers=\{\['Google', 'Apple'\]\}/);
   assert.match(login, /authLoginSubmit/);
-  assert.match(login, /Haptics\.notificationAsync\(Haptics\.NotificationFeedbackType\.Success\);\s*router\.replace\('\/\(tabs\)'\);/);
-  assert.doesNotMatch(login, /router\.replace\('\/\(tabs\)\/profile'\)/);
+  assert.match(login, /Haptics\.notificationAsync\(Haptics\.NotificationFeedbackType\.Success\);\s*router\.replace\('\/\(tabs\)\/profile'\);/);
+  assert.match(login, /onPress=\{\(\) => router\.replace\('\/\(tabs\)'\)\}/);
   assert.match(login, /StatusBar style="light"/);
   assert.match(login, /testID="login-continue-as-guest"/);
   assert.match(login, /guestPressable:\s*\{[^}]*minHeight: 32/);
@@ -41,23 +41,29 @@ test('login keeps the reference hero, remembered state, social buttons, and gues
   assert.match(authUI, /RadialGradient/);
   assert.match(authUI, /borderTopLeftRadius: sheetRadius/);
   assert.match(authUI, /colors\.authActionStart/);
-  assert.match(authUI, /colors\.authGoogleBrand/);
+  assert.match(authUI, /function GoogleBrandMark\(\)/);
+  assert.match(authUI, /fill="#4285F4"/);
+  assert.match(authUI, /fill="#34A853"/);
+  assert.match(authUI, /fill="#FBBC05"/);
+  assert.match(authUI, /fill="#EA4335"/);
   assert.match(authUI, /provider === 'Apple' \?/);
   assert.match(authUI, /name="apple" brand/);
-  assert.match(authUI, /name="google" brand/);
+  assert.doesNotMatch(authUI, /name="google" brand/);
   assert.doesNotMatch(authUI, /<Text[^>]*>A<\/Text>/);
   assert.match(authUI, /showArrow = false/);
 });
 
-test('login helper links and social labels shrink or wrap on narrow screens', () => {
+test('login helper links and social labels fit without clipping on narrow screens', () => {
   assert.match(login, /optionsRow:\s*\{[^}]*flexWrap: 'wrap'/);
   assert.match(login, /forgotPressable:\s*\{[^}]*maxWidth: '56%'[^}]*flexShrink: 1/);
   assert.match(login, /rememberRow:\s*\{[^}]*minWidth: 0[^}]*flexShrink: 1/);
   assert.match(login, /footerRow:\s*\{[\s\S]*?flexWrap: 'wrap'/);
   assert.match(login, /guestPressable:\s*\{[^}]*width: '100%'[^}]*alignItems: 'center'/);
   assert.match(authUI, /content:\s*\{[\s\S]*?minWidth: 0/);
-  assert.match(authUI, /socialButton:\s*\{[^}]*minWidth: 0/);
+  assert.match(authUI, /socialRow:\s*\{[^}]*flexWrap: 'wrap'/);
+  assert.match(authUI, /socialButton:\s*\{[^}]*flexBasis: 124[^}]*minWidth: 112/);
   assert.match(authUI, /socialLabel:\s*\{[^}]*flexShrink: 1/);
+  assert.match(authUI, /numberOfLines=\{1\}[\s\S]*adjustsFontSizeToFit[\s\S]*minimumFontScale=\{0\.8\}/);
 });
 
 test('signup follows the reference field order and keeps the single public User account', () => {

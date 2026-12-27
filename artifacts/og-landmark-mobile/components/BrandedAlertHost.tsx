@@ -26,6 +26,7 @@ type BrandedAlertRequest = {
   message: string;
   buttons: AlertButton[];
   options?: AlertOptions;
+  variant?: 'success';
   prompt?: {
     type: AlertType;
     defaultValue: string;
@@ -48,6 +49,26 @@ function publish(request: Omit<BrandedAlertRequest, 'id'>) {
   } else {
     pendingRequests.push(completeRequest);
   }
+}
+
+export function showBrandedSuccessAlert({
+  title,
+  message,
+  buttonText,
+  onContinue,
+}: {
+  title: string;
+  message: string;
+  buttonText: string;
+  onContinue: () => void;
+}) {
+  publish({
+    title,
+    message,
+    buttons: [{ text: buttonText, onPress: onContinue }],
+    options: { cancelable: false },
+    variant: 'success',
+  });
 }
 
 function installBrandedAlertBridge() {
@@ -130,12 +151,19 @@ function AlertDialog({
     buttons.every((button) => (button.text ?? '').length <= 14);
   const canDismissFromScrim = request.options?.cancelable === true;
   const isDestructive = buttons.some((button) => button.style === 'destructive');
+  const isSuccess = request.variant === 'success';
 
   const getPromptValue = (): PromptValue => (
     isLoginPassword ? { login, password } : value
   );
 
-  const iconName = isPrompt ? 'edit-3' : isDestructive ? 'alert-triangle' : 'info';
+  const iconName = isPrompt
+    ? 'edit-3'
+    : isDestructive
+      ? 'alert-triangle'
+      : isSuccess
+        ? 'check-circle'
+        : 'info';
   const maxDialogHeight = Math.max(280, height - insets.top - insets.bottom - 36);
 
   return (
@@ -171,8 +199,17 @@ function AlertDialog({
             contentContainerStyle={styles.dialogContent}
           >
             <View style={styles.headingRow}>
-              <View style={[styles.iconBadge, { backgroundColor: colors.marketplaceLightBlue }]}>
-                <Feather name={iconName} size={17} color={colors.marketplaceBlue} />
+              <View
+                style={[
+                  styles.iconBadge,
+                  { backgroundColor: isSuccess ? `${colors.marketplaceBlue}18` : colors.marketplaceLightBlue },
+                ]}
+              >
+                <Feather
+                  name={iconName}
+                  size={17}
+                  color={colors.marketplaceBlue}
+                />
               </View>
               <View style={styles.headingText}>
                 {request.title ? (

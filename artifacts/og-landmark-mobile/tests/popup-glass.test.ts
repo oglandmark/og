@@ -80,6 +80,9 @@ test('native alerts and text prompts render through the branded app dialog host'
   const layout = source('../app/_layout.tsx');
   assert.match(host, /NativeAlert\.alert\s*=/);
   assert.match(host, /NativeAlert\.prompt\s*=/);
+  assert.match(host, /export function showBrandedSuccessAlert/);
+  assert.match(host, /variant: 'success'/);
+  assert.match(host, /check-circle/);
   assert.match(host, /pendingRequests/);
   assert.match(host, /<Modal/);
   assert.match(host, /PopupGlassSurface/);

@@ -24,6 +24,8 @@ test('Google and Apple social login collect verified identity and complete requi
   assert.match(authUI, /startAppleOAuth\(returnUri\)/);
   assert.match(authUI, /callbackParams\.get\('error'\) === 'cancelled'/);
   assert.match(authUI, /profileCompletionRequired/);
+  assert.match(authUI, /showBrandedSuccessAlert\(\{[\s\S]*authSocialLoginSuccessTitle[\s\S]*onContinue: onAuthenticated/);
+  assert.doesNotMatch(authUI, /setPendingSocialPayload\(null\);\s*onAuthenticated\(\);/);
   assert.match(authUI, /animationType="slide"/);
   assert.match(authUI, /KeyboardStickyView/);
   assert.match(authUI, /function GoogleBrandMark\(\)/);
@@ -46,6 +48,9 @@ test('Google and Apple social login collect verified identity and complete requi
   assert.match(api, /provider: 'google' \| 'apple'/);
   assert.match(api, /\/api\/auth\/social/);
   assert.match(api, /\/api\/auth\/google\/start/);
+  assert.match(read('components/BrandedAlertHost.tsx'), /variant: 'success'/);
+  assert.match(read('components/BrandedAlertHost.tsx'), /check-circle/);
+  assert.match(read('lib/i18n.ts'), /authSocialLoginSuccessMessage:/);
   assert.match(login, /providers=\{\['Google', 'Apple'\]\}/);
   assert.match(signup, /providers=\{\['Google', 'Apple'\]\}/);
   assert.doesNotMatch(authUI, /Coming Soon|authSocialComingSoon/);

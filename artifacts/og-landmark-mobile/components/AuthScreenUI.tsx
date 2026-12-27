@@ -33,6 +33,7 @@ import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { glassControlStyle, primaryCtaShadowStyle } from '@/components/glassControls';
 import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import { NavyGradientPressable } from '@/components/NavyGradientPressable';
+import { showBrandedSuccessAlert } from '@/components/BrandedAlertHost';
 
 const AUTH_SHEET_TOP = 264;
 WebBrowser.maybeCompleteAuthSession();
@@ -486,7 +487,12 @@ export function AuthSocialButtons({
       if (result.success) {
         setProfileModalVisible(false);
         setPendingSocialPayload(null);
-        onAuthenticated();
+        showBrandedSuccessAlert({
+          title: tr('authSocialLoginSuccessTitle'),
+          message: tr('authSocialLoginSuccessMessage'),
+          buttonText: tr('continueBtn'),
+          onContinue: onAuthenticated,
+        });
         return;
       }
       if (result.profileCompletionRequired) {

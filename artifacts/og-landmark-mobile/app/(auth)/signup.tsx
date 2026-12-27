@@ -12,13 +12,11 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import * as Haptics from 'expo-haptics';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
-import { AuthDivider, AuthPrimaryButton, AuthScreenFrame, AuthSocialButtons } from '@/components/AuthScreenUI';
+import { AuthDivider, AuthPrimaryButton, AuthScreenFrame, AuthSocialButtons, TermsPrivacyConsent } from '@/components/AuthScreenUI';
 import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useColors } from '@/hooks/useColors';
-import { glassControlStyle } from '@/components/glassControls';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
-import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 
 export default function SignUpScreen() {
   const insets = useSafeAreaInsets();
@@ -301,23 +299,14 @@ export default function SignUpScreen() {
             </View>
           </View>
 
-          <View style={styles.termsRow}>
-            <NavyGradientPressable
-              onPress={() => { setTermsAccepted((value) => !value); setError(''); }}
-              accessibilityRole="checkbox"
-              accessibilityState={{ checked: termsAccepted }}
-              accessibilityLabel="Agree to the Terms and Privacy Policy"
-              style={[styles.checkbox, glassControlStyle(colors, termsAccepted ? 'gold' : 'secondary')]}
-            >
-              {termsAccepted && <Feather name="check" size={14} color={colors.action} />}
-            </NavyGradientPressable>
-            <Text style={[styles.termsText, { color: colors.authMuted }]}>
-              {tr('authTermsPrefix')}{' '}
-              <Text onPress={openTerms} style={[styles.termsLink, { color: colors.marketplaceBlue }]}>{tr('authTermsLink')}</Text>
-              {' & '}
-              <Text onPress={openPrivacy} style={[styles.termsLink, { color: colors.marketplaceBlue }]}>{tr('authPrivacyLink')}</Text>
-            </Text>
-          </View>
+          <TermsPrivacyConsent
+            checked={termsAccepted}
+            invalid={error === tr('authAcceptTermsError')}
+            onToggle={() => { setTermsAccepted((value) => !value); setError(''); }}
+            onOpenTerms={openTerms}
+            onOpenPrivacy={openPrivacy}
+            testID="signup-terms-consent"
+          />
 
           <AuthPrimaryButton label={tr('createAccountBtn')} accessibilityLabel={tr('createAccountBtn')} loading={loading} onPress={() => { void handleRegister(); }} variant="navy" />
           <AuthDivider label={tr('authSignupDivider')} />
@@ -351,10 +340,6 @@ const styles = StyleSheet.create({
   passwordToggleText: { fontFamily: 'Inter_500Medium', fontSize: 12 },
   strengthBars: { flexDirection: 'row', gap: 6, paddingHorizontal: 4, marginTop: 5 },
   strengthBar: { flex: 1, height: 4, borderRadius: 3 },
-  termsRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 1 },
-  checkbox: { width: 20, height: 20, borderWidth: 1, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
-  termsText: { flex: 1, fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18 },
-  termsLink: { fontFamily: 'Inter_700Bold' },
   footerRow: { flexDirection: 'row', justifyContent: 'center', gap: 4, flexWrap: 'wrap', marginTop: 'auto', paddingTop: 8 },
   footerText: { fontFamily: 'Inter_400Regular', fontSize: 13 },
   footerLink: { fontFamily: 'Inter_700Bold', fontSize: 13 },

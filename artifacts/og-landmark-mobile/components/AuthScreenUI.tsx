@@ -358,6 +358,74 @@ function GoogleBrandMark() {
   );
 }
 
+export function TermsPrivacyConsent({
+  checked,
+  invalid = false,
+  onToggle,
+  onOpenTerms,
+  onOpenPrivacy,
+  testID,
+}: {
+  checked: boolean;
+  invalid?: boolean;
+  onToggle: () => void;
+  onOpenTerms: () => void;
+  onOpenPrivacy: () => void;
+  testID: string;
+}) {
+  const colors = useColors();
+  const { tr, isRTL } = useLanguage();
+  const label = `${tr('authTermsPrefix')} ${tr('authTermsLink')} & ${tr('authPrivacyLink')}`;
+
+  return (
+    <View
+      style={[
+        styles.termsConsentCard,
+        {
+          flexDirection: isRTL ? 'row-reverse' : 'row',
+          backgroundColor: invalid ? `${colors.destructive}0D` : checked ? colors.marketplaceLightBlue : colors.marketplaceSurface,
+          borderColor: invalid ? colors.destructive : checked ? colors.marketplaceBlue : colors.marketplaceBorder,
+        },
+      ]}
+    >
+      <NavyGradientPressable
+        onPress={onToggle}
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked }}
+        accessibilityLabel={label}
+        testID={testID}
+        hitSlop={6}
+        style={({ pressed }) => [
+          styles.termsConsentToggle,
+          pressed && styles.termsConsentTogglePressed,
+        ]}
+      >
+        <View
+          style={[
+            styles.termsConsentBox,
+            {
+              backgroundColor: checked ? colors.marketplaceBlue : colors.marketplaceSurface,
+              borderColor: checked ? colors.marketplaceBlue : colors.marketplaceMuted,
+            },
+          ]}
+        >
+          {checked && <Feather name="check" size={14} color={colors.marketplaceSurface} />}
+        </View>
+      </NavyGradientPressable>
+      <Text style={[styles.termsConsentCopy, { color: colors.authMuted }]}>
+        {tr('authTermsPrefix')}{' '}
+        <Text accessibilityRole="link" onPress={onOpenTerms} style={[styles.termsConsentLink, { color: colors.marketplaceBlue }]}>
+          {tr('authTermsLink')}
+        </Text>
+        {' & '}
+        <Text accessibilityRole="link" onPress={onOpenPrivacy} style={[styles.termsConsentLink, { color: colors.marketplaceBlue }]}>
+          {tr('authPrivacyLink')}
+        </Text>
+      </Text>
+    </View>
+  );
+}
+
 type SocialProvider = 'Google' | 'Apple';
 const UNCONFIGURED_GOOGLE_CLIENT_ID = 'unconfigured';
 
@@ -750,24 +818,14 @@ export function AuthSocialButtons({
                     />
                   </View>
                 </View>
-                <View style={styles.socialTermsRow}>
-                  <NavyGradientPressable
-                    onPress={() => { setProfileTermsAccepted((value) => !value); setSocialError(''); }}
-                    accessibilityRole="checkbox"
-                    accessibilityState={{ checked: profileTermsAccepted }}
-                    accessibilityLabel="Agree to the Terms and Privacy Policy"
-                    testID="auth-social-terms"
-                    style={[styles.socialTermsCheckbox, glassControlStyle(colors, profileTermsAccepted ? 'gold' : 'secondary')]}
-                  >
-                    {profileTermsAccepted && <Feather name="check" size={13} color={colors.action} />}
-                  </NavyGradientPressable>
-                  <Text style={[styles.socialTermsText, { color: colors.authMuted }]}>
-                    {tr('authTermsPrefix')}{' '}
-                    <Text onPress={openTerms} style={{ color: colors.marketplaceBlue }}>{tr('authTermsLink')}</Text>
-                    {' & '}
-                    <Text onPress={openPrivacy} style={{ color: colors.marketplaceBlue }}>{tr('authPrivacyLink')}</Text>
-                  </Text>
-                </View>
+                <TermsPrivacyConsent
+                  checked={profileTermsAccepted}
+                  invalid={socialError === tr('authAcceptTermsError')}
+                  onToggle={() => { setProfileTermsAccepted((value) => !value); setSocialError(''); }}
+                  onOpenTerms={openTerms}
+                  onOpenPrivacy={openPrivacy}
+                  testID="auth-social-terms"
+                />
                 {!!socialError && (
                   <Text accessibilityRole="alert" style={[styles.socialError, { color: colors.destructive }]}>
                     {socialError}
@@ -969,8 +1027,11 @@ const styles = StyleSheet.create({
     outlineWidth: 0,
     backgroundColor: 'transparent',
   },
-  socialTermsRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingTop: 2 },
-  socialTermsCheckbox: { width: 23, height: 23, flexShrink: 0, borderWidth: 1, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
-  socialTermsText: { flex: 1, paddingTop: 2, fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 19 },
+  termsConsentCard: { minHeight: 58, flexShrink: 0, alignItems: 'center', gap: 2, borderWidth: 1, borderRadius: 15, paddingHorizontal: 7, paddingVertical: 6 },
+  termsConsentToggle: { width: 44, height: 44, flexShrink: 0, alignItems: 'center', justifyContent: 'center', borderRadius: 12 },
+  termsConsentTogglePressed: { opacity: 0.72, transform: [{ scale: 0.97 }] },
+  termsConsentBox: { width: 23, height: 23, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderRadius: 7 },
+  termsConsentCopy: { flex: 1, minWidth: 0, fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 19 },
+  termsConsentLink: { fontFamily: 'Inter_700Bold', textDecorationLine: 'underline' },
   socialModalFooter: { borderTopWidth: 1, paddingHorizontal: 22, paddingTop: 14 },
 });

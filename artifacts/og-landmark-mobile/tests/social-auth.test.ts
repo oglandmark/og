@@ -50,3 +50,17 @@ test('Google and Apple social login collect verified identity and complete requi
   assert.match(signup, /providers=\{\['Google', 'Apple'\]\}/);
   assert.doesNotMatch(authUI, /Coming Soon|authSocialComingSoon/);
 });
+
+test('Terms and privacy consent uses one accessible polished control on registration flows', () => {
+  const authUI = read('components/AuthScreenUI.tsx');
+  const signup = read('app/(auth)/signup.tsx');
+
+  assert.match(signup, /<TermsPrivacyConsent[\s\S]*?testID="signup-terms-consent"/);
+  assert.match(authUI, /<TermsPrivacyConsent[\s\S]*?testID="auth-social-terms"/);
+  assert.match(authUI, /accessibilityRole="checkbox"/);
+  assert.match(authUI, /accessibilityState=\{\{ checked \}\}/);
+  assert.match(authUI, /invalid \? colors\.destructive/);
+  assert.match(authUI, /termsConsentToggle: \{ width: 44, height: 44/);
+  assert.match(authUI, /textDecorationLine: 'underline'/);
+  assert.match(authUI, /accessibilityRole="link"/);
+});

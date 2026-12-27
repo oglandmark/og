@@ -26,14 +26,17 @@ test('production iOS uses the supported Xcode image configured for preview', () 
   );
 });
 
-test('Android test APK uses the requested package and installable build code', () => {
+test('Android real-estate release uses its package and requested version', () => {
   assert.equal(appConfig.orientation, 'portrait');
   assert.equal(appConfig.ios.bundleIdentifier, 'com.oglandmark.app');
-  assert.equal(appConfig.android.package, 'com.oglandmark.app');
-  assert.equal(appConfig.android.versionCode, 70);
+  assert.equal(appConfig.android.package, 'com.oglandmark.realestate');
+  assert.equal(appConfig.android.version, '6.1.5');
+  assert.equal(appConfig.android.versionCode, 2);
   assert.ok(appConfig.scheme.includes('com.oglandmark.app'));
   assert.equal(easConfig.build.preview.android.buildType, 'apk');
   assert.equal(easConfig.build.preview.distribution, 'internal');
+  assert.equal(easConfig.build.production.android.buildType, 'app-bundle');
+  assert.equal(easConfig.build.production.distribution, 'store');
 });
 
 test('Expo build metadata matches the connected owner and existing project', () => {

@@ -210,3 +210,17 @@ mtime_ms = 1798437004091
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/1de6a794-d4fa-43b1-82cb-ac45f80f1e5b/8599a3e2-dfbb-4a07-b038-68a48a3b709b"
 storage_version_token = "1798437015152977"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "k1KugT7Ac7h5hPJvfMsSo"
+uri = "file://generated-artifacts/og-landmark-ios-8.3.7-build-77.ipa"
+type = "unspecified"
+title = "OG Landmark iOS 8.3.7 build 77"
+description = "Production IPA for com.oglandmark.app, version 8.3.7, build 77. Not submitted to the App Store."
+logical_id = "d957a2bc-098b-4dd4-9701-64a2925f08e6"
+content_hash = "sha256:517ff662f8bf54a600ba62c4f11cf9b4a390995c062fcfc04f8ca82ffdee85ac"
+size = 36699361
+mtime_ms = 1798437719487
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/d957a2bc-098b-4dd4-9701-64a2925f08e6/cba297e7-f3eb-4b7c-91df-578f02234606"
+storage_version_token = "1798437734948768"
+content_type = "application/octet-stream"

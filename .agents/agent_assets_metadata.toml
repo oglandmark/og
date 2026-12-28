@@ -224,3 +224,17 @@ mtime_ms = 1798437719487
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/d957a2bc-098b-4dd4-9701-64a2925f08e6/cba297e7-f3eb-4b7c-91df-578f02234606"
 storage_version_token = "1798437734948768"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "sfXofwrHjU0GVTux_SPxU"
+uri = "file://generated-artifacts/og-landmark-realestate-9.3.8-build-78.aab"
+type = "unspecified"
+title = "OG Landmark Android 9.3.8 build 78"
+description = "Production AAB for com.oglandmark.realestate. The archive’s SHA1 signing certificate matches the Play Console fingerprint in your screenshot. Not submitted to Google Play."
+logical_id = "07e423bc-c0ca-4ff6-8482-002992a651ea"
+content_hash = "sha256:4427c2c3b2f8f8b747c4f7f8dbb0bbc265435e70f629b5e48f9b34303c748b2a"
+size = 92576070
+mtime_ms = 1798442979906
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/07e423bc-c0ca-4ff6-8482-002992a651ea/a79e8795-ef29-402f-88ab-505845697d99"
+storage_version_token = "1798443007980345"
+content_type = "application/octet-stream"

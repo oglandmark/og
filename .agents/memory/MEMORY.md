@@ -12,6 +12,7 @@
 - [Neon auth schema](neon-auth-schema.md) — app_data alone is insufficient; auth tables must exist before production auth flows are exercised.
 - [Expo GitHub build dispatch](expo-github-build-dispatch.md) — align owner slug, verify the Expo account can access the app entity, and confirm the GitHub ref before builds.
 - [EAS environment project matching](eas-environment-project-id.md) — production variables must be added to the exact EAS project ID used by the build.
+- [Expo platform release versions](expo-platform-version-branches.md) — static Expo config has one user-facing version; use release-specific branches when iOS and Android versions must differ.
 - [EAS build log redaction](eas-build-log-redaction.md) — startup logs can print project environment-variable values; avoid raw log output and redact before review.
 - [Play Store crash diagnostics](playstore-crash-diagnostics.md) — Expo MCP Android Vitals lookup needs a Google Service Account key configured in the Expo account.
 - [Plot calculator geometry](plot-calculator-geometry.md) — irregular plots need diagonals for exact triangulation; side-only results must be labelled estimates or declined.

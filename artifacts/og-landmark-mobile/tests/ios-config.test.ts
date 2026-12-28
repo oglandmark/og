@@ -26,10 +26,10 @@ test('production iOS uses the supported Xcode image configured for preview', () 
   );
 });
 
-test('Android real-estate release uses its package and requested version', () => {
+test('Android release uses the new package and requested version', () => {
   assert.equal(appConfig.orientation, 'portrait');
   assert.equal(appConfig.ios.bundleIdentifier, 'com.oglandmark.app');
-  assert.equal(appConfig.android.package, 'com.oglandmark.realestate');
+  assert.equal(appConfig.android.package, 'com.oglandmark.real');
   assert.equal(appConfig.android.version, '6.1.5');
   assert.equal(appConfig.android.versionCode, 2);
   assert.ok(appConfig.scheme.includes('com.oglandmark.app'));

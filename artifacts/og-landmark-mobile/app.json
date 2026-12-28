@@ -21,7 +21,7 @@
       }
     },
     "android": {
-      "package": "com.oglandmark.realestate",
+      "package": "com.oglandmark.real",
       "version": "6.1.5",
       "versionCode": 2,
       "softwareKeyboardLayoutMode": "resize",

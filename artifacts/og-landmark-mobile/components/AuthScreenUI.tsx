@@ -449,10 +449,7 @@ export function AuthSocialButtons({
   const isExpoGoPreview = Constants.executionEnvironment === ExecutionEnvironment.StoreClient
     && Constants.appOwnership === 'expo';
   const googleIosClientId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID?.trim() || undefined;
-  const googleAndroidClientId =
-    process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID_app?.trim()
-    || process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID?.trim()
-    || undefined;
+  const googleAndroidClientId = process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID_real?.trim() || undefined;
   const googleWebClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID?.trim() || undefined;
   const [googleRequest, , promptGoogleAsync] = Google.useIdTokenAuthRequest(
     {
@@ -517,9 +514,9 @@ export function AuthSocialButtons({
     const hasClientId = isExpoGoPreview
       ? Boolean(googleWebClientId)
       : Platform.OS === 'ios'
-      ? Boolean(googleIosClientId || googleWebClientId)
+      ? Boolean(googleIosClientId)
       : Platform.OS === 'android'
-        ? Boolean(googleAndroidClientId || googleWebClientId)
+        ? Boolean(googleAndroidClientId)
         : Boolean(googleWebClientId);
     if (!hasClientId || (!isExpoGoPreview && !googleRequest)) {
       setSocialError(tr('authSocialGoogleNotConfigured'));

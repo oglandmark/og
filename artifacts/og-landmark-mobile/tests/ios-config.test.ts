@@ -15,7 +15,6 @@ const easConfig = JSON.parse(readFileSync(
 test('iOS keeps the production bundle ID and enables iPad support', () => {
   assert.equal(appConfig.ios.bundleIdentifier, 'com.oglandmark.app');
   assert.equal(appConfig.ios.supportsTablet, true);
-  assert.equal(appConfig.version, '8.3.7');
   assert.equal(appConfig.ios.buildNumber, '77');
 });
 
@@ -29,8 +28,9 @@ test('production iOS uses the supported Xcode image configured for preview', () 
 test('Android release uses the new package and requested version', () => {
   assert.equal(appConfig.orientation, 'portrait');
   assert.equal(appConfig.ios.bundleIdentifier, 'com.oglandmark.app');
-  assert.equal(appConfig.android.package, 'com.oglandmark.real');
-  assert.equal(appConfig.android.versionCode, 2);
+  assert.equal(appConfig.android.package, 'com.oglandmark.realestate');
+  assert.equal(appConfig.version, '9.3.8');
+  assert.equal(appConfig.android.versionCode, 78);
   assert.ok(appConfig.scheme.includes('com.oglandmark.app'));
   assert.equal(easConfig.build.preview.android.buildType, 'apk');
   assert.equal(easConfig.build.preview.distribution, 'internal');

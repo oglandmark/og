@@ -15,7 +15,8 @@ const easConfig = JSON.parse(readFileSync(
 test('iOS keeps the production bundle ID and enables iPad support', () => {
   assert.equal(appConfig.ios.bundleIdentifier, 'com.oglandmark.app');
   assert.equal(appConfig.ios.supportsTablet, true);
-  assert.equal(appConfig.ios.buildNumber, '77');
+  assert.equal(appConfig.version, '9.3.8');
+  assert.equal(appConfig.ios.buildNumber, '78');
 });
 
 test('production iOS uses the supported Xcode image configured for preview', () => {

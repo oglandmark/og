@@ -238,3 +238,17 @@ mtime_ms = 1798442979906
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/07e423bc-c0ca-4ff6-8482-002992a651ea/a79e8795-ef29-402f-88ab-505845697d99"
 storage_version_token = "1798443007980345"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "zPwOZ8WBfUOx_Yb7kpROR"
+uri = "file://generated-artifacts/og-landmark-ios-9.3.8-build-78.ipa"
+type = "unspecified"
+title = "OG Landmark iOS 9.3.8 build 78"
+description = "Production IPA for com.oglandmark.app. Archive metadata confirms version 9.3.8 and build 78. App Store auto-submit was disabled."
+logical_id = "0eb3bbc5-80fb-492b-950c-db08b5503e9b"
+content_hash = "sha256:8ace6a078b33caab781b33ff43cdca688a5c51e74131940c345f113acc03193e"
+size = 36700062
+mtime_ms = 1798523376211
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/0eb3bbc5-80fb-492b-950c-db08b5503e9b/b504b4b4-9b9a-43c0-8b0a-112a82182f30"
+storage_version_token = "1798523389066657"
+content_type = "application/octet-stream"

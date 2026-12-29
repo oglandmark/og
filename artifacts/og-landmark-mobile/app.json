@@ -2,7 +2,7 @@
   "expo": {
     "name": "OG Landmark",
     "slug": "og-landmark-uin4dnqfp8-zl28mrpom",
-    "version": "9.3.8",
+    "version": "6.2.6",
     "orientation": "portrait",
     "icon": "./assets/images/og-landmark-launcher-icon.png",
     "scheme": [
@@ -22,7 +22,7 @@
     },
     "android": {
       "package": "com.oglandmark.realestate",
-      "versionCode": 78,
+      "versionCode": 79,
       "softwareKeyboardLayoutMode": "resize",
       "icon": "./assets/images/og-landmark-launcher-icon.png",
       "adaptiveIcon": {

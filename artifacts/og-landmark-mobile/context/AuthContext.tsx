@@ -72,6 +72,7 @@ type AuthContextValue = {
   loginSocial: (payload: SocialAuthPayload) => Promise<{
     success: boolean;
     error?: string;
+    code?: string;
     profileCompletionRequired?: boolean;
     identity?: { name?: string | null; email?: string | null };
   }>;
@@ -284,6 +285,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   ): Promise<{
     success: boolean;
     error?: string;
+    code?: string;
     profileCompletionRequired?: boolean;
     identity?: { name?: string | null; email?: string | null };
   }> => {
@@ -307,7 +309,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       await login(mapped);
       return { success: true };
     } catch (err: unknown) {
-      return { success: false, error: err instanceof Error ? err.message : 'Social login failed' };
+      return {
+        success: false,
+        error: err instanceof Error ? err.message : 'Social login failed',
+        code: err instanceof ApiRequestError ? err.code : undefined,
+      };
     }
   }, [login]);
 

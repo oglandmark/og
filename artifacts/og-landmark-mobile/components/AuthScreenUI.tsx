@@ -1,5 +1,6 @@
 import React, { type ReactNode, useRef, useState } from 'react';
 import {
+  Alert,
   ActivityIndicator,
   Keyboard,
   Modal,
@@ -432,10 +433,12 @@ const UNCONFIGURED_GOOGLE_CLIENT_ID = 'unconfigured';
 
 export function AuthSocialButtons({
   disabled,
+  intent,
   providers = ['Google', 'Apple'],
   onAuthenticated,
 }: {
   disabled: boolean;
+  intent: 'login' | 'signup';
   onAuthenticated: () => void;
   providers?: SocialProvider[];
 }) {
@@ -449,7 +452,7 @@ export function AuthSocialButtons({
   const isExpoGoPreview = Constants.executionEnvironment === ExecutionEnvironment.StoreClient
     && Constants.appOwnership === 'expo';
   const googleIosClientId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID?.trim() || undefined;
-  const googleAndroidClientId = process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID_real?.trim() || undefined;
+  const googleAndroidClientId = process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID_realestate?.trim() || undefined;
   const googleWebClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID?.trim() || undefined;
   const [googleRequest, , promptGoogleAsync] = Google.useIdTokenAuthRequest(
     {
@@ -477,10 +480,11 @@ export function AuthSocialButtons({
 
   async function submitSocialPayload(payload: SocialAuthPayload) {
     const provider = payload.provider;
+    const authPayload = { ...payload, intent };
     setBusyProvider(provider);
     setSocialError('');
     try {
-      const result = await loginSocial(payload);
+      const result = await loginSocial(authPayload);
       if (result.success) {
         setProfileModalVisible(false);
         setPendingSocialPayload(null);
@@ -493,11 +497,22 @@ export function AuthSocialButtons({
         return;
       }
       if (result.profileCompletionRequired) {
-        setPendingSocialPayload(payload);
+        setPendingSocialPayload(authPayload);
         setProfileName(result.identity?.name?.trim() || payload.displayName?.trim() || '');
         setProfilePhone('');
         setProfileTermsAccepted(false);
         setProfileModalVisible(true);
+        return;
+      }
+      if (intent === 'login' && result.code === 'SOCIAL_ACCOUNT_NOT_FOUND') {
+        Alert.alert(
+          tr('authSocialAccountNotFoundTitle'),
+          tr('authSocialAccountNotFoundMessage'),
+          [{
+            text: tr('authSocialSignUpAction'),
+            onPress: () => router.push('/(auth)/signup'),
+          }],
+        );
         return;
       }
       setSocialError(result.error || (provider === 'google'

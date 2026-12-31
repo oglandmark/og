@@ -19,7 +19,7 @@ test('Google and Apple social login collect verified identity and complete requi
   assert.match(authUI, /startGoogleOAuth\(googleWebClientId!, returnUri\)/);
   assert.match(authUI, /UNCONFIGURED_GOOGLE_CLIENT_ID/);
   assert.match(authUI, /Platform\.OS === 'ios'[\s\S]*?Boolean\(googleIosClientId\)/);
-  assert.match(authUI, /EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID_real/);
+  assert.match(authUI, /EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID_realestate/);
   assert.match(authUI, /Platform\.OS === 'android'[\s\S]*?Boolean\(googleAndroidClientId\)/);
   assert.doesNotMatch(authUI, /EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID_app/);
   assert.match(authUI, /AppleAuthentication\.signInAsync/);
@@ -27,6 +27,9 @@ test('Google and Apple social login collect verified identity and complete requi
   assert.match(authUI, /startAppleOAuth\(returnUri\)/);
   assert.match(authUI, /callbackParams\.get\('error'\) === 'cancelled'/);
   assert.match(authUI, /profileCompletionRequired/);
+  assert.match(authUI, /const authPayload = \{ \.\.\.payload, intent \}/);
+  assert.match(authUI, /result\.code === 'SOCIAL_ACCOUNT_NOT_FOUND'/);
+  assert.match(authUI, /Alert\.alert\([\s\S]*authSocialAccountNotFoundTitle[\s\S]*authSocialSignUpAction[\s\S]*router\.push\('\/\(auth\)\/signup'\)/);
   assert.match(authUI, /showBrandedSuccessAlert\(\{[\s\S]*authSocialLoginSuccessTitle[\s\S]*onContinue: onAuthenticated/);
   assert.doesNotMatch(authUI, /setPendingSocialPayload\(null\);\s*onAuthenticated\(\);/);
   assert.match(authUI, /animationType="slide"/);
@@ -56,6 +59,8 @@ test('Google and Apple social login collect verified identity and complete requi
   assert.match(read('lib/i18n.ts'), /authSocialLoginSuccessMessage:/);
   assert.match(login, /providers=\{\['Google', 'Apple'\]\}/);
   assert.match(signup, /providers=\{\['Google', 'Apple'\]\}/);
+  assert.match(login, /intent="login"/);
+  assert.match(signup, /intent="signup"/);
   assert.doesNotMatch(authUI, /Coming Soon|authSocialComingSoon/);
 });
 

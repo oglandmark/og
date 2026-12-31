@@ -1,6 +1,7 @@
 import { Feather } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
+import { NavigationBar } from 'expo-navigation-bar';
 import { useRouter } from 'expo-router';
 import React, { useCallback, useRef, useState } from 'react';
 import {
@@ -124,6 +125,7 @@ export default function OnboardingScreen() {
 
   return (
     <View style={[styles.root, { backgroundColor: colors.marketplaceLightBlue, paddingTop: topInset }]}>
+      {Platform.OS === 'android' && <NavigationBar style="dark" />}
       <ScrollView
         ref={scrollRef}
         {...(Platform.OS === 'web' ? ({ dir: 'ltr' } as any) : {})}

@@ -181,6 +181,7 @@ export default function LoginScreen() {
       <AuthDivider label={tr('authLoginDivider')} />
       <AuthSocialButtons
         disabled={loading}
+        intent="login"
         providers={['Google', 'Apple']}
         onAuthenticated={() => router.replace('/(tabs)/profile')}
       />

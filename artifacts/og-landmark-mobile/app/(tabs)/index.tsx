@@ -1792,7 +1792,7 @@ export default function HomeScreen() {
               <Feather name="menu" size={20} color={colors.marketplaceNavy} />
             </Pressable>
             <View pointerEvents="none" style={s.homeBrandCenter}>
-              <BrandMark compact />
+               <BrandMark compact />
             </View>
             <View style={[s.homeBellWrap, { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy }]}>
               <NotificationBell compact />

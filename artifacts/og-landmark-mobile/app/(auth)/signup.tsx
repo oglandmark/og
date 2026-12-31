@@ -315,6 +315,7 @@ export default function SignUpScreen() {
           <AuthDivider label={tr('authSignupDivider')} />
           <AuthSocialButtons
             disabled={loading}
+            intent="signup"
             providers={['Google', 'Apple']}
             onAuthenticated={() => router.replace('/(tabs)/profile')}
           />

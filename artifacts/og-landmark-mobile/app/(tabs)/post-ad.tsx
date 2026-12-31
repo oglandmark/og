@@ -536,7 +536,7 @@ function AgentForm({ colors, topInset, user, router }: any) {
         {/* Header */}
         <AnimatedReveal>
           <View style={styles.headerRow}>
-            <BrandMark />
+            <BrandMark elevated />
           </View>
           <Text style={[styles.eyebrow, { color: isAgri ? colors.teal : isIndustrial ? INDUSTRIAL_COLOR : colors.primary, textAlign: rtl }]}>
             {isAgri ? 'AGRICULTURAL LISTING' : isIndustrial ? 'INDUSTRIAL LISTING' : 'BUSINESS ASSOCIATE PORTAL'}

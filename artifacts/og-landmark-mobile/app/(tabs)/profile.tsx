@@ -1062,7 +1062,7 @@ function GuestScreen({
       {/* Header */}
       <AnimatedReveal>
         <View style={gst.brandHeader}>
-          <BrandMark animateOnWeb focused={focused} />
+          <BrandMark animateOnWeb focused={focused} elevated />
           <Pressable testID="guest-settings" accessibilityLabel="Settings" onPress={() => router.push('/settings' as any)}
             style={({ pressed }) => [gst.settingsButton, { backgroundColor: colors.marketplaceSurface, opacity: pressed ? 0.75 : 1 }]}>
             <Feather name="sliders" size={19} color={colors.marketplaceNavy} />
@@ -1574,7 +1574,7 @@ export default function ProfileScreen() {
       <AnimatedReveal>
         <View style={styles.header}>
           <View style={styles.headerBrand}>
-            <BrandMark animateOnWeb focused={profileFocused} />
+            <BrandMark animateOnWeb focused={profileFocused} elevated />
             <Text style={[styles.profileSubtitle, { color: colors.marketplaceMuted }]}>
               {profileContent?.subtitle || 'Your property account, in one place'}
             </Text>

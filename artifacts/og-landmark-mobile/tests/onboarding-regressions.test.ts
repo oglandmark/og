@@ -5,6 +5,9 @@ import colors from '../constants/colors';
 
 const layout = readFileSync(new URL('../app/_layout.tsx', import.meta.url), 'utf8');
 const onboarding = readFileSync(new URL('../app/onboarding.tsx', import.meta.url), 'utf8');
+const appConfig = JSON.parse(
+  readFileSync(new URL('../app.json', import.meta.url), 'utf8'),
+) as { expo: { plugins: unknown[] } };
 const storage = readFileSync(new URL('../lib/onboarding.ts', import.meta.url), 'utf8');
 const home = readFileSync(new URL('../app/(tabs)/index.tsx', import.meta.url), 'utf8');
 
@@ -71,6 +74,18 @@ test('onboarding uses the current navy and gold brand tokens', () => {
   assert.doesNotMatch(onboarding, /<Pressable\b/);
   assert.doesNotMatch(onboarding, /#[0-9a-fA-F]{3,8}\b/);
   assert.doesNotMatch(onboarding, /#132A43|rgba\(6, 19, 37/);
+});
+
+test('Android onboarding shows its navy gradient behind light system navigation buttons', () => {
+  const navigationBarPlugin = appConfig.expo.plugins.find(
+    (plugin): plugin is [string, { enforceContrast?: boolean }] =>
+      Array.isArray(plugin)
+      && plugin[0] === 'expo-navigation-bar'
+      && typeof plugin[1] === 'object'
+      && plugin[1] !== null,
+  );
+  assert.equal(navigationBarPlugin?.[1].enforceContrast, false);
+  assert.match(onboarding, /Platform\.OS === 'android' && <NavigationBar style="dark" \/>/);
 });
 
 test('onboarding slide snapping uses the measured preview viewport width', () => {

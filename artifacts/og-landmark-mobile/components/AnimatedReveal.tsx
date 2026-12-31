@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
-import { Easing, StyleProp, Text as NativeText, ViewStyle } from 'react-native';
+import { StyleProp, Text as NativeText, ViewStyle } from 'react-native';
 import Animated, {
+  Easing,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,

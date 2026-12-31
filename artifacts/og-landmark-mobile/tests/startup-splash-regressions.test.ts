@@ -39,6 +39,10 @@ const startupSplash = readFileSync(
   new URL('../components/StartupSplash.tsx', import.meta.url),
   'utf8',
 );
+const animatedReveal = readFileSync(
+  new URL('../components/AnimatedReveal.tsx', import.meta.url),
+  'utf8',
+);
 const splashPlugin = appConfig.expo.plugins.find(
   (plugin): plugin is [
     string,
@@ -61,6 +65,17 @@ test('static splash releases the native screen and stays visible for three secon
   assert.match(layout, /!splashDurationElapsed/);
   assert.doesNotMatch(startupSplash, /WebView|iframe|requestAnimationFrame|withRepeat|withTiming/);
   assert.doesNotMatch(startupSplash, /fetch\(|setTimeout\(/);
+});
+
+test('Home reveal uses worklet-safe Reanimated easing', () => {
+  assert.match(
+    animatedReveal,
+    /import Animated,\s*\{[\s\S]*\bEasing\b[\s\S]*\}\s*from 'react-native-reanimated'/,
+  );
+  assert.doesNotMatch(
+    animatedReveal,
+    /import\s*\{[^}]*\bEasing\b[^}]*\}\s*from 'react-native'/,
+  );
 });
 
 test('Expo Router keeps Home as the only root route', () => {

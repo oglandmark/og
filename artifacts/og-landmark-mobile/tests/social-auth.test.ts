@@ -19,7 +19,7 @@ test('Google and Apple social login collect verified identity and complete requi
   assert.match(authUI, /startGoogleOAuth\(googleWebClientId!, returnUri\)/);
   assert.match(authUI, /UNCONFIGURED_GOOGLE_CLIENT_ID/);
   assert.match(authUI, /Platform\.OS === 'ios'[\s\S]*?Boolean\(googleIosClientId\)/);
-  assert.match(authUI, /EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID_real/);
+  assert.match(authUI, /EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID_realestate/);
   assert.match(authUI, /Platform\.OS === 'android'[\s\S]*?Boolean\(googleAndroidClientId\)/);
   assert.doesNotMatch(authUI, /EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID_app/);
   assert.match(authUI, /AppleAuthentication\.signInAsync/);

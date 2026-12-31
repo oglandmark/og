@@ -380,6 +380,7 @@ export type LoginResponse = {
 
 export type SocialAuthPayload = {
   provider: 'google' | 'apple';
+  intent?: 'login' | 'signup';
   idToken?: string;
   ticket?: string;
   nonce?: string;

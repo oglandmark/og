@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\DB;
 final class SocialAccountService
 {
     /**
-     * @return array{user?: array, token?: string, profileCompletionRequired?: bool, identity?: array, error?: string, status?: int}
+     * @return array{user?: array, token?: string, profileCompletionRequired?: bool, identity?: array, error?: string, code?: string, status?: int}
      */
     public function authenticate(
         string $provider,
@@ -17,6 +17,7 @@ final class SocialAccountService
         ?string $phone,
         bool $termsAccepted,
         ?string $displayName,
+        string $intent = 'login',
     ): array {
         $providerField = $provider.'Id';
         $result = $store->mutate(function (array &$data) use (
@@ -27,6 +28,7 @@ final class SocialAccountService
             $termsAccepted,
             $displayName,
             $notifications,
+            $intent,
         ): array {
             $data['users'] = array_values(array_filter($data['users'] ?? [], 'is_array'));
             $email = $identity['email'] ?? null;
@@ -71,6 +73,14 @@ final class SocialAccountService
                 }
                 $data['users'][$userIndex] = $user;
                 return ['user' => $user, 'isNewUser' => false];
+            }
+
+            if ($intent === 'login') {
+                return [
+                    'error' => 'No OG Landmark account is linked to this sign-in. Please sign up first.',
+                    'code' => 'SOCIAL_ACCOUNT_NOT_FOUND',
+                    'status' => 404,
+                ];
             }
 
             if (! is_string($email) || $email === '' || ! ($identity['emailVerified'] ?? false)) {

@@ -148,6 +148,40 @@ final class SocialAuthTest extends TestCase
             ->assertJsonPath('user.email', 'user@example.test');
     }
 
+    public function test_google_and_apple_login_do_not_register_unknown_accounts(): void
+    {
+        $googleToken = $this->googleToken([
+            'sub' => 'google-sub-unregistered',
+            'email' => 'unregistered.google@example.test',
+            'email_verified' => true,
+        ]);
+        $this->postJson('/api/auth/social', [
+            'provider' => 'google',
+            'intent' => 'login',
+            'idToken' => $googleToken,
+        ])->assertNotFound()
+            ->assertJsonPath('code', 'SOCIAL_ACCOUNT_NOT_FOUND');
+
+        $appleNonce = 'unregistered-apple-nonce';
+        $appleToken = $this->appleToken([
+            'sub' => 'apple-sub-unregistered',
+            'email' => 'unregistered.apple@example.test',
+            'email_verified' => 'true',
+            'nonce' => $appleNonce,
+        ]);
+        $this->postJson('/api/auth/social', [
+            'provider' => 'apple',
+            'intent' => 'login',
+            'idToken' => $appleToken,
+            'nonce' => $appleNonce,
+        ])->assertNotFound()
+            ->assertJsonPath('code', 'SOCIAL_ACCOUNT_NOT_FOUND');
+
+        $this->assertSame(2, count($this->readUsers()));
+        $this->assertSame(0, DB::table('auth_sessions')->count());
+        $this->assertEmpty($this->readData()['notifications'] ?? []);
+    }
+
     public function test_new_social_account_requires_phone_and_terms_before_creation(): void
     {
         $idToken = $this->googleToken([
@@ -159,6 +193,7 @@ final class SocialAuthTest extends TestCase
 
         $this->postJson('/api/auth/social', [
             'provider' => 'google',
+            'intent' => 'signup',
             'idToken' => $idToken,
         ])->assertOk()
             ->assertJsonPath('profileCompletionRequired', true)
@@ -169,6 +204,7 @@ final class SocialAuthTest extends TestCase
 
         $response = $this->postJson('/api/auth/social', [
             'provider' => 'google',
+            'intent' => 'signup',
             'idToken' => $idToken,
             'displayName' => 'New Person',
             'phone' => '03123456789',
@@ -288,6 +324,7 @@ final class SocialAuthTest extends TestCase
 
         $this->postJson('/api/auth/social', [
             'provider' => 'google',
+            'intent' => 'signup',
             'ticket' => $ticket,
         ])->assertOk()
             ->assertJsonPath('profileCompletionRequired', true)
@@ -295,6 +332,7 @@ final class SocialAuthTest extends TestCase
 
         $this->postJson('/api/auth/social', [
             'provider' => 'google',
+            'intent' => 'signup',
             'ticket' => $ticket,
             'displayName' => 'Preview User',
             'phone' => '03123456789',
@@ -365,12 +403,14 @@ final class SocialAuthTest extends TestCase
 
         $this->postJson('/api/auth/social', [
             'provider' => 'apple',
+            'intent' => 'signup',
             'ticket' => $ticket,
         ])->assertOk()
             ->assertJsonPath('profileCompletionRequired', true);
 
         $this->postJson('/api/auth/social', [
             'provider' => 'apple',
+            'intent' => 'signup',
             'ticket' => $ticket,
             'displayName' => 'Apple User',
             'phone' => '03234567890',

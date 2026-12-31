@@ -35,6 +35,7 @@ final class SocialAuthController extends Controller
             'displayName' => ['nullable', 'string', 'max:120'],
             'phone' => ['nullable', 'string', 'max:40', 'regex:/^[+0-9().\s-]+$/'],
             'termsAccepted' => ['sometimes', 'boolean'],
+            'intent' => ['sometimes', 'in:login,signup'],
         ]);
 
         $provider = $validated['provider'];
@@ -77,9 +78,13 @@ final class SocialAuthController extends Controller
             isset($validated['phone']) ? trim($validated['phone']) : null,
             ($validated['termsAccepted'] ?? false) === true,
             isset($validated['displayName']) ? trim($validated['displayName']) : null,
+            $validated['intent'] ?? 'login',
         );
         if (isset($result['error'])) {
-            return response()->json(['error' => $result['error']], $result['status'] ?? 422);
+            return response()->json([
+                'error' => $result['error'],
+                ...(! empty($result['code']) ? ['code' => $result['code']] : []),
+            ], $result['status'] ?? 422);
         }
         if (($result['profileCompletionRequired'] ?? false) === true) {
             return response()->json([

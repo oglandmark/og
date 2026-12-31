@@ -132,7 +132,7 @@ function DeveloperCRM() {
         {/* ── Header ───────────────────────────────────── */}
         <AnimatedReveal>
           <View style={[d.header, { paddingTop: topPad + 12, paddingHorizontal: 20 }]}>
-            <BrandMark elevated />
+            <BrandMark />
             <NavyGradientPressable
               onPress={() => router.push('/developer/add-dev-lead' as Parameters<typeof router.push>[0])}
               style={[d.addBtn, glassControlStyle(colors, 'gold')]}
@@ -437,7 +437,7 @@ export default function LeadsScreen() {
       >
         <AnimatedReveal>
           <View style={[styles.header, { paddingTop: topPad + 12, paddingHorizontal: 20, paddingBottom: 8 }]}>
-            <BrandMark elevated />
+            <BrandMark />
             <Pressable
               onPress={() => setFilter(filter === 'new' ? 'all' : 'new')}
               style={({ pressed }) => [styles.newBadge, { ...glassControlStyle(colors, newCount > 0 ? 'selected' : 'secondary'), opacity: pressed ? 0.75 : 1 }]}

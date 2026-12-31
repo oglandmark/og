@@ -136,13 +136,10 @@ test('the static splash change leaves other official-logo animations intact', ()
   assert.doesNotMatch(homeScreen, /HOME_BRAND_MESSAGE_INTERVAL_MS|home-brand-message-card/);
 });
 
-test('shared logo keeps official colors and uses an app-themed shadow surface', () => {
+test('shared logo keeps official colors without a backdrop card', () => {
   assert.match(sharedLogo, /source=\{inverse \? LIGHT_MARK : NAVY_MARK\}/);
   assert.doesNotMatch(sharedLogo, /tintColor/);
   assert.match(brandMark, /source=\{inverse \? LIGHT_WORDMARK : NAVY_WORDMARK\}/);
-  assert.doesNotMatch(brandMark, /tintColor/);
-  assert.match(brandMark, /backgroundColor: inverse \? colors\.marketplaceDrawerHeroGlass : colors\.marketplaceSurface/);
-  assert.match(brandMark, /primaryCtaShadowStyle\(colors\)/);
-  assert.match(brandMark, /elevated = false/);
-  assert.match(homeScreen, /<BrandMark compact elevated \/>/);
+  assert.doesNotMatch(brandMark, /tintColor|elevatedSurface|primaryCtaShadowStyle/);
+  assert.match(homeScreen, /<BrandMark compact \/>/);
 });

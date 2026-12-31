@@ -135,7 +135,7 @@ function DeveloperDashboard({
       {/* ── Top bar ──────────────────────────────────────────────── */}
       <AnimatedReveal>
         <View style={[ds.topBar, { paddingHorizontal: 20 }]}>
-          <BrandMark elevated />
+          <BrandMark />
           <Pressable onPress={() => { void logout(); }} style={[ds.iconBtn, glassControlStyle(colors, 'secondary')]} hitSlop={8}>
             <Feather name="log-out" size={16} color={colors.mutedForeground} />
           </Pressable>
@@ -449,7 +449,7 @@ export default function DashboardScreen() {
     >
       <AnimatedReveal>
         <View style={[styles.header, { paddingHorizontal: 20 }]}>
-          <BrandMark elevated />
+          <BrandMark />
           <Pressable onPress={() => { void logout(); }} style={[styles.headerBtn, glassControlStyle(colors, 'secondary')]} hitSlop={8}>
             <Feather name="log-out" size={16} color={colors.mutedForeground} />
           </Pressable>

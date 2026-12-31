@@ -137,7 +137,7 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
               testID="home-drawer-gradient-hero"
             >
               <View style={s.drawerHeader}>
-                <BrandMark inverse elevated />
+                <BrandMark inverse />
                 <Pressable onPress={onClose} style={({ pressed }) => [s.drawerClose, { backgroundColor: colors.marketplaceDrawerHeroGlass, borderColor: colors.marketplaceDrawerHeroBorder, opacity: pressed ? 0.72 : 1 }]} accessibilityRole="button" accessibilityLabel="Close navigation menu" testID="home-drawer-close">
                   <Feather name="x" size={18} color={colors.marketplaceSurface} />
                 </Pressable>
@@ -848,7 +848,7 @@ function ProjectComingSoonCard({ colors }: { colors: Colors }) {
       />
       <View pointerEvents="none" style={[pcs.goldGlow, { backgroundColor: `${colors.splashWhite}20` }]} />
       <View pointerEvents="none" style={[pcs.tealGlow, { backgroundColor: `${colors.splashWhite}18` }]} />
-      <BrandMark inverse elevated size="default" />
+      <BrandMark inverse size="default" />
       <View style={pcs.message}>
         <View style={[pcs.iconWrap, { borderColor: `${colors.splashWhite}70`, backgroundColor: `${colors.splashWhite}18` }]}>
           <Feather name="layers" size={22} color={colors.splashWhite} />
@@ -1792,7 +1792,7 @@ export default function HomeScreen() {
               <Feather name="menu" size={20} color={colors.marketplaceNavy} />
             </Pressable>
             <View pointerEvents="none" style={s.homeBrandCenter}>
-               <BrandMark compact elevated />
+               <BrandMark compact />
             </View>
             <View style={[s.homeBellWrap, { backgroundColor: colors.marketplaceSurface, shadowColor: colors.marketplaceNavy }]}>
               <NotificationBell compact />

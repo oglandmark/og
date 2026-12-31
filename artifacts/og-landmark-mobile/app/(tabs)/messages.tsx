@@ -266,7 +266,7 @@ export default function MessagesScreen() {
       >
         <AnimatedReveal>
           <View style={[styles.listHeader, { paddingTop: topPad + 12, paddingHorizontal: 20, paddingBottom: 8 }]}>
-            <BrandMark elevated />
+            <BrandMark />
               <Pressable
               onPress={handleNewConversation}
               style={({ pressed }) => [styles.headerAction, { ...glassControlStyle(colors, 'secondary'), opacity: pressed ? 0.7 : 1 }]}

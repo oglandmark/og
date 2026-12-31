@@ -156,8 +156,8 @@ test('dedicated mobile actions use reference-sized heights without shrinking fie
 test('guest and signed-in Profile headers animate the shared logo in web preview', () => {
   const profile = read('app/(tabs)/profile.tsx');
   const brandMark = read('components/BrandMark.tsx');
-  assert.equal((profile.match(/<BrandMark animateOnWeb focused=\{profileFocused\} elevated \/>/g) || []).length, 1);
-  assert.equal((profile.match(/<BrandMark animateOnWeb focused=\{focused\} elevated \/>/g) || []).length, 1);
+  assert.equal((profile.match(/<BrandMark animateOnWeb focused=\{profileFocused\} \/>/g) || []).length, 1);
+  assert.equal((profile.match(/<BrandMark animateOnWeb focused=\{focused\} \/>/g) || []).length, 1);
   assert.match(profile, /setProfileFocused\(true\)/);
   assert.match(brandMark, /animateOnWeb\?: boolean/);
   assert.match(brandMark, /animateOnWeb=\{animateOnWeb\}/);
@@ -202,7 +202,7 @@ test('settings home is reachable and retains public, account, notification and d
 test('signed-in Profile follows the account reference with live completion, activity and account controls', () => {
   const profile = read('app/(tabs)/profile.tsx');
 
-  assert.match(profile, /<BrandMark animateOnWeb focused=\{profileFocused\} elevated \/>/);
+  assert.match(profile, /<BrandMark animateOnWeb focused=\{profileFocused\} \/>/);
   assert.match(profile, /Your property account, in one place/);
   assert.match(profile, /<NotificationBell compact \/>/);
   assert.match(profile, /name="sliders"/);

@@ -45,7 +45,7 @@ test('Home top discovery matches the reference header, search, banner, and six c
   assert.match(home, /<MenuDrawer open=\{drawerOpen\}/);
   assert.doesNotMatch(home, /home-messages-action|message-square/);
   assert.doesNotMatch(home, /Good morning,|Let’s find your next home/);
-  assert.match(home, /pointerEvents="none" style=\{s\.homeBrandCenter\}[\s\S]*?<BrandMark compact elevated \/>/);
+  assert.match(home, /pointerEvents="none" style=\{s\.homeBrandCenter\}[\s\S]*?<BrandMark compact \/>/);
   const headerIconButtonStyle = home.slice(
     home.indexOf('homeHeaderIconButton:'),
     home.indexOf('homeBellWrap:', home.indexOf('homeHeaderIconButton:')),
@@ -233,7 +233,7 @@ test('Home drawer matches the branded marketplace reference and keeps role and l
   assert.match(drawer, /width: Math\.min\(width \* 0\.76, 310\)/);
   assert.match(drawer, /testID="home-drawer-gradient-hero"/);
   assert.match(drawer, /<LinearGradient[\s\S]*?colors=\{\[colors\.marketplaceDrawerHeroTop,\s*colors\.marketplaceDrawerHeroMid,\s*colors\.marketplaceDrawerHeroBottom\]\}/);
-  assert.match(drawer, /<BrandMark inverse elevated \/>/);
+  assert.match(drawer, /<BrandMark inverse \/>/);
   assert.match(drawer, /accessibilityLabel="Close navigation menu"[\s\S]*?testID="home-drawer-close"/);
   assert.match(drawer, /marketplaceGold[\s\S]*?Welcome to OG Landmark/);
   assert.match(drawer, /accessibilityState=\{\{ selected: true \}\} testID="home-drawer-selected-home"/);

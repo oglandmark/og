@@ -21,7 +21,7 @@ import { useFocusEffect, useRouter } from 'expo-router';
 import { useAuth } from '@/context/AuthContext';
 import { BrandedRefreshControl } from '@/components/BrandedRefreshControl';
 import { glassControlStyle, primaryCtaShadowStyle } from '@/components/glassControls';
-import { popupOptionStyle } from '@/components/PopupGlassSurface';
+import { PopupGlassSurface, popupOptionStyle } from '@/components/PopupGlassSurface';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import {
   filterAndSortSavedProperties, formatSavedPrice, toggleComparisonSelection,
@@ -471,11 +471,13 @@ export default function SavedScreen() {
 
       <Modal visible={sortVisible} transparent animationType="fade" onRequestClose={() => setSortVisible(false)}>
         <Pressable style={[styles.modalScrim, { backgroundColor: colors.marketplacePhotoOverlay }]} onPress={() => setSortVisible(false)}>
-          <Pressable
-            onPress={() => undefined}
-            style={[styles.sortSheet, popupOptionStyle(colors), { paddingBottom: Math.max(insets.bottom, 18) + 14, shadowColor: colors.marketplaceNavy }]}
-            accessibilityViewIsModal
-          >
+          <Pressable onPress={() => undefined} accessibilityViewIsModal>
+            <PopupGlassSurface
+              colors={colors}
+              motion="sheet"
+              style={[styles.sortSheet, popupOptionStyle(colors), { paddingBottom: Math.max(insets.bottom, 18) + 14, shadowColor: colors.marketplaceNavy }]}
+              radius={26}
+            >
             <View style={[styles.sheetHandle, { backgroundColor: colors.marketplaceBorder }]} />
             <Text style={[styles.sheetTitle, { color: colors.marketplaceNavy }]}>Sort your shortlist</Text>
             {SORTS.map((item) => (
@@ -491,6 +493,7 @@ export default function SavedScreen() {
                 {sort === item.value && <Feather name="check" size={18} color={colors.marketplaceGold} />}
               </Pressable>
             ))}
+            </PopupGlassSurface>
           </Pressable>
         </Pressable>
       </Modal>

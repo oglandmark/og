@@ -101,7 +101,7 @@ export function ErrorFallback({ error, resetError }: ErrorFallbackProps) {
       {__DEV__ ? (
         <Modal
           visible={isModalVisible}
-          animationType="none"
+          animationType="fade"
           transparent={true}
           onRequestClose={() => setIsModalVisible(false)}
         >

@@ -6,7 +6,7 @@
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ActivityIndicator, Alert, AppState, FlatList, Image, Modal, Platform, Pressable,
+  ActivityIndicator, Alert, AppState, FlatList, Image, KeyboardAvoidingView, Modal, Platform, Pressable,
   ScrollView, StyleSheet, View,
 } from 'react-native';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
@@ -1787,10 +1787,13 @@ export default function ExploreScreen() {
       />
 
       {/* ── Save Search modal ── */}
-      <Modal visible={saveModalOpen} transparent animationType="none" onRequestClose={() => setSaveModalOpen(false)}>
-        <View style={[ex.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
+      <Modal visible={saveModalOpen} transparent animationType="fade" onRequestClose={() => setSaveModalOpen(false)}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={[ex.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}
+        >
           <Pressable style={StyleSheet.absoluteFill} onPress={() => setSaveModalOpen(false)} />
-          <PopupGlassSurface colors={colors} style={ex.saveModal} radius={20}>
+          <PopupGlassSurface colors={colors} style={ex.saveModal} radius={26} motion="sheet" showHandle>
             <Text style={[ex.saveModalTitle, { color: colors.foreground }]}>Save Search</Text>
             <Text style={[ex.saveModalSub, { color: colors.mutedForeground }]}>Name this search to find it later in your profile.</Text>
             <View style={[ex.saveModalInput, { backgroundColor: colors.glassCard, borderColor: colors.glassBorder }]}>
@@ -1814,7 +1817,7 @@ export default function ExploreScreen() {
               </NavyGradientPressable>
             </View>
           </PopupGlassSurface>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );
@@ -1843,11 +1846,12 @@ function FilterSheet({ open, draft, onChange, onClose, onApply, onReset, draftRe
   };
 
   return (
-    <Modal visible={open} animationType="slide" transparent onRequestClose={onClose}>
+    <Modal visible={open} animationType="fade" transparent onRequestClose={onClose}>
       <View style={[fs.root, { backgroundColor: popupScrimColor(colors) }]}>
         <Pressable style={fs.backdrop} onPress={onClose} />
         <PopupGlassSurface
           colors={colors}
+          motion="sheet"
           style={[fs.sheet, { paddingBottom: Math.max(insets.bottom + 10, 24) }]}
           radius={28}
         >
@@ -2562,8 +2566,8 @@ const ex = StyleSheet.create({
   paginationEllipsis:{ width: 24, height: 46, alignItems: 'center', justifyContent: 'center' },
   paginationEllipsisText:{ fontFamily: 'Inter_700Bold', fontSize: 15 },
   // Save modal
-  modalBackdrop:   { flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 28 },
-  saveModal:       { width: '100%', borderRadius: 20, borderWidth: 1, padding: 24 },
+  modalBackdrop:   { flex: 1, justifyContent: 'flex-end', alignItems: 'center', paddingHorizontal: 12, paddingBottom: 18 },
+  saveModal:       { width: '100%', maxWidth: 480, borderRadius: 26, borderWidth: 1, padding: 22 },
   saveModalTitle:  { fontFamily: 'Inter_700Bold', fontSize: 18, marginBottom: 6 },
   saveModalSub:    { fontFamily: 'Inter_400Regular', fontSize: 12, lineHeight: 18, marginBottom: 18 },
   saveModalInput:  { height: 48, borderRadius: 13, borderWidth: 1, overflow: 'hidden', marginBottom: 18, flexDirection: 'row', alignItems: 'center' },

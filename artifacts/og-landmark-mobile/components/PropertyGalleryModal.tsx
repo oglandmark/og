@@ -51,7 +51,7 @@ export function PropertyGalleryModal({
   return (
     <Modal
       visible={visible}
-      animationType="none"
+      animationType="fade"
       transparent
       statusBarTranslucent
       onRequestClose={onClose}

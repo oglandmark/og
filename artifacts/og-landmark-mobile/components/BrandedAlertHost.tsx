@@ -177,8 +177,8 @@ function AlertDialog({
       }}
     >
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-        style={styles.modalRoot}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={[styles.modalRoot, { paddingBottom: Math.max(insets.bottom, 12) + 8 }]}
       >
         <Pressable
           accessibilityRole={canDismissFromScrim ? 'button' : undefined}
@@ -188,7 +188,9 @@ function AlertDialog({
         />
         <PopupGlassSurface
           colors={colors}
-          radius={24}
+          radius={28}
+          motion="sheet"
+          showHandle
           style={[styles.dialog, { maxHeight: maxDialogHeight }]}
           accessibilityViewIsModal
           accessibilityRole="alert"
@@ -356,9 +358,10 @@ const styles = StyleSheet.create({
   modalRoot: {
     flex: 1,
     alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 18,
+    justifyContent: 'flex-end',
+    paddingHorizontal: 12,
+    paddingTop: 16,
+    paddingBottom: 20,
   },
   dialog: {
     width: '100%',

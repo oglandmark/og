@@ -726,7 +726,7 @@ export function AuthSocialButtons({
       <Modal
         visible={profileModalVisible}
         transparent
-        animationType="slide"
+        animationType="fade"
         presentationStyle="overFullScreen"
         statusBarTranslucent
         onRequestClose={closeProfileModal}
@@ -741,6 +741,8 @@ export function AuthSocialButtons({
           <PopupGlassSurface
             accessibilityViewIsModal
             colors={colors}
+            motion="sheet"
+            showHandle
             style={[
               styles.socialModalCard,
               {

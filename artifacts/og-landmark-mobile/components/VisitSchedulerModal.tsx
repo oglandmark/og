@@ -158,11 +158,11 @@ export default function VisitSchedulerModal({
   if (!visible) return null;
 
   return (
-    <Modal visible={visible} transparent animationType="none" onRequestClose={handleClose} statusBarTranslucent>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={handleClose} statusBarTranslucent>
       <View style={[vs.overlay, { backgroundColor: popupScrimColor(colors) }]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
 
-        <PopupGlassSurface colors={colors} style={[vs.sheet, { paddingBottom: insets.bottom + 16 }]} radius={28}>
+        <PopupGlassSurface colors={colors} style={[vs.sheet, { paddingBottom: insets.bottom + 16 }]} radius={28} motion="sheet">
           <View style={[vs.handle, { backgroundColor: colors.border }]} />
 
           {submitted ? (

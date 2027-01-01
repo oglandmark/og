@@ -265,7 +265,7 @@ export function PropertyMediaStrip({
       {/* ── Fullscreen Video Player ──────────────────────────────────── */}
       <Modal
         visible={videoVisible}
-        animationType="none"
+        animationType="fade"
         statusBarTranslucent
         supportedOrientations={['portrait', 'landscape']}
         onRequestClose={closeVideo}
@@ -379,7 +379,7 @@ export function PropertyVideoModal({
   return (
     <Modal
       visible={visible}
-      animationType="none"
+      animationType="fade"
       statusBarTranslucent
       supportedOrientations={['portrait', 'landscape']}
       onRequestClose={closeVideo}

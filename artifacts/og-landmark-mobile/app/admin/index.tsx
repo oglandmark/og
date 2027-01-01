@@ -3,7 +3,7 @@
  */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-  ActivityIndicator, Alert, Modal, Platform, Pressable,
+  ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, Pressable,
   ScrollView, StyleSheet, View,
 } from 'react-native';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
@@ -238,8 +238,11 @@ export default function AdminDashboard() {
         animationType="fade"
         onRequestClose={() => { if (!rejecting) setRejectingProperty(null); }}
       >
-        <View style={[s.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
-          <PopupGlassSurface colors={colors} style={s.rejectSheet} radius={18}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={[s.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}
+        >
+          <PopupGlassSurface colors={colors} style={s.rejectSheet} radius={24} motion="sheet" showHandle>
             <Text style={[s.modalTitle, { color: colors.foreground }]}>Reject Listing</Text>
             <Text style={[s.modalSub, { color: colors.mutedForeground }]} numberOfLines={2}>
               {rejectingProperty?.title}
@@ -272,7 +275,7 @@ export default function AdminDashboard() {
               </NavyGradientPressable>
             </View>
           </PopupGlassSurface>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );
@@ -305,8 +308,8 @@ const s = StyleSheet.create({
   approveBtn:   { width: 32, height: 32, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   viewAll:      { margin: 16, borderRadius: 12, borderWidth: 1, padding: 13, alignItems: 'center' },
   viewAllText:  { fontFamily: 'Inter_600SemiBold', fontSize: 13 },
-  modalBackdrop: { flex: 1, justifyContent: 'center', padding: 20 },
-  rejectSheet: { borderRadius: 18, padding: 18 },
+  modalBackdrop: { flex: 1, justifyContent: 'flex-end', alignItems: 'center', paddingHorizontal: 12, paddingBottom: 18 },
+  rejectSheet: { width: '100%', maxWidth: 480, borderRadius: 24, padding: 20 },
   modalTitle: { fontFamily: 'Inter_700Bold', fontSize: 17 },
   modalSub: { fontFamily: 'Inter_400Regular', fontSize: 11, marginTop: 4 },
   rejectInput: { minHeight: 110, borderWidth: 1, borderRadius: 11, padding: 12, marginTop: 16, fontFamily: 'Inter_400Regular', fontSize: 14 },

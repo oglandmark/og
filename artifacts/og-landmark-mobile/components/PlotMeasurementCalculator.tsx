@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
-  Alert, Modal, Pressable, Share, StyleSheet, TextInput as NativeTextInput, View,
+  Alert, KeyboardAvoidingView, Modal, Platform, Pressable, Share, StyleSheet, TextInput as NativeTextInput, View,
 } from 'react-native';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
 import { Feather } from '@expo/vector-icons';
@@ -339,9 +339,12 @@ export function PlotMeasurementCalculator({
         )}
       </View>
 
-      <Modal visible={saveModalOpen} transparent animationType="none" onRequestClose={() => setSaveModalOpen(false)}>
-        <View style={[styles.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
-          <PopupGlassSurface colors={colors} style={styles.modalCard} radius={20}>
+      <Modal visible={saveModalOpen} transparent animationType="fade" onRequestClose={() => setSaveModalOpen(false)}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={[styles.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}
+        >
+          <PopupGlassSurface colors={colors} style={styles.modalCard} radius={24} motion="sheet" showHandle>
             <Text style={[styles.modalTitle, { color: colors.foreground }]}>Save measurement</Text>
             <Text style={[styles.modalSub, { color: colors.mutedForeground }]}>Give this plot a name so you can reopen it later.</Text>
             <NativeTextInput autoFocus value={saveName} onChangeText={setSaveName} placeholder="e.g. House plot - DHA"
@@ -351,7 +354,7 @@ export function PlotMeasurementCalculator({
               <NavyGradientPressable onPress={confirmSave} style={[styles.primaryButton, { ...glassControlStyle(colors, 'gold'), flex: 1 }]}><Text style={[styles.buttonText, { color: colors.primaryActionForeground }]}>Save</Text></NavyGradientPressable>
             </View>
           </PopupGlassSurface>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );
@@ -412,8 +415,8 @@ const styles = StyleSheet.create({
   historyItem: { flexDirection: 'row', alignItems: 'center', borderTopWidth: 1, paddingVertical: 9, marginTop: 6 },
   historyName: { fontFamily: 'Inter_600SemiBold', fontSize: 11 },
   historyMeta: { fontFamily: 'Inter_400Regular', fontSize: 9, marginTop: 3 },
-  modalBackdrop: { flex: 1, justifyContent: 'center', padding: 20 },
-  modalCard: { borderRadius: 20, padding: 18, gap: 10 },
+  modalBackdrop: { flex: 1, justifyContent: 'flex-end', alignItems: 'center', paddingHorizontal: 12, paddingBottom: 18 },
+  modalCard: { width: '100%', maxWidth: 480, borderRadius: 24, padding: 20, gap: 10 },
   modalTitle: { fontFamily: 'Inter_700Bold', fontSize: 18 },
   modalSub: { fontFamily: 'Inter_400Regular', fontSize: 11, lineHeight: 16 },
   modalInput: { borderWidth: 1, borderRadius: 11, paddingHorizontal: 12, paddingVertical: 11, fontFamily: 'Inter_400Regular', fontSize: 13 },

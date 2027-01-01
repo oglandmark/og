@@ -368,7 +368,7 @@ function RootLayoutNav({ fontsReady }: { fontsReady: boolean }) {
       <Stack screenOptions={{
         headerShown: false,
         contentStyle: { backgroundColor: colors.marketplaceCanvas },
-        animation: Platform.OS === 'ios' ? 'slide_from_right' : 'none',
+        animation: Platform.OS === 'web' ? 'fade' : 'slide_from_right',
       }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="my-properties" options={{ headerShown: false }} />

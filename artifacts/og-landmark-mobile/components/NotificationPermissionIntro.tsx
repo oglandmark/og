@@ -70,7 +70,7 @@ export function NotificationPermissionIntro({
       statusBarTranslucent
       onRequestClose={onDismiss}
     >
-      <View style={[styles.overlay, { backgroundColor: popupScrimColor(colors) }]}>
+      <View style={[styles.overlay, { backgroundColor: popupScrimColor(colors), paddingBottom: Math.max(insets.bottom, 12) + 8 }]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={translateText(lang, 'Not now')}
@@ -80,6 +80,8 @@ export function NotificationPermissionIntro({
         <PopupGlassSurface
           colors={colors}
           radius={28}
+          motion="sheet"
+          showHandle
           accessibilityViewIsModal
           style={[
             styles.card,
@@ -214,10 +216,11 @@ export function NotificationPermissionIntro({
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: 'flex-end',
     alignItems: 'center',
-    paddingHorizontal: 18,
-    paddingVertical: 16,
+    paddingHorizontal: 12,
+    paddingTop: 16,
+    paddingBottom: 12,
   },
   card: {
     width: '100%',

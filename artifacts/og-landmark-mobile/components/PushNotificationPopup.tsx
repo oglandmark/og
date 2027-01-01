@@ -84,7 +84,7 @@ export function PushNotificationPopup({
       statusBarTranslucent
       onRequestClose={onDismiss}
     >
-      <View style={styles.modalRoot}>
+      <View style={[styles.modalRoot, { paddingBottom: Math.max(insets.bottom, 12) + 8 }]}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Dismiss notification"
@@ -94,6 +94,8 @@ export function PushNotificationPopup({
         <PopupGlassSurface
           colors={colors}
           radius={26}
+          motion="sheet"
+          showHandle
           style={[styles.popup, { maxHeight }]}
           accessibilityViewIsModal
           accessibilityRole="alert"
@@ -203,9 +205,10 @@ const styles = StyleSheet.create({
   modalRoot: {
     flex: 1,
     alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 20,
-    paddingVertical: 18,
+    justifyContent: 'flex-end',
+    paddingHorizontal: 12,
+    paddingTop: 16,
+    paddingBottom: 20,
   },
   popup: {
     width: '100%',

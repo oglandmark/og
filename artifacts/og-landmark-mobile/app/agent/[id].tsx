@@ -72,10 +72,10 @@ function ContactModal({
 
   if (!visible) return null;
   return (
-    <Modal visible={visible} transparent animationType="none" onRequestClose={handleClose} statusBarTranslucent>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={handleClose} statusBarTranslucent>
       <View style={[cm.overlay, { backgroundColor: popupScrimColor(colors) }]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
-        <PopupGlassSurface colors={colors} style={[cm.sheet, { paddingBottom: insets.bottom + 16 }]} radius={26}>
+        <PopupGlassSurface colors={colors} style={[cm.sheet, { paddingBottom: insets.bottom + 16 }]} radius={26} motion="sheet">
           <View style={[cm.handle, { backgroundColor: colors.border }]} />
           {sent ? (
             <View style={cm.successWrap}>

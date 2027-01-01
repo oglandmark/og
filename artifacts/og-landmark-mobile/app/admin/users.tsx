@@ -4,7 +4,7 @@
  */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-  ActivityIndicator, Alert, FlatList, Modal, Platform, Pressable,
+  ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Modal, Platform, Pressable,
   StyleSheet, View,
 } from 'react-native';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
@@ -335,9 +335,9 @@ export default function AdminUsers() {
           }
         />
       )}
-      <Modal visible={editorOpen} transparent animationType="slide" onRequestClose={() => { if (!savingUser) setEditorOpen(false); }}>
-        <View style={[s.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
-          <PopupGlassSurface colors={colors} style={s.editorSheet} radius={22}>
+      <Modal visible={editorOpen} transparent animationType="fade" onRequestClose={() => { if (!savingUser) setEditorOpen(false); }}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={[s.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
+          <PopupGlassSurface colors={colors} style={s.editorSheet} radius={24} motion="sheet" showHandle>
             <View style={s.editorHeader}>
               <View>
                 <Text style={[s.headerTitle, { color: colors.foreground }]}>{editingUser ? 'Edit account' : 'Create account'}</Text>
@@ -386,7 +386,7 @@ export default function AdminUsers() {
               </NavyGradientPressable>
             </KeyboardAwareScrollViewCompat>
           </PopupGlassSurface>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );

@@ -63,13 +63,13 @@ function SlideSheet({
 }) {
   if (!visible) return null;
   return (
-    <Modal visible transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
+    <Modal visible transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
       <View style={sh.root}>
         <View style={[StyleSheet.absoluteFill, sh.backdrop]}>
           <View style={[StyleSheet.absoluteFill, { backgroundColor: popupScrimColor(colors) }]} />
           <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
         </View>
-        <PopupGlassSurface colors={colors} style={[sh.sheet, { paddingBottom: insets.bottom + 16 }]} radius={28}>
+        <PopupGlassSurface colors={colors} style={[sh.sheet, { paddingBottom: insets.bottom + 16 }]} radius={28} motion="sheet">
           <View style={[sh.handle, { backgroundColor: colors.border }]} />
           <View style={sh.sheetHeader}>
             <View>

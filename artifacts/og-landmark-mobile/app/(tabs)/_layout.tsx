@@ -186,7 +186,7 @@ export default function TabLayout() {
         tabBar={(props) => <AnimatedTabBar {...props} height={tabBarHeight} hidden={tabBarHidden} />}
         screenOptions={{
           headerShown: false,
-          animation: Platform.OS === 'ios' ? 'fade' : 'none',
+          animation: 'fade',
           tabBarHideOnKeyboard: true,
           tabBarActiveTintColor:   colors.marketplaceBlue,
           tabBarInactiveTintColor: colors.marketplaceMuted,

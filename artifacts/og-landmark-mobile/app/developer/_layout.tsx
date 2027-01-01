@@ -9,7 +9,7 @@ export default function DeveloperLayout() {
       screenOptions={{
         headerShown: false,
         contentStyle: { backgroundColor: colors.marketplaceCanvas },
-        animation: Platform.OS === 'ios' ? 'slide_from_right' : 'none',
+        animation: Platform.OS === 'web' ? 'fade' : 'slide_from_right',
       }}
     />
   );

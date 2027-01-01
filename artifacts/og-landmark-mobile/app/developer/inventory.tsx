@@ -6,7 +6,7 @@
  */
 import React, { useCallback, useState } from 'react';
 import {
-  Alert, Platform, Pressable, ScrollView, StyleSheet, View,
+  Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View,
 } from 'react-native';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
 import { Feather } from '@expo/vector-icons';
@@ -75,8 +75,11 @@ function AddBlockModal({
   };
 
   return (
-    <View style={[modal.overlay, { backgroundColor: popupScrimColor(colors) }]}>
-      <PopupGlassSurface colors={colors} style={modal.box} radius={20}>
+    <KeyboardAvoidingView
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      style={[modal.overlay, { backgroundColor: popupScrimColor(colors) }]}
+    >
+      <PopupGlassSurface colors={colors} style={modal.box} radius={24} motion="sheet" showHandle>
         <Text style={[modal.title, { color: colors.foreground }]}>Add Block / Phase</Text>
         <Text style={[modal.sub, { color: colors.mutedForeground }]}>e.g. "Block A", "Phase 1", "Tower 1"</Text>
 
@@ -108,7 +111,7 @@ function AddBlockModal({
           </NavyGradientPressable>
         </View>
       </PopupGlassSurface>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -465,7 +468,7 @@ const chip = StyleSheet.create({
 
 // ── Modal styles ──────────────────────────────────────────────────────────────
 const modal = StyleSheet.create({
-  overlay:    { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', zIndex: 100, paddingHorizontal: 18 },
+  overlay:    { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'flex-end', zIndex: 100, paddingHorizontal: 12, paddingBottom: 18 },
   box:        { width: '100%', maxWidth: 440, padding: 22, gap: 6 },
   title:      { fontFamily: 'Inter_700Bold', fontSize: 18, marginBottom: 2 },
   sub:        { fontFamily: 'Inter_400Regular', fontSize: 12, marginBottom: 10 },

@@ -7,7 +7,7 @@ export default function AuthLayout() {
     <Stack screenOptions={{
       headerShown: false,
       presentation: 'card',
-      animation: Platform.OS === 'ios' ? 'slide_from_right' : 'none',
+      animation: Platform.OS === 'web' ? 'fade' : 'slide_from_right',
     }} />
   );
 }

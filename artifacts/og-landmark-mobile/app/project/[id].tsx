@@ -117,10 +117,10 @@ function ProjectInquiryModal({
   if (!visible) return null;
 
   return (
-    <Modal visible={visible} transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
       <View style={[iqm.overlay, { backgroundColor: popupScrimColor(colors) }]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
-        <PopupGlassSurface colors={colors} style={[iqm.sheet, { paddingBottom: insets.bottom + 16 }]} radius={26}>
+        <PopupGlassSurface colors={colors} style={[iqm.sheet, { paddingBottom: insets.bottom + 16 }]} radius={26} motion="sheet">
           <View style={[iqm.handle, { backgroundColor: colors.border }]} />
           {sent ? (
             <View style={iqm.successWrap}>
@@ -803,7 +803,7 @@ export default function ProjectDetailScreen() {
 
     {/* ── GALLERY MODAL ────────────────────────────────────────────────── */}
     {/* ── INLINE GALLERY MODAL ─────────────────────────────────────── */}
-    <Modal visible={galleryOpen} transparent animationType="none" onRequestClose={() => setGalleryOpen(false)} statusBarTranslucent>
+    <Modal visible={galleryOpen} transparent animationType="fade" onRequestClose={() => setGalleryOpen(false)} statusBarTranslucent>
       <NavyGradientSurface style={{ flex: 1, backgroundColor: `${colors.marketplaceNavy}EE`, justifyContent: 'center', alignItems: 'center' }}>
         <NavyGradientPressable style={[{ position: 'absolute', top: (Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top) + 12, right: insets.right + 12, zIndex: 10, width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' }, glassControlStyle(colors, 'utility')]} onPress={() => setGalleryOpen(false)}>
           <Feather name="x" size={20} color={colors.marketplaceSurface} />

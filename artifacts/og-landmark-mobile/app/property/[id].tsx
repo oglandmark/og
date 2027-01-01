@@ -207,10 +207,10 @@ function InquiryModal({
   const agentPhone = PUBLIC_CONTACT_PHONE_E164;
 
   return (
-    <Modal visible={visible} transparent animationType="none" onRequestClose={handleClose} statusBarTranslucent>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={handleClose} statusBarTranslucent>
       <View style={[iq.overlay, { backgroundColor: popupScrimColor(colors) }]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
-        <PopupGlassSurface colors={colors} style={[iq.sheet, { paddingBottom: insets.bottom + 16 }]} radius={26}>
+        <PopupGlassSurface colors={colors} style={[iq.sheet, { paddingBottom: insets.bottom + 16 }]} radius={26} motion="sheet">
           <View style={[iq.handle, { backgroundColor: colors.border }]} />
 
           {sent ? (
@@ -435,10 +435,10 @@ function AppointmentModal({
   if (!visible) return null;
 
   return (
-    <Modal visible={visible} transparent animationType="none" onRequestClose={handleClose} statusBarTranslucent>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={handleClose} statusBarTranslucent>
       <View style={[iq.overlay, { backgroundColor: popupScrimColor(colors) }]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={handleClose} />
-        <PopupGlassSurface colors={colors} style={[iq.sheet, { paddingBottom: insets.bottom + 16 }]} radius={26}>
+        <PopupGlassSurface colors={colors} style={[iq.sheet, { paddingBottom: insets.bottom + 16 }]} radius={26} motion="sheet">
           <View style={[iq.handle, { backgroundColor: colors.border }]} />
 
           {booked ? (

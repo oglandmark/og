@@ -4,7 +4,7 @@
  */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
-  ActivityIndicator, Alert, FlatList, Image, Linking, Modal, Platform, Pressable,
+  ActivityIndicator, Alert, FlatList, Image, KeyboardAvoidingView, Linking, Modal, Platform, Pressable,
   ScrollView, StyleSheet, View,
 } from 'react-native';
 import { LocalizedText as Text, LocalizedTextInput as TextInput } from '@/components/LocalizedText';
@@ -527,9 +527,9 @@ export default function AdminProperties() {
         />
       )}
 
-      <Modal visible={!!editingProperty} transparent animationType="none" onRequestClose={() => closeLocationEdit()}>
-        <View style={[s.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
-          <PopupGlassSurface colors={colors} style={[s.modalSheet, { paddingBottom: Platform.OS === 'ios' ? 28 : 18 }]} radius={22}>
+      <Modal visible={!!editingProperty} transparent animationType="fade" onRequestClose={() => closeLocationEdit()}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={[s.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
+          <PopupGlassSurface colors={colors} style={[s.modalSheet, { paddingBottom: Platform.OS === 'ios' ? 28 : 18 }]} radius={24} motion="sheet" showHandle>
             <View style={[s.modalHeader, { borderBottomColor: colors.border }]}>
               <View style={{ flex: 1 }}>
                 <Text style={[s.modalTitle, { color: colors.foreground }]}>Edit Property Location</Text>
@@ -584,7 +584,7 @@ export default function AdminProperties() {
               </NavyGradientPressable>
             </View>
           </PopupGlassSurface>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
 
       <Modal
@@ -593,8 +593,8 @@ export default function AdminProperties() {
         animationType="fade"
         onRequestClose={() => { if (!rejecting) setRejectingProperty(null); }}
       >
-        <View style={[s.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
-          <PopupGlassSurface colors={colors} style={s.rejectSheet} radius={20}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={[s.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
+          <PopupGlassSurface colors={colors} style={s.rejectSheet} radius={24} motion="sheet" showHandle>
             <Text style={[s.modalTitle, { color: colors.foreground }]}>{reviewDecision === 'request_changes' ? 'Request Listing Changes' : 'Reject Listing'}</Text>
             <Text style={[s.modalSub, { color: colors.mutedForeground }]}>
               {rejectingProperty?.title}
@@ -627,17 +627,17 @@ export default function AdminProperties() {
               </NavyGradientPressable>
             </View>
           </PopupGlassSurface>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
 
       <Modal
         visible={!!reviewingProperty}
         transparent
-        animationType="slide"
+        animationType="fade"
         onRequestClose={() => setReviewingProperty(null)}
       >
-        <View style={[s.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
-          <PopupGlassSurface colors={colors} style={s.reviewSheet} radius={22}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={[s.modalBackdrop, { backgroundColor: popupScrimColor(colors) }]}>
+          <PopupGlassSurface colors={colors} style={s.reviewSheet} radius={24} motion="sheet" showHandle>
             <View style={[s.modalHeader, { borderBottomColor: colors.border }]}>
               <View style={{ flex: 1 }}>
                 <Text style={[s.modalTitle, { color: colors.foreground }]}>Listing Review</Text>
@@ -711,7 +711,7 @@ export default function AdminProperties() {
               </ScrollView>
             ) : null}
           </PopupGlassSurface>
-        </View>
+        </KeyboardAvoidingView>
       </Modal>
     </View>
   );

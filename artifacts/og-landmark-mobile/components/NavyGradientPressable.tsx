@@ -6,7 +6,15 @@ import {
   StyleSheet,
   ViewStyle,
 } from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+
+const MotionPressable = Animated.createAnimatedComponent(Pressable);
 
 type Props = Omit<PressableProps, 'style' | 'children'> & {
   children?: React.ReactNode;
@@ -26,6 +34,11 @@ export function NavyGradientPressable({
   ...props
 }: Props) {
   const [pressed, setPressed] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const pressScale = useSharedValue(1);
+  const animatedStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: pressScale.value }],
+  }));
   const resolved = typeof style === 'function' ? style({ pressed }) : style;
   const flattened = StyleSheet.flatten(resolved) ?? {};
   const { backgroundColor, ...rest } = flattened;
@@ -34,17 +47,23 @@ export function NavyGradientPressable({
     : flattened.opacity;
 
   return (
-    <Pressable
+    <MotionPressable
       {...props}
       onPressIn={(event) => {
         setPressed(true);
+        if (!reduceMotion) {
+          pressScale.value = withSpring(0.975, { damping: 18, stiffness: 320, mass: 0.5 });
+        }
         onPressIn?.(event);
       }}
       onPressOut={(event) => {
         setPressed(false);
+        pressScale.value = reduceMotion
+          ? 1
+          : withSpring(1, { damping: 18, stiffness: 320, mass: 0.5 });
         onPressOut?.(event);
       }}
-      style={[rest, activeOpacity != null ? { opacity: pressedOpacity } : undefined]}
+      style={[rest, animatedStyle, activeOpacity != null ? { opacity: pressedOpacity } : undefined]}
     >
       {!!backgroundColor && (
         <NavyGradientSurface
@@ -61,6 +80,6 @@ export function NavyGradientPressable({
         />
       )}
       {children}
-    </Pressable>
+    </MotionPressable>
   );
 }

@@ -21,6 +21,16 @@ test('shared popup surface uses the Home palette with a light blue-and-gold high
   assert.doesNotMatch(popup, /BlurView|expo-blur/);
 });
 
+test('shared popup surfaces use motion presets and respect reduced motion', () => {
+  const popup = source('../components/PopupGlassSurface.tsx');
+  assert.match(popup, /Animated\.View/);
+  assert.match(popup, /FadeInDown/);
+  assert.match(popup, /FadeInUp/);
+  assert.match(popup, /useReducedMotion/);
+  assert.match(popup, /motion === 'sheet'/);
+  assert.match(popup, /showHandle/);
+});
+
 test('all scoped popup screens use the shared glass treatment or glass fullscreen controls', () => {
   const popupFiles = [
     '../components/VisitSchedulerModal.tsx',
@@ -86,5 +96,31 @@ test('native alerts and text prompts render through the branded app dialog host'
   assert.match(host, /pendingRequests/);
   assert.match(host, /<Modal/);
   assert.match(host, /PopupGlassSurface/);
+  assert.match(host, /motion="sheet"/);
+  assert.match(host, /justifyContent: 'flex-end'/);
+  assert.match(host, /KeyboardAvoidingView/);
   assert.match(layout, /<BrandedAlertHost\s*\/>/);
+});
+
+test('primary actions receive spring feedback without overriding reduced motion', () => {
+  const pressable = source('../components/NavyGradientPressable.tsx');
+  assert.match(pressable, /useReducedMotion/);
+  assert.match(pressable, /withSpring/);
+  assert.match(pressable, /useAnimatedStyle/);
+});
+
+test('app route groups use transitions on native and web', () => {
+  for (const path of [
+    '../app/_layout.tsx',
+    '../app/(auth)/_layout.tsx',
+    '../app/settings/_layout.tsx',
+    '../app/developer/_layout.tsx',
+    '../app/admin/_layout.tsx',
+  ]) {
+    const layout = source(path);
+    assert.match(layout, /slide_from_right/);
+    assert.match(layout, /Platform\.OS === 'web' \? 'fade'/);
+  }
+  const tabs = source('../app/(tabs)/_layout.tsx');
+  assert.match(tabs, /animation: 'fade'/);
 });

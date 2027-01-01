@@ -1,9 +1,21 @@
 import React from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StyleProp, StyleSheet, View, ViewProps, ViewStyle } from 'react-native';
+import Animated, {
+  FadeInDown,
+  FadeInUp,
+  FadeOut,
+  Easing,
+  useReducedMotion,
+} from 'react-native-reanimated';
 import { useColors } from '@/hooks/useColors';
 
 type PopupColors = ReturnType<typeof useColors>;
+type PopupMotion = 'sheet' | 'popover' | 'none';
+
+const SHEET_ENTER = FadeInDown.springify().damping(20).stiffness(190);
+const POPOVER_ENTER = FadeInUp.duration(190).easing(Easing.out(Easing.cubic));
+const POPUP_EXIT = FadeOut.duration(140);
 
 export function popupOptionStyle(colors: PopupColors, selected = false): ViewStyle {
   return {
@@ -22,6 +34,8 @@ type PopupGlassSurfaceProps = Omit<ViewProps, 'style'> & {
   colors?: PopupColors;
   style?: StyleProp<ViewStyle>;
   radius?: number;
+  motion?: PopupMotion;
+  showHandle?: boolean;
 };
 
 /**
@@ -33,14 +47,19 @@ export function PopupGlassSurface({
   colors: suppliedColors,
   style,
   radius = 26,
+  motion = 'popover',
+  showHandle = false,
   ...props
 }: PopupGlassSurfaceProps) {
   const hookColors = useColors();
   const colors = suppliedColors ?? hookColors;
+  const reduceMotion = useReducedMotion();
   const surfaceColor = colors.marketplaceSurface;
   return (
-    <View
+    <Animated.View
       {...props}
+      entering={reduceMotion || motion === 'none' ? undefined : motion === 'sheet' ? SHEET_ENTER : POPOVER_ENTER}
+      exiting={reduceMotion || motion === 'none' ? undefined : POPUP_EXIT}
       style={[
         styles.surface,
         {
@@ -66,8 +85,16 @@ export function PopupGlassSurface({
           style={[styles.highlight, { borderTopLeftRadius: radius, borderTopRightRadius: radius }]}
         />
       </View>
+      {showHandle ? (
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          pointerEvents="none"
+          style={[styles.handle, { backgroundColor: colors.marketplaceBorder }]}
+        />
+      ) : null}
       {children}
-    </View>
+    </Animated.View>
   );
 }
 
@@ -80,6 +107,14 @@ const styles = StyleSheet.create({
     shadowRadius: 20,
     shadowOffset: { width: 0, height: 9 },
     elevation: 10,
+  },
+  handle: {
+    alignSelf: 'center',
+    width: 38,
+    height: 4,
+    marginTop: 10,
+    marginBottom: 14,
+    borderRadius: 2,
   },
   glassLayer: {
     overflow: 'hidden',

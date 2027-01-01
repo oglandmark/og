@@ -61,8 +61,10 @@ import Animated, {
   FadeOutUp,
   ReduceMotion,
   useAnimatedStyle,
+  useReducedMotion,
   useSharedValue,
   withRepeat,
+  withSpring,
   withTiming,
 } from 'react-native-reanimated';
 import {
@@ -114,21 +116,36 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
   const drawerRouter = useRouter();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
+  const reduceMotion = useReducedMotion();
+  const panelWidth = Math.min(width * 0.76, 310);
+  const drawerProgress = useSharedValue(open ? 1 : 0);
+  const drawerPanelMotion = useAnimatedStyle(() => ({
+    transform: [{ translateX: (drawerProgress.value - 1) * panelWidth }],
+  }), [panelWidth]);
+  const drawerBackdropMotion = useAnimatedStyle(() => ({
+    opacity: drawerProgress.value,
+  }));
   const mounted = open;
   const [selectedInfo, setSelectedInfo] = useState<DrawerInfo | null>(null);
+
+  useEffect(() => {
+    drawerProgress.value = reduceMotion
+      ? (open ? 1 : 0)
+      : withSpring(open ? 1 : 0, { damping: 24, stiffness: 190, mass: 0.8 });
+  }, [drawerProgress, open, reduceMotion]);
 
   useEffect(() => {
     if (!open) setSelectedInfo(null);
   }, [open]);
 
   return (
-    <Modal visible={mounted} transparent animationType="none" onRequestClose={onClose} statusBarTranslucent>
+    <Modal visible={mounted} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
       <View style={s.drawerRoot}>
-        <View style={[StyleSheet.absoluteFill, s.drawerBackdrop]}>
+        <Animated.View style={[StyleSheet.absoluteFill, s.drawerBackdrop, drawerBackdropMotion]}>
           <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.marketplaceDrawerScrim }]} />
           <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close menu" />
-        </View>
-        <View style={[s.drawerPanel, { width: Math.min(width * 0.76, 310), paddingBottom: insets.bottom, backgroundColor: colors.marketplaceCanvas, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }]}>
+        </Animated.View>
+        <Animated.View style={[s.drawerPanel, { width: panelWidth, paddingBottom: insets.bottom, backgroundColor: colors.marketplaceCanvas, borderColor: colors.marketplaceBorder, shadowColor: colors.marketplaceNavy }, drawerPanelMotion]}>
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.drawerScrollContent} keyboardShouldPersistTaps="handled">
             <LinearGradient
               colors={[colors.marketplaceDrawerHeroTop, colors.marketplaceDrawerHeroMid, colors.marketplaceDrawerHeroBottom]}
@@ -235,7 +252,7 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
           {selectedInfo && (
             <View style={[s.infoOverlay, { backgroundColor: popupScrimColor(colors) }]}>
               <Pressable style={StyleSheet.absoluteFill} onPress={() => setSelectedInfo(null)} accessibilityLabel="Close information panel" />
-              <PopupGlassSurface colors={colors} style={s.infoCard} radius={22}>
+              <PopupGlassSurface colors={colors} style={s.infoCard} radius={26} motion="sheet" showHandle>
                  <View style={s.infoCardTop}><NavyGradientSurface style={[s.infoCardIcon, { backgroundColor: colors.goldGlass }]}><Feather name="compass" size={20} color={colors.goldForeground} /></NavyGradientSurface><Pressable onPress={() => setSelectedInfo(null)} accessibilityLabel="Close information panel" style={glassControlStyle(colors, 'secondary')}><Feather name="x" size={20} color={colors.foreground} /></Pressable></View>
                 <Text style={[s.infoEyebrow, { color: colors.primary }]}>{selectedInfo.eyebrow}</Text>
                 <Text style={[s.infoTitle, { color: colors.foreground }]}>{selectedInfo.title}</Text>
@@ -244,7 +261,7 @@ function MenuDrawer({ open, onClose, onNavigate, onInfo }: { open: boolean; onCl
               </PopupGlassSurface>
             </View>
           )}
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );
@@ -514,7 +531,7 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
     {/* ── Fullscreen Video Player Modal ── */}
     <Modal
       visible={videoVisible}
-      animationType="none"
+      animationType="fade"
       statusBarTranslucent
       supportedOrientations={['portrait', 'landscape']}
       onRequestClose={closeVideo}
@@ -2347,8 +2364,8 @@ const s = StyleSheet.create({
   drawerLangBtnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   drawerFooter:       { flex: 1, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 4 },
   drawerFooterText:   { fontFamily: 'Inter_400Regular', fontSize: 10, marginTop: 5 },
-  infoOverlay:        { ...StyleSheet.absoluteFill, justifyContent: 'center', padding: 18 },
-  infoCard:           { borderRadius: 22, padding: 18, overflow: 'hidden', shadowColor: '#001F3F', shadowOpacity: 0.28, shadowRadius: 20, shadowOffset: { width: 0, height: 10 }, elevation: 12 },
+  infoOverlay:        { ...StyleSheet.absoluteFill, justifyContent: 'flex-end', paddingHorizontal: 12, paddingBottom: 18 },
+  infoCard:           { width: '100%', maxWidth: 480, alignSelf: 'center', borderRadius: 26, padding: 20, overflow: 'hidden', shadowColor: '#001F3F', shadowOpacity: 0.28, shadowRadius: 20, shadowOffset: { width: 0, height: 10 }, elevation: 12 },
   infoCardTop:        { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   infoCardIcon:       { width: 44, height: 44, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
   infoEyebrow:        { fontFamily: 'Inter_700Bold', fontSize: 9, letterSpacing: 1.4, marginTop: 22, marginBottom: 6 },

@@ -140,3 +140,31 @@ mtime_ms = 1798523376211
 storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/0eb3bbc5-80fb-492b-950c-db08b5503e9b/b504b4b4-9b9a-43c0-8b0a-112a82182f30"
 storage_version_token = "1798523389066657"
 content_type = "application/octet-stream"
+
+[[outputs]]
+id = "yohBB7AjmEzZR-HJktMPR"
+uri = "file://generated-artifacts/og-landmark-9.9.10-android-86.aab"
+type = "unspecified"
+title = "OG Landmark Android AAB"
+description = "Production AAB, version 9.9.10, build 86."
+logical_id = "3a383202-bced-4e87-b3ed-f43995c39b77"
+content_hash = "sha256:c1c3731998fbfd9c115a2c7a109916c98bebc74440f95e8adcb01528a11fcaf3"
+size = 92687902
+mtime_ms = 1798799078866
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/3a383202-bced-4e87-b3ed-f43995c39b77/088612cf-6601-4a62-b265-e62fc7e60049"
+storage_version_token = "1798799091169229"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "B5CfAfO0afoCqdJCXhROm"
+uri = "file://generated-artifacts/og-landmark-9.9.10-ios-86.ipa"
+type = "unspecified"
+title = "OG Landmark iOS IPA"
+description = "Production IPA, version 9.9.10, build 86."
+logical_id = "1f586ce8-edc7-4b80-beff-e0321c7d6db3"
+content_hash = "sha256:5da701c473aceecc78fa860943a520de7a8f028ea4b27c8fa7801584410f4eb2"
+size = 36699366
+mtime_ms = 1798799080894
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:b06dc013-0a56-4afb-bcd9-07962d56413a/1f586ce8-edc7-4b80-beff-e0321c7d6db3/881b42cf-6049-425a-9b7b-2412cf8d3640"
+storage_version_token = "1798799092941785"
+content_type = "application/octet-stream"

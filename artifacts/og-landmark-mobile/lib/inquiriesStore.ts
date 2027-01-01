@@ -4,6 +4,7 @@
  * Persisted to the authenticated account on the backend.
  */
 import { apiRequest } from '@/lib/api';
+export { formatInquiryPrice } from '@/lib/inquiryPrice';
 
 export type InquiryStatus = 'sent' | 'replied' | 'closed';
 
@@ -33,10 +34,4 @@ export async function addInquiry(inquiry: Omit<Inquiry, 'id' | 'sentAt' | 'statu
 
 export async function deleteInquiry(id: string): Promise<void> {
   await apiRequest(`/api/inquiries/${encodeURIComponent(id)}`, { method: 'DELETE' });
-}
-
-export function formatInquiryPrice(price: number): string {
-  if (price >= 10_000_000) return `PKR ${(price / 10_000_000).toFixed(1)} Crore`;
-  if (price >= 100_000)    return `PKR ${(price / 100_000).toFixed(0)} Lac`;
-  return `PKR ${price.toLocaleString()}`;
 }

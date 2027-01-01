@@ -65,6 +65,7 @@
 - [Website account portal live parity](website-account-portal-live-parity.md) — local portal updates do not prove oglandmark.com serves them; verify the published account routes separately.
 - [Single public account model](single-user-account-model.md) — public accounts are User; keep staff permissions separate so listing moderation remains available.
 - [Admin login feedback](admin-login-feedback.md) — show credential errors and accept the server-issued Admin permission even when the public role is `User`.
+- [Email-only password reset](email-only-password-reset.md) — mobile account recovery uses email OTP only; do not offer phone-based reset.
 - [Admin trusted-device policy](admin-trusted-device.md) — keep OTP on non-local environments; the local Replit preview may use password-only admin login.
 - [Local admin session bridge](local-admin-session-bridge.md) — cache successful local token validation briefly to avoid Express auth rate limits; still enforce Laravel permissions.
 - [Social login callbacks](social-login-provider-callbacks.md) — Expo Go uses a server callback and allowlisted one-time ticket; Apple web OAuth keeps `form_post`.

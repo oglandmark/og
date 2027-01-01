@@ -12,8 +12,6 @@ import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { useColors } from '@/hooks/useColors';
 import { ApiRequestError, requestPasswordReset, verifyPasswordResetCode, confirmPasswordReset } from '@/lib/api';
 import { AuthPrimaryButton, AuthScreenFrame } from '@/components/AuthScreenUI';
-import { glassControlStyle } from '@/components/glassControls';
-import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { OtpCodeEntry } from '@/components/OtpCodeEntry';
 
 // ── Main screen ───────────────────────────────────────────────────────────────
@@ -64,7 +62,7 @@ export default function ForgotPasswordScreen() {
         setLoading(false);
         Alert.alert(
           'Email Service Unavailable',
-          'Password reset email cannot be sent right now. Please contact admin at support@oglandmark.com or call us to get your reset code.',
+          'Password reset email cannot be sent right now. Please contact support@oglandmark.com for help.',
           [{ text: 'OK' }],
         );
         return;
@@ -168,7 +166,7 @@ export default function ForgotPasswordScreen() {
   const countdown = `${String(Math.floor(resendSecs / 60)).padStart(2, '0')}:${String(resendSecs % 60).padStart(2, '0')}`;
   const heroTitle = step === 1 ? 'Forgot password?' : step === 2 ? 'Verify your code' : 'Create a new password';
   const heroSubtitle = step === 1
-    ? 'No worries. We will send a code to reset it.'
+    ? 'No worries. We’ll email you a code to reset it.'
     : step === 2
       ? `If an account exists for ${email}, a 6-digit code was sent.`
       : 'Choose a strong password for your account.';
@@ -195,26 +193,6 @@ export default function ForgotPasswordScreen() {
 
       {step === 1 && (
         <>
-          <View style={st.modeRow} accessibilityLabel="Password reset method">
-            <Pressable
-              disabled
-              accessibilityRole="button"
-              accessibilityState={{ disabled: true }}
-              accessibilityLabel="Phone reset is not supported"
-              accessibilityHint="Use email to receive your reset code."
-              style={[
-                st.modeOption,
-                glassControlStyle(colors, 'secondary'),
-                { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder },
-              ]}
-            >
-              <Text style={[st.modeText, { color: colors.marketplaceMuted }]}>Phone</Text>
-            </Pressable>
-            <NavyGradientSurface style={[st.modeOption, st.modeOptionSelected, { backgroundColor: colors.marketplaceNavy, borderColor: colors.marketplaceNavy }]}>
-              <Text style={[st.modeText, { color: colors.marketplaceSurface }]}>Email</Text>
-            </NavyGradientSurface>
-          </View>
-
           <View style={st.fieldGroup}>
             <Text style={[st.label, { color: colors.marketplaceNavy }]}>Email address</Text>
             <View style={[st.inputShell, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBlue }]}>
@@ -374,10 +352,6 @@ function ErrorBox({ error, colors }: { error: string; colors: any }) {
 // ── Styles ────────────────────────────────────────────────────────────────────
 
 const st = StyleSheet.create({
-  modeRow: { flexDirection: 'row', gap: 10, marginBottom: 2 },
-  modeOption: { flex: 1, height: 48, borderWidth: 1, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
-  modeOptionSelected: {},
-  modeText: { fontFamily: 'Inter_600SemiBold', fontSize: 14 },
   fieldGroup: { gap: 7 },
   label: { fontFamily: 'Inter_600SemiBold', fontSize: 12, marginLeft: 4 },
   inputShell: { height: 60, borderWidth: 1.5, borderRadius: 20, paddingHorizontal: 16, gap: 12, flexDirection: 'row', alignItems: 'center' },

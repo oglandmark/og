@@ -18,6 +18,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useLanguage } from '@/context/LanguageContext';
 import { useColors } from '@/hooks/useColors';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
+import { OtpCodeEntry } from '@/components/OtpCodeEntry';
 
 export default function SignUpScreen() {
   const insets = useSafeAreaInsets();
@@ -175,50 +176,26 @@ export default function SignUpScreen() {
             </View>
           </View>
           <Text style={[styles.otpCodeLabel, { color: colors.marketplaceMuted }]}>VERIFICATION CODE</Text>
-          <View style={styles.otpCodeInputWrap} accessibilityLabel="Six-digit email verification code">
-            <View pointerEvents="none" style={styles.otpDigitRow}>
-              {Array.from({ length: 6 }, (_, index) => {
-                const digit = verificationCode[index] ?? '';
-                const active = isCodeFocused && index === Math.min(verificationCode.length, 5);
-                return (
-                  <NavyGradientSurface
-                    key={index}
-                    style={[
-                      styles.otpDigit,
-                       { backgroundColor: colors.marketplaceInput, borderColor: colors.marketplaceBorder },
-                       digit ? { borderColor: `${colors.marketplaceBlue}88` } : null,
-                       active ? { borderColor: colors.marketplaceGold, backgroundColor: colors.marketplaceLightBlue } : null,
-                      error ? { borderColor: colors.destructive, backgroundColor: `${colors.destructive}0D` } : null,
-                    ]}
-                  >
-                    <Text style={[styles.otpDigitText, { color: colors.foreground }]}>{digit}</Text>
-                  </NavyGradientSurface>
-                );
-              })}
-            </View>
-            <TextInput
-              ref={verificationCodeInputRef}
-              value={verificationCode}
-              onChangeText={(value) => {
-                const normalizedCode = value.replace(/\D/g, '').slice(0, 6);
-                setVerificationCode(normalizedCode);
-                setError('');
-                setVerificationNotice('');
-                if (normalizedCode.length === 6) void handleVerifyEmail(normalizedCode);
-              }}
-              onFocus={() => setIsCodeFocused(true)}
-              onBlur={() => setIsCodeFocused(false)}
-              keyboardType="number-pad"
-              maxLength={6}
-              autoComplete="one-time-code"
-              textContentType="oneTimeCode"
-              editable={!loading}
-              accessibilityLabel="Six-digit email verification code"
-              accessibilityHint="Enter the six-digit code from your email."
-              selectionColor={colors.marketplaceBlue}
-              style={styles.otpCodeInput}
-            />
-          </View>
+          <OtpCodeEntry
+            ref={verificationCodeInputRef}
+            value={verificationCode}
+            onChangeText={(value) => {
+              const normalizedCode = value.replace(/\D/g, '').slice(0, 6);
+              setVerificationCode(normalizedCode);
+              setError('');
+              setVerificationNotice('');
+              if (normalizedCode.length === 6) void handleVerifyEmail(normalizedCode);
+            }}
+            onFocus={() => setIsCodeFocused(true)}
+            onBlur={() => setIsCodeFocused(false)}
+            editable={!loading}
+            error={Boolean(error)}
+            accessibilityLabel="Six-digit email verification code"
+            accessibilityHint="Enter the six-digit code from your email."
+            autoComplete="one-time-code"
+            textContentType="oneTimeCode"
+            testID="signup-email-otp"
+          />
           <Text style={[styles.otpExpiry, { color: colors.marketplaceMuted }]}>The code expires in 10 minutes.</Text>
           {(!!error || !!verificationNotice) && (
             <NavyGradientSurface
@@ -358,11 +335,6 @@ const styles = StyleSheet.create({
   otpEmailLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 10, letterSpacing: 1, marginBottom: 4 },
   otpEmail: { fontFamily: 'Inter_600SemiBold', fontSize: 13, lineHeight: 18, writingDirection: 'ltr', textAlign: 'left' },
   otpCodeLabel: { fontFamily: 'Inter_600SemiBold', fontSize: 10, letterSpacing: 1.3, textAlign: 'center', marginBottom: -8 },
-  otpCodeInputWrap: { height: 58, position: 'relative', justifyContent: 'center' },
-  otpDigitRow: { flexDirection: 'row', gap: 8, justifyContent: 'center' },
-  otpDigit: { flex: 1, maxWidth: 52, height: 58, borderWidth: 1.5, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
-  otpDigitText: { fontFamily: 'Inter_700Bold', fontSize: 21, lineHeight: 27 },
-  otpCodeInput: { ...StyleSheet.absoluteFill, zIndex: 2, opacity: 0.02, color: 'transparent', textAlign: 'center', fontSize: 24 },
   otpExpiry: { fontFamily: 'Inter_400Regular', fontSize: 12, textAlign: 'center', marginTop: -8 },
   otpMessage: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10, paddingHorizontal: 12, borderWidth: 1, borderRadius: 12 },
   otpMessageText: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 17 },

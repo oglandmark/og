@@ -17,6 +17,7 @@ import { BrandMark } from '@/components/BrandMark';
 import brandColors from '@/constants/colors';
 import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { NavyGradientPressable } from '@/components/NavyGradientPressable';
+import { OtpCodeEntry } from '@/components/OtpCodeEntry';
 
 type Step = 'credentials' | 'otp';
 
@@ -31,6 +32,7 @@ export default function AdminLoginScreen() {
   const [otp,      setOtp]      = useState('');
   const [showPwd,  setShowPwd]  = useState(false);
   const [loading,  setLoading]  = useState(false);
+  const [otpError, setOtpError] = useState('');
   const otpRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   // ── Step 1 ──────────────────────────────────────────────────────────────────
@@ -56,17 +58,18 @@ export default function AdminLoginScreen() {
 
   // ── Step 2 ──────────────────────────────────────────────────────────────────
   async function handleOtp() {
-    if (otp.trim().length < 4) {
-      Alert.alert('Required', 'Enter the 6-digit OTP from your email.');
+    if (!/^\d{6}$/.test(otp.trim())) {
+      setOtpError('Enter the six-digit code from your email.');
       return;
     }
+    setOtpError('');
     setLoading(true);
     const res = await verifyAdminOtp(email.trim(), otp.trim());
     setLoading(false);
     if (res.success) {
       router.replace('/admin/' as any);
     } else {
-      Alert.alert('Invalid OTP', res.error || 'Incorrect or expired code.');
+      setOtpError(res.error || 'Incorrect or expired code.');
     }
   }
 
@@ -156,21 +159,26 @@ export default function AdminLoginScreen() {
               </Text>
 
               <Text style={s.label}>One-Time Password</Text>
-              <NavyGradientSurface style={[s.inputFrame, { backgroundColor: colors.actionGlassSoft, borderColor: colors.goldGlassBorder }]}>
-                <TextInput
-                  ref={otpRef}
-                  style={[s.inputText, s.otpInput, { color: colors.primaryForeground, letterSpacing: 10 }]}
-                  placeholder="— — — — — —"
-                  placeholderTextColor={colors.splashMuted}
-                  value={otp}
-                  onChangeText={setOtp}
-                  keyboardType="number-pad"
-                  maxLength={6}
-                  returnKeyType="done"
-                  onSubmitEditing={handleOtp}
-                />
-              </NavyGradientSurface>
-              <Text style={s.otpNote}>Code valid for 5 minutes · check server logs if email is not configured</Text>
+              <OtpCodeEntry
+                ref={otpRef}
+                value={otp}
+                onChangeText={(value) => {
+                  setOtp(value.replace(/\D/g, '').slice(0, 6));
+                  setOtpError('');
+                }}
+                error={Boolean(otpError)}
+                variant="dark"
+                accessibilityLabel="Six-digit admin verification code"
+                accessibilityHint="Enter the six-digit code sent to your email."
+                testID="admin-login-otp"
+              />
+              {otpError ? (
+                <View style={s.otpErrorRow} accessibilityLiveRegion="polite" accessibilityRole="alert">
+                  <Feather name="alert-circle" size={14} color={colors.destructive} />
+                  <Text style={[s.otpErrorText, { color: colors.destructive }]}>{otpError}</Text>
+                </View>
+              ) : null}
+              <Text style={s.otpNote}>Your secure code is valid for 5 minutes.</Text>
 
               <NavyGradientPressable
                  style={({ pressed }) => [s.btn, { ...glassControlStyle(colors, 'gold'), opacity: pressed ? 0.85 : 1 }]}
@@ -212,7 +220,8 @@ const s = StyleSheet.create({
   pwdWrap:  { position: 'relative' },
   pwdInput: { paddingRight: 44 },
   eyeBtn:   { position: 'absolute', right: 14, top: 14 },
-  otpInput: { textAlign: 'center', fontSize: 22, letterSpacing: 14 },
+  otpErrorRow: { flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: -7, marginBottom: 5 },
+  otpErrorText: { flex: 1, fontFamily: 'Inter_500Medium', fontSize: 12, lineHeight: 17 },
   otpNote:  { fontFamily: 'Inter_400Regular', fontSize: 11, color: brandColors.light.splashMuted, textAlign: 'center', marginBottom: 16, lineHeight: 16 },
   btn:      { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 14, paddingVertical: 8, marginTop: 4, minHeight: 44 },
   btnText:  { fontFamily: 'Inter_600SemiBold', fontSize: 14, color: brandColors.light.goldForeground },

@@ -13,6 +13,7 @@ import { useColors } from '@/hooks/useColors';
 import { ApiRequestError, requestPasswordReset, verifyPasswordResetCode, confirmPasswordReset } from '@/lib/api';
 import { AuthPrimaryButton, AuthScreenFrame } from '@/components/AuthScreenUI';
 import { glassControlStyle } from '@/components/glassControls';
+import { OtpCodeEntry } from '@/components/OtpCodeEntry';
 
 // ── Main screen ───────────────────────────────────────────────────────────────
 
@@ -31,11 +32,11 @@ export default function ForgotPasswordScreen() {
   const [error, setError]             = useState('');
   const [resendSecs, setResendSecs]   = useState(0);
 
-  const digitRefs = useRef<(React.ComponentRef<typeof TextInput> | null)[]>([]);
+  const otpInputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
 
   useEffect(() => {
     if (step !== 2) return;
-    const focusTimer = setTimeout(() => digitRefs.current[0]?.focus(), 280);
+    const focusTimer = setTimeout(() => otpInputRef.current?.focus(), 280);
     return () => clearTimeout(focusTimer);
   }, [step]);
 
@@ -146,7 +147,7 @@ export default function ForgotPasswordScreen() {
       if (/reset code/i.test(message)) {
         setStep(2);
         setError(message);
-        setTimeout(() => digitRefs.current[0]?.focus(), 80);
+        setTimeout(() => otpInputRef.current?.focus(), 80);
       } else {
         setError(message);
       }
@@ -154,25 +155,6 @@ export default function ForgotPasswordScreen() {
   };
 
   // ── OTP digit input handler ────────────────────────────────────────────────
-
-  const handleDigit = (val: string, idx: number) => {
-    const digit = val.replace(/[^0-9]/g, '').slice(-1);
-    const next = [...code];
-    next[idx] = digit;
-    setCode(next);
-    setError('');
-    if (digit && idx < 5) digitRefs.current[idx + 1]?.focus();
-    if (!digit && idx > 0) digitRefs.current[idx - 1]?.focus();
-  };
-
-  const handleDigitKeyPress = (e: any, idx: number) => {
-    if (e.nativeEvent.key === 'Backspace' && !code[idx] && idx > 0) {
-      const next = [...code];
-      next[idx - 1] = '';
-      setCode(next);
-      digitRefs.current[idx - 1]?.focus();
-    }
-  };
 
   const handleBack = () => {
     setError('');
@@ -277,44 +259,21 @@ export default function ForgotPasswordScreen() {
 
       {step === 2 && (
         <>
-          <View style={st.otpRow} accessibilityLabel="Six-digit reset code">
-            {code.map((digit, index) => (
-              <View
-                key={index}
-                style={[
-                  st.otpBox,
-                  {
-                    backgroundColor: colors.marketplaceInput,
-                    borderColor: digit ? colors.marketplaceBlue : colors.marketplaceBorder,
-                    shadowColor: digit ? colors.marketplaceBlue : colors.marketplaceNavy,
-                  },
-                  index === code.findIndex((value) => !value) && { borderColor: colors.marketplaceGold },
-                ]}
-              >
-                <TextInput
-                  ref={(ref) => { digitRefs.current[index] = ref; }}
-                  value={digit}
-                  onChangeText={(value) => {
-                    const digits = value.replace(/\D/g, '').slice(0, 6);
-                    if (index === 0 && digits.length > 1) {
-                      setCode([...digits.split(''), '', '', '', '', ''].slice(0, 6));
-                      setError('');
-                      digitRefs.current[Math.min(digits.length, 5)]?.focus();
-                    } else {
-                      handleDigit(value, index);
-                    }
-                  }}
-                  onKeyPress={(event) => handleDigitKeyPress(event, index)}
-                  keyboardType="number-pad"
-                  maxLength={index === 0 ? 6 : 1}
-                  selectTextOnFocus
-                  autoComplete={index === 0 ? 'one-time-code' : 'off'}
-                  accessibilityLabel={`Code digit ${index + 1}`}
-                  style={[st.otpInput, { color: colors.marketplaceNavy }]}
-                />
-              </View>
-            ))}
-          </View>
+          <OtpCodeEntry
+            ref={otpInputRef}
+            value={code.join('')}
+            onChangeText={(value) => {
+              const digits = value.replace(/\D/g, '').slice(0, 6);
+              setCode(Array.from({ length: 6 }, (_, index) => digits[index] ?? ''));
+              setError('');
+            }}
+            error={Boolean(error)}
+            accessibilityLabel="Six-digit reset code"
+            accessibilityHint="Enter the six-digit password reset code."
+            autoComplete="one-time-code"
+            textContentType="oneTimeCode"
+            testID="forgot-password-otp"
+          />
 
           <View style={st.resendRow}>
             {resendSecs > 0 ? (
@@ -430,22 +389,6 @@ const st = StyleSheet.create({
   footerText: { fontFamily: 'Inter_400Regular', fontSize: 13 },
   errorBox: { borderRadius: 12, borderWidth: 1, padding: 11, flexDirection: 'row', alignItems: 'center', gap: 8 },
   errorText: { fontFamily: 'Inter_500Medium', fontSize: 12, flex: 1, lineHeight: 17 },
-  otpRow: { flexDirection: 'row', gap: 8, justifyContent: 'center', marginTop: 10, marginBottom: 8 },
-  otpBox: {
-    flex: 1,
-    maxWidth: 52,
-    height: 60,
-    borderRadius: 19,
-    borderWidth: 1.5,
-    overflow: 'hidden',
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowOpacity: 0.08,
-    shadowRadius: 7,
-    shadowOffset: { width: 0, height: 2 },
-    elevation: 2,
-  },
-  otpInput: { fontFamily: 'Inter_700Bold', fontSize: 24, textAlign: 'center', width: '100%', height: '100%', paddingVertical: 0, zIndex: 1 },
   resendRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', minHeight: 28, marginBottom: 4 },
   resendLabel: { fontFamily: 'Inter_400Regular', fontSize: 13 },
   resendTimer: { fontFamily: 'Inter_700Bold', fontSize: 14 },

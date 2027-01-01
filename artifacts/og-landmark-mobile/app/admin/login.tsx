@@ -170,6 +170,8 @@ export default function AdminLoginScreen() {
                 variant="dark"
                 accessibilityLabel="Six-digit admin verification code"
                 accessibilityHint="Enter the six-digit code sent to your email."
+                returnKeyType="done"
+                onSubmitEditing={handleOtp}
                 testID="admin-login-otp"
               />
               {otpError ? (

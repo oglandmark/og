@@ -39,7 +39,6 @@ export default function SignUpScreen() {
   const [verificationEmail, setVerificationEmail] = useState('');
   const [verificationCode, setVerificationCode] = useState('');
   const [verificationNotice, setVerificationNotice] = useState('');
-  const [isCodeFocused, setIsCodeFocused] = useState(false);
   const [resending, setResending] = useState(false);
   const verificationCodeInputRef = useRef<React.ElementRef<typeof TextInput>>(null);
   const verifyingOtpRef = useRef(false);
@@ -186,8 +185,6 @@ export default function SignUpScreen() {
               setVerificationNotice('');
               if (normalizedCode.length === 6) void handleVerifyEmail(normalizedCode);
             }}
-            onFocus={() => setIsCodeFocused(true)}
-            onBlur={() => setIsCodeFocused(false)}
             editable={!loading}
             error={Boolean(error)}
             accessibilityLabel="Six-digit email verification code"

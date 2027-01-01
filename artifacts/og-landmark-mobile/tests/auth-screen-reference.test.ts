@@ -7,6 +7,7 @@ const authUI = read('components/AuthScreenUI.tsx');
 const login = read('app/(auth)/login.tsx');
 const signup = read('app/(auth)/signup.tsx');
 const forgot = read('app/(auth)/forgot-password.tsx');
+const otpEntry = read('components/OtpCodeEntry.tsx');
 
 test('login keeps the reference hero, remembered state, social buttons, and guest entry', () => {
   assert.match(login, /heroTitle=\{tr\('authLoginHeading'\)\}/);
@@ -113,10 +114,21 @@ test('all auth primary actions use the Log In gradient, height, and visible shad
 });
 
 test('password reset OTP keeps six-digit entry, resend timer, and change-email action', () => {
-  assert.match(forgot, /keyboardType="number-pad"/);
-  assert.match(forgot, /autoComplete=\{index === 0 \? 'one-time-code' : 'off'\}/);
+  assert.match(otpEntry, /keyboardType="number-pad"/);
+  assert.match(forgot, /autoComplete="one-time-code"/);
   assert.match(forgot, /const countdown =/);
   assert.match(forgot, /testID="forgot-password-resend"/);
   assert.match(forgot, /Wrong email\?/);
-  assert.match(forgot, /setCode\(\[\.\.\.digits\.split\(''\)/);
+  assert.match(forgot, /setCode\(Array\.from\(\{ length: 6 \}/);
+});
+
+test('all verification screens use the animated accessible OTP entry', () => {
+  const admin = read('app/admin/login.tsx');
+  assert.match(signup, /<OtpCodeEntry[\s\S]*autoComplete="one-time-code"/);
+  assert.match(forgot, /<OtpCodeEntry[\s\S]*autoComplete="one-time-code"/);
+  assert.match(admin, /<OtpCodeEntry[\s\S]*testID="admin-login-otp"/);
+  assert.match(admin, /!\/\^\\d\{6\}\$\/\.test\(otp\.trim\(\)\)/);
+  assert.match(otpEntry, /FadeInDown\.delay\(index \* 55\)/);
+  assert.match(otpEntry, /withSequence\([\s\S]*withSpring/);
+  assert.match(otpEntry, /accessibilityHint=\{accessibilityHint\}/);
 });

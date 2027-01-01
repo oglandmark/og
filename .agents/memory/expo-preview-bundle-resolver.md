@@ -18,3 +18,9 @@ For an Expo Router browser preview mounted below a path prefix, set `expo.experi
 **Why:** The web-preview server returned `+not-found` at `/mobile/` while both Expo workflows and the root route were healthy; Router needed the matching base URL.
 
 **How to apply:** Test the browser's exact artifact preview path, add the matching web base URL, then restart both managed Expo and web-preview services. Keep the native Expo-domain root and service routing unchanged.
+
+Cold native and web Metro bundles for this app can take over two minutes; a device may report that it cannot connect while the first bundle is still compiling, even when `/status` is healthy.
+
+**Why:** Initial iOS and web bundles exceeded the preview client's wait window; after Metro finished compiling, the Expo domain rendered the app.
+
+**How to apply:** After a workflow restart, wait for the first `iOS Bundled` or `Web Bundled` completion before judging the preview. Keep Metro running while verifying rather than restarting during compilation.

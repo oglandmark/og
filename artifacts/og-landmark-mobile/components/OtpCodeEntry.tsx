@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect } from 'react';
+import React, { forwardRef, useEffect, useState } from 'react';
 import {
   StyleSheet,
   View,
@@ -28,6 +28,8 @@ type OtpCodeEntryProps = {
   accessibilityHint?: string;
   autoComplete?: TextInputProps['autoComplete'];
   textContentType?: TextInputProps['textContentType'];
+  returnKeyType?: TextInputProps['returnKeyType'];
+  onSubmitEditing?: TextInputProps['onSubmitEditing'];
   testID?: string;
 };
 
@@ -47,9 +49,12 @@ export const OtpCodeEntry = forwardRef<OtpCodeEntryRef, OtpCodeEntryProps>(
     accessibilityHint,
     autoComplete = 'one-time-code',
     textContentType = 'oneTimeCode',
+    returnKeyType,
+    onSubmitEditing,
     testID,
   }, ref) {
     const colors = useColors();
+    const [focused, setFocused] = useState(false);
     const shake = useSharedValue(0);
     const shakeStyle = useAnimatedStyle(() => ({
       transform: [{ translateX: shake.value }],
@@ -99,7 +104,7 @@ export const OtpCodeEntry = forwardRef<OtpCodeEntryRef, OtpCodeEntryProps>(
                 key={index}
                 digit={digit}
                 index={index}
-                active={active}
+                active={focused && active}
                 error={error}
                 background={palette.background}
                 filledBackground={palette.filledBackground}
@@ -115,13 +120,21 @@ export const OtpCodeEntry = forwardRef<OtpCodeEntryRef, OtpCodeEntryProps>(
           ref={ref}
           value={value}
           onChangeText={(nextValue) => onChangeText(nextValue.replace(/\D/g, '').slice(0, digitCount))}
-          onFocus={onFocus}
-          onBlur={onBlur}
+          onFocus={(event) => {
+            setFocused(true);
+            onFocus?.(event);
+          }}
+          onBlur={(event) => {
+            setFocused(false);
+            onBlur?.(event);
+          }}
           editable={editable}
           keyboardType="number-pad"
           maxLength={digitCount}
           autoComplete={autoComplete}
           textContentType={textContentType}
+          returnKeyType={returnKeyType}
+          onSubmitEditing={onSubmitEditing}
           accessibilityLabel={accessibilityLabel}
           accessibilityHint={accessibilityHint}
           selectionColor={palette.accent}

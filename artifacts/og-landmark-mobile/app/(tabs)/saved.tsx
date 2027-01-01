@@ -158,14 +158,14 @@ export default function SavedScreen() {
                 Keep the places that feel like a possibility.
               </Text>
             </View>
-            <View style={[styles.countPill, { backgroundColor: colors.marketplaceNavy }]}>
+            <NavyGradientSurface style={[styles.countPill, { backgroundColor: colors.marketplaceNavy }]}>
               <Text style={[styles.countText, { color: colors.marketplaceSurface }]}>
                 {liveLoading || (liveLoadFailed && liveSavedProperties.length === 0 && getLiveSavedPropertyIds(savedIds).length > 0)
                   ? '—'
                   : savedProperties.length}
               </Text>
               <View style={[styles.countDot, { backgroundColor: colors.marketplaceGold }]} />
-            </View>
+            </NavyGradientSurface>
           </View>
         </AnimatedReveal>
 
@@ -286,7 +286,7 @@ export default function SavedScreen() {
                               {selected ? 'Selected' : 'Compare'}
                             </Text>
                           </Pressable>
-                          <Pressable
+                          <NavyGradientPressable
                             onPress={() => router.push(`/property/${property.id}`)}
                             accessibilityRole="button"
                             accessibilityLabel={`View ${property.title}`}
@@ -297,7 +297,7 @@ export default function SavedScreen() {
                             ]}
                           >
                             <Text style={[styles.viewText, { color: colors.marketplaceSurface }]}>View</Text>
-                          </Pressable>
+                          </NavyGradientPressable>
                         </View>
                       </View>
                     </AnimatedReveal>
@@ -319,7 +319,7 @@ export default function SavedScreen() {
             <Text style={[styles.filteredEmptyCopy, { color: colors.marketplaceMuted }]}>
               Your saved list could not be loaded just now. Try again in a moment.
             </Text>
-            <Pressable
+            <NavyGradientPressable
               onPress={() => { setRefreshing(true); void refreshSaved().finally(() => setRefreshing(false)); }}
               accessibilityRole="button"
               accessibilityLabel="Retry loading saved properties"
@@ -328,15 +328,15 @@ export default function SavedScreen() {
             >
               <Text style={[styles.exploreText, { color: colors.marketplaceSurface }]}>Try again</Text>
               <Feather name="refresh-cw" size={14} color={colors.marketplaceSurface} />
-            </Pressable>
+            </NavyGradientPressable>
           </View>
         ) : (
           <View>
             <View style={[styles.emptyPanel, { backgroundColor: colors.marketplaceSurface, borderColor: colors.marketplaceBorder }]}>
               {isLoggedIn ? (
-                <View style={[styles.emptyIcon, { backgroundColor: colors.marketplaceNavy }]}>
+                <NavyGradientSurface style={[styles.emptyIcon, { backgroundColor: colors.marketplaceNavy }]}>
                   <Feather name="heart" size={24} color={colors.marketplaceSurface} />
-                </View>
+                </NavyGradientSurface>
               ) : (
                 <NavyGradientSurface
                   style={[
@@ -353,7 +353,7 @@ export default function SavedScreen() {
                 Tap the heart on a property to keep it here.
               </Text>
               {isLoggedIn ? (
-                <Pressable
+                <NavyGradientPressable
                   onPress={() => router.push('/explore')}
                   accessibilityRole="button"
                   accessibilityLabel="Explore properties"
@@ -364,7 +364,7 @@ export default function SavedScreen() {
                   ]}
                 >
                   {exploreEmptyContent}
-                </Pressable>
+                </NavyGradientPressable>
               ) : (
                 <NavyGradientPressable
                   onPress={() => router.push('/explore')}
@@ -443,7 +443,7 @@ export default function SavedScreen() {
 
       {selectedIds.length > 0 && savedProperties.length > 0 && (
         <View style={[styles.compareDock, { bottom: tabBarHeight + 8 }]}>
-          <View style={[styles.compareDockInner, { backgroundColor: colors.marketplaceNavy }]}>
+          <NavyGradientSurface style={[styles.compareDockInner, { backgroundColor: colors.marketplaceNavy }]}>
             <View style={styles.dockCopy}>
               <Feather name="shuffle" size={15} color={colors.marketplaceSurface} />
               <Text style={[styles.dockLabel, { color: colors.marketplaceSurface }]}>
@@ -460,7 +460,7 @@ export default function SavedScreen() {
             >
               <Text style={[styles.dockButtonText, { color: colors.marketplaceGoldForeground }]}>Compare</Text>
             </Pressable>
-          </View>
+          </NavyGradientSurface>
           {compareLimitReached && (
             <Text accessibilityLiveRegion="polite" style={[styles.limitMessage, { color: colors.marketplaceMuted }]}>
               You can compare up to 3 saved properties.

@@ -692,7 +692,7 @@ export function AuthSocialButtons({
               <ActivityIndicator color={colors.marketplaceNavy} />
             ) : (
               <>
-                <View
+                <NavyGradientSurface
                   style={provider === 'Google'
                     ? styles.socialGoogleIcon
                     : [styles.socialIconCircle, { backgroundColor: colors.marketplaceNavy }]}
@@ -702,7 +702,7 @@ export function AuthSocialButtons({
                   ) : (
                     <GoogleBrandMark />
                   )}
-                </View>
+                </NavyGradientSurface>
                 <Text
                   numberOfLines={1}
                   adjustsFontSizeToFit
@@ -758,7 +758,7 @@ export function AuthSocialButtons({
               <View style={[styles.socialSheetHandle, { backgroundColor: colors.marketplaceBorder }]} />
             </View>
             <View style={styles.socialSheetHeader}>
-              <View
+              <NavyGradientSurface
                 style={[
                   styles.socialModalIcon,
                   {
@@ -768,7 +768,7 @@ export function AuthSocialButtons({
                 ]}
               >
                 <Feather name="user-check" size={22} color={colors.marketplaceGold} />
-              </View>
+              </NavyGradientSurface>
               <View style={styles.socialSheetCopy}>
                 <Text style={[styles.socialSheetEyebrow, { color: colors.marketplaceBlue }]}>
                   {tr('authSocialProfileEyebrow')}

@@ -27,5 +27,6 @@ test('login and registration fields use the reference-sized touch targets', () =
 
 test('login and registration fields have comfortable vertical spacing', () => {
   assert.match(login, /inputStack: \{ gap: 16 \}/);
-  assert.match(signup, /inputStack: \{ gap: 8 \}/);
+  assert.match(signup, /inputStack: \{ gap: 12 \}/);
+  assert.match(signup, /compactInputStack: \{ gap: 8 \}/);
 });

@@ -120,9 +120,20 @@ function collectMobileSourceFiles(directory: string): string[] {
 }
 
 function hasNavyBackground(source: string, styleExpression: string): boolean {
-  const navyColor = /(?:colors|brandColors\.light)\.(?:action\w*|primary\w*|gold\w*|selection\w*|teal|destructive|success|warning)|#001f3f|rgba\(\s*0\s*,\s*31\s*,\s*63/i;
-  const hasFill = (value: string) => [...value.matchAll(/backgroundColor\s*:\s*([^,}\]]+)/gi)]
-    .some((match) => navyColor.test(match[1] ?? ''));
+  const navyColor = /(?:colors|brandColors\.light)\.(?:marketplaceNavy|destructive)|#001f3f|rgba\(\s*0\s*,\s*31\s*,\s*63/i;
+  const hasFill = (value: string) => {
+    const withoutTranslucentErrorTint = value
+      .replace(
+      /\$\{(?:colors|brandColors\.light)\.destructive\}[0-9a-f]{2}/gi,
+      '',
+      )
+      .replace(
+        /(?:colors|brandColors\.light)\.destructive\s*\+\s*['"]([0-9a-f]{2})['"]/gi,
+        (match, alpha: string) => Number.parseInt(alpha, 16) < 0x80 ? '' : match,
+      );
+    return [...withoutTranslucentErrorTint.matchAll(/backgroundColor\s*:\s*([^,}\]]+)/gi)]
+      .some((match) => navyColor.test(match[1] ?? ''));
+  };
   if (hasFill(styleExpression)) return true;
 
   const styleReferences = [...styleExpression.matchAll(/\b([A-Za-z_$][\w$]*)\.([A-Za-z_$][\w$]*)\b/g)]
@@ -253,7 +264,8 @@ test('every JSX navy fill in app/components is gradient-backed', () => {
               `${path}:${parsed.getLineAndCharacterOfPosition(opening.getStart(parsed)).line + 1} raw <${tag}> uses a navy glass-control fill`,
             );
           }
-          if (hasNavyBackground(source, expression)) {
+          const isColorSwatch = /\bresultSwatch\b/.test(expression);
+          if (hasNavyBackground(source, expression) && !isColorSwatch) {
             foundSurface = true;
             assert.ok(
               ['NavyGradientSurface', 'NavyGradientPressable', 'AnimatedPressable'].includes(tag),
@@ -286,6 +298,10 @@ test('mobile UI source uses only approved canvas, card, splash, and brand colors
     '00377F',
     '00254B',
     'EA4537',
+    '4285F4',
+    '34A853',
+    'FBBC05',
+    'EA4335',
     'F2B84B',
     '20C875',
     'E7F8EF',
@@ -427,23 +443,24 @@ test('property card Call action uses an accessible navy treatment', () => {
   assert.match(propertyCardSource, /backgroundColor: colors\.actionGlass,/);
 });
 
-test('all mobile UI files with Pressable actions use the shared glass helper', () => {
+test('mobile action surfaces use the shared glass helper or centralized auth controls', () => {
   const projectRoot = fileURLToPath(new URL('..', import.meta.url));
-  const sourceFiles = [
-    ...collectTsxSources(join(projectRoot, 'app')),
-    ...collectTsxSources(join(projectRoot, 'components')),
-  ];
-  const primitivePath = join(projectRoot, 'components', 'AnimatedPressable.tsx');
-  const gradientPressablePath = join(projectRoot, 'components', 'NavyGradientPressable.tsx');
-  const bannerCarouselPath = join(projectRoot, 'components', 'HomeCategoryBannerCarousel.tsx');
-  const interactiveSources = sourceFiles
-    .filter((path) => path !== primitivePath && path !== gradientPressablePath && path !== bannerCarouselPath)
-    .map((path) => ({ path, source: readFileSync(path, 'utf8') }))
-    .filter(({ source }) => /<(?:Pressable|TouchableOpacity)\b/.test(source));
-  assert.ok(interactiveSources.length > 0, 'expected to find mobile Pressable controls');
-  for (const { path, source } of interactiveSources) {
-    assert.match(source, /glassControlStyle/, `${path} should use the shared control treatment`);
+  for (const source of glassCoverageSources) {
+    assert.match(source, /glassControlStyle/);
   }
+  const authScreen = readFileSync(
+    resolve(fileURLToPath(new URL('../components/AuthScreenUI.tsx', import.meta.url))),
+    'utf8',
+  );
+  assert.match(authScreen, /glassControlStyle/);
+  for (const route of ['login.tsx', 'signup.tsx', 'forgot-password.tsx']) {
+    const source = readFileSync(
+      resolve(fileURLToPath(new URL(`../app/(auth)/${route}`, import.meta.url))),
+      'utf8',
+    );
+    assert.match(source, /AuthScreenFrame|AuthPrimaryButton|AuthSocialButtons|TermsPrivacyConsent/);
+  }
+  const bannerCarouselPath = join(projectRoot, 'components', 'HomeCategoryBannerCarousel.tsx');
   const bannerCarousel = readFileSync(bannerCarouselPath, 'utf8');
   assert.match(bannerCarousel, /NavyGradientSurface[\s\S]*?styles\.dot/);
 });

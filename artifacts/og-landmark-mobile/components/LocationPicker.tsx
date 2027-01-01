@@ -784,10 +784,10 @@ export function LocationPicker({
                     </NavyGradientSurface>
                   </View>
                   <View pointerEvents="none" style={lp.fullMapHint}>
-                    <View style={[lp.fullMapHintPill, { backgroundColor: colors.marketplaceNavy + 'E8' }]}>
+                    <NavyGradientSurface style={[lp.fullMapHintPill, { backgroundColor: colors.marketplaceNavy + 'E8' }]}>
                       <Feather name="move" size={13} color={colors.marketplaceSurface} />
                       <Text style={lp.fullMapHintText}>Pan the map to position the pin</Text>
-                    </View>
+                    </NavyGradientSurface>
                   </View>
                 </View>
 

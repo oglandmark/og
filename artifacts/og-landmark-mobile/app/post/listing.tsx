@@ -2215,7 +2215,7 @@ function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any)
                 >
                   <Feather name="star" size={12} color={slot === form.coverPhotoIndex ? colors.goldForeground : colors.foreground} />
                 </Pressable>
-                <Pressable
+                <NavyGradientPressable
                   accessibilityRole="button"
                   accessibilityLabel="Remove photo"
                   onPress={() => update({
@@ -2225,7 +2225,7 @@ function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any)
                   style={[s.photoRemoveAction, { backgroundColor: colors.marketplaceNavy }]}
                 >
                   <Feather name="x" size={11} color={colors.marketplaceSurface} />
-                </Pressable>
+                </NavyGradientPressable>
               </View>
             );
           })}
@@ -2245,9 +2245,9 @@ function StepMedia({ form, update, colors, errors, pickPhotos, pickVideo }: any)
                 <Pressable onPress={() => update({ coverPhotoIndex: index })} style={[s.thumbStarBtn, { backgroundColor: colors.card }]}>
                   <Feather name="star" size={9} color={index === form.coverPhotoIndex ? colors.goldForeground : colors.foreground} />
                 </Pressable>
-                <Pressable onPress={() => update({ photos: form.photos.filter((_: string, i: number) => i !== index), coverPhotoIndex: form.coverPhotoIndex === index ? 0 : form.coverPhotoIndex > index ? form.coverPhotoIndex - 1 : form.coverPhotoIndex })} style={[s.thumbRemove, { backgroundColor: colors.marketplaceNavy }]}>
+                <NavyGradientPressable onPress={() => update({ photos: form.photos.filter((_: string, i: number) => i !== index), coverPhotoIndex: form.coverPhotoIndex === index ? 0 : form.coverPhotoIndex > index ? form.coverPhotoIndex - 1 : form.coverPhotoIndex })} style={[s.thumbRemove, { backgroundColor: colors.marketplaceNavy }]}>
                   <Feather name="x" size={10} color={colors.marketplaceSurface} />
-                </Pressable>
+                </NavyGradientPressable>
               </View>
             );
           })}
@@ -2809,10 +2809,10 @@ const s = StyleSheet.create({
   addBtnText:           { fontFamily: 'Inter_600SemiBold', fontSize: 12 },
   thumbWrap:            { position: 'relative' },
   thumb:                { width: 88, height: 88, borderRadius: 12 },
-  coverBadge:           { position: 'absolute', top: 4, left: 4, backgroundColor: '#001F3FAA', borderRadius: 5, paddingHorizontal: 5, paddingVertical: 2 },
+  coverBadge:           { position: 'absolute', top: 4, left: 4, borderRadius: 5, paddingHorizontal: 5, paddingVertical: 2 },
   coverText:            { fontFamily: 'Inter_700Bold', fontSize: 7, color: '#001F3F' },
-  thumbStarBtn:         { position: 'absolute', bottom: 4, left: 4, backgroundColor: '#001F3FAA', borderRadius: 8, padding: 4 },
-  thumbRemove:          { position: 'absolute', top: 4, right: 4, backgroundColor: '#001F3FAA', borderRadius: 8, padding: 3 },
+  thumbStarBtn:         { position: 'absolute', bottom: 4, left: 4, borderRadius: 8, padding: 4 },
+  thumbRemove:          { position: 'absolute', top: 4, right: 4, borderRadius: 8, padding: 3 },
   thumbAdd:             { width: 88, height: 88, borderRadius: 12, borderWidth: 2, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center', gap: 4 },
   thumbAddText:         { fontFamily: 'Inter_600SemiBold', fontSize: 10 },
   videoCard:            { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 12, padding: 12 },

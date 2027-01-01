@@ -446,9 +446,9 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
         </AnimatedPressable>
 
         <View style={fp.topRow} pointerEvents="box-none">
-          <View style={[fp.badge, { backgroundColor: colors.marketplaceNavy + 'D1' }]}>
+          <NavyGradientSurface style={[fp.badge, { backgroundColor: colors.marketplaceNavy + 'D1' }]}>
             <Text style={[fp.badgeText, { color: colors.marketplaceSurface }]}>{property.type.toUpperCase()}</Text>
-          </View>
+          </NavyGradientSurface>
           <PropertyDemoBadge visible={property.isDemo === true} compact />
           <View style={{ flex: 1 }} />
           <Pressable
@@ -515,7 +515,7 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
             <Text style={[fp.videoTourText, { color: colors.marketplaceBlue }]}>Video tour</Text>
           </Pressable>
 
-          <Pressable
+          <NavyGradientPressable
             onPress={onPress}
             accessibilityRole="button"
             accessibilityLabel={`View ${property.title}`}
@@ -523,7 +523,7 @@ function FeaturedPropertyCard({ property, colors, onPress, onSave }: {
           >
             <Text style={[fp.viewBtnText, { color: colors.marketplaceSurface }]}>View</Text>
             <Feather name="arrow-up-right" size={13} color={colors.marketplaceSurface} />
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       </View>
     </View>
@@ -821,10 +821,10 @@ function AgentCard({ agent, colors, isDuplicate = false, onPress }: { agent: Sam
           <Feather name="phone" size={13} color={colors.marketplaceBlue} />
           <Text style={[ac.actionText, { color: colors.marketplaceBlue }]}>Call</Text>
         </Pressable>
-        <Pressable onPress={openChat} disabled={!whatsappPhone} accessibilityRole="button" accessibilityLabel={`Chat with ${agent.displayName}`} style={[ac.actionButton, { backgroundColor: colors.marketplaceNavy, opacity: whatsappPhone ? 1 : 0.5 }]}>
+        <NavyGradientPressable onPress={openChat} disabled={!whatsappPhone} accessibilityRole="button" accessibilityLabel={`Chat with ${agent.displayName}`} style={[ac.actionButton, { backgroundColor: colors.marketplaceNavy, opacity: whatsappPhone ? 1 : 0.5 }]}>
           <Feather name="message-circle" size={13} color={colors.marketplaceSurface} />
           <Text style={[ac.actionText, { color: colors.marketplaceSurface }]}>Chat</Text>
-        </Pressable>
+        </NavyGradientPressable>
       </View>
     </View>
   );
@@ -949,9 +949,9 @@ function DevProjectCard({ project, colors, onPress }: { project: DeveloperProjec
       )}
       <LinearGradient colors={['transparent', colors.marketplaceHeroBottom]} locations={[0.25, 1]} style={dpc.gradient} />
       <View style={dpc.badgeRow}>
-        <View style={[dpc.statusBadge, { backgroundColor: colors.marketplaceNavy }]}>
+        <NavyGradientSurface style={[dpc.statusBadge, { backgroundColor: colors.marketplaceNavy }]}>
           <Text style={[dpc.statusText, { color: colors.marketplaceSurface }]}>{project.developmentStatus || project.status}</Text>
-        </View>
+        </NavyGradientSurface>
         {project.expectedCompletion ? (
           <View style={[dpc.completionBadge, { backgroundColor: `${colors.marketplaceSurface}47` }]}>
             <Text style={[dpc.completionText, { color: colors.marketplaceSurface }]}>Possession {project.expectedCompletion}</Text>
@@ -1110,11 +1110,11 @@ function HomeLatestCard({ property, colors, onPress }: { property: Property; col
           contentFit="cover"
           cachePolicy="memory-disk"
         />
-        <View style={[hl.ageBadge, { backgroundColor: colors.marketplaceNavy }]}>
+        <NavyGradientSurface style={[hl.ageBadge, { backgroundColor: colors.marketplaceNavy }]}>
           <Text style={[hl.ageText, { color: colors.marketplaceSurface }]} numberOfLines={1}>
             {formatLatestTime(property.createdAt)}
           </Text>
-        </View>
+        </NavyGradientSurface>
       </View>
       <View style={hl.body}>
         <Text style={[hl.price, { color: colors.marketplaceNavy }]} numberOfLines={1}>
@@ -1877,7 +1877,7 @@ export default function HomeScreen() {
               <Feather name="search" size={19} color={colors.marketplaceMuted} />
               <Text style={[s.homeSearchPlaceholder, { color: colors.marketplaceMuted }]} numberOfLines={1}>Search by city, neighborhood...</Text>
             </Pressable>
-            <Pressable
+            <NavyGradientPressable
               onPress={() => router.push('/explore' as any)}
               accessibilityRole="button"
               accessibilityLabel="Open property filters"
@@ -1886,7 +1886,7 @@ export default function HomeScreen() {
               style={[s.homeFilterButton, { backgroundColor: colors.marketplaceNavy }]}
             >
               <Feather name="sliders" size={17} color={colors.marketplaceSurface} />
-            </Pressable>
+            </NavyGradientPressable>
           </View>
 
           <Pressable

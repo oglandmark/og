@@ -1408,13 +1408,13 @@ export default function ExploreScreen() {
                 </View>
 
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={ex.quickFilters}>
-                  <Pressable
+                  <NavyGradientPressable
                     onPress={resetAllFilters}
                     style={[ex.quickChip, { backgroundColor: !hasActiveFilters ? colors.marketplaceNavy : colors.marketplaceSurface, borderColor: !hasActiveFilters ? colors.marketplaceNavy : colors.marketplaceBorder }]}
                     accessibilityRole="button" accessibilityLabel="Clear filters" testID="explore-quick-all"
                   >
                     <Text style={[ex.quickChipText, { color: !hasActiveFilters ? colors.marketplaceSurface : colors.marketplaceNavy }]}>All</Text>
-                  </Pressable>
+                  </NavyGradientPressable>
                   <Pressable
                     onPress={() => setFilters((previous) => ({ ...previous, verifiedOnly: !previous.verifiedOnly }))}
                     style={[ex.quickChip, { backgroundColor: filters.verifiedOnly ? colors.marketplaceGold : `${colors.marketplaceGold}55`, borderColor: colors.marketplaceGold }]}
@@ -1460,14 +1460,14 @@ export default function ExploreScreen() {
                     <Feather name="clock" size={12} color={colors.marketplaceNavy} />
                     <Text style={[ex.quickChipText, { color: colors.marketplaceNavy }]}>New today</Text>
                   </Pressable>
-                  <Pressable
+                  <NavyGradientPressable
                     onPress={() => { setIsProjectsMode((current) => !current); setCurrentPage(1); flatListRef.current?.scrollToOffset({ offset: 0, animated: false }); }}
                     style={[ex.quickChip, { backgroundColor: isProjectsMode ? colors.marketplaceNavy : colors.marketplaceSurface, borderColor: isProjectsMode ? colors.marketplaceNavy : colors.marketplaceBorder }]}
                     accessibilityRole="button" accessibilityState={{ selected: isProjectsMode }} accessibilityLabel="Browse developer projects" testID="explore-projects-mode"
                   >
                     <Feather name="layers" size={12} color={isProjectsMode ? colors.marketplaceSurface : colors.marketplaceNavy} />
                     <Text style={[ex.quickChipText, { color: isProjectsMode ? colors.marketplaceSurface : colors.marketplaceNavy }]}>Projects</Text>
-                  </Pressable>
+                  </NavyGradientPressable>
                 </ScrollView>
               </>
             )}

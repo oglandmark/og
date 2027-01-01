@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from '@/hooks/useAppSafeAreaInsets';
 import { LocalizedText as Text } from '@/components/LocalizedText';
 import { useColors } from '@/hooks/useColors';
 import { glassControlStyle } from '@/components/glassControls';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 import { getNotificationPreferences, updateNotificationPreferences, type NotificationPreferences } from '@/lib/api';
 import { cities } from '@/lib/cities';
 import { NavyGradientSurface } from '@/components/NavyGradientSurface';
@@ -94,7 +95,7 @@ export default function NotificationPreferencesScreen() {
           <Text style={[styles.centerText, { color: colors.mutedForeground }]}>
             Your current notification settings were not changed. Check your connection and try again.
           </Text>
-          <Pressable
+          <NavyGradientPressable
             accessibilityRole="button"
             testID="notification-preferences-retry"
             onPress={() => { void loadPreferences(); }}
@@ -102,7 +103,7 @@ export default function NotificationPreferencesScreen() {
           >
             <Feather name="refresh-cw" size={15} color={colors.actionForeground} />
             <Text style={[styles.retryText, { color: colors.actionForeground }]}>Try again</Text>
-          </Pressable>
+          </NavyGradientPressable>
         </View>
       ) : (
         <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: insets.bottom + 30 }} showsVerticalScrollIndicator={false}>

@@ -13,6 +13,7 @@ import { useColors } from '@/hooks/useColors';
 import { ApiRequestError, requestPasswordReset, verifyPasswordResetCode, confirmPasswordReset } from '@/lib/api';
 import { AuthPrimaryButton, AuthScreenFrame } from '@/components/AuthScreenUI';
 import { glassControlStyle } from '@/components/glassControls';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { OtpCodeEntry } from '@/components/OtpCodeEntry';
 
 // ── Main screen ───────────────────────────────────────────────────────────────
@@ -209,9 +210,9 @@ export default function ForgotPasswordScreen() {
             >
               <Text style={[st.modeText, { color: colors.marketplaceMuted }]}>Phone</Text>
             </Pressable>
-            <View style={[st.modeOption, st.modeOptionSelected, { backgroundColor: colors.marketplaceNavy, borderColor: colors.marketplaceNavy }]}>
+            <NavyGradientSurface style={[st.modeOption, st.modeOptionSelected, { backgroundColor: colors.marketplaceNavy, borderColor: colors.marketplaceNavy }]}>
               <Text style={[st.modeText, { color: colors.marketplaceSurface }]}>Email</Text>
-            </View>
+            </NavyGradientSurface>
           </View>
 
           <View style={st.fieldGroup}>

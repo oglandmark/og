@@ -931,9 +931,9 @@ function ProfileCompletionCard({
               </Pressable>
             ) : (
               <View key={s.label} style={pc.step}>
-                <View style={[pc.doneDot, { backgroundColor: colors.marketplaceNavy }]}>
+                <NavyGradientSurface style={[pc.doneDot, { backgroundColor: colors.marketplaceNavy }]}>
                   <Feather name="check" size={12} color={colors.marketplaceSurface} />
-                </View>
+                </NavyGradientSurface>
                 <Text style={[pc.stepText, { color: colors.marketplaceMuted, textDecorationLine: 'line-through' }]}>
                   {s.label}
                 </Text>
@@ -1215,7 +1215,7 @@ function GuestScreen({
                   </View>
                 </Pressable>
                 <View style={[gst.languageControl, { backgroundColor: colors.marketplaceSegment }]}>
-                  <Pressable
+                  <NavyGradientPressable
                     accessibilityRole="button"
                     accessibilityLabel="English"
                     accessibilityState={{ selected: lang === 'en' }}
@@ -1223,8 +1223,8 @@ function GuestScreen({
                     style={[gst.languageOption, lang === 'en' && { backgroundColor: colors.marketplaceNavy }]}
                   >
                     <Text style={[gst.languageText, { color: lang === 'en' ? colors.marketplaceSurface : colors.marketplaceMuted }]}>English</Text>
-                  </Pressable>
-                  <Pressable
+                  </NavyGradientPressable>
+                  <NavyGradientPressable
                     accessibilityRole="button"
                     accessibilityLabel="Urdu"
                     accessibilityState={{ selected: lang === 'ur' }}
@@ -1232,7 +1232,7 @@ function GuestScreen({
                     style={[gst.languageOption, lang === 'ur' && { backgroundColor: colors.marketplaceNavy }]}
                   >
                     <Text style={[gst.languageText, { color: lang === 'ur' ? colors.marketplaceSurface : colors.marketplaceMuted }]}>اردو</Text>
-                  </Pressable>
+                  </NavyGradientPressable>
                 </View>
               </View>
             ) : (
@@ -1881,7 +1881,7 @@ export default function ProfileScreen() {
               </View>
             </Pressable>
             <View style={[styles.languageControl, { backgroundColor: colors.marketplaceSegment }]}>
-              <Pressable
+              <NavyGradientPressable
                 testID="profile-language-en"
                 accessibilityRole="button"
                 accessibilityLabel="English"
@@ -1890,8 +1890,8 @@ export default function ProfileScreen() {
                 style={[styles.languageOption, lang === 'en' && { backgroundColor: colors.marketplaceNavy }]}
               >
                 <Text style={[styles.languageOptionText, { color: lang === 'en' ? colors.marketplaceSurface : colors.marketplaceMuted }]}>English</Text>
-              </Pressable>
-              <Pressable
+              </NavyGradientPressable>
+              <NavyGradientPressable
                 testID="profile-language-ur"
                 accessibilityRole="button"
                 accessibilityLabel="Urdu"
@@ -1900,7 +1900,7 @@ export default function ProfileScreen() {
                 style={[styles.languageOption, lang === 'ur' && { backgroundColor: colors.marketplaceNavy }]}
               >
                 <Text style={[styles.languageOptionText, { color: lang === 'ur' ? colors.marketplaceSurface : colors.marketplaceMuted }]}>اردو</Text>
-              </Pressable>
+              </NavyGradientPressable>
             </View>
           </View>
           {role === 'admin' && <>

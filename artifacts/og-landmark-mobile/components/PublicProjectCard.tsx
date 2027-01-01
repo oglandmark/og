@@ -2,6 +2,7 @@ import React from 'react';
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { LocalizedText as Text } from '@/components/LocalizedText';
+import { NavyGradientSurface } from '@/components/NavyGradientSurface';
 import { useColors } from '@/hooks/useColors';
 import { formatPKR, type DeveloperProject } from '@/lib/developerStore';
 
@@ -35,9 +36,9 @@ export function PublicProjectCard({
       {project.coverImageUri ? (
         <Image source={{ uri: project.coverImageUri }} style={styles.image} resizeMode="cover" />
       ) : (
-        <View style={[styles.imagePlaceholder, { backgroundColor: colors.marketplaceNavy }]}>
+        <NavyGradientSurface style={[styles.imagePlaceholder, { backgroundColor: colors.marketplaceNavy }]}>
           <Feather name="layers" size={22} color={colors.marketplaceGold} />
-        </View>
+        </NavyGradientSurface>
       )}
 
       <View style={styles.body}>

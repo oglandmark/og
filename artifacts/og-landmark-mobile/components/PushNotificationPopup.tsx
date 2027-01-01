@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { OGLandmarkLogo } from '@/components/OGLandmarkLogo';
+import { NavyGradientPressable } from '@/components/NavyGradientPressable';
 import { PopupGlassSurface, popupScrimColor } from '@/components/PopupGlassSurface';
 import { glassControlStyle } from '@/components/glassControls';
 import { useColors } from '@/hooks/useColors';
@@ -163,7 +164,7 @@ export function PushNotificationPopup({
             </View>
 
             <View style={styles.actionRow}>
-              <Pressable
+              <NavyGradientPressable
                 accessibilityRole="button"
                 accessibilityLabel="Open notification"
                 testID="push-notification-open"
@@ -178,7 +179,7 @@ export function PushNotificationPopup({
                   View update
                 </Text>
                 <Feather name="arrow-up-right" size={16} color={colors.actionForeground} />
-              </Pressable>
+              </NavyGradientPressable>
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Dismiss notification"

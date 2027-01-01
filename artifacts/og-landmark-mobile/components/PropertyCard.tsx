@@ -258,7 +258,7 @@ function PropertyCardInner({
             style={styles.imageShade}
           />
           {/* Status badge */}
-          <View style={[
+          <NavyGradientSurface style={[
             styles.status,
             compactControls && styles.compactStatus,
             exploreCompact && styles.exploreStatus,
@@ -273,7 +273,7 @@ function PropertyCardInner({
               compactControls && styles.compactStatusText,
               { color: savedPresentation ? colors.marketplaceSurface : colors.foreground },
             ]}>{exploreCompact || savedPresentation ? property.type : property.status}</Text>
-          </View>
+          </NavyGradientSurface>
           <PropertyDemoBadge visible={property.isDemo === true} style={styles.demoBadge} />
           {(exploreCompact || savedPresentation) && property.verified === true && (
             <View style={[

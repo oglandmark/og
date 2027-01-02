@@ -1,4 +1,4 @@
-import React, { type ReactNode, useRef, useState } from 'react';
+import React, { type ReactNode, useEffect, useRef, useState } from 'react';
 import {
   Alert,
   ActivityIndicator,
@@ -454,7 +454,7 @@ export function AuthSocialButtons({
   const googleIosClientId = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID?.trim() || undefined;
   const googleAndroidClientId = process.env.EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID_realestate?.trim() || undefined;
   const googleWebClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID?.trim() || undefined;
-  const [googleRequest, , promptGoogleAsync] = Google.useIdTokenAuthRequest(
+  const [googleRequest, googleResponse, promptGoogleAsync] = Google.useIdTokenAuthRequest(
     {
       // Keep an unconfigured preview renderable; the button handler still blocks
       // sign-in until the real platform client ID is supplied.
@@ -467,6 +467,8 @@ export function AuthSocialButtons({
     { scheme: 'og-land-mobile', path: 'oauthredirect' },
   );
   const [busyProvider, setBusyProvider] = useState<'google' | 'apple' | null>(null);
+  const googlePromptPending = useRef(false);
+  const googleResponseBeforePrompt = useRef(googleResponse);
   const [socialError, setSocialError] = useState('');
   const [profileModalVisible, setProfileModalVisible] = useState(false);
   const [pendingSocialPayload, setPendingSocialPayload] = useState<SocialAuthPayload | null>(null);
@@ -525,6 +527,43 @@ export function AuthSocialButtons({
     }
   }
 
+  useEffect(() => {
+    if (
+      !googlePromptPending.current
+      || !googleResponse
+      || googleResponse === googleResponseBeforePrompt.current
+    ) return;
+
+    if (googleResponse.type === 'cancel' || googleResponse.type === 'dismiss') {
+      googlePromptPending.current = false;
+      googleResponseBeforePrompt.current = googleResponse;
+      setBusyProvider(null);
+      return;
+    }
+    if (googleResponse.type !== 'success') {
+      googlePromptPending.current = false;
+      googleResponseBeforePrompt.current = googleResponse;
+      setSocialError(tr('authSocialGoogleError'));
+      setBusyProvider(null);
+      return;
+    }
+
+    // On installed iOS/Android, promptGoogleAsync resolves with the auth code;
+    // the hook exchanges it afterward and exposes the ID token in googleResponse.
+    const idToken = googleResponse.authentication?.idToken || googleResponse.params?.id_token;
+    if (!idToken) {
+      googlePromptPending.current = false;
+      googleResponseBeforePrompt.current = googleResponse;
+      setSocialError(tr('authSocialGoogleError'));
+      setBusyProvider(null);
+      return;
+    }
+
+    googlePromptPending.current = false;
+    googleResponseBeforePrompt.current = googleResponse;
+    void submitSocialPayload({ provider: 'google', idToken });
+  }, [googleResponse, submitSocialPayload, tr]);
+
   async function handleGooglePress() {
     const hasClientId = isExpoGoPreview
       ? Boolean(googleWebClientId)
@@ -538,6 +577,7 @@ export function AuthSocialButtons({
       return;
     }
 
+    let waitingForGoogleResponse = false;
     setBusyProvider('google');
     setSocialError('');
     try {
@@ -563,17 +603,27 @@ export function AuthSocialButtons({
         return;
       }
 
+      googleResponseBeforePrompt.current = googleResponse;
+      googlePromptPending.current = true;
+      waitingForGoogleResponse = true;
       const result = await promptGoogleAsync();
-      if (result.type === 'cancel' || result.type === 'dismiss') return;
-      if (result.type !== 'success') throw new Error(tr('authSocialGoogleError'));
-      const idToken = result.authentication?.idToken || result.params?.id_token;
-      if (!idToken) throw new Error(tr('authSocialGoogleError'));
-      setBusyProvider(null);
-      await submitSocialPayload({ provider: 'google', idToken });
+      if (result.type === 'cancel' || result.type === 'dismiss') {
+        googlePromptPending.current = false;
+        waitingForGoogleResponse = false;
+        return;
+      }
+      if (result.type !== 'success') {
+        googlePromptPending.current = false;
+        waitingForGoogleResponse = false;
+        throw new Error(tr('authSocialGoogleError'));
+      }
+      return;
     } catch (error) {
+      googlePromptPending.current = false;
+      waitingForGoogleResponse = false;
       setSocialError(error instanceof Error ? error.message : tr('authSocialGoogleError'));
     } finally {
-      setBusyProvider(null);
+      if (!waitingForGoogleResponse) setBusyProvider(null);
     }
   }
 

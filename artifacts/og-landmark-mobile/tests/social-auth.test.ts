@@ -14,6 +14,10 @@ test('Google and Apple social login collect verified identity and complete requi
   const signup = read('app/(auth)/signup.tsx');
 
   assert.match(authUI, /Google\.useIdTokenAuthRequest/);
+  assert.match(authUI, /const \[googleRequest, googleResponse, promptGoogleAsync\]/);
+  assert.match(authUI, /googleResponse\.authentication\?\.idToken \|\| googleResponse\.params\?\.id_token/);
+  assert.match(authUI, /googlePromptPending\.current = true/);
+  assert.doesNotMatch(authUI, /const idToken = result\.authentication\?\.idToken \|\| result\.params\?\.id_token/);
   assert.match(authUI, /Constants\.appOwnership === 'expo'/);
   assert.match(authUI, /AuthSession\.makeRedirectUri/);
   assert.match(authUI, /startGoogleOAuth\(googleWebClientId!, returnUri\)/);
@@ -32,7 +36,7 @@ test('Google and Apple social login collect verified identity and complete requi
   assert.match(authUI, /Alert\.alert\([\s\S]*authSocialAccountNotFoundTitle[\s\S]*authSocialSignUpAction[\s\S]*router\.push\('\/\(auth\)\/signup'\)/);
   assert.match(authUI, /showBrandedSuccessAlert\(\{[\s\S]*authSocialLoginSuccessTitle[\s\S]*onContinue: onAuthenticated/);
   assert.doesNotMatch(authUI, /setPendingSocialPayload\(null\);\s*onAuthenticated\(\);/);
-  assert.match(authUI, /animationType="slide"/);
+  assert.match(authUI, /animationType="fade"/);
   assert.match(authUI, /KeyboardStickyView/);
   assert.match(authUI, /function GoogleBrandMark\(\)/);
   assert.match(authUI, /viewBox="0 0 48 48"/);
